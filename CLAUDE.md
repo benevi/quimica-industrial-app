@@ -150,11 +150,11 @@ Convenciones:
 - Accesibilidad: todo lo que se pulsa se usa también con teclado y muestra el foco; el estado nunca va solo por color
   (texto, forma o icono además); contraste AA en claro y oscuro (comprobado con axe-core en noviembre de 2026).
 - Cabeceras de seguridad en `next.config.ts` (CSP): si se añade un servicio externo, hay que permitirlo allí.
-- Toda página nueva empieza con `PageHeader` y sigue `docs/diseno.md`: el mundo visual de la planta (rediseño de
-  noviembre de 2026): papel de plano gris frío, tinta de dibujo, azul de obligación para las acciones, amarillo de seguridad
-  solo para «tu siguiente paso» (`.next-step`), burbuja de instrumento P&ID (`.bubble`) para iconos y pasos, títulos en
-  Archivo semiestrecha y texto en Atkinson Hyperlegible. Sin etiquetas en mayúsculas ni flechas «→» en los textos.
-  Victor rechazó el verde: lo hecho va en azul petróleo.
+- Toda página nueva empieza con `PageHeader` y sigue `docs/diseno.md`: plataforma de formación limpia y precisa (segundo
+  rediseño, 29/11/2026, dirección «B · Plataforma» elegida por Victor): fondo gris muy claro, tarjetas blancas con borde
+  fino, esquinas suaves y sombra ligera, un único acento azul cobalto, fotos de planta en portadas y etapas, Geist para
+  todo y Geist Mono solo para códigos y valores. Ámbar solo dentro de los simuladores. Sin etiquetas en mayúsculas ni
+  flechas «→» en los textos. Victor rechazó el verde y el rediseño anterior «mundo de planta» (no volver a él).
 - Códigos de equipo y productos siempre inventados.
 
 ## Documentos de referencia

@@ -62,12 +62,12 @@ export function SidebarFrame({
   }, [open]);
 
   const brand = (
-    <Link href="/" className="flex items-center gap-2.5 rounded-md px-2 py-1 text-[var(--sidebar-ink)]">
-      <span aria-hidden className="bubble h-9 w-9 bg-transparent text-[var(--sidebar-ink)]">
+    <Link href="/" className="flex items-center gap-2.5 rounded-[9px] px-2 py-1 text-ink">
+      <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-[9px] bg-ink text-surface">
         <Icon name={b.icon} className="h-[18px] w-[18px]" />
       </span>
       <span className="leading-tight">
-        <span className="block font-[family-name:var(--font-display)] text-[1.05rem] font-bold [font-stretch:87.5%]">{b.title}</span>
+        <span className="block text-[0.95rem] font-semibold tracking-[-0.01em]">{b.title}</span>
         <span className="block text-xs text-[var(--sidebar-muted)]">{b.subtitle}</span>
       </span>
     </Link>
@@ -77,8 +77,8 @@ export function SidebarFrame({
     <nav aria-label="Principal" className="flex-1 space-y-5 overflow-y-auto px-3 pb-4">
       {groups.map((g) => (
         <div key={g.id}>
-          {g.label && <p className="border-b border-white/10 px-2 pb-1.5 text-[0.8rem] font-semibold text-[var(--sidebar-muted)]">{g.label}</p>}
-          <ul className="mt-1.5 space-y-0.5">
+          {g.label && <p className="px-2.5 pb-1 text-[0.78rem] font-medium text-[var(--sidebar-muted)]">{g.label}</p>}
+          <ul className="space-y-px">
             {g.items.map((it) => {
               const on = isActive(it, path);
               return (
@@ -86,14 +86,13 @@ export function SidebarFrame({
                   <Link
                     href={it.href}
                     aria-current={on ? "page" : undefined}
-                    className={`group relative flex items-center gap-3 rounded-[var(--radius)] px-2 py-2 text-[0.94rem] ${
-                      on ? "bg-[var(--sidebar-hover)] font-medium text-white" : "text-[var(--sidebar-ink)] hover:bg-[var(--sidebar-hover)]"
+                    className={`group relative flex items-center gap-2.5 rounded-[8px] px-2.5 py-[7px] text-[0.9rem] ${
+                      on ? "bg-[var(--sidebar-on)] font-medium text-[var(--sidebar-on-ink)]" : "text-[var(--sidebar-ink)] hover:bg-[var(--sidebar-hover)]"
                     }`}
                   >
-                    {on && <span aria-hidden className="absolute -left-3 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[var(--sidebar-ink)]" />}
                     <Icon
                       name={it.icon}
-                      className={`h-[18px] w-[18px] shrink-0 ${on ? "text-white" : "text-[var(--sidebar-muted)] group-hover:text-[var(--sidebar-ink)]"}`}
+                      className={`h-[17px] w-[17px] shrink-0 ${on ? "text-[var(--sidebar-on-ink)]" : "text-[var(--sidebar-muted)] group-hover:text-[var(--sidebar-ink)]"}`}
                     />
                     {it.label}
                   </Link>
@@ -107,7 +106,7 @@ export function SidebarFrame({
   );
 
   const foot = (
-    <div className="space-y-1 border-t border-white/10 px-3 py-3">
+    <div className="space-y-px border-t border-[var(--sidebar-line)] px-3 py-3">
       {onSearch && (
         <button
           type="button"
@@ -115,21 +114,21 @@ export function SidebarFrame({
             setOpen(false);
             onSearch();
           }}
-          className="flex w-full items-center gap-3 rounded-md px-2 py-2 text-left text-[14px] text-[var(--sidebar-ink)] hover:bg-[var(--sidebar-hover)]"
+          className="flex w-full items-center gap-2.5 rounded-[8px] border border-[var(--sidebar-line)] px-2.5 py-[7px] text-left text-[0.9rem] text-[var(--sidebar-muted)] hover:bg-[var(--sidebar-hover)]"
         >
-          <Icon name="search" className="h-[18px] w-[18px] text-[var(--sidebar-muted)]" />
+          <Icon name="search" className="h-[17px] w-[17px]" />
           <span className="flex-1">Buscar</span>
-          <kbd className="rounded border border-white/15 px-1.5 font-mono text-[11px] text-[var(--sidebar-muted)]">Ctrl K</kbd>
+          <kbd className="rounded-[5px] border border-[var(--sidebar-line)] bg-surface px-1.5 font-sans text-[11px]">Ctrl K</kbd>
         </button>
       )}
       <Link
         href="/progreso"
         aria-current={path.startsWith("/progreso") ? "page" : undefined}
-        className={`flex items-center gap-3 rounded-md px-2 py-2 text-[14px] text-[var(--sidebar-ink)] hover:bg-[var(--sidebar-hover)] ${
-          path.startsWith("/progreso") ? "bg-[var(--sidebar-hover)] font-medium text-white" : ""
+        className={`flex items-center gap-2.5 rounded-[8px] px-2.5 py-[7px] text-[0.9rem] ${
+          path.startsWith("/progreso") ? "bg-[var(--sidebar-on)] font-medium text-[var(--sidebar-on-ink)]" : "text-[var(--sidebar-ink)] hover:bg-[var(--sidebar-hover)]"
         }`}
       >
-        <Icon name="chart" className="h-[18px] w-[18px] text-[var(--sidebar-muted)]" />
+        <Icon name="chart" className="h-[17px] w-[17px] text-[var(--sidebar-muted)]" />
         <span className="flex-1">Mi progreso</span>
         {progressBadge}
       </Link>
@@ -139,14 +138,14 @@ export function SidebarFrame({
   return (
     <>
       {/* escritorio */}
-      <aside data-sidebar className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-white/10 bg-[var(--sidebar)] lg:flex">
+      <aside data-sidebar className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-[var(--sidebar-line)] bg-[var(--sidebar)] lg:flex">
         <div className="px-3 pb-5 pt-4">{brand}</div>
         {nav}
         {foot}
       </aside>
 
       {/* móvil y ventanas estrechas */}
-      <header data-sidebar className="sticky top-0 z-30 flex items-center gap-2 bg-[var(--sidebar)] px-3 py-2 lg:hidden">
+      <header data-sidebar className="sticky top-0 z-30 flex items-center gap-2 border-b border-[var(--sidebar-line)] bg-[var(--sidebar)]/95 px-3 py-2 backdrop-blur lg:hidden">
         <button
           ref={opener}
           type="button"
@@ -171,7 +170,7 @@ export function SidebarFrame({
       </header>
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menú">
-          <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
+          <div className="absolute inset-0 bg-[rgb(20_26_38/0.4)]" onClick={() => setOpen(false)} />
           <aside ref={drawer} data-sidebar className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-[var(--sidebar)] shadow-2xl">
             <div className="flex items-center justify-between px-3 pb-5 pt-4">
               {brand}

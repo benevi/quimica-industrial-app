@@ -25,22 +25,22 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <header className="mb-10 space-y-4 border-b border-line pb-7">
+    <header className="mb-9 space-y-4">
       {crumbs && crumbs.length > 0 && <Breadcrumbs items={crumbs} />}
-      <div className="relative min-w-0">
+      <div className="flex min-w-0 items-start gap-4">
         {icon && (
-          <span aria-hidden className="bubble absolute -left-[4.25rem] top-0 hidden h-12 w-12 text-accent xl:inline-grid [[data-ancho]_&]:hidden">
+          <span aria-hidden className="bubble mt-1 hidden h-11 w-11 sm:inline-grid">
             <Icon name={icon} className="h-[22px] w-[22px]" />
           </span>
         )}
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <h1 className="t-h1 text-ink">{title}</h1>
           {en && (
             <p lang="en" className="mt-1 text-[0.95rem] text-muted">
               {en}
             </p>
           )}
-          {lead && <div className="mt-4 max-w-[64ch] leading-relaxed text-muted">{lead}</div>}
+          {lead && <div className="mt-3 max-w-[68ch] leading-relaxed text-muted">{lead}</div>}
           {children && <div className="mt-4 space-y-2">{children}</div>}
           {actions && <div className="mt-6 flex flex-wrap items-center gap-2">{actions}</div>}
         </div>
@@ -63,7 +63,7 @@ export function Breadcrumbs({ items }: { items: { href?: string; label: string }
       <span className={`flex-wrap items-center gap-1 ${parent ? "hidden sm:flex" : "flex"}`}>
         {items.map((c, i) => (
           <span key={i} className="inline-flex items-center gap-1">
-            {i > 0 && <Icon name="chevron" className="h-3.5 w-3.5 opacity-60" />}
+            {i > 0 && <span aria-hidden className="px-0.5 text-line-strong">/</span>}
             {c.href ? (
               <Link href={c.href} className="hover:text-ink hover:underline">
                 {c.label}
@@ -97,29 +97,29 @@ export function SectionTitle({ children, en, id, aside }: { children: React.Reac
 
 /** Superficie base (nivel 1): blanca, borde fino. */
 export function Card({ children, className = "", as: As = "div" }: { children: React.ReactNode; className?: string; as?: "div" | "section" | "li" | "article" }) {
-  return <As className={`rounded-[var(--radius)] border border-line bg-surface ${className}`}>{children}</As>;
+  return <As className={`rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)] ${className}`}>{children}</As>;
 }
 
 export const btn = {
   primary:
-    "inline-flex items-center justify-center gap-2 rounded-[var(--radius)] bg-accent px-4 py-2.5 text-[0.95rem] font-semibold text-[var(--on-accent)] hover:bg-accent-ink disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2 rounded-[9px] bg-accent px-4 py-2.5 text-[0.94rem] font-medium text-[var(--on-accent)] shadow-[0_1px_2px_rgb(36_71_201/0.25)] transition-colors hover:bg-accent-ink disabled:opacity-50",
   secondary:
-    "inline-flex items-center justify-center gap-2 rounded-[var(--radius)] border border-line-strong bg-surface px-4 py-2.5 text-[0.95rem] font-semibold text-ink hover:border-accent hover:text-accent disabled:opacity-50",
-  quiet: "inline-flex items-center gap-1.5 rounded-[var(--radius)] px-2 py-1.5 text-[0.95rem] font-semibold text-accent hover:bg-accent-soft",
+    "inline-flex items-center justify-center gap-2 rounded-[9px] border border-line bg-surface px-4 py-2.5 text-[0.94rem] font-medium text-ink shadow-[var(--shadow)] transition-colors hover:border-line-strong hover:bg-soft disabled:opacity-50",
+  quiet: "inline-flex items-center gap-1.5 rounded-[8px] px-2 py-1.5 text-[0.94rem] font-medium text-accent hover:bg-accent-soft",
 };
 
 /** Barra de progreso fina. */
 export function Bar({ pct, color = "var(--accent)", label, className = "" }: { pct: number; color?: string; label?: string; className?: string }) {
   return (
     <div
-      className={`h-2 overflow-hidden rounded-[2px] bg-track ${className}`}
+      className={`h-1.5 overflow-hidden rounded-full bg-track ${className}`}
       role="progressbar"
       aria-valuenow={pct}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-label={label}
     >
-      <div className="h-full rounded-[2px] transition-[width] duration-500" style={{ width: `${pct}%`, background: color }} />
+      <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${pct}%`, background: color }} />
     </div>
   );
 }
@@ -127,7 +127,7 @@ export function Bar({ pct, color = "var(--accent)", label, className = "" }: { p
 /** Desplegable con estilo propio, para esconder detalles que no hacen falta a primera vista. */
 export function Disclosure({ summary, children, defaultOpen = false, className = "" }: { summary: React.ReactNode; children: React.ReactNode; defaultOpen?: boolean; className?: string }) {
   return (
-    <details open={defaultOpen} className={`group rounded-[var(--radius)] border border-line bg-surface ${className}`}>
+    <details open={defaultOpen} className={`group rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)] ${className}`}>
       <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
         <Icon name="chevron" className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-90" />
         <div className="min-w-0 flex-1">{summary}</div>
@@ -141,11 +141,11 @@ export function Disclosure({ summary, children, defaultOpen = false, className =
 export function Status({ kind, children }: { kind: "done" | "doing" | "todo" | "bad"; children: React.ReactNode }) {
   const cls =
     kind === "bad"
-      ? "border-bad/50 bg-bad-soft text-bad"
+      ? "border-transparent bg-bad-soft text-bad"
       : kind === "done"
-        ? "border-ok/50 bg-ok-soft text-ok"
+        ? "border-transparent bg-ok-soft text-ok"
         : kind === "doing"
-          ? "border-accent bg-surface text-ink"
-          : "border-line-strong bg-surface text-muted";
-  return <span className={`inline-flex items-center gap-1 rounded-[2px] border px-1.5 py-0.5 text-xs font-semibold ${cls}`}>{children}</span>;
+          ? "border-accent/40 bg-surface text-accent"
+          : "border-line bg-soft text-muted";
+  return <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium ${cls}`}>{children}</span>;
 }

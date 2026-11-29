@@ -51,9 +51,9 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
           </p>
         </header>
 
-        <section className="rounded-[var(--radius)] border border-line border-t-4 border-t-ink bg-surface px-5 py-4 sm:px-7">
-          <p className="text-sm font-semibold text-muted">En 30 segundos</p>
-          <p className="mt-1 text-lg leading-snug">{lesson.summary}</p>
+        <section className="rounded-[var(--radius-lg)] border border-line bg-surface px-5 py-5 shadow-[var(--shadow)] sm:px-7">
+          <p className="text-sm font-medium text-accent">En 30 segundos</p>
+          <p className="mt-1.5 text-[1.12rem] leading-snug tracking-[-0.01em]">{lesson.summary}</p>
           {lesson.terms.length > 0 && (
             <p className="mt-4 flex flex-wrap items-center gap-1.5 text-sm">
               <span className="mr-1 text-muted">Palabras clave:</span>
@@ -95,7 +95,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         <Section id="vocabulario" {...step("vocabulario")} title="Vocabulario" en="Vocabulary">
           <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
             {lesson.terms.map((t) => (
-              <div key={t.es} className="border-l-2 border-line pl-3">
+              <div key={t.es} className="rounded-[var(--radius)] bg-soft px-3.5 py-2.5">
                 <dt>
                   <span className="font-medium">{t.es}</span>
                   <span lang="en" className="ml-2 text-sm text-accent">
@@ -192,8 +192,8 @@ function Section({
 }) {
   return (
     <section id={id} className="overflow-hidden rounded-[var(--radius)] border border-line bg-surface">
-      <h2 className={`flex flex-wrap items-center gap-x-3 gap-y-1 px-5 pt-5 sm:px-7 ${sheet ? "border-b border-dashed border-line-strong pb-4" : ""}`}>
-        <span aria-hidden className="bubble h-8 w-8 font-mono text-[0.85rem] font-bold tabular-nums text-accent">
+      <h2 className={`flex flex-wrap items-center gap-x-3 gap-y-1 px-5 pt-6 sm:px-8 ${sheet ? "border-b border-dashed border-line-strong pb-4" : ""}`}>
+        <span aria-hidden className="bubble h-8 w-8 text-[0.85rem] font-semibold tabular-nums">
           {n + 1}
         </span>
         <span className="t-h2">{title}</span>

@@ -2,11 +2,13 @@
 
 Objetivo: que un principiante sepa siempre **dónde está** y **qué hacer a continuación**, sin verlo todo a la vez.
 
-Identidad (rediseño de noviembre de 2026, a petición de Victor): **el mundo visual de una planta de principios activos**.
-Papel de plano gris frío, hojas blancas como las de una hoja de producción, tinta de dibujo, el azul de las señales de
-obligación (ISO 7010) para las acciones y el **amarillo de seguridad solo para «tu siguiente paso»**, como una señal en
-planta. El motivo propio es la **burbuja de instrumento** de los P&ID: un círculo de trazo fino para iconos y pasos
-numerados. Sin verde (Victor lo rechazó): lo hecho va en azul petróleo y siempre con su icono.
+Identidad (segundo rediseño, 29/11/2026: Victor eligió la dirección «B · Plataforma» entre tres maquetas): **una
+plataforma de formación profesional, limpia y precisa**. Fondo gris muy claro, superficies blancas con borde fino,
+esquinas suaves y una sombra muy ligera, tinta casi negra y **un único acento azul cobalto** para las acciones, lo actual
+y lo hecho. El color lo ponen las **fotos de la planta** (portada de cada etapa y tarjeta de «tu siguiente paso»).
+Sin verde (Victor lo rechazó). El ámbar queda solo dentro de los simuladores (casilla o paso que toca, alarmas de
+prioridad media), como en planta. El rediseño anterior («mundo de planta»: papel de plano, barra lateral azul marino,
+bloque amarillo, burbujas P&ID) se descartó porque no le gustó.
 
 ## Arquitectura
 
@@ -22,47 +24,43 @@ Barra lateral fija (`src/components/shell/Sidebar.tsx`, configuración en `src/c
 
 | Uso | Clase Tailwind | Claro | Oscuro |
 |---|---|---|---|
-| Fondo de página (papel de plano) | `bg-bg` | `#eef1f4` | `#0d141b` |
-| Superficie (hojas, tarjetas) | `bg-surface` + `border border-line` | `#ffffff` | `#141e28` |
-| Relleno suave | `bg-soft` | `#e5eaef` | `#1b2733` |
-| Texto / secundario | `text-ink` / `text-muted` | `#15212d` / `#4f5d6b` | `#e6ecf2` / `#a6b3c0` |
-| Acción, enlaces, «actual» | `accent` (`bg-accent`, `text-accent`, `bg-accent-soft`) | `#1d4f91` | `#80b4ef` |
-| Tu siguiente paso (una por pantalla) | clase `.next-step` | `#f5b400` | `#f7c02e` |
-| Hecho | `ok`, `ok-soft` (azul petróleo, nunca verde) | `#1c6680` | `#6cc3dd` |
+| Fondo de página | `bg-bg` | `#f6f7f9` | `#0e1118` |
+| Superficie (tarjetas, barra lateral) | `bg-surface` + `border border-line` | `#ffffff` | `#161a23` |
+| Relleno suave (cabeceras de tabla, vocabulario) | `bg-soft` | `#f2f4f7` | `#1d222d` |
+| Texto / secundario | `text-ink` / `text-muted` | `#141a26` / `#586174` | `#e9ecf2` / `#a3abbb` |
+| Acción, enlaces, «actual», hecho | `accent` (`bg-accent`, `text-accent`, `bg-accent-soft`); `ok` es el mismo azul | `#2447c9` | `#8fa7ff` |
+| Solo simuladores: paso que toca, alarma media | `signal`, `signal-soft` | `#e0a100` | `#f2be35` |
 | Error | `bad`, `bad-soft` | `#b42318` | `#f48a82` |
-| Fondo de barras de progreso | `bg-track` | `#c3ccd5` | `#3d4e60` |
-| Radio | `rounded-[var(--radius)]` (6 px) en superficies y botones; 2 px en etiquetas | | |
-
-El amarillo no se usa en listas ni en la barra lateral: «actual» o «te toca» va en azul (`bubble-current`,
-`<Status kind="doing">`, barra `bg-accent`). Dentro de `.next-step` los colores se recalculan solos (el botón principal
-pasa a tinta sobre amarillo): es la única excepción al botón azul.
+| Fondo de barras de progreso | `bg-track` | `#e1e5ec` | `#2c3342` |
+| Radios | `--radius` 10 px (campos, tablas, elementos pequeños), `--radius-lg` 14 px (tarjetas), 9 px en botones, pastillas redondas | | |
+| Sombras | `--shadow` (tarjetas), `--shadow-lift` (tarjeta de «tu siguiente paso», tarjeta que se pulsa al pasar el ratón) | | |
 
 Los colores de bloque (`blockColor` en `src/content/blocks.ts`) solo se usan en marcas pequeñas, nunca como fondo.
 
 **Tipografía** (`src/lib/fonts.ts`, la usan las dos ediciones):
 
-- **Archivo** semiestrecha (`font-stretch: 87.5%`) para títulos y títulos de tarjeta: el aire de las placas de los equipos.
-- **Atkinson Hyperlegible Next** para el texto, a 17 px: diseñada para leerse bien, también con prisa o con poca vista.
-- **Atkinson Hyperlegible Mono** (`font-mono`, `.t-tag`) **solo** para códigos de equipo, lotes y valores de proceso
-  (R-204, FX-101, 78,5 °C).
-- Escala (razón 1,25): `.t-display` (portada), `.t-h1` (título de página), `.t-h2` (sección), `.t-h3`, `.t-card`
-  (títulos de tarjetas y de elementos de lista).
+- **Geist** para todo, títulos y texto, a 16 px. Títulos en seminegrita (600) con el espaciado algo cerrado.
+- **Geist Mono** (`font-mono`, `.t-tag`) **solo** para códigos de equipo, lotes y valores de proceso (R-204, FX-101, 78,5 °C).
+- Escala (razón 1,25): `.t-display`, `.t-h1` (título de página), `.t-h2` (sección), `.t-h3`, `.t-card` (títulos de
+  tarjetas y de elementos de lista). Cifras tabulares (`tabular-nums`) en datos y tablas.
 
 **Piezas propias** (en `globals.css`, capa `components`):
 
-- `.bubble` — burbuja de instrumento: `bubble h-8 w-8 text-accent` con un icono o un número. Estados: `bubble-current`
-  (anillo azul de 2 px) y `bubble-done` (relleno azul petróleo con check). Nunca cuadrados tintados ni discos grises.
-- `.tag` — etiqueta única, rectangular (palabras clave, «a fondo», tipo de examen).
-- `.next-step` — panel amarillo de «tu siguiente paso». Uno por pantalla, como mucho.
+- `.bubble` — icono en baldosa: cuadrado redondeado con fondo `accent-soft` e icono o número en azul. Estados:
+  `bubble-current` (anillo azul) y `bubble-done` (relleno azul con check).
+- `.tag` — pastilla gris suave (palabras clave, «a fondo», tipo de examen).
+- `.next-step` — tarjeta blanca elevada de «tu siguiente paso», con un filo azul a la izquierda y, en las portadas, una
+  foto. Una por pantalla, como mucho. Dentro, un chip azul (`bg-accent-soft text-accent`, redondo) dice qué es.
+- `.card-link` — tarjeta que se pulsa: al pasar el ratón se marca el borde y sube la sombra.
 
 ## Componentes comunes (src/components/ui/index.tsx)
 
-- `PageHeader` — **toda** página empieza con él (en pantallas anchas, la burbuja del icono cuelga en el margen izquierdo y el título queda alineado con el contenido; debajo, una línea fina como la cabecera de un documento): `crumbs` (migas, empezando en la zona: p. ej. `{href:"/certificaciones",label:"Certificaciones"}`),
+- `PageHeader` — **toda** página empieza con él (el icono en baldosa a la izquierda del título, desde pantallas pequeñas): `crumbs` (migas, empezando en la zona: p. ej. `{href:"/certificaciones",label:"Certificaciones"}`),
   `title`, `en` (subtítulo en inglés), `lead` (una o dos frases: qué se hace aquí), `icon`, `actions` (como mucho un botón primario).
 - `SectionTitle` — título de sección dentro de una página.
 - `Card` — superficie base.
 - `btn.primary` / `btn.secondary` / `btn.quiet` — clases de botón. Un solo `btn.primary` visible por pantalla.
-- `Bar` — barra de progreso fina, de esquinas casi rectas. `Status` — estado hecho / te toca / pendiente / error, con borde; el estado por defecto (sin empezar) no lleva etiqueta.
+- `Bar` — barra de progreso fina y redondeada. `Status` — pastilla de estado hecho / te toca / pendiente / error; el estado por defecto (sin empezar) no lleva etiqueta.
 - `Disclosure` — plegable para detalles secundarios (cómo funciona, requisitos, fuentes, listas largas).
 
 ## Reglas
