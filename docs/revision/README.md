@@ -15,6 +15,9 @@ anotado sin tocar.
 | [Niveles 18 a 21](2026-12-niveles-18-a-21.md) | 28 | 1 |
 | **Total** | **250** (+ 2 de la ruta repetidas en su nivel) | **13** |
 
+Material de repaso añadido a partir de las lecciones revisadas: [tarjetas y problemas nuevos](2026-12-repaso.md)
+(60 tarjetas y 10 tipos de problema, con la lección fuente de cada uno).
+
 ## Pendientes de verificar (sin cambios en las lecciones)
 
 Sin fuente oficial accesible desde la sesión o de pago:
