@@ -33,7 +33,8 @@ Tiene tres partes:
      todo en profundidad. Es la prioridad. La auditoría de noviembre de 2026 midió 27 horas de estudio frente a las
      610 del certificado QUIE0108 y las 2000 de un ciclo de FP: hay que ampliarla, empezando por reactores,
      centrífugas, filtros y secaderos.
-  2. **Edición de operador** (empezada el 23/11/2026 con el ok de Victor): una versión aparte con solo lo imprescindible
+  2. **Edición de operador** (empezada el 23/11/2026 con el ok de Victor; **retirada el 2/12/2026**: Victor presenta a la
+     empresa la edición completa, publicada en https://aula-quimica-industrial.netlify.app): una versión aparte con solo lo imprescindible
      para trabajar como operador de planta, pensada para presentarla a la empresa de Victor y, si les gusta, que la
      usen las nuevas incorporaciones. Vive en `operador/` (ver `docs/edicion-operador.md`): 12 etapas del proceso,
      las lecciones del temario con ajustes de texto, sin simuladores, SAP, certificaciones ni
@@ -87,7 +88,8 @@ npm run check:operador # edición de operador: índice, ajustes, textos, licenci
 # Edición de operador (carpeta operador/)
 npm run dev:operador   # http://localhost:3001
 npm run build:operador
-npm run export:operador  # web estática en operador/out (lo que se publica en Netlify)
+npm run export:operador  # web estática en operador/out (ya no se publica)
+npm run export:completa  # web estática de la edición completa en out/ (lo que se publica en Netlify)
 ```
 
 Antes de dar un cambio por terminado: `npm run lint`, `npx tsc --noEmit`, los `check:*` afectados y `npm run build`
@@ -184,8 +186,12 @@ Los planes son de noviembre de 2026; parte ya está construida. Compara siempre 
   comprobación en `src/sim/misiones.ts`; se marcan solas al terminar cada simulador). Decidir con
   Victor si el verde de las válvulas abiertas se queda como código de planta.
 - Edición de operador: hecha la primera versión (12 etapas, 54 lecciones básicas y 5 de ampliación, glosario, tarjetas,
-  fichas de seguridad y calculadoras). Se publica en Netlify como web estática
-  (`formacion-operadores`, ver `docs/edicion-operador.md`; Vercel quedó fuera de servicio el 25/11/2026). Victor descartó la lección «Un lote de principio a fin».
+  fichas de seguridad y calculadoras). Ya no se publica (ver `docs/edicion-operador.md`); su dirección antigua redirige
+  a la edición completa.
+- Edición completa publicada en Netlify como web estática (proyecto `aula-quimica-industrial`, `npm run export:completa`,
+  2/12/2026, ok de Victor), sin nube hasta que haya un proyecto de Supabase propio (el actual se comparte con otra app).
+  Antes de presentarla: «Victor» ya no sale en los ejemplos (el operador es Raúl); PhET se mantiene por decisión de Victor
+  aunque su licencia es no comercial. Revisión técnica de diciembre de 2026 en `docs/revision/`. Victor descartó la lección «Un lote de principio a fin».
 - Pendiente además: biotecnología (módulos FP 1390/1393) queda fuera del
   temario; vigilar cuándo se publiquen como definitivos los borradores 2025 del Anexo 11, Capítulo 4 y Anexo 22 de EU GMP
   (a 21/11/2026 siguen siendo borradores) y actualizar entonces `part-11-y-anexo-11`, `normas-integridad-a-fondo`,

@@ -72,19 +72,13 @@ npm run start:operador   # sirve la build en el puerto 3001
 npm run check:operador
 ```
 
-Se publica en **Netlify** como web estática, en el proyecto `formacion-operadores`
-(https://formacion-operadores.netlify.app). Hasta el 25/11/2026 estaba en Vercel (ok de Victor del 23/11/2026). Ese día
-Vercel dejó de estar disponible durante un mes y se pasó a Netlify.
+**Ya no se publica.** El 2/12/2026 Victor decidió presentar a la empresa la edición completa
+(https://aula-quimica-industrial.netlify.app) y retirar esta. La dirección antigua,
+https://formacion-operadores.netlify.app, redirige a la nueva; falta que Victor borre ese proyecto en el panel de Netlify.
+El código sigue en `operador/` (y `npm run export:operador` sigue funcionando) por si se quiere recuperar.
 
-- Todas las páginas de la edición se generan en el build y el progreso se guarda en el navegador, así que no hace falta
-  servidor. `npm run export:operador` (`EXPORTAR=1` en `operador/next.config.ts`) deja la web en `operador/out`, y
-  `scripts/operador-netlify.mjs` escribe allí `_headers` con las mismas cabeceras de seguridad (CSP) que usa Next.
-- `netlify.toml`, en la raíz, tiene la configuración por si se conecta el repositorio a Netlify: build `npm run export:operador`,
-  publicación `operador/out` y sin el adaptador de Next.js (`NETLIFY_NEXT_PLUGIN_SKIP`).
-- Mientras no esté conectado, se publica subiendo `operador/out` ya construido, junto a un `netlify.toml` con
-  `publish = "."` y sin build. Para hacerlo hace falta el ok de Victor.
-- `operador/package.json` solo existe para que el hosting reconozca la app de esa carpeta. Sus versiones de Next y React
-  tienen que ser las de la raíz (lo comprueba `check:operador`).
+Historia de la publicación: Vercel (23/11/2026, ok de Victor), Netlify desde el 25/11/2026 porque Vercel dejó de estar
+disponible, retirada el 2/12/2026.
 
 ## Pendiente
 
