@@ -19,10 +19,10 @@ export function ValveGlyph({ open, size = 28, vertical = false }: { open: boolea
 }
 
 /** Mandos de las válvulas de una etapa: el operador las abre y cierra a mano. */
-export function ValveBank({ s, act, active, sec }: { s: Sim; act: Act; active: boolean; sec: SectionId }) {
+export function ValveBank({ s, act, active, sec, hint = true }: { s: Sim; act: Act; active: boolean; sec: SectionId; hint?: boolean }) {
   const ids = E.valvesOf(sec);
   if (!ids.length) return null;
-  const target = active ? currentTask(s).valve : undefined;
+  const target = active && hint ? currentTask(s).valve : undefined;
   return (
     <section className="rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)] p-4 sm:p-5">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
@@ -32,7 +32,7 @@ export function ValveBank({ s, act, active, sec }: { s: Sim; act: Act; active: b
             valves
           </span>
         </h3>
-        <span className="text-xs text-muted">Verde abierta · rojo cerrada</span>
+        <span className="text-xs text-muted">Abierta: símbolo hueco · cerrada: símbolo relleno</span>
       </div>
       <ul className="grid gap-2 sm:grid-cols-2">
         {ids.map((v) => (
@@ -47,7 +47,7 @@ export function ValveBank({ s, act, active, sec }: { s: Sim; act: Act; active: b
 /** Fila de válvula manual: símbolo, código, estado y botón. `target` la marca como tu siguiente paso. */
 export function ValveRow({ v, name, open, disabled, target = false, onToggle }: { v: string; name: string; open: boolean; disabled: boolean; target?: boolean; onToggle: () => void }) {
   return (
-    <li className={`flex items-center gap-3 rounded-[var(--radius)] border px-3 py-2.5 ${target ? "border-signal bg-signal-soft" : "border-line"}`}>
+    <li data-valve={v} className={`flex items-center gap-3 rounded-[var(--radius)] border px-3 py-2.5 ${target ? "border-signal bg-signal-soft" : "border-line"}`}>
       <ValveGlyph open={open} />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-x-2">

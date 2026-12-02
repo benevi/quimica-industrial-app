@@ -19,20 +19,74 @@ export const N_VALVES: Record<NValve, string> = {
 };
 export const N_VALVE_IDS = Object.keys(N_VALVES) as NValve[];
 
+/** Lecciones del aula que explican cada parte del Nutsche (slug comprobado en check-sim). */
+export const N_LESSONS = {
+  filtros: { slug: "filtros", title: "Filtros: Nutsche y filtro-secador" },
+  filtrosFondo: { slug: "filtros-a-fondo", title: "Filtros a fondo: el filtro Nutsche y el filtro-secador agitado" },
+  secado: { slug: "secado-a-fondo", title: "El secado a fondo: la curva de secado y cuándo está seco" },
+  inertizacion: { slug: "carga-e-inertizacion", title: "Carga de materiales e inertización" },
+  atex: { slug: "atex-a-fondo", title: "Atmósferas explosivas a fondo" },
+  turno: { slug: "turno-y-factor-humano-a-fondo", title: "El turno y el factor humano a fondo: relevo y comunicación" },
+  hoja: { slug: "hoja-de-produccion-a-fondo", title: "La hoja de producción a fondo" },
+  desviaciones: { slug: "desviaciones", title: "Desviaciones e investigaciones" },
+} as const;
+export type NLesson = (typeof N_LESSONS)[keyof typeof N_LESSONS];
+
 export type NStepId = "carga" | "filtrado" | "lavado1" | "lavado2" | "soplado" | "secado" | "descarga";
 
 /** Pasos de la hoja del FD-401, con lo que pide cada uno. */
-export const N_STEPS: { id: NStepId; title: string; spec: string }[] = [
-  { id: "carga", title: "1. Cargar la suspensión del R-201", spec: "Antes de nada: equipo inertizado (O₂ ≤ 2 %) y toma de tierra conectada, porque la suspensión va en etanol, que es inflamable. Después, 800 L. Agitador arriba. Abrir XV-401; cerrarla al terminar." },
-  { id: "filtrado", title: "2. Filtrar con N₂", spec: "XV-402 y XV-403 abiertas. Presión 0,5–1,5 barg. Parar cuando el líquido llegue a la torta: no dejar que se seque." },
-  { id: "lavado1", title: "3. Primer lavado", spec: "100 L de etanol frío (≤ 5 °C) por la XV-404 y filtrar." },
-  { id: "lavado2", title: "4. Segundo lavado", spec: "Otros 100 L y filtrar. La torta no debe agrietarse entre lavados." },
-  { id: "soplado", title: "5. Soplar la torta con N₂", spec: "Dos soplados de 10 min para escurrir el etanol." },
-  { id: "secado", title: "6. Secar a vacío", spec: "Cerrar N₂ y filtrado. Abrir vacío XV-405. Camisa 45–50 °C. Las 2 primeras horas sin agitar; agitar a ratos cuando la torta ya no esté pastosa (LOD < 12 %). LOD final ≤ 0,5 %." },
-  { id: "descarga", title: "7. Romper vacío y descargar", spec: "Cerrar XV-405, romper vacío con N₂ a 0 barg, agitador abajo girando, abrir XV-406." },
+export const N_STEPS: { id: NStepId; title: string; spec: string; why: string; lesson: NLesson }[] = [
+  {
+    id: "carga", title: "1. Cargar la suspensión del R-201",
+    spec: "Antes de nada: equipo inertizado (O₂ ≤ 2 %) y toma de tierra conectada, porque la suspensión va en etanol, que es inflamable. Después, 800 L. Agitador arriba. Abrir XV-401; cerrarla al terminar.",
+    why: "La suspensión (*slurry*) es líquido con los cristales de producto flotando. El etanol desprende vapores que arden: con poco oxígeno dentro y el equipo a tierra (para que no salte una chispa de electricidad estática) no puede empezar un fuego. El agitador va arriba para que la suspensión no lo bloquee al caer.",
+    lesson: N_LESSONS.inertizacion,
+  },
+  {
+    id: "filtrado", title: "2. Filtrar con N₂",
+    spec: "XV-402 y XV-403 abiertas. Presión 0,5–1,5 barg. Parar cuando el líquido llegue a la torta: no dejar que se seque.",
+    why: "El nitrógeno empuja el líquido a través de la tela del fondo; los cristales se quedan encima y forman la torta (*cake*). El líquido que sale son las aguas madres (*mother liquor*). Si sigues soplando cuando ya no queda líquido encima, la torta se seca por arriba y se agrieta.",
+    lesson: N_LESSONS.filtros,
+  },
+  {
+    id: "lavado1", title: "3. Primer lavado",
+    spec: "100 L de etanol frío (≤ 5 °C) por la XV-404 y filtrar.",
+    why: "La torta sigue mojada de aguas madres, que llevan las impurezas. El etanol limpio las desplaza al atravesar la torta (lavado por desplazamiento, *displacement wash*). Va frío para disolver lo menos posible del producto.",
+    lesson: N_LESSONS.filtrosFondo,
+  },
+  {
+    id: "lavado2", title: "4. Segundo lavado",
+    spec: "Otros 100 L y filtrar. La torta no debe agrietarse entre lavados.",
+    why: "Dos lavados pequeños limpian más que uno grande. Entre uno y otro no se sopla: si la torta pierde líquido se encoge, se agrieta y el lavado se escapa por las grietas sin limpiar el resto.",
+    lesson: N_LESSONS.filtrosFondo,
+  },
+  {
+    id: "soplado", title: "5. Soplar la torta con N₂",
+    spec: "Dos soplados de 10 min para escurrir el etanol.",
+    why: "Ahora sí se sopla: el nitrógeno arrastra el etanol que queda entre los cristales. Cuanto más líquido salga por la tela, menos habrá que evaporar en el secado, que es más lento.",
+    lesson: N_LESSONS.filtrosFondo,
+  },
+  {
+    id: "secado", title: "6. Secar a vacío",
+    spec: "Cerrar N₂ y filtrado. Abrir vacío XV-405. Camisa 45–50 °C. Las 2 primeras horas sin agitar; agitar a ratos cuando la torta ya no esté pastosa (LOD < 12 %). LOD final ≤ 0,5 %.",
+    why: "Con vacío el etanol hierve a menos temperatura, así que se evapora sin calentar mucho el producto, que se degrada con calor. El LOD (pérdida por secado, *loss on drying*) es el % de peso que pierde una muestra al secarla del todo: dice cuánto líquido queda. Si agitas la torta pastosa se forman bolas que no secan por dentro.",
+    lesson: N_LESSONS.secado,
+  },
+  {
+    id: "descarga", title: "7. Romper vacío y descargar",
+    spec: "Cerrar XV-405, romper vacío con N₂ a 0 barg, agitador abajo girando, abrir XV-406. Al terminar, cerrar todas las válvulas.",
+    why: "Si abres la descarga a vacío entra aire de golpe y arrastra polvo; si la abres con presión, el polvo sale a chorro. Por eso primero se deja el equipo a presión atmosférica (0 barg) con nitrógeno. El agitador girando empuja el producto hacia la boca de descarga.",
+    lesson: N_LESSONS.filtrosFondo,
+  },
 ];
 
-export type NFinding = { sev: "crítico" | "mayor" | "menor"; text: string };
+export type NFinding = {
+  sev: "crítico" | "mayor" | "menor";
+  text: string;
+  /** Qué se hace bien la próxima vez. */
+  fix?: string;
+  lesson?: NLesson;
+};
 
 export type NState = {
   version: 1;
@@ -71,6 +125,8 @@ export type NState = {
   closed: boolean;
 };
 
+const CRACK_TEXT = (w: number) => `Torta agrietada antes de terminar los lavados (${w} de 2 hechos): el lavado pasa por las grietas y no limpia las impurezas.`;
+
 const SLURRY_L = 800;
 const CAKE_L = 200; // ~120 kg de sólido
 const SOLID_KG = 120;
@@ -89,8 +145,8 @@ export const fmt = (x: number, d = 1) => x.toFixed(d).replace(".", ",");
 function log(s: NState, text: string, who = "OP") {
   s.log.push({ t: s.clock, who, text });
 }
-function find(s: NState, sev: NFinding["sev"], text: string) {
-  if (!s.findings.some((f) => f.text === text)) s.findings.push({ sev, text });
+function find(s: NState, sev: NFinding["sev"], text: string, fix?: string, lesson?: NLesson) {
+  if (!s.findings.some((f) => f.text === text)) s.findings.push({ sev, text, ...(fix ? { fix } : {}), ...(lesson ? { lesson } : {}) });
 }
 function note(s: NState, text: string, who = "Sistema de control") {
   log(s, text, who);
@@ -132,7 +188,8 @@ function settle(s: NState) {
   const vac = s.valves["XV-405"];
   if (n2 && vac) {
     s.p = -0.4;
-    find(s, "mayor", "Nitrógeno (XV-402) y vacío (XV-405) abiertos a la vez: el N₂ se va a la bomba de vacío y no se controla la presión.");
+    find(s, "mayor", "Nitrógeno (XV-402) y vacío (XV-405) abiertos a la vez: el N₂ se va a la bomba de vacío y no se controla la presión.",
+      "Antes de abrir el vacío, cierra el nitrógeno; antes de meter nitrógeno, cierra el vacío. Una sola cosa a la vez.", N_LESSONS.filtrosFondo);
   } else if (vac) s.p = -0.96;
   else if (n2) s.p = s.sp;
 }
@@ -144,7 +201,8 @@ function passTime(s: NState, min: number) {
   if (s.valves["XV-402"] && s.valves["XV-403"] && s.p > 0.2 && s.cakeL > 0 && s.liquidL <= 0 && s.washes < 2 && !s.cracked) {
     s.cracked = true;
     note(s, "La torta se ha quedado sin líquido con el N₂ soplando: se ha secado por arriba y se ha agrietado. Los lavados se irán por las grietas.");
-    find(s, "mayor", `Torta agrietada antes de terminar los lavados (${s.washes} de 2 hechos): el lavado pasa por las grietas y no limpia las impurezas.`);
+    find(s, "mayor", CRACK_TEXT(s.washes),
+      "Cuando el líquido llega a la torta (LI-401 a 0 L), cierra el N₂ (XV-402) y añade el lavado. Si ya está agrietada, bájale el agitador y gíralo para alisarla antes de lavar.", N_LESSONS.filtrosFondo);
   }
 }
 
@@ -169,7 +227,11 @@ export function newNutsche(mode: NState["mode"] = "normal"): NState {
   s.valves["XV-404"] = false;
   for (let i = 0; i < 20 && s.liquidL > 0; i++) filterStep(s, who);
   // …y se fue con el N₂ abierto. La nota dice otra cosa.
-  s.clock = Math.max(s.clock, 8 * 60);
+  // El turno de mañana hizo antes otras tareas: se desplaza lo hecho para que su última operación sea a las 13:50.
+  const shift = 8 * 60 - 10 - s.clock;
+  s.log.forEach((l) => (l.t += shift));
+  s.history.forEach((h) => (h.t += shift));
+  s.clock = 8 * 60;
   log(s, "Entrega el turno. Nota de relevo en el libro.", who);
   s.handover = { answers: null };
   s.history = s.history.slice(-6);
@@ -227,8 +289,8 @@ export function toggleValve(s: NState, v: NValve) {
   if (v === "XV-406" && s.valves[v] && (s.p < -0.1 || s.p > 0.2)) {
     s.valves[v] = false;
     note(s, s.p < 0
-      ? "La descarga no se abre con el equipo a vacío: entraría aire de golpe y el polvo iría hacia la bomba. Cierra la XV-405 y rompe el vacío con N₂ a 0 barg."
-      : `Con ${fmt(s.p)} barg dentro, al abrir la descarga el polvo sale a chorro. Deja la presión a 0 barg antes de abrir.`, "Supervisor");
+      ? "La descarga no se abre con el equipo a vacío: entraría aire de golpe y el polvo iría hacia la bomba. Cierra la XV-405, pon el regulador PCV-402 a 0 barg y abre la XV-402: el N₂ rompe el vacío hasta 0 barg."
+      : `Con ${fmt(s.p)} barg dentro, al abrir la descarga el polvo sale a chorro. Pon el regulador PCV-402 a 0 barg para dejar el equipo a presión atmosférica antes de abrir.`, "Supervisor");
   }
   settle(s);
 }
@@ -237,7 +299,8 @@ export function setSp(s: NState, sp: number) {
   s.sp = sp;
   log(s, `Ajusta el regulador de N₂ PCV-402 a ${fmt(sp)} barg`);
   if (sp > 1.5 && !s.discharged) {
-    find(s, "mayor", `Presión de N₂ de ${fmt(sp)} barg: la hoja permite 0,5–1,5 barg. Con más presión la torta se compacta y luego cuesta más lavarla y secarla.`);
+    find(s, "mayor", `Presión de N₂ de ${fmt(sp)} barg: la hoja permite 0,5–1,5 barg. Con más presión la torta se compacta y luego cuesta más lavarla y secarla.`,
+      "Deja el regulador PCV-402 dentro del rango de la hoja. Ir más rápido no compensa: la torta compactada filtra y seca peor.", N_LESSONS.filtros);
   }
   settle(s);
 }
@@ -282,7 +345,9 @@ export function filterStep(s: NState, who = "OP") {
     return;
   }
   if (!s.valves["XV-402"] || s.p <= 0.2) {
-    note(s, "Sin presión de N₂ el filtrado casi no avanza. Abre la XV-402 con el regulador a 0,5–1,5 barg.");
+    note(s, s.valves["XV-402"]
+      ? "Sin presión de N₂ el filtrado casi no avanza: el regulador PCV-402 está a 0 barg. Ponlo entre 0,5 y 1,5 barg."
+      : "Sin presión de N₂ el filtrado casi no avanza. Abre la XV-402 (con el regulador PCV-402 entre 0,5 y 1,5 barg).");
     return;
   }
   if (s.sp > 1.5) s.compacted = true;
@@ -315,6 +380,8 @@ export function wash(s: NState, who = "OP") {
     return;
   }
   if (s.cakeL <= 0 || s.washes >= 2) return;
+  // Se puede, pero el lavado entra con el N₂ empujando: se avisa (después de anotarlo) para que se haga en orden.
+  const conN2 = s.valves["XV-402"];
   if (s.liquidL > 20) {
     note(s, "Todavía hay aguas madres por encima de la torta. Filtra hasta que el líquido llegue a la torta y entonces lava.", "Supervisor");
     return;
@@ -325,6 +392,7 @@ export function wash(s: NState, who = "OP") {
   s.imp *= s.cracked ? 0.9 : 0.35;
   passTime(s, 10);
   log(s, `Lavado ${s.washes}: añade 100 L de etanol frío`, who);
+  if (conN2 && who === "OP") note(s, "Has lavado con el N₂ abierto: el etanol entra y el gas lo empuja a la vez, sin tiempo para empapar la torta. Lo normal es cerrar la XV-402, añadir el lavado y volver a abrirla para filtrar.", "Supervisor");
   point(s);
 }
 
@@ -335,29 +403,49 @@ export function setTj(s: NState, t: number) {
 
 export function setAgit(s: NState, down: boolean, on: boolean) {
   if (on && !down) {
-    note(s, "El agitador solo gira abajo, dentro de la torta.", "Supervisor");
+    note(s, "El agitador solo gira abajo, dentro de la torta. Pulsa «Bajar» primero.", "Supervisor");
     return;
   }
   s.agitDown = down;
   s.agitOn = on;
   log(s, `Agitador ${down ? "abajo" : "arriba"}${on ? ", girando a 5 rpm a ratos" : ", parado"}`);
+  if (on && s.cracked && s.washes < 2 && !s.discharged) {
+    // Alisado (lección filtros-a-fondo): el agitador se apoya en la torta y gira para cerrar las grietas antes de lavar.
+    s.cracked = false;
+    passTime(s, 10);
+    note(s, "Alisado: el agitador se apoya en la torta y cierra las grietas. Ya se puede seguir lavando. Súbelo o páralo antes de filtrar.");
+    const i = s.findings.findIndex((f) => f.text === CRACK_TEXT(s.washes));
+    if (i >= 0) {
+      s.findings[i] = {
+        sev: "menor",
+        text: `Torta agrietada antes de terminar los lavados (${s.washes} de 2 hechos); se alisó con el agitador antes de seguir lavando.`,
+        fix: "Bien resuelto: se alisa y se anota en la hoja (cuántas veces y por qué). Para que no vuelva a pasar, cierra el N₂ cuando el líquido llega a la torta.",
+        lesson: N_LESSONS.filtrosFondo,
+      };
+    }
+    point(s);
+  }
   if (on && s.blows > 0 && s.lod > 12 && !s.discharged && !s.lumps) {
     s.lumps = true;
     note(s, "SI-401: el par del agitador se dispara. La torta todavía está pastosa y se están formando bolas que luego no secan por dentro.");
-    find(s, "menor", "Se agitó la torta cuando aún estaba pastosa (LOD > 12 %): se forman bolas y el secado se alarga.");
+    find(s, "menor", "Se agitó la torta cuando aún estaba pastosa (LOD > 12 %): se forman bolas y el secado se alarga.",
+      "Toma una muestra de LOD antes de agitar. Hasta que baje del 12 %, el agitador abajo pero parado.", N_LESSONS.secado);
   }
 }
 
 export function dryHour(s: NState) {
   if (s.blows < 2) {
-    note(s, "Antes de secar hay que terminar los lavados y soplar la torta dos veces.", "Supervisor");
+    note(s, `Antes de secar hay que terminar los lavados (${s.washes} de 2) y soplar la torta dos veces (${s.blows} de 2). Mira en la hoja el paso que te toca.`, "Supervisor");
     return;
   }
   if (!s.valves["XV-405"]) {
-    note(s, "PI-401 sin vacío: abre la XV-405. Sin vacío el etanol apenas se evapora.");
+    note(s, s.valves["XV-402"]
+      ? "PI-401 sin vacío. Cierra primero el N₂ (XV-402) y el filtrado (XV-403), y después abre el vacío (XV-405). Sin vacío el etanol apenas se evapora."
+      : "PI-401 sin vacío: abre la XV-405. Sin vacío el etanol apenas se evapora.");
     return;
   }
-  if (s.valves["XV-403"]) find(s, "menor", "Se secó con la salida de filtrado XV-403 abierta: el vacío tira también del tanque de aguas madres.");
+  if (s.valves["XV-403"]) find(s, "menor", "Se secó con la salida de filtrado XV-403 abierta: el vacío tira también del tanque de aguas madres.",
+    "Al pasar a secado, cierra el N₂ (XV-402) y el filtrado (XV-403) y luego abre el vacío (XV-405).", N_LESSONS.filtrosFondo);
   s.hours += 1;
   let k = 0.6 * Math.pow(2, (s.Tj - 50) / 15);
   if (!s.agitOn) k *= 0.6;
@@ -366,7 +454,8 @@ export function dryHour(s: NState) {
   s.lod = r2(s.lod * Math.exp(-k));
   if (s.Tj > 50) {
     s.imp += 0.008 * (s.Tj - 50);
-    find(s, s.Tj >= 60 ? "crítico" : "mayor", `Secado con la camisa a ${s.Tj} °C (la hoja permite 45–50 °C): el FX-202 se degrada con calor.`);
+    find(s, s.Tj >= 60 ? "crítico" : "mayor", `Secado con la camisa a ${s.Tj} °C (la hoja permite 45–50 °C): el FX-202 se degrada con calor.`,
+      "Fija la camisa entre 45 y 50 °C. Con vacío el etanol se evapora igual; subir la temperatura acorta poco y estropea el producto.", N_LESSONS.secado);
   }
   passTime(s, 60);
   log(s, "Seca 1 hora a vacío");
@@ -398,8 +487,10 @@ export function discharge(s: NState) {
     return;
   }
   const last = s.samples[s.samples.length - 1];
-  if (!last) find(s, "crítico", "Se descargó sin muestra de LOD: no hay prueba de que el producto estuviera seco.");
-  else if (last.value > 0.5) find(s, "crítico", `Se descargó con LOD ${fmt(last.value, 2)} % (límite 0,5 %): producto húmedo.`);
+  if (!last) find(s, "crítico", "Se descargó sin muestra de LOD: no hay prueba de que el producto estuviera seco.",
+    "Antes de descargar, toma una muestra de LOD y comprueba que da 0,5 % o menos. Sin resultado no se da el secado por terminado.", N_LESSONS.secado);
+  else if (last.value > 0.5) find(s, "crítico", `Se descargó con LOD ${fmt(last.value, 2)} % (límite 0,5 %): producto húmedo.`,
+    "Si el LOD no cumple, se sigue secando y se repite la muestra. Nunca se descarga con un resultado fuera de especificación.", N_LESSONS.secado);
   s.discharged = true;
   s.productKg = r1(SOLID_KG * 0.985 * (1 + s.lod / 100));
   passTime(s, 40);
@@ -409,8 +500,10 @@ export function discharge(s: NState) {
 
 export function closeBatch(s: NState) {
   const open = N_VALVE_IDS.filter((v) => s.valves[v]);
-  if (open.length) find(s, "menor", `Válvulas abiertas al cerrar el lote: ${open.join(", ")}.`);
-  if (s.mode === "relevo" && !s.supervisorTold) find(s, "mayor", "La nota de relevo no cuadraba con el registro y no se avisó al supervisor.");
+  if (open.length) find(s, "menor", `Válvulas abiertas al cerrar el lote: ${open.join(", ")}.`,
+    "Al terminar una operación se cierran las válvulas que se abrieron. Una válvula olvidada puede mezclar líneas en el siguiente lote.", N_LESSONS.hoja);
+  if (s.mode === "relevo" && !s.supervisorTold) find(s, "mayor", "La nota de relevo no cuadraba con el registro y no se avisó al supervisor.",
+    "Si la nota del turno anterior no cuadra con el registro o con el panel, se avisa al supervisor en el momento, aunque lo hayas arreglado tú.", N_LESSONS.turno);
   s.closed = true;
   log(s, "Cierra el registro del FD-401 y lo envía a QA");
 }
@@ -446,4 +539,156 @@ export function migrateN(s: NState): NState {
   // partidas guardadas antes de existir este paso: si ya había empezado la carga, se da por hecho
   s.inerted ??= s.r201L < SLURRY_L;
   return s;
+}
+
+// ---------- Pistas: qué hacer ahora y por qué ----------
+
+export type NHintAct =
+  | { kind: "handover" | "inert" | "transfer" | "filter" | "wash" | "dry" | "lod" | "discharge" | "close" | "tell" }
+  | { kind: "valve"; v: NValve }
+  | { kind: "sp"; v: number }
+  | { kind: "tj"; v: number }
+  | { kind: "agit"; down: boolean; on: boolean };
+
+export type NHint = { text: string; why: string; act: NHintAct };
+
+/** Mensaje modelo para el supervisor cuando el relevo no cuadra (lo usa la pista y la prueba automática). */
+export const RELEVO_AVISO =
+  "La nota de relevo dice 2 lavados y N₂ cerrado, pero el FQ-404 marca 100 L (1 lavado) y la XV-402 estaba abierta. He cerrado el N₂ y hago el 2.º lavado.";
+
+const lastSample = (s: NState) => s.samples[s.samples.length - 1];
+const valveHint = (s: NState, v: NValve, open: boolean, why: string): NHint | null =>
+  s.valves[v] === open ? null : { text: `${open ? "Abre" : "Cierra"} la ${v}: ${N_VALVES[v][0].toLowerCase() + N_VALVES[v].slice(1)}.`, why, act: { kind: "valve", v } };
+
+/**
+ * Siguiente acción según la hoja, explicada para alguien que empieza. No hace nada por sí sola: la UI la enseña
+ * y check-sim comprueba que, siguiéndolas, el lote sale sin observaciones.
+ */
+export function nextHint(s: NState): NHint | null {
+  if (s.closed) return null;
+  const first = (...hs: (NHint | null)[]) => hs.find((h) => h) ?? null;
+  if (s.handover && !s.handover.answers)
+    return { text: "Compara la nota con el registro de eventos y con el panel, y responde a las tres preguntas del relevo.", why: "Hasta que no sabes en qué estado está de verdad el equipo, no tocas nada: la nota la escribió otra persona y puede estar mal.", act: { kind: "handover" } };
+
+  if (s.r201L > 0) {
+    if (!s.inerted) return { text: "Pulsa «Inertizar y comprobar tierra» en Mandos.", why: "El etanol de la suspensión desprende vapores inflamables. Se cambia el aire del equipo por nitrógeno hasta que el oxígeno baja del 2 % y se conecta la pinza de tierra para que no salte una chispa de electricidad estática.", act: { kind: "inert" } };
+    if (s.agitDown) return { text: "Sube el agitador (Mandos, «Subir»).", why: "Si la suspensión cae sobre la pala, la bloquea y la puede doblar.", act: { kind: "agit", down: false, on: false } };
+    return first(
+      valveHint(s, "XV-401", true, "Es la línea que trae la suspensión desde el fondo del R-201."),
+      { text: `Pulsa «Transferir 200 L». Quedan ${s.r201L} L en el R-201.`, why: "Cada pulsación pasa 200 L de suspensión. Mira cómo sube el nivel dentro del FD-401 en el dibujo.", act: { kind: "transfer" } },
+    );
+  }
+  const close401 = valveHint(s, "XV-401", false, "La carga ha terminado: una válvula de proceso que no se usa se cierra.");
+  if (close401) return close401;
+
+  if (s.handover && s.valves["XV-402"] && s.liquidL <= 0 && s.washes < 2)
+    return { text: "Cierra la XV-402 (nitrógeno) antes de nada.", why: "Primero, el equipo en estado seguro: con la torta sin líquido encima, el N₂ la seca por arriba y la agrieta antes del segundo lavado.", act: { kind: "valve", v: "XV-402" } };
+  if (s.mode === "relevo" && !s.supervisorTold)
+    return { text: "Escribe al supervisor qué no cuadra y pulsa «Avisar al supervisor» (abajo en Mandos).", why: "Una nota de relevo que no cuadra con el registro es una incidencia: se comunica en el momento aunque ya lo hayas arreglado. Di qué dice la nota, qué ves tú y qué has hecho.", act: { kind: "tell" } };
+
+  const spOk = s.sp >= 0.5 && s.sp <= 1.5;
+  const spHint: NHint | null = spOk ? null : { text: "Pon el regulador PCV-402 a 1,0 barg.", why: "La hoja pide filtrar entre 0,5 y 1,5 barg: con menos casi no avanza y con más la torta se compacta.", act: { kind: "sp", v: 1 } };
+
+  if (s.washes < 2 || s.liquidL > 0) {
+    if (s.liquidL > 0) {
+      return first(
+        valveHint(s, "XV-404", false, "El lavado ya está dentro: la línea de etanol se cierra."),
+        spHint,
+        valveHint(s, "XV-403", true, "Por la XV-403 sale el líquido filtrado hacia el tanque de aguas madres."),
+        valveHint(s, "XV-402", true, "El nitrógeno da la presión que empuja el líquido a través de la torta y la tela."),
+        { text: `Pulsa «Filtrar 10 min» hasta que el LI-401 marque 0 L (ahora ${Math.round(s.liquidL)} L).`, why: "Vigila el nivel de líquido: en cuanto llega a la superficie de la torta hay que parar el N₂, o la torta se seca y se agrieta.", act: { kind: "filter" } },
+      );
+    }
+    if (s.cracked)
+      return first(
+        valveHint(s, "XV-402", false, "No se sigue soplando una torta agrietada."),
+        !s.agitDown ? { text: "Baja el agitador hasta la torta.", why: "Vas a alisarla: la pala se apoya en la torta y, al girar, cierra las grietas.", act: { kind: "agit", down: true, on: false } } : null,
+        { text: "Pulsa «Girar a ratos» para alisar la torta.", why: "Si lavas una torta agrietada, el etanol se va por las grietas y no limpia. El alisado la deja plana y sin grietas.", act: { kind: "agit", down: true, on: true } },
+      );
+    return first(
+      valveHint(s, "XV-402", false, "El líquido ha llegado a la torta: se para el N₂ para que no la seque ni la agriete mientras añades el lavado."),
+      s.agitDown ? { text: "Sube el agitador.", why: "Durante el lavado y el filtrado el agitador va arriba, fuera de la torta.", act: { kind: "agit", down: false, on: false } } : null,
+      valveHint(s, "XV-404", true, "Por la XV-404 entra el etanol frío de lavado."),
+      { text: `Pulsa «Añadir 100 L de etanol frío» (lavado ${s.washes + 1} de 2).`, why: "El etanol limpio desplaza las aguas madres, que llevan las impurezas. Después cerrarás la XV-404 y filtrarás otra vez.", act: { kind: "wash" } },
+    );
+  }
+
+  if (s.blows < 2)
+    return first(
+      spHint,
+      valveHint(s, "XV-403", true, "El etanol que escurre sale por la línea de filtrado."),
+      valveHint(s, "XV-402", true, "El soplado es nitrógeno pasando a través de la torta."),
+      { text: `Pulsa «Soplar N₂ 10 min» (soplado ${s.blows + 1} de 2).`, why: "Ya están hechos los dos lavados: ahora sí interesa sacar con gas todo el etanol posible, porque escurrirlo es mucho más rápido que evaporarlo.", act: { kind: "filter" } },
+    );
+
+  if (!s.discharged) {
+    const last = lastSample(s);
+    const fresh = last && last.time >= s.clock - 20;
+    const seco = fresh && last.value <= 0.5;
+    if (!seco) {
+      const pre = first(
+        valveHint(s, "XV-402", false, "Para secar a vacío hay que cerrar antes el nitrógeno: si no, el N₂ se va directo a la bomba de vacío."),
+        valveHint(s, "XV-403", false, "Con la salida de filtrado abierta, el vacío tiraría también del tanque de aguas madres."),
+        valveHint(s, "XV-405", true, "El vacío baja la presión y el etanol hierve a menos temperatura: seca sin calentar mucho el producto."),
+        s.Tj < 45 || s.Tj > 50 ? { text: "Pon la camisa TI-401 a 50 °C.", why: "La hoja pide 45–50 °C. El calor de la camisa es el que evapora el etanol; por encima de 50 °C el FX-202 se degrada.", act: { kind: "tj", v: 50 } } : null,
+        !s.agitDown ? { text: "Baja el agitador hasta la torta, sin girar.", why: "Abajo está listo para cuando toque agitar. Las dos primeras horas no se gira: la torta todavía está pastosa.", act: { kind: "agit", down: true, on: false } } : null,
+      );
+      if (pre) return pre;
+      if (s.hours < 2) return { text: `Pulsa «Secar 1 hora» (${s.hours} de 2 horas sin agitar).`, why: "Mira la gráfica: el producto (TI-402) se queda frío mientras se evapora el etanol, porque evaporar le quita calor. Cuando ya no queda líquido, sube hacia la camisa.", act: { kind: "dry" } };
+      if (!fresh) return { text: "Pulsa «Muestra de LOD».", why: "El LOD dice cuánto líquido queda. Lo necesitas para decidir si ya se puede agitar (por debajo del 12 %) y si ya está seco (0,5 % o menos).", act: { kind: "lod" } };
+      if (last.value < 12 && !s.agitOn) return { text: "Pulsa «Girar a ratos».", why: `El LOD es ${fmt(last.value, 2)} %: la torta ya no está pastosa. Removerla deja salir el etanol de dentro y reparte el calor.`, act: { kind: "agit", down: true, on: true } };
+      return { text: `El LOD es ${fmt(last.value, 2)} % y el límite es 0,5 %: pulsa «Secar 1 hora» y luego vuelve a tomar muestra.`, why: "Se sigue secando hasta que la muestra cumple. Nunca se descarga producto húmedo.", act: { kind: "dry" } };
+    }
+    return first(
+      valveHint(s, "XV-405", false, "El LOD cumple: el secado ha terminado y se cierra el vacío."),
+      s.sp !== 0 ? { text: "Pon el regulador PCV-402 a 0,0 barg.", why: "Vas a romper el vacío con nitrógeno, y quieres que se quede a presión atmosférica (0 barg), ni a vacío ni con presión.", act: { kind: "sp", v: 0 } } : null,
+      valveHint(s, "XV-402", true, "Entra nitrógeno hasta 0 barg: el equipo deja de estar a vacío sin que entre aire."),
+      !s.agitDown || !s.agitOn ? { text: "Agitador abajo y girando («Bajar» y «Girar a ratos»).", why: "La pala empuja el polvo seco hacia la boca de descarga.", act: { kind: "agit", down: true, on: true } } : null,
+      valveHint(s, "XV-406", true, "Es la válvula de descarga lateral, por donde sale el producto al bidón."),
+      { text: "Pulsa «Descargar a bidones».", why: "El producto seco sale al bidón. Anota el peso: con él se calcula el rendimiento del lote.", act: { kind: "discharge" } },
+    );
+  }
+
+  const open = N_VALVE_IDS.find((v) => s.valves[v]);
+  if (open) return valveHint(s, open, false, "Al terminar se cierran todas las válvulas que se abrieron.");
+  return { text: "Pulsa «Cerrar el lote» para enviar el registro a QA.", why: "QA revisa el registro y el laboratorio analiza el producto. Verás las observaciones y qué repasar.", act: { kind: "close" } };
+}
+
+/** Ejecuta una acción de pista (para pruebas automáticas). */
+export function applyHint(s: NState, a: NHintAct) {
+  switch (a.kind) {
+    case "handover": return answerHandover(s, Object.fromEntries(HANDOVER_QUESTIONS.map((q) => [q.id, q.correct])));
+    case "inert": return inert(s);
+    case "transfer": return transfer(s);
+    case "filter": return filterStep(s);
+    case "wash": return wash(s);
+    case "dry": return dryHour(s);
+    case "lod": return lodSample(s);
+    case "discharge": return discharge(s);
+    case "close": return closeBatch(s);
+    case "tell": return tellSupervisor(s, RELEVO_AVISO);
+    case "valve": return toggleValve(s, a.v);
+    case "sp": return setSp(s, a.v);
+    case "tj": return setTj(s, a.v);
+    case "agit": return setAgit(s, a.down, a.on);
+  }
+}
+
+/** Nota de relevo modelo con el estado actual: qué paso, cómo está el equipo y qué incidencias hay. */
+export function modelHandover(s: NState): string[] {
+  const step = N_STEPS.find((x) => x.id === currentStep(s))!;
+  const open = N_VALVE_IDS.filter((v) => s.valves[v]);
+  const last = lastSample(s);
+  const out = [
+    `Lote ${s.lot} de FX-202 en el FD-401, ${fmtClock(s.clock)}.`,
+    s.closed ? "Lote descargado y registro enviado a QA." : `Paso de la hoja: ${step.title.replace(/^\d+\.\s*/, "")}.`,
+    `Lavados: ${s.washes} de 2 (FQ-404 ${s.washL} L). Soplados: ${s.blows} de 2. Horas de secado: ${s.hours}.`,
+    `Válvulas abiertas: ${open.length ? open.join(", ") : "ninguna"}. PI-401: ${s.p < 0 ? `${mbarAbs(s.p)} mbar abs` : `${fmt(s.p)} barg`}. Camisa ${s.Tj} °C.`,
+  ];
+  if (last) out.push(`Último LOD: ${fmt(last.value, 2)} % a las ${fmtClock(last.time).slice(6)}.`);
+  const inc = s.findings.map((f) => f.text.split(":")[0]);
+  if (s.mode === "relevo") inc.unshift(`la nota de relevo recibida no cuadraba (decía 2 lavados y N₂ cerrado; había 1 lavado y la XV-402 abierta)${s.supervisorTold ? ", avisado el supervisor" : ", sin avisar todavía al supervisor"}`);
+  else if (s.supervisorTold) inc.push("hay avisos al supervisor en el registro");
+  out.push(inc.length ? `Incidencias: ${inc.join("; ")}.` : "Sin incidencias.");
+  return out;
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import * as N from "@/sim/nutsche";
 import type { NState, NValve } from "@/sim/nutsche";
 import { Gauge, Lcd, MiniTrend, Pipe, Plate, Valve } from "./Equipment";
@@ -14,10 +15,32 @@ import { Badge, Btn, Card, Readout } from "./ui";
 const KEY = "quimica-app:nutsche:v1";
 type NAct = (fn: (s: NState) => void) => void;
 
+/** Texto con el término en inglés entre asteriscos: «torta (*cake*)» pinta *cake* en cursiva y con lang="en". */
+function rich(t: string): ReactNode {
+  return t.split(/\*([^*]+)\*/).map((part, i) =>
+    i % 2 ? (
+      <i key={i} lang="en">
+        {part}
+      </i>
+    ) : (
+      <Fragment key={i}>{part}</Fragment>
+    ),
+  );
+}
+
+function LessonLink({ l, children }: { l: N.NLesson; children?: ReactNode }) {
+  return (
+    <Link href={`/leccion/${l.slug}`} className="text-accent underline underline-offset-2 hover:decoration-2">
+      {children ?? l.title}
+    </Link>
+  );
+}
+
 /** Simulador del filtro-secador Nutsche FD-401 (proceso 2) con modo relevo de turno. */
 export function NutscheSim() {
   const [s, setS] = useState<NState | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [hints, setHints] = useState(true);
   // Una partida guardada que no se puede leer no se borra solo por abrir la página
   const keepStored = useRef(false);
   useEffect(() => {
@@ -89,7 +112,7 @@ export function NutscheSim() {
           <Card title="Filtro-secador Nutsche FD-401">
             <NutscheSvg s={s} onValve={dis ? undefined : (v) => act((x) => N.toggleValve(x, v))} />
             <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              <Readout label="PI-401" value={s.p < 0 ? String(N.mbarAbs(s.p)) : N.fmt(s.p)} unit={s.p < 0 ? "mbar abs" : "barg"} alert={s.p > 1.5} />
+              <Readout label="PI-401 presión" value={s.p < 0 ? String(N.mbarAbs(s.p)) : N.fmt(s.p)} unit={s.p < 0 ? "mbar abs" : "barg"} alert={s.p > 1.5} />
               <Readout label="LI-401 líquido" value={String(Math.round(s.liquidL))} unit="L" />
               <Readout label="FQ-403 filtrado" value={String(Math.round(s.filtrateL))} unit="L" />
               <Readout label="FQ-404 lavado" value={String(s.washL)} unit="L" />
@@ -98,6 +121,9 @@ export function NutscheSim() {
               <Readout label="Agitador" value={s.agitDown ? (s.agitOn ? "abajo · gira" : "abajo") : "arriba"} />
               <Readout label="Horas de secado" value={String(s.hours)} unit="h" />
             </div>
+            <p className="mt-2 text-xs text-muted">
+              La primera letra del código dice qué mide: P presión, L nivel (cuánto líquido hay), F caudal (FQ es el total que ha pasado), T temperatura. Pulsa las válvulas en el dibujo o en la lista.
+            </p>
             <div className="mt-3">
               <MiniTrend
                 points={s.history}
@@ -111,7 +137,7 @@ export function NutscheSim() {
               />
             </div>
           </Card>
-          <Controls s={s} act={act} dis={dis} />
+          <Controls s={s} act={act} dis={dis} coach={<Coach s={s} hints={hints} setHints={setHints} />} />
         </div>
         <div className="space-y-4">
           <StepsSheet s={s} />
@@ -140,6 +166,14 @@ export function NutscheSim() {
   );
 }
 
+const GLOSARIO: [string, string, string][] = [
+  ["Suspensión", "slurry", "Líquido con los cristales del producto flotando. Es lo que llega del R-201."],
+  ["Torta", "cake", "La capa de cristales que se queda encima de la tela del filtro cuando sale el líquido."],
+  ["Aguas madres", "mother liquor", "El líquido que atraviesa el filtro. Lleva las impurezas: por eso se lava la torta."],
+  ["Inertizar", "inerting", "Cambiar el aire del equipo por nitrógeno para que no haya oxígeno con el que arda el etanol."],
+  ["LOD, pérdida por secado", "loss on drying", "El % de peso que pierde una muestra al secarla del todo. Dice cuánto líquido queda: seco es 0,5 % o menos."],
+];
+
 function Start({ onStart }: { onStart: (m: NState["mode"]) => void }) {
   return (
     <section aria-labelledby="nu-start" className="rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)] p-6 sm:p-8">
@@ -151,6 +185,10 @@ function Start({ onStart }: { onStart: (m: NState["mode"]) => void }) {
           <p className="mt-2 leading-relaxed text-muted">
             La suspensión ya cristalizada está en el <span className="font-mono">R-201</span>. Cárgala en el <span className="font-mono">FD-401</span>,
             fíltrala con nitrógeno, lava la torta, sóplala, sécala a vacío y descárgala. La hoja de producción marca en ámbar el paso que te toca.
+          </p>
+          <p className="mt-2 leading-relaxed text-muted">
+            No hace falta saber química: el recuadro «Qué hacer ahora» te dice cada paso y por qué, y los avisos del supervisor te explican qué ha fallado.
+            Cuando le cojas el truco, oculta las pistas y hazlo solo con la hoja.
           </p>
           <button type="button" onClick={() => onStart("normal")} className={`${btn.primary} mt-5`}>
             Empezar el lote
@@ -173,6 +211,25 @@ function Start({ onStart }: { onStart: (m: NState["mode"]) => void }) {
             ))}
           </dl>
         </aside>
+      </div>
+      <div className="mt-6 rounded-[var(--radius)] bg-soft p-4 text-sm">
+        <h3 className="font-medium">Cinco palabras antes de empezar</h3>
+        <dl className="mt-2 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+          {GLOSARIO.map(([k, en, v]) => (
+            <div key={k}>
+              <dt className="font-medium text-ink">
+                {k}{" "}
+                <span lang="en" className="font-normal italic text-muted">
+                  {en}
+                </span>
+              </dt>
+              <dd className="text-muted">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-3 text-muted">
+          Para entenderlo a fondo: <LessonLink l={N.N_LESSONS.filtros} /> y <LessonLink l={N.N_LESSONS.secado} />.
+        </p>
       </div>
       <div className="mt-8 border-t border-line pt-6 text-sm">
         <p className="max-w-[60ch] leading-relaxed">
@@ -212,7 +269,18 @@ function Handover({ s, act }: { s: NState; act: NAct }) {
           <div className="mt-2 text-right text-xs">— OP turno mañana</div>
         </div>
         <div className="space-y-3 text-sm">
-          {!done && <p>Antes de tocar nada, compara la nota con el registro de la derecha (pasos firmados) y con el panel del FD-401: válvulas, presión, totalizadores. Luego responde.</p>}
+          {!done && (
+            <div className="space-y-1.5">
+              <p>
+                Recibir un turno no es leer la nota y seguir: la nota la escribió otra persona con prisa. Antes de tocar nada, compárala con lo que
+                no se equivoca:
+              </p>
+              <ul className="list-disc space-y-0.5 pl-5 text-muted">
+                <li>el <strong className="text-ink">registro de eventos</strong> (abajo a la derecha): qué se hizo de verdad y a qué hora;</li>
+                <li>el <strong className="text-ink">panel del FD-401</strong>: válvulas abiertas, presión PI-401 y totalizadores FQ-403 y FQ-404.</li>
+              </ul>
+            </div>
+          )}
           {N.HANDOVER_QUESTIONS.map((q) => (
             <fieldset key={q.id} className="rounded-[var(--radius)] border border-line bg-surface p-3">
               <legend className="px-1 font-medium">{q.q}</legend>
@@ -223,7 +291,11 @@ function Handover({ s, act }: { s: NState; act: NAct }) {
                   return (
                     <label key={o} className={`flex items-start gap-2 ${cls}`}>
                       <input type="radio" name={q.id} disabled={!!done} checked={picked} onChange={() => setAns((a) => ({ ...a, [q.id]: o }))} className="mt-1 accent-[var(--accent)]" />
-                      <span>{o}</span>
+                      <span>
+                        {o}
+                        {done && o === q.correct && <span className="ml-1.5 text-xs">(correcta)</span>}
+                        {done && picked && o !== q.correct && <span className="ml-1.5 text-xs">(tu respuesta)</span>}
+                      </span>
                     </label>
                   );
                 })}
@@ -236,9 +308,31 @@ function Handover({ s, act }: { s: NState; act: NAct }) {
               Recibir el turno
             </Btn>
           ) : (
-            <p className="font-medium">
-              Acertaste {N.HANDOVER_QUESTIONS.filter((q) => done[q.id] === q.correct).length} de {N.HANDOVER_QUESTIONS.length}. Ya tienes el mando: actúa según la hoja.
-            </p>
+            <div className="space-y-2">
+              <p className="font-medium">
+                Acertaste {N.HANDOVER_QUESTIONS.filter((q) => done[q.id] === q.correct).length} de {N.HANDOVER_QUESTIONS.length}. Ya tienes el mando. Ahora, por este orden:
+              </p>
+              <ol className="space-y-1">
+                {[
+                  { ok: !s.valves["XV-402"] || s.washes >= 2, text: "Cierra la XV-402 para que el N₂ no agriete la torta." },
+                  { ok: s.supervisorTold, text: "Avisa al supervisor (abajo en Mandos): qué dice la nota, qué ves tú y qué has hecho." },
+                  { ok: s.washes >= 2, text: "Haz el segundo lavado y sigue la hoja." },
+                ].map((x, i) => (
+                  <li key={i} className={`flex items-start gap-2 ${x.ok ? "text-muted" : ""}`}>
+                    <span className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-[10px] ${x.ok ? "border-accent bg-accent text-[var(--on-accent)]" : "border-line-strong"}`}>
+                      {x.ok ? <Icon name="check" className="h-3 w-3" /> : i + 1}
+                    </span>
+                    <span>
+                      {x.text}
+                      {x.ok && <span className="sr-only"> (hecho)</span>}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <p className="text-xs text-muted">
+                Más sobre cómo se da y se recibe un relevo: <LessonLink l={N.N_LESSONS.turno} />.
+              </p>
+            </div>
           )}
         </div>
       </div>
@@ -275,6 +369,12 @@ function StepsSheet({ s }: { s: NState }) {
                 )}
               </div>
               <div className="text-xs text-muted">{st.spec}</div>
+              {now && (
+                <p className="mt-1.5 text-xs leading-relaxed text-ink">
+                  <span className="font-medium">Por qué: </span>
+                  {rich(st.why)} <LessonLink l={st.lesson}>Repasar la lección</LessonLink>
+                </p>
+              )}
             </li>
           );
         })}
@@ -283,12 +383,61 @@ function StepsSheet({ s }: { s: NState }) {
   );
 }
 
-function Controls({ s, act, dis }: { s: NState; act: NAct; dis: boolean }) {
+/** Arriba de los mandos: el último aviso (qué ha pasado y cómo arreglarlo) y la pista del siguiente paso. */
+function Coach({ s, hints, setHints }: { s: NState; hints: boolean; setHints: (v: boolean) => void }) {
+  const avisos: NState["log"] = [];
+  for (let i = s.log.length - 1; i >= 0 && !s.log[i].who.startsWith("OP"); i--) avisos.unshift(s.log[i]);
+  const h = N.nextHint(s);
+  return (
+    <div className="mb-4 space-y-3">
+      <div role="status" aria-live="polite" className="empty:hidden">
+        {avisos.length > 0 && (
+          <div className="rounded-[var(--radius)] border border-line-strong bg-warn-soft p-3 text-sm">
+            <p className="flex items-center gap-1.5 font-medium">
+              <Icon name="hazard" className="h-4 w-4" /> Aviso
+            </p>
+            <ul className="mt-1 space-y-1">
+              {avisos.map((l, i) => (
+                <li key={i}>
+                  <strong>{l.who}:</strong> {l.text}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+      {h &&
+        (hints ? (
+          <div className="relative overflow-hidden rounded-[var(--radius)] border border-signal bg-signal-soft p-3 pl-5 text-sm">
+            <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-signal" />
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="font-medium">Qué hacer ahora</p>
+              <button type="button" className="text-xs text-accent underline underline-offset-2" onClick={() => setHints(false)}>
+                Ocultar las pistas
+              </button>
+            </div>
+            <p className="mt-1 text-ink">{h.text}</p>
+            <p className="mt-1 text-muted">
+              <span className="font-medium text-ink">Por qué: </span>
+              {h.why}
+            </p>
+          </div>
+        ) : (
+          <button type="button" className="text-sm text-accent underline underline-offset-2" onClick={() => setHints(true)}>
+            Mostrar qué hacer ahora
+          </button>
+        ))}
+    </div>
+  );
+}
+
+function Controls({ s, act, dis, coach }: { s: NState; act: NAct; dis: boolean; coach?: ReactNode }) {
   const [said, setSaid] = useState("");
   const row = "grid gap-x-4 gap-y-2 py-2.5 first:pt-0 sm:grid-cols-[10.5rem_minmax(0,1fr)] sm:items-center";
   const ctl = "flex flex-wrap items-center gap-2";
   return (
     <Card title="Mandos">
+      {coach}
       <div className="divide-y divide-line text-sm">
         <div className={row}>
           <span className="font-medium">Carga</span>
@@ -355,7 +504,7 @@ function Controls({ s, act, dis }: { s: NState; act: NAct; dis: boolean }) {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 pt-3.5">
-          <input value={said} onChange={(e) => setSaid(e.target.value)} placeholder="Qué le cuentas al supervisor" className="min-w-[min(100%,16rem)] flex-1 rounded-[var(--radius)] border border-line-strong bg-surface px-3 py-1.5" aria-label="Mensaje al supervisor" />
+          <input value={said} onChange={(e) => setSaid(e.target.value)} placeholder="Qué le cuentas al supervisor: qué pasa, qué ves y qué has hecho" className="min-w-[min(100%,16rem)] flex-1 rounded-[var(--radius)] border border-line-strong bg-surface px-3 py-1.5" aria-label="Mensaje al supervisor" />
           <Btn disabled={dis || !said.trim()} onClick={() => { const t = said.trim(); act((x) => N.tellSupervisor(x, t)); setSaid(""); }}>Avisar al supervisor</Btn>
           <Btn tone="danger" disabled={dis || !s.discharged} onClick={() => act(N.closeBatch)}>Cerrar el lote</Btn>
         </div>
@@ -391,7 +540,10 @@ function Review({ s }: { s: NState }) {
         <div>
           <h4 className="mb-2 text-sm font-semibold">Observaciones</h4>
           {s.findings.length === 0 ? (
-            <p className="text-sm text-ok">Sin observaciones. Lote aislado según la hoja.</p>
+            <p className="text-sm text-ok">
+              <Icon name="check" className="mr-1 inline h-4 w-4" />
+              Sin observaciones. Lote aislado según la hoja.
+            </p>
           ) : (
             <ul className="space-y-2 text-sm">
               {s.findings.map((f) => (
@@ -399,7 +551,21 @@ function Review({ s }: { s: NState }) {
                   <span className="shrink-0">
                     <Badge tone={f.sev === "crítico" ? "bad" : f.sev === "mayor" ? "warn" : "neutral"}>{f.sev}</Badge>
                   </span>
-                  <span>{f.text}</span>
+                  <span>
+                    {f.text}
+                    {f.fix && (
+                      <span className="mt-0.5 block text-xs text-muted">
+                        <span className="font-medium text-ink">Cómo se hace bien: </span>
+                        {f.fix}
+                        {f.lesson && (
+                          <>
+                            {" "}
+                            <LessonLink l={f.lesson}>Repasar: {f.lesson.title}</LessonLink>
+                          </>
+                        )}
+                      </span>
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -419,9 +585,53 @@ function Review({ s }: { s: NState }) {
               ))}
             </tbody>
           </table>
+          <p className="mt-2 text-xs text-muted">
+            Cumple = dentro de la especificación. Las impurezas bajan con buenos lavados; el LOD, con un secado completo; el aspecto se estropea con
+            calor de más o con grumos.
+          </p>
         </div>
       </div>
+      <NotaRelevo s={s} />
     </Card>
+  );
+}
+
+/** Práctica de comunicación: escribe tu nota de relevo y compárala con una nota modelo y con lo que debe llevar. */
+function NotaRelevo({ s }: { s: NState }) {
+  const [txt, setTxt] = useState("");
+  const [shown, setShown] = useState(false);
+  const model = N.modelHandover(s);
+  return (
+    <div className="mt-5 border-t border-line pt-4 text-sm">
+      <h4 className="font-semibold">Practica tu nota de relevo</h4>
+      <p className="mt-1 max-w-[68ch] text-muted">
+        {s.mode === "relevo"
+          ? "Te llegó una nota que no cuadraba. Ahora te toca a ti: escribe la que le dejarías al siguiente turno, de forma que no pueda equivocarse."
+          : "Imagina que se acaba tu turno aquí. Escribe la nota para quien entra, de forma que no tenga que adivinar nada."}{" "}
+        Una buena nota dice: lote y equipo, en qué paso de la hoja está, cómo quedan las válvulas y los valores, y las incidencias y a quién avisaste.
+      </p>
+      <label htmlFor="nu-nota" className="mt-2 block text-xs text-muted">
+        Tu nota (no se guarda ni se puntúa)
+      </label>
+      <textarea id="nu-nota" value={txt} onChange={(e) => setTxt(e.target.value)} rows={4} className="mt-1 w-full max-w-[68ch] rounded-[var(--radius)] border border-line-strong bg-surface px-3 py-2" />
+      <div className="mt-2">
+        <Btn onClick={() => setShown((v) => !v)}>{shown ? "Ocultar la nota modelo" : "Compararla con una nota modelo"}</Btn>
+      </div>
+      {shown && (
+        <div className="mt-3 max-w-[68ch] rounded-[var(--radius)] bg-soft p-3">
+          <p className="font-medium">Nota modelo, sacada del registro</p>
+          <ul className="mt-1 list-disc space-y-0.5 pl-5">
+            {model.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+          </ul>
+          <p className="mt-2 text-xs text-muted">
+            Fíjate en que da números y estados, no opiniones: «2 lavados, FQ-404 200 L» se puede comprobar; «todo OK» no. Más en{" "}
+            <LessonLink l={N.N_LESSONS.turno} />.
+          </p>
+        </div>
+      )}
+    </div>
   );
 }
 

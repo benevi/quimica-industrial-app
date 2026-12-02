@@ -22,6 +22,7 @@ export default function ReactorPage() {
       <Disclosure summary={<span className="font-medium">Cómo funciona este simulador</span>}>
         <div className="max-w-[68ch] space-y-3 text-sm leading-relaxed text-muted">
           <ul className="list-disc space-y-1 pl-5">
+            <li>«Qué hacer ahora», encima del panel, te lleva paso a paso por la hoja: qué mando tocar y con qué valor, qué lectura vigilar y por qué. Se puede ocultar para practicar solo con la hoja. Cada alarma explica qué significa y qué hacer, y «Cómo leer las etiquetas» explica TI, PIC, FQ y el resto.</li>
             <li>
               Los números son los de la lección <Link className="underline" href="/leccion/reactor-a-fondo">«El reactor a fondo»</Link>: <span className="font-mono">U = 300 W/(m²·K)</span> con agitación, <span className="font-mono">2610 kg</span> de carga con cp <span className="font-mono">1,7 kJ/(kg·K)</span>, diferencia máxima camisa-masa de <span className="font-mono">50 °C</span>, y una adición que, como mucho, admite unos <span className="font-mono">12 kg/min</span> porque la camisa solo retira unos <span className="font-mono">30 kW</span> a <span className="font-mono">70 °C</span>.
             </li>

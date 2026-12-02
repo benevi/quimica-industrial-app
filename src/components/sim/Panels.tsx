@@ -12,7 +12,18 @@ import type { Act } from "./Sheet";
 const n1 = (x: number) => E.fmtNum(x, 1);
 const n2 = (x: number) => E.fmtNum(x, 2);
 
-type P = { s: Sim; act: Act; active: boolean; running: boolean; setRunning: (b: boolean) => void; speed: number; setSpeed: (n: number) => void };
+type P = {
+  s: Sim;
+  act: Act;
+  active: boolean;
+  running: boolean;
+  setRunning: (b: boolean) => void;
+  speed: number;
+  setSpeed: (n: number) => void;
+  /** Por qué se ha parado solo el reloj, y el paso que toca (si las pistas están a la vista). */
+  notice?: string | null;
+  hint?: string | null;
+};
 
 export function PanelPrevias({ s, act, active }: P) {
   return (
@@ -164,7 +175,7 @@ export function PanelCarga({ s, act, active }: P) {
   );
 }
 
-export function PanelReaccion({ s, act, active, running, setRunning, speed, setSpeed }: P) {
+export function PanelReaccion({ s, act, active, running, setRunning, speed, setSpeed, notice, hint }: P) {
   const r = s.reactor;
   const total = E.aaTotalL(s);
   const [sp, setSp] = useState(String(r.sp));
@@ -189,6 +200,19 @@ export function PanelReaccion({ s, act, active, running, setRunning, speed, setS
           </div>
         }
       >
+        {notice && (
+          <div role="status" className="mb-3 rounded-[var(--radius)] border border-signal bg-signal-soft p-3 text-sm text-ink">
+            <p className="font-medium">{notice}</p>
+            {hint && (
+              <p className="mt-1">
+                Ahora toca: {hint}.{" "}
+                <a href="#coach-h" className="underline underline-offset-2 hover:decoration-2">
+                  Ver la pista completa
+                </a>
+              </p>
+            )}
+          </div>
+        )}
         <div className="flex flex-wrap items-center gap-4">
           <Vessel name="R-101" T={r.T} Tj={r.Tj} levelPct={(s.water + 80 + r.added) / 6} agit={r.agit} />
           <div className="grid min-w-[15rem] flex-1 grid-cols-2 gap-2">
@@ -196,6 +220,7 @@ export function PanelReaccion({ s, act, active, running, setRunning, speed, setS
             <Readout label="TI-103 producto (respaldo)" value={n1(r.T)} unit="°C" />
             <Readout label="TI-102 camisa" value={n1(r.Tj)} unit="°C" />
             <Readout label={`Anhídrido añadido (de ${n1(total)} L)`} value={n1(r.added)} unit="L" />
+            <Readout label="Máx. TI-101 en la adición" value={r.addStart != null ? n1(r.maxTadd) : "—"} unit={r.addStart != null ? "°C" : undefined} alert={r.maxTadd > 40} />
             <Readout label="Reloj" value={E.fmtTime(s.clock).slice(6)} />
           </div>
         </div>
@@ -311,6 +336,7 @@ export function PanelFiltracion({ s, act, active }: P) {
             <p className="text-sm text-muted">La solución caliente pasa por un cartucho de 1 µm que retiene las partículas. Cuanto más se ensucia, más sube la presión diferencial (ΔP) entre la entrada y la salida.</p>
             <div className="grid grid-cols-2 gap-2">
               <Readout label="PDI-301 ΔP" value={n1(f.dp)} unit="bar" alert={f.dp > 1.5} />
+              <Readout label="ΔP máximo" value={f.history.length ? n1(f.maxDpRun) : "—"} unit={f.history.length ? "bar" : undefined} alert={f.maxDpRun > 1.5} />
               <Readout label="Transferido" value={`${f.progress}`} unit="%" />
               <Readout label="Cartucho" value={f.changes === 0 ? "CF-5512" : "CF-5531"} />
               <Readout label="Reloj" value={E.fmtTime(s.clock).slice(6)} />
@@ -445,6 +471,8 @@ export function PanelSecado({ s, act, active }: P) {
               <Readout label="PI-301 vacío" value={String(d.loaded && s.valves["XV-301"] ? d.vacuum : 1013)} unit="mbar" alert={d.loaded && s.valves["XV-301"] && d.vacuum > 100} />
               <Readout label="TI-303 producto" value={d.hours ? n1(E.dryerProductT(d)) : d.loaded ? "15,0" : "—"} unit={d.loaded ? "°C" : undefined} />
               <Readout label="Horas de secado" value={String(d.hours)} unit="h" />
+              <Readout label="Máx. camisa" value={d.hours ? String(d.maxTj) : "—"} unit={d.hours ? "°C" : undefined} alert={d.maxTj > 60} />
+              <Readout label="Peor vacío" value={d.hours ? String(d.worstVac) : "—"} unit={d.hours ? "mbar" : undefined} alert={d.worstVac > 100} />
               <Readout label="Reloj" value={E.fmtTime(s.clock).slice(6)} />
             </div>
             <div className="flex flex-wrap items-center gap-2 text-sm">

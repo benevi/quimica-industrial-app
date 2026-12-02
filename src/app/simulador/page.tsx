@@ -25,13 +25,14 @@ export default function SimuladorPage() {
             paracetamol y muy simplificada. QA revisa tu registro con criterios ALCOA+ y el laboratorio analiza el producto.
           </p>
           <ul className="list-disc space-y-1 pl-5">
-            <li>Arriba ves la planta: el equipo en uso está marcado en ámbar y la tarjeta ámbar «Qué hacer ahora» te dice el siguiente paso. Pulsa un equipo para ver su panel.</li>
+            <li>Arriba ves la planta: el equipo en uso está marcado en ámbar y la tarjeta ámbar «Qué hacer ahora» te dice el siguiente paso, por qué y, con su botón, te lleva al mando o a la casilla. Pulsa un equipo para ver su panel.</li>
             <li>Debajo están los mandos del equipo y tu hoja de producción. La casilla que toca rellenar también está en ámbar.</li>
             <li>Anota cada dato en el momento (botón «Registrar»): el sistema guarda la hora. Si corriges, el valor anterior queda tachado y hay que dar motivo.</li>
-            <li>Las válvulas manuales (<span className="font-mono">XV-…</span>) se abren y se cierran a mano: verde abierta, rojo cerrada. Sin abrirlas no pasa nada por la línea, y al terminar cada operación hay que cerrarlas.</li>
+            <li>Las válvulas manuales (<span className="font-mono">XV-…</span>) se abren y se cierran a mano: abierta, símbolo hueco; cerrada, símbolo relleno en rojo. Sin abrirlas no pasa nada por la línea, y al terminar cada operación hay que cerrarlas.</li>
             <li>Los errores tienen consecuencias reales: desbordamientos, sobrepresiones que rompen el disco de ruptura, roturas de vidrio, fugas, producto perdido a aguas madres… Cuando salta un incidente verás qué pasó, por qué, sus consecuencias y qué se hace en planta. Puedes rehacer la fase desde el principio (o volver a la fase donde está la causa).</li>
             <li>Cada etapa se firma. Las pesadas las verifica una segunda persona.</li>
-            <li>En el reactor el tiempo corre: ponlo en marcha, controla la adición y la temperatura, y pide el IPC.</li>
+            <li>En el reactor el tiempo corre: ponlo en marcha, controla la adición y la temperatura, y pide el IPC. El reloj se para solo cuando salta una alarma, llega un resultado o toca anotar una hora, para que te dé tiempo a pensar.</li>
+            <li>En los lotes de práctica puedes ocultar las pistas y trabajar solo con la hoja, como en planta.</li>
             <li>Si algo se sale de lo normal: actúa con seguridad, avisa al supervisor y abre una desviación.</li>
             <li>El lote se guarda en este navegador; puedes dejarlo a medias y seguir otro día.</li>
           </ul>

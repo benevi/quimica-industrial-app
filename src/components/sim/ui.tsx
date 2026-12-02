@@ -70,14 +70,18 @@ export function Badge({ children, tone = "neutral" }: { children: ReactNode; ton
 }
 
 export function Readout({ label, value, unit, alert }: { label: string; value: string; unit?: string; alert?: boolean }) {
-  // Indicador tipo panel de control: fondo oscuro y cifras grandes; rojo si está fuera de límite.
+  // Indicador tipo panel de control: fondo oscuro y cifras grandes; rojo y con texto si está fuera de límite.
   return (
     <div
       className={`min-w-0 rounded-[var(--radius)] border px-3 py-2 ${
         alert ? "border-[#f87171] bg-[#3a1a18]" : "border-[#2f3648] bg-[#1b2030] dark:border-[#2a3142] dark:bg-[#0b0e15]"
       }`}
     >
-      <div className={`text-xs ${alert ? "text-[#fecaca]" : "text-[#9aa5b8]"}`}>{label}</div>
+      <div className={`flex items-baseline justify-between gap-2 text-xs ${alert ? "text-[#fecaca]" : "text-[#9aa5b8]"}`}>
+        <span className="min-w-0">{label}</span>
+        {/* El estado no va solo por color: «fuera de límite» en texto */}
+        {alert && <span className="shrink-0 font-semibold">fuera de límite</span>}
+      </div>
       <div className="font-mono text-xl font-medium tabular-nums text-white">
         {value}
         {unit && <span className="ml-1 text-sm font-normal text-[#9aa5b8]">{unit}</span>}

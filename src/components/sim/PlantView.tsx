@@ -178,7 +178,7 @@ function useReducedMotion() {
   return reduced;
 }
 
-export function PlantView({ s, onSelect, onValve }: { s: Sim; onSelect: (sectionIndex: number) => void; onValve?: (v: ValveId) => void }) {
+export function PlantView({ s, onSelect, onValve, hint = true }: { s: Sim; onSelect: (sectionIndex: number) => void; onValve?: (v: ValveId) => void; hint?: boolean }) {
   const reduced = useReducedMotion();
   const r = s.reactor;
   const cur = E.SECTIONS[s.section].id;
@@ -190,7 +190,7 @@ export function PlantView({ s, onSelect, onValve }: { s: Sim; onSelect: (section
   const r102Level = s.centri.loaded ? 0 : (s.filter.progress / 100) * 0.62;
   const r102T = s.cryst.done ? s.cryst.finalT : s.filter.progress > 0 ? 80 : 20;
   const addFlow = r.rate > 0 && !r.interlock && s.valves["XV-104"] && cur === "reaccion" && r.addEnd == null;
-  const target = s.closed || s.halt ? undefined : currentTask(s).valve;
+  const target = s.closed || s.halt || !hint ? undefined : currentTask(s).valve;
   const vacProblem = s.dryer.loaded && s.valves["XV-301"] && s.dryer.vacuum > 100;
 
   const selectable = (eq: EqId) => {

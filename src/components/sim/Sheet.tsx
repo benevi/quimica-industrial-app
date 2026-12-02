@@ -169,7 +169,7 @@ export function Sheet({ s, sec, act, isActive, focusId }: { s: Sim; sec: Section
         ))}
       </div>
       {sec !== "cierre" && (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line px-4 py-3.5 text-sm sm:px-5">
+        <div id="sim-firma" className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line px-4 py-3.5 text-sm sm:px-5">
           {signed != null ? (
             <span>
               Firmado por <strong>OP</strong> · <span className="font-mono">{fmtTime(signed)}</span>

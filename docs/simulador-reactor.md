@@ -2,7 +2,7 @@
 
 Ruta: `/simulador/reactor`. Código: `src/sim/reactor/model.ts` (física, control, alarmas, interlocks y averías),
 `src/sim/reactor/hoja.ts` (hoja de producción y revisión) y `src/components/sim/reactor/` (pantalla).
-Pruebas: escenarios 9 a 14 de `npm run check:sim` (el 14 lleva cada avería con un operador que sigue la guía y comprueba que se reconoce la respuesta sin hallazgos críticos).
+Pruebas: escenarios 9 a 14 de `npm run check:sim` (el 13 también comprueba que tres ciclos de inertización encadenados sin pausa cuentan como tres y que la guía y las ayudas cubren cada paso, alarma e interlock; el 14 lleva cada avería con un operador que sigue la guía y comprueba que se reconoce la respuesta sin hallazgos críticos).
 
 Proceso, producto (AX-21, B, AX-22), equipos (R-204, T-210, P-205…) y límites son **ficticios**. El modelo es didáctico:
 sirve para practicar causa y efecto con números coherentes, no para diseñar procesos reales.
@@ -36,6 +36,14 @@ sirve para practicar causa y efecto con números coherentes, no para diseñar pr
   síntomas, pasos, por qué, cómo es en planta y qué lecciones repasar (`src/sim/reactor/guia.ts`). Las pistas pedidas
   constan en la revisión.
 
+- **Guía paso a paso** (`src/sim/reactor/pasos.ts`, se ve encima del panel y se puede ocultar): para el paso de la hoja
+  que toca, qué conseguir, qué mandos tocar y con qué valor, qué lecturas vigilar (con su valor en vivo y si ya cumplen),
+  por qué se hace así, a qué velocidad de tiempo ir y qué lección lo explica. No dice qué avería hay.
+- **Ayudas del panel** (`src/sim/reactor/ayudas.ts`): cada alarma explica qué significa y qué hacer, cada interlock
+  disparado dice cómo se rearma, cada mando lleva una línea de qué hace, y «Cómo leer las etiquetas» explica las letras
+  ISA (TI, PIC, FQ…) y los equipos. Cada dato de la hoja dice dónde se lee en pantalla.
+- **Revisión que enseña**: los hallazgos de proceso y de datos dicen por qué importan y qué lección repasar.
+
 ## Coherencia con las lecciones (comprobada en `check:sim`)
 
 | Dato | Lección | Simulador |
@@ -64,7 +72,7 @@ sirve para practicar causa y efecto con números coherentes, no para diseñar pr
 | Masa molar del tolueno | 92,14 g/mol | cálculo con masas atómicas estándar |
 | Masa molar de reactivo y producto | 250 g/mol | valor de ejemplo |
 | Cinética y calor de reacción | k = 0,1 min⁻¹ a 70 °C, Ea 90 kJ/mol, 250 kJ/kg | valores de ejemplo, ajustados al calor neto de la lección |
-| Temperatura de reflujo | unos 115 °C | resultado del modelo: el producto disuelto sube algo la ebullición del tolueno (Raoult) y el control de presión mantiene 0,05 bar g |
+| Temperatura de reflujo | unos 115 °C | resultado del modelo: el producto disuelto sube algo la ebullición del tolueno (Raoult) y el control de presión mantiene 0,05 bar g. La hoja pide consigna de masa 120 °C: con 110 °C no llega a hervir y con 115 °C hierve con poco calor sobrante (unos 24 kW frente a 58 kW con 120 °C) |
 | Presiones de alarma, interlock, disco y válvula de seguridad | 0,5; 1,5; 3,0 bar g | valores de ejemplo (en planta, los fija el diseño del equipo) |
 | Línea de venteo | 0,6 mol/s | valor de ejemplo |
 | Especificación del IPC | B ≤ 0,5 %, impureza ≤ 0,30 % | valores de ejemplo |

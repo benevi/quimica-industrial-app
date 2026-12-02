@@ -1,5 +1,5 @@
 import {
-  FIELDS, MATERIALS, SECTIONS, THEORETICAL_KG, finalImpurities, fmtNum, fmtTime, parseNum, scaleDisplay,
+  EVENTS, FIELDS, MATERIALS, SECTIONS, THEORETICAL_KG, finalImpurities, fmtNum, fmtTime, parseNum, scaleDisplay,
   type MaterialId, type Sim,
 } from "./engine";
 
@@ -17,6 +17,8 @@ export type Review = {
   results: { test: string; spec: string; value: string; ok: boolean }[];
   decision: "Liberable" | "Pendiente de desviaciones" | "Rechazado / en investigación";
   score: number;
+  /** Lo que se hizo bien, para reforzarlo (sobre todo ante las incidencias). */
+  good: string[];
 };
 
 const L = {
@@ -143,6 +145,10 @@ export function reviewBatch(s: Sim): Review {
     if (!near.includes(v(id)!.trim())) {
       const f = FIELDS.find((x) => x.id === id)!;
       F.push({ sev: "mayor", area: "Documentación (ALCOA+)", title: `«${f.label}»: la hora registrada no es la real`, detail: `Registro: ${v(id)} · reloj de planta: ${fmtTime(t)}. Contemporáneo y exacto: la hora se anota en el momento, mirando el reloj.`, lesson: L.bpd });
+    } else if (s.entries[id].time - t > 30) {
+      // La hora es la buena, pero se escribió mucho después: se copió de la pantalla al final, no se anotó al momento
+      const f = FIELDS.find((x) => x.id === id)!;
+      F.push({ sev: "menor", area: "Documentación (ALCOA+)", title: `«${f.label}»: anotada ${Math.round(s.entries[id].time - t)} min después`, detail: `La hora es correcta, pero se escribió a las ${fmtTime(s.entries[id].time).slice(6)}. Contemporáneo: lo que pasa a una hora se anota en ese momento, no al final de la etapa.`, lesson: L.bpd });
     }
   }
   // Un valor fuera de la especificación de la hoja no se deja pasar: se abre desviación
@@ -372,5 +378,17 @@ export function reviewBatch(s: Sim): Review {
   const decision = crit > 0 ? "Rechazado / en investigación" : major > 0 || s.deviations.length > 0 ? "Pendiente de desviaciones" : "Liberable";
   const score = Math.max(0, 100 - crit * 25 - major * 8 - minor * 2);
   void corrections;
-  return { findings: F, results, decision, score };
+
+  // --- Lo que se hizo bien
+  const good: string[] = [];
+  for (const e of EVENTS) {
+    const ev = s.events[e.id];
+    if (!ev?.active || ev.notified == null) continue;
+    const documented = s.deviations.some((d) => d.time >= (ev.start ?? 0));
+    good.push(`${e.title}: avisaste al supervisor${documented ? " y lo documentaste en una desviación" : ""}.`);
+  }
+  if (!Object.values(s.entries).some((e) => e.late)) good.push("Anotaste cada dato dentro de su etapa, sin registros tardíos.");
+  if (!(s.valveFindings ?? []).length) good.push("Abriste solo las válvulas necesarias y las cerraste al terminar cada operación.");
+  if (SECTIONS.every((x) => x.id === "cierre" || s.signatures[x.id] != null)) good.push("Firmaste todas las etapas, con el trabajo ya hecho y anotado.");
+  return { findings: F, results, decision, score, good };
 }

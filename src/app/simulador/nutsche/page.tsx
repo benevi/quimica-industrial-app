@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Disclosure } from "@/components/ui";
 import { NutscheSim } from "@/components/sim/NutscheSim";
 import { SimShell } from "@/components/sim/SimModes";
@@ -25,8 +26,23 @@ export default function NutschePage() {
             <li>Nunca dejes que la torta se quede sin líquido mientras soplas antes de terminar los lavados: se seca por arriba, se agrieta y el lavado se escapa por las grietas sin limpiar.</li>
             <li>En el secado, el etanol al evaporarse enfría el producto. Mientras la torta está pastosa no se agita: se forman bolas que no secan por dentro.</li>
             <li>Para descargar, el equipo tiene que estar a presión atmosférica: se rompe el vacío con N₂ hasta <span className="font-mono">0 barg</span>.</li>
-            <li>Pulsa las válvulas en el dibujo o en la lista para abrirlas y cerrarlas.</li>
+            <li>Si la torta se agrieta, se alisa: el agitador baja, se apoya en ella y gira para cerrar las grietas antes de seguir lavando.</li>
           </ul>
+          <p>
+            Para estudiarlo:{" "}
+            <Link href="/leccion/filtros-a-fondo" className="text-accent underline underline-offset-2">
+              Filtros a fondo
+            </Link>
+            ,{" "}
+            <Link href="/leccion/secado-a-fondo" className="text-accent underline underline-offset-2">
+              El secado a fondo
+            </Link>{" "}
+            y, para el relevo,{" "}
+            <Link href="/leccion/turno-y-factor-humano-a-fondo" className="text-accent underline underline-offset-2">
+              El turno y el factor humano a fondo
+            </Link>
+            .
+          </p>
           <p className="text-xs">Suspensión lavada con etanol frío. Equipos, códigos y números son ficticios.</p>
         </div>
       </Disclosure>

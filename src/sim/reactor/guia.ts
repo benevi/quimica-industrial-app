@@ -150,7 +150,7 @@ export const GUIA: Record<Fault, Guia> = {
     pasos: [
       "Compara cada poco tiempo el totalizador con lo que baja la báscula del depósito.",
       "Si no cuadran, baja la consigna o para la adición y avisa a instrumentación.",
-      "Para seguir, usa la báscula como referencia y respeta los 60 min mínimos y el intervalo de temperatura.",
+      "Para seguir, usa la báscula como referencia y respeta los 60 min mínimos y el intervalo de temperatura. Ojo: la preselección cuenta con el caudalímetro malo, así que pararía tarde; para tú la dosificadora cuando la báscula haya bajado 600 kg (WI-205 en 50 kg).",
       "Anota en incidencias las dos lecturas: hay que saber cuánto B entró y a qué velocidad.",
     ],
     porque: "Un caudalímetro descalibrado hace que adiciones más deprisa de lo que crees. Más caudal es más calor por minuto, y la camisa solo retira unos 30 kW: la masa se te va hacia arriba.",

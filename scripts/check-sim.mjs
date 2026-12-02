@@ -227,6 +227,49 @@ N.transfer(n);
 expect(n.r201L === 600, `8: tras inertizar sí transfiere (${n.r201L})`);
 n = N.newNutsche("relevo");
 expect(n.inerted && n.r201L === 0, `8: el lote de relevo llega inertizado y cargado (${n.inerted}, ${n.r201L})`);
+expect(N.fmtClock(n.log[n.log.length - 2].t).endsWith("13:50") && N.fmtClock(n.clock).endsWith("14:00"), `8: el turno de mañana termina a las 13:50 y entrega a las 14:00 (${N.fmtClock(n.log[n.log.length - 2].t)})`);
+
+// 8b. Siguiendo solo las pistas («Qué hacer ahora») un principiante saca el lote sin observaciones, en los dos modos
+for (const mode of ["normal", "relevo"]) {
+  const s = N.newNutsche(mode);
+  let k = 0;
+  for (let h = N.nextHint(s); h && k < 300; h = N.nextHint(s), k++) {
+    expect(h.text && h.why, `8b: pista sin texto o sin porqué en ${mode}`);
+    N.applyHint(s, h.act);
+  }
+  const res = N.results(s);
+  expect(s.closed, `8b: siguiendo las pistas el lote ${mode} se cierra (${k} pasos)`);
+  expect(s.findings.length === 0, `8b: siguiendo las pistas el lote ${mode} no tiene observaciones → ${s.findings.map((f) => f.text)}`);
+  expect(res.every((r) => r.ok), `8b: siguiendo las pistas el lote ${mode} cumple los análisis → ${res.map((r) => r.value)}`);
+  expect(s.findings.every((f) => f.fix), "8b: cada observación dice cómo evitarla");
+}
+
+// 8c. Torta agrietada: el alisado con el agitador cierra las grietas y la observación baja a menor
+{
+  const s = N.newNutsche("relevo");
+  N.answerHandover(s, {});
+  N.filterStep(s); // sopla N₂ sobre la torta sin líquido con un lavado pendiente
+  expect(s.cracked && s.findings.some((f) => f.sev === "mayor" && /agrietada/.test(f.text)), "8c: soplar la torta sin líquido antes del 2.º lavado la agrieta (mayor)");
+  expect(N.nextHint(s).act.kind === "valve", "8c: la pista manda cerrar el N₂ antes de alisar");
+  N.toggleValve(s, "XV-402");
+  N.setAgit(s, true, false);
+  N.setAgit(s, true, true);
+  expect(!s.cracked && s.findings.some((f) => f.sev === "menor" && /alis/.test(f.text)) && !s.findings.some((f) => f.sev === "mayor" && /agrietada/.test(f.text)), `8c: alisar cierra las grietas y deja la observación en menor → ${s.findings.map((f) => f.sev + " " + f.text)}`);
+}
+
+// 8d. Las lecciones que enlaza el Nutsche existen en el catálogo
+{
+  const { readFileSync } = await import("node:fs");
+  const cat = new Set(JSON.parse(readFileSync(root + "/content/catalog.generated.json", "utf8")).map((l) => l.slug));
+  for (const l of Object.values(N.N_LESSONS)) expect(cat.has(l.slug), `8d: el Nutsche enlaza a una lección que no existe: ${l.slug}`);
+  for (const st of N.N_STEPS) expect(st.why && cat.has(st.lesson.slug), `8d: el paso ${st.id} necesita porqué y lección`);
+  const A = await jiti.import(root + "/sim/audit.ts");
+  for (const c of A.AUDIT_CASES) for (const e of c.errors) {
+    const l = A.auditLesson(e);
+    expect(l && cat.has(l.slug), `8d: el error ${c.id}/${e.line} enlaza a una lección que no existe: ${l?.slug}`);
+  }
+  for (const k of Object.keys(A.AUDIT_CATEGORIES)) expect(cat.has(A.AUDIT_CATEGORIES[k].lesson.slug), `8d: la categoría ${k} enlaza a una lección que no existe`);
+}
 
 
 // ───────── Reactor R-204: modelo físico, hoja y revisión ─────────
@@ -349,6 +392,25 @@ function reactorLote(opts = {}) {
   }
   expect(s.ciclos.every((c) => c.pMin > 400), `13: con fuga el vacío no baja de 400 mbar abs (${s.ciclos.map((c) => c.pMin)})`);
   expect(RM.o2(s) > 2 && RM.puedeCargar(s) !== null, `13: con ${RM.o2(s).toFixed(1)} % de O₂ el interlock no deja cargar`);
+}
+{
+  // Ciclos de inertización encadenados sin pausa (cerrar N₂ y abrir vacío a la vez): se cuentan los tres
+  const s = RM.newState();
+  for (let c = 0; c < 3; c++) {
+    s.inputs.vacio = true; for (let k = 0; k < 3600 && RM.pAbs(s) > 0.2; k++) RM.step(s, 1); s.inputs.vacio = false;
+    s.inputs.xvN2 = true; for (let k = 0; k < 3600 && RM.pAbs(s) < 1; k++) RM.step(s, 1); s.inputs.xvN2 = false;
+  }
+  RM.step(s, 1);
+  expect(s.ciclos.length === 3, `13: tres ciclos seguidos sin pausa cuentan como tres (${s.ciclos.length})`);
+  // La guía paso a paso cubre cada paso de la hoja y sus lecturas se calculan sin errores
+  const PG = await jiti.import(root + "/sim/reactor/pasos.ts");
+  for (const p of RH.PASOS) {
+    const g = PG.GUIA_PASOS[p.id];
+    expect(g && g.hacer.length > 0 && g.mirar(s).length > 0, `13: la guía tiene el paso «${p.id}»`);
+  }
+  const AY = await jiti.import(root + "/sim/reactor/ayudas.ts");
+  for (const a of RM.ALARMS) expect(AY.AYUDA_ALARMA[a.id], `13: la alarma ${a.id} tiene su explicación`);
+  for (const t of Object.keys(RM.INTERLOCKS)) expect(AY.AYUDA_INTERLOCK[t], `13: el interlock ${t} dice qué hacer`);
 }
 
 
@@ -562,5 +624,102 @@ function reactorLote(opts = {}) {
   }
 }
 
-console.log(errors ? `${errors} errores` : "Simulador de planta: 19 escenarios OK");
+// 20. Lote completo: un principiante que solo sigue «Qué hacer ahora» (src/sim/guiado.ts) saca un lote liberable,
+// anota las horas en el momento y cada casilla de la hoja le dice dónde leer el dato.
+{
+  const G = await jiti.import(root + "/sim/guiado.ts");
+  const { readFileSync } = await import("node:fs");
+  const cat = new Set(JSON.parse(readFileSync(root + "/content/catalog.generated.json", "utf8")).map((l) => l.slug));
+  for (const f of E.FIELDS) expect(G.FIELD_HINT[f.id], `20: la casilla ${f.id} no tiene pista de dónde leer el dato`);
+  for (const g of Object.values(G.GUIADO)) for (const l of g.lecciones) expect(cat.has(l.slug), `20: el modo guiado enlaza a una lección que no existe: ${l.slug}`);
+  expect(cat.has("pid-y-simbologia"), "20: los códigos de la pantalla enlazan a una lección que no existe");
+
+  /** Hace lo que dice la pista, como lo haría quien la lee en pantalla. Devuelve false si no sabe hacerlo. */
+  const lots = { "4-aminofenol": ["af", "AF-24115"], "Anhídrido acético": ["aa", "AA-0921"], "Semilla FX-101": ["se", "SE-0098"] };
+  const value = (s, id) => {
+    const r = s.reactor, p = s.pack, ready = s.ipc.filter((i) => i.ready <= s.clock).at(-1);
+    const m = { r101_estado: "Limpio y dentro de tiempo", bascula_id: s.scaleUsed, bascula_verif: E.fmtNum(s.scaleReading[s.scaleUsed] ?? 0, 2), servicios: "Sí",
+      agua_l: s.water, o2: E.fmtNum(s.o2), ini_adicion: E.fmtTime(s.clock), fin_adicion: E.fmtTime(s.clock), tmax_adicion: E.fmtNum(r.maxTadd), t_reaccion: E.fmtNum(Math.min(85, r.maxTreact)),
+      min_reaccion: r.inRange, ipc_af: ready ? E.fmtNum(ready.value, 2) : "", dp_filtro: E.fmtNum(s.filter.maxDpRun), cartucho: "CF-5512", t_siembra: 60, min_rampa: 150, t_final: 3,
+      lavados: s.centri.washes, torta: E.fmtNum(s.centri.wetCake), t_secado: s.dryer.maxTj, vacio: s.dryer.worstVac, lod: E.fmtNum(s.dryer.samples.at(-1)?.value ?? 0, 2),
+      neto: E.fmtNum(p.netKg), rendimiento: E.fmtNum((p.netKg / E.THEORETICAL_KG) * 100), etq_emitidas: p.labelsIssued, etq_usadas: p.labelsUsed, etq_destruidas: p.labelsDestroyed,
+      etq_devueltas: p.labelsIssued - p.labelsUsed - p.labelsDestroyed, estado_r101_fin: "Sucio", estado_c201_fin: "Sucio", limpieza_pedida: "Sí" };
+    for (const [name, [k, lot]] of Object.entries(lots)) { m["lote_" + k] = lot; m["peso_" + k] = E.fmtNum(E.scaleDisplay(s, k), 2); void name; }
+    return String(m[id]);
+  };
+  const doTask = (s, t) => {
+    const x = t.title;
+    let m;
+    if (t.kind === "hoja") { E.record(s, t.field, value(s, t.field)); return true; }
+    if (t.kind === "firma") { E.sign(s, E.SECTIONS[s.section].id); return true; }
+    if (t.kind === "siguiente") { E.advance(s); return true; }
+    if (t.valve) { E.toggleValve(s, t.valve); return true; }
+    if (/^Verifica una báscula/.test(x)) { E.chooseScale(s, "B-06"); return true; }
+    if ((m = x.match(/^Elige el lote de (.+)$/))) { E.selectLot(s, lots[m[1]][0], lots[m[1]][1]); return true; }
+    if ((m = x.match(/^Pesa ([\d,]+) kg de (.+)$/))) {
+      const k = lots[m[2]][0], target = Number(m[1].replace(",", "."));
+      for (const d of k === "se" ? [0.1, 0.01] : [10, 1, 0.1]) while (s.dosed[k] + d <= target + 1e-9) E.dose(s, k, d);
+      return true;
+    }
+    if ((m = x.match(/^Anota lote y peso de (.+) y pide/))) {
+      const k = lots[m[1]][0];
+      for (const f of ["lote_" + k, "peso_" + k]) if (!s.entries[f]) E.record(s, f, value(s, f));
+      return E.requestVerification(s, k) == null;
+    }
+    if (/^Carga 300 L/.test(x)) { E.chargeWater(s, 300 - s.water >= 100 ? 100 : 300 - s.water >= 10 ? 10 : 1); return true; }
+    if (/^Arranca/.test(x)) { E.toggleAgit(s, true); return true; }
+    if (/^Haz vacío/.test(x)) { E.inertVacuum(s); return true; }
+    if (/^Rompe el vacío/.test(x)) { E.inertN2(s); return true; }
+    if (/^Carga el 4-aminofenol/.test(x)) { E.chargeAF(s); return true; }
+    if (/^Pon el reloj en marcha/.test(x)) { E.setRate(s, 2); E.reactorTick(s); return true; }
+    if (/^Añade el anhídrido/.test(x)) {
+      const r = s.reactor;
+      if (r.T > 38 && r.rate > 0) E.setRate(s, 0); else if (r.rate === 0 && r.T < 36 && !r.interlock) E.setRate(s, 2);
+      E.reactorTick(s); return true;
+    }
+    if (/^Sube la consigna/.test(x)) { E.setSP(s, 80); return true; }
+    if (/^Mantén 75|^Espera el resultado/.test(x)) { E.reactorTick(s); return true; }
+    if (/^Toma la muestra de IPC/.test(x)) { E.requestIPC(s); return true; }
+    if (/^Transfiere/.test(x)) { E.filterStep(s); return true; }
+    if (/^Programa y ejecuta/.test(x)) { E.runCrystallization(s, 60, true, 150, 3, 60); return true; }
+    if (/^Carga la suspensión/.test(x)) { E.centriAction(s, "cargar"); return true; }
+    if (/^Centrifuga/.test(x)) { E.centriAction(s, "centrifugar"); return true; }
+    if (/^Lava la torta/.test(x)) { E.centriAction(s, "lavar", 5); return true; }
+    if (/^Descarga la torta/.test(x)) { E.centriAction(s, "descargar"); return true; }
+    if (/^Carga la torta en el secadero/.test(x)) { E.dryerLoad(s); return true; }
+    if (/^Pon la camisa/.test(x)) { E.dryerSet(s, 60); return true; }
+    if (/^Seca hasta/.test(x)) { E.dryHour(s); return true; }
+    if (/^Toma muestra de LOD/.test(x)) { if (s.dryer.samples.length && s.dryer.samples.at(-1).value > 0.5) E.dryHour(s); E.lodSample(s); return true; }
+    if (/^Descarga y envasa/.test(x)) { E.doPack(s); return true; }
+    if (/^Repasa el registro/.test(x)) { E.closeBatch(s); return true; }
+    return false;
+  };
+  const sg = E.newSim("normal", { guided: true });
+  let k = 0, stuck = null;
+  while (!sg.closed && !sg.halt && k++ < 3000) {
+    const t = G.currentTask(sg);
+    expect(t.title && t.detail, `20: pista sin texto (${t.title})`);
+    if (!doTask(sg, t)) { stuck = t.title; break; }
+  }
+  expect(!stuck && sg.closed, `20: siguiendo las pistas el lote guiado no se cierra (atasco en «${stuck}», ${k} pasos, halt ${sg.halt})`);
+  const rg = R.reviewBatch(sg);
+  expect(rg.decision === "Liberable" && rg.findings.length === 0, `20: siguiendo las pistas el lote sale ${rg.decision} → ${titles(rg)}`);
+  expect(rg.good.length >= 3, "20: el informe dice lo que se hizo bien");
+  // La hora de inicio de la adición se pide en el momento en que empieza, no al final de la etapa
+  const sa = E.newSim("normal");
+  while (E.SECTIONS[sa.section].id !== "reaccion" && k++ < 6000) doTask(sa, G.currentTask(sa));
+  while (sa.reactor.addStart == null && k++ < 6100) doTask(sa, G.currentTask(sa));
+  const ta = G.currentTask(sa);
+  expect(ta.kind === "hoja" && ta.field === "ini_adicion", `20: al empezar la adición la pista pide anotar la hora (${ta.title})`);
+  // Anotar la hora real mucho después es un registro no contemporáneo (menor)
+  E.record(sa, "ini_adicion", E.fmtTime(sa.reactor.addStart));
+  sa.entries.ini_adicion.time = sa.reactor.addStart + 120;
+  expect(R.reviewBatch(sa).findings.some((f) => f.sev === "menor" && /ini|inicio/i.test(f.title) && /después/.test(f.title)), "20: la hora de inicio anotada 2 h tarde da un hallazgo menor");
+  // Con el agitador parado, la pista manda parar la adición antes que anotar nada
+  const sb = E.newSim("incidencias", { events: ["agitador"] });
+  while (!(sb.events.agitador.active) && k++ < 9000 && !sb.halt) doTask(sb, G.currentTask(sb));
+  expect(/^Para la adición/.test(G.currentTask(sb).title), `20: con el agitador parado la pista es parar la adición (${G.currentTask(sb).title})`);
+}
+
+console.log(errors ? `${errors} errores` : "Simulador de planta: 20 escenarios OK");
 process.exit(errors ? 1 : 0);

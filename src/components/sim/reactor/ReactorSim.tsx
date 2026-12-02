@@ -6,11 +6,15 @@ import { type Fault, type State, FAULTS, avisar, fmt, fmtHora, newState, pedirPi
 import { GUIA } from "@/sim/reactor/guia";
 import { Icon } from "@/components/icons";
 import { btn } from "@/components/ui";
-import { type Hoja, newHoja } from "@/sim/reactor/hoja";
+import { type Hoja, PASOS, newHoja } from "@/sim/reactor/hoja";
+import { GUIA_PASOS } from "@/sim/reactor/pasos";
 import { AlarmList, Faceplates, Readouts, Synoptic, Trends } from "./Panels";
 import { HojaPanel, Review } from "./HojaPanel";
+import { GuiaPanel } from "./GuiaPanel";
 
 const KEY = "quimica-app:reactor-r204";
+/** Preferencia de este navegador: mostrar u ocultar la guía paso a paso. */
+const KEY_GUIA = "quimica-app:reactor-r204-guia";
 const SPEEDS = [0, 1, 10, 60, 300];
 
 type Saved = { s: State; hoja: Hoja; started: boolean; scenario: string };
@@ -26,6 +30,7 @@ export function ReactorSim() {
   const [aviso, setAviso] = useState("");
   const [reviewing, setReviewing] = useState(false);
   const [pista, setPista] = useState<string | null>(null);
+  const [guia, setGuia] = useState(true);
   const loaded = useRef(false);
 
   // Recupera la partida guardada en este navegador
@@ -45,8 +50,23 @@ export function ReactorSim() {
     } catch {
       /* sin almacenamiento: se empieza de cero */
     }
+    try {
+      if (localStorage.getItem(KEY_GUIA) === "0") setGuia(false);
+    } catch {
+      /* sin almacenamiento: guía visible */
+    }
     loaded.current = true;
   }, []);
+
+  const toggleGuia = () => {
+    const v = !guia;
+    setGuia(v);
+    try {
+      localStorage.setItem(KEY_GUIA, v ? "1" : "0");
+    } catch {
+      /* no se guarda la preferencia */
+    }
+  };
 
   const save = useCallback(
     (h: Hoja = hoja) => {
@@ -143,6 +163,10 @@ export function ReactorSim() {
               adición dosificada, reflujo, muestra, enfriamiento y descarga. El tiempo es real: calentar lleva más de una hora. Puedes acelerarlo hasta{" "}
               <span className="font-mono">300</span> veces y pausarlo.
             </p>
+            <p className="leading-relaxed">
+              <span className="font-medium">¿Primera vez?</span> Elige «Sin averías». Una guía encima del panel te dirá en cada paso qué mando tocar, con qué valor, qué
+              lectura vigilar y por qué. Cada etiqueta del panel (TI, PIC, FQ…) se explica en «Cómo leer las etiquetas», debajo del dibujo del reactor.
+            </p>
             <p className="leading-relaxed text-muted">
               Con averías, nadie te dirá qué pasa: tendrás que verlo en las lecturas, las alarmas y las tendencias, decidir qué hacer y avisar. Si te
               atascas, pide una pista. Al terminar, la revisión te explica cada avería: qué síntomas tenías que ver, qué había que hacer y por qué.
@@ -205,9 +229,13 @@ export function ReactorSim() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2 rounded-[var(--radius-lg)] border border-line bg-surface p-3 shadow-[var(--shadow)]">
-        <span className="font-mono text-lg tabular-nums">{fmtHora(s.t)}</span>
-        <span className="text-xs text-muted">lote en marcha {fmt(s.t / 3600, 1)} h</span>
-        <span className="ml-auto flex flex-wrap gap-1" role="group" aria-label="Velocidad del tiempo">
+        <span className="font-mono text-lg tabular-nums" aria-label={`Hora de planta ${fmtHora(s.t)}`}>
+          {fmtHora(s.t)}
+        </span>
+        <span className="text-xs text-muted">
+          lote en marcha {fmt(s.t / 3600, 1)} h · {speed === 0 ? "en pausa" : `1 s tuyo = ${speed === 1 ? "1 s" : speed === 60 ? "1 min" : speed === 300 ? "5 min" : `${speed} s`} de planta`}
+        </span>
+        <span className={`ml-auto flex flex-wrap gap-1 ${reviewing ? "invisible" : ""}`} role="group" aria-label="Velocidad del tiempo" aria-hidden={reviewing || undefined}>
           {SPEEDS.map((v) => (
             <Btn key={v} pressed={speed === v} onClick={() => setSpeed(v)}>
               {v === 0 ? "Pausa" : `×${v}`}
@@ -232,6 +260,7 @@ export function ReactorSim() {
               </button>
             </div>
           )}
+          <GuiaPanel s={s} hoja={hoja} visible={guia} onToggle={toggleGuia} />
           <Readouts s={s} />
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <div className="space-y-4">
@@ -282,7 +311,16 @@ export function ReactorSim() {
                       onClick={() =>
                         set((x) => {
                           const p = pedirPista(x);
-                          setPista(p ? `Pista ${p.n + 1}: ${GUIA[p.id].pistas[p.n]}` : "No veo nada fuera de lo normal ahora mismo: sigue la hoja y vigila lecturas, alarmas y tendencias.");
+                          if (p) {
+                            setPista(`Pista ${p.n + 1}: ${GUIA[p.id].pistas[p.n]}`);
+                            return;
+                          }
+                          const paso = PASOS.find((q) => hoja.firmas[q.id] === undefined);
+                          setPista(
+                            paso
+                              ? `No veo ninguna avería ahora mismo. En «${paso.title}» lo que toca es: ${GUIA_PASOS[paso.id].objetivo} Tienes los mandos concretos en «Qué hacer ahora».`
+                              : "No veo ninguna avería ahora mismo. La hoja está firmada: pulsa «Terminar y revisar».",
+                          );
                         })
                       }
                     >
@@ -293,7 +331,8 @@ export function ReactorSim() {
                   </div>
                 </div>
               </Card>
-              <HojaPanel s={s} hoja={hoja} setHoja={setHoja} />
+              {/* La clave cambia al firmar o al recuperar una partida: la hoja se abre siempre por el paso que toca */}
+              <HojaPanel key={Object.keys(hoja.firmas).length} s={s} hoja={hoja} setHoja={setHoja} />
             </div>
           </div>
         </>
