@@ -68,9 +68,9 @@ export function OperatorRoute() {
           const isCurrent = loaded && i === currentStage;
           return (
             <li key={s.id}>
-              <details open={isCurrent} className="group relative overflow-hidden rounded-[var(--radius)] border border-line bg-surface">
+              <details open={isCurrent} className="group relative overflow-hidden rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)]">
                 {isCurrent && <span aria-hidden className="absolute inset-y-0 left-0 w-0.5 bg-accent" />}
-                <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-4 hover:bg-soft/60 [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center gap-3.5 px-4 py-4 hover:bg-soft/60 sm:gap-4 sm:px-5 [&::-webkit-details-marker]:hidden">
                   <span aria-hidden className={`bubble h-9 w-9 text-sm font-semibold ${complete ? "bubble-done" : isCurrent ? "bubble-current" : "text-muted"}`}>
                     {complete ? <Icon name="tick" className="h-5 w-5" /> : i + 1}
                   </span>
@@ -82,8 +82,13 @@ export function OperatorRoute() {
                     <span lang="en" className="block text-sm text-muted">
                       {s.titleEn}
                     </span>
+                    {(isCurrent || complete) && (
+                      <span className="mt-1.5 block sm:hidden">
+                        {isCurrent ? <Status kind="doing">Etapa actual</Status> : <Status kind="done">Hecha</Status>}
+                      </span>
+                    )}
                   </span>
-                  <span className="shrink-0 text-sm tabular-nums text-muted">
+                  <span className={`shrink-0 text-sm tabular-nums text-muted ${isCurrent || complete ? "hidden sm:inline" : ""}`}>
                     {isCurrent ? (
                       <Status kind="doing">Etapa actual</Status>
                     ) : complete ? (
@@ -94,9 +99,9 @@ export function OperatorRoute() {
                   </span>
                   <Icon name="chevron" className="h-5 w-5 shrink-0 text-muted transition-transform group-open:rotate-90" />
                 </summary>
-                <div className="border-t border-line px-5 pb-5 pt-4">
+                <div className="border-t border-line px-4 pb-5 pt-4 sm:px-5">
                   <p className="max-w-[68ch] text-sm text-muted">{s.why}</p>
-                  <ul className="mt-3 divide-y divide-line rounded-md border border-line">
+                  <ul className="mt-3 divide-y divide-line overflow-hidden rounded-[var(--radius)] border border-line">
                     {ls.map((l) => {
                       const ok = isDone(l.slug);
                       const isNext = l.slug === nextSlug;
@@ -117,9 +122,11 @@ export function OperatorRoute() {
                               {ok && <span className="sr-only">Hecha: </span>}
                               {l.title}
                             </span>
-                            {isNext && <Status kind="doing">Te toca</Status>}
-                            <span className="shrink-0 text-xs text-muted">
-                              {ok && progress[l.slug]?.total ? `test ${progress[l.slug].score}/${progress[l.slug].total}` : `${l.minutes} min`}
+                            <span className="flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-3">
+                              {isNext && <Status kind="doing">Te toca</Status>}
+                              <span className="text-xs tabular-nums text-muted">
+                                {ok && progress[l.slug]?.total ? `test ${progress[l.slug].score}/${progress[l.slug].total}` : `${l.minutes} min`}
+                              </span>
                             </span>
                           </Link>
                         </li>

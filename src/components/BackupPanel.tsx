@@ -193,25 +193,25 @@ export function BackupPanel() {
         </Card>
 
         {done && (
-          <p role="status" className="mt-3 rounded-md bg-ok-soft p-4 text-sm">
+          <p role="status" className="mt-3 rounded-[var(--radius)] bg-ok-soft p-4 text-sm">
             {done}
           </p>
         )}
         {error && (
-          <p role="alert" className="mt-3 rounded-md bg-bad-soft p-4 text-sm">
+          <p role="alert" className="mt-3 rounded-[var(--radius)] bg-bad-soft p-4 text-sm">
             {error}
           </p>
         )}
 
         {pending && (
-          <section className="mt-4 rounded-[var(--radius)] border border-signal bg-signal-soft p-5 sm:p-6" aria-labelledby="confirm-h">
+          <section className="mt-4 rounded-[var(--radius-lg)] border border-accent/40 bg-accent-soft p-5 sm:p-6" aria-labelledby="confirm-h">
             <h3 id="confirm-h" className="t-h3">
               ¿Restaurar esta copia?
             </h3>
             <p className="mt-1 text-sm text-muted">
               {pending.name} · hecha el {new Date(pending.backup.exportedAt).toLocaleString("es-ES", { dateStyle: "long", timeStyle: "short" })}
             </p>
-            <div className="mt-3 rounded-md border border-line bg-surface p-4">
+            <div className="mt-3 rounded-[var(--radius)] border border-line bg-surface p-4">
               <SummaryList s={summarize(pending.backup.data)} />
               <p className="mt-3 text-xs text-muted">
                 Incluye: {Object.keys(pending.backup.data).map((k) => KEY_LABELS[k] ?? k).join(" · ") || "nada"}

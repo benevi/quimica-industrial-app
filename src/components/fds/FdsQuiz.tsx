@@ -20,7 +20,7 @@ export function FdsQuiz({ quizId, items, title = "Ejercicios" }: { quizId: strin
   const best = state.fds?.[quizId];
 
   return (
-    <section className="rounded-[var(--radius)] border border-line bg-surface p-5 sm:p-6" aria-labelledby={`quiz-${quizId}`}>
+    <section className="rounded-[var(--radius-lg)] border border-line bg-surface p-5 shadow-[var(--shadow)] sm:p-7" aria-labelledby={`quiz-${quizId}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id={`quiz-${quizId}`} className="t-h2">
           {title}

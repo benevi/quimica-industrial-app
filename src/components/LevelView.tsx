@@ -84,7 +84,7 @@ export function LevelView({ level }: { level: number }) {
       <div className="grid gap-8 lg:grid-cols-[1fr_16rem]">
         <section aria-labelledby="lecciones">
           <SectionTitle id="lecciones">Lecciones</SectionTitle>
-          <ol className="divide-y divide-line overflow-hidden rounded-[var(--radius)] border border-line bg-surface">
+          <ol className="divide-y divide-line overflow-hidden rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)]">
             {ls.map((l, k) => {
               const p = progress[l.slug];
               const isNext = l.slug === next?.slug && !p?.done;
@@ -94,7 +94,7 @@ export function LevelView({ level }: { level: number }) {
                   <Link
                     href={`/leccion/${l.slug}`}
                     aria-current={isNext ? "step" : undefined}
-                    className="group flex gap-4 px-5 py-4 hover:bg-soft/60"
+                    className="group flex gap-3.5 px-4 py-4 hover:bg-soft/60 sm:gap-4 sm:px-5"
                   >
                     <span
                       aria-hidden
@@ -105,19 +105,22 @@ export function LevelView({ level }: { level: number }) {
                       {p?.done ? <Icon name="tick" className="h-5 w-5" /> : k + 1}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                        <span className="t-card text-ink group-hover:text-accent">
-                          <span className="sr-only">{p?.done ? "Hecha: " : `Lección ${k + 1}: `}</span>
-                          {l.title}
-                        </span>
-                        {isDeep(l) && <span className="tag">a fondo</span>}
+                      <span className="t-card block text-ink group-hover:text-accent">
+                        <span className="sr-only">{p?.done ? "Hecha: " : `Lección ${k + 1}: `}</span>
+                        {l.title}
+                        {isDeep(l) && <span className="tag ml-2 align-[1px] font-sans text-[0.75rem] font-medium tracking-normal text-muted group-hover:text-muted">a fondo</span>}
                       </span>
                       <span lang="en" className="block font-sans text-sm text-muted">
                         {l.titleEn}
                       </span>
-                      <span className="mt-1 block text-sm text-muted">{l.summary}</span>
+                      <span className="mt-1 block max-w-[68ch] text-sm text-muted">{l.summary}</span>
+                      <span className="mt-2 flex flex-wrap items-center gap-2 text-xs tabular-nums text-muted sm:hidden">
+                        {l.minutes} min
+                        {p?.done && <span>· nota {p.score}/{p.total}</span>}
+                        {isNext && <Status kind="doing">Te toca</Status>}
+                      </span>
                     </span>
-                    <span className="hidden shrink-0 text-right text-sm text-muted sm:block">
+                    <span className="hidden shrink-0 text-right text-sm tabular-nums text-muted sm:block">
                       {l.minutes} min
                       {p?.done && <span className="block text-xs">nota {p.score}/{p.total}</span>}
                       {isNext && (
@@ -151,7 +154,7 @@ export function LevelView({ level }: { level: number }) {
           )}
           <nav aria-label="Otros niveles" className="space-y-2">
             {prev && (
-              <Link href={`/nivel/${prev.number}`} className="flex items-center gap-2 rounded-md px-2 py-1.5 text-muted hover:bg-soft hover:text-ink">
+              <Link href={`/nivel/${prev.number}`} className="flex items-center gap-2 rounded-[var(--radius)] px-2 py-1.5 text-muted hover:bg-soft hover:text-ink">
                 <Icon name="back" className="h-4 w-4 shrink-0" />
                 <span>
                   Nivel {prev.number}. {prev.title}
@@ -159,7 +162,7 @@ export function LevelView({ level }: { level: number }) {
               </Link>
             )}
             {nextLv && (
-              <Link href={`/nivel/${nextLv.number}`} className="flex items-center gap-2 rounded-md px-2 py-1.5 text-muted hover:bg-soft hover:text-ink">
+              <Link href={`/nivel/${nextLv.number}`} className="flex items-center gap-2 rounded-[var(--radius)] px-2 py-1.5 text-muted hover:bg-soft hover:text-ink">
                 <Icon name="arrow" className="h-4 w-4 shrink-0" />
                 <span>
                   Nivel {nextLv.number}. {nextLv.title}

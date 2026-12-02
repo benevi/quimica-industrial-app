@@ -67,14 +67,14 @@ export function CourseMap() {
           const isOpen = open.has(b.id);
           const pct = loaded && ls.length ? Math.round((d / ls.length) * 100) : 0;
           return (
-            <li key={b.id} className="overflow-hidden rounded-[var(--radius)] border border-line bg-surface">
+            <li key={b.id} className="overflow-hidden rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)]">
               <h2>
                 <button
                   type="button"
                   onClick={() => toggle(b.id)}
                   aria-expanded={isOpen}
                   aria-controls={`bloque-${b.id}`}
-                  className="flex w-full items-center gap-4 px-5 py-4 text-left hover:bg-soft/60"
+                  className="flex w-full items-center gap-3.5 px-4 py-4 text-left hover:bg-soft/60 sm:gap-4 sm:px-5"
                 >
                   <span aria-hidden className="bubble h-10 w-10 text-ink" style={{ borderColor: c.fg }}>
                     <Icon name={blockIcon[b.id]} className="h-5 w-5" />
@@ -83,6 +83,9 @@ export function CourseMap() {
                     <span className="block text-sm text-muted">Bloque {b.n}</span>
                     <span className="t-card block text-ink">{b.title}</span>
                     <span className="block text-sm text-muted">{b.question}</span>
+                    <span className="mt-1 block text-xs tabular-nums text-muted sm:hidden">
+                      {d} de {ls.length} lecciones
+                    </span>
                   </span>
                   <span className="hidden w-40 shrink-0 sm:block">
                     <span className="block text-right text-sm tabular-nums text-muted">
@@ -95,7 +98,7 @@ export function CourseMap() {
               </h2>
               {isOpen && (
                 <div id={`bloque-${b.id}`} className="border-t border-line">
-                  <p className="px-5 pt-4 text-sm text-muted">{b.description}</p>
+                  <p className="max-w-[68ch] px-4 pb-1 pt-4 text-sm text-muted sm:px-5">{b.description}</p>
                   <ul className="divide-y divide-line">
                     {b.levels.map((n) => {
                       const lv = levelInfo(n);
@@ -108,7 +111,7 @@ export function CourseMap() {
                           <Link
                             href={`/nivel/${n}`}
                             aria-current={here ? "step" : undefined}
-                            className="group relative flex items-center gap-4 px-5 py-3.5 hover:bg-soft/60"
+                            className="group relative flex items-center gap-3.5 px-4 py-3.5 hover:bg-soft/60 sm:gap-4 sm:px-5"
                           >
                             {here && <span aria-hidden className="absolute inset-y-0 left-0 w-0.5 bg-accent" />}
                             <span
@@ -124,13 +127,13 @@ export function CourseMap() {
                                 <span className="sr-only">Nivel {n}. </span>
                                 {lv.title}
                               </span>
-                              <span className="block truncate text-sm text-muted">{lv.description}</span>
+                              <span className="line-clamp-2 text-sm text-muted sm:line-clamp-none sm:truncate">{lv.description}</span>
                             </span>
                             <span className="hidden shrink-0 text-right text-sm text-muted md:block">
                               {lls.length} lecciones
                               <span className="block text-xs">{Math.round(minutesOfLevel(n) / 5) * 5} min</span>
                             </span>
-                            <span className="w-24 shrink-0 text-right">
+                            <span className="shrink-0 text-right empty:hidden sm:w-24 sm:empty:block">
                               {kind === "done" ? (
                                 <Status kind="done">Hecho</Status>
                               ) : here ? (
@@ -147,7 +150,7 @@ export function CourseMap() {
                     })}
                   </ul>
                   {b.practice && (
-                    <p className="border-t border-line px-5 py-3 text-sm">
+                    <p className="border-t border-line px-4 py-3 text-sm sm:px-5">
                       {b.practice.map((p) => (
                         <Link key={p.href} href={p.href} className="font-medium text-accent hover:underline">
                           Practica este bloque en el {p.label.charAt(0).toLowerCase() + p.label.slice(1)}

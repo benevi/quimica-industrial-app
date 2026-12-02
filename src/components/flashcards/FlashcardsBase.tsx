@@ -131,7 +131,7 @@ export function FlashcardsBase({
           </button>
         </div>
         <Bar pct={Math.round((i / queue.length) * 100)} label={`Tarjeta ${i + 1} de ${queue.length}`} />
-        <Card className="min-h-64 p-6 sm:p-8">
+        <Card className="min-h-64 p-5 sm:p-8">
           <Status kind="todo">{box ? `Caja ${box}` : "Nueva"}</Status>
           <p className="mt-3 text-xl font-semibold leading-snug">{c.front}</p>
           {flipped ? (
@@ -150,19 +150,19 @@ export function FlashcardsBase({
             <button
               type="button"
               onClick={() => setFlipped(true)}
-              className="mt-8 w-full rounded-md border border-dashed border-line-strong py-6 text-muted hover:border-accent hover:text-ink"
+              className="mt-8 flex w-full flex-col items-center gap-1 rounded-[var(--radius)] border border-line bg-soft px-4 py-6 font-medium text-ink transition-colors hover:border-line-strong"
             >
-              Piensa la respuesta y dale la vuelta <span className="text-xs">(espacio)</span>
+              Piensa la respuesta y dale la vuelta <span className="text-xs font-normal text-muted">(espacio)</span>
             </button>
           )}
         </Card>
         {flipped && (
           <div className="grid grid-cols-2 gap-3">
-            <button type="button" onClick={() => answer(false)} className="rounded-md border border-bad bg-bad-soft px-4 py-3 font-medium text-ink">
+            <button type="button" onClick={() => answer(false)} className="rounded-[var(--radius)] border border-bad bg-bad-soft px-4 py-3 text-left font-medium text-ink shadow-[var(--shadow)] transition-colors hover:bg-surface sm:text-center">
               No lo sabía <span className="text-xs text-muted">(1)</span>
               <span className="block text-xs font-normal text-muted">Vuelve al final y mañana</span>
             </button>
-            <button type="button" onClick={() => answer(true)} className="rounded-md border border-ok bg-ok-soft px-4 py-3 font-medium text-ink">
+            <button type="button" onClick={() => answer(true)} className="rounded-[var(--radius)] border border-ok bg-ok-soft px-4 py-3 text-left font-medium text-ink shadow-[var(--shadow)] transition-colors hover:bg-surface sm:text-center">
               Lo sabía <span className="text-xs text-muted">(2)</span>
               <span className="block text-xs font-normal text-muted">Vuelve en {SRS_DAYS[Math.min((box ?? 1) + 1, 5)]} días</span>
             </button>
@@ -278,7 +278,7 @@ export function FlashcardsBase({
                 type="button"
                 aria-pressed={on}
                 onClick={() => setChosen((x) => (on ? x.filter((y) => y !== d.id) : [...x, d.id]))}
-                className={`flex h-full flex-col rounded-[var(--radius)] border p-4 text-left ${on ? "border-accent bg-accent-soft" : "border-line bg-surface hover:border-accent"}`}
+                className={`card-link flex h-full flex-col rounded-[var(--radius-lg)] border p-4 text-left shadow-[var(--shadow)] ${on ? "border-accent bg-accent-soft shadow-[inset_0_0_0_1px_var(--accent)]" : "border-line bg-surface"}`}
               >
                 <span className="flex items-start justify-between gap-2">
                   <span className="t-card">{d.title}</span>

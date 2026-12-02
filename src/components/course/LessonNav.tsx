@@ -32,7 +32,7 @@ export function LessonPager({ slug }: { slug: string }) {
   return (
     <nav aria-label="Lecciones" className="grid gap-3 border-t border-line pt-6 sm:grid-cols-2">
       {r.prev ? (
-        <Link href={`/leccion/${r.prev.slug}${r.suffix}`} className="rounded-[var(--radius)] border border-line bg-surface p-4 hover:border-accent">
+        <Link href={`/leccion/${r.prev.slug}${r.suffix}`} className="card-link rounded-[var(--radius-lg)] border border-line bg-surface p-4 shadow-[var(--shadow)]">
           <span className="flex items-center gap-1 text-sm text-muted">
             <Icon name="back" className="h-3.5 w-3.5" /> Anterior
           </span>
@@ -42,7 +42,7 @@ export function LessonPager({ slug }: { slug: string }) {
         <span />
       )}
       {r.next ? (
-        <Link href={`/leccion/${r.next.slug}${r.suffix}`} className="rounded-[var(--radius)] border border-line bg-surface p-4 text-right hover:border-accent">
+        <Link href={`/leccion/${r.next.slug}${r.suffix}`} className="card-link rounded-[var(--radius-lg)] border border-line bg-surface p-4 shadow-[var(--shadow)] text-right">
           <span className="flex items-center justify-end gap-1 text-sm text-muted">
             {r.operator
               ? "Siguiente en la ruta del operador"
@@ -55,7 +55,7 @@ export function LessonPager({ slug }: { slug: string }) {
         </Link>
       ) : (
         r.operator && (
-          <Link href="/operador" className="rounded-[var(--radius)] border border-line bg-surface p-4 text-right hover:border-accent">
+          <Link href="/operador" className="card-link rounded-[var(--radius-lg)] border border-line bg-surface p-4 shadow-[var(--shadow)] text-right">
             <span className="text-sm text-muted">Última lección de la ruta</span>
             <span className="mt-1 block font-medium">Volver a la ruta del operador</span>
           </Link>

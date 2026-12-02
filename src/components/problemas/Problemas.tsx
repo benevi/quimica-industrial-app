@@ -91,10 +91,10 @@ export function Problemas({ lecciones, niveles }: { lecciones: Record<string, In
             {gs.map((x) => {
               const m = marcas[x.id];
               return (
-                <Card as="li" key={x.id} className="p-0">
-                  <button type="button" onClick={() => elegir(x.id)} className="flex h-full w-full flex-col items-start gap-1 rounded-[var(--radius)] p-4 text-left hover:bg-soft">
-                    <span className="font-medium">{x.titulo}</span>
-                    <span className="text-xs text-muted">
+                <Card as="li" key={x.id} className="card-link p-0">
+                  <button type="button" onClick={() => elegir(x.id)} className="group flex h-full w-full flex-col items-start gap-1 rounded-[var(--radius-lg)] p-4 text-left">
+                    <span className="t-card group-hover:text-accent">{x.titulo}</span>
+                    <span className="text-xs leading-relaxed text-muted">
                       {DIF[x.dificultad]} · {lecciones[x.leccion]?.title ?? x.leccion}
                     </span>
                     {m && m.intentos > 0 && (
@@ -163,8 +163,8 @@ function Jugador({
           Todos los problemas
         </button>
       </div>
-      <section className="rounded-[var(--radius)] border border-line bg-surface p-5 sm:p-6" aria-labelledby="problema-h">
-        <h2 id="problema-h" className="t-h3">
+      <section className="rounded-[var(--radius-lg)] border border-line bg-surface px-5 py-6 shadow-[var(--shadow)] sm:px-7" aria-labelledby="problema-h">
+        <h2 id="problema-h" className="t-h2">
           {g.titulo}
         </h2>
         <p className="mt-1 text-xs text-muted">
@@ -194,7 +194,7 @@ function Jugador({
                       if (estado === "mal") setEstado("pendiente");
                     }}
                     aria-describedby="problema-ayuda"
-                    className="w-40 rounded-md border border-line-strong bg-surface px-3 py-2 font-mono tabular-nums"
+                    className="w-40 rounded-[var(--radius)] border border-line-strong bg-surface px-3 py-2.5 font-mono tabular-nums"
                   />
                   {pr.unidad && <span className="font-mono text-muted">{pr.unidad}</span>}
                 </span>
@@ -227,7 +227,7 @@ function Jugador({
               )}
             </div>
             {verSolucion && (
-              <div className="mt-4 rounded-md bg-soft p-4 text-sm">
+              <div className="mt-4 rounded-[var(--radius)] border border-line bg-soft p-4 text-sm sm:p-5">
                 <p className="mb-2 font-medium">Solución paso a paso</p>
                 <ol className="list-decimal space-y-1.5 pl-5">
                   {pr.pasos.map((paso, i) => (
@@ -242,7 +242,7 @@ function Jugador({
         ) : (
           <p className="mt-4 text-muted">Preparando el problema…</p>
         )}
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap gap-3 border-t border-line pt-5">
           <button type="button" className={estado === "pendiente" ? btn.secondary : btn.primary} onClick={otro}>
             Otro problema de este tipo
           </button>

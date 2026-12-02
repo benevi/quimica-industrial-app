@@ -22,7 +22,7 @@ export function LessonImages({ media }: { media: Pick<Media, "images" | "ghs" | 
           {media.images.map((id) => {
             const im = images[id];
             return (
-              <figure key={id} className="flex flex-col overflow-hidden rounded-xl border border-line bg-bg">
+              <figure key={id} className="flex flex-col overflow-hidden rounded-[var(--radius)] border border-line bg-bg">
                 <button
                   type="button"
                   onClick={() => setOpen(id)}
@@ -57,7 +57,7 @@ export function LessonImages({ media }: { media: Pick<Media, "images" | "ghs" | 
               GHS hazard pictograms
             </span>
           </h3>
-          <div className="grid grid-cols-3 gap-3 rounded-xl border border-line bg-white p-4 text-neutral-900 sm:grid-cols-5 lg:grid-cols-9">
+          <div className="grid grid-cols-3 gap-3 rounded-[var(--radius)] border border-line bg-white p-4 text-neutral-900 sm:grid-cols-5 lg:grid-cols-9">
             {ghsCodes.map((c) => (
               <GhsPictogram key={c} code={c} size={64} showLabel />
             ))}
@@ -79,7 +79,7 @@ export function LessonImages({ media }: { media: Pick<Media, "images" | "ghs" | 
             {g.ids.map((id) => {
               const s = signs[id];
               return (
-                <li key={id} className="flex flex-col items-center gap-1.5 rounded-xl border border-line bg-white p-3 text-center text-neutral-900">
+                <li key={id} className="flex flex-col items-center gap-1.5 rounded-[var(--radius)] border border-line bg-white p-3 text-center text-neutral-900">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`/media/senales/${s.file}`} alt={s.label} width={72} height={72} loading="lazy" className="h-[72px] w-[72px] object-contain" />
                   <span className="text-xs font-medium leading-tight">{s.label}</span>

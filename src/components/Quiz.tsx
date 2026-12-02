@@ -53,9 +53,9 @@ export function QuizCore({
   }
 
   return (
-    <section className="rounded-[var(--radius)] border border-line bg-surface p-5 sm:p-6">
-      <h2 className="mb-1 flex flex-wrap items-baseline gap-x-2 text-lg font-semibold">
-        Comprueba lo que sabes <span lang="en" className="text-sm font-normal text-muted">Quick check</span>
+    <section className="rounded-[var(--radius-lg)] border border-line bg-surface px-5 py-6 shadow-[var(--shadow)] sm:px-7">
+      <h2 className="mb-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+        <span className="t-h2">Comprueba lo que sabes</span> <span lang="en" className="text-sm font-normal text-muted">Quick check</span>
       </h2>
       {prev?.done && !checked && (
         <p className="mb-3 text-sm text-muted">
@@ -77,7 +77,7 @@ export function QuizCore({
         ))}
       </ol>
 
-      <div className="mt-6 flex flex-wrap items-center gap-3">
+      <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-line pt-5">
         {!checked ? (
           <button
             onClick={check}
@@ -88,7 +88,7 @@ export function QuizCore({
           </button>
         ) : (
           <>
-            <p className="font-medium" role="status">
+            <p className="mr-1 text-lg font-semibold tabular-nums" role="status">
               Resultado: {score}/{questions.length}
             </p>
             <button onClick={retry} className={btn.secondary}>

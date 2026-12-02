@@ -95,21 +95,21 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         <Section id="vocabulario" {...step("vocabulario")} title="Vocabulario" en="Vocabulary">
           <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
             {lesson.terms.map((t) => (
-              <div key={t.es} className="rounded-[var(--radius)] bg-soft px-3.5 py-2.5">
+              <div key={t.es} className="rounded-[var(--radius)] bg-soft px-4 py-3">
                 <dt>
-                  <span className="font-medium">{t.es}</span>
-                  <span lang="en" className="ml-2 text-sm text-accent">
+                  <span className="block font-medium leading-snug">{t.es}</span>
+                  <span lang="en" className="mt-0.5 block text-sm leading-snug text-accent">
                     {t.en}
                   </span>
                 </dt>
-                <dd className="mt-0.5 text-sm text-muted">{t.def}</dd>
+                <dd className="mt-1.5 text-sm leading-relaxed text-muted">{t.def}</dd>
               </div>
             ))}
           </dl>
         </Section>
 
         {practicas[lesson.slug] && (
-          <section aria-labelledby="practica-h" className="rounded-[var(--radius)] border border-line bg-surface px-5 py-5 sm:px-6">
+          <section aria-labelledby="practica-h" className="rounded-[var(--radius-lg)] border border-line bg-surface px-5 py-6 shadow-[var(--shadow)] sm:px-7">
             <h2 id="practica-h" className="mb-3 flex flex-wrap items-baseline gap-x-2.5">
               <span className="t-h2">Practícalo en el simulador</span>
               <span lang="en" className="text-sm text-muted">
@@ -119,7 +119,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
             <ul className="grid gap-3 sm:grid-cols-2">
               {practicas[lesson.slug].map((p) => (
                 <li key={p.href}>
-                  <Link href={p.href} className="block rounded-[var(--radius)] border border-line bg-surface p-4 hover:border-accent">
+                  <Link href={p.href} className="card-link block h-full rounded-[var(--radius)] border border-line bg-surface p-4">
                     <span className="font-medium text-accent">{p.label}</span>
                     <span className="mt-1 block text-sm text-muted">{p.detalle}</span>
                   </Link>
@@ -130,7 +130,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         )}
 
         {GENERADORES.some((g) => g.leccion === lesson.slug) && (
-          <section aria-labelledby="problemas-h" className="rounded-[var(--radius)] border border-line bg-surface px-5 py-5 sm:px-6">
+          <section aria-labelledby="problemas-h" className="rounded-[var(--radius-lg)] border border-line bg-surface px-5 py-6 shadow-[var(--shadow)] sm:px-7">
             <h2 id="problemas-h" className="mb-3 flex flex-wrap items-baseline gap-x-2.5">
               <span className="t-h2">Problemas para practicar</span>
               <span lang="en" className="text-sm text-muted">
@@ -141,7 +141,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
             <ul className="grid gap-3 sm:grid-cols-2">
               {GENERADORES.filter((g) => g.leccion === lesson.slug).map((g) => (
                 <li key={g.id}>
-                  <Link href={`/problemas?tema=${g.id}`} className="block rounded-[var(--radius)] border border-line bg-surface p-4 hover:border-accent">
+                  <Link href={`/problemas?tema=${g.id}`} className="card-link block h-full rounded-[var(--radius)] border border-line bg-surface p-4">
                     <span className="font-medium text-accent">{g.titulo}</span>
                   </Link>
                 </li>
@@ -191,19 +191,19 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="overflow-hidden rounded-[var(--radius)] border border-line bg-surface">
-      <h2 className={`flex flex-wrap items-center gap-x-3 gap-y-1 px-5 pt-6 sm:px-8 ${sheet ? "border-b border-dashed border-line-strong pb-4" : ""}`}>
-        <span aria-hidden className="bubble h-8 w-8 text-[0.85rem] font-semibold tabular-nums">
+    <section id={id} className="overflow-hidden rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)]">
+      <h2 className={`flex items-start gap-3 px-5 pt-6 sm:px-7 ${sheet ? "border-b border-line pb-5" : ""}`}>
+        <span aria-hidden className="bubble -mt-[3px] h-8 w-8 text-[0.85rem] font-semibold tabular-nums">
           {n + 1}
         </span>
-        <span className="t-h2">{title}</span>
-        <span lang="en" className="text-sm text-muted">
-          {en}
+        <span className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+          <span className="t-h2">{title}</span>
+          <span lang="en" className="text-sm font-normal text-muted">
+            {en}
+          </span>
         </span>
       </h2>
-      <div className={`px-5 pb-6 pt-4 sm:px-6`}>
-        {children}
-      </div>
+      <div className={`px-5 pb-7 sm:px-7 ${sheet ? "pt-5" : "pt-4"}`}>{children}</div>
     </section>
   );
 }

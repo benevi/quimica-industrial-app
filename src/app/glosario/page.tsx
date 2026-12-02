@@ -21,8 +21,8 @@ const terms = allTerms.map((t) => {
 });
 
 const chip = (on: boolean) =>
-  `inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm ${
-    on ? "border-accent bg-accent-soft font-medium text-accent" : "border-line bg-surface text-ink hover:border-accent"
+  `inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-sm transition-colors ${
+    on ? "border-accent bg-accent-soft font-medium text-accent" : "border-line bg-surface text-ink hover:border-line-strong"
   }`;
 
 export default function Glosario() {
@@ -66,7 +66,7 @@ export default function Glosario() {
       />
 
       {/* Búsqueda: siempre a mano mientras recorres la lista */}
-      <div className="sticky top-14 lg:top-0 z-10 -mx-4 border-b border-line bg-bg/95 px-4 py-3 backdrop-blur sm:-mx-8 sm:px-8">
+      <div className="sticky top-14 z-10 -mx-4 border-b border-line bg-bg/95 px-4 py-3 backdrop-blur sm:mx-0 sm:px-0 lg:top-0">
         <label className="relative block">
           <span className="sr-only">Buscar término</span>
           <Icon name="search" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
@@ -75,7 +75,7 @@ export default function Glosario() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Buscar en español o en inglés (p. ej. «yield» o «camisa»)"
-            className="w-full rounded-md border border-line-strong bg-surface py-2.5 pl-9 pr-4"
+            className="w-full rounded-[var(--radius)] border border-line-strong bg-surface py-2.5 pl-9 pr-4 shadow-[var(--shadow)]"
           />
         </label>
         <p className="mt-2 text-sm text-muted" aria-live="polite">
@@ -84,7 +84,7 @@ export default function Glosario() {
       </div>
 
       <div className="mt-4 space-y-3">
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por bloque">
+        <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0" role="group" aria-label="Filtrar por bloque">
           <button type="button" onClick={() => setBlock("all")} aria-pressed={block === "all"} className={chip(block === "all")}>
             Todos
           </button>
@@ -99,7 +99,7 @@ export default function Glosario() {
           {letters
             .filter((L) => present.has(L))
             .map((L) => (
-              <a key={L} href={`#letra-${L}`} className="grid h-7 w-7 place-items-center rounded-md font-medium text-ink hover:bg-accent-soft hover:text-accent">
+              <a key={L} href={`#letra-${L}`} className="grid h-8 w-8 place-items-center rounded-[8px] font-medium text-ink hover:bg-accent-soft hover:text-accent">
                 {L}
               </a>
             ))}
@@ -107,15 +107,15 @@ export default function Glosario() {
       </div>
 
       {siglasVisibles.length > 0 && (
-        <details className="group mt-6 rounded-[var(--radius)] border border-line bg-surface" open={q.trim().length > 0}>
-          <summary className="flex cursor-pointer list-none items-center gap-3 px-5 py-3 [&::-webkit-details-marker]:hidden">
+        <details className="group mt-6 rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)]" open={q.trim().length > 0}>
+          <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3.5 sm:px-5 [&::-webkit-details-marker]:hidden">
             <Icon name="chevron" className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-90" />
             <span className="min-w-0 flex-1">
               <span className="t-card text-ink">Siglas ({siglasVisibles.length})</span>{" "}
               <span className="text-sm text-muted">qué significa cada una, aunque la lección que lees la use sin explicarla</span>
             </span>
           </summary>
-          <dl className="grid gap-x-6 gap-y-2 border-t border-line px-5 py-4 text-sm sm:grid-cols-[minmax(0,9rem)_1fr]">
+          <dl className="grid gap-x-6 gap-y-2 border-t border-line px-4 py-4 text-sm sm:grid-cols-[minmax(0,9rem)_1fr] sm:px-5">
             {siglasVisibles.map((x) => (
               <div key={x.sigla} className="contents">
                 <dt className="font-mono font-medium">{x.sigla}</dt>
@@ -138,14 +138,14 @@ export default function Glosario() {
           <section key={L} id={`letra-${L}`} className="scroll-mt-40" aria-labelledby={`letra-${L}-h`}>
             <h2
               id={`letra-${L}-h`}
-              className="mb-3 border-b border-line pb-1 text-[1.75rem] font-semibold leading-none text-ink"
+              className="mb-3 flex items-baseline gap-3 text-[1.6rem] font-semibold leading-none text-ink after:h-px after:flex-1 after:bg-line"
             >
               {L}
             </h2>
             <Card as="div">
               <ul className="divide-y divide-line">
                 {ts.map((t) => (
-                  <li key={`${t.es}-${t.lesson}`} className="grid gap-1 px-5 py-3.5 sm:grid-cols-[minmax(0,15rem)_1fr] sm:gap-6">
+                  <li key={`${t.es}-${t.lesson}`} className="grid gap-1.5 px-4 py-3.5 sm:grid-cols-[minmax(0,15rem)_1fr] sm:gap-6 sm:px-5">
                     <div>
                       <p className="t-card text-ink">{t.es}</p>
                       <p lang="en" className="text-sm text-muted">

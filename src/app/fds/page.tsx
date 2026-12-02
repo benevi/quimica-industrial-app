@@ -49,7 +49,7 @@ export default function FdsPage() {
             <li key={s.id}>
               <Link
                 href={`/fds/${s.id}`}
-                className="group flex h-full flex-col gap-2 rounded-[var(--radius)] border border-line bg-surface p-4 hover:border-accent"
+                className="group flex h-full flex-col gap-2 card-link rounded-[var(--radius-lg)] border border-line bg-surface p-4 shadow-[var(--shadow)]"
               >
                 <div className="flex flex-wrap gap-1">
                   {s.pictograms.map((c) => (
@@ -121,7 +121,7 @@ export default function FdsPage() {
                 <strong>Sección 9</strong>: punto de inflamación, ebullición, densidad. ¿Arde a temperatura ambiente? ¿Flota?
               </li>
             </ul>
-            <p className="mt-3 max-w-[68ch] rounded-md bg-warn-soft px-3 py-2 text-sm">
+            <p className="mt-3 max-w-[68ch] rounded-[var(--radius)] bg-warn-soft px-3 py-2 text-sm">
               La FDS la exige el <strong>Reglamento REACH</strong> (CE 1907/2006, anexo II). Tiene siempre las mismas 16 secciones en el mismo orden y debe
               estar en español y a tu alcance en planta.
             </p>
@@ -174,7 +174,7 @@ export default function FdsPage() {
           >
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {(Object.keys(pictograms) as GhsCode[]).map((c) => (
-                <li key={c} className="flex gap-3 rounded-md border border-line p-3">
+                <li key={c} className="flex gap-3 rounded-[var(--radius)] border border-line p-3">
                   <GhsPictogram code={c} size={72} />
                   <div className="text-sm">
                     <p className="font-medium">

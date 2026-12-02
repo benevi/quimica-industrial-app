@@ -27,7 +27,7 @@ export function LessonMedia({ media }: { media: Media }) {
 function SimCard({ s }: { s: Sim }) {
   const [on, setOn] = useState(false);
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-bg">
+    <div className="overflow-hidden rounded-[var(--radius)] border border-line bg-bg">
       <div className="relative aspect-[16/10] w-full bg-soft">
         {on ? (
           <iframe src={phetUrl(s.sim)} title={`Simulación: ${s.title}`} allowFullScreen className="absolute inset-0 h-full w-full border-0 bg-white" />
@@ -63,7 +63,7 @@ function SimCard({ s }: { s: Sim }) {
 function VideoCard({ v }: { v: Video }) {
   const [play, setPlay] = useState(false);
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-bg">
+    <div className="overflow-hidden rounded-[var(--radius)] border border-line bg-bg">
       <div className="relative aspect-video w-full bg-black">
         {play ? (
           <iframe

@@ -66,7 +66,7 @@ export function LessonSidebar({
                 <a
                   href={`#${s.id}`}
                   aria-current={on ? "location" : undefined}
-                  className={`flex items-center gap-2.5 rounded-md px-2 py-1 ${on ? "font-semibold text-ink" : "text-muted hover:text-ink"}`}
+                  className={`flex items-center gap-2.5 rounded-[8px] px-2 py-1 ${on ? "font-semibold text-ink" : "text-muted hover:text-ink"}`}
                 >
                   <span aria-hidden className={`bubble h-6 w-6 text-xs tabular-nums ${on ? "bubble-current" : "text-muted"}`}>
                     {i + 1}
@@ -93,7 +93,7 @@ export function LessonSidebar({
                 <Link
                   href={`/leccion/${s.slug}`}
                   aria-current={here ? "page" : undefined}
-                  className={`relative flex items-start gap-2 rounded-md px-2 py-1 leading-snug ${
+                  className={`relative flex items-start gap-2 rounded-[8px] px-2 py-1 leading-snug ${
                     here ? "bg-accent-soft font-semibold text-ink" : "text-muted hover:text-ink"
                   }`}
                 >

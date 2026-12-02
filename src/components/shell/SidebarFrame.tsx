@@ -152,7 +152,7 @@ export function SidebarFrame({
           onClick={() => setOpen(true)}
           aria-label="Abrir el menú"
           aria-expanded={open}
-          className="grid h-10 w-10 place-items-center rounded-md text-[var(--sidebar-ink)] hover:bg-[var(--sidebar-hover)]"
+          className="grid h-10 w-10 place-items-center rounded-[8px] text-[var(--sidebar-ink)] hover:bg-[var(--sidebar-hover)]"
         >
           <Icon name="menu" />
         </button>
@@ -162,7 +162,7 @@ export function SidebarFrame({
             type="button"
             onClick={onSearch}
             aria-label="Buscar"
-            className="ml-auto grid h-10 w-10 place-items-center rounded-md text-[var(--sidebar-ink)] hover:bg-[var(--sidebar-hover)]"
+            className="ml-auto grid h-10 w-10 place-items-center rounded-[8px] text-[var(--sidebar-ink)] hover:bg-[var(--sidebar-hover)]"
           >
             <Icon name="search" />
           </button>
@@ -172,13 +172,13 @@ export function SidebarFrame({
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menú">
           <div className="absolute inset-0 bg-[rgb(20_26_38/0.4)]" onClick={() => setOpen(false)} />
           <aside ref={drawer} data-sidebar className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-[var(--sidebar)] shadow-2xl">
-            <div className="flex items-center justify-between px-3 pb-5 pt-4">
+            <div className="flex items-center justify-between px-3 pb-3 pt-3">
               {brand}
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Cerrar el menú"
-                className="grid h-10 w-10 place-items-center rounded-md text-[var(--sidebar-ink)] hover:bg-[var(--sidebar-hover)]"
+                className="grid h-10 w-10 place-items-center rounded-[8px] text-[var(--sidebar-ink)] hover:bg-[var(--sidebar-hover)]"
               >
                 <Icon name="close" />
               </button>
