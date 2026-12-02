@@ -1048,7 +1048,8 @@ export function runCrystallization(s: Sim, seedT: number, seeded: boolean, ramp:
   c.ramp = ramp;
   c.finalT = finalT;
   c.hold = hold;
-  c.quality = seeded && ramp >= 120 && seedT >= 55 && seedT <= 65 ? "buena" : "finos";
+  // Siembra dentro de la ventana de la hoja (58–62 °C): por encima de ~64 °C la disolución no está sobresaturada y la semilla se disuelve
+  c.quality = seeded && ramp >= 120 && seedT >= 58 && seedT <= 62 ? "buena" : "finos";
   if (ramp < 30) {
     raise(s, "choque_termico_r102", { what: `Programaste el enfriamiento de 80 °C a ${finalT} °C en solo ${ramp} min. La camisa pasa a glicol a −10 °C con la masa a 80 °C: el vidrio no aguanta la diferencia y se agrieta.` });
     return;

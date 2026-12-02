@@ -115,7 +115,7 @@ Ya tienes las piezas. Si entre un lavado y el siguiente se sigue pasando gas, la
 - Cada lavado: 1,5 × 300 L = 450 L.
 - Total: 2 × 450 L = 900 L.
 
-**Cálculo 2: balance de lo que entra y lo que sale.** Entran 1200 kg de suspensión y 480 kg de disolvente de lavado: 1680 kg. Por la línea de filtrado se recogen 1430 kg entre aguas madres y lavados.
+**Cálculo 2: balance de lo que entra y lo que sale.** Otro ejemplo, con un lavado distinto del cálculo 1. Entran 1200 kg de suspensión y 480 kg de disolvente de lavado: 1680 kg. Por la línea de filtrado se recogen 1430 kg entre aguas madres y lavados.
 
 - Torta húmeda que queda dentro: 1680 − 1430 = 250 kg.
 - En el secado se recogen 50 kg de disolvente. Producto seco esperado: 250 − 50 = 200 kg.

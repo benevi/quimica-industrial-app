@@ -48,6 +48,7 @@ Claves: **Leído** = texto leído en el documento descargado. **Fragmento** = ci
 | Test: 27/180 = 15 %; 180 − 27 = 153 kg | Cálculo | Recalculado con node |
 | Test: 2,0 − 0,3 = 1,7 bar | Cálculo | Recalculado con node |
 | Valores del ejemplo de planta (FD-402, KR-17, 1,5 bar, 450 L, 50 °C, 25 °C, 196 kg) | Inventados; así se dice en el texto | No son datos técnicos |
+| Revisión de 12/2026: el cálculo 2 (480 kg de lavado) y el ejemplo de planta (dos lavados de 450 L, 196 kg descargados) no son el mismo lote; se añade «Otro ejemplo, con un lavado distinto del cálculo 1» para que no se lean como una sola cuenta (900 L de isopropanol no pesan 480 kg) | Revisión `docs/revision/2026-12-niveles-12-y-15.md` | Aclaración de coherencia; sin datos nuevos |
 
 Comprobaciones de formato: el archivo `.ts` compila con `tsc --strict` contra `src/content/types.ts`; el body no contiene flechas, comillas invertidas ni `${`.
 
