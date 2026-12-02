@@ -82,3 +82,9 @@ Todos los documentos se descargaron con curl el 21 de noviembre de 2026, se pasa
 - Los plazos de conservación de la muestra de reserva (11.71) se omiten aquí a propósito porque ya están en `envasado-a-fondo` y `conservacion-y-custodia`.
 - Tablas de tiempos de relajación por disolvente (tabla 3 de la NTP 768): no se reproducen.
 - Diseños comerciales de tomamuestras cerrados o tomamuestras a vacío para secaderos: sin fuente de fabricante leída; se menciona solo que «algunos equipos» los tienen.
+
+## Revisión de diciembre de 2026
+
+| Cambio | Motivo | Estado |
+|---|---|---|
+| «La NTP 225 del INSST explica…» pasa a «La nota técnica de prevención (NTP) 225 del INSST explica…», y la frase siguiente queda «Las NTP 225 y 768 piden» | Regla del proyecto: la sigla se explica la primera vez que sale en la lección (antes se explicaba en la segunda mención). No cambia ningún dato | Corregido el 02/12/2026 |
