@@ -51,7 +51,7 @@ export function Readiness({ summary, compact = false }: { summary: PrepSummary; 
     );
 
   return (
-    <Card as="section" className="p-5">
+    <Card as="section" className="p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <h2 className="t-h2">¿Estás listo?</h2>
         <Status kind={kind}>{r.status}</Status>
@@ -62,14 +62,18 @@ export function Readiness({ summary, compact = false }: { summary: PrepSummary; 
       <Bar pct={r.pct} className="mt-3" label="Preparación" />
       <ul className="mt-4 divide-y divide-line text-sm">
         {r.crit.map((c) => (
-          <li key={c.key} className="flex items-start gap-3 py-2.5">
-            <Icon name="check" className={`mt-0.5 h-4 w-4 shrink-0 ${c.ok ? "text-ok" : "text-line-strong"}`} />
+          <li key={c.key} className="flex items-start gap-3 py-3">
+            {c.ok ? (
+              <span aria-hidden className="mt-0.5 grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full bg-accent text-[var(--on-accent)]"><Icon name="tick" className="h-3 w-3" /></span>
+            ) : (
+              <span aria-hidden className="mt-0.5 h-[18px] w-[18px] shrink-0 rounded-full border-[1.5px] border-line-strong" />
+            )}
             <span className="min-w-0 flex-1">
               <span className="font-medium">{c.label}</span>
               <span className="block text-muted">{c.detail}</span>
             </span>
             {c.href && !c.ok && (
-              <Link href={c.href} className={`${btn.quiet} shrink-0`}>
+              <Link href={c.href} className={`${btn.quiet} -my-1 shrink-0`}>
                 Ir ahora
               </Link>
             )}

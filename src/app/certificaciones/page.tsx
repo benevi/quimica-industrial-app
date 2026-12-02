@@ -120,7 +120,7 @@ export default function CertificacionesPage() {
         <ul className="grid gap-3 md:grid-cols-3">
           {summaries.map(({ p, summary }) => (
             <li key={p.certId}>
-              <Link href={`/certificaciones/${p.certId}`} className="group flex h-full flex-col rounded-[var(--radius)] border border-line bg-surface p-4 hover:border-accent">
+              <Link href={`/certificaciones/${p.certId}`} className="card-link group flex h-full flex-col rounded-[var(--radius-lg)] border border-line bg-surface p-5 shadow-[var(--shadow)]">
                 <h3 className="t-card group-hover:text-accent">{p.title}</h3>
                 <div className="mt-auto pt-4">
                   <Readiness summary={summary} compact />

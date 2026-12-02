@@ -11,7 +11,7 @@ export function SyllabusProgress({ mode, items }: { mode: "lessons" | "cases"; i
   const { state } = useCertState();
   if (items.length === 0) return <p className="mt-1 text-xs text-muted">Sin lección específica todavía: estúdialo con el banco de preguntas.</p>;
   return (
-    <ul className={mode === "cases" ? "mt-3 grid gap-2 md:grid-cols-2" : "mt-1.5 flex flex-wrap gap-x-4 gap-y-1"}>
+    <ul className={mode === "cases" ? "mt-3 grid gap-2.5 md:grid-cols-2" : "mt-1.5 flex flex-wrap gap-x-4 gap-y-1"}>
       {items.map((it) => {
         if (mode === "lessons") {
           const done = progress[it.id]?.done;
@@ -34,14 +34,18 @@ export function SyllabusProgress({ mode, items }: { mode: "lessons" | "cases"; i
           <li key={it.id}>
             <Link
               href={`/supuesto/${it.id}`}
-              className="group flex items-center gap-3 rounded-[var(--radius)] border border-line bg-surface px-3 py-2.5 text-sm hover:border-accent"
+              className="card-link group flex h-full items-start gap-3 rounded-[var(--radius)] border border-line bg-surface px-3.5 py-3 text-sm shadow-[var(--shadow)]"
             >
-              <Icon name="check" className={`h-4 w-4 shrink-0 ${passed ? "text-ok" : "text-line-strong"}`} />
-              <span className="flex-1 group-hover:text-accent">
+              {passed ? (
+                <span aria-hidden className="mt-0.5 grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full bg-accent text-[var(--on-accent)]"><Icon name="tick" className="h-3 w-3" /></span>
+              ) : (
+                <span aria-hidden className="mt-0.5 h-[18px] w-[18px] shrink-0 rounded-full border-[1.5px] border-line-strong" />
+              )}
+              <span className="min-w-0 flex-1 leading-snug group-hover:text-accent">
                 {it.title}
                 {passed && <span className="sr-only"> (superado)</span>}
               </span>
-              <span className="text-xs tabular-nums text-muted">
+              <span className="shrink-0 pt-px text-xs tabular-nums text-muted">
                 <span className="t-tag">{it.unit}</span>
                 {best !== undefined ? ` · ${Math.round(best * 100)} %` : ""}
               </span>
