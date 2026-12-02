@@ -179,7 +179,7 @@ En planta manda siempre el procedimiento vigente (SOP): los tiempos, los límite
   plant: `
 En el reactor R-301 (equipo ficticio) termina la adición de reactivo del lote FX-24-117 del intermedio INT-7 (producto ficticio). La hoja manda mantener a 45 °C con agitación y tomar una muestra a las 2 h para el control en proceso: el material de partida debe quedar por debajo del 1,0 % en área (valor de ejemplo).
 
-Victor toma la muestra a las 10:00 con el tomamuestras cerrado, la rotula con lote, etapa, hora y su firma, y la lleva al laboratorio. Allí la registran a las 10:15.
+Raúl toma la muestra a las 10:00 con el tomamuestras cerrado, la rotula con lote, etapa, hora y su firma, y la lleva al laboratorio. Allí la registran a las 10:15.
 
 La analista ya tiene preparado el cromatógrafo HP-701 (equipo ficticio) con la columna C18 COL-034, que lleva 412 inyecciones registradas. Al arrancar, la presión sube a 160 bar cuando lo normal con ese método son 110 bar (valores de ejemplo). En vez de lanzar la secuencia, cambia la precolumna, que estaba sucia, y la presión vuelve a 112 bar. Anota el cambio en el cuaderno del equipo.
 

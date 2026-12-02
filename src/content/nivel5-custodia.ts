@@ -167,7 +167,7 @@ En tu planta manda siempre el procedimiento vigente (SOP): envase, plazo, condic
   plant: `
 Lote ficticio K7-2611, producto ficticio API-K7. El secadero de vacío SD-305 lleva 14 horas. La hoja de producción pide una muestra de control en proceso para medir disolvente residual, con un plazo de análisis de 4 horas desde la toma (valor de ejemplo).
 
-A las 02:15, según el reloj del panel, Victor toma la muestra por la válvula tomamuestras cerrada del secadero. Usa un vial de vidrio ámbar con tapón de rosca y sello interior, lo llena casi hasta arriba y lo cierra al momento. Allí mismo pega la etiqueta impresa del sistema del laboratorio, con el lote, el punto SD-305, la fecha, la hora 02:15 y sus iniciales. Pone el precinto numerado que pide el procedimiento y anota su número en la hoja.
+A las 02:15, según el reloj del panel, Raúl toma la muestra por la válvula tomamuestras cerrada del secadero. Usa un vial de vidrio ámbar con tapón de rosca y sello interior, lo llena casi hasta arriba y lo cierra al momento. Allí mismo pega la etiqueta impresa del sistema del laboratorio, con el lote, el punto SD-305, la fecha, la hora 02:15 y sus iniciales. Pone el precinto numerado que pide el procedimiento y anota su número en la hoja.
 
 Firma el paso de la hoja con la hora real de la toma, no con la hora prevista que figura en la instrucción (02:00). Lleva el vial al laboratorio en la caja de transporte, sin paradas. A las 02:31 lo entrega en la ventanilla de recepción. La analista comprueba que la etiqueta coincide con la solicitud, que el precinto está entero y que hay cantidad suficiente. Registra la muestra con el número de laboratorio QC-26-11873 (ficticio) y anota la hora de recepción.
 

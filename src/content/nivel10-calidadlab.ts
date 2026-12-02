@@ -163,7 +163,7 @@ Los valores de los ejercicios son de ejemplo. En planta y en el laboratorio mand
   plant: `
 Todo es ficticio: empresa, equipos, códigos y números.
 
-Martes, turno de mañana. Victor descarga el secadero SD-301 del intermedio ficticio IX-40 y toma la muestra de humedad final. En el pequeño laboratorio de controles en proceso, junto a la sala, la termobalanza TB-02 da 0,42 %. El lavado de la cubeta deja unos mililitros de acetona: Victor los vierte en la garrafa del grupo II (no halogenados), la de etiqueta verde en la codificación que propone la NTP 480, comprueba la etiqueta (contenido, productor, fecha de inicio) y la deja cerrada.
+Martes, turno de mañana. Raúl descarga el secadero SD-301 del intermedio ficticio IX-40 y toma la muestra de humedad final. En el pequeño laboratorio de controles en proceso, junto a la sala, la termobalanza TB-02 da 0,42 %. El lavado de la cubeta deja unos mililitros de acetona: Raúl los vierte en la garrafa del grupo II (no halogenados), la de etiqueta verde en la codificación que propone la NTP 480, comprueba la etiqueta (contenido, productor, fecha de inicio) y la deja cerrada.
 
 Por la tarde, en la reunión de turno, la jefa de control de calidad, Nuria, explica por qué el laboratorio central repite esta semana la valoración de agua por Karl Fischer de dos lotes. En la última ronda de un ensayo de aptitud externo, su resultado dio z = −2,6: cuestionable, por debajo del valor asignado. No es un fuera de especificación de ningún lote, pero el sistema de calidad pide investigarlo.
 

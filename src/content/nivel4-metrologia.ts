@@ -200,7 +200,7 @@ Por eso:
 En planta manda siempre el procedimiento vigente (SOP): fija básculas, verificaciones, intervalos y reglas de decisión.
 `,
   plant: `
-Valores y códigos de ejemplo. Victor carga 25,00 kg del intermedio ficticio IX-40 en el reactor R-301 usando la báscula WS-205. Antes de pesar mira la etiqueta: calibrada en marzo, próxima calibración en marzo del año siguiente. Hace la verificación diaria con la pesa patrón de 20,000 kg: marca 20,01 kg, dentro del criterio de ±0,02 kg del procedimiento. Lo anota y pesa.
+Valores y códigos de ejemplo. Raúl carga 25,00 kg del intermedio ficticio IX-40 en el reactor R-301 usando la báscula WS-205. Antes de pesar mira la etiqueta: calibrada en marzo, próxima calibración en marzo del año siguiente. Hace la verificación diaria con la pesa patrón de 20,000 kg: marca 20,01 kg, dentro del criterio de ±0,02 kg del procedimiento. Lo anota y pesa.
 
 Días después, el producto seco del secadero SD-303 da en el laboratorio una riqueza de 98,3 % frente a una especificación de 98,0 a 102,0 %. Un compañero dice: «Está justo, pidamos que lo repitan». La supervisora explica que el método tiene una incertidumbre de unos 0,6 %, que los límites ya cuentan con esa variación y que la regla de decisión del laboratorio es comparar el resultado con el límite. Cumple. Repetir sin motivo para «asegurar» no está permitido.
 

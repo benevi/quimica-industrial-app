@@ -199,11 +199,11 @@ Lote 0512 de FX-101, un producto ficticio. La especificación pide la impureza B
 
 La analista guarda las disoluciones y avisa a su supervisor. Repasan cálculos, patrones, idoneidad del sistema y cromatogramas; reinyectan la misma disolución y sale igual. No hay error de laboratorio: el OOS pasa a fase II y el lote sigue en cuarentena.
 
-Andrés, de QA, reúne a Producción, Mantenimiento y Desarrollo, y lee la hoja de producción del reactor R-101. Victor había anotado la adición del reactivo de 13:05 a 13:37, dentro del intervalo de la hoja (30 a 90 minutos). En los diez lotes anteriores la adición había durado entre 55 y 65 minutos. Victor, en la entrevista, recuerda que la bomba dosificadora P-104 era nueva y que la pantalla mostraba más caudal que la anterior. En este proceso ficticio, la impureza B se forma más cuanto más deprisa entra el reactivo.
+Andrés, de QA, reúne a Producción, Mantenimiento y Desarrollo, y lee la hoja de producción del reactor R-101. Raúl había anotado la adición del reactivo de 13:05 a 13:37, dentro del intervalo de la hoja (30 a 90 minutos). En los diez lotes anteriores la adición había durado entre 55 y 65 minutos. Raúl, en la entrevista, recuerda que la bomba dosificadora P-104 era nueva y que la pantalla mostraba más caudal que la anterior. En este proceso ficticio, la impureza B se forma más cuanto más deprisa entra el reactivo.
 
 Mantenimiento confirma que la P-104 se cambió el mes anterior y que nadie revisó el caudal en la hoja. La investigación se extiende a los dos lotes fabricados desde el cambio: uno dio 0,12 %, dentro pero fuera de tendencia.
 
-QA decide reprocesar el lote 0512 con la recristalización que ya forma parte del proceso, y volver a analizarlo. La hoja pasa a pedir un caudal y una duración de adición más estrechos, con la lectura del caudalímetro anotada. Se revisan las hojas de los demás equipos con bomba nueva. Sin las horas que Victor escribió, nadie habría visto que esa adición fue la más rápida de todas.
+QA decide reprocesar el lote 0512 con la recristalización que ya forma parte del proceso, y volver a analizarlo. La hoja pasa a pedir un caudal y una duración de adición más estrechos, con la lectura del caudalímetro anotada. Se revisan las hojas de los demás equipos con bomba nueva. Sin las horas que Raúl escribió, nadie habría visto que esa adición fue la más rápida de todas.
 `,
   batchRecord: `
 En la **hoja de producción** (*batch record*):

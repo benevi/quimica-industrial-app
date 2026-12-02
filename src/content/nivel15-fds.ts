@@ -181,13 +181,13 @@ En planta mandan siempre el procedimiento vigente (SOP) y la ficha vigente de tu
   plant: `
 Turno de mañana en la nave B. La hoja del lote FX-330 (producto ficticio) pide ajustar el pH en el reactor R-102 con 12,5 kg de sosa al 4 %, preparada en planta.
 
-Victor saca la ficha de la sosa al 50 % (la de práctica de la app). En la sección 2 lee: corrosión, «Peligro», H314. En la 7: añadir la sosa al agua, nunca al revés, y nada de recipientes de aluminio. En la 8: pantalla facial sobre gafas de montura integral, guantes de puño largo, delantal y botas.
+Raúl saca la ficha de la sosa al 50 % (la de práctica de la app). En la sección 2 lee: corrosión, «Peligro», H314. En la 7: añadir la sosa al agua, nunca al revés, y nada de recipientes de aluminio. En la 8: pantalla facial sobre gafas de montura integral, guantes de puño largo, delantal y botas.
 
 Comprueba que el lavaojos y la ducha de la zona funcionan. Toma 1 kg de sosa al 50 % del contenedor IBC-115 y lo vierte, despacio y agitando, sobre 11,5 kg de agua en una garrafa de polietileno de 25 L. La cuenta da 0,5 kg de hidróxido en 12,5 kg: un 4 %.
 
 Antes de moverla, la garrafa lleva su etiqueta. La de seguridad, del modelo que define el procedimiento: «Hidróxido de sodio 4 %», el pictograma de corrosión, «Peligro» y H314, porque entre el 2 y el 5 % sigue siendo corrosiva. Y la de fabricación: código del material, número de control, peso neto y fecha de preparación.
 
-Su compañera le pregunta si hace falta tanta etiqueta «para una garrafa que se gasta en media hora». Victor le enseña el procedimiento: no hay excepción para ese recipiente. Si se queda en la zona y alguien la confunde con agua, el error se paga en los ojos.
+Su compañera le pregunta si hace falta tanta etiqueta «para una garrafa que se gasta en media hora». Raúl le enseña el procedimiento: no hay excepción para ese recipiente. Si se queda en la zona y alguien la confunde con agua, el error se paga en los ojos.
 `,
   batchRecord: `
 - Material, código y número de control del recipiente de origen, copiados de su etiqueta, no de memoria.
