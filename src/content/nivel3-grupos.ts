@@ -24,7 +24,7 @@ Tres ideas que ya tienes:
 ### 1. Hidrocarburos: alifáticos y aromáticos
 **Cómo se reconocen.** Solo carbono e hidrógeno. Los **alcanos** (*alkanes*) terminan en **-ano** (heptano); los **alquenos** (*alkenes*), con un doble enlace, en **-eno**; los **aromáticos** (*aromatics*) llevan un anillo de benceno (tolueno).
 
-**En planta.** Son **apolares**: no se mezclan con el agua y flotan (el tolueno pesa 0,87 kg/L). Cuanto más larga la cadena, más alto hierven: heptano 98 °C, tolueno 111 °C. Conducen mal la electricidad: la FDS del tolueno de la app avisa de que se carga de estática al bombearlo.
+**En planta.** Son **apolares**: no se mezclan con el agua y flotan (el tolueno pesa 0,87 kg/L). Cuanto más larga la cadena, más alto hierven: hexano 69 °C, heptano 98 °C; el tolueno, con su anillo, 111 °C. Conducen mal la electricidad: la FDS del tolueno de la app avisa de que se carga de estática al bombearlo.
 
 **Reaccionan** casi con nada, y por eso son buenos disolventes. El anillo aromático es especialmente estable por la **resonancia** (*resonance*) de sus dobles enlaces; un doble enlace suelto es más frágil (NTP 478), y monómeros como el estireno pueden **polimerizar** de golpe y romper el envase (NTP 479). Incompatibles, según la NTP 479: flúor, cloro, bromo, ácido crómico y peróxido sódico.
 

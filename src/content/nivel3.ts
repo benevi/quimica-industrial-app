@@ -146,7 +146,7 @@ Un conjunto de átomos dentro de una molécula que le da **propiedades y reactiv
 - **Esterificación** (ácido + alcohol → éster + agua) e **hidrólisis** (la inversa).
 - **Amidación** (ácido o derivado + amina → amida). Muy frecuente en fármacos.
 - **Reducción** (por ejemplo cetona → alcohol) e **hidrogenación** (añadir H₂ con catalizador de Pd o Ni).
-- **Oxidación** (alcohol → aldehído/cetona → ácido).
+- **Oxidación**: un alcohol primario da aldehído y, si sigue, ácido; uno secundario da cetona, que no sigue hasta ácido en condiciones normales.
 - **Formación de sal** (base + ácido) para purificar o aislar el API.
 `,
     plant: `
