@@ -26,7 +26,7 @@ El mecánico ve el reactor unas horas al año. Tú lo oyes, lo ves, lo hueles y 
 Las tres primeras definiciones son las de la NTP 460. Esta nota añade un caso intermedio: una junta que fuga un poco y se cambia en la siguiente parada programada es un correctivo planificado, no un preventivo, porque nadie tenía previsto cambiarla a intervalos regulares. La NTP 1017, escrita para plantas químico-farmacéuticas, advierte de que el correctivo es el más peligroso: nace de un imprevisto, a menudo sin procedimiento específico y con prisa.
 
 ### Qué pide la norma
-**ICH Q7**, la guía de buenas prácticas de fabricación (*good manufacturing practice*, GMP) para principios activos, apartado 5.2:
+**ICH Q7**, la guía del Consejo Internacional de Armonización (*International Council for Harmonisation*) de buenas prácticas de fabricación (*good manufacturing practice*, GMP) para principios activos, apartado 5.2:
 
 | Apartado | Qué dice |
 |---|---|
@@ -135,7 +135,7 @@ Sirve para saber si lo que se abrió ha quedado bien cerrado. Los criterios de e
 ICH Q7 5.26 pide identificar contenido y estado de limpieza; el resto de estados y sus nombres son de cada planta.
 
 ### La limpieza caduca
-Hay dos relojes. El **tiempo sucio** (*dirty hold time*) va del fin del proceso al inicio de la limpieza. ICH Q7 5.21 pide fijar ese máximo cuando proceda, y la guía de la FDA sobre validación de limpieza explica por qué: al secarse los residuos, limpiar es más difícil. El **tiempo limpio** (*clean hold time*) va del fin de la limpieza al uso. El Anexo 15 (10.8) pide tener en cuenta los dos para definirlos. La FDA añade que el equipo se seca antes de guardarlo y que nunca debe quedar agua estancada.
+Hay dos relojes. El **tiempo sucio** (*dirty hold time*) va del fin del proceso al inicio de la limpieza. ICH Q7 5.21 pide fijar ese máximo cuando proceda, y la guía de la FDA (la agencia del medicamento de Estados Unidos, *Food and Drug Administration*) sobre validación de limpieza explica por qué: al secarse los residuos, limpiar es más difícil. El **tiempo limpio** (*clean hold time*) va del fin de la limpieza al uso. El Anexo 15 (10.8) pide tener en cuenta los dos para definirlos. La FDA añade que el equipo se seca antes de guardarlo y que nunca debe quedar agua estancada.
 
 Cuenta de ejemplo, con un tiempo limpio de 72 horas (valor de ejemplo):
 

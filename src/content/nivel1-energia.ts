@@ -61,7 +61,7 @@ Con la misma camisa, un reactor lleno de tolueno se calienta antes que uno lleno
 | Sustancia (líquida, a unos 25 °C) | Calor específico |
 |---|---|
 | Agua | 4,18 kJ/(kg·K) |
-| Metanol | 2,55 kJ/(kg·K) |
+| Metanol | 2,53 kJ/(kg·K) |
 | Acetona | 2,18 kJ/(kg·K) |
 | Tolueno | 1,70 kJ/(kg·K) |
 

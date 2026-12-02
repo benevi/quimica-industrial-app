@@ -58,7 +58,7 @@ Dos moléculas pueden tener **la misma fórmula molecular** y ser distintas (is�
 Con estos prefijos entiendes muchos nombres: **met**anol (1 C), **et**anol (2 C), **hept**ano (7 C).
 
 ### Nombres en planta
-La IUPAC fija los nombres sistemáticos, pero en planta se usan mucho los **nombres comunes** (acetona = propanona) y los **números CAS** (*CAS Registry Number*), un código único para cada sustancia. El CAS es la forma segura de comprobar que un material es el correcto.
+La IUPAC (Unión Internacional de Química Pura y Aplicada, *International Union of Pure and Applied Chemistry*) fija los nombres sistemáticos, pero en planta se usan mucho los **nombres comunes** (acetona = propanona) y los **números CAS** (*CAS Registry Number*), un código único para cada sustancia. El CAS es la forma segura de comprobar que un material es el correcto.
 `,
     plant: `
 Al recibir un bidón, la etiqueta pone "Propan-2-ol (isopropanol), CAS 67-63-0". La hoja de producción pide "2-propanol". Son la misma sustancia: lo confirmas por el **número CAS**, no por el nombre.
@@ -137,15 +137,15 @@ Un conjunto de átomos dentro de una molécula que le da **propiedades y reactiv
 (R representa "el resto de la molécula").
 
 ### Qué te dice el grupo funcional
-- **Ácido o base**: los ácidos carboxílicos son ácidos débiles; las aminas son bases. Por eso un API con amina puede formar una **sal** con HCl (clorhidrato).
+- **Ácido o base**: los ácidos carboxílicos son ácidos débiles; las aminas son bases. Por eso un API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) con amina puede formar una **sal** con HCl (clorhidrato).
 - **Polaridad y solubilidad**: –OH, –COOH y –NH₂ hacen la molécula más **polar** y más soluble en agua. Las cadenas de C–H la hacen **apolar** (soluble en heptano, tolueno).
 - **Reactividad**: un cloruro de ácido reacciona violentamente con agua; un éster se hidroliza con NaOH; las aminas reaccionan con ácidos desprendiendo calor.
-- **Peligros**: los éteres (THF, éter etílico) pueden formar **peróxidos** explosivos al envejecer; por eso llevan estabilizante y fecha de apertura.
+- **Peligros**: los éteres (tetrahidrofurano o THF, éter etílico) pueden formar **peróxidos** explosivos al envejecer; por eso llevan estabilizante y fecha de apertura.
 
 ### Reacciones típicas en síntesis de API
-- **Esterificación** (ácido + alcohol → éster + agua) e **hidrólisis** (la inversa).
-- **Amidación** (ácido o derivado + amina → amida). Muy frecuente en fármacos.
-- **Reducción** (por ejemplo cetona → alcohol) e **hidrogenación** (añadir H₂ con catalizador de Pd o Ni).
+- **Esterificación** (ácido y alcohol dan éster y agua) e **hidrólisis** (la inversa).
+- **Amidación** (ácido o derivado y amina dan amida). Muy frecuente en fármacos.
+- **Reducción** (por ejemplo, de cetona a alcohol) e **hidrogenación** (añadir H₂ con catalizador de Pd o Ni).
 - **Oxidación**: un alcohol primario da aldehído y, si sigue, ácido; uno secundario da cetona, que no sigue hasta ácido en condiciones normales.
 - **Formación de sal** (base + ácido) para purificar o aislar el API.
 `,
@@ -172,7 +172,7 @@ En el paso 3 de un proceso ficticio se **acetila un alcohol**: sobre la solució
         q: "El acetato de etilo es un…",
         options: ["Alcohol", "Éster", "Amina", "Cetona"],
         answer: 1,
-        explain: "Acetato de etilo = ácido acético + etanol → éster.",
+        explain: "Acetato de etilo: el ácido acético y el etanol dan el éster.",
       },
       {
         kind: "choice",
@@ -205,7 +205,7 @@ En el paso 3 de un proceso ficticio se **acetila un alcohol**: sobre la solució
     summary: "Las propiedades que importan de cada disolvente y cuánto puede quedar en el API según ICH Q3C.",
     body: `
 ### Para qué se usan los disolventes
-Disolver reactivos, controlar la temperatura de reacción, **extraer**, **cristalizar** y **lavar** el producto. Una planta de API mueve muchas toneladas de disolvente.
+Disolver reactivos, controlar la temperatura de reacción, **extraer**, **cristalizar** y **lavar** el producto. Una planta de API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) mueve muchas toneladas de disolvente.
 
 ### Propiedades que debes conocer
 - **Punto de ebullición** (*boiling point*): a qué temperatura hierve (marca si se puede destilar o secar fácilmente).
@@ -213,12 +213,12 @@ Disolver reactivos, controlar la temperatura de reacción, **extraer**, **crista
 - **Miscibilidad con agua** (*water miscibility*): si se mezcla con agua o forma dos fases. Esto decide si sirve para una extracción.
 - **Polaridad**: lo polar disuelve lo polar ("lo semejante disuelve lo semejante").
 
-| Disolvente | Ebullición (°C) | Punto de inflamación (°C) | ¿Miscible en agua? | Clase ICH Q3C |
+| Disolvente | Ebullición (°C) | Punto de inflamación (°C) | ¿Miscible en agua? | Clase ICH Q3C (del Consejo Internacional de Armonización, *International Council for Harmonisation*) |
 |---|---|---|---|---|
-| Diclorometano (DCM) | 40 | sin clase de inflamable en el CLP | No | 2 |
+| Diclorometano (DCM) | 40 | sin clase de inflamable en el CLP (de clasificación, etiquetado y envasado, *Classification, Labelling and Packaging*) | No | 2 |
 | Acetona | 56 | menor de 23 | Sí | 3 |
 | Metanol | 65 | unos 10 | Sí | 2 |
-| THF | 66 | menor de 23 | Sí | 2 |
+| Tetrahidrofurano (THF) | 66 | menor de 23 | Sí | 2 |
 | Acetato de etilo | 77 | menor de 23 | Poco | 3 |
 | Etanol | 78 | menor de 23 | Sí | 3 |
 | Isopropanol | 82 | menor de 23 | Sí | 3 |
@@ -248,7 +248,7 @@ Un API se cristaliza en metanol y se lava con heptano. La especificación pide m
 `,
     batchRecord: `
 - Lote y código de cada disolvente cargado.
-- IPC de secado: "LOD ≤ 0,5 %".
+- IPC (control en proceso, *in-process control*) de secado: "LOD ≤ 0,5 %".
 - Resultado de disolventes residuales en el certificado de análisis (CoA).
 `,
     terms: [
@@ -316,7 +316,7 @@ Las dos formas espejo se llaman **enantiómeros** (*enantiomers*) y se nombran *
 ### Por qué importa en farmacia
 El caso histórico es la **talidomida** (años 50–60), un fármaco que se usaba como mezcla de sus dos enantiómeros y que causó malformaciones graves. Los dos enantiómeros de un fármaco pueden tener efectos distintos en el cuerpo; por eso hoy las autoridades exigen estudiar y controlar cada enantiómero.
 
-Hoy muchos API se fabrican como **un solo enantiómero** y el otro se trata como una **impureza** con su propio límite.
+Hoy muchos API (principios activos farmacéuticos, *Active Pharmaceutical Ingredient*) se fabrican como **un solo enantiómero** y el otro se trata como una **impureza** con su propio límite.
 
 ### Términos que verás
 - **Racemato** (*racemate*): mezcla 50:50 de los dos enantiómeros. No gira la luz.
@@ -326,10 +326,10 @@ Hoy muchos API se fabrican como **un solo enantiómero** y el otro se trata como
 
 ### Cómo se controla
 - **Rotación óptica** con polarímetro (Ph. Eur. 2.2.7).
-- **HPLC quiral** (*chiral HPLC*): columna especial que separa enantiómeros y da el % de cada uno.
+- **HPLC quiral** (*chiral HPLC*; HPLC es la cromatografía de líquidos de alta resolución): columna especial que separa enantiómeros y da el % de cada uno.
 `,
     plant: `
-En un proceso ficticio, el intermedio racémico se trata con ácido (R)-mandélico en isopropanol. Cristaliza la sal del enantiómero deseado y el otro queda en las aguas madres. El IPC pide **ee ≥ 99,0 %** por HPLC quiral antes de seguir.
+En un proceso ficticio, el intermedio racémico se trata con ácido (R)-mandélico en isopropanol. Cristaliza la sal del enantiómero deseado y el otro queda en las aguas madres. El IPC (control en proceso, *in-process control*) pide **ee ≥ 99,0 %** por HPLC quiral antes de seguir.
 `,
     batchRecord: `
 - IPC "Pureza enantiomérica / ee por HPLC quiral".
@@ -384,7 +384,7 @@ En un proceso ficticio, el intermedio racémico se trata con ácido (R)-mandéli
     minutes: 15,
     summary: "La misma molécula puede cristalizar de formas distintas, y eso cambia cómo funciona el medicamento.",
     body: `
-### Formas sólidas de un API
+### Formas sólidas de un API (principio activo farmacéutico)
 El API no es solo "la molécula": también importa **cómo se ordenan** las moléculas en el sólido.
 - **Cristalino** (*crystalline*): moléculas ordenadas en una red repetida.
 - **Amorfo** (*amorphous*): sin orden. Suele disolverse más rápido, pero es menos estable.
@@ -410,8 +410,8 @@ Cristales que incorporan moléculas de disolvente (**solvato**, *solvate*) o de 
 
 ### Sales (*salts*)
 Muchos API son ácidos o bases. Se convierten en **sales** para mejorar la solubilidad, la estabilidad o la facilidad de cristalización:
-- Bases (aminas) + HCl → **clorhidrato** (*hydrochloride*).
-- Ácidos + NaOH → **sal sódica** (*sodium salt*).
+- Bases (aminas) con HCl dan **clorhidrato** (*hydrochloride*).
+- Ácidos con NaOH dan **sal sódica** (*sodium salt*).
 - Otras: sulfato, maleato, mesilato, tartrato…
 
 ### Cómo se identifica la forma
@@ -478,7 +478,7 @@ La hoja de cristalización dice: "Enfriar de 60 a 45 °C en ≥ 1 h, sembrar con
     summary: "De dónde salen las impurezas, qué tipos hay y qué límites marcan las guías ICH.",
     body: `
 ### Qué es una impureza (*impurity*)
-Cualquier componente del API que **no es el API**. Ninguna síntesis es perfecta, así que siempre hay impurezas: la clave es que estén **identificadas, controladas y por debajo de su límite**.
+Cualquier componente del API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) que **no es el API**. Ninguna síntesis es perfecta, así que siempre hay impurezas: la clave es que estén **identificadas, controladas y por debajo de su límite**.
 
 ### Tipos (ICH Q3A)
 1. **Orgánicas**: materiales de partida, intermedios, **subproductos** de reacciones secundarias, productos de **degradación**, reactivos.
@@ -516,7 +516,7 @@ Un API de 500 mg/día da una impureza desconocida a 0,12 %. Supera el umbral de 
 `,
     batchRecord: `
 - Límites de temperatura y tiempos de adición con su justificación ("para evitar la impureza B").
-- IPC de impurezas por HPLC antes de pasar al siguiente paso.
+- IPC (control en proceso, *in-process control*) de impurezas por HPLC (cromatografía de líquidos de alta resolución, *high-performance liquid chromatography*) antes de pasar al siguiente paso.
 - En el certificado de análisis (CoA): impurezas especificadas, no especificadas, totales, disolventes residuales y metales.
 `,
     terms: [

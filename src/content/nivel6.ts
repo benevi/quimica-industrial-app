@@ -28,7 +28,7 @@ Una **volumetría** o **valoración** (*titration*) mide la cantidad de una sust
 
 ### ¿Cómo se ve el punto final?
 - **Indicador** de color (*indicator*): por ejemplo, la **fenolftaleína** pasa de incolora a **rosa** hacia pH 8–10.
-- **Potenciométrico**: un electrodo de pH registra la curva y el valorador automático detecta el salto. Es lo habitual en laboratorios GMP: más objetivo y queda registro.
+- **Potenciométrico**: un electrodo de pH registra la curva y el valorador automático detecta el salto. Es lo habitual en laboratorios GMP (buenas prácticas de fabricación, *Good Manufacturing Practice*): más objetivo y queda registro.
 
 El **punto de equivalencia** es donde la reacción es exactamente completa; el **punto final** es donde lo detectamos. Un buen método hace que coincidan.
 
@@ -113,7 +113,7 @@ Se valoran **iones metálicos** (calcio, magnesio, zinc…) con **EDTA**, que lo
 Aplicación típica: **dureza del agua** (calcio y magnesio).
 
 ### Valoraciones en medio no acuoso
-Muchos API son bases débiles poco solubles en agua. Se valoran con **ácido perclórico en ácido acético** (método de muchas monografías de farmacopea), con detección potenciométrica.
+Muchos API (principios activos farmacéuticos, *Active Pharmaceutical Ingredient*) son bases débiles poco solubles en agua. Se valoran con **ácido perclórico en ácido acético** (método de muchas monografías de farmacopea), con detección potenciométrica.
 
 ### Valoraciones de precipitación
 Con **nitrato de plata** para medir cloruros (por ejemplo, el contenido de cloruro de un clorhidrato).
@@ -183,7 +183,7 @@ Se seca la muestra en estufa (por ejemplo 105 °C) o a vacío y se mide cuánto 
 Mide **todo lo volátil**: agua y disolventes.
 
 ### Residuo de calcinación o cenizas sulfatadas (*residue on ignition, sulphated ash*)
-Se quema la muestra con ácido sulfúrico en un crisol a unos 600 °C en la **mufla**. Lo orgánico desaparece y queda el residuo inorgánico (sales, metales). En un API orgánico debe ser muy bajo (por ejemplo ≤ 0,1 %).
+Se quema la muestra con ácido sulfúrico en un crisol a unos 600 °C en la **mufla**. Lo orgánico desaparece y queda el residuo inorgánico (sales, metales). En un API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) orgánico debe ser muy bajo (por ejemplo ≤ 0,1 %).
 
 ### Gravimetría por precipitación
 Se hace precipitar la sustancia como un compuesto insoluble, se filtra, se seca y se pesa. Hoy es menos habitual, pero es la base del método.
@@ -194,7 +194,7 @@ LOD de un producto húmedo: crisol + muestra antes = 25,4310 g; crisol vacío = 
 Pérdida = 25,4310 − 25,4150 = 0,0160 g; LOD = 0,0160 / 2,0000 × 100 = **0,80 %**.
 `,
     batchRecord: `
-LOD como IPC de fin de secado; residuo de calcinación en el análisis final del API.
+LOD como IPC (control en proceso, *in-process control*) de fin de secado; residuo de calcinación en el análisis final del API.
 `,
     terms: [
       { es: "Gravimetría", en: "Gravimetric analysis", def: "Análisis basado en medir masas." },
@@ -263,12 +263,12 @@ Se valora una cantidad conocida de agua (o un patrón como el **tartrato sódico
 - Algunas sustancias interfieren (aldehídos, cetonas, oxidantes): hay reactivos especiales o se usa un **horno** para evaporar el agua de la muestra.
 `,
     plant: `
-IPC de agua de un disolvente recuperado antes de reutilizarlo: límite ≤ 0,10 %. Se usa KF culombimétrico. Resultado 0,04 %: cumple.
+IPC (control en proceso, *in-process control*) de agua de un disolvente recuperado antes de reutilizarlo: límite ≤ 0,10 %. Se usa KF culombimétrico. Resultado 0,04 %: cumple.
 
 Otro ejemplo, volumétrico: título 5,02 mg/mL, gasto 1,25 mL, muestra 500,0 mg: 1,25 × 5,02 / 500,0 × 100 = **1,255 %** de agua.
 `,
     batchRecord: `
-KF como IPC (agua en disolventes, en el producto antes de una reacción sensible al agua, al final del secado) y en el análisis final del API.
+KF como IPC (agua en disolventes, en el producto antes de una reacción sensible al agua, al final del secado) y en el análisis final del API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*).
 `,
     terms: [
       { es: "Karl Fischer volumétrico", en: "Volumetric Karl Fischer", def: "KF en el que el reactivo se añade con bureta; para contenidos medios y altos." },
@@ -288,7 +288,7 @@ KF como IPC (agua en disolventes, en el producto antes de una reacción sensible
       {
         kind: "choice",
         q: "Para medir 50 ppm de agua en un disolvente, ¿qué KF usarías?",
-        options: ["Volumétrico", "Culombimétrico", "Cualquiera", "Ninguno, se usa LOD"],
+        options: ["Volumétrico", "Culombimétrico", "Cualquiera", "Ninguno, se usa LOD (pérdida por secado)"],
         answer: 1,
         explain: "El culombimétrico es el adecuado para trazas.",
       },
@@ -332,10 +332,10 @@ Ejemplo: especificación ≤ 0,5 %, resultado calculado 0,54 %, que se expresa *
 - **% área** en cromatografía: proporción de cada pico respecto al total.
 `,
     plant: `
-Disolvente residual metanol: límite ICH Q3C 3000 ppm. Resultado 2450 ppm = 0,245 %: cumple.
+Disolvente residual metanol: límite ICH Q3C (del Consejo Internacional de Armonización, *International Council for Harmonisation*) 3000 ppm. Resultado 2450 ppm = 0,245 %: cumple.
 `,
     batchRecord: `
-Resultados en el CoA con los decimales de la especificación y la palabra "cumple" o "no cumple".
+Resultados en el CoA (certificado de análisis, *Certificate of Analysis*) con los decimales de la especificación y la palabra "cumple" o "no cumple".
 `,
     terms: [
       { es: "Media", en: "Mean / average", def: "Suma de los valores dividida por su número." },

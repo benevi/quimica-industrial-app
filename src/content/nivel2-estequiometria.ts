@@ -182,7 +182,7 @@ Un principio activo casi nunca sale de una sola reacción. Se fabrica un **inter
 En planta, las cargas de la etapa 2 se calculan con el peso real y la riqueza real del ZN-2 que salió del secadero, no con el teórico.
 
 ### Cómo aparecen estas cuentas en la hoja
-La guía ICH Q7 de buenas prácticas para principios activos pide que las instrucciones maestras den la cantidad o la proporción de cada material con su unidad y, si la cantidad no es fija, el cálculo para cada tamaño de lote. De ahí la **tabla de cargas** (valores de los ejemplos):
+La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*) de buenas prácticas para principios activos pide que las instrucciones maestras den la cantidad o la proporción de cada material con su unidad y, si la cantidad no es fija, el cálculo para cada tamaño de lote. De ahí la **tabla de cargas** (valores de los ejemplos):
 
 | Material | M (kg/kmol) | eq | kmol | Riqueza | kg a cargar | Tolerancia (valor de ejemplo) | kg reales |
 |---|---|---|---|---|---|---|---|

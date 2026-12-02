@@ -104,7 +104,7 @@ Vas a cargar hidróxido sódico al 50 %. La etiqueta lleva el pictograma de corr
     summary: "Qué EPI existen, cómo se eligen y por qué son la última barrera, no la primera.",
     body: `
 ### Jerarquía de control (*hierarchy of controls*)
-Antes de pensar en EPI, se intenta en este orden:
+Antes de pensar en EPI (equipos de protección individual), se intenta en este orden:
 1. **Eliminar** el peligro.
 2. **Sustituir** por algo menos peligroso.
 3. **Controles de ingeniería** (*engineering controls*): sistemas cerrados, aisladores, extracción localizada.
@@ -118,13 +118,13 @@ Antes de pensar en EPI, se intenta en este orden:
 | Manos | Guantes químicos (norma EN ISO 374) | Cada material resiste unos químicos: nitrilo, neopreno, butilo, fluoroelastómero (FKM)… Mira el tiempo de paso (*breakthrough time*) |
 | Vías respiratorias | Mascarillas FFP2/FFP3 (polvo), media máscara o máscara completa con filtro, equipo motorizado con capuz, equipos de aire | Filtros por colores (EN 14387): **A marrón** (vapores orgánicos), **B gris** (inorgánicos), **E amarillo** (ácidos), **K verde** (amoniaco), **P blanco** (partículas) |
 | Cuerpo | Bata, buzo desechable (tipo 5/6), traje químico | Según el riesgo de salpicadura o polvo |
-| Pies | Calzado de seguridad, antiestático | En zonas ATEX, antiestático |
+| Pies | Calzado de seguridad, antiestático | En zonas ATEX (con atmósfera explosiva), antiestático |
 | Oídos | Tapones, orejeras | En zonas de ruido |
 
 ### Máscara completa y capuz motorizado
 Son dos equipos habituales cuando se manipula producto en polvo o hay vapores.
 
-- **Máscara completa** (*full-face mask*, norma UNE-EN 136): cubre toda la cara con un visor y cierra contra la piel desde la frente hasta debajo de la barbilla. Lleva los mismos filtros que la media máscara. Como cierra más superficie, protege más: el INSST da, como valores teóricos, un factor de protección de 1000 con filtro P3, frente a 50 de la media máscara con el mismo filtro. Igual que la media máscara, necesita un cierre perfecto: con barba no sella, y el INSST advierte de que las gafas también pueden romper el cierre.
+- **Máscara completa** (*full-face mask*, norma UNE-EN 136): cubre toda la cara con un visor y cierra contra la piel desde la frente hasta debajo de la barbilla. Lleva los mismos filtros que la media máscara. Como cierra más superficie, protege más: el INSST (Instituto Nacional de Seguridad y Salud en el Trabajo) da, como valores teóricos, un factor de protección de 1000 con filtro P3, frente a 50 de la media máscara con el mismo filtro. Igual que la media máscara, necesita un cierre perfecto: con barba no sella, y el INSST advierte de que las gafas también pueden romper el cierre.
 - **Equipo motorizado con capuz** (*powered air hood*, norma UNE-EN 12941, clases TH1, TH2 y TH3): un ventilador con batería aspira el aire a través de los filtros y lo sopla dentro de un capuz que cubre la cabeza. El capuz no cierra contra la cara: protege porque el ventilador mete más aire del que respiras, y ese exceso que sale por los bordes impide que entre el aire de fuera. Por eso el INSST lo propone cuando una máscara no consigue un buen ajuste, por ejemplo con barba. Pero **solo protege mientras sopla**: si el ventilador se para, se agota la batería o baja el caudal, sales de la zona.
 - Un capuz puede recibir el aire de un ventilador con filtros o de una **línea de aire comprimido** (norma UNE-EN 14594). Con filtros sigue siendo un equipo filtrante: no sirve si falta oxígeno. Fíjate en cuál es el tuyo.
 
@@ -226,7 +226,7 @@ Acetona: aproximadamente del 2,5 % al 13 % en volumen. Los **detectores de gas**
 Muchos sólidos orgánicos (API, azúcar, harina) en forma de nube de polvo pueden **explotar**. Una pequeña explosión puede levantar el polvo acumulado y causar otra mayor: por eso **la limpieza del polvo** es una medida de seguridad.
 
 ### Zonas ATEX
-La normativa ATEX (Directiva 1999/92/CE, en España **RD 681/2003**) clasifica las zonas según la probabilidad de atmósfera explosiva:
+La normativa ATEX (de atmósferas explosivas; Directiva 1999/92/CE, en España **RD 681/2003**) clasifica las zonas según la probabilidad de atmósfera explosiva:
 | Gases y vapores | Polvo | Atmósfera explosiva… |
 |---|---|---|
 | Zona 0 | Zona 20 | presente de forma continua o durante largos periodos (dentro de un depósito) |
@@ -309,7 +309,7 @@ En España los publica el **INSST** (Instituto Nacional de Seguridad y Salud en 
 En inglés se llaman *OEL* (*Occupational Exposure Limit*), *TWA* (8 h) y *STEL* (15 min). Se expresan en ppm o en mg/m³.
 
 ### API potentes y bandas OEB
-Los principios activos son, por diseño, **biológicamente activos** a dosis bajas. Para cada API la empresa fija un **OEL** a partir de su toxicología y lo encuadra en una **banda de exposición** (*OEB, Occupational Exposure Band*). Cada empresa usa su propia escala, pero la idea es:
+Los principios activos son, por diseño, **biológicamente activos** a dosis bajas. Para cada principio activo farmacéutico (API, *Active Pharmaceutical Ingredient*) la empresa fija un **OEL** a partir de su toxicología y lo encuadra en una **banda de exposición** (*OEB, Occupational Exposure Band*). Cada empresa usa su propia escala, pero la idea es:
 - Bandas bajas: OEL alto (cientos o miles de µg/m³), controles generales.
 - Bandas altas: OEL de muy pocos µg/m³ o menos, **contención total**.
 
@@ -318,7 +318,7 @@ Los principios activos son, por diseño, **biológicamente activos** a dosis baj
 - **Cabinas de pesada** con flujo descendente (*downflow booth*).
 - Sistemas cerrados: **válvulas de mariposa partida** (*split butterfly valves*), **bolsas continuas** (*continuous liners*), transferencia por vacío.
 - **Aisladores** (*isolators*) y **cajas de guantes** (*glove boxes*).
-- EPI respiratorio adicional (máscaras motorizadas con capucha, *PAPR, Powered Air-Purifying Respirator*).
+- EPI (equipo de protección individual) respiratorio adicional (máscaras motorizadas con capucha, *PAPR, Powered Air-Purifying Respirator*).
 
 ### Higiene
 - No comer, beber ni fumar en planta.
@@ -400,7 +400,7 @@ Dejar el equipo **sin ninguna energía peligrosa** y asegurar que nadie la pueda
 En trabajos eléctricos, el RD 614/2001 (anexo II) fija cinco etapas, conocidas como las **cinco reglas de oro**: desconectar, prevenir cualquier realimentación (bloqueo), verificar la ausencia de tensión, poner a tierra y en cortocircuito y, por último, proteger frente a elementos próximos en tensión, si los hay, y señalizar la zona de trabajo.
 
 ### Apertura de líneas
-Antes de abrir una brida: vaciar, **despresurizar**, lavar o purgar con N₂, y usar EPI por si queda producto. Abrir aflojando primero los tornillos **más alejados** de ti para que, si sale algo, salga hacia el otro lado.
+Antes de abrir una brida: vaciar, **despresurizar**, lavar o purgar con N₂, y usar EPI (equipo de protección individual) por si queda producto. Abrir aflojando primero los tornillos **más alejados** de ti para que, si sale algo, salga hacia el otro lado.
 
 ### Espacios confinados
 Reactores, tanques, fosos. Riesgos: **falta de O₂**, gases tóxicos o inflamables, atrapamiento. Requisitos: permiso, aislamiento total, ventilación, **medición de O₂, inflamables y tóxicos** antes y durante, **vigilante** en el exterior, plan de rescate.
@@ -468,13 +468,13 @@ Cada planta tiene un **plan de autoprotección** con alarmas, rutas de evacuaci�
 - Cómo suena cada **alarma** y a quién llamar.
 
 ### Salpicaduras en ojos o piel
-- **Lavaojos** o **ducha de emergencia** inmediatamente, al menos **15 minutos** (el INSST habla de 15 a 20 como mínimo; en los ojos, a menudo 20), quitándose la ropa contaminada.
-- Pedir ayuda y atención médica con la FDS del producto.
+- **Lavaojos** o **ducha de emergencia** inmediatamente, al menos **15 minutos** (el INSST, Instituto Nacional de Seguridad y Salud en el Trabajo, habla de 15 a 20 como mínimo; en los ojos, a menudo 20), quitándose la ropa contaminada.
+- Pedir ayuda y atención médica con la FDS (ficha de datos de seguridad) del producto.
 
 ### Vertidos (*spills*)
 1. **Avisar** y alejar a las personas; si es grande, inflamable o tóxico, activar la emergencia.
 2. Si el producto es **inflamable**: quitar las **fuentes de ignición** (nada de chispas, equipos no aptos ni superficies calientes) y **ventilar**.
-3. **EPI** adecuado antes de acercarse: el que indique la sección 8 de la FDS para ese producto, también el tipo de guante y la protección respiratoria.
+3. **EPI** (equipo de protección individual) adecuado antes de acercarse: el que indique la sección 8 de la FDS para ese producto, también el tipo de guante y la protección respiratoria.
 4. **Contener**: cerrar la fuente si es seguro, rodear con material absorbente o barreras, proteger los **sumideros** (desagües).
 5. **Absorber** con el material indicado (no usar serrín con oxidantes).
 6. Recoger como **residuo peligroso** y limpiar.

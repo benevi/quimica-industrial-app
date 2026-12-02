@@ -14,7 +14,7 @@ const sistemas: Lesson[] = [
     minutes: 15,
     summary: "Qué programas hay en una planta de API, en qué capa vive cada uno y qué datos se pasan entre ellos.",
     body: `
-En una planta GMP no hay "un programa": hay una **cadena de sistemas**, cada uno con su trabajo. Para ordenarlos se usa la norma **ISA-95** (internacional: **IEC 62264**), que los coloca en **niveles**, desde el proceso físico hasta el negocio.
+En una planta GMP (que cumple las normas de correcta fabricación, *Good Manufacturing Practice*) no hay "un programa": hay una **cadena de sistemas**, cada uno con su trabajo. Para ordenarlos se usa la norma **ISA-95** (internacional: **IEC 62264**), que los coloca en **niveles**, desde el proceso físico hasta el negocio.
 
 ### Los niveles de ISA-95
 
@@ -25,6 +25,8 @@ En una planta GMP no hay "un programa": hay una **cadena de sistemas**, cada uno
 | **2. Supervisión** | Ver y mandar sobre el proceso | **SCADA** (supervisión y adquisición de datos), pantallas **HMI** (*Human-Machine Interface*), estaciones del **DCS** (sistema de control distribuido) | Segundos |
 | **1. Control básico** | Leer sensores y mover actuadores | **PLC** (autómata programable), controladores, tarjetas de entradas y salidas (E/S) | Milisegundos |
 | **0. Proceso físico** | El reactor y sus instrumentos | Sondas de temperatura, válvulas, bombas | Tiempo real |
+
+No todos los textos colocan igual el controlador: algunos ponen los instrumentos en el nivel 1 y todo el control (PLC, DCS, SCADA y pantallas) en el 2. El orden es el mismo: abajo lo físico y rápido, arriba el negocio y lo lento.
 
 El **modelo Purdue** es la misma idea aplicada a redes y ciberseguridad (lo verás en la lección de ciberseguridad).
 
@@ -41,18 +43,18 @@ El **modelo Purdue** es la misma idea aplicada a redes y ciberseguridad (lo ver�
 6. Al final, el MES informa al ERP de **consumos** y **producto obtenido**, y el LIMS de la **decisión de calidad**, que cambia el estado del lote en el ERP.
 
 ### Otros sistemas que también son GMP
-- **eQMS** (*electronic Quality Management System*): desviaciones, CAPA, control de cambios, reclamaciones.
+- **eQMS** (*electronic Quality Management System*): desviaciones, CAPA (acciones correctivas y preventivas), control de cambios, reclamaciones.
 - **Gestor documental** (*DMS, Document Management System*): procedimientos (SOP) y su versión vigente.
 - **GMAO** (*CMMS, Computerized Maintenance Management System*): mantenimiento y calibraciones.
-- **Sistema de datos cromatográficos** (*CDS*): los datos crudos del HPLC.
+- **Sistema de datos cromatográficos** (*CDS*): los datos crudos del HPLC (cromatógrafo de líquidos de alta resolución).
 
-Un sistema es **GMP** (o *GxP*) si crea, guarda o procesa datos que sirven para decidir sobre la calidad del producto. Si lo es, tiene que estar **validado**: en principios activos lo exige la parte II de las GMP europeas (ICH Q7, apartado 5.40), y el **Anexo 11** sirve de referencia europea para hacerlo.
+Un sistema es **GMP** (o *GxP*, cualquiera de las buenas prácticas reguladas) si crea, guarda o procesa datos que sirven para decidir sobre la calidad del producto. Si lo es, tiene que estar **validado**: en principios activos lo exige la parte II de las GMP europeas (ICH Q7, guía del Consejo Internacional de Armonización, apartado 5.40), y el **Anexo 11** sirve de referencia europea para hacerlo.
 
 ### El "sistema de registro"
 Para cada dato hay que saber **dónde vive el original** (*system of record*). Si el peso de una carga lo registra la báscula y pasa al MES, el registro GMP es el del MES. Una copia en Excel nunca es el original.
 `,
     plant: `
-Lote 26-0412 del intermedio ficticio **INT-12**. A las 7:00 el ERP libera la orden de proceso 1000231. En la tableta del MES aparece el paso "Cargar 180,0 kg de tolueno". El DCS abre la válvula de dosificación y el caudalímetro totaliza 180,2 kg; el historiador guarda la curva de caudal y el MES registra el total. A media mañana tomas el IPC: el LIMS imprime la etiqueta. Cuando calidad toma la decisión de empleo, el lote pasa en el ERP de **"en control de calidad"** a **"libre utilización"**.
+Lote 26-0412 del intermedio ficticio **INT-12**. A las 7:00 el ERP libera la orden de proceso 1000231. En la tableta del MES aparece el paso "Cargar 180,0 kg de tolueno". El DCS abre la válvula de dosificación y el caudalímetro totaliza 180,2 kg; el historiador guarda la curva de caudal y el MES registra el total. A media mañana tomas el IPC (control en proceso): el LIMS imprime la etiqueta. Cuando calidad toma la decisión de empleo, el lote pasa en el ERP de **"en control de calidad"** a **"libre utilización"**.
 
 Cinco sistemas distintos han tocado el mismo lote, y todos dejan rastro.
 `,
@@ -116,13 +118,13 @@ Cinco sistemas distintos han tocado el mismo lote, y todos dejan rastro.
     summary: "Por qué un dato maestro mal puesto estropea todos los lotes, cómo guardan los datos los sistemas y cómo se los pasan.",
     body: `
 ### Datos maestros y datos de transacción
-- **Datos maestros** (*master data*): se definen una vez y se usan en cada lote. Código y descripción del material, unidad, periodo de reanálisis, receta maestra, especificaciones del LIMS, usuarios y perfiles.
+- **Datos maestros** (*master data*): se definen una vez y se usan en cada lote. Código y descripción del material, unidad, periodo de reanálisis, receta maestra, especificaciones del LIMS (sistema del laboratorio), usuarios y perfiles.
 - **Datos de transacción** (*transactional data*): se crean con cada operación. Órdenes, consumos, pesadas, resultados.
 
-Un error en un dato de transacción afecta a **un lote**. Un error en un **dato maestro** afecta a **todos los lotes** que lo usen. Por eso los datos maestros GMP se cambian con **control de cambios** y con **verificación por una segunda persona** (*four-eyes principle*).
+Un error en un dato de transacción afecta a **un lote**. Un error en un **dato maestro** afecta a **todos los lotes** que lo usen. Por eso los datos maestros GMP (los que afectan a la calidad según las normas de correcta fabricación) se cambian con **control de cambios** y con **verificación por una segunda persona** (*four-eyes principle*).
 
 ### Cómo guardan los datos: bases de datos relacionales
-LIMS, MES y ERP guardan casi todo en **bases de datos relacionales** (Oracle, SQL Server, SAP HANA). Los datos están en **tablas** unidas por **claves**:
+LIMS, MES (sistema de ejecución de fabricación) y ERP (sistema de gestión de la empresa) guardan casi todo en **bases de datos relacionales** (Oracle, SQL Server, SAP HANA). Los datos están en **tablas** unidas por **claves**:
 
 | Tabla | Clave primaria | Ejemplo de columnas |
 |---|---|---|
@@ -145,7 +147,7 @@ WHERE r.id_lote = '26-0412' AND r.ensayo = 'KF';
 |---|---|
 | **Fichero** | Un CSV que el instrumento deja en una carpeta y el LIMS recoge |
 | **Mensajes / servicios web** | APIs REST o SOAP; en SAP, los mensajes **IDoc** |
-| **OPC UA** | Estándar industrial (IEC 62541) para leer datos de PLC y SCADA |
+| **OPC UA** | Estándar industrial (IEC 62541) para leer datos de PLC (autómatas) y SCADA (sistemas de supervisión) |
 | **Middleware** | Una capa intermedia que traduce y enruta mensajes |
 
 El Anexo 11 (apartado 5) pide que los sistemas que intercambian datos tengan **comprobaciones integradas** para que la entrada y el procesado sean correctos y seguros. En la práctica, una interfaz validada demuestra que:
@@ -159,12 +161,12 @@ El Anexo 11 (apartado 5) pide que los sistemas que intercambian datos tengan **c
 - **Hora**: un sistema en UTC y otro en hora local, o el cambio de horario de verano, desordenan los registros. Todos los relojes GMP se **sincronizan** con un servidor de hora (*NTP*) y no los cambia el usuario.
 `,
     plant: `
-En el maestro de materiales alguien dio de alta el disolvente ficticio **SOL-07** con periodo de reanálisis de **36 meses** en vez de **12**. Durante meses, el ERP dejó usar bidones que deberían haberse reanalizado. Afectó a **14 lotes**. Se abrió una desviación, y la CAPA fue exigir verificación de una segunda persona en cada alta de material y revisar todos los maestros.
+En el maestro de materiales alguien dio de alta el disolvente ficticio **SOL-07** con periodo de reanálisis de **36 meses** en vez de **12**. Durante meses, el ERP dejó usar bidones que deberían haberse reanalizado. Afectó a **14 lotes**. Se abrió una desviación, y la CAPA (acción correctiva y preventiva) fue exigir verificación de una segunda persona en cada alta de material y revisar todos los maestros.
 
 Un error en un solo dato, multiplicado por cada lote que lo usó.
 `,
     batchRecord: `
-- Los datos maestros no aparecen como tales, pero **todo lo que ves sale de ellos**: descripción del material, rangos de cada paso, límites de los IPC.
+- Los datos maestros no aparecen como tales, pero **todo lo que ves sale de ellos**: descripción del material, rangos de cada paso, límites de los IPC (controles en proceso).
 - Si un rango impreso no te cuadra con el procedimiento, **avísalo**: puede ser un error de maestro.
 `,
     terms: [
@@ -218,17 +220,17 @@ Un error en un solo dato, multiplicado por cada lote que lo usó.
     minutes: 15,
     summary: "Cómo se protege la red de planta, qué dice la norma IEC 62443 y qué te toca a ti como usuario.",
     body: `
-Un ataque informático en una planta química no solo roba datos: puede **parar la producción**, **destruir registros GMP** o, en el peor caso, afectar al **control del proceso**. En 2017 el *ransomware* NotPetya paralizó durante semanas la fabricación de una gran farmacéutica: no iba dirigido contra ella, entró por la red y se extendió.
+Un ataque informático en una planta química no solo roba datos: puede **parar la producción**, **destruir registros GMP** (los que exigen las normas de correcta fabricación) o, en el peor caso, afectar al **control del proceso**. En 2017 el *ransomware* NotPetya paralizó durante semanas la fabricación de una gran farmacéutica: no iba dirigido contra ella, entró por la red y se extendió.
 
 ### Defensa en profundidad (*defense in depth*)
 No hay una sola barrera, sino **capas**: si una falla, la siguiente frena el ataque.
 
 ### Segmentar la red: el modelo Purdue
 La red se divide en capas, igual que ISA-95:
-- **Nivel 4–5**: red corporativa (correo, ERP, internet).
+- **Nivel 4–5**: red corporativa (correo, ERP o sistema de gestión de la empresa, internet).
 - **Nivel 3,5: DMZ industrial**: zona intermedia. Ningún tráfico pasa **directo** de la red de oficina a la de planta; todo pasa por servidores intermedios (por ejemplo, una réplica del historiador o un servidor de salto).
-- **Nivel 3**: MES, historiador de planta.
-- **Niveles 0–2**: DCS, PLC, SCADA. **Sin acceso a internet**.
+- **Nivel 3**: MES (sistema de ejecución de fabricación), historiador de planta.
+- **Niveles 0–2**: DCS (control distribuido), PLC (autómatas programables), SCADA (supervisión y adquisición de datos). **Sin acceso a internet**.
 
 ### IEC 62443: la norma de ciberseguridad industrial
 - Divide la planta en **zonas** (grupos de equipos con las mismas necesidades de seguridad) unidas por **conductos** (las comunicaciones permitidas entre zonas, filtradas por cortafuegos).
@@ -237,9 +239,9 @@ La red se divide en capas, igual que ISA-95:
 
 ### Medidas típicas
 - **Acceso remoto** de proveedores solo por un servidor de salto, con **doble factor** (*MFA*), por tiempo limitado y registrado.
-- **Parches**: en OT no se instalan automáticamente. Se prueban antes, y en un sistema validado pasan por **control de cambios**.
+- **Parches**: en OT (tecnología de operación: los sistemas que controlan la planta) no se instalan automáticamente. Se prueban antes, y en un sistema validado pasan por **control de cambios**.
 - **Lista blanca de aplicaciones** (*application whitelisting*): en la estación solo puede ejecutarse lo autorizado.
-- **Puertos USB** bloqueados en las HMI.
+- **Puertos USB** bloqueados en las HMI (pantallas de operación).
 - **Copias de seguridad** fuera de línea, para poder recuperar tras un *ransomware*.
 - **Inventario** de todos los equipos conectados.
 

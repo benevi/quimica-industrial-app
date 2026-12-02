@@ -12,7 +12,7 @@ export const hojaDeProduccionAFondo: Lesson = {
   body: `
 En la lección anterior aprendiste las reglas básicas para escribir en un documento de planta. Aquí vas a ver el recorrido completo de la hoja de producción: de dónde sale, qué se anota en ella, quién la revisa y cuánto tiempo se guarda.
 
-Casi todo sale de la sección 6, «Documentación y registros», de la guía ICH Q7, la norma de correcta fabricación (*Good Manufacturing Practice*, GMP) para principios activos. Un número como 6.52 es el apartado de esa guía donde está escrito. La guía usa la palabra «debería» (*should*). Su introducción aclara que son recomendaciones que se espera que se apliquen, salvo que se demuestre que no proceden o que otra solución garantiza al menos lo mismo.
+Casi todo sale de la sección 6, «Documentación y registros», de la guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), la norma de correcta fabricación (*Good Manufacturing Practice*, GMP) para principios activos. Un número como 6.52 es el apartado de esa guía donde está escrito. La guía usa la palabra «debería» (*should*). Su introducción aclara que son recomendaciones que se espera que se apliquen, salvo que se demuestre que no proceden o que otra solución garantiza al menos lo mismo.
 
 ### Una idea para empezar: la receta y el diario
 Piensa en una pastelería que hace siempre la misma tarta. Tiene dos papeles:

@@ -17,7 +17,7 @@ Un registro GMP solo vale si se sabe **quién** lo hizo. En papel lo garantiza t
 
 - **21 CFR Part 11** (la norma de la FDA, la agencia del medicamento de EE. UU., sobre registros electrónicos), apartado **11.10(d)**: limitar el acceso al sistema a personas autorizadas. Apartado **11.10(g)**: comprobaciones de autoridad (*authority checks*), para que solo quien está autorizado pueda usar el sistema, firmar, alterar un registro o hacer cada operación.
 - **Anexo 11** de las GMP europeas (versión de 2011, la vigente), apartado **12**: controles físicos o lógicos que limiten el acceso a personas autorizadas (12.1), con un nivel de control según lo crítico que sea el sistema (12.2); que quede registro de cuándo se crea, cambia o anula una autorización de acceso (12.3); y que el sistema registre quién introduce, cambia, confirma o borra datos, con fecha y hora (12.4).
-- **ICH Q7**, la guía GMP de los principios activos, apartado **5.43**: controles suficientes para impedir accesos o cambios no autorizados.
+- **ICH Q7**, la guía GMP del Consejo Internacional de Armonización para los principios activos, apartado **5.43**: controles suficientes para impedir accesos o cambios no autorizados.
 
 Dos guías explican cómo hacerlo: la de la FDA *Data Integrity and Compliance With Drug CGMP* (diciembre de 2018) y la de PIC/S, la cooperación de inspecciones farmacéuticas, **PI 041-1** (julio de 2021).
 
@@ -114,7 +114,7 @@ En informática se usa mucho la **regla 3-2-1**: tres copias, en dos soportes di
 **Para un principio activo (ICH Q7).** Un procedimiento fija qué se conserva y durante cuánto (6.12). El 6.13 da los mínimos para los registros de producción, control y distribución:
 
 - Al menos **1 año después de la fecha de caducidad** del lote.
-- Si el API tiene **fecha de reanálisis**, al menos **3 años después de que el lote se haya distribuido por completo**.
+- Si el API (principio activo farmacéutico) tiene **fecha de reanálisis**, al menos **3 años después de que el lote se haya distribuido por completo**.
 
 Deben estar fácilmente disponibles en la planta donde se hizo el trabajo, o recuperarse enseguida por medios electrónicos (6.15), como originales o copias fieles, con medios para leerlos e imprimirlos (6.16).
 

@@ -13,7 +13,7 @@ export const microAFondo: Lesson = {
 En «Microorganismos y contaminación» viste los nombres. Aquí los abrimos uno a uno, desde cero, y los llevamos al reactor, la centrífuga, el filtro, el secadero y la sala de envasado.
 
 ### Lo primero: qué es un microorganismo
-Un **microorganismo** (*microorganism*) es un ser vivo tan pequeño que solo se ve con microscopio. En un medicamento no queremos ni los peligrosos ni demasiados de los demás: según la FDA, pueden infectar al paciente, dejarle toxinas o estropear el producto.
+Un **microorganismo** (*microorganism*) es un ser vivo tan pequeño que solo se ve con microscopio. En un medicamento no queremos ni los peligrosos ni demasiados de los demás: según la FDA (agencia de medicamentos de Estados Unidos, *Food and Drug Administration*), pueden infectar al paciente, dejarle toxinas o estropear el producto.
 
 ### Bacterias
 Una **bacteria** (*bacterium*, en plural *bacteria*) es un ser vivo de **una sola célula**. Piensa en una bolsita cerrada con todo lo necesario para vivir dentro.
@@ -37,7 +37,7 @@ La célula normal, la activa, se llama **forma vegetativa** (*vegetative cell*).
 
 Las esporas aguantan muchos desinfectantes:
 
-- La NTP 429 del INSST dice que el **etanol** es poco eficaz frente a la mayoría de esporas.
+- La NTP 429 (nota técnica de prevención) del INSST dice que el **etanol** es poco eficaz frente a la mayoría de esporas.
 - La guía de la Administración de Alimentos y Medicamentos de Estados Unidos (FDA) sobre fabricación aséptica pone un ejemplo: el **alcohol isopropílico al 70 %** no sirve contra las esporas de *Bacillus*.
 - Existe una palabra propia, **esporicida** (*sporicidal agent*): el anexo 1 de las normas europeas de fabricación (GMP) lo define como un agente que destruye las esporas de bacterias y hongos si se usa a la concentración y con el tiempo de contacto fijados.
 
@@ -104,7 +104,7 @@ Lo que no es intuitivo:
 - **El calor normal no las destruye.** La FDA recoge que algunos textos recomiendan, para destruirlas con calor seco, 250 °C durante 45 minutos. Eso se llama **despirogenación** (*depyrogenation*). Una sanitización a 70–80 °C queda muy lejos.
 - **Bajar el recuento no baja las endotoxinas.** La FDA lo resume: si hubo muchos microbios y luego se eliminan, las endotoxinas que dejaron no se van con ellos.
 
-Conclusión: las endotoxinas **se evitan, no se arreglan**, impidiendo que crezcan bacterias en el agua, las disoluciones y los equipos mojados. Importa sobre todo si tu API acabará en un inyectable.
+Conclusión: las endotoxinas **se evitan, no se arreglan**, impidiendo que crezcan bacterias en el agua, las disoluciones y los equipos mojados. Importa sobre todo si tu API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) acabará en un inyectable.
 
 ### De dónde viene la contaminación en una planta de API
 | Fuente | Cómo llega al producto | Qué la frena |
@@ -232,7 +232,7 @@ En la sala de envasado, antes de abrir el secadero, limpia la mesa y luego aplic
   quiz: [
     {
       kind: "number",
-      q: "En un agua de lavado olvidada hay 100 UFC. Si los microbios se duplican cada 2 horas (valor de ejemplo), ¿cuántas UFC habrá al cabo de 12 horas?",
+      q: "En un agua de lavado olvidada hay 100 UFC (unidades formadoras de colonias, *colony-forming units*). Si los microbios se duplican cada 2 horas (valor de ejemplo), ¿cuántas UFC habrá al cabo de 12 horas?",
       answer: 6400,
       tolerance: 0.01,
       unit: "UFC",

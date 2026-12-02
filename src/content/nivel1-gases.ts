@@ -51,7 +51,7 @@ El líquido hace de pistón. Por eso la hoja pide el venteo abierto, o el contro
 2. V₂ = V₁ · T₂ / T₁ = 4000 × 333,15 / 293,15 = **4546 L**.
 3. Como el reactor solo tiene 4000 L de hueco, salen por el venteo **546 L** de gas.
 
-Si lo hubieras hecho en grados Celsius, 4000 × 60 / 20 = 12 000 L: tres veces más, y falso.
+Si lo hubieras hecho en grados Celsius, 4000 × 60 / 20 = 12 000 L: el triple de los 4000 L de partida y unas 2,6 veces los 4546 L correctos. Falso.
 
 **Ejercicio resuelto 3. Pasar a condiciones normales (combinada).** 4000 L de nitrógeno a 1,5 bar a y 40 °C, expresados en las condiciones normales del reglamento de equipos a presión (15 °C y 1,013 bar a).
 
@@ -190,7 +190,7 @@ Las fichas internacionales de seguridad química coinciden: 840 kPa el propano y
 **4. No es lo mismo que salga gas que que salga líquido.** Un litro de propano líquido pesa 500 g: 500 / 44,1 = 11,3 mol, que a 20 °C y 1,013 bar ocupan 11,3 × 0,083 145 × 293,15 / 1,013 = **273 L** de gas. Por eso la instrucción del cloro manda extraer el gas con la válvula arriba, y las fichas del propano, el amoniaco y el cloro indican, si una botella fuga, girarla para que el escape quede arriba y salga gas, no líquido. El líquido que escapa se evapora de golpe y puede producir congelación.
 
 ### Tres gases licuados, de cerca
-Datos de las fichas internacionales de seguridad química (ICSC) de la OIT y la OMS, en su versión española del INSST:
+Datos de las fichas internacionales de seguridad química (ICSC) de la OIT (Organización Internacional del Trabajo) y la OMS (Organización Mundial de la Salud), en su versión española del INSST (Instituto Nacional de Seguridad y Salud en el Trabajo):
 
 | | Propano | Amoniaco anhidro | Cloro |
 |---|---|---|---|

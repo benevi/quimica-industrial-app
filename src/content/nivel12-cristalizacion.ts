@@ -102,7 +102,7 @@ Terminar a 20 °C en vez de a 3 °C se lleva más del doble de producto al tanqu
 
 Dos matices. Primero, la tabla supone que se ha llegado al equilibrio: por eso existe el **mantenimiento** final de 60 minutos, para que la sobresaturación que queda se gaste en los cristales. En el simulador, mantener menos de 60 minutos cuesta 1,5 kg (valor del simulador). Segundo, la tabla es un techo: luego se pierde algo más en el lavado, que también redisuelve producto (por eso el agua de lavado va fría, como explica «Disoluciones y solubilidad a fondo»).
 
-La guía de buenas prácticas para principios activos, ICH Q7, pide comparar el rendimiento real con el esperado en las etapas fijadas e investigar las desviaciones de rendimiento en pasos críticos (apartado 8.14). Y permite recuperar producto de las aguas madres solo con procedimientos aprobados y si lo recuperado cumple especificaciones (apartado 14.40).
+La guía de buenas prácticas para principios activos, ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), pide comparar el rendimiento real con el esperado en las etapas fijadas e investigar las desviaciones de rendimiento en pasos críticos (apartado 8.14). Y permite recuperar producto de las aguas madres solo con procedimientos aprobados y si lo recuperado cumple especificaciones (apartado 14.40).
 
 ### Impurezas: por qué purifica y qué lo estropea
 La guía ICH Q11, sobre desarrollo y fabricación de principios activos, cita la cristalización como una de las operaciones que eliminan impurezas, y dice que las propiedades físicas del principio activo se deciden en la última cristalización y en las operaciones posteriores, como la molienda.

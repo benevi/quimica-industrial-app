@@ -288,7 +288,7 @@ Un **filtro** (*filter*) separa sólido y líquido sin girar: empuja el líquido
 Recipiente con un fondo perforado y una tela. Se carga la suspensión, se aplica presión de N₂ por arriba y el líquido sale por abajo.
 
 ### Filtro-secador agitado (*agitated filter dryer, AFD*)
-Un Nutsche con **agitador** que sube y baja y **camisa** calefactora. En el mismo equipo se **filtra, lava, seca y descarga**, sin exponer el producto. Muy usado en API porque reduce manipulaciones y contaminación.
+Un Nutsche con **agitador** que sube y baja y **camisa** calefactora. En el mismo equipo se **filtra, lava, seca y descarga**, sin exponer el producto. Muy usado en la fabricación de principios activos farmacéuticos (API, *Active Pharmaceutical Ingredients*) porque reduce manipulaciones y contaminación.
 
 ### Filtros de pulido (*polish filters*)
 Filtros de cartucho (*cartridge filters*) que quitan partículas finas de una disolución **antes de cristalizar** el producto final. Suelen ser de 0,2–1 µm.
@@ -370,7 +370,7 @@ El sólido que sale de la centrífuga o del filtro está **húmedo** de disolven
 | Lecho fluido | *Fluid bed dryer* | Aire o N₂ caliente que hace "flotar" el polvo |
 
 ### Parámetros
-- **Temperatura** de camisa o de producto: limitada para no **degradar** el API ni cambiar su forma cristalina.
+- **Temperatura** de camisa o de producto: limitada para no **degradar** el principio activo (API, *Active Pharmaceutical Ingredient*) ni cambiar su forma cristalina.
 - **Vacío**: el disolvente se evapora a menor temperatura.
 - **Tiempo** y **agitación** (si la hay). Agitar demasiado puede romper los cristales.
 
@@ -378,7 +378,7 @@ El sólido que sale de la centrífuga o del filtro está **húmedo** de disolven
 Se toma una muestra de control en proceso (IPC, *in-process control*) y se analiza:
 - **LOD** (*loss on drying*, pérdida por secado): cuánto peso pierde al calentarlo. Por ejemplo, especificación ≤ 0,5 %.
 - **Karl Fischer (KF)**: mide solo el **agua**.
-- **Disolventes residuales** por cromatografía de gases, GC (*residual solvents*): cuánto queda de cada disolvente, según ICH Q3C.
+- **Disolventes residuales** por cromatografía de gases, GC (*residual solvents*): cuánto queda de cada disolvente, según la guía ICH Q3C (del Consejo Internacional de Armonización, *International Council for Harmonisation*).
 
 ### Riesgos
 - Polvos y vapores inflamables, vacío, superficies calientes.

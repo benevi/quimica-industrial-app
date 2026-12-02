@@ -13,7 +13,7 @@ export const csvAFondo: Lesson = {
 En [Validación de sistemas informatizados (GAMP 5)](/leccion/validacion-de-sistemas) viste la idea general y en [Validar un sistema paso a paso: del URS al informe](/leccion/ciclo-de-vida-validacion), los documentos. Aquí verás la pregunta de fondo: **por qué unos sistemas se validan con muchas pruebas firmadas y otros con muy pocas**, y quién lo decide.
 
 ### Qué significa validar
-Un **sistema informatizado** (*computerised system*), según el anexo 11 de las normas GMP europeas (EudraLex, volumen 4), es un conjunto de software y hardware que juntos cumplen ciertas funciones. La guía PI 011-3 de PIC/S (la organización que agrupa a las inspecciones farmacéuticas de muchos países) lo dibuja más amplio: el ordenador, **más** el proceso controlado, **más** su entorno, con personas y procedimientos.
+Un **sistema informatizado** (*computerised system*), según el anexo 11 de las normas GMP (de correcta fabricación) europeas (EudraLex, volumen 4), es un conjunto de software y hardware que juntos cumplen ciertas funciones. La guía PI 011-3 de PIC/S (la organización que agrupa a las inspecciones farmacéuticas de muchos países) lo dibuja más amplio: el ordenador, **más** el proceso controlado, **más** su entorno, con personas y procedimientos.
 
 **Validar** es demostrar, con pruebas documentadas, que el sistema hace lo que debe, de forma fiable, **para su uso previsto** (*intended use*). La norma estadounidense 21 CFR Part 11, en su apartado 11.10(a), dice para qué: asegurar la exactitud, la fiabilidad, el funcionamiento previsto constante y la capacidad de detectar registros no válidos o alterados.
 
@@ -36,7 +36,7 @@ Tú ya has escrito tests. La PI 011-3 (12.1) recoge los tres niveles que conoces
 
 La PI 011-3 lo dice en el 7.1: no se puede atribuir un alto nivel de confianza a un sistema basándose **solo** en pruebas que confirman que el software funciona; la calidad se construye desde el desarrollo. En el 13.3 añade que, en sistemas complejos, las pruebas de cualificación dan una confianza **limitada** sobre el código oculto. Por eso importa tanto el proveedor.
 
-La guía de la FDA sobre integridad de datos (2018, pregunta 3) da un ejemplo de desarrollador: cualificar la plataforma del MES **no** demuestra que una receta concreta creada en él calcule bien. Es saber que el *framework* funciona sin saber si tu aplicación calcula bien el carrito. Cada flujo de trabajo GMP es un uso previsto que se comprueba.
+La guía de la FDA (la agencia del medicamento de Estados Unidos) sobre integridad de datos (2018, pregunta 3) da un ejemplo de desarrollador: cualificar la plataforma del MES (sistema de ejecución de fabricación) **no** demuestra que una receta concreta creada en él calcule bien. Es saber que el *framework* funciona sin saber si tu aplicación calcula bien el carrito. Cada flujo de trabajo GMP es un uso previsto que se comprueba.
 
 ### Validar un sistema y cualificar un equipo
 En [Cualificación y validación a fondo](/leccion/validacion-a-fondo) viste la cualificación de equipos con el anexo 15: IQ (instalado según el diseño aprobado), OQ (funciona en los intervalos de operación previstos) y PQ (rinde de forma eficaz y reproducible con el proceso aprobado).
@@ -46,7 +46,7 @@ Con los sistemas informatizados se usan las mismas siglas, pero el principio del
 Ejemplo: el reactor ficticio R-105 tiene su IQ, OQ y PQ como equipo. Su sistema de control es otra cosa: hay que demostrar que la consigna llega al lazo, que el enclavamiento corta la adición cuando debe y que la tendencia guarda los datos sin huecos.
 
 ### Qué se valida y con qué profundidad
-El apartado 1 del anexo 11 es la clave de esta lección: la gestión de riesgos se aplica en todo el ciclo de vida, pensando en el paciente, la integridad de datos y la calidad del producto, y **la extensión de la validación** se decide con una evaluación de riesgos justificada y documentada. ICH Q7, la guía GMP de los principios activos (la de tu planta), dice lo mismo en el 5.40: la profundidad y el alcance de la validación dependen de la diversidad, la complejidad y la criticidad de la aplicación.
+El apartado 1 del anexo 11 es la clave de esta lección: la gestión de riesgos se aplica en todo el ciclo de vida, pensando en el paciente, la integridad de datos y la calidad del producto, y **la extensión de la validación** se decide con una evaluación de riesgos justificada y documentada. ICH Q7, la guía GMP del Consejo Internacional de Armonización para los principios activos (la de tu planta), dice lo mismo en el 5.40: la profundidad y el alcance de la validación dependen de la diversidad, la complejidad y la criticidad de la aplicación.
 
 El primer filtro es el **impacto GMP**. La PI 041-1 de PIC/S pide un inventario de los sistemas con su función, su criticidad (por ejemplo, impacto GMP directo, indirecto o ninguno) y su estado de validación. Como críticos cita, entre otros, los que controlan el estado de los materiales, los que controlan procesos críticos, los que generan datos de la hoja de producción y los que intervienen en la liberación. La guía de la FDA de 2003 sobre Part 11 pone el ejemplo contrario: validar no es importante para un procesador de textos que solo se usa para redactar procedimientos.
 
@@ -55,7 +55,7 @@ Después se baja de nivel, porque dentro de un sistema no todas las funciones pe
 ### El AMFE aplicado a un sistema: un ejemplo resuelto
 En [Control de cambios y gestión de riesgos a fondo](/leccion/cambios-y-riesgos-a-fondo) tienes el proceso de ICH Q9(R1) y un AMFE de una carga de sólido; aquí lo aplicamos a un sistema. El **AMFE** (*FMEA, Failure Mode and Effects Analysis*) evalúa, según el anexo I.2 de ICH Q9(R1), los modos de fallo posibles y su efecto probable; con gravedad, probabilidad y detectabilidad pasa a ser FMECA (I.3), que da una puntuación para ordenar los fallos.
 
-ICH Q9(R1) no fija ninguna fórmula ni escala. La nota técnica NTP 679 del INSST explica el método en español: el **índice de prioridad de riesgo** (IPR, que también verás como NPR o *RPN, Risk Priority Number*) es el producto de los tres factores, y usa escalas del 1 al 10. Ojo con la detección: cuanto **peor** se detecta un fallo, **más alta** es su nota.
+ICH Q9(R1) no fija ninguna fórmula ni escala. La nota técnica NTP 679 del INSST (Instituto Nacional de Seguridad y Salud en el Trabajo) explica el método en español: el **índice de prioridad de riesgo** (IPR, que también verás como NPR o *RPN, Risk Priority Number*) es el producto de los tres factores, y usa escalas del 1 al 10. Ojo con la detección: cuanto **peor** se detecta un fallo, **más alta** es su nota.
 
 > NPR = G × F × D (gravedad × frecuencia × detección)
 
@@ -88,12 +88,12 @@ La gravedad no baja: pesar mal sigue siendo igual de grave. Bajan la frecuencia 
 | 1 | Sistema operativo | Registrar la versión; se pone a prueba indirectamente al probar la aplicación | El sistema operativo del servidor del historiador HIS-01 |
 | 2 | *Firmware* | No configurable: registrar versión, calibrar y verificar frente a los requisitos. Configurable: además, registrar la configuración. A medida: como la 5 | La balanza BL-204 y el medidor de oxígeno AO-3 |
 | 3 | Paquetes de software estándar | Registrar versión y configuración del entorno, verificar frente a los requisitos; plantearse auditar al proveedor si es crítico y complejo | El programa del valorador Karl Fischer KF-02, usado tal como viene |
-| 4 | Paquetes configurables | Registrar versión y configuración, verificar frente a los requisitos; normalmente auditar al proveedor si es crítico y complejo; lo programado a medida, como la 5 | El MES y el SCADA de la planta, configurados con sus recetas y pantallas |
+| 4 | Paquetes configurables | Registrar versión y configuración, verificar frente a los requisitos; normalmente auditar al proveedor si es crítico y complejo; lo programado a medida, como la 5 | El MES y el SCADA (sistema de supervisión) de la planta, configurados con sus recetas y pantallas |
 | 5 | Software a medida | Auditar al proveedor y validar el sistema completo | Un programa de etiquetado hecho por encargo para la planta |
 
 La PI 011-3 (15.2) avisa: muchos sistemas abarcan varias categorías, todo sistema crítico necesita un enfoque global por riesgo y, si algo no encaja en la tabla, decide el criterio de la empresa, que es lo que mirará el inspector. La tabla no habla de hojas de cálculo.
 
-Después vino GAMP 5 (la guía CSA de la FDA cita su segunda edición). Es de pago y no hemos podido leer si cambió las categorías; la tabla de la lección corta del nivel no tiene la 2. Si en tu planta ves otras, manda tu procedimiento.
+Después vino GAMP 5 (la guía CSA, de aseguramiento del software, de la FDA cita su segunda edición). Es de pago y no hemos podido leer si cambió las categorías; la tabla de la lección corta del nivel no tiene la 2. Si en tu planta ves otras, manda tu procedimiento.
 
 ### El proveedor: aprovechar su trabajo sin fiarse a ciegas
 Casi ningún sistema de planta se programa en casa. El anexo 11 lo regula así:
@@ -140,7 +140,7 @@ Un caso de prueba de la hoja ficticia HC-207, que calcula la masa de reactivo a 
 
 El resultado esperado se calcula **fuera** de la hoja. Si la fórmula dividiera por 98,5 en vez de por 0,985, daría 1,22 kg y el caso 1 lo cazaría.
 
-Dos ideas más para sistemas sencillos. La PI 041-1 (8.9): balanzas, pH-metros y equipos que no guardan datos e imprimen directamente dan un original en papel que firma y fecha quien lo genera, con el lote o la muestra, y se adjunta al registro. La PI 011-3 (13.3): en algunos PLC y sistemas de lógica básica la prueba funcional puede bastar. Pequeño no es sin control: es control proporcionado.
+Dos ideas más para sistemas sencillos. La PI 041-1 (8.9): balanzas, pH-metros y equipos que no guardan datos e imprimen directamente dan un original en papel que firma y fecha quien lo genera, con el lote o la muestra, y se adjunta al registro. La PI 011-3 (13.3): en algunos PLC (autómatas programables) y sistemas de lógica básica la prueba funcional puede bastar. Pequeño no es sin control: es control proporcionado.
 
 ### Tu papel: usuario clave, pruebas y fallos
 El anexo 11 (apartado 2) pide colaboración entre dueño del proceso, dueño del sistema, Personas Cualificadas e informática. Tú entras como **usuario clave** (*key user*):

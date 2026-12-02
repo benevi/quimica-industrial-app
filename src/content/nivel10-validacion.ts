@@ -70,7 +70,7 @@ No todo método necesita todo. La tabla 1 de la guía lo resume («sí» es que 
 Una **identificación** solo dice «es» o «no es»: le basta la especificidad, con positivos frente al patrón y sustancias parecidas que no deben dar positivo. Un **ensayo límite** solo dice si una impureza está por encima o por debajo de un valor: necesita saber hasta dónde ve (LD). Un ensayo **cuantitativo** da un número que debe ser exacto y preciso en todo el intervalo.
 
 ### Cuenta 1: recuperación en un estudio de adición (valores de ejemplo)
-Impureza B de un API ficticio, límite 0,15 %, muestra a 1,0 mg/mL (1000 µg/mL). El intervalo va del umbral de notificación, 0,05 % (0,50 µg/mL), al 120 % del límite, 0,18 % (1,80 µg/mL); el límite son 1,50 µg/mL.
+Impureza B de un API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) ficticio, límite 0,15 %, muestra a 1,0 mg/mL (1000 µg/mL). El intervalo va del umbral de notificación, 0,05 % (0,50 µg/mL), al 120 % del límite, 0,18 % (1,80 µg/mL); el límite son 1,50 µg/mL.
 
 La muestra sin adición da 0,21 µg/mL de impureza B. Se le añaden 1,50 µg/mL de patrón de impureza B y se mide 1,68 µg/mL.
 
@@ -103,7 +103,7 @@ Seis preparaciones independientes de la misma muestra de API, cada una pesada y 
 **Intervalo de confianza del 95 %** de la media: media ± t × s / √n. Con 6 datos (5 grados de libertad), t = 2,571. Mitad del intervalo: 2,571 × 0,335 / √6 = 0,35. Intervalo: de 99,55 % a 100,25 %. Es la zona donde, con un 95 % de confianza, está la media verdadera.
 
 ### Cuenta 3: recta de calibrado por mínimos cuadrados (valores de ejemplo)
-Linealidad de la riqueza por HPLC: concentración de ensayo 0,50 mg/mL, cinco patrones del 80 % al 120 %.
+Linealidad de la riqueza por HPLC (cromatografía de líquidos de alta resolución, *high-performance liquid chromatography*): concentración de ensayo 0,50 mg/mL, cinco patrones del 80 % al 120 %.
 
 | Patrón | Concentración x (mg/mL) | Área y |
 |---|---|---|
@@ -152,7 +152,7 @@ ICH Q14, adoptada el mismo día, trata del desarrollo y de la vida del método; 
 ### Transferencia y verificación de métodos de farmacopea
 **Transferencia** (*method transfer*). Cuando un método validado pasa de un laboratorio a otro, por ejemplo del de desarrollo al de control de tu planta, el que lo recibe demuestra que obtiene resultados equivalentes: Q2(R2) habla de revalidar total o parcialmente o comparar muestras representativas. El capítulo 6 de las normas europeas de correcta fabricación de medicamentos (EudraLex, volumen 4, parte I) pide un protocolo con las pruebas, la formación, los patrones y muestras y criterios de aceptación basados en la validación vigente.
 
-**Métodos de farmacopea.** ICH Q7 (apartado 12.80) dice que los métodos se validan salvo que estén en la farmacopea correspondiente u otra referencia reconocida, pero que la idoneidad de todos se **verifica** en las condiciones reales de uso y se documenta. Verificar no es validar de nuevo: es comprobar que la receta funciona con tu producto, tu equipo y tu laboratorio. La guía de la FDA de 2015 sobre procedimientos analíticos cita, entre lo que influye en esa verificación, que la ruta de síntesis cambie el perfil de picos del cromatograma.
+**Métodos de farmacopea.** ICH Q7 (apartado 12.80) dice que los métodos se validan salvo que estén en la farmacopea correspondiente u otra referencia reconocida, pero que la idoneidad de todos se **verifica** en las condiciones reales de uso y se documenta. Verificar no es validar de nuevo: es comprobar que la receta funciona con tu producto, tu equipo y tu laboratorio. La guía de la FDA (agencia de medicamentos de Estados Unidos, *Food and Drug Administration*) de 2015 sobre procedimientos analíticos cita, entre lo que influye en esa verificación, que la ruta de síntesis cambie el perfil de picos del cromatograma.
 
 ### Revalidación tras cambios
 ICH Q2(R2) define la **revalidación** (*revalidation*) como demostrar que el método sigue sirviendo después de un cambio en el producto, en el proceso o en el propio método. Puede ser completa o parcial, y su alcance depende de qué características afecta el cambio. La guía de la FDA de 2015 cita como motivos un cambio de equipo o de reactivo y cambios del proceso, como una nueva ruta de síntesis; ICH Q14 añade que, si cambia el producto o el proceso, puede hacer falta revisar si el método sigue siendo adecuado. ICH Q7 pide registrar toda modificación de un método validado con su motivo y sus datos (12.83) y pasar por control de cambios los cambios de métodos (13.11).

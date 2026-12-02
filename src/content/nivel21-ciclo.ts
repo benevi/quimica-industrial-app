@@ -15,24 +15,24 @@ En «Validar un sistema paso a paso: del URS al informe» viste los documentos y
 ### De dónde sale la obligación
 Tres textos gratuitos lo sostienen:
 
-- **ICH Q7** (GMP de principios activos), 5.40: los sistemas informatizados GMP se validan, con una profundidad que depende de su diversidad, complejidad y criticidad. El 5.41 pide que la cualificación de la instalación y de la operación demuestren que hardware y software sirven para su tarea.
+- **ICH Q7** (guía del Consejo Internacional de Armonización con las GMP, normas de correcta fabricación, de principios activos), 5.40: los sistemas informatizados GMP se validan, con una profundidad que depende de su diversidad, complejidad y criticidad. El 5.41 pide que la cualificación de la instalación y de la operación demuestren que hardware y software sirven para su tarea.
 - **Anexo 11** de las GMP europeas (sistemas informatizados, en vigor desde el 30 de junio de 2011): la aplicación se valida y la infraestructura se cualifica. Su apartado 4 trata la validación.
-- **Anexo 15** (cualificación y validación, en vigor desde el 1 de octubre de 2015): remite al anexo 11 para los sistemas informatizados y su apartado 3 describe las etapas URS, DQ, IQ, OQ y PQ de «equipos, instalaciones, servicios y sistemas». Para principios activos es orientación complementaria y opcional.
+- **Anexo 15** (cualificación y validación, en vigor desde el 1 de octubre de 2015): remite al anexo 11 para los sistemas informatizados y su apartado 3 describe las etapas URS, DQ, IQ, OQ y PQ (especificación de requisitos de usuario y cualificación de diseño, de instalación, de funcionamiento y de prestaciones) de «equipos, instalaciones, servicios y sistemas». Para principios activos es orientación complementaria y opcional.
 
 Lo que venga del borrador del anexo 11 sometido a consulta en julio de 2025 se marca como «borrador»: a 21 de noviembre de 2026, EudraLex sigue listando como vigente el de 2011.
 
 ### El caso: un sistema de pesadas para la sala FX
-La planta ficticia sustituye las hojas de pesada en papel de la sala FX por un módulo del MES, el **MES-PES** (nombre inventado). Recibe la orden, lee la etiqueta del contenedor, se conecta a las balanzas BAL-FX-01 y BAL-FX-02, comprueba la tolerancia, imprime la etiqueta del material pesado y lo guarda todo con audit trail.
+La planta ficticia sustituye las hojas de pesada en papel de la sala FX por un módulo del MES (sistema de ejecución de fabricación), el **MES-PES** (nombre inventado). Recibe la orden, lee la etiqueta del contenedor, se conecta a las balanzas BAL-FX-01 y BAL-FX-02, comprueba la tolerancia, imprime la etiqueta del material pesado y lo guarda todo con audit trail.
 
 Es un producto comercial configurado: el proveedor lo instala y la planta lo valida. Nombres, códigos y cifras son valores de ejemplo.
 
 ### Paso 1. El plan de validación
-El anexo 15 pide que el programa de cualificación y validación del centro esté en un **plan maestro de validación** (*validation master plan*, VMP) o documento equivalente (1.4) y admite que, en proyectos grandes, un **plan de validación** (*validation plan*) propio aclare las cosas (1.6). La guía PI 011-3 de PIC/S dice que el plan define actividades, procedimientos, responsabilidades y qué evaluaciones de riesgo se harán.
+El anexo 15 pide que el programa de cualificación y validación del centro esté en un **plan maestro de validación** (*validation master plan*, VMP) o documento equivalente (1.4) y admite que, en proyectos grandes, un **plan de validación** (*validation plan*) propio aclare las cosas (1.6). La guía PI 011-3 de PIC/S (la cooperación internacional de inspecciones farmacéuticas) dice que el plan define actividades, procedimientos, responsabilidades y qué evaluaciones de riesgo se harán.
 
 | Apartado del plan VP-PES-01 | Qué dice en el caso |
 |---|---|
-| Alcance | Módulo de pesadas, dos balanzas, impresora de etiquetas, interfaz con el ERP. Fuera: el resto del MES, ya validado |
-| Responsables | Dueño del proceso: jefe de producción. Dueño del sistema: informática. Aprobación: QA. Ejecutores: dos operadores de pesadas y un técnico |
+| Alcance | Módulo de pesadas, dos balanzas, impresora de etiquetas, interfaz con el ERP (sistema de gestión de la empresa). Fuera: el resto del MES, ya validado |
+| Responsables | Dueño del proceso: jefe de producción. Dueño del sistema: informática. Aprobación: QA (garantía de calidad). Ejecutores: dos operadores de pesadas y un técnico |
 | Estrategia | Producto configurado; se aprovechan las pruebas del proveedor tras revisarlas; la planta prueba la configuración y el uso real |
 | Entregables | URS, especificaciones, análisis de riesgo, protocolos IQ, OQ y PQ, matriz de trazabilidad, plan de migración, informe |
 | Criterios de aceptación | Todos los casos de prueba pasan o tienen una desviación cerrada y justificada; 100 % de requisitos de riesgo alto probados |
@@ -40,7 +40,7 @@ El anexo 15 pide que el programa de cualificación y validación del centro est�
 ### Paso 2. Los requisitos de usuario (URS)
 El anexo 11 (4.4) pide que la **especificación de requisitos de usuario** (*user requirements specification*, URS) describa las funciones necesarias, se base en una evaluación de riesgos documentada y en el impacto GMP, y sea trazable durante todo el ciclo de vida. El anexo 15 (3.2) añade que la URS es el punto de referencia de toda la validación.
 
-¿Cómo se escribe un buen requisito? La PI 011-3 (9.2 y 9.3) pide que la URS sea completa, realista, definitiva y **comprobable** (*testable*); que cada requisito esté catalogado de forma única; que no haya conflictos entre requisitos; y que cada uno se pueda verificar de forma objetiva por inspección, análisis o prueba. La guía de la FDA sobre validación de software (2002, para productos sanitarios) lo resume: requisitos medibles u objetivamente verificables.
+¿Cómo se escribe un buen requisito? La PI 011-3 (9.2 y 9.3) pide que la URS sea completa, realista, definitiva y **comprobable** (*testable*); que cada requisito esté catalogado de forma única; que no haya conflictos entre requisitos; y que cada uno se pueda verificar de forma objetiva por inspección, análisis o prueba. La guía de la FDA (la agencia del medicamento de Estados Unidos) sobre validación de software (2002, para productos sanitarios) lo resume: requisitos medibles u objetivamente verificables.
 
 | Mal escrito | Por qué falla | Bien escrito |
 |---|---|---|

@@ -168,7 +168,7 @@ Despejando: **n = P · V / (R · T)**. «Ideal» quiere decir que se toma el gas
 
 > P₂ = P₁ × T₂ / T₁ = 1,2 × 353,15 / 293,15 = **1,45 bar a**, o sea, 0,45 bar g.
 
-Si hubieras usado grados Celsius, 1,2 × 80 / 20 = 4,8 bar a: cuatro veces más, y falso. Es la misma ecuación que la ley de Boyle, que verás en «Nitrógeno, aire comprimido y vacío a fondo», solo que allí se deja fija la temperatura y aquí el volumen. Un aviso: esta cuenta es solo para el gas. Si dentro hay disolvente, al calentar también se evapora y la presión sube mucho más; eso se ve en «El reactor a fondo».
+Si hubieras usado grados Celsius, 1,2 × 80 / 20 = 4,8 bar a: cuatro veces la presión de partida y más de tres veces el resultado correcto (1,45 bar a). Falso. Es la misma ecuación que la ley de Boyle, que verás en «Nitrógeno, aire comprimido y vacío a fondo», solo que allí se deja fija la temperatura y aquí el volumen. Un aviso: esta cuenta es solo para el gas. Si dentro hay disolvente, al calentar también se evapora y la presión sube mucho más; eso se ve en «El reactor a fondo».
 
 ### Concentraciones: todas las formas
 La **concentración** (*concentration*) dice cuánto soluto hay en una cantidad de disolución. La lección «Disoluciones y concentración» explica las diluciones y la riqueza de los productos comerciales; aquí tienes todas las formas con un ejemplo de cada una.
@@ -188,7 +188,7 @@ Tres apuntes:
 - En el % v/v, al mezclar etanol y agua los volúmenes no se suman exactos. Por eso se dice «hasta 100 L» y no «más 30 L de agua».
 - El real decreto define ppm como 10⁻⁶ y pide decir siempre de qué magnitud se habla. «ppm en masa» y «ppm en volumen», que se usa en gases, no son lo mismo.
 
-**Las ppm en un principio activo.** El disolvente que queda en el producto seco se da en ppm en masa. La guía ICH Q3C fija para el metanol un límite de 3000 ppm. En 50 kg de producto, 3000 mg/kg × 50 kg = 150000 mg = **150 g** de metanol como máximo. Para los disolventes de la clase 3, los de baja toxicidad, la misma guía considera aceptables sin más justificación 5000 ppm, que es el 0,5 %: para pasar de ppm a %, divide entre 10000.
+**Las ppm en un principio activo.** El disolvente que queda en el producto seco se da en ppm en masa. La guía ICH Q3C (del Consejo Internacional de Armonización, *International Council for Harmonisation*) fija para el metanol un límite de 3000 ppm. En 50 kg de producto, 3000 mg/kg × 50 kg = 150000 mg = **150 g** de metanol como máximo. Para los disolventes de la clase 3, los de baja toxicidad, la misma guía considera aceptables sin más justificación 5000 ppm, que es el 0,5 %: para pasar de ppm a %, divide entre 10000.
 
 ### De % en masa a mol/L
 Muchos reactivos vienen en % m/m, pero a veces te piden mol/L. Hace falta la densidad. Método: piensa en un litro.
@@ -313,7 +313,7 @@ Si una masa molar, una densidad o una riqueza de la hoja no coincide con la del 
       answer: 1.14,
       tolerance: 0.01,
       unit: "bar a",
-      explain: "En kelvin: 293,15 K y 333,15 K. P₂ = 1,0 × 333,15 / 293,15 = 1,14 bar a. Con grados Celsius habría salido el triple, que es falso.",
+      explain: "En kelvin: 293,15 K y 333,15 K. P₂ = 1,0 × 333,15 / 293,15 = 1,14 bar a. Con grados Celsius habría salido 1,0 × 60 / 20 = 3,0 bar a: el triple de la presión de partida y unas 2,6 veces el resultado correcto, que es falso.",
     },
     {
       kind: "choice",

@@ -10,7 +10,7 @@ export const espectroscopiaAtomicaAFondo: Lesson = {
   summary:
     "Absorción atómica de llama, horno de grafito y vapor frío, emisión en llama, ICP-OES e ICP-MS con sus interferencias, fluorescencia molecular, cuándo se usa cada técnica y cómo se calcula con ICH Q3D el límite de paladio de un catalizador.",
   body: `
-En «Electrones, orbitales y tabla periódica a fondo: por qué cada elemento reacciona como reacciona» viste por qué cada átomo emite y absorbe sus propias rayas de luz, y una primera idea de la absorción atómica. En «Otras técnicas a fondo: difracción de rayos X, RMN, espectrometría de masas e ICP» viste el plasma de argón, la digestión con ácido, la opción 2a de la guía ICH Q3D (Consejo Internacional de Armonización, *International Council for Harmonisation*) y el umbral de control del 30 %. Aquí entramos en los equipos: cómo funcionan, qué los engaña y cuándo se elige cada uno. La fuente principal es el manual de análisis elemental de la FDA (*Food and Drug Administration*, la agencia del medicamento de Estados Unidos) (*Elemental Analysis Manual*, EAM), escrito para alimentos: sus ideas valen para un laboratorio de API, pero sus límites son de sus métodos, no de tu producto.
+En «Electrones, orbitales y tabla periódica a fondo: por qué cada elemento reacciona como reacciona» viste por qué cada átomo emite y absorbe sus propias rayas de luz, y una primera idea de la absorción atómica. En «Otras técnicas a fondo: difracción de rayos X, RMN, espectrometría de masas e ICP» (RMN: resonancia magnética nuclear) viste el plasma de argón, la digestión con ácido, la opción 2a de la guía ICH Q3D (Consejo Internacional de Armonización, *International Council for Harmonisation*) y el umbral de control del 30 %. Aquí entramos en los equipos: cómo funcionan, qué los engaña y cuándo se elige cada uno. La fuente principal es el manual de análisis elemental de la FDA (*Food and Drug Administration*, la agencia del medicamento de Estados Unidos) (*Elemental Analysis Manual*, EAM), escrito para alimentos: sus ideas valen para un laboratorio de API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*), pero sus límites son de sus métodos, no de tu producto.
 
 ### La idea común: primero, átomos sueltos
 Para medir un metal hay que dejarlo como **átomos libres** en estado gaseoso: la **atomización** (*atomization*). Antes, la muestra se digiere con ácido nítrico y agua oxigenada en recipientes cerrados con microondas. Hace falta un ácido fuerte: según la ficha del paladio de ICH Q3D, el paladio metálico resiste a la mayoría de reactivos salvo el agua regia y el ácido nítrico.
@@ -287,7 +287,7 @@ En la hoja de producción (*batch record*) no verás espectros, pero sí lo que 
       kind: "choice",
       q: "¿Por qué un fluorímetro puede detectar cantidades muy pequeñas de una sustancia que fluoresce?",
       options: [
-        "Porque mide la luz que falta, como el UV, pero con una cubeta más larga",
+        "Porque mide la luz que falta, como el UV (ultravioleta), pero con una cubeta más larga",
         "Porque calienta la muestra hasta romperla en átomos que brillan solos",
         "Porque usa una lámpara del propio elemento que nadie más absorbe",
         "Porque el detector no ve la lámpara: sin fluorescencia, la señal es cero",

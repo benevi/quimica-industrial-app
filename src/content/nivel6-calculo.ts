@@ -10,7 +10,7 @@ export const calculoDeResultadosAFondo: Lesson = {
   summary:
     "Por qué un resultado no puede saber más que su dato peor medido, cómo y cuándo se redondea (con los casos frontera), en qué se expresa un resultado (% m/m, ppm, tal cual, base seca o anhidra), la cadena completa de un análisis con patrón, réplicas y RSD, qué significa «cumple» frente a un límite, la incertidumbre en sencillo y qué anota el operador cuando recibe un control en proceso.",
   body: `
-En «Cálculo y expresión de resultados» viste la media, la RSD, el redondeo y las unidades. Aquí verás por qué esas reglas son así, dónde está la trampa de cada una y cómo se juntan en un resultado.
+En «Cálculo y expresión de resultados» viste la media, la RSD (desviación estándar relativa), el redondeo y las unidades. Aquí verás por qué esas reglas son así, dónde está la trampa de cada una y cómo se juntan en un resultado.
 
 ### Del número de la pantalla al número del certificado
 Un resultado de laboratorio casi nunca sale directo de un aparato. Es una cadena: se **miden** masas, volúmenes y áreas; se **calcula** con ellos; se **corrige** si el método lo pide (agua, pureza del patrón, diluciones); se **redondea** una sola vez y se **compara** con el límite. Si un paso falla, el número final puede pasar de «cumple» a «no cumple», o al revés.
@@ -50,7 +50,7 @@ La regla de redondeo (*rounding*) del manual de la FDA tiene dos partes:
 1. Durante el cálculo se guarda **una cifra de más** y solo se redondea el resultado final. Si la cuenta la hace un programa validado, guarda todas; lo que no se hace es redondear a mano a mitad de la cuenta.
 2. Al redondear se mira la cifra que sobra: si es **menor que 5, se quita**; si es **5 o mayor, se quita y la anterior sube uno**.
 
-¿A cuántos decimales? A **los mismos que tiene el límite**. Si el límite es 90,0–110,0 %, con un decimal. Para impurezas, la guía ICH Q3A(R2) pide dos decimales por debajo del 1,0 % y uno desde el 1,0 %, con las reglas convencionales. Lo viste en [Especificaciones a fondo](/leccion/especificaciones-a-fondo).
+¿A cuántos decimales? A **los mismos que tiene el límite**. Si el límite es 90,0–110,0 %, con un decimal. Para impurezas, la guía ICH Q3A(R2) (del Consejo Internacional de Armonización, *International Council for Harmonisation*) pide dos decimales por debajo del 1,0 % y uno desde el 1,0 %, con las reglas convencionales. Lo viste en [Especificaciones a fondo](/leccion/especificaciones-a-fondo).
 
 **Cuenta 2. El caso frontera (valores de ejemplo).** El secado de un producto tiene un límite de pérdida por secado de «no más de 0,5 %». Mira qué pasa con varios resultados calculados y, al lado, con el mismo límite escrito como 0,50 %:
 
@@ -104,7 +104,7 @@ La fórmula es la misma, una regla de tres: **corregido = tal cual × 100 / (100
 La diferencia entre LOD y Karl Fischer es disolvente: el LOD lo cuenta y el Karl Fischer no ([El agua en la muestra a fondo](/leccion/karl-fischer-a-fondo)). Usar una corrección en lugar de la otra da un resultado que no se compara con la especificación. Y la corrección sube también las impurezas: 0,144 % tal cual con un LOD del 3,0 % son 0,148 % en base seca, que se expresa 0,15 %.
 
 ### La cadena completa: un análisis con patrón
-Todo junto, en una riqueza por HPLC con **patrón externo** (*external standard*) y valores de ejemplo. La fórmula está en [Cromatografía a fondo](/leccion/cromatografia-a-fondo); aquí interesa cada dato.
+Todo junto, en una riqueza por HPLC (cromatografía de líquidos de alta resolución, *high-performance liquid chromatography*) con **patrón externo** (*external standard*) y valores de ejemplo. La fórmula está en [Cromatografía a fondo](/leccion/cromatografia-a-fondo); aquí interesa cada dato.
 
 **Paso 1. ¿El sistema repite?** Se inyecta el patrón seis veces. Áreas: 1204310 · 1201870 · 1206540 · 1203120 · 1199980 · 1205260.
 

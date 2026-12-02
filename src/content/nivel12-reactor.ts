@@ -29,7 +29,7 @@ En la lección anterior viste el reactor por fuera. Ahora lo abrimos pieza a pie
 | Línea de vapores y condensador | *Vapour line and condenser* | Sacan los vapores y los convierten otra vez en líquido |
 | Disco de ruptura y válvula de seguridad | *Rupture disc and pressure safety valve* | Dejan salir la presión antes de que el reactor se rompa |
 
-La guía ICH Q7 (apartado 5.13) pide que los reactores y las líneas fijas estén identificados. Por eso todo lleva su código.
+La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*; apartado 5.13) pide que los reactores y las líneas fijas estén identificados. Por eso todo lleva su código.
 
 ### Agitación: para qué sirve
 

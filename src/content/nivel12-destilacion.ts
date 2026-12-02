@@ -179,7 +179,7 @@ En el simulador del R-204 esta avería aparece durante el reflujo, con las alarm
 La NTP 464 da dos reglas que valen también en planta. Enfriar antes de romper el vacío, porque meter aire en un recipiente caliente con residuo puede provocar inflamaciones o explosiones. Y pasar del vacío a la presión normal de manera lenta. En planta, además, el vacío se rompe con nitrógeno, nunca con aire.
 
 ### Los controles en proceso
-La guía ICH Q7 pide procedimientos escritos para seguir los pasos que hacen variar la calidad, con sus controles en proceso y sus criterios de aceptación (apartado 8.30). Esos controles los puede hacer producción, y el proceso se puede ajustar dentro de límites aprobados por calidad, con todo documentado en la hoja de producción (apartado 8.33).
+La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*) pide procedimientos escritos para seguir los pasos que hacen variar la calidad, con sus controles en proceso y sus criterios de aceptación (apartado 8.30). Esos controles los puede hacer producción, y el proceso se puede ajustar dentro de límites aprobados por calidad, con todo documentado en la hoja de producción (apartado 8.33).
 
 | Control en proceso | Qué comprueba |
 |---|---|

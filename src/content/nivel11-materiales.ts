@@ -12,10 +12,10 @@ export const materialesYCorrosionAFondo: Lesson = {
   body: `
 En «Tuberías y válvulas a fondo» viste una tabla con los materiales de planta, y en «Oxidación y reducción a fondo» que la corrosión es una reacción química. Aquí vas a ver el porqué de cada material, cómo se estropea y, sobre todo, qué puedes notar tú en el turno antes de que el problema llegue al producto.
 
-### Por qué el material importa en una planta de API
+### Por qué el material importa en una planta de principios activos (API)
 Un equipo de planta tiene dos trabajos a la vez: aguantar (presión, temperatura, golpes, productos agresivos) y no ensuciar el producto. Las normas lo dicen así:
 
-- **ICH Q7, apartado 5.11** (dentro de 5.1, «Diseño y construcción»): los equipos se construyen de forma que las superficies que tocan materias primas, intermedios o principios activos (API, *Active Pharmaceutical Ingredient*) no alteren su calidad más allá de las especificaciones oficiales o establecidas.
+- **ICH Q7, apartado 5.11** (guía del Consejo Internacional de Armonización, ICH, *International Council for Harmonisation*; dentro de 5.1, «Diseño y construcción»): los equipos se construyen de forma que las superficies que tocan materias primas, intermedios o principios activos (API, *Active Pharmaceutical Ingredient*) no alteren su calidad más allá de las especificaciones oficiales o establecidas.
 - **ICH Q7, apartado 5.14**: lo que usa el equipo para funcionar (lubricantes, fluidos de calefacción o de frío) no debe tocar el producto de forma que altere su calidad.
 - Las normas europeas de fabricación (EudraLex, volumen 4, capítulo 3, punto 3.39) y las de Estados Unidos (21 CFR 211.65) usan tres palabras: la superficie no debe ser **reactiva** (*reactive*: no reacciona con el producto), **aditiva** (*additive*: no le suelta nada) ni **absorbente** (*absorptive*: no se queda con parte de él).
 
@@ -112,7 +112,7 @@ Cuando ni el inoxidable ni el vitrificado sirven, hay otros materiales. Ninguno 
 |---|---|---|
 | **Aleaciones de níquel-cromo-molibdeno** | Medios demasiado corrosivos para el inoxidable, por ejemplo con cloruros | Tampoco resisten todo: cada aleación tiene su tabla de resistencia del fabricante, y un cambio de material pasa por control de cambios |
 | **Tantalio** (*tantalum*) | Metal muy resistente a los ácidos; piezas pequeñas, sondas y reparaciones de vitrificado | Algunas fuentes técnicas citan su fragilización con hidrógeno: lo valora ingeniería |
-| **PTFE y PFA** (plásticos fluorados) | Juntas, revestimientos de tuberías, válvulas y fuelles; resisten casi todos los productos químicos | Algunos productos los atraviesan muy despacio (**permeación**, *permeation*) y un revestimiento puede despegarse o hundirse con vacío si no está diseñado para él |
+| **PTFE y PFA** (plásticos fluorados; el PTFE, politetrafluoroetileno, es el teflón) | Juntas, revestimientos de tuberías, válvulas y fuelles; resisten casi todos los productos químicos | Algunos productos los atraviesan muy despacio (**permeación**, *permeation*) y un revestimiento puede despegarse o hundirse con vacío si no está diseñado para él |
 | **Vidrio de borosilicato** (*borosilicate glass*) | Mirillas, columnas y tuberías de vidrio; deja ver el proceso | Frágil: choque térmico, golpes y apriete excesivo de bridas. Le atacan los mismos que al vitrificado (fluorhídrico, álcalis calientes) |
 
 PTFE es la sigla de politetrafluoroetileno, y PFA la de perfluoroalcoxi: dos plásticos con mucho flúor. Los límites de presión, vacío y temperatura de las tuberías revestidas y del vidrio los da el fabricante («Tuberías y válvulas a fondo»).

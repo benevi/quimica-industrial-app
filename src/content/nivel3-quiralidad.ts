@@ -82,7 +82,7 @@ En el ácido láctico el orden es OH, COOH, CH₃ y H. La alanina de las proteí
 **No hay relación directa entre R/S y (+)/(−)**: R y S salen de una regla de dibujo; (+) y (−), de una medida. En la talidomida, el enantiómero R es el (+), pero en otras moléculas el R es el (−). Nunca deduzcas uno del otro.
 
 ### Racemato y exceso enantiomérico, con números
-Un **racemato** o **mezcla racémica** (*racemate*) es una mezcla 50:50 de los dos enantiómeros. ICH Q6A lo define como mezcla equimolar de dos enantiómeros, sin actividad óptica: los giros se anulan.
+Un **racemato** o **mezcla racémica** (*racemate*) es una mezcla 50:50 de los dos enantiómeros. ICH Q6A (del Consejo Internacional de Armonización, *International Council for Harmonisation*) lo define como mezcla equimolar de dos enantiómeros, sin actividad óptica: los giros se anulan.
 
 Cuando un enantiómero predomina, se mide con el **exceso enantiomérico** (*enantiomeric excess*, ee):
 
@@ -100,7 +100,7 @@ Un racemato tiene ee = 0 %; un enantiómero puro, ee = 100 %.
 
 **Cuenta 3, con kilos.** Un lote contiene 412 kg del enantiómero deseado y 8 kg del otro (valores de ejemplo). Total 420 kg. ee = (412 − 8) / 420 × 100 = 96,2 %.
 
-**Cuenta 4, cuánto hay del no deseado.** Un lote de 250 kg de API tiene ee = 99,6 % (valor de ejemplo). Menor = (100 − 99,6) / 2 = 0,2 %. En kilos: 250 × 0,2 / 100 = 0,5 kg del enantiómero no deseado en el lote.
+**Cuenta 4, cuánto hay del no deseado.** Un lote de 250 kg de API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) tiene ee = 99,6 % (valor de ejemplo). Menor = (100 − 99,6) / 2 = 0,2 %. En kilos: 250 × 0,2 / 100 = 0,5 kg del enantiómero no deseado en el lote.
 
 ### Diastereómeros: cuando hay dos estereocentros
 Cada estereocentro puede ser R o S, así que con n estereocentros el **número máximo de estereoisómeros** es 2 elevado a n. Es como lanzar monedas: con una hay 2 resultados; con dos, 4. Se dice «máximo» porque algunas moléculas simétricas tienen menos.

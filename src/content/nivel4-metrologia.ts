@@ -40,7 +40,7 @@ El VIM lo divide en dos partes:
 | C | Repartidos alrededor del centro | Pequeño | Grande |
 | D | Repartidos y desplazados | Grande | Grande |
 
-El centro es el valor verdadero; los dardos, las lecturas. La guía estadística de los laboratorios de la FDA usa la misma imagen con un arquero.
+El centro es el valor verdadero; los dardos, las lecturas. La guía estadística de los laboratorios de la FDA (agencia de medicamentos de Estados Unidos, *Food and Drug Administration*) usa la misma imagen con un arquero.
 
 ### Exactitud, veracidad y precisión
 El VIM separa tres palabras que en la calle se mezclan:
@@ -149,7 +149,7 @@ Qué se hace lo dice una **regla de decisión** (*decision rule*) escrita **ante
 - **Aceptación simple**: se compara el resultado con el límite y punto. 98,3 % cumple.
 - **Con banda de guarda** (*guard band*): se acepta solo si el resultado está a cierta distancia del límite, por ejemplo una U. Con ella, 98,3 % no bastaría.
 
-En farmacia manda la primera. El anexo de la OMS sobre laboratorios de control (TRS 1052, anexo 4, apartados 6.55, 6.59 y 6.66) explica que los límites de las farmacopeas y del registro **ya tienen en cuenta** la variación analítica normal, que no se aplican tolerancias adicionales a esos límites y que la decisión de usar la incertidumbre en una declaración de conformidad se documenta de antemano. A cambio, el laboratorio demuestra que su incertidumbre real no supera la prevista. Así que 98,3 % cumple, sin «casi». Un 97,9 %, en cambio, es un resultado fuera de especificación (*out of specification*, OOS), e ICH Q7 (11.15) obliga a investigarlo según un procedimiento; las repeticiones también siguen un procedimiento escrito, nunca se piden «a ver si sale mejor».
+En farmacia manda la primera. El anexo de la OMS sobre laboratorios de control (TRS 1052, anexo 4, apartados 6.55, 6.59 y 6.66) explica que los límites de las farmacopeas y del registro **ya tienen en cuenta** la variación analítica normal, que no se aplican tolerancias adicionales a esos límites y que la decisión de usar la incertidumbre en una declaración de conformidad se documenta de antemano. A cambio, el laboratorio demuestra que su incertidumbre real no supera la prevista. Así que 98,3 % cumple, sin «casi». Un 97,9 %, en cambio, es un resultado fuera de especificación (*out of specification*, OOS), e ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*; 11.15) obliga a investigarlo según un procedimiento; las repeticiones también siguen un procedimiento escrito, nunca se piden «a ver si sale mejor».
 
 ### Trazabilidad: la cadena hasta el kilogramo
 La **trazabilidad metrológica** (*metrological traceability*) es, según el VIM, la propiedad de un resultado por la cual se puede relacionar con una referencia mediante una **cadena ininterrumpida y documentada de calibraciones**, cada una de las cuales **contribuye a la incertidumbre**.
@@ -313,7 +313,7 @@ Meses más tarde, la calibración anual de la WS-205 encuentra un error de +0,08
         "Solo los lotes de la última semana, si las pesadas parecían normales",
       ],
       answer: 0,
-      explain: "ICH Q7 5.35 pide investigar si la desviación pudo afectar a la calidad de los intermedios o API fabricados con ese equipo desde la última calibración correcta. Las verificaciones diarias ayudan a acotar, pero no sustituyen la investigación.",
+      explain: "ICH Q7 5.35 pide investigar si la desviación pudo afectar a la calidad de los intermedios o API (principios activos farmacéuticos, *Active Pharmaceutical Ingredient*) fabricados con ese equipo desde la última calibración correcta. Las verificaciones diarias ayudan a acotar, pero no sustituyen la investigación.",
     },
     {
       kind: "choice",

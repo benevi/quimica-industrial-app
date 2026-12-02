@@ -19,7 +19,7 @@ Según la guía de la Organización Mundial de la Salud (OMS) sobre HVAC (*heati
 2. **Protegerte a ti**: que el polvo de principio activo y los vapores no acaben en el aire que respiras.
 3. **Dar condiciones de trabajo**: temperatura y humedad adecuadas para el producto y para las personas.
 
-Los dos primeros a veces tiran en sentidos contrarios. Para proteger el producto conviene que la sala tenga **más** presión que el pasillo: el aire sale y la suciedad no entra. Para contener un producto potente conviene que tenga **menos**: el polvo no sale. La NTP 1105 del INSST recomienda presión negativa respecto a las áreas vecinas donde se manipula en polvo un principio activo de las categorías más potentes (3B y 4). Las dos cosas a la vez se consiguen con esclusas, como verás más abajo.
+Los dos primeros a veces tiran en sentidos contrarios. Para proteger el producto conviene que la sala tenga **más** presión que el pasillo: el aire sale y la suciedad no entra. Para contener un producto potente conviene que tenga **menos**: el polvo no sale. La NTP 1105 del INSST (Instituto Nacional de Seguridad y Salud en el Trabajo) recomienda presión negativa respecto a las áreas vecinas donde se manipula en polvo un principio activo de las categorías más potentes (3B y 4). Las dos cosas a la vez se consiguen con esclusas, como verás más abajo.
 
 ### La unidad de tratamiento de aire, por dentro
 La **unidad de tratamiento de aire** (UTA; *air handling unit*, AHU) es un armario grande, en una zona técnica, que prepara el aire y lo empuja hacia las salas.
@@ -74,7 +74,7 @@ Muchos sistemas **recirculan**: devuelven a la unidad parte del aire de retorno,
 
 El riesgo es repartir por las salas lo que el aire recogió en una.
 
-- ICH Q7 (4.22): si se recircula aire a las zonas de producción, hay que controlar los riesgos de contaminación y de contaminación cruzada.
+- ICH Q7 (guía del Consejo Internacional de Armonización, *International Council for Harmonisation*; 4.22): si se recircula aire a las zonas de producción, hay que controlar los riesgos de contaminación y de contaminación cruzada.
 - OMS (TRS 1010, 6.5): el aire que pueda llevar **disolventes orgánicos** o materiales muy peligrosos normalmente no se recircula. Un filtro de partículas no para vapores.
 - NTP 1105: admite recircular en las categorías 1 a 3A si hay lavado o filtrado suficiente; en las 3B y 4 recomienda paso único.
 
@@ -132,7 +132,7 @@ Con una burbuja o un sumidero se resuelve el conflicto del principio: una sala d
 
 El anexo 1 (4.13) pide que las puertas no se abran a la vez: con **enclavamiento** (*interlock*) en los grados A y B y, como mínimo, aviso visual o sonoro en los C y D. Y, cuando hace falta, un **tiempo de espera** entre cerrar una puerta y abrir la otra. Si la luz está en rojo, esperas.
 
-### Grados A, B, C y D, y qué pinta aquí un API
+### Grados A, B, C y D, y qué pinta aquí un principio activo (API)
 El anexo 1 clasifica las salas de productos estériles en cuatro grados. Esta es su tabla 1, en partículas por metro cúbico de aire:
 
 | Grado | ≥ 0,5 µm en reposo | ≥ 0,5 µm en operación | ≥ 5 µm en reposo | ≥ 5 µm en operación |

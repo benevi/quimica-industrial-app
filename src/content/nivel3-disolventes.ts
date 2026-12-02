@@ -23,7 +23,7 @@ Un **disolvente** (*solvent*) es el líquido en el que se disuelven otras sustan
 | **Lavado de la torta** (*cake wash*) | Arrastra las aguas madres que mojan los cristales en la centrífuga o el filtro | Que se mezcle con las aguas madres, que no disuelva el producto y que se seque con facilidad |
 | **Limpieza** (*cleaning*) | Disuelve los restos que quedan en el equipo | Que disuelva ese residuo concreto; la limpieza está validada con unos disolventes fijos |
 
-La guía ICH Q3C lo dice con sus palabras: elegir bien el disolvente puede mejorar el rendimiento o decidir la forma del cristal, la pureza y la solubilidad, y por eso el disolvente puede ser un **parámetro crítico** del proceso. No es un líquido cualquiera que se cambia por otro que «hace lo mismo».
+La guía ICH Q3C (del Consejo Internacional de Armonización, *International Council for Harmonisation*) lo dice con sus palabras: elegir bien el disolvente puede mejorar el rendimiento o decidir la forma del cristal, la pureza y la solubilidad, y por eso el disolvente puede ser un **parámetro crítico** del proceso. No es un líquido cualquiera que se cambia por otro que «hace lo mismo».
 
 ### Las propiedades que importan, en una tabla de diez
 Cada columna responde a una pregunta de planta:
@@ -44,7 +44,7 @@ Cada columna responde a una pregunta de planta:
 | Acetato de etilo | 77 | no lo damos | Poco | Menor de 23 °C | 3 |
 | Tolueno | 111 | 0,87 | No | 4 °C | 2 (890 ppm) |
 | Heptano | 98 | no lo damos | No | Menor de 23 °C | 3 |
-| Diclorometano | 40 | 1,33 | No | Sin clase de inflamable en la tabla oficial del CLP | 2 (600 ppm) |
+| Diclorometano | 40 | 1,33 | No | Sin clase de inflamable en la tabla oficial del CLP (de clasificación, etiquetado y envasado, *Classification, Labelling and Packaging*) | 2 (600 ppm) |
 | Tetrahidrofurano (THF) | 66 | no lo damos | Sí | Menor de 23 °C | 2 (720 ppm) |
 
 Ningún dato está inventado. Las clases y los límites son de la guía ICH Q3C; la ebullición, la miscibilidad y la densidad, de otras lecciones de la app y de sus fichas de datos de seguridad (FDS). Donde pone «no lo damos» no hemos podido leer el dato en una fuente fiable: míralo en la sección 9 de la FDS de tu proveedor. El punto de inflamación del tolueno es el de la nota técnica NTP 663 del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST). «Menor de 23 °C» significa que la sustancia figura en la tabla oficial del Reglamento CLP (su anexo VI) como líquido inflamable de categoría 2 (H225), que exige justo eso; el número exacto está en la FDS.
@@ -60,7 +60,7 @@ Ocho de los diez arden a la temperatura de una sala. El diclorometano no figura 
 |---|---|---|
 | 1 | Disolventes que hay que evitar (*to be avoided*) | Cancerígenos conocidos en personas, sospechosos fundados de serlo y peligrosos para el medio ambiente |
 | 2 | Disolventes que hay que limitar (*to be limited*) | Cancerígenos en animales que no dañan los genes, o causantes posibles de otros daños irreversibles, como daño en el sistema nervioso o malformaciones en el feto. También los sospechosos de otros daños importantes pero reversibles |
-| 3 | Disolventes de bajo potencial tóxico (*low toxic potential*) | Poco tóxicos para las personas; no necesitan un límite basado en la salud. Su PDE es de 50 mg al día o más |
+| 3 | Disolventes de bajo potencial tóxico (*low toxic potential*) | Poco tóxicos para las personas; no necesitan un límite basado en la salud. Su PDE (exposición diaria permitida, *permitted daily exposure*) es de 50 mg al día o más |
 
 **Por qué los de clase 1 se evitan.** La guía dice que no deben usarse en la fabricación por su toxicidad inaceptable o por su efecto dañino sobre el medio ambiente. Solo si su uso es inevitable para un medicamento que suponga un avance terapéutico importante, se limitan así (tabla 1 de la guía):
 

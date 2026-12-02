@@ -12,7 +12,7 @@ export const muestreoAFondo: Lesson = {
   body: `
 En «Por qué y cómo se muestrea» viste el plan de muestreo y la regla de la raíz cuadrada, que se usa sobre todo al recibir materiales («Recepción, muestreo y cuarentena a fondo»). En «Toma de muestras de sólidos y líquidos» viste los útiles. Aquí te centras en lo que haces tú durante la fabricación: sacar del equipo unos gramos que cuenten la verdad de cientos de kilos.
 
-Las citas salen de ICH Q7 (normas de correcta fabricación, *Good Manufacturing Practice* o GMP, para principios activos), de la guía de muestreo de la Organización Mundial de la Salud (OMS, informe técnico n.º 929, anexo 4), del anexo 8 de las GMP europeas y del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST). Lo que no sale de una norma se marca como práctica general.
+Las citas salen de ICH Q7 (guía del Consejo Internacional de Armonización, *International Council for Harmonisation*, de normas de correcta fabricación, *Good Manufacturing Practice* o GMP, para principios activos), de la guía de muestreo de la Organización Mundial de la Salud (OMS, informe técnico n.º 929, anexo 4), del anexo 8 de las GMP europeas y del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST). Lo que no sale de una norma se marca como práctica general.
 
 ### La sopa removida y la sopa sin remover
 Una olla de sopa con fideos lleva un rato quieta: los fideos están en el fondo y arriba flota la grasa. Una cucharada de la superficie dice que la sopa no tiene fideos y está muy grasa. Es falso. Si remueves y luego pruebas, la cucharada se parece a toda la olla.
@@ -151,7 +151,7 @@ La hoja dice qué hacer con cada resultado:
 | No cumple, y la hoja no dice qué hacer | Parar, avisar al responsable de turno y no improvisar |
 | Muy distinto de lo habitual | Avisar aunque cumpla |
 
-Nunca se toma «otra muestra» por tu cuenta porque la primera no ha gustado. La guía de la FDA sobre resultados fuera de especificación (2022) llama **analizar hasta que cumpla** (*testing into compliance*) a repetir ensayos hasta que sale uno bueno y olvidar los malos, y lo califica de acientífico e inaceptable. Un nuevo muestreo solo se hace según procedimientos fijados de antemano («Resultados OOS y OOT: cómo se investigan»). Si crees que tu muestra estaba mal tomada, lo dices y lo anotas; si se repite, lo decide el procedimiento.
+Nunca se toma «otra muestra» por tu cuenta porque la primera no ha gustado. La guía de la FDA (agencia de medicamentos de Estados Unidos, *Food and Drug Administration*) sobre resultados fuera de especificación (2022) llama **analizar hasta que cumpla** (*testing into compliance*) a repetir ensayos hasta que sale uno bueno y olvidar los malos, y lo califica de acientífico e inaceptable. Un nuevo muestreo solo se hace según procedimientos fijados de antemano («Resultados OOS y OOT: cómo se investigan»). Si crees que tu muestra estaba mal tomada, lo dices y lo anotas; si se repite, lo decide el procedimiento.
 
 ### Muestras de análisis y muestras de reserva
 La **muestra de análisis** se toma para analizarla ahora y decidir sobre el proceso o el lote. La **muestra de reserva** o de retención (*reserve sample*, *retention sample*) se guarda sin analizar, por si mañana hay que volver a mirar ese lote, por ejemplo ante una reclamación.

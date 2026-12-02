@@ -46,7 +46,7 @@ El **intervalo de confianza** (*confidence interval*) de la media es:
 
 > media ± t × s / √n
 
-La guía ICH Q2(R2) pide dar la exactitud y la precisión de un método con un intervalo de confianza del 100(1 − α) % (con α = 0,05, del 95 %).
+La guía ICH Q2(R2) (del Consejo Internacional de Armonización, *International Council for Harmonisation*) pide dar la exactitud y la precisión de un método con un intervalo de confianza del 100(1 − α) % (con α = 0,05, del 95 %).
 
 **Ejercicio resuelto 1.** Cinco réplicas de riqueza: 99,2 · 99,6 · 99,4 · 99,8 · 99,5 %.
 

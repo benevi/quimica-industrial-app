@@ -12,14 +12,14 @@ export const mapaAFondo: Lesson = {
   body: `
 En «El mapa de sistemas: de los sensores al ERP» viste la tabla de niveles y el viaje resumido de un lote. En «El sistema de control a fondo» te sentaste ante la pantalla del reactor. Aquí miras la planta entera como un arquitecto de software mira el diagrama de una aplicación web: servicios, bases de datos y llamadas entre ellos.
 
-Si has desplegado una web con servidor, base de datos y API externa, ya tienes media lección hecha. Lo nuevo es lo industrial y lo GMP (*Good Manufacturing Practice*, normas de correcta fabricación).
+Si has desplegado una web con servidor, base de datos y API externa (interfaz de programación, *Application Programming Interface*), ya tienes media lección hecha. Lo nuevo es lo industrial y lo GMP (*Good Manufacturing Practice*, normas de correcta fabricación).
 
 ### Antes de empezar: qué sabemos de ISA-95 y qué no
 El modelo de niveles que verás en todas partes sale de la norma **ISA-95** (en su versión internacional, **IEC 62264**), cuyo nombre en inglés es *Enterprise-Control System Integration*: integrar los sistemas de la empresa con los de control. Es una norma **de pago**, y para esta lección no hemos podido leer ningún documento gratuito que reproduzca su texto. Lo que sigue es el resumen que repiten muchas fuentes públicas (fabricantes, revistas técnicas): una idea para ordenar la cabeza, no la letra de la norma.
 
 Dos avisos sobre esos resúmenes:
 
-- **No todos colocan igual el controlador.** Unos ponen en el nivel 1 los instrumentos y en el 2 todo el control (PLC, DCS, SCADA, pantallas). Otros, sobre todo al hablar de redes (el modelo Purdue), ponen los controladores en el 1 y la supervisión en el 2, como la lección corta. Todos comparten el orden: abajo lo físico y rápido, arriba el negocio y lo lento.
+- **No todos colocan igual el controlador.** Unos ponen en el nivel 1 los instrumentos y en el 2 todo el control (PLC, DCS o sistema de control distribuido, SCADA o sistema de supervisión, pantallas). Otros, sobre todo al hablar de redes (el modelo Purdue), ponen los controladores en el 1 y la supervisión en el 2, como la lección corta. Todos comparten el orden: abajo lo físico y rápido, arriba el negocio y lo lento.
 - **Las escalas de tiempo son orientativas.** Los resúmenes dan al nivel 4 meses, semanas y días, y al 3 turnos, horas y minutos, con pequeñas diferencias entre ellos. Aquí son solo una idea.
 
 ### Los cinco pisos del edificio
@@ -30,10 +30,10 @@ Piensa en la planta como un edificio de cinco pisos. En el sótano está la quí
 | 0 | El proceso físico: el producto se calienta, reacciona, se filtra, se seca | El reactor, la centrífuga, el filtro, el secadero | El de la propia química y física del proceso |
 | 1 | Medir y actuar sobre el proceso | Transmisores, válvulas, motores; según el resumen, también los controladores | Milisegundos |
 | 2 | Controlar y supervisar | PLC, DCS, SCADA, estaciones de operación (HMI) | Segundos |
-| 3 | Gestionar las operaciones de fabricación | MES con su hoja de producción electrónica, LIMS, historiador, gestión de recetas de lote | Minutos, horas, turnos |
+| 3 | Gestionar las operaciones de fabricación | MES (sistema de ejecución de fabricación) con su hoja de producción electrónica, LIMS (sistema del laboratorio), historiador, gestión de recetas de lote | Minutos, horas, turnos |
 | 4 | Gestionar el negocio | ERP: planificación, compras, almacén, estado del stock | Días, semanas, meses |
 
-Al lado del edificio, conectados a varios pisos, están la **gestión documental** (*Document Management System*, DMS), con los procedimientos vigentes; el **sistema de calidad electrónico** (*electronic Quality Management System*, eQMS), con desviaciones, CAPA y controles de cambios; y el **sistema de mantenimiento** (*Computerized Maintenance Management System*, CMMS), con órdenes de trabajo y calibraciones.
+Al lado del edificio, conectados a varios pisos, están la **gestión documental** (*Document Management System*, DMS), con los procedimientos vigentes; el **sistema de calidad electrónico** (*electronic Quality Management System*, eQMS), con desviaciones, CAPA (acciones correctivas y preventivas) y controles de cambios; y el **sistema de mantenimiento** (*Computerized Maintenance Management System*, CMMS), con órdenes de trabajo y calibraciones.
 
 ### Qué hace cada sistema, en una frase y con su analogía web
 
@@ -84,7 +84,7 @@ Sigamos un lote de un principio activo ficticio, el **API-XR55**, por todos los 
 | 13 | LIMS, eQMS y MES | Calidad revisa la hoja de producción, el resultado final y las desviaciones abiertas | Revisión firmada, desviaciones cerradas |
 | 14 | ERP | La unidad de calidad toma la decisión y el lote cambia de estado en el ERP | Lote liberado o rechazado, quién y cuándo |
 
-La guía ICH Q7, la de GMP para principios activos, explica por qué el último paso es de calidad y no de producción: entre las responsabilidades de la unidad de calidad independiente, que no se delegan, está liberar o rechazar todos los API (apartado 2.22). Y antes de liberar, la unidad de calidad revisa y aprueba los registros de producción y de laboratorio de las etapas críticas (6.71) y todos los informes de desviaciones, investigaciones y resultados fuera de especificación (6.72).
+La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), la de GMP para principios activos, explica por qué el último paso es de calidad y no de producción: entre las responsabilidades de la unidad de calidad independiente, que no se delegan, está liberar o rechazar todos los API (apartado 2.22). Y antes de liberar, la unidad de calidad revisa y aprueba los registros de producción y de laboratorio de las etapas críticas (6.71) y todos los informes de desviaciones, investigaciones y resultados fuera de especificación (6.72).
 
 Observa **dónde nace cada dato**: la orden, en el ERP; la medida, en el instrumento; el resultado, en el laboratorio. Los demás reciben copias. Es el sistema de registro de la lección corta.
 

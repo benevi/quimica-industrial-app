@@ -23,7 +23,7 @@ Un **LIMS** (*Laboratory Information Management System*) es el programa que gest
 3. **Recepción** en el laboratorio: se escanea la etiqueta. Queda registrado quién la recibió y cuándo (**cadena de custodia**).
 4. **Introducción de resultados** (*result entry*): a mano o directamente desde el instrumento (balanza, KF, sistema de cromatografía).
 5. **Comparación con la especificación**: el LIMS marca en rojo lo que está **fuera de especificación** (*OOS*).
-6. **Revisión y aprobación** (*review / approval*): un segundo analista revisa y QA aprueba.
+6. **Revisión y aprobación** (*review / approval*): un segundo analista revisa y una persona autorizada lo aprueba.
 7. **Certificado de análisis** (*Certificate of Analysis, CoA*) y decisión de uso del lote.
 
 ### Otras funciones
@@ -102,7 +102,7 @@ Muchas plantas sustituyen la hoja en papel por un **batch record electrónico** 
 - Recibe datos **directamente** de básculas, sensores y del sistema de control de planta.
 - Comprueba los rangos: si un valor está fuera, lo marca como **excepción** y pide comentario.
 - Pide **firma electrónica** en los pasos que lo requieren, y a veces una segunda firma de verificación.
-- Genera al final el **informe de excepciones** (*review by exception*): QA revisa sobre todo lo que se salió de lo normal.
+- Genera al final el **informe de excepciones** (*review by exception*): QA (garantía de calidad) revisa sobre todo lo que se salió de lo normal.
 
 ### Ventajas
 - Menos errores de transcripción y cálculo.
@@ -110,7 +110,7 @@ Muchas plantas sustituyen la hoja en papel por un **batch record electrónico** 
 - Datos disponibles en tiempo real.
 
 ### Lo que no cambia
-Las reglas ALCOA+ siguen igual: **tu usuario es tu firma**, se registra en el momento y no se comparte la sesión.
+Las reglas ALCOA+ de integridad de datos (atribuible, legible, contemporáneo, original y exacto, más completo, coherente, duradero y disponible) siguen igual: **tu usuario es tu firma**, se registra en el momento y no se comparte la sesión.
 `,
     plant: `
 En la pantalla aparece: "Paso 12: cargar 254,0 kg de metanol (rango 252,0–256,0)". Escaneas el contenedor, la báscula envía 254,3 kg automáticamente, firmas con tu usuario y contraseña, y un compañero firma la verificación. Si hubieras escaneado otro material, el sistema habría bloqueado el paso.
@@ -168,20 +168,20 @@ En la lección [DCS, PLC, SCADA y recetas](/leccion/dcs-scada-recetas) viste qu�
 
 ### El viaje de una temperatura
 1. La sonda **Pt100** del reactor convierte la temperatura en una resistencia; el transmisor la envía como señal de **4–20 mA**.
-2. El **PLC** lee la señal en cada ciclo (milisegundos) y la convierte a °C con su **escalado** (por ejemplo, 4 mA = 0 °C y 20 mA = 150 °C).
-3. El **SCADA** la publica como una **variable** (*tag*), por ejemplo "R201_TT01". Cada lectura tiene **valor**, **marca de tiempo** (*timestamp*) y **calidad** (buena, dudosa, mala si el sensor falla).
+2. El **PLC** (autómata programable) lee la señal en cada ciclo (milisegundos) y la convierte a °C con su **escalado** (por ejemplo, 4 mA = 0 °C y 20 mA = 150 °C).
+3. El **SCADA** (sistema de supervisión, control y adquisición de datos) la publica como una **variable** (*tag*), por ejemplo "R201_TT01". Cada lectura tiene **valor**, **marca de tiempo** (*timestamp*) y **calidad** (buena, dudosa, mala si el sensor falla).
 4. El **historiador** la guarda en su base de datos de series temporales; de ahí salen las **tendencias** (*trends*) que se adjuntan al lote.
-5. El **MES** o el informe de lote leen del historiador los valores que el registro necesita.
+5. El **MES** (sistema de ejecución de fabricación) o el informe de lote leen del historiador los valores que el registro necesita.
 
 ### Riesgos para la integridad del dato
-- **Compresión del historiador**: para no guardar millones de puntos, el historiador descarta los que no cambian más de una **banda muerta** (*deadband*) o se ajustan a una línea (algoritmo *swinging door*). Si la banda es demasiado ancha, **un pico de temperatura puede desaparecer** del registro. Los parámetros de compresión de las variables GMP se justifican y se prueban en la validación.
+- **Compresión del historiador**: para no guardar millones de puntos, el historiador descarta los que no cambian más de una **banda muerta** (*deadband*) o se ajustan a una línea (algoritmo *swinging door*). Si la banda es demasiado ancha, **un pico de temperatura puede desaparecer** del registro. Los parámetros de compresión de las variables GMP (las que importan para la calidad según las normas de correcta fabricación) se justifican y se prueban en la validación.
 - **Interpolación**: un gráfico dibuja líneas entre puntos guardados; lo que se ve entre dos puntos **no se midió**.
 - **Hora**: si el reloj del PLC y el del servidor no coinciden, los eventos salen desordenados. Todos se sincronizan.
 - **Escalado o calibración mal configurados**: el sistema muestra un número exacto pero falso.
-- **Usuarios genéricos**: muchas HMI antiguas tienen un usuario "OPERADOR" compartido. Así ninguna acción es **atribuible**. Lo correcto es usuario personal; si el equipo no lo permite, se ponen controles compensatorios (registro en papel de quién está en el puesto) y se planifica su sustitución.
+- **Usuarios genéricos**: muchas HMI (pantallas de operación) antiguas tienen un usuario "OPERADOR" compartido. Así ninguna acción es **atribuible**. Lo correcto es usuario personal; si el equipo no lo permite, se ponen controles compensatorios (registro en papel de quién está en el puesto) y se planifica su sustitución.
 
 ### Alarmas y eventos: también son registros GMP
-El SCADA guarda un **registro de alarmas y eventos** (*alarm and event log*): cuándo saltó una alarma, quién la **reconoció** (*acknowledge*) y cuándo, y cada **cambio de consigna** (*setpoint*) con su usuario. Si una temperatura se salió de rango, QA lo verá aquí aunque nadie lo haya escrito en la hoja.
+El SCADA guarda un **registro de alarmas y eventos** (*alarm and event log*): cuándo saltó una alarma, quién la **reconoció** (*acknowledge*) y cuándo, y cada **cambio de consigna** (*setpoint*) con su usuario. Si una temperatura se salió de rango, QA (garantía de calidad) lo verá aquí aunque nadie lo haya escrito en la hoja.
 
 ### Impresiones y datos electrónicos
 Una impresión del gráfico es útil, pero **no sustituye** al dato electrónico: no tiene todos los metadatos (calidad, audit trail). El Anexo 11 (apartado 8) pide poder obtener **copias impresas claras** de los datos guardados electrónicamente, y que en los registros que soportan la liberación del lote se indique si algún dato ha cambiado desde que se introdujo.
@@ -248,8 +248,8 @@ El **ERP** (*Enterprise Resource Planning*, por ejemplo SAP) gestiona la parte d
 - **Consumos y entradas**: cada kg cargado al reactor se descuenta del stock; el producto obtenido entra como un lote nuevo.
 
 ### Trazabilidad (*traceability*)
-Gracias al ERP, MES y LIMS se puede contestar en minutos:
-- **Hacia atrás**: ¿qué lotes de materia prima se usaron en este lote de API?
+Gracias al ERP, al MES (sistema de ejecución de fabricación) y al LIMS (sistema del laboratorio) se puede contestar en minutos:
+- **Hacia atrás**: ¿qué lotes de materia prima se usaron en este lote de API (principio activo)?
 - **Hacia delante**: ¿a qué clientes se envió este lote?
 
 Esto es imprescindible si hay que **retirar** un producto del mercado (*recall*).
@@ -317,7 +317,7 @@ Vas a cargar un saco de reactivo y el escáner dice "Lote en cuarentena". No se 
     minutes: 18,
     summary: "Los módulos y transacciones de SAP que tocan un lote de API, de la orden de proceso a la liberación.",
     body: `
-**SAP** es el ERP más usado en la industria química y farmacéutica. La versión actual es **SAP S/4HANA**; muchas plantas aún usan la anterior, **SAP ECC**. La lógica de negocio es casi la misma.
+**SAP** es el ERP (sistema de planificación de recursos de la empresa, *Enterprise Resource Planning*) más usado en la industria química y farmacéutica. La versión actual es **SAP S/4HANA**; muchas plantas aún usan la anterior, **SAP ECC**. La lógica de negocio es casi la misma.
 
 ### Los módulos que verás
 | Módulo | Para qué |
@@ -343,7 +343,7 @@ Vas a cargar un saco de reactivo y el escáner dice "Lote en cuarentena". No se 
 
 ### Tipos de stock
 - **Libre utilización** (*unrestricted*): se puede consumir o vender.
-- **En control de calidad** (*quality inspection*): esperando la decisión de QA. No se puede consumir.
+- **En control de calidad** (*quality inspection*): esperando la decisión de QA (garantía de calidad). No se puede consumir.
 - **Bloqueado** (*blocked*): no se puede usar.
 
 La decisión de empleo **A (aceptado)** traspasa el stock a libre utilización; **R (rechazado)**, a bloqueado. Cuando el material entra con un **tipo de inspección** activo (por ejemplo, el **04** para entradas desde producción, o el **01** para compras), SAP crea el **lote de inspección** automáticamente.
@@ -359,12 +359,12 @@ La decisión de empleo **A (aceptado)** traspasa el stock a libre utilización; 
 | **321** | De control de calidad a libre utilización |
 
 ### Por qué SAP es un sistema GMP
-Si SAP decide qué lote se puede consumir o vender, es **GMP**: debe estar **validado** (normalmente GAMP categoría 4), con perfiles de usuario que separen funciones. Por ejemplo, quien registra resultados no debería poder tomar también la decisión de empleo. Y en SAP **nada se borra**: un error se corrige con un **documento de anulación** (102, 262…), que deja rastro, igual que un audit trail.
+Si SAP decide qué lote se puede consumir o vender, es **GMP** (está sujeto a las normas de correcta fabricación): debe estar **validado** (normalmente categoría 4 de GAMP, la guía de buenas prácticas de fabricación automatizada), con perfiles de usuario que separen funciones. Por ejemplo, quien registra resultados no debería poder tomar también la decisión de empleo. Y en SAP **nada se borra**: un error se corrige con un **documento de anulación** (102, 262…), que deja rastro, igual que un audit trail.
 
 **Practica:** haz el recorrido completo en el [simulador de ERP](/sap), con datos ficticios.
 `,
     plant: `
-Vas a cargar el reactivo ficticio **RX-3**. En la tableta escaneas el bidón: el lote 2604-RX3 sale **en control de calidad**. El MES no deja continuar. El supervisor consulta en **MMBE** y ve otro lote del mismo material en **libre utilización**: se usa ese. Si se hubiera consumido por error el lote en control de calidad, la corrección sería un movimiento **262** y una desviación, nunca "borrar" el consumo.
+Vas a cargar el reactivo ficticio **RX-3**. En la tableta escaneas el bidón: el lote 2604-RX3 sale **en control de calidad**. El MES (sistema de ejecución de fabricación) no deja continuar. El supervisor consulta en **MMBE** y ve otro lote del mismo material en **libre utilización**: se usa ese. Si se hubiera consumido por error el lote en control de calidad, la corrección sería un movimiento **262** y una desviación, nunca "borrar" el consumo.
 `,
     batchRecord: `
 - Número de **orden de proceso** y de **lote** de SAP.

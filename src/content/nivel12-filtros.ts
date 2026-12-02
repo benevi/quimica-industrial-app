@@ -49,7 +49,7 @@ Un ejemplo de proporción: con todo lo demás igual, y si casi toda la resistenc
 
 El operador no cambia la superficie del filtro ni el tipo de cristal. Lo que tiene en su mano es la presión que fija la hoja y avisar cuando la filtración va más lenta de lo habitual.
 
-### Tipos de filtro en una planta de API
+### Tipos de filtro en una planta de principios activos (API)
 
 | Filtro | En inglés | Cómo es | Para qué se usa |
 |---|---|---|---|
@@ -132,7 +132,7 @@ El **punto de burbuja** (*bubble point*) funciona así. Se moja la membrana del 
 
 La clave: cuanto más grande es el agujero, menos presión hace falta para vaciarlo. Si el gas pasa a una presión menor que el mínimo que da el fabricante, hay poros demasiado grandes o un defecto. El filtro no es íntegro y no vale. El valor depende del líquido con el que se moja, así que el ensayo se hace siempre como dice el procedimiento.
 
-Las normas europeas de fabricación de medicamentos estériles (Anexo 1 de las GMP de la Unión Europea) citan el punto de burbuja como uno de los ensayos de integridad, junto con el de flujo difusivo (*diffusive flow*), el de intrusión de agua (*water intrusion*) y el de mantenimiento de presión (*pressure hold*).
+Las normas europeas de fabricación de medicamentos estériles (Anexo 1 de las GMP de la Unión Europea, las normas de correcta fabricación, *Good Manufacturing Practice*) citan el punto de burbuja como uno de los ensayos de integridad, junto con el de flujo difusivo (*diffusive flow*), el de intrusión de agua (*water intrusion*) y el de mantenimiento de presión (*pressure hold*).
 
 ### Riesgos
 

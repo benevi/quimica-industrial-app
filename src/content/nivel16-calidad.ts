@@ -10,7 +10,7 @@ export const sistemaDeCalidadAFondo: Lesson = {
   summary:
     "Qué es un sistema de calidad farmacéutico, qué decide la unidad de calidad y qué decide producción según ICH Q7, cómo se libera un lote, para qué sirven las auditorías internas y la revisión anual, y cuál es tu papel en todo ello.",
   body: `
-Ya sabes qué son las GMP y cómo está organizada la guía ICH Q7. Aquí vas a ver cómo se reparten las decisiones en la planta: quién aprueba, quién fabrica, quién revisa y quién dice la última palabra sobre un lote. Todo sale de dos guías: ICH Q7 (capítulos 2 y 3, y apartado 6.7) e ICH Q10.
+Ya sabes qué son las GMP (normas de correcta fabricación, *Good Manufacturing Practice*) y cómo está organizada la guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*). Aquí vas a ver cómo se reparten las decisiones en la planta: quién aprueba, quién fabrica, quién revisa y quién dice la última palabra sobre un lote. Todo sale de dos guías: ICH Q7 (capítulos 2 y 3, y apartado 6.7) e ICH Q10.
 
 ### Qué es un sistema de calidad
 Piensa en la cocina de un restaurante. Que un plato salga bien un día puede ser suerte. Que salga igual todos los días, lo cocine quien lo cocine, no lo es: hay recetas escritas, alguien que revisa y una forma de actuar cuando algo falla. Ese conjunto es un sistema.
@@ -20,7 +20,7 @@ La guía ICH Q10 define el **sistema de calidad farmacéutico** (*pharmaceutical
 ICH Q7 dice lo mismo con más detalle:
 
 - Cada fabricante debe establecer, documentar y aplicar un sistema eficaz para gestionar la calidad, con la participación activa de la dirección y del personal de fabricación (apartado 2.11).
-- Ese sistema abarca la organización, los procedimientos, los procesos y los recursos necesarios para tener confianza en que el API cumplirá sus especificaciones de calidad y pureza (2.12).
+- Ese sistema abarca la organización, los procedimientos, los procesos y los recursos necesarios para tener confianza en que el API (el principio activo farmacéutico, *Active Pharmaceutical Ingredient*) cumplirá sus especificaciones de calidad y pureza (2.12).
 - La calidad es responsabilidad de **todas** las personas que participan en la fabricación (2.10).
 
 ### Los cuatro elementos de ICH Q10

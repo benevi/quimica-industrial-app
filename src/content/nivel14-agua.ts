@@ -27,10 +27,10 @@ El agua del grifo es limpia para beber, pero no es agua sola. Lleva:
 - **Microorganismos.** Pocos, pero vivos.
 - **Endotoxinas.** Trozos de la pared de ciertas bacterias.
 
-En España la calidad del agua de consumo la fija el Real Decreto 3/2023. Su anexo I admite, por ejemplo, una conductividad de hasta 2500 µS/cm a 20 °C, 50 mg/L de nitrato, 5,0 mg/L de carbono orgánico total y un recuento de colonias a 22 °C de 100 UFC por mililitro. Un agua así es sana, pero cambia con la estación y con el origen, y para un medicamento eso es demasiada variación.
+En España la calidad del agua de consumo la fija el Real Decreto 3/2023. Su anexo I admite, por ejemplo, una conductividad de hasta 2500 µS/cm a 20 °C, 50 mg/L de nitrato, 5,0 mg/L de carbono orgánico total y un recuento de colonias a 22 °C de 100 UFC (unidades formadoras de colonias) por mililitro. Un agua así es sana, pero cambia con la estación y con el origen, y para un medicamento eso es demasiada variación.
 
 ### Qué calidad pide la norma para un principio activo
-La guía ICH Q7, la de las buenas prácticas de fabricación de principios activos, dice en su apartado 4.3:
+La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), la de las buenas prácticas de fabricación de principios activos, dice en su apartado 4.3:
 
 - **4.30:** hay que demostrar que el agua es adecuada para su uso.
 - **4.31:** salvo que se justifique otra cosa, el agua de proceso debe cumplir como mínimo las guías de la OMS para agua de bebida.

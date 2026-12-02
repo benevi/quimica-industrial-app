@@ -15,7 +15,7 @@ En «Tipos de reacción habituales en API» viste el mapa de las reacciones. Aqu
 ### Un principio activo no se hace de una vez
 Un **principio activo farmacéutico** (*active pharmaceutical ingredient*, API) casi nunca sale de una sola reacción. Se construye como un mueble de montar, pieza a pieza, en **etapas** (*steps*).
 
-La guía **ICH Q7** de buenas prácticas de fabricación (*good manufacturing practice*, GMP) para principios activos define tres piezas clave:
+La guía **ICH Q7** (del Consejo Internacional de Armonización, *International Council for Harmonisation*) de buenas prácticas de fabricación (*good manufacturing practice*, GMP) para principios activos define tres piezas clave:
 
 | Término | En inglés | Definición de ICH Q7, en palabras sencillas |
 |---|---|---|
@@ -54,7 +54,7 @@ Ese HCl sale como gas o lo neutraliza una base, y esa neutralización también d
 | Anhídrido acético | H226 inflamable; H314 quemaduras graves; H332 y H302 nocivo por inhalación y por ingestión |
 | Cloruro de hidrógeno gas | H331 tóxico en caso de inhalación; H314 quemaduras graves |
 
-La NTP 479 del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) pone anhídridos y halogenuros de ácido entre las sustancias que reaccionan fuertemente con el agua, e ICH M7 cita el cloruro de tionilo como reactivo mutagénico que reacciona al instante con el agua. **Riesgo típico**: gas corrosivo, exotermia y reacción con la humedad.
+La NTP 479 (nota técnica de prevención) del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) pone anhídridos y halogenuros de ácido entre las sustancias que reaccionan fuertemente con el agua, e ICH M7 cita el cloruro de tionilo como reactivo mutagénico que reacciona al instante con el agua. **Riesgo típico**: gas corrosivo, exotermia y reacción con la humedad.
 
 **2. Hidrogenación catalítica** (*catalytic hydrogenation*). Añade hidrógeno sobre un catalizador como el paladio sobre carbón (Pd/C). El hidrógeno inflamable, el catalizador pirofórico y las purgas están en «Oxidación y reducción a fondo». **Riesgo típico**: hidrógeno inflamable y catalizador que arde al aire.
 
@@ -88,7 +88,7 @@ La NTP 527 llama a esos dos cruces punto C y punto D. En **C** (aquí, 60 °C) l
 
 ¿Qué mueve la línea de la camisa? Su **inclinación** la marca U × A, que baja si se ensucia la pared o si **falla la agitación**, como cita la NTP 527. Su **punto de partida** es la temperatura del fluido de camisa: en el ejemplo, si llega a unos **60,2 °C**, solo 5,2 °C más caliente, la línea ya no corta a la curva y no queda ningún punto estable. Una alarma de agua de refrigeración caliente no es un detalle.
 
-### Aumento adiabático y MTSR: un caso nuevo
+### Aumento adiabático y MTSR (temperatura máxima de la reacción): un caso nuevo
 La fórmula de «Calor de reacción a fondo», escrita por kilo de reactivo:
 
 > ΔTad = (calor por kg de reactivo × kg de reactivo) / (masa total × cp)

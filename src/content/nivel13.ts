@@ -315,10 +315,10 @@ La **receta maestra** (*master recipe*) es la aprobada. Cada lote ejecuta una **
 ### Interacción del operador
 - **Arrancar** fases, **confirmar** pasos manuales (por ejemplo, "Carga de sólido realizada"), **responder a preguntas** del sistema.
 - Las acciones quedan registradas con **usuario, fecha y hora**: es parte del registro del lote.
-- **Usuario personal**: nunca se comparte contraseña ni se deja la sesión abierta para otro (principios ALCOA+ de integridad de datos: atribuible).
+- **Usuario personal**: nunca se comparte contraseña ni se deja la sesión abierta para otro (lo pide el principio «atribuible» de ALCOA+, las reglas de integridad de datos: atribuible, legible, contemporáneo, original y exacto, más completo, coherente, duradero y disponible).
 
 ### GMP de los sistemas
-Un sistema que controla o registra datos GMP es un **sistema informatizado** validado (EU GMP Anexo 11 y la guía GAMP 5, *Good Automated Manufacturing Practice*): pruebas, control de acceso, *audit trail*, copias de seguridad. Lo verás a fondo en el bloque de Sistemas informáticos (niveles 18 a 21).
+Un sistema que controla o registra datos GMP (los que piden las normas de correcta fabricación, *Good Manufacturing Practice*) es un **sistema informatizado** validado (EU GMP Anexo 11 y la guía GAMP 5, *Good Automated Manufacturing Practice*): pruebas, control de acceso, *audit trail*, copias de seguridad. Lo verás a fondo en el bloque de Sistemas informáticos (niveles 18 a 21).
 `,
     plant: `
 El DCS ejecuta la operación "Reacción". Al llegar a la fase "Carga manual de sólido", se para y pide confirmación. El operador carga, escanea el código del saco y confirma con su usuario. El sistema sigue con la fase "Calentar a 60 °C".

@@ -18,13 +18,13 @@ const datos: Lesson[] = [
 ### El mapa normativo
 | Norma | De quién | Qué regula |
 |---|---|---|
-| **21 CFR Part 11** (1997) | FDA, EE. UU. | Registros y firmas electrónicas |
-| **Anexo 11** de las GMP de la UE (2011) | Comisión Europea (EudraLex vol. 4) | Sistemas informatizados en GMP |
-| **ICH Q7**, apartado 5.4 | ICH (aplicada en la UE como GMP Parte II) | Sistemas informatizados en la fabricación de API |
-| **MHRA** *GxP Data Integrity Guidance* (2018) | Reino Unido | Integridad de datos |
+| **21 CFR Part 11** (1997) | FDA (agencia del medicamento), EE. UU. | Registros y firmas electrónicas |
+| **Anexo 11** de las GMP (normas de correcta fabricación) de la UE (2011) | Comisión Europea (EudraLex vol. 4) | Sistemas informatizados en GMP |
+| **ICH Q7**, apartado 5.4 | ICH, Consejo Internacional de Armonización (aplicada en la UE como GMP Parte II) | Sistemas informatizados en la fabricación de API (principios activos) |
+| **MHRA** (agencia del medicamento británica) *GxP Data Integrity Guidance* (2018) | Reino Unido | Integridad de datos |
 | **PIC/S PI 041-1** (2021) | Cooperación de más de 50 autoridades de inspección | Integridad de datos en fabricación (GMP) y distribución (*Good Distribution Practice*, GDP) |
 | **FDA** *Data Integrity and Compliance With Drug CGMP* (2018) | FDA | Preguntas y respuestas sobre integridad de datos |
-| **GAMP 5** (2.ª ed., 2022) | ISPE (guía de la industria, no ley) | Cómo validar con un enfoque basado en riesgos |
+| **GAMP 5** (2.ª ed., 2022; buenas prácticas de fabricación automatizada) | ISPE (guía de la industria, no ley) | Cómo validar con un enfoque basado en riesgos |
 
 GxP agrupa todas las buenas prácticas reguladas: fabricación, laboratorio, clínica, distribución.
 
@@ -80,10 +80,10 @@ En **julio de 2025** la Comisión Europea publicó un **borrador** de un Anexo 1
 ### Registros híbridos, estáticos y dinámicos
 - **Registro híbrido**: parte en papel y parte electrónica (un cromatograma impreso y firmado). El dato electrónico **se conserva igualmente**: la impresión no lo sustituye.
 - **Registro estático**: un dato fijo, como el peso de una báscula.
-- **Registro dinámico**: un dato que se puede reprocesar, como un cromatograma de HPLC. Se guarda en formato **electrónico y reprocesable**, no como PDF.
+- **Registro dinámico**: un dato que se puede reprocesar, como un cromatograma de HPLC (cromatografía de líquidos de alta resolución). Se guarda en formato **electrónico y reprocesable**, no como PDF.
 `,
     plant: `
-Una inspección revisa el sistema de cromatografía del laboratorio. Pide ver el audit trail de un lote: encuentra que un analista reintegró un pico tres veces antes de obtener un resultado conforme, sin motivo registrado. El audit trail ha cumplido su función (Part 11, 11.10(e), pide registrar los cambios sin ocultar lo anterior, pero no pide motivo). El hallazgo es del **Anexo 11, apartado 9**, que exige documentar el motivo de cada cambio GMP, y además una posible manipulación de resultados (*testing into compliance*). Por eso QA revisa el audit trail antes de aprobar cada resultado.
+Una inspección revisa el sistema de cromatografía del laboratorio. Pide ver el audit trail de un lote: encuentra que un analista reintegró un pico tres veces antes de obtener un resultado conforme, sin motivo registrado. El audit trail ha cumplido su función (Part 11, 11.10(e), pide registrar los cambios sin ocultar lo anterior, pero no pide motivo). El hallazgo es del **Anexo 11, apartado 9**, que exige documentar el motivo de cada cambio GMP, y además una posible manipulación de resultados (*testing into compliance*). Por eso QA (garantía de calidad) revisa el audit trail antes de aprobar cada resultado.
 `,
     batchRecord: `
 - Las firmas electrónicas muestran **nombre, fecha y hora, y significado** (11.50).
@@ -145,7 +145,7 @@ Una inspección revisa el sistema de cromatografía del laboratorio. Pide ver el
     body: `
 Los registros electrónicos deben ser tan fiables como el papel. Las dos normas de referencia son:
 - **21 CFR Part 11** (FDA, EE. UU.): registros y firmas electrónicas.
-- **Anexo 11** de las GMP europeas: sistemas informatizados.
+- **Anexo 11** de las GMP europeas (normas de correcta fabricación): sistemas informatizados.
 
 ### Audit trail (registro de auditoría)
 Un registro **automático, seguro y con fecha y hora** que guarda **quién** hizo **qué**, **cuándo** y, en los cambios GMP, **por qué**. Ejemplo:
@@ -154,7 +154,7 @@ Un registro **automático, seguro y con fecha y hora** que guarda **quién** hiz
 |---|---|---|---|---|---|
 | 18/11/2026 10:42 | jlopez | Modificar T reacción | 61,5 | 60,5 | Error de lectura |
 
-El usuario **no puede** desactivarlo ni borrarlo. QA lo revisa antes de liberar el lote.
+El usuario **no puede** desactivarlo ni borrarlo. QA (garantía de calidad) lo revisa antes de liberar el lote.
 
 ### Firma electrónica
 - Es **personal e intransferible**, igual que la manuscrita.
@@ -168,7 +168,7 @@ El usuario **no puede** desactivarlo ni borrarlo. QA lo revisa antes de liberar 
 - Los relojes de los sistemas los controla informática: no se cambian.
 `,
     plant: `
-Te levantas a tomar una muestra y dejas el terminal del MES abierto. Un compañero introduce un dato con tu sesión. El audit trail dirá que fuiste tú. Por eso: **bloquear siempre** la sesión al irte.
+Te levantas a tomar una muestra y dejas el terminal del MES (sistema de ejecución de fabricación) abierto. Un compañero introduce un dato con tu sesión. El audit trail dirá que fuiste tú. Por eso: **bloquear siempre** la sesión al irte.
 `,
     batchRecord: `
 - Firmas electrónicas con su significado.
@@ -226,13 +226,13 @@ Te levantas a tomar una muestra y dejas el terminal del MES abierto. Un compañe
     body: `
 ### Gestión de usuarios: el ciclo de vida de una cuenta
 1. **Alta**: la pide el responsable del área y la aprueba el **dueño del sistema** (*system owner*). Solo después de la formación.
-2. **Perfil (rol)**: el usuario recibe un **rol** con los permisos justos para su trabajo (*least privilege*): operador, analista, revisor, QA, administrador.
+2. **Perfil (rol)**: el usuario recibe un **rol** con los permisos justos para su trabajo (*least privilege*): operador, analista, revisor, QA (garantía de calidad), administrador.
 3. **Revisión periódica de accesos**: cada cierto tiempo se comprueba que cada persona sigue necesitando lo que tiene.
 4. **Baja**: en cuanto la persona deja el puesto. La cuenta se **desactiva**, no se borra, para que sus registros sigan siendo atribuibles.
 
 ### Segregación de funciones (*segregation of duties*)
 - Quien introduce un dato no lo aprueba: el analista no aprueba su propio resultado.
-- Los **administradores** del sistema (informática) no deberían ser usuarios que generan datos GMP, para evitar conflictos de interés.
+- Los **administradores** del sistema (informática) no deberían ser usuarios que generan datos GMP (sujetos a las normas de correcta fabricación), para evitar conflictos de interés.
 - Las **cuentas genéricas** ("lab1", "turno_noche") no se usan para acciones GMP: no son atribuibles.
 
 ### Contraseñas y sesión
@@ -260,10 +260,10 @@ Para planificar la recuperación se definen dos números (los conocerás de desa
 Una regla práctica muy usada es la **3-2-1**: tres copias, en dos soportes distintos, una fuera de las instalaciones (y, contra el *ransomware*, alguna desconectada o inmutable).
 
 ### ¿Cuánto tiempo se guardan los datos?
-Para un **API**, ICH Q7 (apartado 6.13) pide conservar los registros del lote al menos **1 año después de su fecha de caducidad**; si el API tiene **fecha de reanálisis**, al menos **3 años después de que el lote se haya distribuido por completo**. Las empresas suelen fijar plazos más largos.
+Para un **API** (principio activo farmacéutico), ICH Q7 (guía del Consejo Internacional de Armonización; apartado 6.13) pide conservar los registros del lote al menos **1 año después de su fecha de caducidad**; si el API tiene **fecha de reanálisis**, al menos **3 años después de que el lote se haya distribuido por completo**. Las empresas suelen fijar plazos más largos.
 
 ### Continuidad de negocio (apartado 16)
-Si el MES cae en mitad de un lote, debe existir un **procedimiento alternativo** probado (por ejemplo, hojas en papel preaprobadas) y una forma de incorporar después esos datos al sistema.
+Si el MES (sistema de ejecución de fabricación) cae en mitad de un lote, debe existir un **procedimiento alternativo** probado (por ejemplo, hojas en papel preaprobadas) y una forma de incorporar después esos datos al sistema.
 `,
     plant: `
 El MES se cae a las 3:00 en plena carga de disolvente. El supervisor activa el procedimiento de contingencia: hojas en papel preaprobadas con el mismo contenido que los pasos del MES. Sigues anotando pesos, horas e iniciales en papel. Cuando el sistema vuelve, los datos se introducen con referencia a la hoja de contingencia, que se adjunta al lote, y se abre una incidencia informática.

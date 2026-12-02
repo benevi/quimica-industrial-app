@@ -226,7 +226,7 @@ Si te equivocas y cargas 300 L pensando que son 300 kg, en realidad cargas 300 �
         kind: "choice",
         q: "¿Por qué las cargas exactas suelen hacerse por peso y no por volumen?",
         options: [
-          "Porque los litros no existen en GMP",
+          "Porque los litros no existen en GMP (buenas prácticas de fabricación, *Good Manufacturing Practice*)",
           "Porque el volumen cambia con la temperatura y la masa no",
           "Porque es más rápido",
           "Porque lo dice el proveedor",
@@ -278,7 +278,7 @@ Un día típico: recibes el turno (*shift handover*), revisas en qué paso está
       { es: "Principio activo", en: "Active Pharmaceutical Ingredient (API)", def: "Sustancia responsable del efecto del medicamento." },
       { es: "Lote", en: "Batch / lot", def: "Cantidad fabricada en un ciclo, identificada con un número único." },
       { es: "Hoja de producción", en: "Batch record (BR / BMR)", def: "Documento donde se registra todo lo que se hace en un lote." },
-      { es: "Garantía de calidad", en: "Quality Assurance (QA)", def: "Departamento que asegura el cumplimiento GMP y libera los lotes." },
+      { es: "Garantía de calidad", en: "Quality Assurance (QA)", def: "Departamento que asegura el cumplimiento GMP (buenas prácticas de fabricación, *Good Manufacturing Practice*) y libera los lotes." },
       { es: "Control de calidad", en: "Quality Control (QC)", def: "Laboratorio que analiza materias primas, muestras de proceso y producto." },
       { es: "Cuarentena", en: "Quarantine", def: "Estado de un material que aún no puede usarse porque no está aprobado." },
       { es: "Relevo de turno", en: "Shift handover", def: "Traspaso de información entre el turno saliente y el entrante." },

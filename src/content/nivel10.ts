@@ -17,9 +17,9 @@ const calidad: Lesson[] = [
     summary: "Qué ensayos tiene un API, de dónde salen sus límites y cómo se relacionan con los métodos.",
     body: `
 ### Especificación (*specification*)
-Lista de **ensayos**, **métodos** y **criterios de aceptación** que debe cumplir un material. Se aprueba y está registrada ante las autoridades. La guía de referencia es **ICH Q6A**.
+Lista de **ensayos**, **métodos** y **criterios de aceptación** que debe cumplir un material. Se aprueba y está registrada ante las autoridades. La guía de referencia es **ICH Q6A** (del Consejo Internacional de Armonización, *International Council for Harmonisation*).
 
-Ensayos típicos de un API:
+Ensayos típicos de un API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*):
 | Ensayo | Ejemplo de criterio |
 |---|---|
 | Aspecto | Polvo cristalino blanco |
@@ -31,7 +31,7 @@ Ensayos típicos de un API:
 | Cenizas sulfatadas | ≤ 0,1 % |
 | Impurezas elementales | Según ICH Q3D |
 | Tamaño de partícula | d90 (el 90 % de las partículas es menor) ≤ 100 µm |
-| Microbiología | Recuento de aerobios (TAMC) ≤ 10³ UFC/g |
+| Microbiología | Recuento de aerobios (TAMC) ≤ 10³ UFC/g (unidades formadoras de colonias, *colony-forming units*) |
 
 Los límites de impurezas siguen los **umbrales** de ICH Q3A, que dependen de la dosis diaria del fármaco.
 
@@ -42,7 +42,7 @@ Documento que explica **cómo** hacer cada ensayo: equipo, reactivos, preparaci�
 Además del producto final, hay especificaciones para **materias primas**, **intermedios** y **controles en proceso** (IPC). Los IPC de la hoja de producción son límites de proceso, no del producto final.
 `,
     plant: `
-El CoA de un intermedio dice "Impureza B: 0,12 %; límite ≤ 0,15 %". Cumple. Si hubiera salido 0,18 % sería OOS y el intermedio no podría usarse sin una evaluación aprobada por calidad (QA).
+El CoA (certificado de análisis, *Certificate of Analysis*) de un intermedio dice "Impureza B: 0,12 %; límite ≤ 0,15 %". Cumple. Si hubiera salido 0,18 % sería OOS (resultado fuera de especificación, *out of specification*) y el intermedio no podría usarse sin una evaluación aprobada por calidad (QA).
 `,
     batchRecord: `
 IPC con su límite en cada paso; el CoA final con la especificación del API.
@@ -65,7 +65,7 @@ IPC con su límite en cada paso; el CoA final con la especificación del API.
       {
         kind: "choice",
         q: "Una impureza da 0,18 % y su límite es ≤ 0,15 %. El resultado es…",
-        options: ["Conforme", "OOS (fuera de especificación)", "OOT", "No aplica"],
+        options: ["Conforme", "OOS (fuera de especificación)", "OOT (resultado fuera de tendencia, *out of trend*)", "No aplica"],
         answer: 1,
         explain: "Supera el criterio de aceptación.",
       },
@@ -92,7 +92,7 @@ IPC con su límite en cada paso; el CoA final con la especificación del API.
     minutes: 15,
     summary: "Cómo se demuestra que un método de laboratorio mide bien lo que dice medir.",
     body: `
-Antes de usar un método propio para liberar lotes, hay que **validarlo**: demostrar con datos que sirve para su propósito. La guía es **ICH Q2(R2)** (y su compañera **ICH Q14** sobre el desarrollo de métodos).
+Antes de usar un método propio para liberar lotes, hay que **validarlo**: demostrar con datos que sirve para su propósito. La guía es **ICH Q2(R2)** (del Consejo Internacional de Armonización, *International Council for Harmonisation*; y su compañera **ICH Q14** sobre el desarrollo de métodos).
 
 ### Características que se evalúan
 | Característica | En inglés | Pregunta |
@@ -123,7 +123,7 @@ Cuando un método pasa de un laboratorio a otro, se demuestra que el nuevo obtie
 Se añade 1,00 mg de una impureza a una muestra y el método encuentra 0,97 mg. Recuperación = 0,97 / 1,00 × 100 = **97 %**. Si el criterio es 90–110 %, cumple.
 `,
     batchRecord: `
-No aparece en la hoja de producción, pero todos los IPC y análisis que la acompañan se hacen con métodos validados o verificados.
+No aparece en la hoja de producción, pero todos los IPC (control en proceso, *in-process control*) y análisis que la acompañan se hacen con métodos validados o verificados.
 `,
     terms: [
       { es: "Validación de métodos", en: "Method validation", def: "Demostración documentada de que un método analítico es adecuado." },
@@ -144,7 +144,7 @@ No aparece en la hoja de producción, pero todos los IPC y análisis que la acom
       },
       {
         kind: "choice",
-        q: "¿Qué característica comprueba que el método no confunde el API con una impureza?",
+        q: "¿Qué característica comprueba que el método no confunde el API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) con una impureza?",
         options: ["Linealidad", "Especificidad", "Robustez", "Límite de detección"],
         answer: 1,
         explain: "Especificidad: medir solo lo que se quiere medir.",
@@ -174,7 +174,7 @@ No aparece en la hoja de producción, pero todos los IPC y análisis que la acom
     body: `
 ### Definiciones
 - **OOS** (*Out of Specification*): resultado de un análisis fuera de la especificación.
-- Un **control en proceso** (*IPC, in-process control*) que todavía no cumple **no siempre es un OOS**. Si el control sirve para vigilar o ajustar el proceso (por ejemplo, la humedad de un secado que aún no ha terminado), se actúa como diga la hoja: seguir secando y repetir el control. ICH Q7 (apartado 8.36) dice que en esos casos normalmente no hace falta una investigación OOS. Sí se trata como OOS cuando la hoja no prevé qué hacer o el control es un criterio de aceptación del intermedio.
+- Un **control en proceso** (*IPC, in-process control*) que todavía no cumple **no siempre es un OOS**. Si el control sirve para vigilar o ajustar el proceso (por ejemplo, la humedad de un secado que aún no ha terminado), se actúa como diga la hoja: seguir secando y repetir el control. ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*; apartado 8.36) dice que en esos casos normalmente no hace falta una investigación OOS. Sí se trata como OOS cuando la hoja no prevé qué hacer o el control es un criterio de aceptación del intermedio.
 - **OOT** (*Out of Trend*): dentro de especificación pero diferente de lo habitual (por ejemplo, una impureza que siempre sale 0,02 % y hoy sale 0,09 %).
 
 ### Investigación de un OOS (guía de la FDA, la agencia del medicamento de EE. UU., y procedimientos internos)
@@ -249,7 +249,7 @@ Comentarios y anomalías anotados en la hoja: son clave en las investigaciones.
     summary: "Cómo se decide cuánto tiempo puede guardarse un API y en qué condiciones.",
     body: `
 ### Para qué
-Un API puede **degradarse** con el tiempo por el calor, la humedad, la luz o el oxígeno. Los estudios de **estabilidad** fijan:
+Un API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) puede **degradarse** con el tiempo por el calor, la humedad, la luz o el oxígeno. Los estudios de **estabilidad** fijan:
 - El **periodo de reanálisis** (*retest period*) o la **fecha de caducidad** (*expiry date*).
 - Las **condiciones de almacenamiento** (por ejemplo, "no conservar por encima de 25 °C, proteger de la luz").
 
@@ -258,7 +258,7 @@ Se guardan muestras en **cámaras climáticas** y se analizan a intervalos (0, 3
 
 | Estudio | Condiciones típicas |
 |---|---|
-| Largo plazo (*long-term*) | 25 °C / 60 % HR o 30 °C / 65 % HR (ICH Q1A(R2)); para climas cálidos y húmedos (zona IVb) la OMS y el borrador del nuevo ICH Q1 usan 30 °C / 75 % HR |
+| Largo plazo (*long-term*) | 25 °C / 60 % HR (humedad relativa) o 30 °C / 65 % HR (ICH Q1A(R2)); para climas cálidos y húmedos (zona IVb) la OMS (Organización Mundial de la Salud) y el borrador del nuevo ICH Q1 usan 30 °C / 75 % HR |
 | Intermedio | 30 °C / 65 % HR |
 | Acelerado | 40 °C / 75 % HR durante 6 meses |
 
@@ -275,7 +275,7 @@ Se somete el producto a condiciones duras (calor, ácido, base, oxidante, luz) p
 En la etiqueta del API envasado verás "Fecha de reanálisis: 11/2028. Conservar por debajo de 25 °C, protegido de la luz y la humedad". Esas condiciones salen del estudio de estabilidad.
 `,
     batchRecord: `
-Fecha de fabricación, fecha de reanálisis y condiciones de almacenamiento en la etiqueta y en el CoA.
+Fecha de fabricación, fecha de reanálisis y condiciones de almacenamiento en la etiqueta y en el CoA (certificado de análisis, *Certificate of Analysis*).
 `,
     terms: [
       { es: "Estabilidad", en: "Stability", def: "Capacidad de un producto de mantener su calidad con el tiempo." },
@@ -325,7 +325,7 @@ Fecha de fabricación, fecha de reanálisis y condiciones de almacenamiento en l
     summary: "El documento final que acompaña al API y los pasos para que garantía de calidad (QA) libere un lote.",
     body: `
 ### Certificado de análisis (*Certificate of Analysis, CoA*)
-Documento con los resultados de los análisis de un lote. Según ICH Q7 (apartado 11.4) se emite para cada lote **cuando el cliente lo solicita**; en la práctica casi todos los envíos de API lo llevan. Según esa guía incluye:
+Documento con los resultados de los análisis de un lote. Según ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*; apartado 11.4) se emite para cada lote **cuando el cliente lo solicita**; en la práctica casi todos los envíos de API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) lo llevan. Según esa guía incluye:
 - Nombre del producto (y su grado, si procede), número de lote y **fecha de liberación** (*date of release*).
 - Fecha de caducidad o de reanálisis.
 - Cada **ensayo**, sus **límites de aceptación** y el **resultado** obtenido (con números, no solo "cumple", cuando el resultado es numérico).
@@ -335,7 +335,7 @@ Documento con los resultados de los análisis de un lote. Según ICH Q7 (apartad
 Muchos certificados añaden además la fecha de fabricación y la referencia a la especificación o farmacopea. Es habitual y útil, aunque ICH Q7 no lo exige.
 
 ### Liberación del lote (*batch release*)
-QA solo libera si todo cuadra:
+QA (garantía de calidad, *Quality Assurance*) solo libera si todo cuadra:
 1. Hoja de producción **completa y revisada** (sin huecos, correcciones bien hechas, firmas).
 2. **Desviaciones** cerradas o evaluadas sin impacto.
 3. **Resultados analíticos** conformes y revisados.
@@ -379,7 +379,7 @@ La hoja de producción completa es una de las bases de la liberación del lote.
           "Sí, basta con «cumple»",
           "No: cuando el resultado es numérico, el CoA debe dar el valor obtenido",
           "Solo si lo firma producción",
-          "Solo para clientes fuera de la UE",
+          "Solo para clientes fuera de la UE (Unión Europea)",
         ],
         answer: 1,
         explain: "ICH Q7 pide indicar los resultados numéricos cuando el ensayo los da, junto al criterio de aceptación.",

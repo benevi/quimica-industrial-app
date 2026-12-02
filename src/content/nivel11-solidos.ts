@@ -53,7 +53,7 @@ Volumen = masa / densidad aparente. Los datos son ejemplos.
 | Contenedor intermedio para graneles (*intermediate bulk container*, IBC) | Rígido, con válvula de descarga abajo | Se acopla al equipo; carga cerrada |
 | Saca o big bag (*flexible intermediate bulk container*, FIBC) | Saco grande de tejido, colgado de sus asas | Su tipo electrostático |
 
-La guía ICH Q7, el documento internacional de buenas prácticas de fabricación para principios activos, pide que lo guardado en bidones de fibra, sacos o cajas no esté en el suelo (apartado 7.41).
+La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), el documento internacional de buenas prácticas de fabricación para principios activos, pide que lo guardado en bidones de fibra, sacos o cajas no esté en el suelo (apartado 7.41).
 
 **Los cuatro tipos de big bag.** El documento del INSST «Riesgos debidos a la electricidad estática» (2015) explica que estas sacas llevan entre 500 y 1500 kg y suelen ser de polipropileno tejido, un material muy aislante. Recoge la clasificación de la norma UNE-EN 61340-4-4:
 

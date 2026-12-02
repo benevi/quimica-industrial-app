@@ -13,13 +13,13 @@ export const laboratorioSeguridadAFondo: Lesson = {
 En «Material y seguridad en el laboratorio» viste la lista del material y las normas básicas. Aquí verás qué se hace con tu muestra, cómo se usa cada cosa sin romperla ni contaminarla y por qué existe cada norma. Las cifras vienen de las Notas Técnicas de Prevención (NTP) del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST): guías de buenas prácticas que no obligan por sí mismas, salvo que una ley recoja lo que dicen.
 
 ### El laboratorio y tu planta
-El laboratorio de control de calidad (*quality control*, QC) dice si lo que entra, lo que se fabrica y lo que sale cumple. La guía ICH Q7 de correcta fabricación de principios activos le encarga tres cosas:
+El laboratorio de control de calidad (*quality control*, QC) dice si lo que entra, lo que se fabrica y lo que sale cumple. La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*) de correcta fabricación de principios activos le encarga tres cosas:
 
 - **Materias primas.** Cada lote que llega se analiza al menos con una prueba de identidad (apartado 7.30).
 - **Muestras de proceso.** Son los controles en proceso (*in-process controls*, IPC): por ejemplo, cuánto disolvente queda tras una concentración. Según el apartado 8.33, los puede hacer personal de producción formado, y el resultado va a la hoja de producción.
-- **Producto final.** Cada lote de intermedio o de API se analiza frente a su especificación (apartado 11.20). Liberar o rechazar cada API es tarea de la unidad de calidad, independiente de producción, y no se delega (apartado 2.22).
+- **Producto final.** Cada lote de intermedio o de API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) se analiza frente a su especificación (apartado 11.20). Liberar o rechazar cada API es tarea de la unidad de calidad, independiente de producción, y no se delega (apartado 2.22).
 
-Si tu muestra está mal tomada o mal etiquetada, el resultado no vale y tu lote espera. Si no cumple, se investiga según un procedimiento (apartado 11.15): lo verás en «Resultados OOS y OOT: cómo se investigan» y «El certificado de análisis y la liberación del lote», en el nivel 10.
+Si tu muestra está mal tomada o mal etiquetada, el resultado no vale y tu lote espera. Si no cumple, se investiga según un procedimiento (apartado 11.15): lo verás en «Resultados OOS y OOT: cómo se investigan» (OOS: resultado fuera de especificación, *out of specification*; OOT: resultado fuera de tendencia, *out of trend*) y «El certificado de análisis y la liberación del lote», en el nivel 10.
 
 ### El material, por familias
 **Vidrio.** Es el material estrella: transparente, manejable y fácil de montar (NTP 433).
@@ -109,7 +109,7 @@ Dos detalles que se olvidan:
 ### Productos químicos en el laboratorio
 **La etiqueta.** Según el Reglamento CLP (artículo 17), un producto peligroso llega con proveedor, identificador del producto, pictogramas, palabra de advertencia, frases H y frases P. El pictograma es un cuadrado apoyado en un vértice, con símbolo negro sobre fondo blanco y marco rojo (anexo I, 1.2.1). Los tienes en «Pictogramas, frases H y P y fichas de datos de seguridad».
 
-**Lo que preparas tú.** El Real Decreto 485/1997 (anexo VII) pide etiquetar así los recipientes con productos peligrosos; solo exceptúa los de uso breve o contenido cambiante, y entonces exige medidas que protejan igual. La NTP 432 añade: etiquetar las disoluciones preparadas y no reutilizar un envase sin quitar su etiqueta. En un laboratorio GMP, la ICH Q7 (apartado 11.16) pide prepararlas y etiquetarlas según un procedimiento escrito, con fecha de uso límite. Juntando todo, una etiqueta de disolución preparada lleva:
+**Lo que preparas tú.** El Real Decreto 485/1997 (anexo VII) pide etiquetar así los recipientes con productos peligrosos; solo exceptúa los de uso breve o contenido cambiante, y entonces exige medidas que protejan igual. La NTP 432 añade: etiquetar las disoluciones preparadas y no reutilizar un envase sin quitar su etiqueta. En un laboratorio GMP (buenas prácticas de fabricación, *Good Manufacturing Practice*), la ICH Q7 (apartado 11.16) pide prepararlas y etiquetarlas según un procedimiento escrito, con fecha de uso límite. Juntando todo, una etiqueta de disolución preparada lleva:
 
 - nombre y concentración (y factor, si se valoró);
 - pictogramas y palabra de advertencia, si es peligrosa;
@@ -190,7 +190,7 @@ Una hora después te llega el resultado por el sistema del laboratorio: metanol 
 Al día siguiente mantenimiento cambia la correa del ventilador de la VG-02, mide la velocidad en la abertura, compara con el valor de la placa y la devuelve al servicio con su registro.
 `,
   batchRecord: `
-El laboratorio tiene sus propios registros (cuaderno, hojas de trabajo o el sistema informático del laboratorio, *LIMS*), con las mismas reglas ALCOA+. En tu hoja de producción (*batch record*) verás lo que une la planta con el laboratorio:
+El laboratorio tiene sus propios registros (cuaderno, hojas de trabajo o el sistema informático del laboratorio, *LIMS*), con las mismas reglas ALCOA+ (atribuible, legible, contemporáneo, original y exacto, y además completo, coherente, duradero y disponible). En tu hoja de producción (*batch record*) verás lo que une la planta con el laboratorio:
 
 - **Toma de muestra**: paso de la hoja, equipo (p. ej. R-311), punto de muestreo, fecha, hora, cantidad, recipiente y tu firma.
 - **Identificación**: código de lote y de muestra tal como van en la etiqueta del vial.

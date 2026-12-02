@@ -82,7 +82,7 @@ Si los reactivos se tocan, los electrones saltan directamente y solo sale calor.
 
 El glosario avisa de que la polaridad «puede ser positiva o negativa»: en una **cuba de electrólisis** el ánodo es el **positivo**; en una **pila**, el **negativo**, porque de él salen los electrones al cable. Nunca cambia dónde se oxida y dónde se reduce.
 
-**El puente salino** (*salt bridge*). Si en un vaso se acumulan cargas positivas y en el otro negativas, la reacción se para al instante. Hace falta un camino para los **iones** que una las disoluciones sin mezclarlas: un tubo con sal o una pieza porosa. El método oficial de análisis de suelos publicado en el BOE en 1976 ya medía el pH frente a un electrodo de calomelanos «con puente salino», cuidando el contacto eléctrico «a través del capilar del puente salino». Su pariente es el **diafragma** del electrodo de referencia de tu pHmetro: si se tapa, la lectura deriva.
+**El puente salino** (*salt bridge*). Si en un vaso se acumulan cargas positivas y en el otro negativas, la reacción se para al instante. Hace falta un camino para los **iones** que una las disoluciones sin mezclarlas: un tubo con sal o una pieza porosa. El método oficial de análisis de suelos publicado en el BOE (Boletín Oficial del Estado) en 1976 ya medía el pH frente a un electrodo de calomelanos «con puente salino», cuidando el contacto eléctrico «a través del capilar del puente salino». Su pariente es el **diafragma** del electrodo de referencia de tu pHmetro: si se tapa, la lectura deriva.
 
 **Ejemplo: la pila de hidrógeno y oxígeno**, en medio ácido:
 
@@ -103,7 +103,7 @@ La **fuerza electromotriz** (*electromotive force*, fem) de una pila es la difer
 
 Si sale positiva, la pila funciona sola en ese sentido.
 
-**Aviso honesto.** No hemos podido leer una tabla de potenciales en una fuente gratuita accesible. Solo damos **dos valores**: el cero del hidrógeno (convenio) y el del oxígeno, calculado abajo con datos del NIST. Los demás pares son **valores de ejemplo**; en el laboratorio se usa la tabla que indique el método.
+**Aviso honesto.** No hemos podido leer una tabla de potenciales en una fuente gratuita accesible. Solo damos **dos valores**: el cero del hidrógeno (convenio) y el del oxígeno, calculado abajo con datos del NIST (instituto nacional de metrología de Estados Unidos, *National Institute of Standards and Technology*). Los demás pares son **valores de ejemplo**; en el laboratorio se usa la tabla que indique el método.
 
 **Ejemplo resuelto 3** (valores de ejemplo). Par A⁺/A con E° = +0,40 V y par M²⁺/M con E° = −0,50 V. El ánodo es el de potencial más bajo, M, que se oxida. fem = 0,40 − (−0,50) = **0,90 V**.
 

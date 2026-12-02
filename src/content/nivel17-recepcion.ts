@@ -12,7 +12,7 @@ export const recepcionAFondo: Lesson = {
   body: `
 En la lección «Recepción de materiales y estados de calidad» viste el recorrido de un material, desde el camión hasta el almacén. Aquí vas a ver qué mira quien recibe y muestrea, qué dice la norma apartado por apartado y qué hacer cuando algo no cuadra.
 
-Las citas salen de ICH Q7, las normas de correcta fabricación (*Good Manufacturing Practice*, GMP) para principios activos, sobre todo de su capítulo 7. También de la parte I de las GMP europeas (EudraLex, volumen 4), que está escrita para medicamentos: en tu planta sirve como referencia, no como norma directa. Y de la guía de muestreo de la Organización Mundial de la Salud (OMS) de 2005 (serie de informes técnicos n.º 929, anexo 4).
+Las citas salen de ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), las normas de correcta fabricación (*Good Manufacturing Practice*, GMP) para principios activos, sobre todo de su capítulo 7. También de la parte I de las GMP europeas (EudraLex, volumen 4), que está escrita para medicamentos: en tu planta sirve como referencia, no como norma directa. Y de la guía de muestreo de la Organización Mundial de la Salud (OMS) de 2005 (serie de informes técnicos n.º 929, anexo 4).
 
 ### La primera barrera: lo que entra mal sale mal
 Si un cocinero usa sal donde la receta pedía azúcar, da igual lo bien que haga lo demás: el pastel sale mal.
@@ -21,7 +21,7 @@ En una planta de principios activos pasa igual. Un reactivo equivocado o contami
 
 Un caso ficticio. Llegan 20 bidones de un disolvente para el reactor R-101. Uno lleva una etiqueta pegada encima de otra; el mozo de almacén tiene prisa y lo coloca con los demás. El laboratorio muestrea 5 bidones, por casualidad no ese, y el lote sale aprobado. Semanas después, el producto final muestra una impureza desconocida: aquel bidón era otro disolvente. Se rechaza todo el lote. Una mirada atenta en el muelle lo habría parado.
 
-### Qué materiales entran en una planta de API
+### Qué materiales entran en una planta de principios activos (API)
 El glosario de ICH Q7 llama **material** (*material*) a todo lo que se usa: materias primas, auxiliares de proceso, intermedios, principios activos, envases y etiquetas. No todos se tratan igual.
 
 | Tipo | Qué es, según ICH Q7 | Ejemplo ficticio |
@@ -146,7 +146,7 @@ Qué pasa con un material pasada su fecha lo decide calidad según su procedimie
 Con disolventes inflamables, ácidos o bases, además de la calidad se mira la seguridad:
 
 - **Etiqueta CLP** (Reglamento europeo 1272/2008). Según su artículo 17 (texto original de 2008), el envase de una sustancia peligrosa lleva el nombre, dirección y teléfono del proveedor, los identificadores del producto y, cuando proceda, pictogramas, palabra de advertencia, indicaciones de peligro (frases H) y consejos de prudencia (frases P), en la lengua del país donde se vende.
-- **Ficha de datos de seguridad** (FDS, *safety data sheet*): tiene 16 secciones fijas (anexo II de REACH, en la versión del Reglamento 2020/878). La sección 7 trata de manipulación y almacenamiento y la 14, del transporte.
+- **Ficha de datos de seguridad** (FDS, *safety data sheet*): tiene 16 secciones fijas (anexo II de REACH, el reglamento europeo de registro, evaluación, autorización y restricción de sustancias químicas, en la versión del Reglamento 2020/878). La sección 7 trata de manipulación y almacenamiento y la 14, del transporte.
 
 **Descarga de cisternas de disolvente.** Al trasvasar un líquido inflamable se puede cargar electricidad estática, y una chispa puede encender sus vapores. El reglamento de almacenamiento de productos químicos (Real Decreto 656/2017, instrucción técnica MIE APQ-1, artículo 35) pide:
 
@@ -184,7 +184,7 @@ En la hoja de producción del lote verías, para cada material cargado:
 - **Fecha de reanálisis o de caducidad**, comprobada: el material debe estar dentro de plazo el día de la carga.
 - **Cantidad pesada o medida**, con quién la pesa y quién la comprueba.
 
-En el registro de recepción, que es un documento aparte, constan el albarán, el pedido, el número de bidones, el lote del proveedor, el fabricante, la fecha y las incidencias (como el bidón 17). En el registro de muestreo constan los envases muestreados, la cabina, los útiles y quién muestreó. Todo se anota en el momento, con letra legible y firma, siguiendo los principios ALCOA+ de integridad de datos.
+En el registro de recepción, que es un documento aparte, constan el albarán, el pedido, el número de bidones, el lote del proveedor, el fabricante, la fecha y las incidencias (como el bidón 17). En el registro de muestreo constan los envases muestreados, la cabina, los útiles y quién muestreó. Todo se anota en el momento, con letra legible y firma, siguiendo los principios ALCOA+ de integridad de datos (atribuible, legible, contemporáneo, original y exacto, más completo, coherente, duradero y disponible).
 `,
   terms: [
     { es: "Recepción", en: "Receipt / goods receipt", def: "Conjunto de comprobaciones y registros que se hacen al llegar un material, antes de aceptarlo." },

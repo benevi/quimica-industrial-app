@@ -10,7 +10,7 @@ export const desviacionesYCapaAFondo: Lesson = {
   summary:
     "El recorrido completo de una desviación y quién hace cada paso, cómo se escribe el registro inicial, cómo se evalúa el impacto, un caso resuelto con los 5 porqués y el diagrama de Ishikawa, los tres tipos de acción de una CAPA, la verificación de eficacia y las tendencias.",
   body: `
-En las dos lecciones anteriores viste qué es una desviación y qué es una CAPA. Aquí vas a seguir una desviación desde que alguien la ve hasta que se comprueba que no ha vuelto, con tu parte en cada paso.
+En las dos lecciones anteriores viste qué es una desviación y qué es una CAPA (acción correctiva y preventiva, *Corrective And Preventive Action*). Aquí vas a seguir una desviación desde que alguien la ve hasta que se comprueba que no ha vuelto, con tu parte en cada paso.
 
 Piensa en una avería del coche. Paras en el arcén (contención) y llamas a la grúa (aviso). El taller mira si se ha dañado algo más (impacto), busca por qué se rompió (causa raíz) y lo arregla para que no se repita (acciones). A los meses compruebas que no ha vuelto a fallar (eficacia). Una desviación recorre ese camino, pero por escrito.
 
@@ -19,7 +19,7 @@ La norma dice poco y la empresa concreta mucho.
 
 | Qué | De dónde sale |
 |---|---|
-| Toda desviación se documenta y se explica. Las críticas se investigan, y la investigación y sus conclusiones quedan por escrito | ICH Q7, apartados 2.16 y 8.15 |
+| Toda desviación se documenta y se explica. Las críticas se investigan, y la investigación y sus conclusiones quedan por escrito | ICH Q7 (guía del Consejo Internacional de Armonización), apartados 2.16 y 8.15 |
 | Producción se asegura de que todas las desviaciones de producción se comunican y se evalúan | ICH Q7, apartado 2.3, punto 4 |
 | Calidad se asegura de que las desviaciones críticas se investigan y se resuelven. Esa responsabilidad no se puede delegar | ICH Q7, apartado 2.22, punto 4 |
 | La hoja de producción recoge cada desviación observada, su evaluación y la investigación, o la referencia a ella si se guarda aparte | ICH Q7, apartado 6.52 |
@@ -124,7 +124,7 @@ Las preguntas que van detrás:
 - **Carga de trabajo**: ¿cuántas cosas atendía la persona a la vez? ¿A qué hora del turno?
 - **Diseño del equipo**: ¿el equipo invita al error? ¿Se lee bien la pantalla?
 
-Las GMP europeas para medicamentos (EudraLex, volumen 4, capítulo 1, apartado 1.4, punto xiv) piden esto: cuando se sospecha o se concluye que la causa es un error humano, hay que justificarlo y haber comprobado antes que no se ha pasado por alto un fallo del proceso, del procedimiento o del sistema. Ese capítulo va dirigido a fabricantes de medicamentos; en principios activos la guía es ICH Q7, que no trata el error humano. ICH Q9(R1) añade que el diseño de los equipos no debería ser vulnerable al error humano (apartado 6.1 y anexo II.9).
+Las GMP europeas para medicamentos (normas de correcta fabricación, *Good Manufacturing Practice*; EudraLex, volumen 4, capítulo 1, apartado 1.4, punto xiv) piden esto: cuando se sospecha o se concluye que la causa es un error humano, hay que justificarlo y haber comprobado antes que no se ha pasado por alto un fallo del proceso, del procedimiento o del sistema. Ese capítulo va dirigido a fabricantes de medicamentos; en principios activos la guía es ICH Q7, que no trata el error humano. ICH Q9(R1) añade que el diseño de los equipos no debería ser vulnerable al error humano (apartado 6.1 y anexo II.9).
 
 El mismo punto del capítulo 1 dice que, si no se puede determinar la causa raíz verdadera, se identifica la más probable y se actúa sobre ella.
 

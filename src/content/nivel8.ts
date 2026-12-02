@@ -28,10 +28,10 @@ Mide el **calor** que absorbe o desprende la muestra al calentarla. La fusión a
 - Estudios de **seguridad térmica**: a qué temperatura empieza a descomponerse una sustancia (muy importante en planta).
 `,
     plant: `
-Especificación de un intermedio: "Punto de fusión 168–171 °C". El lote da 162–167 °C: funde antes y en un intervalo más amplio. Es señal de impurezas o de humedad. El laboratorio lo comunicará como OOS.
+Especificación de un intermedio: "Punto de fusión 168–171 °C". El lote da 162–167 °C: funde antes y en un intervalo más amplio. Es señal de impurezas o de humedad. El laboratorio lo comunicará como OOS (resultado fuera de especificación, *out of specification*).
 `,
     batchRecord: `
-Punto de fusión en la especificación de intermedios y API; datos de DSC en estudios de seguridad de proceso.
+Punto de fusión en la especificación de intermedios y API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*); datos de DSC en estudios de seguridad de proceso.
 `,
     terms: [
       { es: "Punto de fusión", en: "Melting point / melting range", def: "Temperatura o intervalo en que un sólido funde." },
@@ -107,7 +107,7 @@ Resistencia de un líquido a fluir. El agua a 20 °C tiene ~1 mPa·s; un aceite,
 Un polvo tiene densidad aparente 0,50 g/mL y compactada 0,62 g/mL. Índice de Hausner = 0,62 / 0,50 = **1,24**: el polvo se asienta algo al golpearlo. Si cumple o no lo dice la especificación del producto.
 `,
     batchRecord: `
-Densidad de soluciones preparadas; densidad aparente y compactada en el CoA de algunos API.
+Densidad de soluciones preparadas; densidad aparente y compactada en el CoA (certificado de análisis, *Certificate of Analysis*) de algunos API (principios activos farmacéuticos, *Active Pharmaceutical Ingredient*).
 `,
     terms: [
       { es: "Picnómetro", en: "Pycnometer", def: "Frasco calibrado para medir densidades." },
@@ -209,7 +209,7 @@ Parámetros del molino (velocidad, tamiz) y resultado del tamaño de partícula.
       },
       {
         kind: "choice",
-        q: "Un API seco no cumple el d90. ¿Qué operación se usa para bajar el tamaño de partícula?",
+        q: "Un API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) seco no cumple el d90. ¿Qué operación se usa para bajar el tamaño de partícula?",
         options: [
           "Destilación",
           "Molienda (y tamizado)",

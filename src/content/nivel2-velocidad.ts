@@ -85,7 +85,7 @@ Para planificar un lote interesa **cuánto queda a las t horas**. Se obtiene sum
 
 **Tres analogías para recordarlas:**
 
-- **Orden 0: el grifo.** Un depósito que se vacía por un grifo a caudal fijo baja los mismos litros cada hora, esté lleno o casi vacío. Pasa cuando lo que manda no es la concentración, sino otra cosa: la bomba que dosifica, o el hidrógeno que consigue entrar en el líquido en una hidrogenación frenada por la agitación (lo de la transferencia de masa en «Hidrogenación a fondo»). La NTP 527 del INSST define la reacción de orden cero como aquella cuya velocidad es independiente de la concentración de los reactivos.
+- **Orden 0: el grifo.** Un depósito que se vacía por un grifo a caudal fijo baja los mismos litros cada hora, esté lleno o casi vacío. Pasa cuando lo que manda no es la concentración, sino otra cosa: la bomba que dosifica, o el hidrógeno que consigue entrar en el líquido en una hidrogenación frenada por la agitación (lo de la transferencia de masa en «Hidrogenación a fondo»). La NTP 527 (nota técnica de prevención) del INSST (Instituto Nacional de Seguridad y Salud en el Trabajo) define la reacción de orden cero como aquella cuya velocidad es independiente de la concentración de los reactivos.
 - **Orden 1: la cola.** Cada minuto se va el mismo **porcentaje** de lo que queda: la vida media no cambia.
 - **Orden 2: el baile por parejas.** Hacen falta dos moléculas que se encuentren; cuando quedan pocas, cuesta cada vez más: la reacción arrastra una cola larga.
 
@@ -130,7 +130,7 @@ Lo básico está en la lección de velocidad. Aquí, lo que cambia en los númer
 | Ejemplos | Un ácido como el sulfúrico en una esterificación («Equilibrio químico a fondo») o cualquier compuesto que actúe disuelto en la mezcla | Paladio o platino sobre carbón; níquel en forma de aleación de níquel y aluminio, que la guía ICH Q3D (del Consejo Internacional de Armonización, *International Council for Harmonisation*) cita como catalizador de hidrogenación |
 | En la ley de velocidad | Su concentración aparece con su orden, como en el ejemplo 2 | Cuenta la superficie activa, la cantidad cargada y cómo llegan los reactivos hasta ella (agitación, presión) |
 
-**Cuánto catalizador es «poco».** Se suele expresar en porcentaje molar: moles de metal por cada 100 moles de sustrato. Con un ejemplo que volverá en «Hidrogenación a fondo» (0,4 kg de paladio para 200 kg de un intermedio de 160 g/mol), y la masa molar del paladio, 106,42 g/mol según el NIST:
+**Cuánto catalizador es «poco».** Se suele expresar en porcentaje molar: moles de metal por cada 100 moles de sustrato. Con un ejemplo que volverá en «Hidrogenación a fondo» (0,4 kg de paladio para 200 kg de un intermedio de 160 g/mol), y la masa molar del paladio, 106,42 g/mol según el NIST (instituto nacional de metrología de Estados Unidos, *National Institute of Standards and Technology*):
 
 1. Moles de sustrato: 200000 / 160 = **1250 mol**.
 2. Moles de paladio: 400 / 106,42 = **3,76 mol**.

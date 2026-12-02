@@ -26,7 +26,7 @@ El manual de laboratorio de la agencia de medicamentos de Estados Unidos (FDA, *
 
 El resultado sale de una reacción y una cuenta: volumen, concentración y proporción de la reacción. No hace falta un patrón del mismo principio activo, como en cromatografía. Es rápida, barata y, bien hecha, muy precisa.
 
-Su límite: **no es específica** (*non-specific*). La sosa reacciona con todo lo ácido del vaso, producto o impureza. ICH Q6A (especificaciones) dice que, si la riqueza se hace por valoración, se combina con un ensayo adecuado de impurezas; ICH Q2(R2) (validación) pone el mismo ejemplo, y el manual de la FDA sobre validación llama a las valoraciones inespecíficas por naturaleza. Por eso tu lote lleva riqueza por valoración y, además, impurezas por cromatografía.
+Su límite: **no es específica** (*non-specific*). La sosa reacciona con todo lo ácido del vaso, producto o impureza. ICH Q6A (del Consejo Internacional de Armonización, *International Council for Harmonisation*; especificaciones) dice que, si la riqueza se hace por valoración, se combina con un ensayo adecuado de impurezas; ICH Q2(R2) (validación) pone el mismo ejemplo, y el manual de la FDA sobre validación llama a las valoraciones inespecíficas por naturaleza. Por eso tu lote lleva riqueza por valoración y, además, impurezas por cromatografía.
 
 ### La curva de valoración
 Si apuntas el pH tras cada adición obtienes la **curva de valoración** (*titration curve*): pH frente a mililitros añadidos.

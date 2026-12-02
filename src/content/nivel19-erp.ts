@@ -19,8 +19,8 @@ Un **ERP** (*Enterprise Resource Planning*, planificación de recursos empresari
 
 La consecuencia para ti: **lo que contabilizas lo ve toda la empresa**. Un consumo mal registrado es un stock falso para compras, un lote mal trazado para calidad y un coste mal calculado.
 
-### Qué parte del ERP usa una planta de API
-La documentación gratuita de SAP describe el escenario de calidad en producción con estos componentes, entre otros: **PP-PI** (*Production Planning for Process Industries*) para la fabricación por lotes y recetas de las industrias química, farmacéutica y alimentaria, con **órdenes de proceso** (*process orders*); **QM** (*Quality Management*) para las inspecciones durante la producción y en la entrada desde producción; y **CO** (*Controlling*) para los costes. El stock y sus movimientos viven en **MM** (*Materials Management*): su gestión de inventario (MM-IM) registra también las entradas de los pedidos a proveedores. Cómo encaja el ERP con el MES, el LIMS y el sistema de control lo tienes en [El mapa de sistemas de una planta a fondo](/leccion/mapa-de-sistemas-a-fondo).
+### Qué parte del ERP usa una planta de principios activos (API)
+La documentación gratuita de SAP describe el escenario de calidad en producción con estos componentes, entre otros: **PP-PI** (*Production Planning for Process Industries*) para la fabricación por lotes y recetas de las industrias química, farmacéutica y alimentaria, con **órdenes de proceso** (*process orders*); **QM** (*Quality Management*) para las inspecciones durante la producción y en la entrada desde producción; y **CO** (*Controlling*) para los costes. El stock y sus movimientos viven en **MM** (*Materials Management*): su gestión de inventario (MM-IM) registra también las entradas de los pedidos a proveedores. Cómo encaja el ERP con el MES (ejecución de fabricación), el LIMS (laboratorio) y el sistema de control lo tienes en [El mapa de sistemas de una planta a fondo](/leccion/mapa-de-sistemas-a-fondo).
 
 ### Los objetos que verás, con los nombres del simulador
 Cada objeto es un registro de una tabla con su clave. Los códigos son los del simulador (ficticios).
@@ -89,7 +89,7 @@ Los 184 kg son un **valor de ejemplo** dentro de los que usa el examen del simul
 
 **Stock del RM-1001 después.** B1001A queda con 300 − 240 = 60 kg. El libre total pasa de 880 a 640 kg; el utilizable, de 700 a 60 + 400 = **460 kg**. El B1001C sigue contando como libre y sigue sin servir: una cifra de stock no es un permiso de uso.
 
-**Rendimiento.** ICH Q7 llama **rendimiento teórico** (*theoretical yield*) a lo que se obtendría sin pérdidas ni errores, y **esperado** (*expected yield*) al previsto según datos anteriores. En el simulador, la cantidad de la orden hace de teórico:
+**Rendimiento.** ICH Q7 (la guía del Consejo Internacional de Armonización para principios activos) llama **rendimiento teórico** (*theoretical yield*) a lo que se obtendría sin pérdidas ni errores, y **esperado** (*expected yield*) al previsto según datos anteriores. En el simulador, la cantidad de la orden hace de teórico:
 
 > rendimiento = 184 / 200 × 100 = **92,0 %**
 > merma = 200 − 184 = **16 kg**, es decir, un **8,0 %**
@@ -109,7 +109,7 @@ SAP maneja tres **tipos de stock** (*stock types*) para cada lote. ICH Q7 no hab
 | **Libre utilización** (*unrestricted-use stock*) | Material aprobado | No se usa nada antes de que la unidad de calidad termine su evaluación, salvo sistemas previstos para ello (2.17) |
 | **Bloqueado** (*blocked stock*) | Rechazado o retenido | Los rechazados se identifican y controlan con un sistema de cuarentena que impida su uso no autorizado (7.44) |
 
-El tipo de stock es ese «otro medio eficaz»: el ERP no deja consumir un lote en calidad o bloqueado, y por eso es GMP. La documentación de SAP añade que un material con QM que entra en stock de control de calidad **solo sale de él mediante la decisión de empleo**, y que el tipo de inspección **03** es para la inspección durante la producción y el **04** para la entrada desde producción: si Calidad libera, el stock pasa solo a libre. Es lo que hace QA11 en el simulador.
+El tipo de stock es ese «otro medio eficaz»: el ERP no deja consumir un lote en calidad o bloqueado, y por eso es GMP (está sujeto a las normas de correcta fabricación). La documentación de SAP añade que un material con QM que entra en stock de control de calidad **solo sale de él mediante la decisión de empleo**, y que el tipo de inspección **03** es para la inspección durante la producción y el **04** para la entrada desde producción: si Calidad libera, el stock pasa solo a libre. Es lo que hace QA11 en el simulador.
 
 Liberar o rechazar los API es responsabilidad indelegable de la unidad de calidad (ICH Q7, 2.22). Las zonas y estados del almacén físico los tienes en [Almacenamiento a fondo](/leccion/almacen-a-fondo).
 
@@ -126,7 +126,7 @@ El anexo 11 de las GMP europeas se aplica a todo sistema informatizado usado en 
 
 ¿Todo el ERP es GMP? No necesariamente. La guía de integridad de datos de PIC/S (PI 041-1, 9.3) pone como sistemas críticos los que controlan la compra y el **estado de materiales y productos**, los que dan datos al registro del lote y los que se usan para decidir la liberación: en un ERP, los tipos de stock, los consumos por lote, la entrada del producto y la decisión de empleo. Las nóminas, no. La extensión se decide con una evaluación de riesgos documentada (anexo 11, apartado 1).
 
-**GAMP, como idea.** La industria usa la guía GAMP, de la asociación ISPE (de pago). La guía gratuita PIC/S PI 011-3 reproduce las categorías de GAMP 4, entre ellas **paquetes configurables** (se registra versión y configuración y se verifica contra los requisitos del usuario) y **software a medida** (se audita al proveedor y se valida todo). Un ERP comercial se configura para cada empresa, y un programa propio añadido sería software a medida; la guía avisa de que los sistemas grandes mezclan categorías y piden un enfoque de riesgo global (15.2). Las versiones actuales de GAMP no las hemos leído: sigue en [Validación de sistemas informatizados (GAMP 5)](/leccion/validacion-de-sistemas).
+**GAMP, como idea.** La industria usa la guía GAMP (*Good Automated Manufacturing Practice*, buenas prácticas de fabricación automatizada), de la asociación ISPE (de pago). La guía gratuita PIC/S PI 011-3 reproduce las categorías de GAMP 4, entre ellas **paquetes configurables** (se registra versión y configuración y se verifica contra los requisitos del usuario) y **software a medida** (se audita al proveedor y se valida todo). Un ERP comercial se configura para cada empresa, y un programa propio añadido sería software a medida; la guía avisa de que los sistemas grandes mezclan categorías y piden un enfoque de riesgo global (15.2). Las versiones actuales de GAMP no las hemos leído: sigue en [Validación de sistemas informatizados (GAMP 5)](/leccion/validacion-de-sistemas).
 
 **Separar funciones.** PI 041-1 (9.5) pide dar a cada usuario el mínimo acceso necesario y separar funciones (*segregation of duties*): quien contabiliza consumos no toma decisiones de empleo. El anexo 11 pide registrar cada alta, cambio y baja de autorizaciones (12.3) y controlar los cambios de configuración (apartado 10). Hay un borrador de revisión del anexo 11 publicado para consulta; qué versión rige te lo dice Calidad.
 

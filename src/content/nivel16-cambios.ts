@@ -17,7 +17,7 @@ En una cocina de casa, si se acaba la mantequilla usas aceite y no pasa nada. En
 
 Además, un cambio pequeño puede tener efectos que no se ven. Un proveedor nuevo puede traer el mismo producto con otras impurezas. Tú no lo notarías en el turno, y el análisis final quizá tampoco.
 
-Por eso ICH Q7 dedica su sección 13 al **control de cambios** (*change control*). El apartado 13.10 pide un sistema formal para evaluar todos los cambios que puedan afectar a la producción y al control del intermedio o del principio activo.
+Por eso ICH Q7 (la guía de buenas prácticas para principios activos del Consejo Internacional de Armonización, *International Council for Harmonisation*) dedica su sección 13 al **control de cambios** (*change control*). El apartado 13.10 pide un sistema formal para evaluar todos los cambios que puedan afectar a la producción y al control del intermedio o del principio activo.
 
 ### Qué cosas son un cambio
 El apartado 13.11 da la lista. Los procedimientos escritos deben cubrir la identificación, la documentación, la revisión y la aprobación de los cambios en:

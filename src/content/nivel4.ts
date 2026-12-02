@@ -156,7 +156,7 @@ Debes pesar 25,0 kg de un sólido en una báscula de planta de 60 kg. Antes, ver
         q: "La etiqueta de calibración de la balanza está caducada. ¿Qué haces?",
         options: ["Peso igualmente", "No la uso y aviso", "Le pongo una etiqueta nueva", "Peso dos veces"],
         answer: 1,
-        explain: "Un equipo fuera de calibración no puede usarse para datos GMP.",
+        explain: "Un equipo fuera de calibración no puede usarse para datos GMP (buenas prácticas de fabricación, *Good Manufacturing Practice*).",
       },
     ],
   },
@@ -326,7 +326,7 @@ La sonda de temperatura del reactor R-101 se calibra cada 6 meses. En la calibra
 ### Calidades de reactivo (*reagent grade*)
 - **Técnico** (*technical grade*): para usos generales.
 - **Para análisis** (PA, *analytical reagent*; o *ACS*, si cumple las especificaciones de la Sociedad Química Estadounidense, *American Chemical Society*): pureza alta y certificada.
-- **Para HPLC / GC**: disolventes con muy pocas impurezas que interfieran en el análisis.
+- **Para HPLC (cromatografía de líquidos de alta resolución, *high-performance liquid chromatography*) / GC** (cromatografía de gases, *gas chromatography*): disolventes con muy pocas impurezas que interfieran en el análisis.
 - **Calidad farmacopea** (Farmacopea Europea, Ph. Eur., o de Estados Unidos, USP): cumple la monografía de la farmacopea.
 
 ### Patrones (*standards*)
@@ -346,7 +346,7 @@ Ejemplo: con factor 0,987, la concentración real es 0,1 × 0,987 = **0,0987 M**
 Nombre y concentración · factor (si aplica) · fecha de preparación · **caducidad** · quién la preparó · referencia al registro de preparación.
 
 ### Caducidades
-Reactivos, patrones y soluciones tienen fecha de caducidad o de **re-análisis** (*retest date*). Un reactivo caducado no se usa para análisis GMP.
+Reactivos, patrones y soluciones tienen fecha de caducidad o de **re-análisis** (*retest date*). Un reactivo caducado no se usa para análisis GMP (buenas prácticas de fabricación, *Good Manufacturing Practice*).
 `,
     plant: `
 En el laboratorio de planta, la solución de HCl 1 M para ajustar pH en el control en proceso (IPC) tiene etiqueta con caducidad del 15/11/2026. Hoy es 18/11. No se usa: se prepara una nueva siguiendo el procedimiento.
@@ -407,7 +407,7 @@ En el laboratorio de planta, la solución de HCl 1 M para ajustar pH en el contr
     minutes: 12,
     summary: "Cómo se trabaja en un laboratorio GMP: registros, revisión, idoneidad del sistema y resultados anómalos.",
     body: `
-### GMP en el laboratorio (ICH Q7, capítulo 11)
+### GMP (buenas prácticas de fabricación) en el laboratorio (ICH Q7, capítulo 11)
 El laboratorio de **control de calidad** (*Quality Control, QC*) analiza materias primas, productos intermedios, controles en proceso (IPC), principio activo (API) final y estabilidades siguiendo **métodos aprobados** y **especificaciones**.
 
 No hay que confundirlo con las **BPL** (*GLP, Good Laboratory Practice* de la OCDE), que se aplican a estudios no clínicos de seguridad, no a la fabricación.
@@ -449,7 +449,7 @@ El IPC de humedad da 0,9 % y el límite es 0,5 %. El laboratorio no "repite hast
         options: [
           "Investigar si hubo un error de laboratorio",
           "Repetirlo varias veces y quedarse con el resultado que cumple",
-          "Avisar a QA",
+          "Avisar a QA (garantía de calidad, *Quality Assurance*)",
           "Revisar los cálculos",
         ],
         answer: 1,
@@ -457,12 +457,12 @@ El IPC de humedad da 0,9 % y el límite es 0,5 %. El laboratorio no "repite hast
       },
       {
         kind: "choice",
-        q: "¿Para qué sirve la idoneidad del sistema en HPLC?",
+        q: "¿Para qué sirve la idoneidad del sistema en HPLC (cromatografía de líquidos de alta resolución, *high-performance liquid chromatography*)?",
         options: [
           "Para limpiar el equipo",
           "Para comprobar que el equipo funciona bien antes de analizar las muestras",
           "Para calcular el rendimiento",
-          "Para registrar la muestra en el LIMS",
+          "Para registrar la muestra en el LIMS (sistema de gestión de la información del laboratorio, *Laboratory Information Management System*)",
         ],
         answer: 1,
         explain: "Si no se cumple la idoneidad, no se analizan muestras.",

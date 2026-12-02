@@ -18,7 +18,7 @@ En «La materia a fondo» viste que la masa se conserva. En un lote eso se convi
 Es como la caja de un bar al cerrar: si faltan 2 euros, será el redondeo; si faltan 200, algo ha pasado.
 
 ### Rendimiento teórico, real y porcentual
-- **Rendimiento teórico** (*theoretical yield*): lo que saldría si no se perdiera nada. La guía ICH Q7 lo define así: la cantidad que se produciría, según el material que se va a usar, sin ninguna pérdida ni error.
+- **Rendimiento teórico** (*theoretical yield*): lo que saldría si no se perdiera nada. La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*) lo define así: la cantidad que se produciría, según el material que se va a usar, sin ninguna pérdida ni error.
 - **Rendimiento real** (*actual yield*): lo que pesas de verdad.
 - **Rendimiento porcentual**: real / teórico × 100.
 
@@ -157,10 +157,10 @@ Pérdida por venteos y vacío: 670,0 − 666,5 = **3,5 kg**, un 0,52 %. Se recup
 
 El disolvente recuperado puede volver al proceso: ICH Q7 (14.41 y 14.42) lo admite si la recuperación está controlada, el disolvente cumple su estándar antes de reutilizarse y, si se mezcla con disolvente nuevo, los ensayos demuestran que vale.
 
-**El medio ambiente.** El metanol que se escapa es un **compuesto orgánico volátil** (*volatile organic compound*, COV). El Real Decreto 117/2003, del BOE, limita estas emisiones y en su anexo I incluye la fabricación de productos farmacéuticos; los umbrales y límites están en «Almacenamiento, emergencias y residuos a fondo». Lo nuevo aquí es su anexo IV: la planta hace un **plan de gestión de disolventes**, que es exactamente un balance de masa. Suma las entradas (el disolvente comprado y el recuperado que se reutiliza) y reparte las salidas: gases residuales, disolvente en el agua, en los productos, en los residuos recogidos, recuperado para reutilizar y emisiones no capturadas por ventanas, puertas y respiraderos. Ese plan solo es bueno si cada lote ha anotado bien sus destilados y residuos.
+**El medio ambiente.** El metanol que se escapa es un **compuesto orgánico volátil** (*volatile organic compound*, COV). El Real Decreto 117/2003, del BOE (Boletín Oficial del Estado), limita estas emisiones y en su anexo I incluye la fabricación de productos farmacéuticos; los umbrales y límites están en «Almacenamiento, emergencias y residuos a fondo». Lo nuevo aquí es su anexo IV: la planta hace un **plan de gestión de disolventes**, que es exactamente un balance de masa. Suma las entradas (el disolvente comprado y el recuperado que se reutiliza) y reparte las salidas: gases residuales, disolvente en el agua, en los productos, en los residuos recogidos, recuperado para reutilizar y emisiones no capturadas por ventanas, puertas y respiraderos. Ese plan solo es bueno si cada lote ha anotado bien sus destilados y residuos.
 
 ### Conciliación de materiales y de etiquetas
-El balance cuenta kilos de proceso. La **conciliación** (*reconciliation*) cuenta unidades y cantidades de un material: lo que se recibió = lo usado + lo devuelto + lo desechado. La idea básica está en «Rendimiento, pureza y balance de materia» y el despeje de línea en «Envasado y etiquetado del API».
+El balance cuenta kilos de proceso. La **conciliación** (*reconciliation*) cuenta unidades y cantidades de un material: lo que se recibió = lo usado + lo devuelto + lo desechado. La idea básica está en «Rendimiento, pureza y balance de materia» y el despeje de línea en «Envasado y etiquetado del API» (API: principio activo farmacéutico, *Active Pharmaceutical Ingredient*).
 
 **Un material** (valores de ejemplo). El almacén entrega 100,4 kg de MP-7 en cuatro bidones. Se cargan 100,0 kg, quedan 0,1 kg pegados a las bolsas, que van a residuo, y se devuelven 0,3 kg. 100,0 + 0,1 + 0,3 = 100,4: cuadra.
 

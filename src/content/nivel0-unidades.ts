@@ -179,7 +179,7 @@ Casos ficticios, inventados para esta lección.
 
 ### Lo que hace el operador
 1. **Anota la unidad que marca el instrumento**, con el número tal cual. Si el manómetro marca 87 psi, el registro no es «6 bar».
-2. **No convierte de cabeza en un registro.** Según ALCOA+, el dato debe ser original y exacto. Una conversión mental es un dato nuevo, sin rastro de cómo se obtuvo.
+2. **No convierte de cabeza en un registro.** Según ALCOA+ (atribuible, legible, contemporáneo, original y exacto, y además completo, coherente, duradero y disponible), el dato debe ser original y exacto. Una conversión mental es un dato nuevo, sin rastro de cómo se obtuvo.
 3. **Comprueba la unidad de la consigna** antes de teclear: bar o mbar, °C o K, L/min o m³/h, y si la presión es absoluta o manométrica.
 4. **Avisa si la hoja y el instrumento usan unidades distintas.** Se corrige por el cauce establecido, no se improvisa en el turno.
 5. **Escribe bien**: espacio, sin punto, sin plural, coma decimal, cero delante, k minúscula.

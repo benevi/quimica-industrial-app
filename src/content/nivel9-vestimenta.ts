@@ -21,14 +21,14 @@ Tu cuerpo suelta sin parar tres cosas:
 - **Pelo**: cabello, barba, cejas; y lo que llevan encima.
 - **Gotas**: al hablar, toser o estornudar salen gotitas de saliva con microorganismos de la boca y la nariz.
 
-El anexo 1 de las GMP europeas (2022) nombra al personal, junto a los materiales y el entorno, entre las fuentes externas de contaminación de las que hay que proteger el producto (apartado 2.1). La guía de la FDA de 2004 sobre fabricación aséptica dice que la ropa debe ser una barrera frente a las partículas que genera el cuerpo y los microorganismos que suelta.
+El anexo 1 de las GMP (buenas prácticas de fabricación, *Good Manufacturing Practice*) europeas (2022) nombra al personal, junto a los materiales y el entorno, entre las fuentes externas de contaminación de las que hay que proteger el producto (apartado 2.1). La guía de la FDA (agencia de medicamentos de Estados Unidos, *Food and Drug Administration*) de 2004 sobre fabricación aséptica dice que la ropa debe ser una barrera frente a las partículas que genera el cuerpo y los microorganismos que suelta.
 
 Una cifra del propio anexo 1 lo enseña bien. Su tabla 1 da el máximo de partículas de 0,5 µm o más por metro cúbico de aire. En un grado B, **en reposo** (*at rest*: la instalación en marcha, sin gente trabajando) el límite es 3520. **En operación** (*in operation*: con el proceso y las personas) sube a 352000. Es 100 veces más. Lo que llena el aire de partículas, sobre todo, es la actividad de la gente.
 
 Habrás oído cifras de «millones de escamas de piel al día» o de «partículas por minuto según te muevas». No las damos aquí porque no hemos podido leerlas en una fuente fiable accesible. La idea basta: cuanto más piel al aire, más movimiento y más charla, más contaminación.
 
 ### Qué norma te aplica a ti
-- **ICH Q7** es la guía de buenas prácticas de fabricación (GMP) de los API. Su apartado 1.3 dice que cubre los API estériles solo hasta justo antes de esterilizarlos; la esterilización y el proceso aséptico quedan fuera.
+- **ICH Q7** (del Consejo Internacional de Armonización, *International Council for Harmonisation*) es la guía de buenas prácticas de fabricación (GMP) de los API. Su apartado 1.3 dice que cubre los API estériles solo hasta justo antes de esterilizarlos; la esterilización y el proceso aséptico quedan fuera.
 - **El anexo 1** de EudraLex volumen 4 es para **medicamentos estériles**. Su apartado 1 admite que sus principios, entre ellos la vestimenta del personal, se usen en productos no estériles; entonces el fabricante debe documentar qué principios aplica.
 - **El capítulo 2 de la parte I** de EudraLex (personal) es para medicamentos. Sirve como referencia porque dice casi lo mismo que Q7 con otras palabras.
 
@@ -124,7 +124,7 @@ Al **salir**, al revés y en la zona marcada: lo de un solo uso al contenedor, l
 ### Cualificar el vestido
 La **cualificación del vestido** (*gowning qualification*) la define el anexo 1 en su glosario: un programa que demuestra, al principio y de forma periódica, que una persona sabe ponerse la ropa completa.
 
-En estériles (anexo 1, 7.4) se hace con una evaluación visual y otra microbiológica, al menos una vez al año, tomando muestras con placas de contacto en los dedos de los guantes, los antebrazos, el pecho y la capucha. El límite de acción para la impresión de guantes en grado B es de 5 UFC por guante, contando los cinco dedos (tabla 6, apartado 9.30), y en grado A, sin crecimiento. Quien no está cualificado no entra en grado B (7.5), y si los resultados de una persona van mal, se le retira la cualificación hasta que se forme y se vuelva a cualificar (7.6).
+En estériles (anexo 1, 7.4) se hace con una evaluación visual y otra microbiológica, al menos una vez al año, tomando muestras con placas de contacto en los dedos de los guantes, los antebrazos, el pecho y la capucha. El límite de acción para la impresión de guantes en grado B es de 5 UFC (unidades formadoras de colonias, *colony-forming units*) por guante, contando los cinco dedos (tabla 6, apartado 9.30), y en grado A, sin crecimiento. Quien no está cualificado no entra en grado B (7.5), y si los resultados de una persona van mal, se le retira la cualificación hasta que se forme y se vuelva a cualificar (7.6).
 
 Para un API no estéril, Q7 no pide placas en los guantes. Lo que sí pide (3.12) es que la formación se haga con regularidad, que cubra las operaciones de cada uno y que quede registrada.
 
@@ -166,7 +166,7 @@ El anexo 1 (7.16) lo dice sin rodeos para estériles: la ropa y los guantes dañ
 1. **Para** la operación de forma segura: cierra la válvula, deja la pala, tapa el saco o el contenedor.
 2. **Piensa primero en ti**. Si el producto o el disolvente han tocado tu piel, aplica lo del EPI y la ficha de datos de seguridad: quitarte el guante sin tocarte, lavarte y avisar.
 3. **Aléjate del producto abierto** y cambia el guante o la prenda en el punto que diga el procedimiento. Con la piel al aire no vuelves a tocar el producto.
-4. **Avisa** a tu responsable. El RD 773/1997 (artículo 10 c) te obliga a informar de inmediato de cualquier daño en el EPI.
+4. **Avisa** a tu responsable. El Real Decreto 773/1997 (artículo 10 c) te obliga a informar de inmediato de cualquier daño en el EPI.
 5. **Anota** qué pasó, a qué hora, qué producto estaba expuesto y si hubo contacto con la mano o con la piel. Si se rompió el procedimiento, Q7 (2.16) pide documentar y explicar la desviación.
 6. **No decides tú** si el producto vale. Si un trozo de guante ha podido caer dentro, o la mano ha tocado la torta, lo evalúa calidad.
 
@@ -298,7 +298,7 @@ Se anota lo que pasó de verdad, aunque parezca poco. Un guante roto que no se a
         "Te quitas la capucha y entras solo con la máscara",
       ],
       answer: 0,
-      explain: "El RD 773/1997 (5.2) pide EPI compatibles entre sí y el anexo 1 (7.11) que proteger al operador no quite protección al producto. Nunca aflojas un EPI: avisas.",
+      explain: "El Real Decreto 773/1997 (5.2) pide EPI compatibles entre sí y el anexo 1 (7.11) que proteger al operador no quite protección al producto. Nunca aflojas un EPI: avisas.",
     },
     {
       kind: "number",

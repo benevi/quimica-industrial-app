@@ -21,7 +21,7 @@ Define: **qué** se muestrea, **cuántos** recipientes, **de dónde** (arriba, m
 ### ¿Cuántos recipientes?
 Para materias primas, una regla muy usada es muestrear **√N + 1** recipientes, donde N es el número de recipientes del lote. Con 16 bidones: √16 + 1 = **5** bidones.
 
-La regla viene de las directrices de muestreo de la OMS, que la llaman **plan n** (*n plan*). Tres cosas que conviene saber:
+La regla viene de las directrices de muestreo de la OMS (Organización Mundial de la Salud), que la llaman **plan n** (*n plan*). Tres cosas que conviene saber:
 - La OMS **redondea de forma normal** (al entero más cercano): 30 bidones dan 6,5 y se muestrean 6; 40 bidones dan 7,3 y se muestrean 7. Muchas empresas prefieren **redondear siempre hacia arriba** por prudencia (7 y 8 en esos ejemplos). Manda lo que diga tu procedimiento.
 - Si llegan **4 recipientes o menos**, se muestrean todos.
 - La OMS pide usarla **con mucha cautela** y solo cuando el material es uniforme y viene de un proveedor reconocido. Para otros casos describe planes más exigentes, en los que se abre y se identifica **cada** recipiente (planes *p* y *r*).
@@ -42,7 +42,7 @@ Llegan 30 bidones de un disolvente. √30 + 1 = 6,5. El procedimiento de esta pl
     batchRecord: `
 - Número de recipientes muestreados y cuáles.
 - Útil de muestreo y envase usados.
-- Etiqueta del LIMS en cada muestra.
+- Etiqueta del LIMS (sistema de gestión de la información del laboratorio, *Laboratory Information Management System*) en cada muestra.
 `,
     terms: [
       { es: "Muestra representativa", en: "Representative sample", def: "Muestra con las mismas características que el conjunto del que procede." },
@@ -108,7 +108,7 @@ Llegan 30 bidones de un disolvente. √30 + 1 = 6,5. El procedimiento de esta pl
 6. Registrar hora, quién y cualquier observación (aspecto, color, grumos).
 
 ### Seguridad
-Productos inflamables: puesta a tierra y útiles antichispas. Productos tóxicos o potentes: contención y EPI específicos. Reactores a presión o calientes: seguir el procedimiento de toma de muestras, nunca abrir sin comprobar.
+Productos inflamables: puesta a tierra y útiles antichispas. Productos tóxicos o potentes: contención y EPI (equipos de protección individual) específicos. Reactores a presión o calientes: seguir el procedimiento de toma de muestras, nunca abrir sin comprobar.
 `,
     plant: `
 IPC del reactor a 60 °C. Conectas el vial a la válvula tomamuestras, purgas los primeros mililitros a un recipiente de residuos, tomas la muestra, cierras y la etiquetas. Anotas la hora exacta de la toma: el laboratorio la necesita para interpretar el resultado.
@@ -178,10 +178,10 @@ IPC del reactor a 60 °C. Conectas el vial a la válvula tomamuestras, purgas lo
 - Tiempo máximo entre toma y análisis, si está definido.
 
 ### Cadena de custodia (*chain of custody*)
-Registro de **cada persona** que tiene la muestra y **cuándo**: quien la toma, quien la transporta, quien la recibe en el laboratorio. Con el LIMS se hace escaneando la etiqueta en cada paso.
+Registro de **cada persona** que tiene la muestra y **cuándo**: quien la toma, quien la transporta, quien la recibe en el laboratorio. Con el LIMS (sistema de gestión de la información del laboratorio, *Laboratory Information Management System*) se hace escaneando la etiqueta en cada paso.
 
 ### Muestras de retención (*retention samples*)
-De cada lote de API se guarda una muestra en el envase equivalente al de venta. Según ICH Q7 (11.7):
+De cada lote de API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) se guarda una muestra en el envase equivalente al de venta. Según ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*; 11.7):
 - API con **fecha de caducidad**: **1 año después de la caducidad** o **3 años después de distribuir el lote**, lo que sea **más largo**.
 - API con **fecha de re-análisis**: **3 años después de que el lote se haya distribuido por completo**.
 `,
@@ -239,7 +239,7 @@ Casi ningún instrumento analiza la muestra "tal cual". Antes hay que **preparar
 3. **Pesar** con exactitud (balanza analítica).
 4. **Disolver** en el disolvente del método (el *diluyente*).
 5. **Diluir** hasta la concentración que el instrumento mide bien.
-6. **Filtrar** (filtros de jeringa de 0,45 o 0,2 µm) para quitar partículas que dañarían el HPLC.
+6. **Filtrar** (filtros de jeringa de 0,45 o 0,2 µm) para quitar partículas que dañarían el HPLC (cromatografía de líquidos de alta resolución, *high-performance liquid chromatography*).
 7. Otras: secar, moler, extraer, digerir con ácido (para metales), derivatizar.
 
 ### Factor de dilución

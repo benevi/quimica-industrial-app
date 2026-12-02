@@ -45,7 +45,7 @@ La regla de fondo está en el apartado 2.17: ningún material se libera ni se us
 
 Los nombres, los colores y las pantallas los fija cada empresa. Lo que no cambia es quién mueve el estado de un API: la **unidad de calidad**. Liberar o rechazar todos los API es la primera de sus responsabilidades no delegables (2.22, punto 1). Para materias primas e intermedios de uso interno, el Q&A 2.3 admite que el sistema que diseña calidad permita liberar a otros departamentos, siempre bajo su supervisión; para un API, nunca.
 
-Un detalle: la parte II de las GMP europeas (EudraLex, volumen 4) recoge el texto de ICH Q7, pero añade un apartado de gestión de riesgos en el capítulo 2. Por eso la lista que en ICH Q7 es el 2.22, allí es el 2.32.
+Un detalle: la parte II de las GMP (buenas prácticas de fabricación, *Good Manufacturing Practice*) europeas (EudraLex, volumen 4) recoge el texto de ICH Q7, pero añade un apartado de gestión de riesgos en el capítulo 2. Por eso la lista que en ICH Q7 es el 2.22, allí es el 2.32.
 
 ### Muestreo: qué pide la norma y qué haces tú
 El apartado 11.20 pide analizar cada lote de intermedio y de API para comprobar que cumple la especificación. Para eso hace falta una muestra.
@@ -55,7 +55,7 @@ El apartado 11.20 pide analizar cada lote de intermedio y de API para comprobar 
 ### Análisis: qué mira el laboratorio
 La especificación del API tiene que incluir el control de impurezas: orgánicas, inorgánicas y disolventes residuales (11.13). Además, la planta debe tener un **perfil de impurezas** (*impurity profile*) del API: qué impurezas aparecen en un lote típico y en qué rango (11.21). Ese perfil se compara cada cierto tiempo con el registrado o con el histórico, para detectar cambios por nuevas materias primas, parámetros de equipo o cambios de proceso (11.22). Si tu secado fue distinto, puede verse aquí.
 
-Si un resultado sale fuera de especificación, se investiga y se documenta según procedimiento (11.15). Lo viste en «Resultados OOS y OOT: cómo se investigan». Mientras dura esa investigación, el lote sigue en cuarentena.
+Si un resultado sale fuera de especificación, se investiga y se documenta según procedimiento (11.15). Lo viste en «Resultados OOS y OOT: cómo se investigan» (OOT: resultado fuera de tendencia, *out of trend*). Mientras dura esa investigación, el lote sigue en cuarentena.
 
 ### Revisar los registros del laboratorio
 Antes de liberar no basta con ver el número final. El apartado 6.60 pide que los registros de laboratorio tengan los datos completos de cada ensayo:
@@ -161,7 +161,7 @@ Del lote se guarda una **muestra de reserva** (*reserve sample*) para poder eval
 - **Q&A 11.4.** La idea es guardarla todo el tiempo que el API puede estar en el mercado. Si la fecha de reanálisis es de 5 años y el lote se distribuye enseguida, no se pensó que la reserva se destruyera antes de llegar a esa fecha.
 - **Q&A 11.5.** Puede guardarse en un envase más protector que el comercial porque no representa cómo envejece el producto en el mercado: representa cómo era el lote original, por ejemplo para compararlo con una posible falsificación.
 
-### La persona cualificada: en la UE, el medicamento
+### La persona cualificada: en la UE (Unión Europea), el medicamento
 Oirás hablar de la **persona cualificada** (*qualified person*, QP). Conviene situarla bien.
 
 - El anexo 16 de las GMP europeas trata de la certificación por una QP y la liberación de **medicamentos** con autorización de comercialización (apartado de alcance). Cada lote de **producto terminado** debe ser certificado por una QP en la UE antes de venderse o exportarse (1.1).

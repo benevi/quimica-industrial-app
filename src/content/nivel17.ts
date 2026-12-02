@@ -106,7 +106,7 @@ Cada material tiene sus condiciones (en la etiqueta y la especificación):
 - **Congelado**.
 - Protegido de la **luz** o de la **humedad**.
 
-Los almacenes GMP tienen **registro continuo de temperatura** (y humedad cuando importa), con alarmas. Se hace un **mapeo térmico** (*temperature mapping*) para saber dónde están los puntos más fríos y calientes.
+Los almacenes GMP (que cumplen las normas de correcta fabricación, *Good Manufacturing Practice*) tienen **registro continuo de temperatura** (y humedad cuando importa), con alarmas. Se hace un **mapeo térmico** (*temperature mapping*) para saber dónde están los puntos más fríos y calientes.
 
 ### Orden de salida
 - **FEFO** (*First Expired, First Out*): sale primero lo que caduca antes. Es la regla preferida.
@@ -114,7 +114,7 @@ Los almacenes GMP tienen **registro continuo de temperatura** (y humedad cuando 
 
 ### Fechas
 - **Fecha de caducidad** (*expiry date*): después de esta fecha **no se usa**.
-- **Fecha de reanálisis** (*retest date*): habitual en API y materias primas. Llegada esa fecha, el material se **vuelve a analizar** y, si cumple, se puede usar (ICH Q7 11.6). Un API con fecha de reanálisis de 24 meses fabricado en marzo de 2026 debe reanalizarse antes de usarse a partir de marzo de 2028.
+- **Fecha de reanálisis** (*retest date*): habitual en principios activos farmacéuticos (API, *Active Pharmaceutical Ingredients*) y materias primas. Llegada esa fecha, el material se **vuelve a analizar** y, si cumple, se puede usar (ICH Q7, la guía del Consejo Internacional de Armonización, apartado 11.6). Un API con fecha de reanálisis de 24 meses fabricado en marzo de 2026 debe reanalizarse antes de usarse a partir de marzo de 2028.
 
 ### Separación de químicos peligrosos
 La normativa de almacenamiento de productos químicos (**RD 656/2017** y sus instrucciones técnicas, APQ) pide separar incompatibles:
@@ -180,13 +180,13 @@ Hay dos lotes aprobados del mismo disolvente: el A caduca en junio y el B en sep
     minutes: 15,
     summary: "El último paso en planta: meter el producto en sus envases sin errores ni contaminación.",
     body: `
-### Cómo se envasa un API
+### Cómo se envasa un principio activo (API)
 Normalmente en **doble bolsa de polietileno** (*double polyethylene liner*), cerrada con bridas, dentro de un **bidón** de cartón (*fibre drum*) o de plástico (polietileno de alta densidad, HDPE). A veces con **desecante** o **atmósfera de nitrógeno**. Se cierra con un **precinto de seguridad** (*tamper-evident seal*) numerado.
 
 El material de envase en contacto con el producto debe estar **especificado y aprobado**: si se cambia la bolsa por otra "parecida", es un cambio que se evalúa.
 
 ### Despeje de línea (*line clearance*)
-Antes de empezar, se comprueba que en la sala y los equipos **no queda nada** del lote o producto anterior: producto, etiquetas, envases, documentos. Lo hace el operador y lo verifica otra persona. Es la principal defensa contra **mezclas** y **etiquetas equivocadas** (ICH Q7, sección 9).
+Antes de empezar, se comprueba que en la sala y los equipos **no queda nada** del lote o producto anterior: producto, etiquetas, envases, documentos. Lo hace el operador y lo verifica otra persona. Es la principal defensa contra **mezclas** y **etiquetas equivocadas** (ICH Q7, guía del Consejo Internacional de Armonización, sección 9).
 
 ### Etiquetas
 Las etiquetas del API llevan como mínimo: **nombre** del producto, **número de lote**, y la información necesaria de almacenamiento, fecha de reanálisis o caducidad y peso. Se imprimen o se emiten de forma controlada:
@@ -259,7 +259,7 @@ Se emiten 20 etiquetas para un lote que se envasará en 18 bidones. Se usan 18, 
     body: `
 ### Trazabilidad (*traceability*)
 Tiene dos direcciones:
-- **Hacia atrás**: de un lote de API a todos los lotes de materias primas, equipos, personas y registros que intervinieron.
+- **Hacia atrás**: de un lote de principio activo (API) a todos los lotes de materias primas, equipos, personas y registros que intervinieron.
 - **Hacia delante**: de un lote a todos los clientes que lo recibieron.
 Se consigue con los números de lote, el sistema de gestión de la empresa (ERP) y registros completos. Sin trazabilidad, una retirada es imposible.
 
@@ -273,7 +273,7 @@ Los API se distribuyen siguiendo las **Buenas Prácticas de Distribución** para
 Un lote de API solo se envía cuando **Calidad lo ha liberado** tras revisar el registro del lote completo (incluidas las desviaciones) y los resultados analíticos.
 
 ### Devoluciones (*returns*)
-Un API devuelto se pone en **cuarentena**. Solo puede volver al stock si Calidad evalúa que sus condiciones de almacenamiento y transporte no han afectado a su calidad (ICH Q7, sección 14).
+Un API devuelto se pone en **cuarentena**. Solo puede volver al stock si Calidad evalúa que sus condiciones de almacenamiento y transporte no han afectado a su calidad (ICH Q7, guía del Consejo Internacional de Armonización, sección 14).
 
 ### Reclamaciones y retiradas
 - **Reclamación** (*complaint*): un cliente comunica un problema. Se registra, se investiga y se responde.

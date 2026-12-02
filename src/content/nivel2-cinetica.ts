@@ -64,7 +64,7 @@ Que el valle de llegada esté más bajo significa que la reacción desprende cal
 
 Lo mismo pasa con **dos líquidos que no se mezclan**, por ejemplo una fase acuosa con sosa y una fase de tolueno. Las moléculas de una fase solo se encuentran con las de la otra en la **interfase** (*interface*), la frontera entre las dos. Si no se agita, hay una sola frontera plana y la reacción es lentísima. Si se agita fuerte, una fase se rompe en gotitas dentro de la otra y la frontera se multiplica, como con los cubitos.
 
-**Agitación.** Por eso la agitación no es un detalle. Según la NTP 528 del INSST, los rompecorrientes aumentan la turbulencia, y esta afecta tanto a la transferencia de calor como a la velocidad de la reacción. En una reacción entre dos fases, **cambiar la velocidad del agitador cambia la velocidad de reacción**; por eso las rpm están en la hoja y no se tocan.
+**Agitación.** Por eso la agitación no es un detalle. Según la NTP 528 (nota técnica de prevención) del INSST (Instituto Nacional de Seguridad y Salud en el Trabajo), los rompecorrientes aumentan la turbulencia, y esta afecta tanto a la transferencia de calor como a la velocidad de la reacción. En una reacción entre dos fases, **cambiar la velocidad del agitador cambia la velocidad de reacción**; por eso las rpm están en la hoja y no se tocan.
 
 **Catalizador.** Abre un camino distinto con una colina más baja. Lo verás a fondo más abajo.
 
@@ -120,7 +120,7 @@ Ahora puedes leer tres tipos de instrucciones con otros ojos:
 
 **«Mantener a 60 ± 2 °C un mínimo de 3 h».** La reacción necesita ese tiempo para llegar a su conversión a esa temperatura: tiempo y temperatura van juntos.
 
-**«IPC a las 3 h: material de partida ≤ 1,0 %».** El **control en proceso** (*in-process control, IPC*) comprueba que la reacción ha llegado antes de seguir. La guía ICH Q7 (apartados 8.30 a 8.33) pide procedimientos escritos para vigilar el avance de las etapas, con controles y criterios de aceptación definidos a partir del desarrollo o de datos históricos, y que todos los resultados queden documentados en la hoja del lote. Además, el apartado 8.20 dice que cuando hay límites de tiempo en la instrucción maestra hay que cumplirlos, pero que pueden no ser apropiados cuando se trabaja hasta un valor objetivo, por ejemplo una hidrogenación, porque el final de la reacción lo decide el muestreo en proceso.
+**«IPC a las 3 h: material de partida ≤ 1,0 %».** El **control en proceso** (*in-process control, IPC*) comprueba que la reacción ha llegado antes de seguir. La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*; apartados 8.30 a 8.33) pide procedimientos escritos para vigilar el avance de las etapas, con controles y criterios de aceptación definidos a partir del desarrollo o de datos históricos, y que todos los resultados queden documentados en la hoja del lote. Además, el apartado 8.20 dice que cuando hay límites de tiempo en la instrucción maestra hay que cumplirlos, pero que pueden no ser apropiados cuando se trabaja hasta un valor objetivo, por ejemplo una hidrogenación, porque el final de la reacción lo decide el muestreo en proceso.
 
 **«La conversión no ha llegado».** Significa que queda más reactivo del permitido. Puede deberse a una temperatura algo más baja, un reactivo distinto, poca agitación o un catalizador menos activo. Seguir así arrastraría reactivo sin gastar a la etapa siguiente.
 
@@ -155,7 +155,7 @@ En el **paladio sobre carbón**, el metal está repartido en granitos finísimos
 
 El **envenenamiento del catalizador** (*catalyst poisoning*): algunas sustancias se pegan a la superficie activa y la tapan; un ejemplo clásico de libro de texto son los compuestos de azufre sobre los metales. El síntoma en planta es una reacción que va más lenta de lo normal o que no arranca. Por eso importan la limpieza del equipo y la calidad de cada materia prima.
 
-**Seguridad:** algunos catalizadores metálicos, como el Pd/C usado con hidrógeno, son **pirofóricos** (*pyrophoric*): pueden inflamarse solos al contacto con el aire, sobre todo secos y con restos de disolvente. Lo verás en «Oxidación y reducción»: se manejan siempre como indique la hoja de cada etapa. Y la NTP 527 recuerda que cambiar un catalizador puede aumentar mucho la velocidad de reacción, y que trazas de hierro disueltas de un acero distinto pueden provocar una descomposición violenta: un catalizador que nadie había invitado.
+**Seguridad:** algunos catalizadores metálicos, como el Pd/C usado con hidrógeno, son **pirofóricos** (*pyrophoric*): pueden inflamarse solos al contacto con el aire, sobre todo secos y con restos de disolvente, y más aún después de la reacción, cargados de hidrógeno. Lo verás en «Oxidación y reducción»: se manejan siempre como indique la hoja de cada etapa. Y la NTP 527 recuerda que cambiar un catalizador puede aumentar mucho la velocidad de reacción, y que trazas de hierro disueltas de un acero distinto pueden provocar una descomposición violenta: un catalizador que nadie había invitado.
 
 Las **enzimas** (*enzymes*) son catalizadores biológicos; se usan en algunas síntesis, pero no se tratan en este temario.
 
@@ -287,7 +287,7 @@ Con el reactivo sustituido y la autorización registrada, reanudas: esta vez la 
         "El catalizador se disuelve en la masa y se elimina en el secado del producto final",
       ],
       answer: 0,
-      explain: "Un catalizador no se consume ni cambia el equilibrio. El Pd/C es heterogéneo y se retira por filtración; puede inflamarse solo al aire, así que se maneja como indique la hoja.",
+      explain: "Un catalizador no se consume ni cambia el equilibrio. El Pd/C es heterogéneo y se retira por filtración; seco, y sobre todo usado y cargado de hidrógeno, puede inflamarse solo al aire, así que se maneja como indique la hoja.",
     },
     {
       kind: "choice",

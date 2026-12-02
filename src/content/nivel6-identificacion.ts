@@ -10,7 +10,7 @@ export const identificacionQuimicaAFondo: Lesson = {
   summary:
     "Cómo una reacción que se ve (un precipitado, un color, un gas, una llama) dice qué hay en una muestra; el ensayo en blanco y el límite de detección; los iones que reconoce el laboratorio, con el cloruro del agua de lavado de una torta como ejemplo de planta; el análisis elemental de carbono, hidrógeno, nitrógeno y halógenos con sus cuentas; los derivados y su punto de fusión; y por qué hoy la identidad de un API se confirma sobre todo por infrarrojo y HPLC.",
   body: `
-En «Espectroscopia a fondo: lo que la luz cuenta de una molécula (UV-Vis e infrarrojo)» viste cómo el laboratorio confirma con un espectro que el saco que llega es lo que dice la etiqueta. Antes de que existieran esos equipos, los químicos identificaban las sustancias con tubos de ensayo, reactivos y los ojos. Esas reacciones siguen vivas en las farmacopeas, en los métodos oficiales del BOE y, a veces, en tu planta. Aquí verás cómo funcionan, cómo se calcula un análisis de elementos y por qué hoy mandan el infrarrojo y la cromatografía.
+En «Espectroscopia a fondo: lo que la luz cuenta de una molécula (UV-Vis e infrarrojo)» viste cómo el laboratorio confirma con un espectro que el saco que llega es lo que dice la etiqueta. Antes de que existieran esos equipos, los químicos identificaban las sustancias con tubos de ensayo, reactivos y los ojos. Esas reacciones siguen vivas en las farmacopeas, en los métodos oficiales del BOE (Boletín Oficial del Estado) y, a veces, en tu planta. Aquí verás cómo funcionan, cómo se calcula un análisis de elementos y por qué hoy mandan el infrarrojo y la cromatografía.
 
 ### Dos preguntas distintas: qué es y cuánto hay
 El laboratorio se hace dos preguntas sobre una muestra:
@@ -144,7 +144,7 @@ Antes de los espectros, para dar nombre a un compuesto se preparaba un **derivad
 
 **Ejercicio resuelto 6** (valores de ejemplo). Tu muestra funde a 113–115 °C; mezclada con acetanilida auténtica, igual; mezclada con otro sólido que también funde hacia 114 °C, a 96–106 °C. Es acetanilida.
 
-### Por qué hoy mandan el infrarrojo y el HPLC
+### Por qué hoy mandan el infrarrojo y el HPLC (cromatografía de líquidos de alta resolución)
 La guía ICH Q6A (Consejo Internacional de Armonización, *International Council for Harmonisation*), que fija qué ensayos lleva la especificación de un principio activo, pide que la identificación sea **específica** (*specific*): que distinga entre compuestos de estructura parecida que puedan estar presentes. Su ejemplo es el infrarrojo, y añade que un tiempo de retención cromatográfico solo no se considera específico, pero sí dos cromatografías de principio distinto o una combinación en un solo ensayo, como la cromatografía de líquidos de alta resolución (HPLC) con detector de diodos o con masas. El detalle está en «Espectroscopia a fondo» y en «HPLC a fondo: el equipo que da la riqueza y las impurezas de tu lote».
 
 | | Reacción clásica | Infrarrojo o HPLC |
@@ -158,7 +158,7 @@ Las reacciones clásicas no han desaparecido:
 
 - **Las sales.** Q6A dice que, si el principio activo es una sal, la identificación debe ser específica para cada uno de sus iones, aunque basta un ensayo específico para la sal en sí. El cloruro de un clorhidrato se puede confirmar con nitrato de plata.
 - **Las farmacopeas.** Q6A pide usar los procedimientos de farmacopea cuando sean adecuados. La Farmacopea Europea, de pago, reúne estas reacciones en un capítulo general de identificación de iones y grupos funcionales (el 2.3.1, según fuentes secundarias). Los ejercicios de formación de la FDA (*Food and Drug Administration*, la agencia del medicamento de Estados Unidos) muestran cómo se combinan hoy: el paracetamol de la Farmacopea de Estados Unidos se identifica con infrarrojo, ultravioleta y cromatografía en capa fina, y además se le mide el intervalo de fusión.
-- **Los enantiómeros.** Q6A pide que la identidad de un principio activo de un solo enantiómero distinga los dos enantiómeros y la mezcla racémica. Ni una reacción de tubo ni el IR normal lo hacen; hace falta un método quiral («Isómeros y quiralidad a fondo: moléculas gemelas que no hacen lo mismo»).
+- **Los enantiómeros.** Q6A pide que la identidad de un principio activo de un solo enantiómero distinga los dos enantiómeros y la mezcla racémica. Ni una reacción de tubo ni el IR (infrarrojo) normal lo hacen; hace falta un método quiral («Isómeros y quiralidad a fondo: moléculas gemelas que no hacen lo mismo»).
 
 ### Lo que te toca a ti
 - **Identidad de lo que entra.** ICH Q7 (7.30) pide al menos un ensayo de identidad de cada lote de material. Para materiales peligrosos o muy tóxicos que no se analizan en planta (7.32), la identidad se apoya en el certificado del proveedor y en el examen visual de envases, etiquetas y números de lote: ese examen muchas veces lo haces tú al recibir o cargar.

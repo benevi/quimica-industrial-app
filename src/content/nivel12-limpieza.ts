@@ -17,14 +17,14 @@ Cuando vacías un reactor, dentro no queda «nada»: queda una película de líq
 
 La guía de validación de la Organización Mundial de la Salud (OMS, *Technical Report Series* n.º 1019, anexo 3, apéndice 3, apartado 1.2) enumera qué puede contaminar un producto:
 
-| Qué queda | Ejemplo en una planta de API | Por qué importa |
+| Qué queda | Ejemplo en una planta de principios activos (API) | Por qué importa |
 |---|---|---|
 | **Restos del producto anterior** | Cristales del lote anterior en el agitador | Pasan al siguiente producto: **contaminación cruzada** (*cross-contamination*) |
 | **Productos de descomposición** (*degradants*) | Restos que se han ido alterando con el calor o con los ácidos y bases de la limpieza | Son sustancias nuevas que el siguiente análisis quizá no busca |
 | **Restos de la limpieza** | Detergente, ácido, base o disolvente de lavado | No forman parte del proceso del siguiente producto |
 | **Microorganismos** | Agua estancada en una válvula | Crecen en el agua que se deja dentro |
 
-ICH Q7 define la contaminación cruzada en su glosario como la contaminación de un material o producto con otro material o producto. Un resto del producto anterior no le aporta nada a quien toma el siguiente medicamento y puede hacerle daño (guía de la Agencia Europea de Medicamentos, EMA, sobre límites basados en la salud, resumen inicial).
+ICH Q7, la guía de buenas prácticas para principios activos del Consejo Internacional de Armonización (ICH, *International Council for Harmonisation*), define la contaminación cruzada en su glosario como la contaminación de un material o producto con otro material o producto. Un resto del producto anterior no le aporta nada a quien toma el siguiente medicamento y puede hacerle daño (guía de la Agencia Europea de Medicamentos, EMA, sobre límites basados en la salud, resumen inicial).
 
 ### Qué dice la norma, apartado por apartado
 ICH Q7 es la guía de buenas prácticas de fabricación (GMP) de los principios activos. La parte II del volumen 4 de EudraLex, la guía GMP europea, recoge en estos apartados el mismo texto con la misma numeración.

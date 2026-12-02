@@ -37,7 +37,7 @@ Del modo más largo al más corto, con el etanol:
 
 **La de esqueleto, con palabras**: una línea quebrada de dos tramos, como una V abierta. El extremo libre de la izquierda es un carbono (CH₃). El pico es otro carbono (CH₂). En el otro extremo está escrito OH. Los carbonos no se escriben y los hidrógenos unidos a carbono tampoco: se sobreentienden.
 
-La molecular sola no identifica la sustancia: el etanol y el dimetiléter tienen los dos C₂H₆O («Isómeros y quiralidad»). Hace falta la estructura o un identificador como el número CAS.
+La molecular sola no identifica la sustancia: el etanol y el dimetiléter tienen los dos C₂H₆O («Isómeros y quiralidad»). Hace falta la estructura o un identificador como el número CAS (número de registro del *Chemical Abstracts Service*).
 
 **El mismo ejercicio con el paracetamol**, un principio activo sencillo:
 

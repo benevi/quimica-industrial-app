@@ -15,7 +15,7 @@ En [MES y hoja de producción electrónica](/leccion/mes-y-ebr) viste la idea ge
 ### Qué es un MES y qué es un EBR
 Un **sistema de ejecución de fabricación** (*manufacturing execution system*, MES) es el programa que guía la fabricación en planta: te dice qué hacer en cada paso, comprueba lo que haces y lo registra. La **hoja de producción electrónica** (*electronic batch record*, EBR) es el registro del lote que el MES va rellenando mientras fabricas. El MES es la aplicación; el EBR, el documento de cada lote.
 
-Las reglas no cambian por estar en pantalla. ICH Q7 admite documentos en papel o electrónicos (6.10), y la guía de la FDA sobre integridad de datos de 2018 (*Data Integrity and Compliance With Drug CGMP*) lo resume así: los sistemas en papel y los electrónicos están sometidos a los mismos requisitos. Lo que cambia es quién vigila cada regla.
+Las reglas no cambian por estar en pantalla. ICH Q7 (la guía del Consejo Internacional de Armonización para principios activos) admite documentos en papel o electrónicos (6.10), y la guía de la FDA (la agencia del medicamento de Estados Unidos) sobre integridad de datos de 2018 (*Data Integrity and Compliance With Drug CGMP*) lo resume así: los sistemas en papel y los electrónicos están sometidos a los mismos requisitos. Lo que cambia es quién vigila cada regla.
 
 | Tema | Hoja en papel | Hoja electrónica |
 |---|---|---|
@@ -27,7 +27,7 @@ Las reglas no cambian por estar en pantalla. ICH Q7 admite documentos en papel o
 | Corrección | Una raya, valor nuevo, fecha y firma | El registro de auditoría (*audit trail*) guarda el valor anterior, quién, cuándo y por qué |
 | Revisión | Calidad lee todas las casillas | Calidad se centra en las excepciones que marca el sistema |
 
-El anexo 11 de las GMP europeas lo pone como condición en su principio: si un sistema informatizado sustituye a una operación manual, no debe empeorar la calidad del producto, el control del proceso ni la garantía de calidad.
+El anexo 11 de las GMP europeas (normas de correcta fabricación) lo pone como condición en su principio: si un sistema informatizado sustituye a una operación manual, no debe empeorar la calidad del producto, el control del proceso ni la garantía de calidad.
 
 ### La receta maestra convertida en pantallas
 Piensa en un formulario web por pasos (*wizard*): no te deja pasar a la pantalla 3 sin rellenar la 2 y marca en rojo un código postal imposible. Un EBR es eso, aplicado a la instrucción maestra de producción.
@@ -128,7 +128,7 @@ En un EBR no se tacha: se usa la función de corrección, que guarda el valor an
 
 | Error | Qué pasa | Cómo se corrige sin perder trazabilidad |
 |---|---|---|
-| Teclear 18,4 en lugar de 184,0 en un dato manual | Si hay límite que bloquea, el sistema no lo acepta; si solo avisa, queda marcado | Antes de firmar, se corrige en la casilla. Si ya está firmado, corrección con motivo y nueva verificación según SOP |
+| Teclear 18,4 en lugar de 184,0 en un dato manual | Si hay límite que bloquea, el sistema no lo acepta; si solo avisa, queda marcado | Antes de firmar, se corrige en la casilla. Si ya está firmado, corrección con motivo y nueva verificación según SOP (procedimiento normalizado de trabajo) |
 | Confirmar un paso antes de hacerlo | El registro dice que algo ocurrió cuando no había ocurrido | Avisar en el momento; se anula o corrige con motivo según SOP y se valora si es una desviación |
 | Escanear el bidón equivocado y que el sistema lo rechace | No es un error del registro: el control funcionó | Apartar el bidón, escanear el correcto; el intento rechazado queda en el registro |
 | Firmar con la sesión de otra persona | El registro atribuye a otro lo que hiciste tú | Avisar de inmediato; no «arreglarlo» tú. Se investiga según SOP |
@@ -152,7 +152,7 @@ Dos días después, Nuria, de calidad, revisa el lote. El informe de excepciones
   batchRecord: `
 En un EBR no rellenas casillas con bolígrafo, pero cada paso deja un registro con estos elementos. Es lo que verías al abrir el paso en el historial o en la impresión del lote:
 
-- **Cabecera del lote**: producto, número de lote, número de orden del ERP, instrucción maestra y su versión, equipo principal con su código.
+- **Cabecera del lote**: producto, número de lote, número de orden del ERP (sistema de gestión de la empresa), instrucción maestra y su versión, equipo principal con su código.
 - **Identidad de quien hace el paso**: nombre impreso, usuario, fecha y hora de la firma y su significado («realizado»).
 - **Equipo**: código escaneado (p. ej. R-402) y su estado en ese momento («limpio», con la fecha de limpieza).
 - **Pesada**: balanza usada (p. ej. BP-41), tara, bruto y neto que envió la balanza, objetivo y banda (p. ej. 180,0 kg, de 179,1 a 180,9 kg) y si el dato llegó por la interfaz o se tecleó.

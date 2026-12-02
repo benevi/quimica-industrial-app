@@ -12,7 +12,7 @@ export const gasesDePlantaAFondo: Lesson = {
   body: `
 En la lección anterior viste los gases de servicio en una página. En la de inertización calculaste los ciclos. Aquí vas a ver de dónde sale cada gas, cómo llega hasta tu reactor y qué vigilas tú cuando lo usas.
 
-### Los gases de una planta de API
+### Los gases de una planta de principios activos (API)
 
 | Gas | Para qué se usa | Su riesgo principal |
 |---|---|---|
@@ -73,7 +73,7 @@ Del tanque o del generador sale una tubería principal a una presión de red, po
 - **Una válvula antirretorno** (*check valve*), que solo deja pasar en un sentido. Si el reactor está a más presión que la red, sin ella el vapor o el producto subirían por la tubería de nitrógeno y saldrían en otro equipo. El anexo 1 de las normas europeas pide, en su apartado 6.20, mecanismos que impidan el retroceso cuando puede afectar al producto.
 - **Un filtro en el punto de uso** cuando el gas toca el producto.
 
-Las tuberías van identificadas. La guía ICH Q7, apartado 4.23, pide que la tubería fija esté identificada de forma apropiada. Los colores no los damos: cada planta tiene su código, y la norma española sobre ello es de pago.
+Las tuberías van identificadas. La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), apartado 4.23, pide que la tubería fija esté identificada de forma apropiada. Los colores no los damos: cada planta tiene su código, y la norma española sobre ello es de pago.
 
 ### Los usos del nitrógeno, uno a uno
 
@@ -123,7 +123,7 @@ Las bombas las viste en la lección de bombas. Aquí interesa la red.
 - 100 mbar abs = 10000 Pa; 10000 / 133,322 = 75 mmHg.
 
 ### Botellas de gas comprimido
-Una botella tiene el cuerpo, la ojiva, la válvula o grifo y una protección de la válvula: la caperuza o la tulipa. La válvula es la parte más débil. Reglas de la instrucción MIE APQ-5 y de la NTP 397:
+Una botella tiene el cuerpo, la ojiva, la válvula o grifo y una protección de la válvula: la caperuza o la tulipa. La válvula es la parte más débil. Reglas de la instrucción MIE APQ-5 (del reglamento de almacenamiento de productos químicos) y de la NTP 397:
 
 - **De pie y sujetas**, por ejemplo con cadena. Válvula cerrada y caperuza puesta, también las vacías.
 - **Llenas y vacías, en grupos separados.**
@@ -155,7 +155,7 @@ El aire tiene un 21 % de oxígeno. La NTP 223 del INSST recoge qué pasa cuando 
 
 **Si suena:** sal hacia aire limpio y avisa. No vuelvas a mirar. Si alguien ha caído dentro, no entres a por él: solo se entra con equipo de respiración autónomo.
 
-### Calidad GMP de los gases
+### Calidad de los gases según las normas de correcta fabricación (GMP)
 ICH Q7, apartado 4.20: los servicios que pueden afectar a la calidad, y cita vapor, gases, aire comprimido y climatización, se cualifican, se vigilan de forma apropiada y se actúa cuando se superan los límites. Y debe haber planos de esos sistemas.
 
 Del anexo 1, además de los apartados 6.18 y 6.20: en procesos asépticos el gas se filtra en el punto de uso con un filtro esterilizante de 0,22 µm como máximo y se comprueba su integridad (6.19).

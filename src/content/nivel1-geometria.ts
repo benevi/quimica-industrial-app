@@ -148,7 +148,7 @@ En una sal no hay moléculas con forma propia: hay una red de iones. Su fortalez
 
 No se mide directamente: se calcula con un rodeo. Como la energía no se crea ni se pierde, ir del sodio y el cloro a la sal por un camino o por otro da lo mismo, igual que subir al tercer piso por la escalera o en ascensor. Es el **ciclo de Born-Haber** (*Born-Haber cycle*).
 
-**Ejercicio resuelto 5. Energía reticular del cloruro de sodio.** Datos del NIST Chemistry WebBook, redondeados a una décima de kJ/mol (las energías en electronvoltios se pasan con 1 eV = 96,485 kJ/mol):
+**Ejercicio resuelto 5. Energía reticular del cloruro de sodio.** Datos del NIST (instituto nacional de metrología de Estados Unidos, *National Institute of Standards and Technology*) Chemistry WebBook, redondeados a una décima de kJ/mol (las energías en electronvoltios se pasan con 1 eV = 96,485 kJ/mol):
 
 | Paso | Qué pasa | kJ/mol |
 |---|---|---|

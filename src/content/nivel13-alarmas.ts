@@ -12,7 +12,7 @@ export const alarmasYSeguridadAFondo: Lesson = {
   body: `
 En la lección «Alarmas, enclavamientos y sistemas de seguridad» viste el mapa general. Aquí lo recorremos despacio. La idea central: la planta se protege por **capas**, y tú eres una de ellas.
 
-Todos los códigos y valores de esta lección son **valores de ejemplo**, inventados para el reactor ficticio R-401 que ya conoces de la lección sobre los planos P&ID.
+Todos los códigos y valores de esta lección son **valores de ejemplo**, inventados para el reactor ficticio R-401 que ya conoces de la lección sobre los planos P&ID (diagramas de tuberías e instrumentación).
 
 ### Qué es una alarma y qué no
 Una **alarma** (*alarm*) es una señal sonora y visual de que algo se ha salido de lo normal **y exige una acción tuya en un tiempo limitado**. Si no hay nada que hacer, no es una alarma.
@@ -25,7 +25,7 @@ Tener demasiadas alarmas es peligroso. Hay tres males típicos:
 - **Alarmas molestas** (*nuisance alarms*): saltan sin que haya nada que hacer, o entran y salen sin parar. Enseñan a no mirar.
 - **Alarmas permanentes** (*stale alarms*): llevan días activas y se vuelven parte del paisaje.
 
-El final de ese camino está documentado. La NTP 238 del INSST cita, entre los errores humanos y de organización, la «desconexión de sistemas de seguridad a causa de frecuentes falsas alarmas». Y la NTP 529, al analizar el accidente de Bhopal, recoge entre las deficiencias que la alarma de temperatura del depósito estaba desconectada.
+El final de ese camino está documentado. La NTP 238 del INSST (Instituto Nacional de Seguridad y Salud en el Trabajo) cita, entre los errores humanos y de organización, la «desconexión de sistemas de seguridad a causa de frecuentes falsas alarmas». Y la NTP 529, al analizar el accidente de Bhopal, recoge entre las deficiencias que la alarma de temperatura del depósito estaba desconectada.
 
 Por eso una alarma que salta sin motivo ni se aguanta ni se apaga: se comunica para que la corrijan.
 
@@ -78,7 +78,7 @@ Cuatro botones que no hacen lo mismo:
 - **Inhibir temporalmente** (*shelve*): sacar una alarma de la lista un tiempo, con motivo y temporizador.
 - **Fuera de servicio** (*out of service*): alarma anulada por mantenimiento, con el instrumento en reparación.
 
-Las dos últimas quitan una capa de protección. Por eso exigen autorización, motivo escrito, plazo y registro, y se repasan en cada relevo. El anexo 1 de las normas GMP europeas dice de la señal de aviso de presión diferencial de una sala que no debe anularse sin una evaluación.
+Las dos últimas quitan una capa de protección. Por eso exigen autorización, motivo escrito, plazo y registro, y se repasan en cada relevo. El anexo 1 de las normas GMP (de correcta fabricación, *Good Manufacturing Practice*) europeas dice de la señal de aviso de presión diferencial de una sala que no debe anularse sin una evaluación.
 
 **Banda muerta y retardo.** Si la medida oscila justo en el límite, la alarma entra y sale sin parar. Es el **traqueteo** (*chattering*). Tiene dos remedios:
 
@@ -131,7 +131,7 @@ Cada fila tiene su razón. Sin agitación, o con la masa fría, el reactivo se a
 
 La NTP 529 cuenta un caso. En un reactor de óxido de etileno, el indicador de flujo y su alarma habían sido desconectados. Un día el operario olvidó abrir una válvula manual y nada lo detectó. El reactor explotó, con dos heridos graves. La nota señala la negligencia de tener esa alarma fuera de servicio.
 
-Lo habitual, y lo que concretará tu SOP:
+Lo habitual, y lo que concretará tu SOP (procedimiento normalizado de trabajo, *Standard Operating Procedure*):
 
 - Lo autoriza por escrito quien diga el procedimiento, nunca el operador solo.
 - Lleva una **medida compensatoria** (*compensating measure*): por ejemplo, una persona vigilando esa variable en un instrumento local.
@@ -211,7 +211,7 @@ Al volver el servicio no se rearranca a ciegas: según la NTP 527, una masa sin 
 ### Alarmas en un entorno GMP
 Algunas alarmas protegen el producto: la temperatura de una reacción, la de una cámara, la presión diferencial de una sala.
 
-- La guía **ICH Q7** no usa la palabra alarma, pero pide que el registro del lote incluya los resultados reales de los parámetros críticos y toda desviación observada (6.52), que toda desviación se documente y se explique, y la crítica se investigue (8.15), y que los incidentes de los sistemas informatizados que puedan afectar a la calidad se registren e investiguen (5.46).
+- La guía **ICH Q7** (del Consejo Internacional de Armonización, *International Council for Harmonisation*) no usa la palabra alarma, pero pide que el registro del lote incluya los resultados reales de los parámetros críticos y toda desviación observada (6.52), que toda desviación se documente y se explique, y la crítica se investigue (8.15), y que los incidentes de los sistemas informatizados que puedan afectar a la calidad se registren e investiguen (5.46).
 - El **anexo 11** pide que todos los incidentes se comuniquen y se evalúen (punto 13).
 - El **anexo 1**, para estériles, muestra el criterio: las alarmas se reconocen y se evalúan por tendencias, y las críticas se revisan de inmediato (5.2).
 

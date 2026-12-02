@@ -10,7 +10,7 @@ export const pidAFondo: Lesson = {
   summary:
     "Los tres planos de una planta, el código de letras completo con quince etiquetas descifradas, el número de lazo, la posición de fallo de cada válvula razonada, un reactor ficticio recorrido etiqueta a etiqueta y cómo usar el plano para alinear válvulas y aislar un equipo.",
   body: `
-En la lección anterior aprendiste qué es un P&ID y a descifrar etiquetas sencillas. Aquí vas a usarlo como un operador: para seguir una tubería de punta a punta, entender qué instrumento manda sobre qué válvula y preparar una maniobra sin sorpresas.
+En la lección anterior aprendiste qué es un P&ID (diagrama de tuberías e instrumentación, *Piping and Instrumentation Diagram*) y a descifrar etiquetas sencillas. Aquí vas a usarlo como un operador: para seguir una tubería de punta a punta, entender qué instrumento manda sobre qué válvula y preparar una maniobra sin sorpresas.
 
 Un aviso. El código de letras viene de una norma de pago (ISA-5.1). Aquí va lo que reproducen de ella guías gratuitas, entre ellas el libro de texto abierto de Tony Kuphaldt, y solo las letras de uso general. Los dibujos cambian de una empresa a otra: cada juego de planos trae su **leyenda** (*legend sheet*), y la de tu planta manda sobre lo que leas aquí.
 
@@ -201,7 +201,7 @@ Una lista que solo nombra las válvulas que se abren está a medias. Las cerrada
 ### El P&ID es un documento controlado
 Un plano que no coincide con la planta es peor que no tener plano, porque te fías de él. Por eso el P&ID tiene número, revisión y fecha, y la copia válida es la vigente. Se llama **as built** al plano que refleja lo que se construyó de verdad, no lo que se proyectó.
 
-La guía ICH Q7 lo pide en su apartado 5.16: debe mantenerse un juego de planos actualizados de los equipos y de las instalaciones críticas, y pone como ejemplo la instrumentación y los servicios. El apartado 4.20 pide que haya planos de los sistemas de servicios. Y al cualificar un equipo se verifica que tuberías e instrumentos están instalados conforme a los planos.
+La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*) lo pide en su apartado 5.16: debe mantenerse un juego de planos actualizados de los equipos y de las instalaciones críticas, y pone como ejemplo la instrumentación y los servicios. El apartado 4.20 pide que haya planos de los sistemas de servicios. Y al cualificar un equipo se verifica que tuberías e instrumentos están instalados conforme a los planos.
 
 De ahí que cualquier cambio físico (una válvula nueva, una línea anulada, un instrumento cambiado de sitio) pase por control de cambios. Q7 exige un sistema formal para evaluar los cambios en instalaciones y equipos (13.10 y 13.11) y que, al implantarlos, se revisen todos los documentos afectados (13.14). El P&ID es uno de ellos. Lo tienes desarrollado en la lección «Control de cambios y gestión de riesgos a fondo» del nivel 16.
 

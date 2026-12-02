@@ -20,9 +20,9 @@ En una planta pasa lo mismo:
 - **Datos maestros** (*master data*): la tabla de productos. Se definen y aprueban una vez y se usan en cada lote. Por ejemplo, el código de un disolvente y su unidad.
 - **Datos de transacción** (*transactional data*): la tabla de pedidos. Nacen con cada operación: la orden, la pesada, el consumo, el resultado.
 
-Tú casi nunca verás un dato maestro «desnudo». Lo verás ya metido en la orden, en la pantalla del MES o en una etiqueta.
+Tú casi nunca verás un dato maestro «desnudo». Lo verás ya metido en la orden, en la pantalla del MES (sistema de ejecución de fabricación) o en una etiqueta.
 
-### Los datos maestros de una planta de API
+### Los datos maestros de una planta de principios activos (API)
 Con ejemplos ficticios:
 
 | Dato maestro | Qué es | Ejemplo ficticio |
@@ -38,7 +38,7 @@ Con ejemplos ficticios:
 | **Periodo de reanálisis** | Tiempo que sigue apto un material antes de volver a analizarlo | 24 meses (valor de ejemplo) |
 
 ### Material, código y unidad
-Cada material tiene **un código y solo uno**, como la clave primaria de una tabla. El nombre puede variar («tolueno», «toluene»); el código no. ICH Q7 (6.41) pide que la instrucción maestra liste las materias primas «designadas por nombres o códigos» lo bastante específicos para identificar cualquier característica especial de calidad. Si el tolueno técnico y el farmacéutico compartieran código, el sistema no podría impedir que se cargue el que no toca. Y ICH Q7 (7.20) pide comprobar en la recepción la correspondencia entre el nombre del proveedor y el nombre interno, que también vive en los maestros.
+Cada material tiene **un código y solo uno**, como la clave primaria de una tabla. El nombre puede variar («tolueno», «toluene»); el código no. ICH Q7 (guía del Consejo Internacional de Armonización; 6.41) pide que la instrucción maestra liste las materias primas «designadas por nombres o códigos» lo bastante específicos para identificar cualquier característica especial de calidad. Si el tolueno técnico y el farmacéutico compartieran código, el sistema no podría impedir que se cargue el que no toca. Y ICH Q7 (7.20) pide comprobar en la recepción la correspondencia entre el nombre del proveedor y el nombre interno, que también vive en los maestros.
 
 Cada material tiene una **unidad base** (*base unit of measure*), en la que se guarda el stock, y puede tener **unidades alternativas** con su **factor de conversión** (*conversion factor*): «1 saco = 25 kg», «1 bidón = 200 L». ICH Q7 (6.41) pide la cantidad de cada material «incluida la unidad de medida». Para pasar de litros a kilos hace falta la **densidad**, que también es un dato maestro (lo tienes en [Densidad a fondo: pasar de litros a kilos sin equivocarse](/leccion/densidad-a-fondo)).
 
@@ -53,7 +53,7 @@ La **receta maestra** es lo que ICH Q7 (6.41) llama instrucciones maestras de pr
 
 ### Equipos, especificaciones, proveedores, estados y reanálisis
 - **Centro de trabajo y equipos.** ICH Q7 (6.41) pide indicar el lugar de producción y los equipos principales, y (8.16) que su estado se indique en el equipo o por documentación o sistemas informáticos. Por eso, al escanear el R-205, el MES puede bloquear el paso si figura «sucio».
-- **Especificaciones.** ICH Q7 (6.17) las pide para materias primas, intermedios cuando haga falta, APIs y materiales de envasado. En el LIMS cada una es un maestro con ensayos, métodos y límites: un límite mal escrito aprueba lotes malos o rechaza lotes buenos (más en [Especificaciones a fondo: qué tiene que cumplir un lote](/leccion/especificaciones-a-fondo)).
+- **Especificaciones.** ICH Q7 (6.17) las pide para materias primas, intermedios cuando haga falta, APIs y materiales de envasado. En el LIMS (sistema de gestión del laboratorio) cada una es un maestro con ensayos, métodos y límites: un límite mal escrito aprueba lotes malos o rechaza lotes buenos (más en [Especificaciones a fondo: qué tiene que cumplir un lote](/leccion/especificaciones-a-fondo)).
 - **Proveedores aprobados.** ICH Q7 (7.12) pide comprar contra una especificación acordada a proveedores aprobados por la unidad de calidad, y (7.14) tratar por control de cambios el cambio de proveedor de una materia prima crítica.
 - **Estados de lote.** ICH Q7 (7.24) pide un sistema que identifique el estado de cada lote. Su glosario define la cuarentena como el estado de un material aislado físicamente o por otro medio eficaz hasta decidir si se aprueba o se rechaza. Los estados de SAP están en [SAP en la planta: órdenes, movimientos y decisión de empleo](/leccion/sap-en-planta).
 - **Fecha de reanálisis** (*retest date*). El glosario de ICH Q7 la define como la fecha en que un material debe volver a examinarse para asegurar que sigue siendo apto. El maestro guarda el **periodo** y el sistema calcula la **fecha**: lote fabricado el 10 de febrero de 2026 con periodo de 24 meses (valores de ejemplo), reanálisis el 10 de febrero de 2028.
@@ -63,7 +63,7 @@ Cada maestro tiene un **dueño del dato** (*data owner*): el departamento que re
 
 - ICH Q7 (2.22): entre las responsabilidades de la unidad de calidad que no se delegan están aprobar todas las especificaciones e instrucciones maestras de producción (punto 5) y los cambios que puedan afectar a la calidad (punto 9).
 - ICH Q7 (6.40): la instrucción maestra la prepara, fecha y firma una persona, y la revisa de forma independiente, fecha y firma una persona de la unidad de calidad.
-- ICH Q7 (5.45) y el anexo 11 de las GMP europeas (apartado 6): un dato crítico tecleado a mano lleva una comprobación adicional, de una segunda persona o del sistema validado. Dar de alta una densidad o un factor es teclear un dato crítico.
+- ICH Q7 (5.45) y el anexo 11 de las GMP europeas (normas de correcta fabricación; apartado 6): un dato crítico tecleado a mano lleva una comprobación adicional, de una segunda persona o del sistema validado. Dar de alta una densidad o un factor es teclear un dato crítico.
 - Anexo 11 (apartado 2): cooperación entre el dueño del proceso (*process owner*), el dueño del sistema (*system owner*), las personas cualificadas e informática, con accesos y responsabilidades definidos.
 
 ### Por qué un cambio de maestro pasa por control de cambios
@@ -81,7 +81,7 @@ Casos ficticios, con valores de ejemplo.
 
 **1. Unidad equivocada: kg frente a g.** La lista pide 2,5 kg del catalizador CT-9 por 1000 kg de producto, pero al darla de alta se elige «g». Orden de 800 kg, factor 0,8. Lo correcto: 2,5 × 0,8 = **2,0 kg**. Lo que sale: **2,0 g**, mil veces menos. Salta a la vista: 2 g en un reactor de miles de litros no tienen sentido.
 
-**2. Factor de conversión mal puesto.** El RX-3 llega en sacos de 25 kg, pero el maestro dice «1 saco = 20 kg». La orden pide 150 kg y el sistema calcula 150 / 20 = **7,5 sacos**. Siete sacos y medio reales son 7,5 × 25 = **187,5 kg**: un **25 %** de exceso, y el stock del ERP deja de cuadrar con el almacén. La pista: medio saco de un material que siempre se carga entero.
+**2. Factor de conversión mal puesto.** El RX-3 llega en sacos de 25 kg, pero el maestro dice «1 saco = 20 kg». La orden pide 150 kg y el sistema calcula 150 / 20 = **7,5 sacos**. Siete sacos y medio reales son 7,5 × 25 = **187,5 kg**: un **25 %** de exceso, y el stock del ERP (el sistema de gestión de la empresa) deja de cuadrar con el almacén. La pista: medio saco de un material que siempre se carga entero.
 
 **3. Densidad mal puesta.** La orden pide 600 kg de tolueno y el sistema dosifica por volumen. El tolueno tiene unos 0,87 kg/L, pero en el maestro pone **0,78** (cifras cambiadas de orden). Lo correcto: 600 / 0,87 = 689,7 L. Lo que dosifica: 600 / 0,78 = **769,2 L**, que pesan 769,2 × 0,87 = **669,2 kg**: un 11,5 % de más. La pista es más fina: en lotes anteriores siempre entraban unos 690 L.
 
@@ -109,7 +109,7 @@ Como desarrollador web ya conoces las formas de viajar:
 ### Qué se valida en una interfaz
 El anexo 11, apartado 5 («Datos»), pide que los sistemas que intercambian datos electrónicamente incluyan comprobaciones integradas adecuadas para que la entrada y el procesado sean correctos y seguros, para minimizar los riesgos. Lo completan el 4.3 (los sistemas críticos tienen una descripción actualizada con flujos de datos e interfaces), el 4.7 (las pruebas cubren límites de parámetros y de datos y el tratamiento de errores) y el 4.8 (si los datos pasan a otro formato o sistema, se comprueba que no cambian de valor ni de significado).
 
-La guía de PIC/S sobre integridad de datos (PI 041-1, apartado 9.4) añade que las interfaces se evalúan en la validación para asegurar una transferencia correcta y completa, con métodos como la transferencia segura, el cifrado o las sumas de control (*checksums*), y que una transferencia automática bien diseñada y cualificada es mucho más fiable que una manual.
+La guía de PIC/S (la cooperación internacional de inspecciones farmacéuticas) sobre integridad de datos (PI 041-1, apartado 9.4) añade que las interfaces se evalúan en la validación para asegurar una transferencia correcta y completa, con métodos como la transferencia segura, el cifrado o las sumas de control (*checksums*), y que una transferencia automática bien diseñada y cualificada es mucho más fiable que una manual.
 
 Pruebas típicas de una interfaz:
 
@@ -150,7 +150,7 @@ Te extraña. Para este tamaño de lote siempre has cargado 12 sacos. Miras la et
 
 No cargas nada. Avisas a tu supervisora, que revisa la orden con logística. Encuentran el error en el maestro de materiales: la semana pasada se dio de alta un formato nuevo de saco y el factor de conversión quedó en 1 saco = 20 kg en vez de 25 kg. Si hubieras cargado los 15 sacos, el lote habría recibido 75 kg de base de más, un 25 % de exceso.
 
-La orden se bloquea, se abre una desviación y el maestro se corrige por control de cambios, con la verificación de una segunda persona. La investigación busca otros lotes que hayan usado ese maestro. Aparece uno de otra línea: se cargó con 15 sacos y nadie preguntó. Ese lote queda retenido hasta que calidad evalúe su impacto. La CAPA añade una prueba más al alta de cada formato nuevo: comprobar el factor contra la etiqueta del proveedor.
+La orden se bloquea, se abre una desviación y el maestro se corrige por control de cambios, con la verificación de una segunda persona. La investigación busca otros lotes que hayan usado ese maestro. Aparece uno de otra línea: se cargó con 15 sacos y nadie preguntó. Ese lote queda retenido hasta que calidad evalúe su impacto. La CAPA (acción correctiva y preventiva) añade una prueba más al alta de cada formato nuevo: comprobar el factor contra la etiqueta del proveedor.
 
 Tu pregunta en el paso 6 ha evitado un segundo lote con exceso de reactivo.
 `,

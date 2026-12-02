@@ -10,7 +10,7 @@ export const gcAFondo: Lesson = {
   summary:
     "Qué se puede medir con gases y qué no, el cromatógrafo pieza a pieza (gas portador, inyector, columna capilar, horno y detector de llama), el espacio de cabeza desde cero, el análisis de disolventes residuales de un lote con dos cuentas completas por patrón externo, los fallos típicos, la seguridad con hidrógeno y botellas, y por qué tu muestra de fin de secado decide el resultado.",
   body: `
-En «Cromatografía de gases (GC)» viste el esquema. Aquí vas a abrir el equipo y seguir una muestra de tu secadero hasta el número que vuelve a planta. La teoría de la separación está en «Cromatografía a fondo», y las clases y límites de la guía ICH Q3C, en «Disolventes a fondo». Aquí no se repiten.
+En «Cromatografía de gases (GC)» viste el esquema. Aquí vas a abrir el equipo y seguir una muestra de tu secadero hasta el número que vuelve a planta. La teoría de la separación está en «Cromatografía a fondo», y las clases y límites de la guía ICH Q3C (del Consejo Internacional de Armonización, *International Council for Harmonisation*), en «Disolventes a fondo». Aquí no se repiten.
 
 ### Por qué con gases, y qué no se puede medir así
 En la **cromatografía de gases** (*gas chromatography*, GC) las sustancias viajan dentro de un tubo arrastradas por un gas. Para eso, primero tienen que convertirse en gas: el manual de análisis de la FDA (*Pesticide Analytical Manual*, capítulo 5) dice que la técnica solo sirve para sustancias que **se pueden evaporar sin descomponerse**. Si algo se rompe con el calor antes de evaporarse, se mide por cromatografía de líquidos (HPLC).
@@ -71,7 +71,7 @@ La rampa dura (200 − 50) / 10 = 15 minutos; en total, 5 + 15 + 4 = **24 minuto
 
 **5. El detector de ionización de llama** (*flame ionization detector*, FID). Al final de la columna hay una llamita alimentada con hidrógeno y aire; en el método LIB 4670, 30 mL/min de hidrógeno y 350 mL/min de aire. Lo que sale de la columna se quema en ella. Una sustancia orgánica, al quemarse, deja en la llama partículas con carga eléctrica, **iones** (*ions*). Un electrodo colector recoge esos iones y se forma una corriente eléctrica diminuta. Si sale una sustancia, sube la corriente; si solo sale gas portador, la señal se queda en la línea base. Según el manual de la FDA, el FID **no es selectivo**: responde a lo que sale en proporción a su masa. Para disolventes eso es justo lo que se quiere: ve casi todos los orgánicos, y el área del pico crece con la cantidad.
 
-**Otros detectores**, solo para que te suenen. El de **conductividad térmica** (*thermal conductivity detector*, TCD), que el manual de la FDA también cita como no selectivo. Y la **espectrometría de masas** (*mass spectrometry*, MS), que rompe cada molécula y mide los trozos: además de cuánto, dice qué es. La guía de la OMS para laboratorios de control (WHO TRS 957, anexo 1) pone como equipo básico un cromatógrafo con FID y espacio de cabeza, y el de masas como opcional.
+**Otros detectores**, solo para que te suenen. El de **conductividad térmica** (*thermal conductivity detector*, TCD), que el manual de la FDA también cita como no selectivo. Y la **espectrometría de masas** (*mass spectrometry*, MS), que rompe cada molécula y mide los trozos: además de cuánto, dice qué es. La guía de la OMS (Organización Mundial de la Salud) para laboratorios de control (WHO TRS 957, anexo 1) pone como equipo básico un cromatógrafo con FID y espacio de cabeza, y el de masas como opcional.
 
 ### Espacio de cabeza: analizar solo el vapor
 Si inyectaras el producto disuelto, el API, que no se evapora, se quedaría pegado en el inyector y en la columna. El manual de la FDA advierte de que esa acumulación de material no volátil hace perder eficacia a la columna.
@@ -163,7 +163,7 @@ Contra el arrastre y la contaminación se inyectan blancos de forma rutinaria, c
 **Por qué un vial mal cerrado da un resultado bajo.** El disolvente es volátil y busca salir. Si el tapón no sella, durante la espera y el calentamiento escapa por la junta. Queda menos en el gas del vial, el pico sale más pequeño y la regla de tres da menos ppm. En la cuenta 1, si se perdiera un 30 % del metanol, el área bajaría al 70 % y saldrían unos 891 ppm en vez de 1273. Lo peligroso es la dirección del error: un lote que no cumple puede parecer que cumple. Si el que pierde es el vial del patrón, la muestra sale alta.
 
 ### Seguridad: gases, botellas y llama
-- **Botellas a presión.** La NTP 397 del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) pone el ejemplo de 200 kg/cm² (unos 196 bar) para el nitrógeno. Pide sujetar la botella (por ejemplo con cadenas), usar siempre un regulador de presión y nunca regular el gas con el grifo entreabierto, abrir el grifo despacio y apuntando lejos de las personas, no engrasarlo y comprobar las conexiones con agua jabonosa. Ojo: el manual de la FDA prohíbe el agua jabonosa dentro del cromatógrafo, porque el aparato la aspira; ahí se usan detectores electrónicos de fugas.
+- **Botellas a presión.** La NTP 397 (nota técnica de prevención) del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) pone el ejemplo de 200 kg/cm² (unos 196 bar) para el nitrógeno. Pide sujetar la botella (por ejemplo con cadenas), usar siempre un regulador de presión y nunca regular el gas con el grifo entreabierto, abrir el grifo despacio y apuntando lejos de las personas, no engrasarlo y comprobar las conexiones con agua jabonosa. Ojo: el manual de la FDA prohíbe el agua jabonosa dentro del cromatógrafo, porque el aparato la aspira; ahí se usan detectores electrónicos de fugas.
 - **Hidrógeno.** La NTP 198 lo clasifica como gas inflamable, y el helio y el nitrógeno como no inflamables. La NTP 399 pone justo el caso de un cromatógrafo: una botella de 50 L de hidrógeno a 200 kg/cm² que se vacía a la mitad por una fuga suelta unos 5 m³; en un laboratorio de 100 m³ eso supera algo el 4 %, que es su límite inferior de inflamabilidad. Qué hacer: suprimir cualquier foco de ignición, cortar la electricidad desde un interruptor exterior y ventilar.
 - **Helio y nitrógeno.** No arden, pero desplazan el oxígeno. La NTP 340 recuerda que no tienen olor, que por debajo del 16 % de oxígeno la situación es peligrosa y que bastan dos bocanadas de un gas inerte para perder el conocimiento.
 - **La llama del FID.** Pequeña y casi invisible, arde con hidrógeno junto a viales de disolventes inflamables.
@@ -232,7 +232,7 @@ La hoja no recoge áreas ni cromatogramas: esos datos quedan en el sistema del l
     },
     {
       kind: "number",
-      q: "El vial de patrón contiene 360 µg de THF y da un área de 25000. El vial de muestra lleva 0,5000 g de producto y da un área de 18500. ¿Cuántos ppm de THF tiene el producto?",
+      q: "El vial de patrón contiene 360 µg de tetrahidrofurano (THF) y da un área de 25000. El vial de muestra lleva 0,5000 g de producto y da un área de 18500. ¿Cuántos ppm de THF tiene el producto?",
       answer: 532.8,
       tolerance: 0.01,
       unit: "ppm",

@@ -16,7 +16,7 @@ En «Mantener un sistema validado: cambios, incidencias y revisión periódica»
 Una validación demuestra que el sistema funciona **tal y como estaba** el día de las pruebas: esa versión, esa configuración, ese servidor. El **estado validado** (*validated state*) es que el sistema siga siendo ese que se probó, o que cada diferencia esté evaluada y probada.
 
 Los textos lo dicen así:
-- **ICH Q7, 5.47**: los registros de todos los cambios en el hardware, el software y cualquier otro componente crítico deben **demostrar que el sistema se mantiene en estado validado**.
+- **ICH Q7, 5.47** (guía del Consejo Internacional de Armonización): los registros de todos los cambios en el hardware, el software y cualquier otro componente crítico deben **demostrar que el sistema se mantiene en estado validado**.
 - **Borrador del anexo 11 de 2025, 2.1**: validar antes de usar y mantener el estado validado durante todo el ciclo de vida.
 
 Como desarrollador lo reconocerás: es la deriva de configuración (*configuration drift*). Casi nunca se pierde de golpe:
@@ -26,7 +26,7 @@ Como desarrollador lo reconocerás: es la deriva de configuración (*configurati
 | Un cambio sin control | Alguien instala un controlador de impresora en el ordenador del panel de la centrífuga CF-230 |
 | Muchos cambios pequeños | Diez parches evaluados uno a uno, nunca su efecto combinado |
 | Plataforma sin soporte | El sistema operativo del historiador deja de recibir parches |
-| Incidencias que se repiten | La balanza pierde la conexión con el MES cada semana y nadie busca la causa |
+| Incidencias que se repiten | La balanza pierde la conexión con el MES (sistema de ejecución de fabricación) cada semana y nadie busca la causa |
 | El proveedor cambia algo | Un servicio en la nube actualiza su versión sin avisar |
 
 El borrador (14.2) pide justo esto en la revisión periódica: evaluar el **efecto combinado** de varios cambios y detectar los **no aprobados**, por ejemplo con auditorías de configuración.
@@ -35,7 +35,7 @@ El borrador (14.2) pide justo esto en la revisión periódica: evaluar el **efec
 - **Anexo 11 vigente (2011), apartado 10, «Gestión de cambios y de configuración»**: cualquier cambio en un sistema informatizado, **configuración incluida**, solo se hace de forma controlada y según un procedimiento definido.
 - **ICH Q7, 5.47**: los cambios se hacen según un procedimiento de cambios y se **autorizan, documentan y prueban** formalmente.
 - **ICH Q7, sección 13**: el software y el hardware informático están en la lista (13.11); calidad aprueba (13.12); se evalúa el impacto y se puede clasificar el cambio, por ejemplo en menor o mayor (13.13); se revisan los documentos (13.14) y se evalúan los primeros lotes (13.15).
-- **PIC/S PI 011-3 (2007), 18.1**: el procedimiento debe recoger el cambio con su motivo, el estado del sistema antes de cambiarlo, quién autoriza, la decisión, cómo se marca el estado de los documentos, cómo se evalúa el impacto completo, incluidas las **pruebas de regresión** (*regression testing*: volver a probar lo que ya funcionaba), y su enlace con la gestión de configuración. El 18.2 pide definir cuándo y con qué documentación se admiten **cambios de emergencia** (*hot-fixes*).
+- **PIC/S PI 011-3 (2007), 18.1** (PIC/S es la cooperación internacional de inspecciones farmacéuticas): el procedimiento debe recoger el cambio con su motivo, el estado del sistema antes de cambiarlo, quién autoriza, la decisión, cómo se marca el estado de los documentos, cómo se evalúa el impacto completo, incluidas las **pruebas de regresión** (*regression testing*: volver a probar lo que ya funcionaba), y su enlace con la gestión de configuración. El 18.2 pide definir cuándo y con qué documentación se admiten **cambios de emergencia** (*hot-fixes*).
 - **Borrador del anexo 11, 3.1 ii**: cualquier cambio, también de plataforma y sistema operativo, va controlado; uno significativo para la calidad, el paciente o los datos exige recualificar y validar.
 
 ### Un cambio completo, de principio a fin
@@ -59,7 +59,7 @@ En la práctica, con valores de ejemplo:
 1. El fabricante publica un parche crítico el 10/11/2026. El procedimiento de la empresa (ejemplo) da 14 días naturales: límite el **24/11/2026**.
 2. Se abre el cambio, a menudo con una evaluación de riesgo ya hecha para parches del mismo tipo: eso lo decide cada empresa en su procedimiento, no lo fija ningún texto leído.
 3. Se instala primero en la **estación de pruebas**. PI 011-3 avisa de que probar un arreglo directamente en el sistema en uso es muy arriesgado.
-4. Regresión corta y escrita: el SCADA arranca, comunica con los PLC, el historiador sigue guardando, la hora es correcta, las alarmas llegan.
+4. Regresión corta y escrita: el SCADA (sistema de supervisión) arranca, comunica con los PLC (autómatas programables), el historiador sigue guardando, la hora es correcta, las alarmas llegan.
 5. Instalación en producción en una **parada programada**, nunca con un lote en marcha, y verificación después.
 
 ### Configuración y entornos
@@ -84,7 +84,7 @@ El anexo 11 (11) y su borrador (14.2) nombran por separado **incidencias** (*inc
 Ejemplo de problema: tres caídas de comunicación en una semana en la misma zona; juntas apuntan a un conmutador de red averiado. La investigación sigue [Desviaciones y CAPA a fondo](/leccion/desviaciones-y-capa-a-fondo).
 
 ### Revisión periódica
-**Anexo 11, apartado 11**: los sistemas se evalúan periódicamente para confirmar que siguen en estado validado y cumplen GMP. Incluye, según proceda: funciones actuales, desviaciones, incidencias, problemas, historial de actualizaciones, rendimiento, fiabilidad, seguridad e informes de estado de validación. **ICH Q7 (12.60)** dice lo mismo para sistemas y procesos validados: sin cambios significativos y con buenos resultados, normalmente no hace falta revalidar.
+**Anexo 11, apartado 11**: los sistemas se evalúan periódicamente para confirmar que siguen en estado validado y cumplen las GMP (normas de correcta fabricación). Incluye, según proceda: funciones actuales, desviaciones, incidencias, problemas, historial de actualizaciones, rendimiento, fiabilidad, seguridad e informes de estado de validación. **ICH Q7 (12.60)** dice lo mismo para sistemas y procesos validados: sin cambios significativos y con buenos resultados, normalmente no hace falta revalidar.
 
 El borrador (14.2) lo detalla en doce puntos:
 
@@ -136,7 +136,7 @@ El control de cambios cubre también la retirada (PI 011-3). Los pasos, en orden
 4. **Mantener la lectura.** PIC/S PI 041-1 pide procedimientos que aseguren que los datos archivados se siguen pudiendo leer cuando se retira un sistema, y conservar acceso al software necesario para revisarlos.
 5. **Revisión final** (borrador, 14.3), baja de cuentas e interfaces y cierre del cambio.
 
-El plazo de conservación no cambia por retirar el sistema: para un API con fecha de reanálisis, al menos 3 años desde la distribución completa del lote (ICH Q7, 6.13).
+El plazo de conservación no cambia por retirar el sistema: para un API (principio activo) con fecha de reanálisis, al menos 3 años desde la distribución completa del lote (ICH Q7, 6.13).
 
 ### Inteligencia artificial: el borrador del anexo 22 leído
 **Estado.** Estuvo en consulta pública, con el anexo 11 y el capítulo 4, del 7 de julio al 7 de octubre de 2025. A 21 de noviembre de 2026, la página oficial de EudraLex vol. 4 no recoge ningún anexo 22 y mantiene el anexo 11 y el capítulo 4 de enero de 2011: los tres siguen siendo **borradores**, orientación y no obligación.

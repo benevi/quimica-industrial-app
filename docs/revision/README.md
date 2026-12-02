@@ -35,13 +35,14 @@ Sin fuente oficial accesible desde la sesión o de pago:
 
 Propuestas de redacción (no son errores comprobados):
 
-- Calor específico del metanol: 2,55 → 2,53 kJ/(kg·K) (`energia-y-calor`).
-- Pd/C: matizar que se inflama al aire sobre todo el catalizador usado, cargado de hidrógeno.
-- Error de calcular gases en °C: compararlo con el resultado correcto (`mol-a-fondo`, `gases-a-fondo`).
-- Ultravioleta: el corte sale como 190 nm en una lección y 200 nm en otra; «UPLC» (marca) por «UHPLC».
-- `lims` dice «QA aprueba»; `lims-a-fondo`, «persona autorizada»: unificar.
-- `bombas`: «aguanta trabajar en vacío» por «en seco».
-- Pasada de estilo: unas 130 primeras menciones de siglas comunes sin desarrollar y algunas flechas «→» en lecciones cortas.
+- `bombas`: «aguanta trabajar en vacío» frente a «en seco»: las fuentes de fabricante se contradicen; se deja como está.
+
+## Pasada de redacción (2/12/2026)
+
+Aplicadas las propuestas verificables (metanol 2,53 kJ/(kg·K), Pd/C, error de gases en °C, ultravioleta 200–400 nm,
+UHPLC, `lims` con «persona autorizada», nota de niveles en `sistemas-isa-95`), unas 570 siglas explicadas la primera
+vez en cada lección y flechas fuera del texto corrido. Informes:
+[niveles 0 a 10](2026-12-redaccion-niveles-0-a-10.md) y [niveles 11 a 21](2026-12-redaccion-niveles-11-a-21.md).
 
 ## Normativa
 

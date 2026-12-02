@@ -193,7 +193,7 @@ Separar es gran parte del trabajo de planta; cada método aprovecha una propieda
 Suelen ir encadenados: cristalizas, centrifugas o filtras, y secas.
 
 ### Pureza: por qué nunca es del 100 %
-Un principio activo «puro» es el que casi todo lo que hay en el bidón es el producto, y lo demás está identificado y bajo sus límites. La guía ICH Q7 define **impureza** (*impurity*) como cualquier componente del intermedio o del principio activo que no es la sustancia deseada. Nunca llega al 100 % porque:
+Un principio activo «puro» es el que casi todo lo que hay en el bidón es el producto, y lo demás está identificado y bajo sus límites. La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*) define **impureza** (*impurity*) como cualquier componente del intermedio o del principio activo que no es la sustancia deseada. Nunca llega al 100 % porque:
 
 - La reacción no es perfecta: queda material de partida y salen **subproductos**.
 - Los cristales retienen algo de **aguas madres** (*mother liquor*), que la ICH Q7 define como el líquido que queda tras cristalizar o aislar y que puede contener materiales sin reaccionar, intermedios, algo de principio activo e impurezas.
@@ -209,7 +209,7 @@ Tres cuentas, con valores de ejemplo:
 2. **Pureza de una mezcla.** Un sólido de 50,0 kg contiene 48,5 kg de producto y el resto son impurezas y disolvente. Pureza = 48,5 / 50,0 × 100 = **97,0 %**.
 3. **Sólido seco en una torta húmeda.** De la centrífuga sale una torta de 180 kg con un 22 % de humedad (todo el líquido que la moja, agua o disolvente). Sólido seco = 180 × (1 − 0,22) = **140,4 kg**; los otros 39,6 kg los evaporará el secadero.
 
-Los límites de cada impureza los verás en «Impurezas en el API».
+Los límites de cada impureza los verás en «Impurezas en el API» (API: principio activo farmacéutico, *Active Pharmaceutical Ingredient*).
 
 ### La masa se conserva
 Es la ley más útil para un operador: **en un sistema cerrado la masa total no cambia**, ni en un cambio físico ni en uno químico. Las partículas se reparten o se recombinan, pero no se crean ni se destruyen: es la **conservación de la masa** (*conservation of mass*). En una reacción los átomos solo cambian de pareja. Con las masas molares (lo que pesa un mol de cada sustancia; lo verás en «El mol: contar moléculas pesando»):

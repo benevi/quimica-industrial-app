@@ -12,12 +12,12 @@ export const validacionAFondo: Lesson = {
   body: `
 En la lección anterior viste las siglas. Aquí vas a entender qué se comprueba en cada etapa, qué dice exactamente la norma y qué cambia para ti el día que tu lote es un lote de validación.
 
-Las citas salen de ICH Q7 (las GMP de los principios activos, capítulo 12) y del Anexo 15 de las GMP europeas, que está escrito para medicamentos y que, según su apartado «Principio», en principios activos puede usarse como orientación complementaria y opcional.
+Las citas salen de ICH Q7 (guía del Consejo Internacional de Armonización, *International Council for Harmonisation*, con las GMP, normas de correcta fabricación, de los principios activos; capítulo 12) y del Anexo 15 de las GMP europeas, que está escrito para medicamentos y que, según su apartado «Principio», en principios activos puede usarse como orientación complementaria y opcional.
 
 ### La idea de fondo: analizar al final no basta
 Piensa en una panadería que hace mil barras al día. El panadero no puede abrirlas todas: abre dos o tres. Lo que le da tranquilidad sobre las demás es saber que el horno calienta igual en todas las bandejas, que la receta es siempre la misma y que el tiempo de cocción se respeta.
 
-Con un principio activo pasa igual. El laboratorio analiza unos gramos de un lote de cientos de kilos: esa muestra no demuestra por sí sola que todo el lote está bien, ni que el de mañana lo estará. La guía de la FDA lo dice en su apartado II.A: la calidad no se puede asegurar de forma adecuada solo con inspecciones y análisis del producto en proceso y terminado.
+Con un principio activo pasa igual. El laboratorio analiza unos gramos de un lote de cientos de kilos: esa muestra no demuestra por sí sola que todo el lote está bien, ni que el de mañana lo estará. La guía de la FDA (la agencia del medicamento de Estados Unidos, *Food and Drug Administration*) lo dice en su apartado II.A: la calidad no se puede asegurar de forma adecuada solo con inspecciones y análisis del producto en proceso y terminado.
 
 Por eso existe la **validación** (*validation*). El glosario de ICH Q7 la define como un programa documentado que da un alto grado de seguridad de que un proceso, método o sistema dará de forma consistente un resultado que cumple criterios de aceptación fijados de antemano.
 
@@ -102,7 +102,7 @@ Los sistemas y procesos deben evaluarse periódicamente para verificar que sigue
 **Criterios de aceptación.** Los límites deben ser prácticos, alcanzables, verificables y basarse en el residuo más dañino (ICH Q7, 12.74). El Anexo 15 añade dos reglas (10.2): la comprobación visual es parte importante de los criterios, pero en general no vale como único criterio; y repetir limpieza y análisis hasta que por fin salga bien no es aceptable. Una limpieza validada tiene que funcionar a la primera.
 
 ### De dónde sale el límite: la exposición diaria permitida
-El Anexo 15 dice que los límites de arrastre deben basarse en una evaluación toxicológica (10.6) y remite a la guía de la EMA sobre **límites de exposición basados en la salud** (*health-based exposure limits*, HBEL).
+El Anexo 15 dice que los límites de arrastre deben basarse en una evaluación toxicológica (10.6) y remite a la guía de la EMA (Agencia Europea de Medicamentos) sobre **límites de exposición basados en la salud** (*health-based exposure limits*, HBEL).
 
 La idea, desde cero. Si un resto del producto A acaba dentro del producto B, quien toma B recibe algo que no le aporta nada y puede hacerle daño. La pregunta es: ¿cuánto A puede recibir una persona cada día sin que le pase nada?
 

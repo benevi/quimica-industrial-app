@@ -13,17 +13,17 @@ export const auditAFondo: Lesson = {
 En [Audit trail y firma electrónica](/leccion/audit-trail-y-firma-electronica) viste las reglas básicas, y en [Las normas: 21 CFR Part 11, Anexo 11 y guías de integridad de datos](/leccion/part-11-y-anexo-11), el mapa de normas. Aquí vas más abajo: qué guarda el registro de auditoría (*audit trail*), cómo se configura y revisa, y qué significa de verdad teclear tu contraseña para firmar.
 
 ### Qué es un audit trail, con tus analogías
-La guía de la FDA sobre integridad de datos de 2018 (*Data Integrity and Compliance With Drug CGMP*; escrita para medicamentos, la FDA dice que es coherente con su guía para API) lo define, en su apartado 1.c, como un registro electrónico seguro, generado por el ordenador y con fecha y hora, que permite **reconstruir el curso de los hechos** de la creación, modificación o borrado de un registro electrónico. La guía de la Organización Mundial de la Salud (OMS) sobre integridad de datos (informe técnico 1033, anexo 4, de 2021) lo resume en cuatro preguntas: quién, qué, cuándo y por qué.
+La guía de la FDA (la agencia del medicamento de Estados Unidos) sobre integridad de datos de 2018 (*Data Integrity and Compliance With Drug CGMP*; escrita para medicamentos, la FDA dice que es coherente con su guía para API, los principios activos) lo define, en su apartado 1.c, como un registro electrónico seguro, generado por el ordenador y con fecha y hora, que permite **reconstruir el curso de los hechos** de la creación, modificación o borrado de un registro electrónico. La guía de la Organización Mundial de la Salud (OMS) sobre integridad de datos (informe técnico 1033, anexo 4, de 2021) lo resume en cuatro preguntas: quién, qué, cuándo y por qué.
 
 Dos analogías de tu oficio:
 
-- **Una tabla de solo inserción.** Imagina una tabla de base de datos en la que la aplicación solo puede añadir filas, nunca modificarlas ni borrarlas (en SQL, solo *insert*; nunca *update* ni *delete*). Cada cambio de un dato GMP añade una fila nueva con el valor anterior y el nuevo. El dato «vivo» puede cambiar; su historia, no.
+- **Una tabla de solo inserción.** Imagina una tabla de base de datos en la que la aplicación solo puede añadir filas, nunca modificarlas ni borrarlas (en SQL, solo *insert*; nunca *update* ni *delete*). Cada cambio de un dato GMP (sujeto a las normas de correcta fabricación) añade una fila nueva con el valor anterior y el nuevo. El dato «vivo» puede cambiar; su historia, no.
 - **El historial de git, pero sin reescritura.** Cada cambio es un *commit* con autor, fecha y mensaje. Pero sin *force push* ni *rebase*: nadie reescribe la historia, y el mensaje (el motivo) es obligatorio y tiene que servir.
 
 El audit trail es un **metadato**: el dato es «consigna 60,0 °C»; los metadatos dicen quién la puso, cuándo, cuál había antes y por qué.
 
 ### Qué debe registrar
-La guía PIC/S PI 041-1 (2021), apartado 9.6, es la más concreta. Cada entrada debe incluir:
+La guía PIC/S PI 041-1 (2021; PIC/S es la cooperación internacional de inspecciones farmacéuticas), apartado 9.6, es la más concreta. Cada entrada debe incluir:
 
 | Pregunta | Qué guarda | Ejemplo |
 |---|---|---|
@@ -37,10 +37,10 @@ Cómo encaja cada norma:
 
 - **21 CFR Part 11, 11.10(e)**: audit trail seguro, generado por el ordenador y con fecha y hora, de las entradas y acciones que crean, modifican o borran registros. Los cambios **no ocultan** lo anterior y el audit trail se conserva **al menos tanto** como el registro. Fíjate: Part 11 no habla del motivo.
 - **Anexo 11 de las GMP europeas (2011), apartado 9**: según el riesgo, registro de los cambios y borrados relevantes para GMP, con **el motivo** documentado; disponible, legible y **revisado con regularidad**.
-- **ICH Q7, 5.43** (la GMP de los API): registro de cada cambio de un dato, con la entrada anterior, quién lo cambió y cuándo.
+- **ICH Q7, 5.43** (la guía del Consejo Internacional de Armonización con las GMP de los API): registro de cada cambio de un dato, con la entrada anterior, quién lo cambió y cuándo.
 - **PIC/S 9.6**, además: las entradas se registran **en tiempo real**. No vale poner la misma hora a varias acciones ni escribir todo al final. Su ejemplo: si el orden de adición de cuatro materias primas a un tanque es un parámetro crítico, cada adición se registra por separado y con su hora.
 
-La guía de la FDA de 2003 sobre el alcance de Part 11 (*Scope and Application*) relajó la exigencia de 11.10(e), pero no la de las normas de base (*predicate rules*) sobre fechas, horas, secuencia y correcciones, y añade que el audit trail es especialmente adecuado cuando los usuarios crean, cambian o borran registros en el trabajo normal: justo lo que pasa en un MES, un DCS o un laboratorio.
+La guía de la FDA de 2003 sobre el alcance de Part 11 (*Scope and Application*) relajó la exigencia de 11.10(e), pero no la de las normas de base (*predicate rules*) sobre fechas, horas, secuencia y correcciones, y añade que el audit trail es especialmente adecuado cuando los usuarios crean, cambian o borran registros en el trabajo normal: justo lo que pasa en un MES (sistema de ejecución de fabricación), un DCS (sistema de control distribuido) o un laboratorio.
 
 Verás citado a menudo el **borrador de 2025 del anexo 11**. Es un borrador sometido a consulta, no una norma: a noviembre de 2026, la página de EudraLex sigue mostrando como vigente el anexo 11 de enero de 2011. Tómalo como pista de hacia dónde van las inspecciones.
 
@@ -167,7 +167,7 @@ Los riesgos:
 |---|---|
 | Error | Corrección de error de tecleo: 52,0 por 25,0 |
 | Ajuste | Consigna a 62,0 °C según paso 7.3, aviso del supervisor de turno |
-| Prueba | Lazo en manual por oscilación de TIC-204, aviso a instrumentación, OT de ejemplo 4471 |
+| Prueba | Lazo en manual por oscilación de TIC-204, aviso a instrumentación, orden de trabajo (OT) de ejemplo 4471 |
 | Ok | Alarma reconocida: subida por adición rápida, caudal devuelto a receta |
 
 - **Si ves algo raro en un audit trail**, lo comunicas; no lo «arreglas» tú.
@@ -193,7 +193,7 @@ La inspectora anota que el motivo del DCS no es útil, pero la hoja de producci�
   batchRecord: `
 - **Firmas electrónicas** en cada paso con tu nombre, fecha y hora y significado (realizado, verificado, revisado).
 - En los cambios hechos en el DCS o el MES: el **motivo** queda en el audit trail; si la hoja pide anotarlo también en papel, el mismo motivo, útil y concreto, y la hora con su referencia (local o UTC) si el procedimiento lo indica.
-- **Correcciones** en el EBR hechas con la función de corrección, nunca borrando: valor anterior, nuevo, quién, cuándo y por qué.
+- **Correcciones** en el EBR (hoja de producción electrónica) hechas con la función de corrección, nunca borrando: valor anterior, nuevo, quién, cuándo y por qué.
 - **Reconocimientos de alarmas** con comentario cuando el sistema lo pide.
 - En registros híbridos: el impreso firmado y fechado, con la referencia del registro electrónico al que corresponde.
 - Al final del lote, el **informe de revisión del audit trail** firmado por quien lo revisó, antes de la liberación.
