@@ -83,7 +83,7 @@ En **julio de 2025** la Comisión Europea publicó un **borrador** de un Anexo 1
 - **Registro dinámico**: un dato que se puede reprocesar, como un cromatograma de HPLC. Se guarda en formato **electrónico y reprocesable**, no como PDF.
 `,
     plant: `
-Una inspección revisa el sistema de cromatografía del laboratorio. Pide ver el audit trail de un lote: encuentra que un analista reintegró un pico tres veces antes de obtener un resultado conforme, sin motivo registrado. Es un hallazgo del **Anexo 11, apartado 9** y de **Part 11, 11.10(e)**, y además una posible manipulación de resultados (*testing into compliance*). Por eso QA revisa el audit trail antes de aprobar cada resultado.
+Una inspección revisa el sistema de cromatografía del laboratorio. Pide ver el audit trail de un lote: encuentra que un analista reintegró un pico tres veces antes de obtener un resultado conforme, sin motivo registrado. El audit trail ha cumplido su función (Part 11, 11.10(e), pide registrar los cambios sin ocultar lo anterior, pero no pide motivo). El hallazgo es del **Anexo 11, apartado 9**, que exige documentar el motivo de cada cambio GMP, y además una posible manipulación de resultados (*testing into compliance*). Por eso QA revisa el audit trail antes de aprobar cada resultado.
 `,
     batchRecord: `
 - Las firmas electrónicas muestran **nombre, fecha y hora, y significado** (11.50).
