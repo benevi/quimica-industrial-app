@@ -289,7 +289,7 @@ Con 250 kJ/kg y 2,0 kJ/(kg·K): ΔT = **125 °C**. Si partes de 20 °C, podrías
     plant: `
 *"Añadir NaOH 30 % en 2 h manteniendo T ≤ 25 °C. Si T > 25 °C, detener la adición."*
 
-A los 40 minutos la T llega a 25,5 °C. Detienes la bomba, esperas a que baje con la refrigeración, reanudas más despacio, y lo registras todo. Si se ha superado un límite crítico, además se comunica como desviación.
+A los 40 minutos la T llega a 25,5 °C. Detienes la bomba, avisas al supervisor, esperas a que baje con la refrigeración y reanudas más despacio, como diga el procedimiento. Lo registras todo con el valor real (25,5 °C): haber pasado del límite de la hoja se documenta y se explica, y es Calidad quien decide si es una desviación y cómo se clasifica.
 `,
     batchRecord: `
 - Hora de inicio y fin de la adición y T máxima alcanzada.

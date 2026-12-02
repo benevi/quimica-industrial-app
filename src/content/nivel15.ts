@@ -397,7 +397,7 @@ Dejar el equipo **sin ninguna energía peligrosa** y asegurar que nadie la pueda
 4. **Liberar energías residuales**: despresurizar, drenar, purgar, enfriar.
 5. **Verificar** la ausencia de energía (intentar arrancar, comprobar presión cero, medir tensión).
 
-En trabajos eléctricos, el RD 614/2001 fija las **cinco reglas de oro**: desconectar, prevenir la realimentación (bloqueo), verificar la ausencia de tensión, poner a tierra y en cortocircuito, y señalizar la zona.
+En trabajos eléctricos, el RD 614/2001 (anexo II) fija cinco etapas, conocidas como las **cinco reglas de oro**: desconectar, prevenir cualquier realimentación (bloqueo), verificar la ausencia de tensión, poner a tierra y en cortocircuito y, por último, proteger frente a elementos próximos en tensión, si los hay, y señalizar la zona de trabajo.
 
 ### Apertura de líneas
 Antes de abrir una brida: vaciar, **despresurizar**, lavar o purgar con N₂, y usar EPI por si queda producto. Abrir aflojando primero los tornillos **más alejados** de ti para que, si sale algo, salga hacia el otro lado.
