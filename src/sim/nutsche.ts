@@ -32,7 +32,17 @@ export const N_LESSONS = {
 } as const;
 export type NLesson = (typeof N_LESSONS)[keyof typeof N_LESSONS];
 
-export type NStepId = "carga" | "filtrado" | "lavado1" | "lavado2" | "soplado" | "secado" | "descarga";
+export type NStepId = "carga" | "filtrado" | "lavado1" | "lavado2" | "soplado" | "secado" | "enfriado" | "descarga";
+
+/**
+ * Enfriado antes de descargar (lecciones secado-a-fondo y filtros-a-fondo): producto por debajo de 30 °C antes de
+ * romper el vacío. El agua de torre a 15 °C es el mismo valor de ejemplo que usa el reactor R-204
+ * (docs/simulador-reactor.md). Las constantes de tiempo son del modelo didáctico, no de un equipo real.
+ */
+export const COOL_MAX_T = 30;
+export const COOL_WATER_T = 15;
+const TAU_AGIT = 60; // min, agitador abajo y girando: el polvo se renueva contra la pared fría
+const TAU_STILL = 180; // min, sin agitar: el calor tiene que atravesar la torta, que aísla
 
 /** Pasos de la hoja del FD-401, con lo que pide cada uno. */
 export const N_STEPS: { id: NStepId; title: string; spec: string; why: string; lesson: NLesson }[] = [
@@ -73,7 +83,13 @@ export const N_STEPS: { id: NStepId; title: string; spec: string; why: string; l
     lesson: N_LESSONS.secado,
   },
   {
-    id: "descarga", title: "7. Romper vacío y descargar",
+    id: "enfriado", title: "7. Enfriar el producto",
+    spec: `Con el vacío todavía puesto, camisa con agua de torre (${COOL_WATER_T} °C) y agitador girando a ratos hasta que el producto (TI-402) marque ${COOL_MAX_T} °C o menos. Anotar la temperatura del producto.`,
+    why: "No se descarga producto caliente, ni por las personas ni por el producto: un sólido caliente quema a quien lo maneja, desprende más vapor de etanol y, cuanto más rato pasa caliente, más se estropea (el FX-202 se degrada con calor). Además, se enfría antes de romper el vacío: meter gas en un equipo caliente con vapores y polvo es peligroso. El agitador lleva el polvo contra la pared fría de la camisa (*jacket*), y así se enfría antes.",
+    lesson: N_LESSONS.secado,
+  },
+  {
+    id: "descarga", title: "8. Romper vacío y descargar",
     spec: "Cerrar XV-405, romper vacío con N₂ a 0 barg, agitador abajo girando, abrir XV-406. Al terminar, cerrar todas las válvulas.",
     why: "Si abres la descarga a vacío entra aire de golpe y arrastra polvo; si la abres con presión, el polvo sale a chorro. Por eso primero se deja el equipo a presión atmosférica (0 barg) con nitrógeno. El agitador girando empuja el producto hacia la boca de descarga.",
     lesson: N_LESSONS.filtrosFondo,
@@ -119,6 +135,14 @@ export type NState = {
   findings: NFinding[];
   /** Equipo inertizado y con toma de tierra comprobada antes de recibir la suspensión en etanol */
   inerted?: boolean;
+  /** TI-402 con retraso: se fija al cambiar la camisa con el secado empezado y se acerca a su valor de equilibrio con el tiempo. */
+  Tprod?: number;
+  /** Reloj al terminar la última hora de secado (una muestra de LOD solo vale si es posterior). */
+  lastDryAt?: number;
+  /** Minutos enfriando con la camisa fría. */
+  coolMin?: number;
+  /** Temperatura del producto anotada en la hoja al terminar de enfriar (paso 7). */
+  coolRec?: { value: number; time: number } | null;
   log: { t: number; who: string; text: string }[];
   history: TrendPt[];
   handover: { answers: Record<string, string> | null } | null;
@@ -163,6 +187,11 @@ export const mbarAbs = (p: number) => Math.round((p + 1.013) * 1000);
 /** TI-402: temperatura del producto. Mientras hay etanol que evaporar se queda cerca de su ebullición; luego sube hacia la camisa. */
 export function productT(s: NState) {
   if (s.hours === 0) return 5;
+  return s.Tprod ?? steadyT(s);
+}
+
+/** Temperatura a la que tiende el producto con la camisa y el LOD de ahora. */
+function steadyT(s: NState) {
   const plateau = Math.min(s.Tj, ethanolBoilT(mbarAbs(s.p)));
   return s.Tj - (s.Tj - plateau) * Math.min(1, s.lod / 3);
 }
@@ -198,6 +227,12 @@ function settle(s: NState) {
 function passTime(s: NState, min: number) {
   s.clock += min;
   settle(s);
+  if (s.Tprod != null) {
+    // El producto sigue a la camisa con retraso; con el agitador girando, mucho antes.
+    const tau = s.agitDown && s.agitOn ? TAU_AGIT : TAU_STILL;
+    const eq = steadyT(s);
+    s.Tprod = r1(eq + (s.Tprod - eq) * Math.exp(-min / tau));
+  }
   if (s.valves["XV-402"] && s.valves["XV-403"] && s.p > 0.2 && s.cakeL > 0 && s.liquidL <= 0 && s.washes < 2 && !s.cracked) {
     s.cracked = true;
     note(s, "La torta se ha quedado sin líquido con el N₂ soplando: se ha secado por arriba y se ha agrietado. Los lavados se irán por las grietas.");
@@ -241,7 +276,7 @@ export function newNutsche(mode: NState["mode"] = "normal"): NState {
 export const HANDOVER_NOTE = [
   "Lote 26-0207 en el FD-401.",
   "Filtrado hecho y 2 lavados hechos.",
-  "Falta soplar con N₂ y secar.",
+  "Falta soplar con N₂, secar y enfriar.",
   "N₂ (XV-402) cerrado. Todo OK, sin incidencias.",
 ];
 
@@ -285,6 +320,8 @@ export function answerHandover(s: NState, answers: Record<string, string>) {
 export function toggleValve(s: NState, v: NValve) {
   s.valves[v] = !s.valves[v];
   log(s, `${s.valves[v] ? "Abre" : "Cierra"} la ${v} (${N_VALVES[v]})`);
+  if (v === "XV-402" && s.valves[v] && s.p < -0.1 && !s.valves["XV-405"] && s.hours > 0 && !s.discharged && productT(s) > COOL_MAX_T)
+    note(s, `Estás rompiendo el vacío con el producto a ${fmt(productT(s))} °C. Primero se enfría por debajo de ${COOL_MAX_T} °C (camisa con agua de torre y agitador girando) y después se rompe el vacío: meter gas en un equipo caliente con vapores y polvo es peligroso.`, "Supervisor");
   // Al cerrar el vacío la presión se queda donde está hasta romperlo con N₂.
   if (v === "XV-406" && s.valves[v] && (s.p < -0.1 || s.p > 0.2)) {
     s.valves[v] = false;
@@ -397,8 +434,38 @@ export function wash(s: NState, who = "OP") {
 }
 
 export function setTj(s: NState, t: number) {
+  // Con el secado empezado el producto no cambia de golpe: a partir de aquí sigue a la camisa con retraso.
+  if (s.hours > 0 && s.Tprod == null) s.Tprod = r1(steadyT(s));
   s.Tj = t;
-  log(s, `Fija la camisa del FD-401 a ${t} °C`);
+  log(s, t === COOL_WATER_T ? `Pasa la camisa del FD-401 a agua de torre (${t} °C)` : `Fija la camisa del FD-401 a ${t} °C`);
+}
+
+/** Paso 7: enfriar 30 min con la camisa fría. */
+export function cool(s: NState) {
+  if (s.hours === 0 || s.discharged) return;
+  if (s.Tj > 25) {
+    note(s, `La camisa sigue a ${s.Tj} °C: así el producto no se enfría. Pulsa «Agua de torre ${COOL_WATER_T} °C» en Camisa TI-401.`, "Supervisor");
+    return;
+  }
+  if (s.Tprod == null) s.Tprod = r1(steadyT(s));
+  s.coolMin = (s.coolMin ?? 0) + 30;
+  passTime(s, 30);
+  log(s, `Enfría 30 min con agua de torre por la camisa${s.agitOn ? " y el agitador girando" : ", sin agitar"}: TI-402 ${fmt(productT(s))} °C`);
+  if (!s.agitOn) note(s, "Sin agitar, el producto se enfría muy despacio: la torta seca aísla y solo se enfría la capa que toca la pared. Baja el agitador y ponlo a girar a ratos.");
+  point(s);
+}
+
+/** Anota en la hoja la temperatura del producto al terminar de enfriar. */
+export function recordCoolT(s: NState, value: number) {
+  if (!Number.isFinite(value)) return;
+  const real = productT(s);
+  s.coolRec = { value: r1(value), time: s.clock };
+  log(s, `Anota en la hoja: temperatura del producto al enfriar ${fmt(value)} °C`);
+  if (Math.abs(value - real) > 0.5)
+    find(s, "menor", `Temperatura de enfriado anotada (${fmt(value)} °C) distinta de la que marcaba el TI-402 (${fmt(real)} °C).`,
+      "Copia el valor tal como lo marca el instrumento en ese momento, sin redondear ni estimar: el dato tiene que ser exacto y contemporáneo (ALCOA+).", N_LESSONS.hoja);
+  if (value > COOL_MAX_T)
+    note(s, `${fmt(value)} °C no cumple la hoja (${COOL_MAX_T} °C o menos). Sigue enfriando y vuelve a anotar cuando cumpla.`, "Supervisor");
 }
 
 export function setAgit(s: NState, down: boolean, on: boolean) {
@@ -458,6 +525,7 @@ export function dryHour(s: NState) {
       "Fija la camisa entre 45 y 50 °C. Con vacío el etanol se evapora igual; subir la temperatura acorta poco y estropea el producto.", N_LESSONS.secado);
   }
   passTime(s, 60);
+  s.lastDryAt = s.clock;
   log(s, "Seca 1 hora a vacío");
   point(s);
 }
@@ -491,6 +559,13 @@ export function discharge(s: NState) {
     "Antes de descargar, toma una muestra de LOD y comprueba que da 0,5 % o menos. Sin resultado no se da el secado por terminado.", N_LESSONS.secado);
   else if (last.value > 0.5) find(s, "crítico", `Se descargó con LOD ${fmt(last.value, 2)} % (límite 0,5 %): producto húmedo.`,
     "Si el LOD no cumple, se sigue secando y se repite la muestra. Nunca se descarga con un resultado fuera de especificación.", N_LESSONS.secado);
+  const T = productT(s);
+  if (T > COOL_MAX_T)
+    find(s, "mayor", `Se descargó el producto a ${fmt(T)} °C (la hoja pide ${COOL_MAX_T} °C o menos): quema a quien lo maneja, desprende vapor de etanol y el calor lo sigue estropeando.`,
+      `Al terminar el secado, pon la camisa con agua de torre, deja el agitador girando y pulsa «Enfriar 30 min» hasta que el TI-402 marque ${COOL_MAX_T} °C o menos. Anótalo y, después, rompe el vacío con N₂ y descarga.`, N_LESSONS.secado);
+  else if (!s.coolRec)
+    find(s, "menor", "No se anotó en la hoja la temperatura del producto al enfriar.",
+      "Antes de romper el vacío, lee el TI-402 y escribe la temperatura del producto en el paso 7 de la hoja: es la prueba de que se descargó frío.", N_LESSONS.hoja);
   s.discharged = true;
   s.productKg = r1(SOLID_KG * 0.985 * (1 + s.lod / 100));
   passTime(s, 40);
@@ -516,10 +591,21 @@ export function currentStep(s: NState): NStepId {
   if (s.liquidL > 0) return "lavado2";
   if (s.blows < 2) return "soplado";
   if (!s.discharged) {
-    const last = s.samples[s.samples.length - 1];
-    return last && last.value <= 0.5 && !s.valves["XV-405"] ? "descarga" : "secado";
+    if (!dryDone(s)) return "secado";
+    return coolDone(s) ? "descarga" : "enfriado";
   }
   return "descarga";
+}
+
+/** Secado terminado: la última muestra cumple y es posterior a la última hora de secado. */
+export function dryDone(s: NState) {
+  const last = s.samples[s.samples.length - 1];
+  return !!last && last.value <= 0.5 && last.time >= (s.lastDryAt ?? s.clock - 20);
+}
+
+/** Enfriado hecho: está anotada en la hoja una temperatura de producto dentro de especificación. */
+export function coolDone(s: NState) {
+  return !!s.coolRec && s.coolRec.value <= COOL_MAX_T;
 }
 
 export function results(s: NState) {
@@ -538,13 +624,15 @@ export function migrateN(s: NState): NState {
   s.findings ??= [];
   // partidas guardadas antes de existir este paso: si ya había empezado la carga, se da por hecho
   s.inerted ??= s.r201L < SLURRY_L;
+  s.coolRec ??= null;
   return s;
 }
 
 // ---------- Pistas: qué hacer ahora y por qué ----------
 
 export type NHintAct =
-  | { kind: "handover" | "inert" | "transfer" | "filter" | "wash" | "dry" | "lod" | "discharge" | "close" | "tell" }
+  | { kind: "handover" | "inert" | "transfer" | "filter" | "wash" | "dry" | "lod" | "cool" | "discharge" | "close" | "tell" }
+  | { kind: "rec"; v: number }
   | { kind: "valve"; v: NValve }
   | { kind: "sp"; v: number }
   | { kind: "tj"; v: number }
@@ -623,8 +711,8 @@ export function nextHint(s: NState): NHint | null {
 
   if (!s.discharged) {
     const last = lastSample(s);
-    const fresh = last && last.time >= s.clock - 20;
-    const seco = fresh && last.value <= 0.5;
+    const fresh = last && last.time >= (s.lastDryAt ?? s.clock - 20);
+    const seco = dryDone(s);
     if (!seco) {
       const pre = first(
         valveHint(s, "XV-402", false, "Para secar a vacío hay que cerrar antes el nitrógeno: si no, el N₂ se va directo a la bomba de vacío."),
@@ -639,8 +727,18 @@ export function nextHint(s: NState): NHint | null {
       if (last.value < 12 && !s.agitOn) return { text: "Pulsa «Girar a ratos».", why: `El LOD es ${fmt(last.value, 2)} %: la torta ya no está pastosa. Removerla deja salir el etanol de dentro y reparte el calor.`, act: { kind: "agit", down: true, on: true } };
       return { text: `El LOD es ${fmt(last.value, 2)} % y el límite es 0,5 %: pulsa «Secar 1 hora» y luego vuelve a tomar muestra.`, why: "Se sigue secando hasta que la muestra cumple. Nunca se descarga producto húmedo.", act: { kind: "dry" } };
     }
+    if (!coolDone(s)) {
+      const T = productT(s);
+      if (T > COOL_MAX_T)
+        return first(
+          s.Tj > 25 ? { text: `El LOD cumple: el secado ha terminado. Pulsa «Agua de torre ${COOL_WATER_T} °C» en Camisa TI-401 (no cierres todavía el vacío).`, why: `Toca enfriar el producto por debajo de ${COOL_MAX_T} °C antes de romper el vacío y descargar. Un producto caliente quema, desprende vapor de etanol y se sigue estropeando con el calor. El agua de torre por la camisa le quita el calor.`, act: { kind: "tj", v: COOL_WATER_T } } : null,
+          !s.agitDown || !s.agitOn ? { text: "Agitador abajo y girando («Bajar» y «Girar a ratos»).", why: "El agitador lleva el polvo caliente del centro contra la pared fría. Sin agitar, la torta seca aísla y el centro tarda horas en enfriarse.", act: { kind: "agit", down: true, on: true } } : null,
+          { text: `Pulsa «Enfriar 30 min» hasta que el TI-402 (producto) marque ${COOL_MAX_T} °C o menos. Ahora marca ${fmt(T)} °C.`, why: "Mira el TI-402, no el TI-401: la camisa se enfría enseguida, pero lo que importa es la temperatura del producto, que va por detrás.", act: { kind: "cool" } },
+        );
+      return { text: "Lee el TI-402 (producto) y escribe su temperatura en la casilla del paso 7 de la hoja; luego pulsa «Anotar».", why: "Es la prueba de que el producto se descargó frío. Se anota en el momento y tal como lo marca el instrumento.", act: { kind: "rec", v: r1(T) } };
+    }
     return first(
-      valveHint(s, "XV-405", false, "El LOD cumple: el secado ha terminado y se cierra el vacío."),
+      valveHint(s, "XV-405", false, "El producto ya está frío: se cierra el vacío para romperlo con nitrógeno."),
       s.sp !== 0 ? { text: "Pon el regulador PCV-402 a 0,0 barg.", why: "Vas a romper el vacío con nitrógeno, y quieres que se quede a presión atmosférica (0 barg), ni a vacío ni con presión.", act: { kind: "sp", v: 0 } } : null,
       valveHint(s, "XV-402", true, "Entra nitrógeno hasta 0 barg: el equipo deja de estar a vacío sin que entre aire."),
       !s.agitDown || !s.agitOn ? { text: "Agitador abajo y girando («Bajar» y «Girar a ratos»).", why: "La pala empuja el polvo seco hacia la boca de descarga.", act: { kind: "agit", down: true, on: true } } : null,
@@ -664,6 +762,8 @@ export function applyHint(s: NState, a: NHintAct) {
     case "wash": return wash(s);
     case "dry": return dryHour(s);
     case "lod": return lodSample(s);
+    case "cool": return cool(s);
+    case "rec": return recordCoolT(s, a.v);
     case "discharge": return discharge(s);
     case "close": return closeBatch(s);
     case "tell": return tellSupervisor(s, RELEVO_AVISO);
@@ -686,6 +786,7 @@ export function modelHandover(s: NState): string[] {
     `Válvulas abiertas: ${open.length ? open.join(", ") : "ninguna"}. PI-401: ${s.p < 0 ? `${mbarAbs(s.p)} mbar abs` : `${fmt(s.p)} barg`}. Camisa ${s.Tj} °C.`,
   ];
   if (last) out.push(`Último LOD: ${fmt(last.value, 2)} % a las ${fmtClock(last.time).slice(6)}.`);
+  if (s.hours > 0) out.push(`Producto TI-402: ${fmt(productT(s))} °C${s.coolRec ? ` (anotado ${fmt(s.coolRec.value)} °C a las ${fmtClock(s.coolRec.time).slice(6)})` : ""}.`);
   const inc = s.findings.map((f) => f.text.split(":")[0]);
   if (s.mode === "relevo") inc.unshift(`la nota de relevo recibida no cuadraba (decía 2 lavados y N₂ cerrado; había 1 lavado y la XV-402 abierta)${s.supervisorTold ? ", avisado el supervisor" : ", sin avisar todavía al supervisor"}`);
   else if (s.supervisorTold) inc.push("hay avisos al supervisor en el registro");

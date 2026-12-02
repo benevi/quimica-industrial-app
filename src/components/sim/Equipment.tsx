@@ -66,11 +66,11 @@ export function Pipe({ d, flow, color = "#f2c96b" }: { d: string; flow: boolean;
 }
 
 export function Valve({ x, y, open, label, vertical }: { x: number; y: number; open: boolean; label: string; vertical?: boolean }) {
-  // Además del color, la forma: abierta hueca, cerrada rellena (como una válvula cerrada en un P&ID)
+  // El estado va por la forma: abierta hueca (borde azul del acento), cerrada rellena de rojo, como en un P&ID. Sin verde.
   const fill = open ? "#ffffff" : "#dc2626";
   return (
     <g transform={`translate(${x} ${y})${vertical ? " rotate(90)" : ""}`}>
-      <path d="M-11 -7 L0 0 L-11 7 Z M11 -7 L0 0 L11 7 Z" fill={fill} stroke={open ? "#16a34a" : "#1f2937"} strokeWidth={open ? 2.2 : 1.2} />
+      <path d="M-11 -7 L0 0 L-11 7 Z M11 -7 L0 0 L11 7 Z" fill={fill} stroke={open ? "#2447c9" : "#1f2937"} strokeWidth={open ? 2.2 : 1.2} />
       <text x={0} y={vertical ? -12 : 19} textAnchor="middle" fontSize={9} fontWeight={700} fill="#1f2937" fontFamily="ui-monospace, Consolas, monospace" transform={vertical ? "rotate(-90)" : undefined}>{label}</text>
     </g>
   );
@@ -277,7 +277,7 @@ export function MiniTrend({ points, series, limit, band, empty }: { points: Tren
   return (
     <div className="rounded-[var(--radius)] bg-[#1b2030]">
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`Tendencia: ${series.map((s) => s.label).join(", ")}`}>
-        {band && <rect x={pad} y={y(band[1], s0.max)} width={W - pad - 12} height={y(band[0], s0.max) - y(band[1], s0.max)} fill="#166534" opacity={0.35} />}
+        {band && <rect x={pad} y={y(band[1], s0.max)} width={W - pad - 12} height={y(band[0], s0.max) - y(band[1], s0.max)} fill="#94a3b8" opacity={0.22} />}
         {limit != null && <rect x={pad} y={y(s0.max, s0.max)} width={W - pad - 12} height={y(limit, s0.max) - y(s0.max, s0.max)} fill="#7f1d1d" opacity={0.22} />}
         {[0, 0.25, 0.5, 0.75, 1].map((f) => (
           <g key={f}>
@@ -299,7 +299,7 @@ export function MiniTrend({ points, series, limit, band, empty }: { points: Tren
           <span key={s.key} style={{ color: s.color }}>━ {s.label} ({s.unit}, 0–{(s.fmt ?? String)(s.max)})</span>
         ))}
         {limit != null && <span className="text-[#ef4444]">┅ límite {(s0.fmt ?? String)(limit)}</span>}
-        {band && <span className="text-[#4ade80]">■ rango {band[0]}–{band[1]}</span>}
+        {band && <span className="text-[#cbd5e1]">■ rango {band[0]}–{band[1]} (franja gris)</span>}
       </div>
     </div>
   );

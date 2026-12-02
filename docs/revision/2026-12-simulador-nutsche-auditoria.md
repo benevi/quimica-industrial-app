@@ -105,9 +105,7 @@ axe-core (wcag2a, wcag2aa) en claro y oscuro: inicio, relevo, aviso, revisión, 
 
 ## Pendiente y propuestas
 
-- **Enfriar antes de descargar** (media). `secado-a-fondo` enfría el producto por debajo de 30 °C antes de romper el
-  vacío y descargar. La hoja del FD-401 no lo pide y el producto sale a 50 °C. Propuesta: paso «Enfriar la camisa a ≤ 30 °C»
-  y observación si se descarga caliente. No lo he añadido porque cambia la hoja y el tiempo del lote: decidirlo antes.
+- ~~Enfriar antes de descargar~~: hecho (ver «Enfriado del producto y válvulas sin verde», abajo).
 - **Muestra de LOD a vacío** (baja). En la lección se para el giro y se rompe el vacío con N₂ para muestrear; aquí la
   muestra se toma sin tocar nada. Podría pedirlo la hoja.
 - **Propuesta para `ui.tsx` (compartido, no tocado)**: `Btn` usa `transition-colors`; axe, justo después de un clic en
@@ -121,3 +119,69 @@ axe-core (wcag2a, wcag2aa) en claro y oscuro: inicio, relevo, aviso, revisión, 
   de comprobación (lote, paso, válvulas, valores, incidencias).
 - Más hojas de auditoría del FX-202 (Nutsche) con errores propios del filtro-secador: torta agrietada sin anotar el
   alisado, LOD sin hora, soplados que no cuadran con el tiempo.
+
+## Enfriado del producto y válvulas sin verde (2 de diciembre de 2026)
+
+### Enfriado antes de descargar (Nutsche FD-401)
+
+Fuentes en el repositorio (no se ha añadido ningún dato que no esté en ellas):
+
+- `secado-a-fondo`: «Enfrías el producto por debajo de 30 °C, rompes el vacío con nitrógeno…» (ejemplo resuelto); «Romper
+  el vacío con nitrógeno y enfriar antes de abrir… un producto frío desprende menos vapor y no quema»; la hoja anota
+  «temperatura de producto al enfriar»; degradación por «demasiada temperatura o demasiado tiempo».
+- `filtros-a-fondo`, secuencia del filtro-secador: «8. Enfriado. Se pasa fluido frío por la camisa. Por qué: no se descarga
+  producto caliente, ni por las personas ni por el producto», antes de «9. Rotura del vacío con nitrógeno». En la hoja:
+  «temperatura final del producto».
+- `destilacion-a-fondo` (NTP 464): enfriar antes de romper el vacío.
+- Agua de torre a 15 °C: el mismo valor de ejemplo del reactor R-204 (`docs/simulador-reactor.md`); la lección de
+  servicios (`reactor-y-servicios`) dice que el agua de torre enfría «hasta algo por encima de la temperatura del agua».
+- No verificado en las lecciones y por eso **no** se dice: que el producto caliente «absorba humedad». Las constantes de
+  tiempo del enfriado (60 min con agitación, 180 min sin ella) son del modelo didáctico, no de un equipo real: con ellas
+  se tarda una hora en bajar de unos 46 °C a 26 °C.
+
+Cambios:
+
+- Motor (`src/sim/nutsche.ts`): paso nuevo `enfriado` («7. Enfriar el producto», con porqué y lección); la descarga pasa
+  a ser el 8. Ids anteriores sin cambios. `COOL_MAX_T` (30 °C) y `COOL_WATER_T` (15 °C). El TI-402 deja de saltar de golpe:
+  al cambiar la camisa con el secado empezado, el producto la sigue con retraso (`Tprod`). Acciones `cool` («Enfriar 30
+  min», exige camisa fría y explica que sin agitar va muy despacio) y `recordCoolT` (casilla de la hoja). Campos nuevos
+  opcionales en `NState`: `Tprod`, `lastDryAt`, `coolMin`, `coolRec`; la clave `quimica-app:nutsche:v1` no cambia y
+  `migrateN` acepta partidas antiguas.
+- Observaciones: descargar con el producto por encima de 30 °C (**mayor**, con cómo y `secado-a-fondo`); descargar frío
+  sin anotar la temperatura (menor); temperatura anotada distinta de la del TI-402 (menor, ALCOA+). Romper el vacío en
+  caliente da un aviso del supervisor (sin observación: la observación va en la descarga). Anotar más de 30 °C no da el
+  paso por hecho y el supervisor pide seguir enfriando.
+- Pistas: tras el LOD conforme, camisa a agua de torre (sin cerrar el vacío), agitador abajo y girando, «Enfriar 30 min»
+  hasta TI-402 ≤ 30 °C («mira el TI-402, no el TI-401»), anotar, y entonces cerrar el vacío y romperlo con N₂.
+  Una muestra de LOD vale si es posterior a la última hora de secado (`dryDone`), no si es de los últimos 20 min.
+- Pantalla (`NutscheSim.tsx`): botón «Agua de torre 15 °C» en la camisa, fila «Enfriado» con la lectura del TI-402,
+  casilla del paso 7 con especificación (≤ 30 °C) y «dónde lo lees» (TI-402 producto, no la camisa TI-401), camisa en
+  cian en el dibujo cuando está fría.
+- Relevo: la nota del turno de mañana dice ahora «Falta soplar con N₂, secar y enfriar»; la nota modelo da la temperatura
+  del producto y la anotada.
+- `check:sim`, escenario 8e: el paso va entre secado y descarga; siguiendo las pistas, los dos modos enfrían con el vacío
+  puesto, anotan un valor que cuadra con el TI-402, descargan a ≤ 30 °C y salen sin observaciones; descargar caliente da
+  el aviso y la observación mayor y no cumple la misión; con la camisa caliente «Enfriar» no enfría; sin agitar enfría
+  más despacio; anotar un valor falso es observación menor; anotar más de 30 °C no cierra el paso.
+
+### Válvulas abiertas y gráficas sin verde
+
+Decisión de Victor: nada de verde en la app. Cambiado en `Valves.tsx` (`ValveGlyph` con el azul del acento y el fondo de
+la superficie, así se ve en claro y en oscuro), `Equipment.tsx` (válvula del dibujo y banda «rango» de `MiniTrend`),
+`PlantView.tsx` (válvulas, etiqueta de válvula abierta en azul suave, círculo de etapa hecha, bomba de adición en marcha,
+tarjeta «ok») y `Reactor.tsx` (banda de la tendencia). La banda de rango pasa a gris con la leyenda «■ rango 45–50
+(franja gris)». El estado sigue sin depender del color: símbolo hueco o relleno y el texto «abierta»/«cerrada».
+
+Líneas de servicio: «Agua» y «Agua cal.» eran el mismo verde. Ahora agua en violeta (`#7c3aed`) y agua caliente en naranja
+oscuro (`#c2410c`), distintos del aire (azul), el nitrógeno (ocre), el vapor (rojo) y el glicol (cian); leyenda con
+«Agua caliente», que faltaba. Leyenda del Nutsche: «Abierta: símbolo hueco · cerrada: símbolo relleno». Texto del guiado:
+«queda hueca, con el borde azul».
+
+Comprobado en una copia (puerto 3070) con Playwright: enfriar, anotar y pasar al paso 8; revisión de un lote descargado
+caliente. axe-core (wcag2a, wcag2aa) en claro y oscuro en `/simulador` (portada y lote guiado) y `/simulador/nutsche`
+(inicio, enfriado, anotado y revisión): 0 violaciones. `npm run lint`, `npx tsc --noEmit`, `npm run check:sim`,
+`npm run check:certs`. Sin `build` ni commit.
+
+Pendiente: la línea de CLAUDE.md «Decidir con Victor si el verde de las válvulas abiertas se queda como código de planta»
+ya está resuelta (no se ha editado CLAUDE.md). Detalle viejo visto de paso: en el registro, la muestra de LOD se anota
+20 min después de la hora que guarda la muestra (`lodSample`); no se ha tocado.

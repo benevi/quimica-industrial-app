@@ -140,7 +140,7 @@ export function NutscheSim() {
           <Controls s={s} act={act} dis={dis} coach={<Coach s={s} hints={hints} setHints={setHints} />} />
         </div>
         <div className="space-y-4">
-          <StepsSheet s={s} />
+          <StepsSheet s={s} act={act} dis={dis} />
           <Card
             title={
               <>
@@ -150,7 +150,7 @@ export function NutscheSim() {
                 </span>
               </>
             }
-            right={<span className="text-xs text-muted">Verde abierta · rojo cerrada</span>}
+            right={<span className="text-xs text-muted">Abierta: símbolo hueco · cerrada: símbolo relleno</span>}
           >
             <ul className="grid gap-2">
               {N.N_VALVE_IDS.map((v) => (
@@ -184,7 +184,7 @@ function Start({ onStart }: { onStart: (m: NState["mode"]) => void }) {
           </h2>
           <p className="mt-2 leading-relaxed text-muted">
             La suspensión ya cristalizada está en el <span className="font-mono">R-201</span>. Cárgala en el <span className="font-mono">FD-401</span>,
-            fíltrala con nitrógeno, lava la torta, sóplala, sécala a vacío y descárgala. La hoja de producción marca en ámbar el paso que te toca.
+            fíltrala con nitrógeno, lava la torta, sóplala, sécala a vacío, enfríala y descárgala. La hoja de producción marca en ámbar el paso que te toca.
           </p>
           <p className="mt-2 leading-relaxed text-muted">
             No hace falta saber química: el recuadro «Qué hacer ahora» te dice cada paso y por qué, y los avisos del supervisor te explican qué ha fallado.
@@ -201,7 +201,7 @@ function Start({ onStart }: { onStart: (m: NState["mode"]) => void }) {
             {[
               ["Tipo", "Filtro-secador Nutsche"],
               ["Viene de", "R-201"],
-              ["Operaciones", "Filtrar, lavar, soplar, secar a vacío"],
+              ["Operaciones", "Filtrar, lavar, soplar, secar a vacío, enfriar"],
               ["Producto", "FX-202"],
             ].map(([k, v]) => (
               <div key={k} className="flex flex-col gap-0.5 py-2">
@@ -340,7 +340,60 @@ function Handover({ s, act }: { s: NState; act: NAct }) {
   );
 }
 
-function StepsSheet({ s }: { s: NState }) {
+/** Casilla del paso 7: temperatura del producto al terminar de enfriar, con su especificación y de dónde se lee. */
+function CoolField({ s, act, dis, now }: { s: NState; act: NAct; dis: boolean; now: boolean }) {
+  const [val, setVal] = useState("");
+  const rec = s.coolRec;
+  const num = Number(val.replace(",", "."));
+  const ok = val.trim() !== "" && Number.isFinite(num);
+  const save = () => {
+    if (!ok || dis) return;
+    act((x) => N.recordCoolT(x, num));
+    setVal("");
+  };
+  return (
+    <div className="mt-2 rounded-[var(--radius)] border border-line bg-surface p-2.5 text-xs">
+      <label htmlFor="nu-cool" className="font-medium text-ink">
+        Temperatura del producto al terminar de enfriar
+      </label>
+      <p className="mt-0.5 text-muted">
+        Especificación: <span className="font-mono">≤ {N.COOL_MAX_T} °C</span>. Dónde lo lees: <span className="font-mono">TI-402</span> producto, en los
+        indicadores del FD-401 (no la camisa <span className="font-mono">TI-401</span>).
+      </p>
+      {rec && (
+        <p className="mt-1 text-ink">
+          Anotado: <span className="font-mono">{N.fmt(rec.value)} °C</span> a las <span className="font-mono">{N.fmtClock(rec.time).slice(6)}</span>{" "}
+          {rec.value <= N.COOL_MAX_T ? <Badge tone="ok">Cumple</Badge> : <Badge tone="bad">No cumple</Badge>}
+        </p>
+      )}
+      {now && !s.discharged && (
+        <form
+          className="mt-1.5 flex flex-wrap items-center gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            save();
+          }}
+        >
+          <input
+            id="nu-cool"
+            inputMode="decimal"
+            value={val}
+            disabled={dis}
+            onChange={(e) => setVal(e.target.value)}
+            placeholder="p. ej. 28,4"
+            className="w-24 rounded-[var(--radius)] border border-line-strong bg-surface px-2 py-1 font-mono"
+          />
+          <span className="text-muted">°C</span>
+          <Btn disabled={dis || !ok} onClick={save}>
+            Anotar
+          </Btn>
+        </form>
+      )}
+    </div>
+  );
+}
+
+function StepsSheet({ s, act, dis }: { s: NState; act: NAct; dis: boolean }) {
   const cur = N.currentStep(s);
   const idx = N.N_STEPS.findIndex((x) => x.id === cur);
   return (
@@ -369,6 +422,7 @@ function StepsSheet({ s }: { s: NState }) {
                 )}
               </div>
               <div className="text-xs text-muted">{st.spec}</div>
+              {st.id === "enfriado" && (now || s.coolRec) && <CoolField s={s} act={act} dis={dis} now={now} />}
               {now && (
                 <p className="mt-1.5 text-xs leading-relaxed text-ink">
                   <span className="font-medium">Por qué: </span>
@@ -473,6 +527,7 @@ function Controls({ s, act, dis, coach }: { s: NState; act: NAct; dis: boolean; 
             {[40, 45, 50, 55, 60, 70].map((t) => (
               <Btn key={t} pressed={s.Tj === t} disabled={dis} onClick={() => act((x) => N.setTj(x, t))}>{t} °C</Btn>
             ))}
+            <Btn pressed={s.Tj === N.COOL_WATER_T} disabled={dis} onClick={() => act((x) => N.setTj(x, N.COOL_WATER_T))}>Agua de torre {N.COOL_WATER_T} °C</Btn>
           </div>
         </div>
         <div className={row}>
@@ -492,6 +547,17 @@ function Controls({ s, act, dis, coach }: { s: NState; act: NAct; dis: boolean; 
               <span className="text-xs">
                 Último LOD: <span className="font-mono">{N.fmt(s.samples[s.samples.length - 1].value, 2)} %</span>{" "}
                 {s.samples[s.samples.length - 1].value <= 0.5 ? <Badge tone="ok">Cumple</Badge> : <Badge tone="bad">No cumple</Badge>}
+              </span>
+            )}
+          </div>
+        </div>
+        <div className={row}>
+          <span className="font-medium">Enfriado</span>
+          <div className={ctl}>
+            <Btn disabled={dis || s.hours === 0 || s.discharged} onClick={() => act(N.cool)}>Enfriar 30 min</Btn>
+            {s.hours > 0 && (
+              <span className="text-xs text-muted">
+                producto TI-402 <span className="font-mono text-ink">{N.fmt(N.productT(s))} °C</span> · la hoja pide {N.COOL_MAX_T} °C o menos antes de romper el vacío
               </span>
             )}
           </div>
@@ -645,7 +711,7 @@ function NutscheSvg({ s, onValve }: { s: NState; onValve?: (v: NValve) => void }
   const washing = s.washes > 0 && s.liquidL > 0 && s.liquidL <= 100;
   const n2Flow = s.valves["XV-402"] && s.p > 0.2;
   const filtFlow = s.valves["XV-403"] && n2Flow && s.liquidL > 0;
-  const jacket = s.Tj > 50 ? "#dc2626" : s.Tj >= 45 ? "#f97316" : "#94a3b8";
+  const jacket = s.Tj > 50 ? "#dc2626" : s.Tj >= 45 ? "#f97316" : s.Tj <= 20 ? "#0891b2" : "#94a3b8";
   const wet = Math.min(1, s.lod / 30);
   const cake = `rgb(${Math.round(255 - 12 * wet)},${Math.round(252 - 30 * wet)},${Math.round(240 - 70 * wet)})`;
   const bladeY = s.agitDown ? cakeTop + Math.min(14, cakeH / 2) : 130;

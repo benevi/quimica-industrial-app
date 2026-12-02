@@ -117,7 +117,7 @@ export type TaskKind = "proceso" | "hoja" | "firma" | "siguiente";
 
 const openV = (s: Sim, v: ValveId): Task => ({
   title: `Abre la válvula ${v}`,
-  detail: `${E.VALVES[v].name}. Pulsa «Abrir» en el recuadro «Válvulas» o haz clic en la válvula del dibujo de la planta: queda hueca, con el borde verde. Sin abrirla no pasa nada por esa línea.`,
+  detail: `${E.VALVES[v].name}. Pulsa «Abrir» en el recuadro «Válvulas» o haz clic en la válvula del dibujo de la planta: queda hueca, con el borde azul. Sin abrirla no pasa nada por esa línea.`,
   valve: v,
 });
 const closeV = (s: Sim, v: ValveId, why = "La operación ha terminado: se cierra para que no pase nada por esa línea sin querer."): Task => ({ title: `Cierra la válvula ${v}`, detail: `${E.VALVES[v].name}. ${why}`, valve: v });

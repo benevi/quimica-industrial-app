@@ -183,8 +183,9 @@ Los planes son de noviembre de 2026; parte ya está construida. Compara siempre 
   del apartado 3.2 (`EVENTS` en `engine.ts`; las 4 de siempre en `CLASICAS`): báscula, etiqueta, oxígeno, puesta a tierra,
   agitador, frío, sonda, IPC, filtro, junta, vibración, vacío y LOD (las de documentación se practican en la auditoría).
   Hecha también la 3.7: misiones de planta en las certificaciones QUIE0108 y GMP (lista en `src/certs/misiones-planta.ts`,
-  comprobación en `src/sim/misiones.ts`; se marcan solas al terminar cada simulador). Decidir con
-  Victor si el verde de las válvulas abiertas se queda como código de planta.
+  comprobación en `src/sim/misiones.ts`; se marcan solas al terminar cada simulador). Las válvulas
+  abiertas ya no van en verde (2/12/2026): hueco con borde azul y texto «abierta»; el agua de servicio va en violeta.
+  El Nutsche tiene el paso de enfriar el producto (≤ 30 °C) antes de descargar.
 - Edición de operador: hecha la primera versión (12 etapas, 54 lecciones básicas y 5 de ampliación, glosario, tarjetas,
   fichas de seguridad y calculadoras). Ya no se publica (ver `docs/edicion-operador.md`); su dirección antigua redirige
   a la edición completa.

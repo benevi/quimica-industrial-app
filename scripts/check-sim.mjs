@@ -257,6 +257,72 @@ for (const mode of ["normal", "relevo"]) {
   expect(!s.cracked && s.findings.some((f) => f.sev === "menor" && /alis/.test(f.text)) && !s.findings.some((f) => f.sev === "mayor" && /agrietada/.test(f.text)), `8c: alisar cierra las grietas y deja la observación en menor → ${s.findings.map((f) => f.sev + " " + f.text)}`);
 }
 
+// 8e. Enfriado antes de descargar (secado-a-fondo: producto por debajo de 30 °C antes de romper el vacío y descargar)
+{
+  // Lleva el lote siguiendo las pistas hasta que la pista pide enfriar (camisa a agua de torre)
+  const toCool = (mode) => {
+    const s = N.newNutsche(mode);
+    let k = 0;
+    for (let h = N.nextHint(s); h && k < 300 && !(h.act.kind === "tj" && h.act.v === N.COOL_WATER_T); h = N.nextHint(s), k++) N.applyHint(s, h.act);
+    return s;
+  };
+  for (const mode of ["normal", "relevo"]) {
+    const s = toCool(mode);
+    expect(N.dryDone(s) && N.currentStep(s) === "enfriado", `8e: con el LOD conforme el paso es «enfriado» en ${mode} (${N.currentStep(s)})`);
+    expect(N.productT(s) > N.COOL_MAX_T, `8e: al terminar el secado el producto está caliente (${N.productT(s)} °C)`);
+    expect(s.valves["XV-405"], "8e: se enfría con el vacío todavía puesto");
+    const st = N.N_STEPS.findIndex((x) => x.id === "enfriado");
+    expect(st > N.N_STEPS.findIndex((x) => x.id === "secado") && st < N.N_STEPS.findIndex((x) => x.id === "descarga"), "8e: el paso de enfriado va entre el secado y la descarga");
+  }
+  // Siguiendo las pistas: se enfría por debajo de 30 °C, se anota y se descarga frío
+  for (const mode of ["normal", "relevo"]) {
+    const s = toCool(mode);
+    let k = 0, Tdesc = null;
+    for (let h = N.nextHint(s); h && k < 300; h = N.nextHint(s), k++) {
+      if (h.act.kind === "discharge") Tdesc = N.productT(s);
+      N.applyHint(s, h.act);
+    }
+    expect(s.coolRec && s.coolRec.value <= N.COOL_MAX_T && Math.abs(s.coolRec.value - Tdesc) <= 0.5, `8e: ${mode}: la temperatura anotada cumple y cuadra con el TI-402 (${s.coolRec?.value} / ${Tdesc})`);
+    expect(Tdesc != null && Tdesc <= N.COOL_MAX_T, `8e: ${mode}: se descarga a ${N.COOL_MAX_T} °C o menos (${Tdesc})`);
+    expect(s.log.some((l) => /^Enfría 30 min/.test(l.text)) && s.log.findIndex((l) => /^Enfría/.test(l.text)) < s.log.findIndex((l) => /Cierra la XV-405/.test(l.text)), `8e: ${mode}: se enfría antes de cerrar el vacío y romperlo`);
+    expect(s.findings.length === 0, `8e: ${mode}: sin observaciones → ${s.findings.map((f) => f.text)}`);
+    expect(N.modelHandover(s).some((l) => /TI-402/.test(l)), "8e: la nota de relevo modelo da la temperatura del producto");
+  }
+  // Descargar caliente: aviso al romper el vacío y observación mayor con su cómo y su lección
+  {
+    const s = toCool("normal");
+    N.toggleValve(s, "XV-405");
+    N.setSp(s, 0);
+    N.toggleValve(s, "XV-402");
+    expect(s.log.some((l) => l.who === "Supervisor" && /rompiendo el vacío con el producto a/.test(l.text)), "8e: romper el vacío en caliente da un aviso del supervisor");
+    N.toggleValve(s, "XV-406");
+    N.discharge(s);
+    const f = s.findings.find((x) => /Se descargó el producto a/.test(x.text));
+    expect(f && f.sev === "mayor" && f.fix && f.lesson?.slug === "secado-a-fondo", `8e: descargar caliente es observación mayor con cómo y lección → ${s.findings.map((x) => x.sev + " " + x.text)}`);
+    const M = await jiti.import(root + "/sim/misiones.ts");
+    N.toggleValve(s, "XV-402"); N.toggleValve(s, "XV-406");
+    N.closeBatch(s);
+    expect(M.misionesNutsche(s).length === 0, "8e: el lote descargado en caliente no cumple la misión");
+  }
+  // Enfriar sin camisa fría no hace nada; sin agitar enfría más despacio; un dato anotado que no cuadra es observación menor
+  {
+    const a = toCool("normal");
+    const T0 = N.productT(a);
+    N.cool(a);
+    expect(N.productT(a) === T0 && a.log.at(-1).who === "Supervisor", "8e: con la camisa caliente «Enfriar» no enfría y lo explica");
+    const b = structuredClone(a);
+    N.setTj(a, N.COOL_WATER_T); N.cool(a);
+    N.setTj(b, N.COOL_WATER_T); N.setAgit(b, true, false); N.cool(b);
+    expect(N.productT(a) < N.productT(b) && N.productT(b) < T0, `8e: con el agitador girando enfría antes que sin agitar (${N.productT(a)} < ${N.productT(b)} < ${T0})`);
+    N.recordCoolT(b, 25);
+    expect(b.findings.some((f) => f.sev === "menor" && /anotada/.test(f.text)) && N.coolDone(b), "8e: anotar un valor que no marca el TI-402 es observación menor");
+    const c = structuredClone(a);
+    N.recordCoolT(c, N.productT(c));
+    expect(N.productT(c) > N.COOL_MAX_T ? !N.coolDone(c) && c.log.at(-1).who === "Supervisor" : N.coolDone(c), "8e: una temperatura anotada por encima de 30 °C no da el paso por hecho");
+  }
+  expect(N.HANDOVER_NOTE.some((l) => /enfriar/.test(l)), "8e: la nota del relevo incluye el enfriado entre lo que falta");
+}
+
 // 8d. Las lecciones que enlaza el Nutsche existen en el catálogo
 {
   const { readFileSync } = await import("node:fs");

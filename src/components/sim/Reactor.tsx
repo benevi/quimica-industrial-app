@@ -89,7 +89,7 @@ export function Vessel({
   );
 }
 
-/** Gráfica de tendencia tipo sala de control: franja roja por encima del límite y banda verde de trabajo. */
+/** Gráfica de tendencia tipo sala de control: franja roja por encima del límite y banda gris de trabajo. */
 export function Trend({ points, limitHigh, band, height = 190 }: { points: Point[]; limitHigh?: number; band?: [number, number]; height?: number }) {
   const W = 600;
   const H = height;
@@ -111,7 +111,7 @@ export function Trend({ points, limitHigh, band, height = 190 }: { points: Point
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full rounded-[var(--radius)] bg-[#1b2030]" role="img" aria-label="Tendencia de temperaturas">
       {limitHigh != null && <rect x={pad} y={y(100)} width={W - pad - 10} height={y(limitHigh) - y(100)} fill="#7f1d1d" opacity={0.22} />}
-      {band && <rect x={pad} y={y(band[1])} width={W - pad - 10} height={y(band[0]) - y(band[1])} fill="#166534" opacity={0.35} />}
+      {band && <rect x={pad} y={y(band[1])} width={W - pad - 10} height={y(band[0]) - y(band[1])} fill="#94a3b8" opacity={0.22} />}
       {[0, 20, 40, 60, 80, 100].map((v) => (
         <g key={v}>
           <line x1={pad} x2={W - 10} y1={y(v)} y2={y(v)} stroke="#2f3648" />
@@ -127,7 +127,7 @@ export function Trend({ points, limitHigh, band, height = 190 }: { points: Point
         <tspan fill="#f97316">━ masa (TI-101)</tspan>
         <tspan dx="10" fill="#22d3ee">━ camisa (TI-102)</tspan>
         {limitHigh != null && <tspan dx="10" fill="#ef4444">┅ límite {limitHigh} °C</tspan>}
-        {band && <tspan dx="10" fill="#4ade80">■ rango {band[0]}–{band[1]} °C</tspan>}
+        {band && <tspan dx="10" fill="#cbd5e1">■ rango {band[0]}–{band[1]} °C</tspan>}
       </text>
     </svg>
   );

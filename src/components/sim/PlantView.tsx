@@ -78,7 +78,7 @@ function Tag({ x, y, children }: { x: number; y: number; children: string }) {
 }
 
 function Chip({ x, y, label, value, tone = "dark", w = 112 }: { x: number; y: number; label: string; value: string; tone?: "dark" | "hot" | "bad" | "ok"; w?: number }) {
-  const fill = tone === "hot" ? "#b45309" : tone === "bad" ? "#b91c1c" : tone === "ok" ? "#166534" : "#0f172a";
+  const fill = tone === "hot" ? "#b45309" : tone === "bad" ? "#b91c1c" : tone === "ok" ? "#2447c9" : "#0f172a";
   return (
     <g>
       <rect x={x} y={y} width={w} height={38} rx={7} fill={fill} opacity={0.93} />
@@ -222,7 +222,7 @@ export function PlantView({ s, onSelect, onValve, hint = true }: { s: Sim; onSel
         </rect>
         {st(eq) === "done" && (
           <g>
-            <circle cx={x + w - 12} cy={y + 12} r={11} fill="#16a34a" />
+            <circle cx={x + w - 12} cy={y + 12} r={11} fill="#2447c9" />
             <path d={`M${x + w - 17} ${y + 12} l4 4 l7 -8`} stroke="#fff" strokeWidth={2.5} fill="none" />
           </g>
         )}
@@ -300,8 +300,8 @@ export function PlantView({ s, onSelect, onValve, hint = true }: { s: Sim; onSel
         {[
           ["Aire", "#60a5fa"],
           ["N₂", "#d4a017"],
-          ["Agua", "#16a34a"],
-          ["Agua cal.", "#16a34a"],
+          ["Agua", "#7c3aed"],
+          ["Agua cal.", "#c2410c"],
           ["Vapor", "#dc2626"],
           ["Glicol", "#0891b2"],
         ].map(([n, c], i) => {
@@ -347,9 +347,9 @@ export function PlantView({ s, onSelect, onValve, hint = true }: { s: Sim; onSel
         ))}
 
         {/* agua purificada al reactor */}
-        <path d="M69.5 104 H284 V204" stroke="#16a34a" strokeWidth={3.5} fill="none" />
+        <path d="M69.5 104 H284 V204" stroke="#7c3aed" strokeWidth={3.5} fill="none" />
         {/* agua de lavado a la centrífuga */}
-        <path d="M880 448 H790 V462" stroke="#16a34a" strokeWidth={3} fill="none" />
+        <path d="M880 448 H790 V462" stroke="#7c3aed" strokeWidth={3} fill="none" />
         {/* N2 al reactor */}
         <path d="M45 128 H300 V196" stroke="#d4a017" strokeWidth={3.5} fill="none" />
         <text x="292" y="190" textAnchor="end" fontSize={10} fill="#92400e" fontWeight={700}>N₂</text>
@@ -372,7 +372,7 @@ export function PlantView({ s, onSelect, onValve, hint = true }: { s: Sim; onSel
         <path d="M244 300 H262 V214 H300" stroke={addFlow ? "#60a5fa" : "#9fb7c6"} strokeWidth={2} fill="none" strokeDasharray={addFlow ? "9 6" : undefined}>
           {addFlow && <animate attributeName="stroke-dashoffset" from="0" to="-30" dur="0.8s" repeatCount="indefinite" />}
         </path>
-        <rect x="248" y="240" width="28" height="22" rx="5" fill="#f97316" stroke={addFlow ? "#16a34a" : "#9a3412"} strokeWidth={2} />
+        <rect x="248" y="240" width="28" height="22" rx="5" fill="#f97316" stroke={addFlow ? "#2447c9" : "#9a3412"} strokeWidth={2} />
         <rect x="254" y="228" width="16" height="12" rx="2" fill="#e2e8f0" stroke="#94a3b8" />
 
         {/* R-101 */}
@@ -494,10 +494,10 @@ export function PlantView({ s, onSelect, onValve, hint = true }: { s: Sim; onSel
                 </circle>
               )}
               <g transform={vert ? "rotate(90)" : undefined}>
-                <path d="M-11 -7 L0 0 L-11 7 Z M11 -7 L0 0 L11 7 Z" fill={open ? "#ffffff" : "#dc2626"} stroke={open ? "#16a34a" : "#1f2937"} strokeWidth={open ? 2.2 : 1.3} strokeLinejoin="round" />
+                <path d="M-11 -7 L0 0 L-11 7 Z M11 -7 L0 0 L11 7 Z" fill={open ? "#ffffff" : "#dc2626"} stroke={open ? "#2447c9" : "#1f2937"} strokeWidth={open ? 2.2 : 1.3} strokeLinejoin="round" />
               </g>
               <path d="M0 0 V-11 M-5 -11 H5" stroke="#1f2937" strokeWidth={1.8} />
-              <rect x={lx - 20} y={ly - 6.5} width={40} height={13} rx={3} fill={open ? "#dcfce7" : "#fff"} stroke={open ? "#16a34a" : "#94a3b8"} />
+              <rect x={lx - 20} y={ly - 6.5} width={40} height={13} rx={3} fill={open ? "#eef1fc" : "#fff"} stroke={open ? "#2447c9" : "#94a3b8"} />
               <text x={lx} y={ly + 3.5} textAnchor="middle" fontSize={9} fontWeight={700} fill="#1f2937">{v}</text>
             </g>
           );
@@ -569,7 +569,8 @@ export function PlantView({ s, onSelect, onValve, hint = true }: { s: Sim; onSel
         )}
       </svg>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-line bg-surface px-4 py-2.5 text-xs text-muted">
-        <span><span className="text-[#16a34a]">■</span> Agua</span>
+        <span><span className="text-[#7c3aed]">■</span> Agua</span>
+        <span><span className="text-[#c2410c]">■</span> Agua caliente</span>
         <span><span className="text-[#60a5fa]">■</span> Aire</span>
         <span><span className="text-[#d4a017]">■</span> Nitrógeno</span>
         <span><span className="text-[#dc2626]">■</span> Vapor</span>
