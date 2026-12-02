@@ -243,7 +243,7 @@ export function PlantView({ s, onSelect, onValve }: { s: Sim; onSelect: (section
   const nowEq = (SECTION_EQ[cur] ?? []).find((e) => st(e) === "now");
 
   return (
-    <div className="overflow-x-auto rounded-[var(--radius)] border border-line bg-[#f4f6f8]">
+    <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-line bg-[#f4f6f8] shadow-[var(--shadow)]">
       {/* En pantallas estrechas el dibujo no se encoge hasta ser ilegible: se desplaza con el dedo */}
       <svg viewBox="0 0 1040 640" className="block w-full min-w-[960px] md:min-w-0" role="group" aria-label="Vista de planta del lote FX-101: los equipos y las válvulas se pueden usar con el teclado">
         <defs>
@@ -568,7 +568,7 @@ export function PlantView({ s, onSelect, onValve }: { s: Sim; onSelect: (section
           </g>
         )}
       </svg>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line bg-surface px-3 py-2 text-xs text-muted">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-line bg-surface px-4 py-2.5 text-xs text-muted">
         <span><span className="text-[#16a34a]">■</span> Agua</span>
         <span><span className="text-[#60a5fa]">■</span> Aire</span>
         <span><span className="text-[#d4a017]">■</span> Nitrógeno</span>
@@ -577,7 +577,7 @@ export function PlantView({ s, onSelect, onValve }: { s: Sim; onSelect: (section
         <span><span className="text-[#b8ae8f]">■</span> Vacío y gases al lavador</span>
         <span className="inline-flex items-center gap-1"><ValveGlyph open size={18} /> Válvula abierta (hueca)</span>
         <span className="inline-flex items-center gap-1"><ValveGlyph open={false} size={18} /> Válvula cerrada (rellena)</span>
-        <span className="ml-auto text-ink">Pulsa un equipo para ver su etapa, o una válvula para abrirla o cerrarla</span>
+        <span className="basis-full text-ink">Pulsa un equipo para ver su etapa, o una válvula para abrirla o cerrarla</span>
       </div>
     </div>
   );

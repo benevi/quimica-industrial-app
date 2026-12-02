@@ -24,7 +24,7 @@ export function ValveBank({ s, act, active, sec }: { s: Sim; act: Act; active: b
   if (!ids.length) return null;
   const target = active ? currentTask(s).valve : undefined;
   return (
-    <section className="rounded-[var(--radius)] border border-line bg-surface p-4">
+    <section className="rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)] p-4 sm:p-5">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="t-h3">
           Válvulas{" "}
@@ -39,7 +39,7 @@ export function ValveBank({ s, act, active, sec }: { s: Sim; act: Act; active: b
           <ValveRow key={v} v={v} name={E.VALVES[v].name} open={s.valves[v]} disabled={!active || s.closed} target={target === v} onToggle={() => act((x) => E.toggleValve(x, v))} />
         ))}
       </ul>
-      <p className="mt-2 text-xs text-muted">Abre solo las que necesita la operación y ciérralas al terminar.</p>
+      <p className="mt-3 text-xs text-muted">Abre solo las que necesita la operación y ciérralas al terminar.</p>
     </section>
   );
 }
@@ -47,13 +47,13 @@ export function ValveBank({ s, act, active, sec }: { s: Sim; act: Act; active: b
 /** Fila de válvula manual: símbolo, código, estado y botón. `target` la marca como tu siguiente paso. */
 export function ValveRow({ v, name, open, disabled, target = false, onToggle }: { v: string; name: string; open: boolean; disabled: boolean; target?: boolean; onToggle: () => void }) {
   return (
-    <li className={`flex items-center gap-3 rounded-md border p-2 ${target ? "border-signal bg-signal-soft" : "border-line"}`}>
+    <li className={`flex items-center gap-3 rounded-[var(--radius)] border px-3 py-2.5 ${target ? "border-signal bg-signal-soft" : "border-line"}`}>
       <ValveGlyph open={open} />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-x-2">
           <span className="font-mono text-sm font-medium">{v}</span>
           <span className={`text-xs ${open ? "text-ok" : "text-bad"}`}>{open ? "abierta" : "cerrada"}</span>
-          {target && <span className="text-xs font-medium text-ink">· te toca</span>}
+          {target && <span className="inline-block whitespace-nowrap rounded-full bg-signal px-2 py-px text-xs font-medium text-on-signal">te toca</span>}
         </div>
         <div className="text-xs text-muted">{name}</div>
       </div>
@@ -63,7 +63,7 @@ export function ValveRow({ v, name, open, disabled, target = false, onToggle }: 
         onClick={onToggle}
         aria-pressed={open}
         aria-label={`${open ? "Cerrar" : "Abrir"} ${v}`}
-        className="w-20 rounded-md border border-line-strong bg-surface px-2 py-1.5 text-sm font-medium text-ink hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
+        className="min-h-9 w-20 shrink-0 rounded-[9px] border border-line-strong bg-surface px-2 py-1.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-45"
       >
         {open ? "Cerrar" : "Abrir"}
       </button>

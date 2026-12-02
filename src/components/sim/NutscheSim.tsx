@@ -60,8 +60,12 @@ export function NutscheSim() {
   const dis = waiting || s.closed;
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[var(--radius)] border border-line bg-surface px-4 py-2.5 text-sm">
-        <span className="font-mono font-medium">FX-202 · lote {s.lot}</span>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)] px-4 py-2.5 text-sm">
+        <span>
+          <span className="font-mono font-medium">FX-202</span>
+          <span className="text-muted"> · lote </span>
+          <span className="font-mono font-medium">{s.lot}</span>
+        </span>
         <Badge tone={s.mode === "relevo" ? "warn" : "neutral"}>{s.mode === "relevo" ? "Relevo de turno" : "Lote nuevo"}</Badge>
         <span className="text-muted">
           Reloj de planta <span className="font-mono text-ink">{N.fmtClock(s.clock)}</span>
@@ -138,7 +142,7 @@ export function NutscheSim() {
 
 function Start({ onStart }: { onStart: (m: NState["mode"]) => void }) {
   return (
-    <section aria-labelledby="nu-start" className="rounded-[var(--radius)] border border-line bg-surface p-6 sm:p-8">
+    <section aria-labelledby="nu-start" className="rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)] p-6 sm:p-8">
       <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_15rem]">
         <div className="max-w-[60ch]">
           <h2 id="nu-start" className="t-h2">
@@ -153,8 +157,8 @@ function Start({ onStart }: { onStart: (m: NState["mode"]) => void }) {
             <Icon name="arrow" className="h-4 w-4" />
           </button>
         </div>
-        <aside aria-label="Placa del equipo" className="h-fit rounded-[var(--radius)] border border-line-strong bg-soft p-4 font-mono text-sm">
-          <p className="border-b border-line pb-2 text-lg font-semibold text-ink">FD-401</p>
+        <aside aria-label="Placa del equipo" className="h-fit rounded-[var(--radius)] border border-line bg-soft p-4 text-sm">
+          <p className="border-b border-line pb-2 font-mono text-lg font-semibold text-ink">FD-401</p>
           <dl className="mt-2 divide-y divide-line">
             {[
               ["Tipo", "Filtro-secador Nutsche"],
@@ -162,9 +166,9 @@ function Start({ onStart }: { onStart: (m: NState["mode"]) => void }) {
               ["Operaciones", "Filtrar, lavar, soplar, secar a vacío"],
               ["Producto", "FX-202"],
             ].map(([k, v]) => (
-              <div key={k} className="flex flex-col py-1.5">
+              <div key={k} className="flex flex-col gap-0.5 py-2">
                 <dt className="text-xs text-muted">{k}</dt>
-                <dd className="text-ink">{v}</dd>
+                <dd className={`text-ink ${/\d/.test(v) ? "font-mono tabular-nums" : ""}`}>{v}</dd>
               </div>
             ))}
           </dl>
@@ -191,14 +195,14 @@ function Handover({ s, act }: { s: NState; act: NAct }) {
   const done = s.handover?.answers;
   const shown = done ?? ans;
   return (
-    <section className="relative overflow-hidden rounded-[var(--radius)] border border-signal bg-surface p-5 pl-7">
+    <section className="relative overflow-hidden rounded-[var(--radius-lg)] border border-signal bg-surface p-5 pl-7 shadow-[var(--shadow)]">
       {!done && <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-signal" />}
       <p className="text-sm text-muted">{done ? "Relevo recibido" : "Qué hacer ahora"}</p>
       <h2 className="t-h3 mt-0.5">
         Relevo de turno · <span className="font-mono">20/11 14:00</span>
       </h2>
       <div className="mt-3 grid gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
-        <div className="h-fit rotate-[-1deg] rounded-md border border-[#e5d9a8] bg-[#fef9c3] p-3 text-[#1f2937] shadow-sm" style={{ fontFamily: "'Comic Sans MS', 'Segoe Print', cursive" }}>
+        <div className="h-fit rotate-[-1deg] rounded-[var(--radius)] border border-[#e5d9a8] bg-[#fef9c3] p-3 text-[#1f2937] shadow-sm" style={{ fontFamily: "'Comic Sans MS', 'Segoe Print', cursive" }}>
           <div className="text-xs text-[#92400e]">Nota del turno de mañana</div>
           <ul className="mt-1 space-y-1 text-sm">
             {N.HANDOVER_NOTE.map((l) => (
@@ -210,7 +214,7 @@ function Handover({ s, act }: { s: NState; act: NAct }) {
         <div className="space-y-3 text-sm">
           {!done && <p>Antes de tocar nada, compara la nota con el registro de la derecha (pasos firmados) y con el panel del FD-401: válvulas, presión, totalizadores. Luego responde.</p>}
           {N.HANDOVER_QUESTIONS.map((q) => (
-            <fieldset key={q.id} className="rounded-md border border-line bg-surface p-3">
+            <fieldset key={q.id} className="rounded-[var(--radius)] border border-line bg-surface p-3">
               <legend className="px-1 font-medium">{q.q}</legend>
               <div className="space-y-1">
                 {q.options.map((o) => {
@@ -218,13 +222,13 @@ function Handover({ s, act }: { s: NState; act: NAct }) {
                   const cls = done ? (o === q.correct ? "font-medium text-ok" : picked ? "text-bad line-through" : "text-muted") : "";
                   return (
                     <label key={o} className={`flex items-start gap-2 ${cls}`}>
-                      <input type="radio" name={q.id} disabled={!!done} checked={picked} onChange={() => setAns((a) => ({ ...a, [q.id]: o }))} className="mt-1" />
+                      <input type="radio" name={q.id} disabled={!!done} checked={picked} onChange={() => setAns((a) => ({ ...a, [q.id]: o }))} className="mt-1 accent-[var(--accent)]" />
                       <span>{o}</span>
                     </label>
                   );
                 })}
               </div>
-              {done && <p className="mt-2 rounded-md bg-soft p-2 text-xs">{q.why}</p>}
+              {done && <p className="mt-2 rounded-[var(--radius)] bg-soft p-2 text-xs">{q.why}</p>}
             </fieldset>
           ))}
           {!done ? (
@@ -246,23 +250,23 @@ function StepsSheet({ s }: { s: NState }) {
   const cur = N.currentStep(s);
   const idx = N.N_STEPS.findIndex((x) => x.id === cur);
   return (
-    <section className="rounded-[var(--radius)] border border-line bg-surface">
-      <div className="border-b border-line-strong px-4 py-3">
+    <section className="rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)]">
+      <div className="border-b border-line px-4 py-3.5 sm:px-5">
         <p className="text-xs text-muted">
-          Hoja de producción · <span className="font-mono">FX-202 · lote {s.lot} · FD-401</span>
+          Hoja de producción · <span className="font-mono">FX-202</span> · lote <span className="font-mono">{s.lot}</span> · <span className="font-mono">FD-401</span>
         </p>
         <h3 className="t-h3">Aislamiento y secado</h3>
       </div>
-      <ol className="px-4 py-2">
+      <ol className="px-4 py-2 sm:px-5">
         {N.N_STEPS.map((st, i) => {
           const done = s.discharged ? true : i < idx;
           const now = !s.discharged && i === idx;
           return (
-            <li key={st.id} aria-current={now ? "step" : undefined} className={`border-b border-dashed border-line py-2 last:border-b-0 ${now ? "-mx-2 rounded-md border border-solid border-signal bg-signal-soft px-2" : ""}`}>
+            <li key={st.id} aria-current={now ? "step" : undefined} className={`border-b border-dashed border-line py-2 last:border-b-0 ${now ? "-mx-2 rounded-[var(--radius)] border border-solid border-signal bg-signal-soft px-2" : ""}`}>
               <div className="flex items-baseline justify-between gap-2 text-sm">
                 <span className="font-medium">
                   {st.title}
-                  {now && <span className="ml-2 text-xs font-medium text-ink">· te toca</span>}
+                  {now && <span className="ml-2 inline-block whitespace-nowrap rounded-full bg-signal px-2 py-px text-xs font-medium text-on-signal">te toca</span>}
                 </span>
                 {done && (
                   <span className="inline-flex items-center gap-1 text-xs text-ok">
@@ -281,58 +285,77 @@ function StepsSheet({ s }: { s: NState }) {
 
 function Controls({ s, act, dis }: { s: NState; act: NAct; dis: boolean }) {
   const [said, setSaid] = useState("");
-  const row = "flex flex-wrap items-center gap-2";
+  const row = "grid gap-x-4 gap-y-2 py-2.5 first:pt-0 sm:grid-cols-[10.5rem_minmax(0,1fr)] sm:items-center";
+  const ctl = "flex flex-wrap items-center gap-2";
   return (
     <Card title="Mandos">
-      <div className="space-y-3 text-sm">
+      <div className="divide-y divide-line text-sm">
         <div className={row}>
-          <span className="w-36 font-medium">Carga</span>
-          <Btn disabled={dis || !!s.inerted} onClick={() => act((x) => N.inert(x))}>{s.inerted ? "Inertizado y a tierra" : "Inertizar y comprobar tierra"}</Btn>
-          <Btn disabled={dis || s.r201L <= 0} onClick={() => act((x) => N.transfer(x))}>Transferir 200 L</Btn>
-          <span className="text-xs text-muted">quedan {s.r201L} L en el R-201</span>
+          <span className="font-medium">Carga</span>
+          <div className={ctl}>
+            <Btn disabled={dis || !!s.inerted} onClick={() => act((x) => N.inert(x))}>{s.inerted ? "Inertizado y a tierra" : "Inertizar y comprobar tierra"}</Btn>
+            <Btn disabled={dis || s.r201L <= 0} onClick={() => act((x) => N.transfer(x))}>Transferir 200 L</Btn>
+            <span className="text-xs text-muted">quedan {s.r201L} L en el R-201</span>
+          </div>
         </div>
         <div className={row}>
-          <span className="w-36 font-medium">Regulador N₂ PCV-402</span>
-          {[0, 0.5, 1, 1.5, 2.5].map((v) => (
-            <Btn key={v} pressed={s.sp === v} disabled={dis} onClick={() => act((x) => N.setSp(x, v))}>{N.fmt(v)} barg</Btn>
-          ))}
+          <span className="font-medium">Regulador N₂ PCV-402</span>
+          <div className={ctl}>
+            {[0, 0.5, 1, 1.5, 2.5].map((v) => (
+              <Btn key={v} pressed={s.sp === v} disabled={dis} onClick={() => act((x) => N.setSp(x, v))}>{N.fmt(v)} barg</Btn>
+            ))}
+          </div>
         </div>
         <div className={row}>
-          <span className="w-36 font-medium">Filtrar / soplar</span>
-          <Btn disabled={dis || s.cakeL <= 0 || s.discharged} onClick={() => act((x) => N.filterStep(x))}>{s.liquidL > 0 ? "Filtrar 10 min" : "Soplar N₂ 10 min"}</Btn>
-          <span className="w-36 font-medium sm:ml-4">Lavado</span>
-          <Btn disabled={dis || s.washes >= 2 || s.cakeL <= 0} onClick={() => act((x) => N.wash(x))}>Añadir 100 L de etanol frío</Btn>
+          <span className="font-medium">Filtrar / soplar</span>
+          <div className={ctl}>
+            <Btn disabled={dis || s.cakeL <= 0 || s.discharged} onClick={() => act((x) => N.filterStep(x))}>{s.liquidL > 0 ? "Filtrar 10 min" : "Soplar N₂ 10 min"}</Btn>
+          </div>
         </div>
         <div className={row}>
-          <span className="w-36 font-medium">Camisa TI-401</span>
-          {[40, 45, 50, 55, 60, 70].map((t) => (
-            <Btn key={t} pressed={s.Tj === t} disabled={dis} onClick={() => act((x) => N.setTj(x, t))}>{t} °C</Btn>
-          ))}
+          <span className="font-medium">Lavado</span>
+          <div className={ctl}>
+            <Btn disabled={dis || s.washes >= 2 || s.cakeL <= 0} onClick={() => act((x) => N.wash(x))}>Añadir 100 L de etanol frío</Btn>
+          </div>
         </div>
         <div className={row}>
-          <span className="w-36 font-medium">Agitador</span>
-          <Btn disabled={dis || !s.agitDown} onClick={() => act((x) => N.setAgit(x, false, false))}>Subir</Btn>
-          <Btn disabled={dis || s.agitDown} onClick={() => act((x) => N.setAgit(x, true, false))}>Bajar</Btn>
-          <Btn pressed={s.agitOn} disabled={dis || !s.agitDown} onClick={() => act((x) => N.setAgit(x, true, !x.agitOn))}>{s.agitOn ? "Parar giro" : "Girar a ratos"}</Btn>
+          <span className="font-medium">Camisa TI-401</span>
+          <div className={ctl}>
+            {[40, 45, 50, 55, 60, 70].map((t) => (
+              <Btn key={t} pressed={s.Tj === t} disabled={dis} onClick={() => act((x) => N.setTj(x, t))}>{t} °C</Btn>
+            ))}
+          </div>
         </div>
         <div className={row}>
-          <span className="w-36 font-medium">Secado</span>
-          <Btn disabled={dis || s.discharged} onClick={() => act(N.dryHour)}>Secar 1 hora</Btn>
-          <Btn disabled={dis || s.hours === 0 || s.discharged} onClick={() => act(N.lodSample)}>Muestra de LOD</Btn>
-          {s.samples.length > 0 && (
-            <span className="text-xs">
-              Último LOD: <span className="font-mono">{N.fmt(s.samples[s.samples.length - 1].value, 2)} %</span>{" "}
-              {s.samples[s.samples.length - 1].value <= 0.5 ? <Badge tone="ok">Cumple</Badge> : <Badge tone="bad">No cumple</Badge>}
-            </span>
-          )}
+          <span className="font-medium">Agitador</span>
+          <div className={ctl}>
+            <Btn disabled={dis || !s.agitDown} onClick={() => act((x) => N.setAgit(x, false, false))}>Subir</Btn>
+            <Btn disabled={dis || s.agitDown} onClick={() => act((x) => N.setAgit(x, true, false))}>Bajar</Btn>
+            <Btn pressed={s.agitOn} disabled={dis || !s.agitDown} onClick={() => act((x) => N.setAgit(x, true, !x.agitOn))}>{s.agitOn ? "Parar giro" : "Girar a ratos"}</Btn>
+          </div>
         </div>
         <div className={row}>
-          <span className="w-36 font-medium">Descarga</span>
-          <Btn disabled={dis || s.discharged || s.hours === 0} onClick={() => act(N.discharge)}>Descargar a bidones</Btn>
-          {s.discharged && <span className="font-mono">{N.fmt(s.productKg)} kg</span>}
+          <span className="font-medium">Secado</span>
+          <div className={ctl}>
+            <Btn disabled={dis || s.discharged} onClick={() => act(N.dryHour)}>Secar 1 hora</Btn>
+            <Btn disabled={dis || s.hours === 0 || s.discharged} onClick={() => act(N.lodSample)}>Muestra de LOD</Btn>
+            {s.samples.length > 0 && (
+              <span className="text-xs">
+                Último LOD: <span className="font-mono">{N.fmt(s.samples[s.samples.length - 1].value, 2)} %</span>{" "}
+                {s.samples[s.samples.length - 1].value <= 0.5 ? <Badge tone="ok">Cumple</Badge> : <Badge tone="bad">No cumple</Badge>}
+              </span>
+            )}
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2 border-t border-line pt-3">
-          <input value={said} onChange={(e) => setSaid(e.target.value)} placeholder="Qué le cuentas al supervisor" className="min-w-0 flex-1 rounded-md border border-line-strong bg-surface px-2.5 py-1.5" aria-label="Mensaje al supervisor" />
+        <div className={row}>
+          <span className="font-medium">Descarga</span>
+          <div className={ctl}>
+            <Btn disabled={dis || s.discharged || s.hours === 0} onClick={() => act(N.discharge)}>Descargar a bidones</Btn>
+            {s.discharged && <span className="font-mono">{N.fmt(s.productKg)} kg</span>}
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 pt-3.5">
+          <input value={said} onChange={(e) => setSaid(e.target.value)} placeholder="Qué le cuentas al supervisor" className="min-w-[min(100%,16rem)] flex-1 rounded-[var(--radius)] border border-line-strong bg-surface px-3 py-1.5" aria-label="Mensaje al supervisor" />
           <Btn disabled={dis || !said.trim()} onClick={() => { const t = said.trim(); act((x) => N.tellSupervisor(x, t)); setSaid(""); }}>Avisar al supervisor</Btn>
           <Btn tone="danger" disabled={dis || !s.discharged} onClick={() => act(N.closeBatch)}>Cerrar el lote</Btn>
         </div>
@@ -345,7 +368,8 @@ function LogCard({ s }: { s: NState }) {
   const items = [...s.log].reverse().slice(0, 14);
   return (
     <Card title="Registro de eventos">
-      <ul className="max-h-72 space-y-1 overflow-auto text-xs">
+      {items.length === 0 && <p className="text-sm text-muted">Aún no hay eventos.</p>}
+      <ul tabIndex={0} aria-label="Registro de eventos" className="max-h-72 space-y-1 overflow-auto rounded-[var(--radius)] text-xs">
         {items.map((l, i) => (
           <li key={i} className={l.who === "OP" ? "text-muted" : "text-ink"}>
             <span className="font-mono text-muted">{N.fmtClock(l.t).slice(6)}</span> · <strong>{l.who}</strong>: {l.text}

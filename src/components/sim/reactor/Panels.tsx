@@ -57,7 +57,7 @@ export function AlarmList({ s, set }: { s: State; set: Set }) {
       {s.trips.length > 0 && (
         <ul className="mb-3 space-y-1">
           {s.trips.map((t) => (
-            <li key={t} className="rounded-md border border-bad bg-bad-soft px-3 py-1.5 text-sm text-bad">
+            <li key={t} className="rounded-[var(--radius)] border border-bad bg-bad-soft px-3 py-1.5 text-sm text-bad">
               <span className="font-mono font-medium">{t}</span> {INTERLOCKS[t]}
             </li>
           ))}
@@ -68,14 +68,14 @@ export function AlarmList({ s, set }: { s: State; set: Set }) {
       ) : (
         <ul className="space-y-1.5" aria-live="polite">
           {list.map((a) => (
-            <li key={a.id} className={`flex flex-wrap items-center gap-2 rounded-md border px-3 py-1.5 text-sm ${PRIO[a.prio].cls} ${a.acked ? "opacity-70" : "font-medium"}`}>
+            <li key={a.id} className={`flex flex-wrap items-center gap-2 rounded-[var(--radius)] border px-3 py-1.5 text-sm ${PRIO[a.prio].cls} ${a.acked ? "opacity-70" : "font-medium"}`}>
               <span className="w-12 text-xs">{PRIO[a.prio].label}</span>
               <span className="font-mono text-xs">{fmtHora(a.since)}</span>
               <span className="font-mono text-xs">{a.tag}</span>
               <span className="min-w-0 flex-1">{a.text}</span>
               <span className="text-xs">{a.active ? (a.acked ? "Reconocida" : "Activa") : "Normalizada"}</span>
               {!a.acked && (
-                <button type="button" className="rounded border border-current px-2 py-0.5 text-xs" onClick={() => set((x) => ackAlarm(x, a.id))}>
+                <button type="button" className="rounded-[8px] border border-current px-2 py-0.5 text-xs font-medium" onClick={() => set((x) => ackAlarm(x, a.id))}>
                   Reconocer
                 </button>
               )}
@@ -98,17 +98,17 @@ export function Synoptic({ s }: { s: State }) {
   const on = (b: boolean) => (b ? "#d97706" : "#64748b");
   const tag = (x: number, y: number, t: string, v: string) => (
     <g>
-      <rect x={x} y={y} width={92} height={34} rx={4} fill="#1b2030" stroke="#2f3648" />
-      <text x={x + 6} y={y + 13} fontSize={10} fill="#9aa5b8">
+      <rect x={x} y={y} width={100} height={34} rx={5} fill="#1b2030" stroke="#2f3648" />
+      <text x={x + 7} y={y + 13} fontSize={10} fill="#9aa5b8">
         {t}
       </text>
-      <text x={x + 6} y={y + 28} fontSize={13} fill="#fff" fontFamily="monospace">
+      <text x={x + 7} y={y + 28} fontSize={12.5} fill="#fff" style={{ fontFamily: "var(--font-mono)" }}>
         {v}
       </text>
     </g>
   );
   return (
-    <figure className="overflow-x-auto rounded-[var(--radius)] border border-line bg-[#111522] p-2">
+    <figure className="overflow-x-auto rounded-[var(--radius-lg)] border border-line bg-[#111522] p-3 shadow-[var(--shadow)]">
       <svg viewBox="0 0 640 330" className="min-w-[560px]" role="img" aria-label="Sinóptico del reactor R-204 con sus lecturas">
         {/* Condensador */}
         <rect x={150} y={4} width={160} height={22} rx={6} fill="#1f2a3d" stroke={on(i.aguaCond)} />
@@ -164,11 +164,11 @@ export function Synoptic({ s }: { s: State }) {
         {tag(8, 160, "TI-204B masa", fmt(s.tm) + " °C")}
         {tag(8, 200, "TI-204J camisa", fmt(s.tj) + " °C")}
         {tag(8, 240, "FI-205 B", fmt(feedIndicado(s), 0) + " kg/h")}
-        {tag(540, 120, "PI-204", fmt(pGauge(s), 3) + " bar g")}
-        {tag(540, 160, "LI-204 nivel", fmt(nivel(s)) + " %")}
-        {tag(540, 200, "AI-204 O₂", fmt(o2(s), 2) + " %")}
-        {tag(540, 240, "SI-204", fmt(s.rpm, 0) + " rpm")}
-        {tag(440, 284, "PI-204D disco", fmt(s.pDisco, 2) + " bar g")}
+        {tag(532, 120, "PI-204", fmt(pGauge(s), 3) + " bar g")}
+        {tag(532, 160, "LI-204 nivel", fmt(nivel(s)) + " %")}
+        {tag(532, 200, "AI-204 O₂", fmt(o2(s), 2) + " %")}
+        {tag(532, 240, "SI-204", fmt(s.rpm, 0) + " rpm")}
+        {tag(432, 284, "PI-204D disco", fmt(s.pDisco, 2) + " bar g")}
         {tag(100, 284, "LI-204S barrera", fmt(s.barrera, 0) + " %")}
       </svg>
     </figure>
@@ -179,11 +179,11 @@ export function Synoptic({ s }: { s: State }) {
 
 function Face({ tag, title, children }: { tag: string; title: string; children: ReactNode }) {
   return (
-    <section className="rounded-[var(--radius)] border border-line bg-surface p-3">
-      <h4 className="mb-2 text-sm font-medium">
+    <section className="rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)] p-4 sm:p-5">
+      <h4 className="mb-3 text-sm font-medium">
         <span className="font-mono text-muted">{tag}</span> {title}
       </h4>
-      <div className="space-y-2 text-sm">{children}</div>
+      <div className="space-y-2.5 text-sm">{children}</div>
     </section>
   );
 }
@@ -198,13 +198,13 @@ function NumInput({ label, value, unit, min, max, stepv, onSet }: { label: strin
     setDraft(null);
   };
   return (
-    <label className="flex flex-wrap items-center justify-between gap-2">
-      <span className="text-muted">{label}</span>
-      <span className="flex items-center gap-1">
+    <label className="flex items-center justify-between gap-3">
+      <span className="min-w-0 text-muted">{label}</span>
+      <span className="flex shrink-0 items-center gap-1">
         <input
           inputMode="decimal"
           step={stepv}
-          className="w-20 rounded border border-line-strong bg-surface px-2 py-1 text-right font-mono"
+          className="w-20 rounded-[var(--radius)] border border-line-strong bg-surface px-2 py-1.5 text-right font-mono"
           value={shown}
           onChange={(e) => setDraft(e.target.value)}
           onBlur={commit}
@@ -218,8 +218,8 @@ function NumInput({ label, value, unit, min, max, stepv, onSet }: { label: strin
 
 function Toggle({ label, on, onClick, disabled, title }: { label: string; on: boolean; onClick: () => void; disabled?: boolean; title?: string }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <span className="text-muted">{label}</span>
+    <div className="flex items-center justify-between gap-3">
+      <span className="min-w-0 text-muted">{label}</span>
       <Btn pressed={on} onClick={onClick} disabled={disabled} title={title}>
         {on ? "En marcha" : "Parado"}
       </Btn>
@@ -233,7 +233,7 @@ export function Faceplates({ s, set, onMsg }: { s: State; set: Set; onMsg: (m: s
   const qj = qCamisa(s) / 1000;
   const qr = qReaccion(s) / 1000;
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid gap-4 sm:grid-cols-2">
       <Face tag="M-204" title="Agitador">
         <Toggle
           label="Motor"
@@ -409,16 +409,16 @@ export function Trends({ s }: { s: State }) {
         </div>
       }
     >
-      <div className="mb-2 flex flex-wrap gap-2 text-xs">
+      <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
         {SERIES.map((sr) => (
-          <label key={sr.key} className="flex items-center gap-1">
-            <input type="checkbox" checked={on[sr.key]} onChange={() => setOn({ ...on, [sr.key]: !on[sr.key] })} />
-            <span className="inline-block h-2 w-3 rounded" style={{ background: sr.color }} />
+          <label key={sr.key} className="flex cursor-pointer items-center gap-1.5">
+            <input type="checkbox" className="accent-[var(--accent)]" checked={on[sr.key]} onChange={() => setOn({ ...on, [sr.key]: !on[sr.key] })} />
+            <span aria-hidden className="inline-block h-2 w-3 rounded-full" style={{ background: sr.color }} />
             {sr.label} ({sr.lo} a {sr.hi} {sr.unit})
           </label>
         ))}
       </div>
-      <svg viewBox={`0 0 ${W} ${H + 18}`} className="w-full rounded-md bg-[#111522]" role="img" aria-label="Gráfico de tendencias del reactor">
+      <svg viewBox={`0 0 ${W} ${H + 18}`} className="w-full rounded-[var(--radius)] bg-[#111522]" role="img" aria-label="Gráfico de tendencias del reactor">
         {[0.25, 0.5, 0.75].map((f) => (
           <line key={f} x1={0} x2={W} y1={H * f} y2={H * f} stroke="#2f3648" />
         ))}
@@ -446,7 +446,7 @@ export function Trends({ s }: { s: State }) {
 export function Readouts({ s }: { s: State }) {
   const dT = s.tj - s.tm;
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       <Readout label="Masa TI-204A" value={fmt(tmLeida(s))} unit="°C" alert={s.alarms.some((a) => a.active && a.tag === "TI-204")} />
       <Readout label="Camisa − masa" value={fmt(dT)} unit="°C" alert={Math.abs(dT) > P.dTmax} />
       <Readout label="Presión PI-204" value={fmt(pGauge(s), 3)} unit="bar g" alert={pGauge(s) > 0.5} />

@@ -6,6 +6,7 @@ export const metadata = { title: "Auditoría de hojas de lote · Aula de Químic
 export default function AuditoriaPage() {
   return (
     <SimShell
+      wide
       mode="Auditoría"
       title="Revisa hojas de lote como QA"
       en="Batch record review"
@@ -15,7 +16,9 @@ export default function AuditoriaPage() {
         </>
       }
     >
-      <AuditMode />
+      <div className="max-w-5xl">
+        <AuditMode />
+      </div>
     </SimShell>
   );
 }

@@ -13,7 +13,7 @@ export function IncidentCard({ s, act, onRedo }: { s: Sim; act: Act; onRedo: (in
   const sec = E.SECTIONS.find((x) => x.id === inc.section)!;
   const fromIdx = inc.redoFrom ? E.SECTIONS.findIndex((x) => x.id === inc.redoFrom) : -1;
   return (
-    <section className="overflow-hidden rounded-[var(--radius)] border border-bad bg-surface" role="alertdialog" aria-labelledby="inc-title">
+    <section className="overflow-hidden rounded-[var(--radius-lg)] border border-bad bg-surface shadow-[var(--shadow)]" role="alertdialog" aria-labelledby="inc-title">
       <p className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-line bg-bad-soft px-4 py-2 text-sm text-bad">
         <Icon name="hazard" className="h-4 w-4" />
         <span className="font-medium">Incidente</span>
@@ -32,7 +32,7 @@ export function IncidentCard({ s, act, onRedo }: { s: Sim; act: Act; onRedo: (in
           <h3 className="font-medium">Por qué ha pasado</h3>
           <p className="mt-1 leading-relaxed text-muted">{inc.cause}</p>
         </div>
-        <dl className="divide-y divide-line rounded-md border border-line text-sm">
+        <dl className="divide-y divide-line rounded-[var(--radius)] border border-line text-sm">
           <Consequence label="Seguridad" text={inc.safety} />
           <Consequence label="Producto" text={inc.product + (inc.lossPct > 0 ? ` Pérdida estimada: ${E.fmtNum(inc.lossPct, 0)} % del lote.` : "")} />
           <Consequence label="GMP" text={inc.gmp} />

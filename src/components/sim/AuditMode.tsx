@@ -45,7 +45,7 @@ export function AuditMode() {
           {AUDIT_CASES.map((x) => {
             const b = best[x.id];
             return (
-              <li key={x.id} className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-[var(--radius)] border border-line bg-surface p-5">
+              <li key={x.id} className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)] p-5">
                 <div className="min-w-0 flex-1">
                   <p className="flex flex-wrap items-center gap-2 text-sm">
                     <span className="tag">Nivel {x.level.toLowerCase()}</span>
@@ -119,8 +119,8 @@ function AuditCaseView({ c, onBack, onGraded }: { c: AuditCase; onBack: () => vo
         </span>
       </div>
 
-      <section className="rounded-[var(--radius)] border border-line bg-surface p-5 text-sm">
-        <h2 className="t-h3">Eres QA: revisa el registro del lote {c.title}</h2>
+      <section className="rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)] p-5 text-sm">
+        <h2 className="t-h3">Eres QA: revisa el registro del {c.title.replace(/^Lote\b/, "lote")}</h2>
         <p className="mt-1 max-w-[68ch] leading-relaxed text-muted">{c.intro}</p>
         <p className="mt-2 max-w-[68ch] leading-relaxed">Pulsa una línea para marcarla como sospechosa y elige el tipo de error. Al terminar, entrega la revisión.</p>
         <details className="group mt-2">
@@ -132,7 +132,7 @@ function AuditCaseView({ c, onBack, onGraded }: { c: AuditCase; onBack: () => vo
             <HowTo />
           </div>
         </details>
-        <div className="mt-4 rounded-md bg-soft p-3">
+        <div className="mt-4 rounded-[var(--radius)] bg-soft p-3">
           <h3 className="font-medium">Datos de referencia</h3>
           <ul className="mt-1 list-disc space-y-0.5 pl-5 text-muted">
             {c.refs.map((r) => (
@@ -142,24 +142,24 @@ function AuditCaseView({ c, onBack, onGraded }: { c: AuditCase; onBack: () => vo
         </div>
       </section>
 
-      <section className="rounded-[var(--radius)] border border-line bg-surface">
-        <div className="border-b border-line-strong px-4 py-3">
+      <section className="rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)]">
+        <div className="border-b border-line px-4 py-3.5 sm:px-5">
           <p className="text-xs text-muted">
-            Hoja de producción · <span className="font-mono">FX-101 · lote {c.title.replace("Lote ", "")}</span> · copia para revisión
+            Hoja de producción · <span className="font-mono">FX-101</span> · lote <span className="font-mono">{c.title.replace("Lote ", "")}</span> · copia para revisión
           </p>
           <h3 className="t-h3">
             Registro de lote <span lang="en" className="text-sm font-normal text-muted">batch record</span>
           </h3>
         </div>
         {stages.map((st) => (
-          <div key={st} className="px-4">
-            <h4 className="mt-4 text-sm font-medium text-muted">{st}</h4>
+          <div key={st} className="px-4 sm:px-5">
+            <h4 className="mb-1 mt-5 text-sm font-medium text-muted">{st}</h4>
             {c.lines.filter((l) => l.stage === st).map((l) => (
               <LineRow key={l.id} l={l} mark={marks.find((m) => m.line === l.id)} onToggle={() => toggle(l.id)} onCat={(cat) => setCat(l.id, cat)} result={result} c={c} />
             ))}
           </div>
         ))}
-        <div className="flex flex-wrap items-center gap-3 border-t border-line px-4 py-3 text-sm">
+        <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-line px-4 py-3.5 text-sm sm:px-5">
           {!result ? (
             <>
               <Btn tone="primary" onClick={() => { const r = gradeAudit(c, marks); setResult(r); onGraded(r); }}>Entregar la revisión</Btn>
@@ -192,7 +192,7 @@ function LineRow({ l, mark, onToggle, onCat, result, c }: { l: AuditLine; mark?:
         : "";
   const badge = !result ? null : isErr ? (mark ? "✓ Encontrado" : "Se te pasó") : mark ? "✗ Estaba bien" : null;
   return (
-    <div className={`-mx-2 my-1 rounded-md border-b border-dashed border-line px-2 py-2 ${tone}`}>
+    <div className={`-mx-2 my-1 rounded-[var(--radius)] border-b border-dashed border-line px-2 py-2.5 ${tone || (!result ? "hover:bg-soft" : "")}`}>
       <button type="button" onClick={onToggle} disabled={!!result} className="block w-full text-left" aria-pressed={!!mark}>
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
           <span className="text-sm">{l.label}</span>
@@ -204,15 +204,15 @@ function LineRow({ l, mark, onToggle, onCat, result, c }: { l: AuditLine; mark?:
         </div>
         <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
           {l.struck?.map((h, i) => (
-            <span key={i} className="font-mono text-xs text-muted">
-              <span className="line-through">{h.value}</span>
+            <span key={i} className="text-xs text-muted">
+              <span className="font-mono line-through">{h.value}</span>
               {h.reason ? ` (${h.reason} · ${h.who} ${h.when})` : ""}
             </span>
           ))}
           {l.value ? <span className="font-mono font-medium text-ink">{l.value}</span> : <span className="italic text-muted">(en blanco)</span>}
           {(l.who || l.when) && <span className="text-xs text-muted">{l.who} · {l.when}</span>}
           {l.verif && <span className="text-xs text-muted">· verificado: {l.verif}</span>}
-          {l.note && <span className="rounded bg-warn-soft px-1.5 text-xs text-ink">{l.note}</span>}
+          {l.note && <span className="rounded-full bg-warn-soft px-2 py-px text-xs text-ink">{l.note}</span>}
           {badge && <span className="ml-auto text-xs font-medium">{badge}</span>}
         </div>
       </button>
@@ -221,7 +221,7 @@ function LineRow({ l, mark, onToggle, onCat, result, c }: { l: AuditLine; mark?:
           value={mark.cat}
           onChange={(e) => onCat(e.target.value as AuditCategory)}
           aria-label={`Tipo de error en ${l.label}`}
-          className="mt-1.5 w-full rounded-md border border-line-strong bg-surface px-2 py-1 text-sm text-ink sm:w-auto"
+          className="mt-2 w-full rounded-[var(--radius)] border border-line-strong bg-surface px-2.5 py-1.5 text-sm text-ink sm:w-auto"
         >
           {(Object.keys(AUDIT_CATEGORIES) as AuditCategory[]).map((k) => (
             <option key={k} value={k}>{AUDIT_CATEGORIES[k].label}</option>
@@ -238,7 +238,7 @@ function AuditReport({ c, r }: { c: AuditCase; r: AuditResult }) {
   const verdict = pct >= 0.85 ? "Revisión de nivel QA" : pct >= 0.5 ? "Bien, pero se te escapan cosas" : "Hay que repasar ALCOA+ y la hoja";
   const decoys = c.lines.filter((l) => l.okWhy && !r.wrong.some((w) => w.line.id === l.id));
   return (
-    <section className="space-y-3 rounded-[var(--radius)] border border-line bg-surface p-5">
+    <section className="space-y-3 rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)] p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="t-h2">
           Resultado: {r.score} de {r.max} puntos
@@ -252,7 +252,7 @@ function AuditReport({ c, r }: { c: AuditCase; r: AuditResult }) {
         {[...r.found.map((f) => ({ err: f.err, state: f.catOk ? "ok" : "half" })), ...r.missed.map((err) => ({ err, state: "miss" }))].map(({ err, state }) => {
           const line = c.lines.find((l) => l.id === err.line)!;
           return (
-            <li key={err.line} className={`rounded-md border p-3 text-sm ${state === "miss" ? "border-line-strong bg-warn-soft" : "border-line"}`}>
+            <li key={err.line} className={`rounded-[var(--radius)] border p-3 text-sm ${state === "miss" ? "border-line-strong bg-warn-soft" : "border-line"}`}>
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone={err.sev === "crítico" ? "bad" : err.sev === "mayor" ? "warn" : "neutral"}>{err.sev}</Badge>
                 <strong>{err.title}</strong>
@@ -265,7 +265,7 @@ function AuditReport({ c, r }: { c: AuditCase; r: AuditResult }) {
           );
         })}
         {r.wrong.map(({ line }) => (
-          <li key={line.id} className="rounded-md border border-bad p-3 text-sm">
+          <li key={line.id} className="rounded-[var(--radius)] border border-bad p-3 text-sm">
             <div className="flex flex-wrap items-center gap-2">
               <strong>Marcaste una línea correcta: {line.label}</strong>
               <span className="ml-auto text-xs font-medium">−1</span>
@@ -275,7 +275,7 @@ function AuditReport({ c, r }: { c: AuditCase; r: AuditResult }) {
         ))}
       </ul>
       {decoys.length > 0 && (
-        <div className="rounded-md bg-soft p-3 text-sm">
+        <div className="rounded-[var(--radius)] bg-soft p-3 text-sm">
           <div className="font-medium">Líneas que parecían sospechosas pero estaban bien (y no marcaste):</div>
           <ul className="mt-1 list-disc space-y-0.5 pl-5 text-muted">
             {decoys.map((l) => (

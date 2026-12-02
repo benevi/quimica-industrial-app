@@ -27,7 +27,7 @@ export function QAReport({ s }: { s: Sim }) {
           {areas.map((a) => {
             const k = r.findings.filter((f) => f.area === a).length;
             return (
-              <div key={a} className="rounded-md border border-line bg-soft px-3 py-2 text-sm">
+              <div key={a} className="rounded-[var(--radius)] border border-line bg-soft px-3 py-2 text-sm">
                 <div className="text-xs text-muted">{a}</div>
                 <div className={k === 0 ? "text-ok" : "text-bad"}>{k === 0 ? "Sin hallazgos" : `${k} hallazgo${k > 1 ? "s" : ""}`}</div>
               </div>
@@ -119,7 +119,7 @@ function ErpLink({ s, qa }: { s: Sim; qa: ReturnType<typeof reviewBatch>["decisi
           <p className="text-muted">En planta, lo que pasa en el lote también se registra en el ERP. Puedes practicarlo con este mismo lote.</p>
           <button
             type="button"
-            className="mt-2 rounded-md border border-line-strong px-3 py-1.5 font-medium hover:border-accent hover:text-accent"
+            className="mt-2 rounded-[var(--radius)] border border-line-strong px-3 py-1.5 font-medium hover:border-accent hover:text-accent"
             onClick={() => {
               try {
                 localStorage.setItem(FX_KEY, JSON.stringify(erpHandoff(s, qa)));

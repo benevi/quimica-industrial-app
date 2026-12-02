@@ -17,7 +17,7 @@ function FieldRow({ s, id, act, isActive, focus }: { s: Sim; id: string; act: Ac
 
   const input =
     f.kind === "select" ? (
-      <select value={val} onChange={(ev) => setVal(ev.target.value)} aria-label={f.label} className="w-full rounded-md border border-line-strong bg-surface px-2 py-1 text-sm text-ink">
+      <select value={val} onChange={(ev) => setVal(ev.target.value)} aria-label={f.label} className="w-full rounded-[var(--radius)] border border-line-strong bg-surface px-2.5 py-1.5 text-sm text-ink">
         <option value="">Elige…</option>
         {f.options!.map((o) => (
           <option key={o}>{o}</option>
@@ -31,10 +31,10 @@ function FieldRow({ s, id, act, isActive, focus }: { s: Sim; id: string; act: Ac
           inputMode={f.kind === "number" ? "decimal" : "text"}
           placeholder={f.kind === "time" ? "dd/mm hh:mm" : f.unit ?? ""}
           aria-label={f.label}
-          className="w-full min-w-0 rounded-md border border-line-strong bg-surface px-2 py-1 font-mono text-sm text-ink"
+          className="w-full min-w-0 rounded-[var(--radius)] border border-line-strong bg-surface px-2.5 py-1.5 font-mono text-sm text-ink"
         />
         {f.kind === "time" && (
-          <button type="button" className="shrink-0 rounded-md border border-line-strong bg-surface px-2 text-xs hover:border-accent hover:text-accent" onClick={() => setVal(fmtTime(s.clock))}>
+          <button type="button" className="shrink-0 rounded-[9px] border border-line-strong bg-surface px-2.5 text-xs font-medium hover:border-accent hover:text-accent" onClick={() => setVal(fmtTime(s.clock))}>
             Ahora
           </button>
         )}
@@ -42,15 +42,15 @@ function FieldRow({ s, id, act, isActive, focus }: { s: Sim; id: string; act: Ac
     );
 
   return (
-    <div className={`border-b border-dashed border-line py-2.5 last:border-b-0 ${focus ? "-mx-2 my-1 rounded-md border border-solid border-signal bg-signal-soft px-2" : ""}`} data-field={id}>
+    <div className={`border-b border-dashed border-line py-3 last:border-b-0 ${focus ? "-mx-2 my-1.5 rounded-[var(--radius)] border border-solid border-signal bg-signal-soft px-2" : ""}`} data-field={id}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
         <span className="text-sm">
           {f.label}
-          {focus && <span className="ml-2 text-xs font-medium text-ink">· te toca</span>}
+          {focus && <span className="ml-2 inline-block whitespace-nowrap rounded-full bg-signal px-2 py-px text-xs font-medium text-on-signal">te toca</span>}
         </span>
         {f.spec && (
           <span className="text-xs text-muted">
-            Esp.: <span className="font-mono">{f.spec}</span>
+            Esp.: <span className={/\d/.test(f.spec) ? "font-mono" : undefined}>{f.spec}</span>
             {f.unit ? ` ${f.unit}` : ""}
           </span>
         )}
@@ -95,7 +95,7 @@ function FieldRow({ s, id, act, isActive, focus }: { s: Sim; id: string; act: Ac
             onChange={(ev) => setReason(ev.target.value)}
             placeholder="Motivo de la corrección (obligatorio)"
             aria-label="Motivo de la corrección"
-            className="w-full rounded-md border border-line-strong bg-surface px-2 py-1 text-sm text-ink"
+            className="w-full rounded-[var(--radius)] border border-line-strong bg-surface px-2.5 py-1.5 text-sm text-ink"
           />
           <div className="flex gap-2">
             <Btn
@@ -125,7 +125,7 @@ function FieldRow({ s, id, act, isActive, focus }: { s: Sim; id: string; act: Ac
               onChange={(ev) => setLate(ev.target.value)}
               placeholder="Registro tardío: explica por qué no se anotó en su momento"
               aria-label="Motivo del registro tardío"
-              className="w-full rounded-md border border-line-strong bg-surface px-2 py-1 text-sm text-ink"
+              className="w-full rounded-[var(--radius)] border border-line-strong bg-surface px-2.5 py-1.5 text-sm text-ink"
             />
           )}
           <Btn
@@ -152,24 +152,24 @@ export function Sheet({ s, sec, act, isActive, focusId }: { s: Sim; sec: Section
   const pending = missingFields(s, sec).length;
   const title = SECTIONS.find((x) => x.id === sec)!.title;
   return (
-    <section className="rounded-[var(--radius)] border border-line bg-surface">
-      <div className="flex items-center justify-between gap-2 border-b border-line-strong px-4 py-3">
+    <section className="rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)]">
+      <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3.5 sm:px-5">
         <div>
           <p className="text-xs text-muted">
-            Hoja de producción <span lang="en">(batch record)</span> · <span className="font-mono">FX-101 · lote 26-0147</span>
+            Hoja de producción <span lang="en">(batch record)</span> · <span className="font-mono">FX-101</span> · lote <span className="font-mono">26-0147</span>
           </p>
           <h3 className="t-h3">{title}</h3>
         </div>
         {!isActive && <span className="shrink-0 rounded-full bg-soft px-2 py-0.5 text-xs text-muted">Etapa no activa</span>}
       </div>
-      <div className="px-4">
+      <div className="px-4 sm:px-5">
         {fields.length === 0 && <p className="py-3 text-sm text-muted">Esta etapa no tiene datos que anotar a mano.</p>}
         {fields.map((f) => (
           <FieldRow key={f.id} s={s} id={f.id} act={act} isActive={isActive} focus={isActive && f.id === focusId} />
         ))}
       </div>
       {sec !== "cierre" && (
-        <div className="flex flex-wrap items-center gap-2 border-t border-line px-4 py-3 text-sm">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line px-4 py-3.5 text-sm sm:px-5">
           {signed != null ? (
             <span>
               Firmado por <strong>OP</strong> · <span className="font-mono">{fmtTime(signed)}</span>

@@ -131,7 +131,7 @@ export function ReactorSim() {
 
   if (!started) {
     return (
-      <section aria-labelledby="r204-start" className="rounded-[var(--radius)] border border-line bg-surface p-6 sm:p-8">
+      <section aria-labelledby="r204-start" className="rounded-[var(--radius-lg)] border border-line bg-surface p-6 shadow-[var(--shadow)] sm:p-8">
         <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_15rem]">
           <div className="max-w-[60ch] space-y-4">
             <h2 id="r204-start" className="t-h2">
@@ -173,11 +173,12 @@ export function ReactorSim() {
             <div className="pt-2">
               <button type="button" onClick={start} className={btn.primary}>
                 Empezar el lote
+                <Icon name="arrow" className="h-4 w-4" />
               </button>
             </div>
           </div>
-          <aside aria-label="Placa del equipo" className="h-fit rounded-[var(--radius)] border border-line-strong bg-soft p-4 font-mono text-sm">
-            <p className="border-b border-line pb-2 text-lg font-semibold text-ink">R-204</p>
+          <aside aria-label="Placa del equipo" className="h-fit rounded-[var(--radius)] border border-line bg-soft p-4 text-sm">
+            <p className="border-b border-line pb-2 font-mono text-lg font-semibold text-ink">R-204</p>
             <dl className="mt-2 divide-y divide-line">
               {[
                 ["Tipo", "Reactor vitrificado"],
@@ -187,9 +188,9 @@ export function ReactorSim() {
                 ["Producto", "AX-22 · etapa 1"],
                 ["Tiempo", "Real · hasta ×300"],
               ].map(([k, v]) => (
-                <div key={k} className="flex flex-col py-1.5">
+                <div key={k} className="flex flex-col gap-0.5 py-2">
                   <dt className="text-xs text-muted">{k}</dt>
-                  <dd className="text-ink">{v}</dd>
+                  <dd className={`text-ink ${/\d/.test(v) ? "font-mono tabular-nums" : ""}`}>{v}</dd>
                 </div>
               ))}
             </dl>
@@ -203,7 +204,7 @@ export function ReactorSim() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2 rounded-[var(--radius)] border border-line bg-surface p-3">
+      <div className="flex flex-wrap items-center gap-2 rounded-[var(--radius-lg)] border border-line bg-surface p-3 shadow-[var(--shadow)]">
         <span className="font-mono text-lg tabular-nums">{fmtHora(s.t)}</span>
         <span className="text-xs text-muted">lote en marcha {fmt(s.t / 3600, 1)} h</span>
         <span className="ml-auto flex flex-wrap gap-1" role="group" aria-label="Velocidad del tiempo">
@@ -224,7 +225,7 @@ export function ReactorSim() {
       ) : (
         <>
           {msg && (
-            <div className="flex items-center justify-between gap-2 rounded-md border border-bad bg-bad-soft px-3 py-2 text-sm text-bad" role="alert">
+            <div className="flex items-center justify-between gap-2 rounded-[var(--radius)] border border-bad bg-bad-soft px-3 py-2 text-sm text-bad" role="alert">
               {msg}
               <button type="button" className="text-xs underline" onClick={() => setMsg(null)}>
                 Cerrar
@@ -264,7 +265,7 @@ export function ReactorSim() {
                   </div>
                   <label className="block">
                     <span className="text-muted">Aviso al jefe de turno y a mantenimiento</span>
-                    <textarea rows={2} className="mt-1 w-full rounded border border-line-strong bg-surface px-2 py-1" value={aviso} onChange={(e) => setAviso(e.target.value)} placeholder="Qué ves, qué has hecho y qué necesitas" />
+                    <textarea rows={2} className="mt-1 w-full rounded-[var(--radius)] border border-line-strong bg-surface px-2.5 py-1.5" value={aviso} onChange={(e) => setAviso(e.target.value)} placeholder="Qué ves, qué has hecho y qué necesitas" />
                   </label>
                   <Btn
                     onClick={() => {

@@ -218,7 +218,7 @@ export function Coach({ s }: { s: Sim }) {
   const lesson = LESSON[sec.id];
   if (s.closed) {
     return (
-      <section aria-labelledby="coach-h" className="rounded-[var(--radius)] border border-line bg-ok-soft p-5">
+      <section aria-labelledby="coach-h" className="rounded-[var(--radius-lg)] border border-line bg-ok-soft p-5">
         <p className="flex items-center gap-1.5 text-sm text-ok">
           <Icon name="check" className="h-4 w-4" /> Lote cerrado
         </p>
@@ -250,7 +250,7 @@ export function Coach({ s }: { s: Sim }) {
           Lo tienes abajo, en «Comunicación e incidencias».
         </Alert>
       )}
-      <section aria-labelledby="coach-h" aria-live="polite" className="relative overflow-hidden rounded-[var(--radius)] border border-signal bg-signal-soft">
+      <section aria-labelledby="coach-h" aria-live="polite" className="relative overflow-hidden rounded-[var(--radius-lg)] border border-signal bg-signal-soft">
         <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-signal" />
         <div className="p-5 pl-7">
           <p className="text-sm text-muted">

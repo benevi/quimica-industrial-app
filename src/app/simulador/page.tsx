@@ -18,7 +18,7 @@ export default function SimuladorPage() {
       }
     >
       <Simulator />
-      <Disclosure className="max-w-3xl" summary={<span className="font-medium">Cómo funciona el simulador</span>}>
+      <Disclosure summary={<span className="font-medium">Cómo funciona el simulador</span>}>
         <div className="max-w-[68ch] space-y-3 text-sm leading-relaxed text-muted">
           <p>
             Producto didáctico <span className="font-mono">FX-101</span>: acetilación de 4-aminofenol con anhídrido acético en agua, inspirada en la síntesis de libro del

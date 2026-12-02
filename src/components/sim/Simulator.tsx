@@ -58,7 +58,7 @@ function Start({ onStart }: { onStart: (o: StartOpts) => void }) {
     onStart({ events: ids.slice(0, 1 + Math.floor(Math.random() * 2)) });
   };
   return (
-    <section aria-labelledby="sim-start" className="space-y-8 rounded-[var(--radius)] border border-line bg-surface p-6 sm:p-8">
+    <section aria-labelledby="sim-start" className="space-y-8 rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)] p-6 sm:p-8">
       <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_15rem]">
         <div className="max-w-[60ch]">
           <h2 id="sim-start" className="t-h2">
@@ -73,17 +73,17 @@ function Start({ onStart }: { onStart: (o: StartOpts) => void }) {
             <Icon name="arrow" className="h-4 w-4" />
           </button>
         </div>
-        <aside aria-label="Datos del lote" className="h-fit rounded-[var(--radius)] border border-line-strong bg-soft p-4 font-mono text-sm">
-          <p className="border-b border-line pb-2 text-lg font-semibold text-ink">FX-101</p>
-          <dl className="mt-2 divide-y divide-line">
+        <aside aria-label="Datos del lote" className="h-fit rounded-[var(--radius)] border border-line bg-soft p-4 text-sm">
+          <p className="border-b border-line pb-2 font-mono text-lg font-semibold text-ink">FX-101</p>
+          <dl className="mt-1 divide-y divide-line">
             {[
               ["Proceso", "Lote completo"],
               ["Equipos", "Reactor, filtro, cristalizador, centrífuga y secadero"],
               ["Incidencias posibles", String(E.EVENTS.length)],
             ].map(([k, v]) => (
-              <div key={k} className="flex flex-col py-1.5">
+              <div key={k} className="flex flex-col gap-0.5 py-2">
                 <dt className="text-xs text-muted">{k}</dt>
-                <dd className="text-ink">{v}</dd>
+                <dd className={`text-ink ${/\d/.test(v) ? "font-mono tabular-nums" : ""}`}>{v}</dd>
               </div>
             ))}
           </dl>
@@ -165,16 +165,16 @@ function Incidents({ s, act }: { s: Sim; act: (fn: (s: Sim) => void) => void }) 
     <Card title="Comunicación e incidencias">
       <div className="space-y-3 text-sm">
         <div className="flex flex-wrap gap-2">
-          <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="¿Qué pasa? (para el supervisor)" aria-label="Mensaje para el supervisor" className="min-w-0 flex-1 rounded-md border border-line-strong bg-surface px-2.5 py-1.5" />
+          <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="¿Qué pasa? (para el supervisor)" aria-label="Mensaje para el supervisor" className="min-w-[min(100%,16rem)] flex-1 rounded-[var(--radius)] border border-line-strong bg-surface px-3 py-1.5" />
           <Btn disabled={s.closed || note.trim().length < 3} onClick={() => { const t = note.trim(); act((x) => E.notify(x, t)); setNote(""); }}>
             Avisar al supervisor
           </Btn>
           <Btn disabled={s.closed} onClick={() => setOpen(!open)}>{open ? "Cerrar formulario" : "Abrir desviación"}</Btn>
         </div>
         {open && (
-          <div className="space-y-2 rounded-md border border-line bg-soft p-3">
-            <textarea value={what} onChange={(e) => setWhat(e.target.value)} rows={2} placeholder="Qué ha pasado: hechos, hora, equipo, valor medido y límite" aria-label="Qué ha pasado" className="w-full rounded-md border border-line-strong bg-surface px-2.5 py-1.5" />
-            <textarea value={action} onChange={(e) => setAction(e.target.value)} rows={2} placeholder="Acción inmediata tomada" aria-label="Acción inmediata tomada" className="w-full rounded-md border border-line-strong bg-surface px-2.5 py-1.5" />
+          <div className="space-y-2 rounded-[var(--radius)] border border-line bg-soft p-3 sm:p-4">
+            <textarea value={what} onChange={(e) => setWhat(e.target.value)} rows={2} placeholder="Qué ha pasado: hechos, hora, equipo, valor medido y límite" aria-label="Qué ha pasado" className="w-full rounded-[var(--radius)] border border-line-strong bg-surface px-2.5 py-1.5" />
+            <textarea value={action} onChange={(e) => setAction(e.target.value)} rows={2} placeholder="Acción inmediata tomada" aria-label="Acción inmediata tomada" className="w-full rounded-[var(--radius)] border border-line-strong bg-surface px-2.5 py-1.5" />
             <Btn tone="primary" disabled={what.trim().length < 10 || action.trim().length < 5} onClick={() => { const w = what.trim(); const a = action.trim(); act((x) => E.openDeviation(x, w, a)); setWhat(""); setAction(""); setOpen(false); }}>
               Registrar desviación
             </Btn>
@@ -182,7 +182,7 @@ function Incidents({ s, act }: { s: Sim; act: (fn: (s: Sim) => void) => void }) 
           </div>
         )}
         {s.messages.length > 0 && (
-          <ul className="max-h-48 space-y-1.5 overflow-y-auto">
+          <ul tabIndex={0} aria-label="Mensajes" className="max-h-48 space-y-1.5 overflow-y-auto rounded-[var(--radius)]">
             {s.messages.slice().reverse().map((m, i) => (
               <li key={i}>
                 <span className="font-mono text-xs text-muted">{E.fmtTime(m.time)} · </span>
@@ -206,7 +206,7 @@ function AuditTrail({ s }: { s: Sim }) {
       }
     >
       <p className="text-xs text-muted">Quién hizo qué y cuándo. No se puede borrar ni editar: así lo exigen el Anexo 11 y la 21 CFR Part 11.</p>
-      <ol className="mt-2 max-h-80 space-y-1 overflow-y-auto font-mono text-xs">
+      <ol tabIndex={0} aria-label="Audit trail" className="mt-2 max-h-80 space-y-1 overflow-y-auto rounded-[var(--radius)] font-mono text-xs">
         {s.audit.slice().reverse().map((a, i) => (
           <li key={i}>
             {E.fmtTime(a.time)} · {a.who} · {a.what}
@@ -296,9 +296,11 @@ export function Simulator() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[var(--radius)] border border-line bg-surface px-4 py-2.5 text-sm">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)] px-4 py-2.5 text-sm">
         <span>
-          <span className="font-mono font-medium">FX-101 · lote 26-0147</span>
+          <span className="font-mono font-medium">FX-101</span>
+          <span className="text-muted"> · lote </span>
+          <span className="font-mono font-medium">26-0147</span>
           <span className="text-muted"> · 100 kg de 4-aminofenol</span>
         </span>
         <Badge tone={s.scenario === "normal" ? "neutral" : "warn"}>{s.guided ? "Lote guiado" : s.scenario === "normal" ? "Lote normal" : "Lote con incidencias"}</Badge>
@@ -333,9 +335,9 @@ export function Simulator() {
                   disabled={!reachable}
                   onClick={() => setView(i)}
                   aria-current={i === view ? "step" : undefined}
-                  className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs ${
-                    i === view ? "border-accent bg-accent-soft font-medium text-ink" : "border-transparent text-muted hover:border-line hover:text-ink"
-                  } disabled:cursor-not-allowed disabled:opacity-40`}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.8rem] ${
+                    i === view ? "border-accent bg-accent-soft font-medium text-ink" : "border-transparent text-muted hover:border-line hover:bg-surface hover:text-ink"
+                  } disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-transparent disabled:hover:bg-transparent`}
                 >
                   {done ? (
                     <Icon name="check" className="h-3.5 w-3.5 text-ok" />
@@ -392,26 +394,26 @@ export function Simulator() {
           <div className="space-y-4">
             <Sheet s={s} sec={sec.id} act={act} isActive={isActive} focusId={isActive ? nextFieldId(s) : null} />
             {view === s.section && !s.closed && !s.halt && (
-              <div className="flex justify-end">
-                <button type="button" onClick={() => redo()} className="text-xs text-muted underline underline-offset-2 hover:text-ink">
+              <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
+                <button type="button" onClick={() => redo()} className="mt-2 text-xs text-muted underline underline-offset-2 hover:text-ink">
                   Rehacer esta fase desde el principio
                 </button>
-              </div>
-            )}
-            {isActive && sec.id !== "cierre" && (
-              <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-2">
-                <span className="text-xs text-muted">Al pasar de etapa, lo que quede sin anotar contará como registro tardío.</span>
-                <Btn
-                  tone={s.signatures[sec.id] != null ? "primary" : "default"}
-                  onClick={() => {
-                    setRunning(false);
-                    act(E.advance);
-                    setView(s.section + 1);
-                  }}
-                >
-                  Pasar a la siguiente etapa
-                  <Icon name="arrow" className="h-4 w-4" />
-                </Btn>
+                {isActive && sec.id !== "cierre" && (
+                  <div className="ml-auto flex flex-col items-end gap-1.5 text-right">
+                    <Btn
+                      tone={s.signatures[sec.id] != null ? "primary" : "default"}
+                      onClick={() => {
+                        setRunning(false);
+                        act(E.advance);
+                        setView(s.section + 1);
+                      }}
+                    >
+                      Pasar a la siguiente etapa
+                      <Icon name="arrow" className="h-4 w-4" />
+                    </Btn>
+                    <span className="max-w-[34ch] text-xs text-muted">Al pasar de etapa, lo que quede sin anotar contará como registro tardío.</span>
+                  </div>
+                )}
               </div>
             )}
           </div>

@@ -266,7 +266,7 @@ export function MiniTrend({ points, series, limit, band, empty }: { points: Tren
   const H = 180;
   const pad = 36;
   if (points.length < 2) {
-    return <div className="grid h-40 place-items-center rounded-md border border-dashed border-[#2e3a35] bg-[#1b2030] px-4 text-center text-sm text-[#8fa199]">{empty}</div>;
+    return <div className="grid h-40 place-items-center rounded-[var(--radius)] border border-dashed border-[#2f3648] bg-[#1b2030] px-4 text-center text-sm text-[#9aa5b8]">{empty}</div>;
   }
   const t0 = points[0].t;
   const t1 = Math.max(points[points.length - 1].t, t0 + 30);
@@ -275,7 +275,7 @@ export function MiniTrend({ points, series, limit, band, empty }: { points: Tren
   const s0 = series[0];
   const last = points[points.length - 1];
   return (
-    <div className="rounded-md bg-[#1b2030]">
+    <div className="rounded-[var(--radius)] bg-[#1b2030]">
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`Tendencia: ${series.map((s) => s.label).join(", ")}`}>
         {band && <rect x={pad} y={y(band[1], s0.max)} width={W - pad - 12} height={y(band[0], s0.max) - y(band[1], s0.max)} fill="#166534" opacity={0.35} />}
         {limit != null && <rect x={pad} y={y(s0.max, s0.max)} width={W - pad - 12} height={y(limit, s0.max) - y(s0.max, s0.max)} fill="#7f1d1d" opacity={0.22} />}
@@ -292,7 +292,7 @@ export function MiniTrend({ points, series, limit, band, empty }: { points: Tren
             <circle cx={x(last.t)} cy={y(last[s.key] ?? 0, s.max)} r={4} fill={s.color} stroke="#fff" strokeWidth={1.2} />
           </g>
         ))}
-        <text x={pad} y={H - 6} fontSize="10" fill="#8fa199">{Math.round(t1 - t0)} min</text>
+        <text x={pad} y={H - 6} fontSize="10" fill="#9aa5b8">{Math.round(t1 - t0)} min</text>
       </svg>
       <div className="flex flex-wrap gap-x-4 gap-y-1 px-3 pb-2 text-xs text-[#cbd5e1]">
         {series.map((s) => (

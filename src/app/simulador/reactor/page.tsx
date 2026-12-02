@@ -19,7 +19,7 @@ export default function ReactorPage() {
       }
     >
       <ReactorSim />
-      <Disclosure className="max-w-3xl" summary={<span className="font-medium">Cómo funciona este simulador</span>}>
+      <Disclosure summary={<span className="font-medium">Cómo funciona este simulador</span>}>
         <div className="max-w-[68ch] space-y-3 text-sm leading-relaxed text-muted">
           <ul className="list-disc space-y-1 pl-5">
             <li>

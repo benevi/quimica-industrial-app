@@ -23,13 +23,13 @@ export function HojaPanel({ s, hoja, setHoja }: { s: State; hoja: Hoja; setHoja:
           const firmado = hoja.firmas[p.id];
           const isOpen = open === p.id;
           return (
-            <li key={p.id} className={`rounded-md border ${isOpen ? "border-accent" : "border-line"}`}>
-              <button type="button" className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm font-medium" onClick={() => setOpen(p.id)} aria-expanded={isOpen}>
+            <li key={p.id} className={`rounded-[var(--radius)] border ${isOpen ? "border-accent" : "border-line"}`}>
+              <button type="button" className="flex w-full items-center justify-between gap-2 rounded-[var(--radius)] px-3 py-2.5 text-left text-sm font-medium hover:bg-soft" onClick={() => setOpen(p.id)} aria-expanded={isOpen}>
                 <span>{p.title}</span>
                 {firmado !== undefined ? <Badge>Firmado {fmtHora(firmado)}</Badge> : p.id === firstOpen ? <Badge tone="warn">Siguiente</Badge> : null}
               </button>
               {isOpen && (
-                <div className="space-y-3 border-t border-line px-3 py-3 text-sm">
+                <div className="space-y-3 border-t border-line px-3 pb-3.5 pt-3 text-sm">
                   <ul className="list-disc space-y-1 pl-5 text-muted">
                     {p.instr.map((t) => (
                       <li key={t}>{t}</li>
@@ -40,27 +40,27 @@ export function HojaPanel({ s, hoja, setHoja }: { s: State; hoja: Hoja; setHoja:
                     const v = draft[c.id] ?? e?.value ?? "";
                     const fuera = e ? fueraDeSpec(c, e.value) : false;
                     return (
-                      <div key={c.id} className="grid gap-1 sm:grid-cols-[1fr_auto] sm:items-center">
-                        <label htmlFor={"h-" + c.id} className="text-ink">
+                      <div key={c.id} className="space-y-1.5 border-t border-dashed border-line pt-3">
+                        <label htmlFor={"h-" + c.id} className="block text-ink">
                           {c.label}
                           {c.spec && <span className="ml-1 text-xs text-muted">(hoja: {c.spec}{c.unit ? " " + c.unit : ""})</span>}
                         </label>
                         <div className="flex flex-wrap items-center gap-2">
                           {c.kind === "select" ? (
-                            <select id={"h-" + c.id} className="rounded border border-line-strong bg-surface px-2 py-1" value={v} disabled={firmado !== undefined} onChange={(ev) => setDraft({ ...draft, [c.id]: ev.target.value })}>
+                            <select id={"h-" + c.id} className="min-w-[9rem] rounded-[var(--radius)] border border-line-strong bg-surface px-2.5 py-1.5" value={v} disabled={firmado !== undefined} onChange={(ev) => setDraft({ ...draft, [c.id]: ev.target.value })}>
                               <option value="">Elige</option>
                               {c.options?.map((o) => (
                                 <option key={o}>{o}</option>
                               ))}
                             </select>
                           ) : c.kind === "text" ? (
-                            <textarea id={"h-" + c.id} rows={3} className="w-full min-w-[16rem] rounded border border-line-strong bg-surface px-2 py-1" value={v} disabled={firmado !== undefined} onChange={(ev) => setDraft({ ...draft, [c.id]: ev.target.value })} />
+                            <textarea id={"h-" + c.id} rows={3} className="w-full rounded-[var(--radius)] border border-line-strong bg-surface px-2.5 py-1.5" value={v} disabled={firmado !== undefined} onChange={(ev) => setDraft({ ...draft, [c.id]: ev.target.value })} />
                           ) : (
                             <input
                               id={"h-" + c.id}
                               inputMode={c.kind === "number" ? "decimal" : "text"}
                               placeholder={c.kind === "time" ? "hh:mm" : ""}
-                              className="w-28 rounded border border-line-strong bg-surface px-2 py-1 font-mono"
+                              className="w-32 rounded-[var(--radius)] border border-line-strong bg-surface px-2.5 py-1.5 font-mono"
                               value={v}
                               disabled={firmado !== undefined}
                               onChange={(ev) => setDraft({ ...draft, [c.id]: ev.target.value })}
@@ -176,7 +176,7 @@ function Averias({ s }: { s: State }) {
       {s.faults.map((f) => {
         const g = GUIA[f.id];
         return (
-          <article key={f.id} className="rounded-md border border-line p-3 text-sm">
+          <article key={f.id} className="rounded-[var(--radius)] border border-line p-3 text-sm">
             <h5 className="font-medium">{g.titulo}</h5>
             {f.desde === null ? (
               <p className="text-muted">No llegó a aparecer en este lote (no se dio la situación que la provoca).</p>
