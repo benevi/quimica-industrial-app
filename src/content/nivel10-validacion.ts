@@ -97,8 +97,8 @@ Seis preparaciones independientes de la misma muestra de API, cada una pesada y 
 2. **Diferencias con la media**: −0,3 · 0,2 · −0,1 · 0,5 · −0,4 · 0,1.
 3. **Al cuadrado**: 0,09 · 0,04 · 0,01 · 0,25 · 0,16 · 0,01. Suma: 0,56.
 4. **Entre n − 1 = 5**: 0,56 / 5 = 0,112 (la varianza).
-5. **Raíz**: desviación estándar s = √0,112 = 0,335 %.
-6. **RSD** = s / media × 100 = 0,335 / 99,9 × 100 = **0,33 %**.
+5. **Raíz**: desviación estándar s = √0,112 = 0,3347, unos 0,335 %.
+6. **RSD** = s / media × 100 = 0,3347 / 99,9 × 100 = **0,335 %**.
 
 **Intervalo de confianza del 95 %** de la media: media ± t × s / √n. Con 6 datos (5 grados de libertad), t = 2,571. Mitad del intervalo: 2,571 × 0,335 / √6 = 0,35. Intervalo: de 99,55 % a 100,25 %. Es la zona donde, con un 95 % de confianza, está la media verdadera.
 
