@@ -51,6 +51,7 @@ Documentos leídos:
 | Sistemas informáticos: controles contra accesos y cambios no autorizados; registro de cada cambio de dato, entrada anterior, quién y cuándo | ICH Q7, 5.43 | ídem | Leído en el documento |
 | Los documentos pueden existir en forma híbrida y hay que definir relaciones y controles entre maestros, copias y registros | EudraLex vol. 4, Capítulo 4, 4.1 | Capítulo 4 | Leído en el documento |
 | Definiciones de control en proceso, desviación, especificación y fecha de reanálisis (términos) | ICH Q7, glosario | ICH Q7 | Leído en el documento |
+| Corrección del 02/12/2026: el ejemplo de planta y el fragmento de hoja usaban el mismo lote (L-27-003, 14/01/2027) con datos incompatibles (195,0 kg y desviación DV-27-011 frente a 214,5 kg y «Desviaciones: ninguna»). El ejemplo de planta pasa a ser otro lote (L-27-005, 21/01/2027) y el pesado se hace «al día siguiente», como en el fragmento (secado de un día para otro) | Coherencia interna de la lección; revisión `docs/revision/2026-12-niveles-13-14-16-17.md` | — | Revisado; sin cambio de cifras |
 
 ## Cálculos rehechos
 
