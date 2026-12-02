@@ -98,8 +98,8 @@ export function CloudPanel() {
       <section aria-labelledby="nube-h">
         {head}
         <p className={`${box} text-sm text-muted`}>
-          La nube aún no está conectada en este ordenador (falta el archivo <code className="font-mono">.env.local</code> con los datos de Supabase). Mientras
-          tanto, usa la copia en archivo de abajo.
+          Esta versión no guarda el progreso en la nube: se queda en este navegador. Para no perderlo o para seguir en otro
+          ordenador, usa la copia en archivo de abajo.
         </p>
       </section>
     );

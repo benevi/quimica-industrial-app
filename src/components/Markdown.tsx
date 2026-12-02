@@ -98,7 +98,10 @@ export function Markdown({ children, terms }: { children: string; terms?: Term[]
   if (terms?.length) plugins.push(remarkTerms(terms));
   return (
     <div className="prose-app">
-      <ReactMarkdown remarkPlugins={plugins}>{children.trim()}</ReactMarkdown>
+      {/* Las tablas anchas se desplazan en horizontal en el móvil: con tabIndex se pueden desplazar también con el teclado */}
+      <ReactMarkdown remarkPlugins={plugins} components={{ table: (p) => <table tabIndex={0} className={p.className}>{p.children}</table> }}>
+        {children.trim()}
+      </ReactMarkdown>
     </div>
   );
 }

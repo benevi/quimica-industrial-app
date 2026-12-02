@@ -107,7 +107,7 @@ export function BackupPanel() {
 
   return (
     <div className="space-y-10">
-      <PageHeader crumbs={[{ href: "/", label: "Hoy" }, { label: "Mi progreso" }]} title="Guarda tu progreso" en="Cloud sync and backup" icon="cloud" lead={lead} />
+      <PageHeader crumbs={[{ href: "/", label: "Hoy" }, { href: "/progreso", label: "Mi progreso" }, { label: "Guardar" }]} title="Guarda tu progreso" en="Cloud sync and backup" icon="cloud" lead={lead} />
 
       <section aria-labelledby="estado-h">
         <SectionTitle id="estado-h">Cómo está tu progreso ahora</SectionTitle>

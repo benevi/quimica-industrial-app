@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getLesson, lessons, lessonsOfLevel } from "@/content";
-import { LessonCrumbs, LessonPager } from "@/components/course/LessonNav";
+import { LessonCrumbs, LessonJump, LessonPager, RememberLesson } from "@/components/course/LessonNav";
 import { levelInfo } from "@/content/blocks";
 import { Markdown } from "@/components/Markdown";
 import { Quiz } from "@/components/Quiz";
@@ -39,6 +39,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
       <article className="min-w-0 max-w-3xl space-y-6">
         <Suspense fallback={<div className="h-5" />}>
           <LessonCrumbs slug={slug} />
+          <RememberLesson slug={slug} />
         </Suspense>
 
         <header>
@@ -50,6 +51,8 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
             {lesson.titleEn}
           </p>
         </header>
+
+        <LessonJump steps={steps.map((s) => ({ id: s.id, label: s.id === "test" ? `Test de ${lesson.quiz.length} preguntas` : s.label }))} />
 
         <section className="rounded-[var(--radius-lg)] border border-line bg-surface px-5 py-5 shadow-[var(--shadow)] sm:px-7">
           <p className="text-sm font-medium text-accent">En 30 segundos</p>
@@ -74,7 +77,8 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         <Section id="idea" {...step("idea")} title="Idea clave" en="Key concept">
           <Markdown terms={lesson.terms}>{lesson.body}</Markdown>
           <p className="mt-5 text-xs text-muted">
-            Las palabras con <span className="term" style={{ cursor: "default" }}>subrayado de puntos</span> muestran su definición al pasar el ratón.
+            Las palabras con <span className="term" style={{ cursor: "default" }}>subrayado de puntos</span> muestran su definición al pasar el ratón,
+            al tocarlas o al llegar a ellas con el tabulador.
           </p>
         </Section>
 
@@ -152,7 +156,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
 
         <div id="test">
           <Suspense fallback={null}>
-            <Quiz slug={lesson.slug} questions={lesson.quiz} />
+            <Quiz slug={lesson.slug} questions={lesson.quiz} practice={practicas[lesson.slug]} />
           </Suspense>
         </div>
 
