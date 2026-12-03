@@ -117,8 +117,10 @@ La **presión** es la fuerza con que algo empuja sobre cada trozo de superficie:
 
 **La pregunta importante no es la unidad, sino desde dónde se cuenta.** Hay dos ceros posibles:
 
-- **Presión relativa o manométrica** (*gauge pressure*): cuenta desde la presión del ambiente. Se escribe **bar g** (o barg). Un manómetro abierto al aire marca 0 bar g. Es la que usan casi siempre la presión del reactor, el nitrógeno, el vapor o el aire comprimido. Puede ser negativa si hay vacío.
-- **Presión absoluta** (*absolute pressure*): cuenta desde el vacío total, donde no queda nada que empuje. Se escribe **bar abs** o **mbar abs** (o bara). Es la que se usa casi siempre para el vacío: «secar a ≤ 50 mbar abs».
+- **Presión relativa o manométrica** (*gauge pressure*): cuenta desde la presión del ambiente. Se escribe **bar g** (o barg), aunque muchas veces solo pone «bar». Un manómetro abierto al aire marca 0. Es la que usan la presión del reactor, el nitrógeno, el vapor o el aire comprimido. **Con vacío marca en negativo**: en muchas plantas el vacío se lee así, en bar de 0 a −1, por ejemplo −0,95 bar.
+- **Presión absoluta** (*absolute pressure*): cuenta desde el vacío total, donde no queda nada que empuje. Se escribe **bar abs** o **mbar abs** (o bara). Nunca es negativa. Se usa mucho para dar vacíos en mbar, sobre todo en instrucciones de secado o destilación: «secar a ≤ 50 mbar abs».
+
+Así que **el mismo vacío puede venir de dos formas**: −0,95 bar (relativa) o 50 mbar abs (absoluta). Las dos son correctas; depende del instrumento y de la costumbre de cada planta.
 
 Para pasar de una a otra, con la atmósfera redondeada a 1 bar: **absoluta ≈ relativa + 1 bar**.
 
@@ -130,7 +132,12 @@ Para pasar de una a otra, con la atmósfera redondeada a 1 bar: **absoluta ≈ r
 | Reactor presurizado con nitrógeno | 0,5 bar g | 1,5 bar abs |
 | Nitrógeno de la red de planta | 4 bar g | 5 bar abs |
 
-**¿Y si la hoja o el manómetro solo pone «bar»?** Mira el encabezado de la casilla, la instrucción y el instrumento o la etiqueta del panel: a menudo ahí dice si es g o abs. Lo habitual es que un manómetro de aguja de los de planta marque presión relativa aunque en la esfera solo ponga «bar», y que un vacío dado en mbar sea absoluto. Si no lo tienes claro, pregunta: confundir una con otra es un error de 1 bar, que en un vacío es enorme (ver el ejemplo de planta).
+**¿Y si la hoja o el manómetro solo pone «bar»?** Mira el encabezado de la casilla, la instrucción y el instrumento o la etiqueta del panel: a menudo ahí dice si es g o abs. Dos pistas que ayudan:
+
+- **Un número negativo siempre es relativa.** En absoluta no hay presiones por debajo de cero. Si el vacuómetro marca −0,9 bar, son unos 0,1 bar abs, es decir, 100 mbar abs.
+- **Lo habitual** es que un manómetro de aguja de planta marque relativa aunque en la esfera solo ponga «bar», y que un vacío dado en mbar sin signo sea absoluto.
+
+Si no lo tienes claro, pregunta: confundir una con otra es un error de 1 bar, que en un vacío es enorme (ver el ejemplo de planta).
 
 ### Truco para no equivocarte
 Escribe siempre la unidad junto al número y comprueba que "se cancela": 3,5 m³ × 1000 L/m³ = 3500 L.
@@ -143,7 +150,8 @@ En el panel ves 0,12 bar abs. 0,12 bar = 120 mbar, así que son 120 mbar abs: **
 Ahora imagina que el panel diera la misma presión en relativa: unos −0,88 bar g (0,12 − 1). Si alguien lee «150 mbar» como «150 mbar por debajo del ambiente», buscaría unos −0,15 bar g, que son unos 850 mbar abs: casi sin vacío. El disolvente no se evaporaría a 50 °C y la concentración no avanzaría. Por eso la hoja dice «abs» y por eso se mira siempre.
 `,
     batchRecord: `
-- Presión del reactor, del nitrógeno o del vapor en **bar g** (relativa) y presión de vacío en **mbar abs** (absoluta). Si la casilla solo dice «bar», comprueba en la instrucción o en el instrumento cuál es.
+- Presión del reactor, del nitrógeno o del vapor en **bar** (relativa, a veces escrito bar g).
+- Vacío en **bar negativos** (relativa, por ejemplo −0,95 bar) o en **mbar abs** (absoluta, por ejemplo 50 mbar abs), según la planta. Si la casilla solo dice «bar», comprueba en la instrucción o en el instrumento cuál es.
 - Temperatura de masa (*batch / mass temperature*) y de camisa (*jacket temperature*), en °C.
 - Volúmenes en L y masas en kg. Fíjate en qué unidad pide cada casilla.
 `,
@@ -198,6 +206,14 @@ Ahora imagina que el panel diera la misma presión en relativa: unos −0,88 bar
         ],
         answer: 1,
         explain: "Absoluta ≈ relativa + 1 bar: −0,95 + 1 = 0,05 bar abs = 50 mbar abs. Está justo en el límite. Las dos escalas miden lo mismo con un cero distinto.",
+      },
+      {
+        kind: "number",
+        q: "El vacuómetro del secadero marca −0,9 bar. Con la atmósfera redondeada a 1 bar, ¿cuántos mbar absolutos son?",
+        answer: 100,
+        tolerance: 0.001,
+        unit: "mbar abs",
+        explain: "Un valor negativo siempre es relativa. Absoluta ≈ −0,9 + 1 = 0,1 bar abs = 100 mbar abs.",
       },
     ],
   },

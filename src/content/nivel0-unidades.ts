@@ -170,23 +170,23 @@ Pon cada dato con su unidad y tacha: lo que queda tiene que ser la unidad buscad
 **Caudal: Q = v × A.** Velocidad 1,5 m/s por un tubo de 0,002 m² de sección (valor de ejemplo). m/s × m² = m³/s. Q = 1,5 × 0,002 = 0,003 m³/s; × 3600 s/h = **10,8 m³/h**.
 
 ### La presión en planta: bar, bar g y mbar abs
-En las hojas de producción y en los paneles de una planta química la presión va casi siempre en **bar**, y el vacío en **mbar**. El bar no es del SI, pero el Real Decreto 2032/2009 lo autoriza (tabla 8, arriba): 1 bar = 100 kPa = 0,1 MPa. Es cómodo porque 1 bar es, más o menos, la presión del aire a nivel del mar (la atmósfera normal es 1,013 25 bar).
+En las hojas de producción y en los paneles de una planta química la presión va casi siempre en **bar**. El vacío se da de dos formas, según el instrumento y la costumbre de cada planta: en **bar negativos** (relativa, de 0 a −1 bar, por ejemplo −0,95 bar) o en **mbar abs** (absoluta, por ejemplo 50 mbar abs). El bar no es del SI, pero el Real Decreto 2032/2009 lo autoriza (tabla 8, arriba): 1 bar = 100 kPa = 0,1 MPa. Es cómodo porque 1 bar es, más o menos, la presión del aire a nivel del mar (la atmósfera normal es 1,013 25 bar).
 
 Lo que de verdad hay que mirar es **desde qué cero se cuenta**:
 
 | | Presión relativa o manométrica | Presión absoluta |
 |---|---|---|
 | Cero | La presión del ambiente | El vacío total |
-| Cómo se escribe en planta | bar g, barg | bar abs, mbar abs, bara |
+| Cómo se escribe en planta | bar g, barg, o solo «bar» | bar abs, mbar abs, bara |
 | Qué marca al aire libre | 0 bar g | unos 1013 mbar abs |
-| Dónde la verás | Presión del reactor, nitrógeno, vapor, aire comprimido, bombas | Vacío de secaderos, destilaciones y concentraciones |
-| Puede ser negativa | Sí, con vacío | No: el mínimo es 0 |
+| Dónde la verás | Presión del reactor, nitrógeno, vapor, aire comprimido, bombas; y vacío en muchos vacuómetros y paneles (−0,95 bar) | Vacío en mbar, sobre todo en instrucciones de secado, destilación y concentración |
+| Puede ser negativa | Sí, con vacío: un número negativo siempre es relativa | No: el mínimo es 0 |
 
-La relación es **absoluta = relativa + presión atmosférica**. Para trabajar se redondea la atmósfera a 1 bar, pero la de cada día cambia con el tiempo y con la altitud; por eso los vacíos finos se dan en absoluta, que no depende del tiempo que haga.
+La relación es **absoluta = relativa + presión atmosférica**. Para trabajar se redondea la atmósfera a 1 bar, pero la de cada día cambia con el tiempo y con la altitud; por eso muchas instrucciones dan los vacíos finos en absoluta, que no depende del tiempo que haga.
 
 Ejemplos con la atmósfera redondeada a 1 bar: un vacío de 50 mbar abs son −0,95 bar g; una presión de nitrógeno de 0,5 bar g son 1,5 bar abs; −1 bar g sería el vacío total, que en la práctica no se alcanza.
 
-Si una casilla o un manómetro solo dice «bar», busca la aclaración en la instrucción, el encabezado de la casilla o la etiqueta del instrumento en el panel. Lo habitual es que un manómetro de aguja de planta marque relativa aunque en la esfera solo ponga «bar», y que un vacío en mbar sea absoluto; si no lo dice en ningún sitio, se pregunta antes de anotar o de fijar una consigna.
+Si una casilla o un manómetro solo dice «bar», busca la aclaración en la instrucción, el encabezado de la casilla o la etiqueta del instrumento en el panel. Un valor negativo siempre es relativa. Lo habitual es que un manómetro de aguja de planta marque relativa aunque en la esfera solo ponga «bar», y que un vacío en mbar sin signo sea absoluto; si no lo dice en ningún sitio, se pregunta antes de anotar o de fijar una consigna.
 
 ### Errores de unidades que cuestan caro
 Casos ficticios, inventados para esta lección.
