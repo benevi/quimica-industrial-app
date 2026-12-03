@@ -91,8 +91,8 @@ La hoja dice: *"Cargar 6,0 L de agua por cada kg de producto húmedo"*. Tu produ
     order: 3,
     title: "Unidades y conversiones",
     titleEn: "Units and conversions",
-    minutes: 15,
-    summary: "Masa, volumen, temperatura y presión: qué unidades verás en planta y cómo pasar de una a otra.",
+    minutes: 18,
+    summary: "Masa, volumen, temperatura y presión: qué unidades verás en planta, cómo pasar de una a otra y qué significan bar g y mbar abs.",
     body: `
 ### Masa (*mass*)
 1 kg = 1000 g · 1 g = 1000 mg · 1 t (tonelada) = 1000 kg
@@ -107,29 +107,50 @@ Un reactor de "4 m³" (o 4000 L) es un reactor de **4000 litros** de capacidad t
 - Kelvin (K): K = °C + 273,15. Empieza a contar en el cero absoluto (−273,15 °C), la temperatura más baja posible, así que no tiene números negativos. Aparece en fórmulas.
 
 ### Presión (*pressure*)
-- La **presión** es la fuerza con que algo empuja sobre cada trozo de superficie: el aire sobre nosotros, el gas sobre las paredes del reactor o el líquido dentro de una tubería.
-- 1 bar ≈ 1 atm ≈ la presión del aire a nivel del mar.
+La **presión** es la fuerza con que algo empuja sobre cada trozo de superficie: el aire sobre nosotros, el gas sobre las paredes del reactor o el líquido dentro de una tubería.
+
+**En planta, casi todo va en bar.** Es lo normal en las hojas, en los manómetros y en el panel. Para el vacío se usa su milésima parte, el **milibar** (mbar):
+
 - 1 bar = 1000 mbar = 100 kPa.
-- **Presión relativa (barg)**: lo que marca un manómetro normal; 0 barg = presión del ambiente.
-- **Presión absoluta (bara)**: cuenta desde el vacío total. 0 barg ≈ 1 bara.
-- **Vacío (*vacuum*)**: presión por debajo de la atmosférica. Un vacío de "50 mbar" (absoluto) es mucho vacío; la presión es muy baja.
+- 1 bar es, más o menos, la presión del aire a nivel del mar. La presión atmosférica normal es 1,013 bar; la de cada día cambia un poco con el tiempo y la altitud.
+- Otras unidades (kPa, MPa, psi, atm, mmHg) solo las verás en manuales de fabricantes o en equipos antiguos o importados. Se ven en «Unidades a fondo».
+
+**La pregunta importante no es la unidad, sino desde dónde se cuenta.** Hay dos ceros posibles:
+
+- **Presión relativa o manométrica** (*gauge pressure*): cuenta desde la presión del ambiente. Se escribe **bar g** (o barg). Un manómetro abierto al aire marca 0 bar g. Es la que usan casi siempre la presión del reactor, el nitrógeno, el vapor o el aire comprimido. Puede ser negativa si hay vacío.
+- **Presión absoluta** (*absolute pressure*): cuenta desde el vacío total, donde no queda nada que empuje. Se escribe **bar abs** o **mbar abs** (o bara). Es la que se usa casi siempre para el vacío: «secar a ≤ 50 mbar abs».
+
+Para pasar de una a otra, con la atmósfera redondeada a 1 bar: **absoluta ≈ relativa + 1 bar**.
+
+| Situación (valores de ejemplo) | Relativa | Absoluta |
+|---|---|---|
+| Vacío total (no se llega nunca) | −1 bar g | 0 mbar abs |
+| Buen vacío en un secadero | −0,95 bar g | 50 mbar abs |
+| Reactor abierto al ambiente | 0 bar g | unos 1000 mbar abs (1 bar abs) |
+| Reactor presurizado con nitrógeno | 0,5 bar g | 1,5 bar abs |
+| Nitrógeno de la red de planta | 4 bar g | 5 bar abs |
+
+**¿Y si la hoja o el manómetro solo pone «bar»?** Mira el encabezado de la casilla, la instrucción y el instrumento o la etiqueta del panel: a menudo ahí dice si es g o abs. Lo habitual es que un manómetro de aguja de los de planta marque presión relativa aunque en la esfera solo ponga «bar», y que un vacío dado en mbar sea absoluto. Si no lo tienes claro, pregunta: confundir una con otra es un error de 1 bar, que en un vacío es enorme (ver el ejemplo de planta).
 
 ### Truco para no equivocarte
 Escribe siempre la unidad junto al número y comprueba que "se cancela": 3,5 m³ × 1000 L/m³ = 3500 L.
 `,
     plant: `
-La hoja indica: *"Concentrar a vacío (P ≤ 150 mbar) con T camisa ≤ 50 °C"*.
+La hoja indica: *«Concentrar a vacío (P ≤ 150 mbar abs) con T camisa ≤ 50 °C»*.
 
-En el panel ves 0,12 bar absolutos. 0,12 bar = 120 mbar: **cumple** (120 ≤ 150).
+En el panel ves 0,12 bar abs. 0,12 bar = 120 mbar, así que son 120 mbar abs: **cumple** (120 ≤ 150).
+
+Ahora imagina que el panel diera la misma presión en relativa: unos −0,88 bar g (0,12 − 1). Si alguien lee «150 mbar» como «150 mbar por debajo del ambiente», buscaría unos −0,15 bar g, que son unos 850 mbar abs: casi sin vacío. El disolvente no se evaporaría a 50 °C y la concentración no avanzaría. Por eso la hoja dice «abs» y por eso se mira siempre.
 `,
     batchRecord: `
-- Presión de reactor (barg) y presión de vacío (mbar).
+- Presión del reactor, del nitrógeno o del vapor en **bar g** (relativa) y presión de vacío en **mbar abs** (absoluta). Si la casilla solo dice «bar», comprueba en la instrucción o en el instrumento cuál es.
 - Temperatura de masa (*batch / mass temperature*) y de camisa (*jacket temperature*), en °C.
 - Volúmenes en L y masas en kg. Fíjate en qué unidad pide cada casilla.
 `,
     terms: [
-      { es: "Presión manométrica / relativa", en: "Gauge pressure (barg)", def: "Presión medida respecto a la atmosférica." },
-      { es: "Presión absoluta", en: "Absolute pressure (bara)", def: "Presión medida respecto al vacío total." },
+      { es: "Bar", en: "Bar", def: "Unidad de presión que se usa en planta: 1 bar = 1000 mbar = 100 kPa, más o menos la presión del aire a nivel del mar." },
+      { es: "Presión manométrica / relativa", en: "Gauge pressure (bar g, barg)", def: "Presión medida respecto a la atmosférica: un manómetro abierto al aire marca 0 bar g." },
+      { es: "Presión absoluta", en: "Absolute pressure (bar abs, bara)", def: "Presión medida respecto al vacío total. Absoluta ≈ relativa + 1 bar." },
       { es: "Vacío", en: "Vacuum", def: "Presión inferior a la atmosférica." },
       { es: "Camisa", en: "Jacket", def: "Doble pared del reactor por la que circula el fluido que calienta o enfría." },
       { es: "Temperatura de masa", en: "Batch / mass temperature", def: "Temperatura del contenido del reactor." },
@@ -156,7 +177,27 @@ En el panel ves 0,12 bar absolutos. 0,12 bar = 120 mbar: **cumple** (120 ≤ 150
         q: "Si el manómetro del reactor marca 0 barg, ¿qué presión hay dentro?",
         options: ["Vacío total", "La presión atmosférica, más o menos 1 bar absoluto", "2 bar absolutos", "No se puede saber"],
         answer: 1,
-        explain: "0 barg significa igual que el ambiente, que es aproximadamente 1 bar absoluto.",
+        explain: "0 bar g significa igual que el ambiente, que es aproximadamente 1 bar absoluto.",
+      },
+      {
+        kind: "number",
+        q: "La red de nitrógeno está a 4 bar g. Con la atmósfera redondeada a 1 bar, ¿cuántos bar absolutos son?",
+        answer: 5,
+        tolerance: 0.001,
+        unit: "bar abs",
+        explain: "Absoluta ≈ relativa + 1 bar: 4 + 1 = 5 bar abs.",
+      },
+      {
+        kind: "choice",
+        q: "La hoja pide secar «a ≤ 50 mbar abs» y el panel marca −0,95 bar g. Con la atmósfera redondeada a 1 bar, ¿cumple?",
+        options: [
+          "No: −0,95 bar g son 950 mbar",
+          "Sí: −0,95 bar g son unos 0,05 bar abs, es decir, 50 mbar abs",
+          "No se puede saber, son unidades distintas",
+          "Sí, porque cualquier presión negativa es vacío suficiente",
+        ],
+        answer: 1,
+        explain: "Absoluta ≈ relativa + 1 bar: −0,95 + 1 = 0,05 bar abs = 50 mbar abs. Está justo en el límite. Las dos escalas miden lo mismo con un cero distinto.",
       },
     ],
   },
