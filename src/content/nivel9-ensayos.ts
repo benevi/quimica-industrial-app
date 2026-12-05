@@ -12,12 +12,12 @@ export const ensayosMicroAFondo: Lesson = {
   body: `
 En «Ensayos microbiológicos: recuento y endotoxinas» viste los nombres de los ensayos. Aquí vas a entender qué pasa dentro del laboratorio con la muestra que tú tomas, hacer las cuentas que hace el analista y saber qué significa para tu lote el resultado que llega días después.
 ### Primero, qué se aplica a tu planta
-Casi todo lo que fabrica una planta de síntesis es un principio activo (*active pharmaceutical ingredient*, API) **no estéril**. ICH Q7, la guía de buenas prácticas de fabricación de principios activos, dice (11.13) que si un API tiene especificación microbiológica hay que fijar y cumplir límites de acción para el recuento total y para los microorganismos indeseables (*objectionable organisms*), y lo mismo si tiene especificación de endotoxinas. Esos ensayos se hacen en cada lote (11.23).
+Casi todo lo que fabrica una planta de síntesis es un principio activo (*active pharmaceutical ingredient*, API) **no estéril**. ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), la guía de buenas prácticas de fabricación de principios activos, dice (11.13) que si un API tiene especificación microbiológica hay que fijar y cumplir límites de acción para el recuento total y para los microorganismos indeseables (*objectionable organisms*), y lo mismo si tiene especificación de endotoxinas. Esos ensayos se hacen en cada lote (11.23).
 
 ICH Q6A, la guía de especificaciones, explica que el ensayo y su límite dependen del API, de cómo se fabrica y del medicamento al que va: por ejemplo, endotoxinas para un API que acabará en un inyectable. Y admite no hacer ensayos microbiológicos si el desarrollo demostró que el producto no deja vivir ni crecer a los microbios.
 
 El anexo 1 de las normas europeas (EudraLex, volumen 4) es para productos **estériles**. Un fabricante puede aplicar parte de sus principios a productos no estériles, documentando cuáles. Sus límites de monitorización, que verás más abajo, son de salas para estériles; los de una sala de un API no estéril los fija tu empresa.
-### Qué es una UFC
+### Qué es una UFC (unidad formadora de colonias)
 Un microbio no se ve. Lo que se hace es darle de comer y esperar. La muestra se pone en contacto con un **medio de cultivo** (*culture medium*), una gelatina con nutrientes llamada agar, y se guarda caliente en la **incubadora** (*incubator*). Cada microbio vivo capaz de crecer allí se divide una y otra vez hasta formar un montoncito visible: una **colonia** (*colony*).
 
 El anexo 1 define la **unidad formadora de colonias** (UFC; *colony forming unit*, CFU) como una colonia detectable que nace de **uno o más** microorganismos: dos bacterias pegadas dan una sola colonia. Por eso se dice «50 UFC» y no «50 bacterias». Se expresa en UFC por mililitro en líquidos, por metro cúbico en aire y por placa en las placas.
@@ -79,7 +79,7 @@ Un «sin crecimiento» solo vale si el ensayo **podía** detectar crecimiento:
 - **Control positivo** (*positive control*): una cantidad pequeña y conocida de un microbio de referencia. Si no crece, un «ausente» no significa nada.
 - **Promoción del crecimiento** (*growth promotion*): la OMS (5.2) la pide en cada lote de medio, inoculando no más de 100 UFC y recuperando entre el 50 y el 200 %.
 - **Cepas de referencia** (*reference strains*): de una colección reconocida y, según la OMS (6.2), normalmente con no más de cinco pases desde la original.
-### Endotoxinas: el ensayo LAL
+### Endotoxinas: el ensayo LAL (lisado de amebocitos de *Limulus*)
 Las **endotoxinas** (*endotoxins*) son restos de la pared de las bacterias gramnegativas. Según el anexo 1, en un paciente que recibe una inyección causan reacciones que van desde la fiebre hasta la muerte. No se cultivan, porque la bacteria puede estar muerta: se mide la sustancia.
 
 El ensayo usa un **lisado de amebocitos** (*amebocyte lysate*), un extracto de células de la sangre del cangrejo herradura (*Limulus polyphemus* o *Tachypleus tridentatus*); de ahí LAL (*Limulus amebocyte lysate*). Ante una endotoxina, se coagula.

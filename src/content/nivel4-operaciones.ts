@@ -292,12 +292,12 @@ En tu hoja de producción (*batch record*) no verás un Büchner, pero sí las o
       q: "Al aplicar vacío en el rotavapor, la disolución del balón empieza a hacer espuma y sube hacia el refrigerante. ¿Qué haces?",
       options: [
         "Meto el balón más hondo en el baño para que hierva antes",
-        "Subo el vacío poco a poco con la válvula hasta que baje",
+        "Quito algo de vacío con la válvula y luego lo doy más despacio",
         "Cierro el agua del refrigerante para que no condense",
         "Lo dejo seguir: la espuma acaba en el colector y no pasa nada",
       ],
       answer: 1,
-      explain: "El manual de la FDA aplica el vacío despacio, regulado con una válvula de aguja, para que no haga espuma, y solo con el vacío completo mete el balón en el baño. La espuma arrastra producto al colector.",
+      explain: "El manual de la FDA aplica el vacío despacio, regulado con una válvula de aguja, para que no haga espuma, y solo con el vacío completo mete el balón en el baño. Si ya hace espuma, se deja entrar un poco de aire con la válvula hasta que baje y se vuelve a bajar la presión más despacio. La espuma arrastra producto al colector.",
     },
     {
       kind: "number",

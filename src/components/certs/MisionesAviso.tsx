@@ -26,7 +26,7 @@ export function MisionesAviso({ ids }: { ids: string[] }) {
   const ms = MISIONES_PLANTA.filter((m) => nuevas?.includes(m.id));
   if (!ms.length) return null;
   return (
-    <div role="status" className="rounded-[var(--radius)] border border-signal bg-signal-soft p-4 text-sm">
+    <div role="status" className="rounded-[var(--radius-lg)] border border-signal bg-signal-soft p-4 text-sm">
       <p className="flex items-center gap-1.5 font-medium text-ink">
         <Icon name="badge" className="h-4 w-4" />
         {ms.length === 1 ? "Misión de certificaciones cumplida" : `${ms.length} misiones de certificaciones cumplidas`}

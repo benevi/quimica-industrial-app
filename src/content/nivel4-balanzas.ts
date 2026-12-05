@@ -26,7 +26,7 @@ Una balanza electrónica no «ve» los kilos: nota cuánto empuja la carga sobre
 
 Ese ajuste depende de la **gravedad** (*gravity*) del sitio. Física de libro de texto: la gravedad cambia un poco con la latitud y la altitud, así que la misma pesa empuja algo más o algo menos según dónde esté. Una balanza ajustada en otro lugar puede marcar distinto en el tuyo.
 
-El anexo VI del Real Decreto 244/2016 define el instrumento de pesaje como el que determina la masa «utilizando la acción de la gravedad», y pide que los ensayos que dependen de la gravedad se hagan en el lugar de uso, salvo que ya se haya tenido en cuenta la de ese lugar. Por eso una balanza se vuelve a comprobar si se cambia de sitio: la guía de la OMS de laboratorios de control de calidad (TRS 1052, punto 5.39) incluye el traslado entre los cambios que obligan a recualificar, y el manual de laboratorio de la FDA (ORA-LAB.5.5) pide calibrar la balanza cuando se mueve o se repara.
+El anexo VI del Real Decreto 244/2016 define el instrumento de pesaje como el que determina la masa «utilizando la acción de la gravedad», y pide que los ensayos que dependen de la gravedad se hagan en el lugar de uso, salvo que ya se haya tenido en cuenta la de ese lugar. Por eso una balanza se vuelve a comprobar si se cambia de sitio: la guía de la OMS (Organización Mundial de la Salud) de laboratorios de control de calidad (TRS 1052, punto 5.39) incluye el traslado entre los cambios que obligan a recualificar, y el manual de laboratorio de la FDA (ORA-LAB.5.5) pide calibrar la balanza cuando se mueve o se repara.
 
 ### Los tipos, con sus nombres
 De menos a más carga: **semimicro** (*semi-micro balance*), entre la microbalanza y la analítica; **analítica** (*analytical balance*), con su cámara de puertas o paravientos (*draft shield*); **de precisión o granatario** (*precision / top-loading balance*), de platillo abierto; **báscula de plataforma** (*platform scale*) para sacos, y **báscula de suelo** (*floor scale*) para bidones y big bags. Las cifras de cada modelo están en su placa.
@@ -59,7 +59,7 @@ Dos ejemplos con valores de ejemplo:
 1. **Analítica de Max 220 g y e = 1 mg.** n = 220 / 0,001 = 220000. Pasa de 100000, así que no cabe en la clase II: es clase I.
 2. **Báscula de suelo de Max 60 kg y e = 20 g.** n = 60000 / 20 = 3000. Con e de 5 g o más y n entre 500 y 10000: clase III. Su Min es 20 e = 400 g.
 
-El RD incluye entre los usos regulados la «determinación de la masa en la fabricación y los análisis efectuados en los laboratorios farmacéuticos». La Orden ICT/155/2020 regula el control en servicio: verificación periódica cada dos años y verificación tras reparación o modificación. Qué balanzas de tu empresa entran ahí lo decide metrología o calidad. Esa verificación legal no sustituye a la calibración GMP: son controles distintos.
+El RD incluye entre los usos regulados la «determinación de la masa en la fabricación y los análisis efectuados en los laboratorios farmacéuticos». La Orden ICT/155/2020 regula el control en servicio: verificación periódica cada dos años y verificación tras reparación o modificación. Qué balanzas de tu empresa entran ahí lo decide metrología o calidad. Esa verificación legal no sustituye a la calibración GMP (buenas prácticas de fabricación, *Good Manufacturing Practice*): son controles distintos.
 
 ### El error máximo permitido en servicio
 La Orden ICT/155/2020 fija cuánto puede equivocarse un instrumento ya instalado. Va por tramos de carga y se mide en escalones e:
@@ -72,7 +72,7 @@ La Orden ICT/155/2020 fija cuánto puede equivocarse un instrumento ya instalado
 
 Son el doble de los exigidos a un instrumento nuevo. En la báscula del ejemplo, con e = 20 g: una carga de 5 kg son 250 e, ±20 g; una de 25 kg son 1250 e, ±40 g; una de 50 kg son 2500 e, ±60 g.
 
-El vocabulario internacional de metrología (VIM, entrada 4.26) avisa de que el error máximo permitido no debe llamarse «tolerancia». En planta oirás «tolerancia» para el criterio de tu SOP, que puede ser más estricto que el legal.
+El vocabulario internacional de metrología (VIM, entrada 4.26) avisa de que el error máximo permitido no debe llamarse «tolerancia». En planta oirás «tolerancia» para el criterio de tu SOP (procedimiento normalizado de trabajo, *Standard Operating Procedure*), que puede ser más estricto que el legal.
 
 ### Cómo mide una balanza por dentro
 Solo el principio:
@@ -102,7 +102,7 @@ Las tres palabras se explican despacio en «Metrología: calibración, exactitud
 
 **Pesas patrón y sus clases.** Las pesas se ordenan en clases según lo bien ajustadas que están. La norma española de 1974, derogada en 2015, usaba las clases E1, E2, F1, F2 y M1, de más a menos exacta, con errores tolerados para una pesa de 1 kg de 1,5 mg en E2, 5 mg en F1 y 50 mg en M1. Hoy el valor y la clase de tu pesa los da su certificado, pero la idea sigue: una analítica pide una pesa fina y una báscula de suelo se conforma con una más basta.
 
-**Trazabilidad.** Es la cadena ininterrumpida y documentada de calibraciones que une tu resultado con la referencia (VIM, 2.41). ICH Q7 (5.31) pide patrones trazables, y la FDA, calibrar pesas y balanzas en un laboratorio acreditado.
+**Trazabilidad.** Es la cadena ininterrumpida y documentada de calibraciones que une tu resultado con la referencia (VIM, 2.41). ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*; 5.31) pide patrones trazables, y la FDA, calibrar pesas y balanzas en un laboratorio acreditado.
 
 **Con qué frecuencia.** La guía de la OMS de 2010 (TRS 957, anexo 1, 12.6), sustituida en 2024 por la TRS 1052, ponía como ejemplo comprobar la balanza a diario con su ajuste interno, regularmente con pesas de control y recualificarla cada año con pesas certificadas. La FDA pide verificarla cada día de uso y calibrarla cada año. La frecuencia la fija tu SOP.
 

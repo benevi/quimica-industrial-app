@@ -25,7 +25,7 @@ Traducido: DN50 es una «talla», como la 42 de un zapato, para que tubo, válvu
 En la placa de un equipo verás otras dos siglas que define la misma Directiva: **PS**, la presión máxima admisible para la que está diseñado, y **TS**, las temperaturas máxima y mínima admisibles. La Directiva aclara además que la presión de la que habla es **manométrica** y que el vacío se expresa con número negativo.
 
 ### Materiales: por qué cada uno
-La guía ICH Q7 pide que las superficies en contacto con materias primas, intermedios o principios activos **no alteren su calidad** (apartado 5.11). Por eso el material se elige por el líquido que va a llevar.
+La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*) pide que las superficies en contacto con materias primas, intermedios o principios activos **no alteren su calidad** (apartado 5.11). Por eso el material se elige por el líquido que va a llevar.
 
 | Material | Por qué se usa | Lo que tienes que respetar |
 |---|---|---|
@@ -64,7 +64,7 @@ Hay dos grandes familias. Las de **cuarto de vuelta** (*rotary*) giran un elemen
 | Compuerta (*gate*) | Una placa que baja como una puerta corredera | Abrir y cerrar, no regular | En las de vástago ascendente, vástago fuera es abierta y vástago escondido es cerrada |
 | Globo o asiento (*globe*) | Un tapón que se acerca o se aleja de un asiento | Regular el caudal | Volante; el indicador del actuador si es automática |
 | Diafragma (*diaphragm*) | Una lámina flexible que se aprieta contra un resalte, como pellizcar una manguera | Suspensiones y servicios limpios; la guía de la OMS la prefiere para el agua farmacéutica | Indicador del volante o del actuador |
-| Tres vías (*three-way*) | Tres bocas: une una de ellas con una u otra de las dos restantes | Desviar un caudal hacia dos destinos o mezclar dos | La flecha o la marca del cuerpo; míralo en el P&ID |
+| Tres vías (*three-way*) | Tres bocas: une una de ellas con una u otra de las dos restantes | Desviar un caudal hacia dos destinos o mezclar dos | La flecha o la marca del cuerpo; míralo en el P&ID (diagrama de tuberías e instrumentación) |
 
 **Retención** (*check valve*). Se abre sola con el flujo en un sentido y se cierra sola si el flujo se invierte. Nadie la maneja y no tiene posición que elegir. No la cuentes como aislamiento: para separar un equipo se usan válvulas cerradas, bloqueos y bridas ciegas, como explica la lección de permisos.
 
@@ -92,9 +92,9 @@ Dos detalles más:
 ### Rótulos y colores
 ICH Q7 pide que las tuberías instaladas de forma permanente estén **identificadas** (apartado 4.23) y nombra en concreto las líneas de proceso fijas (5.13). Admite rotular cada línea, la documentación, el sistema de control u otros medios.
 
-En España, el Real Decreto 485/1997 sobre señalización (anexo VII, apartado 4) obliga a etiquetar las tuberías visibles que contengan o puedan contener productos peligrosos. Las etiquetas van **a lo largo de la tubería**, en número suficiente y siempre **cerca de los puntos de especial riesgo, como válvulas y conexiones**. Se pueden sustituir por las señales de advertencia del propio decreto o por los pictogramas de peligro del reglamento CLP.
+En España, el Real Decreto 485/1997 sobre señalización (anexo VII, apartado 4) obliga a etiquetar las tuberías visibles que contengan o puedan contener productos peligrosos. Las etiquetas van **a lo largo de la tubería**, en número suficiente y siempre **cerca de los puntos de especial riesgo, como válvulas y conexiones**. Se pueden sustituir por las señales de advertencia del propio decreto o por los pictogramas de peligro del reglamento CLP (de clasificación, etiquetado y envasado de sustancias y mezclas, *Classification, Labelling and Packaging*).
 
-Los **colores** no los fija ese decreto: los recoge una norma de pago (UNE 1063). La nota técnica NTP 566 del INSST, del año 2000, reproduce su tabla de grupos, y en ella se leen, entre otros: verde para el agua, rojo para el vapor de agua, amarillo para los gases combustibles, naranja para los ácidos, violeta para las lejías y sepia para los líquidos combustibles. En su ejemplo, el aire de instrumentos va en azul, y la nota usa además la norma alemana DIN 2403. Es decir, **no hay un único código**: aprende el de tu planta. El color orienta; el rótulo, la flecha y el número de línea mandan.
+Los **colores** no los fija ese decreto: los recoge una norma de pago (UNE 1063). La nota técnica NTP 566 del INSST (Instituto Nacional de Seguridad y Salud en el Trabajo), del año 2000, reproduce su tabla de grupos, y en ella se leen, entre otros: verde para el agua, rojo para el vapor de agua, amarillo para los gases combustibles, naranja para los ácidos, violeta para las lejías y sepia para los líquidos combustibles. En su ejemplo, el aire de instrumentos va en azul, y la nota usa además la norma alemana DIN 2403. Es decir, **no hay un único código**: aprende el de tu planta. El color orienta; el rótulo, la flecha y el número de línea mandan.
 
 ### Purgas, venteos y drenajes
 - **Venteo** (*vent*): válvula pequeña en un punto alto. Deja salir gas o aire. Se ventea antes de llenar una línea o una bomba.

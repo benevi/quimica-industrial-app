@@ -20,7 +20,7 @@ const instrumental: Lesson[] = [
     summary: "Medir cuánta luz absorbe una disolución para saber su concentración: la ley de Lambert-Beer.",
     body: `
 ### La idea
-Muchas moléculas **absorben luz** de ciertas longitudes de onda, en el **ultravioleta** (UV, 190–400 nm) o en el **visible** (400–800 nm). Cuanto más concentrada está la disolución, más luz absorbe.
+Muchas moléculas **absorben luz** de ciertas longitudes de onda, en el **ultravioleta** (UV, unos 200–400 nm) o en el **visible** (unos 400–780 nm). Cuanto más concentrada está la disolución, más luz absorbe.
 
 ### El equipo: espectrofotómetro (*spectrophotometer*)
 La luz sale de la lámpara, pasa por el selector de longitud de onda, atraviesa la **cubeta** (*cuvette*) con la muestra y llega al detector. Las cubetas para UV son de **cuarzo** (el vidrio normal absorbe el UV). El camino óptico habitual es **1 cm**.
@@ -40,10 +40,10 @@ Como ε y b son constantes, **A es proporcional a c**. En la práctica se compar
 La ley funciona bien en un rango; normalmente se trabaja con absorbancias entre 0,2 y 0,8 aproximadamente.
 
 ### Usos
-- **Contenido** (*assay*) de un API que absorbe en UV.
+- **Contenido** (*assay*) de un API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) que absorbe en UV.
 - **Ensayo de disolución** de medicamentos.
 - **Identificación**: el espectro (máximo de absorción) se compara con el del patrón.
-- Es también el **detector** más habitual del HPLC.
+- Es también el **detector** más habitual del HPLC (cromatografía de líquidos de alta resolución, *high-performance liquid chromatography*).
 `,
     plant: `
 Patrón de 0,010 mg/mL: A = 0,500. Muestra: A = 0,480.
@@ -104,23 +104,23 @@ Los enlaces de las moléculas **vibran** y absorben luz **infrarroja** a frecuen
 
 El eje horizontal se expresa en **número de onda** (cm⁻¹), normalmente de 4000 a 400 cm⁻¹. La zona por debajo de ~1500 cm⁻¹ se llama precisamente **región de la huella dactilar** (*fingerprint region*).
 
-### El equipo: FTIR
+### El equipo: FTIR (infrarrojo por transformada de Fourier)
 La mayoría son **FTIR** (*Fourier Transform Infrared*). La forma más sencilla de medir es con **ATR** (*Attenuated Total Reflectance*): se apoya un poco de muestra sobre un cristal (diamante) y se mide en segundos, sin preparar nada.
 
 ### Uso principal: identificación (*identification, ID*)
-Se compara el espectro de la muestra con el de un **patrón** o una biblioteca. Si coinciden, la sustancia es la que dice la etiqueta. Es el ensayo de identidad de muchas materias primas y del API final.
+Se compara el espectro de la muestra con el de un **patrón** o una biblioteca. Si coinciden, la sustancia es la que dice la etiqueta. Es el ensayo de identidad de muchas materias primas y del API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) final.
 
 ### Raman
 Técnica parecida que usa un láser. Existen equipos **portátiles** con los que se puede identificar el contenido de un bidón o un saco **a través del plástico o del vidrio**, en el almacén, sin abrirlo.
 
-### El IR también ve diferencias de forma cristalina
+### El IR (infrarrojo) también ve diferencias de forma cristalina
 Dos **polimorfos** del mismo API pueden dar espectros IR distintos.
 `,
     plant: `
 Llegan 12 sacos de materia prima. El procedimiento exige identificar **cada** saco. Con un Raman portátil se escanea cada uno en el almacén: el equipo da "PASS" si coincide con la referencia.
 `,
     batchRecord: `
-Identificación de materias primas antes de liberarlas; identidad del API en el CoA.
+Identificación de materias primas antes de liberarlas; identidad del API en el CoA (certificado de análisis, *Certificate of Analysis*).
 `,
     terms: [
       { es: "Espectroscopía infrarroja", en: "Infrared spectroscopy (IR, FTIR)", def: "Técnica que mide la absorción de luz infrarroja por los enlaces." },
@@ -188,7 +188,7 @@ El detector dibuja una línea con un **pico** (*peak*) por cada componente:
 
 ### Tipos
 - **Capa fina** (TLC, *thin-layer chromatography*): sobre una placa; rápida y barata, a veces para controles en proceso (IPC).
-- **Líquida de alta resolución** (HPLC, *high-performance liquid chromatography*, o UPLC, *ultra performance liquid chromatography*, a presión aún más alta): la más usada para pureza y contenido.
+- **Líquida de alta resolución** (HPLC, *high-performance liquid chromatography*, o UHPLC, *ultra-high performance liquid chromatography*, a presión aún más alta; UPLC es el nombre comercial de un fabricante para esta técnica): la más usada para pureza y contenido.
 - **De gases** (GC): para sustancias volátiles, como los disolventes.
 
 ### Calidad de la separación
@@ -251,7 +251,7 @@ Resultados IPC expresados en "% área" del material de partida o de impurezas.
     minutes: 18,
     summary: "Cómo funciona un HPLC, cómo se calcula el contenido de un API y el porcentaje de impurezas.",
     body: `
-### Partes de un HPLC
+### Partes de un HPLC (cromatografía de líquidos de alta resolución)
 1. **Depósitos de fase móvil**: por ejemplo agua con tampón y acetonitrilo.
 2. **Bomba** (*pump*): impulsa la fase móvil a alta presión (cientos de bar).
 3. **Inyector automático** (*autosampler*): toma unos µL de cada vial.
@@ -276,12 +276,12 @@ Cada impureza se compara con sus límites (ICH Q3A: por encima de ciertos umbral
 Por este orden: blanco, idoneidad del sistema (inyecciones repetidas del patrón: RSD, resolución, cola), patrones, muestras y un patrón de control al final.
 `,
     plant: `
-Contenido del API: área patrón 1 520 300, área muestra 1 517 200, ambos a 0,1000 mg/mL, pureza del patrón 99,8 %.
+Contenido del API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*): área patrón 1 520 300, área muestra 1 517 200, ambos a 0,1000 mg/mL, pureza del patrón 99,8 %.
 
 % = 1 517 200 / 1 520 300 × 99,8 = **99,6 %**. Especificación 98,0–102,0 %: cumple.
 `,
     batchRecord: `
-IPC de reacción y de pureza; en el CoA final: contenido, impurezas individuales, impurezas totales.
+IPC (control en proceso, *in-process control*) de reacción y de pureza; en el CoA final (certificado de análisis, *Certificate of Analysis*): contenido, impurezas individuales, impurezas totales.
 `,
     terms: [
       { es: "Cromatografía líquida de alta resolución", en: "High-Performance Liquid Chromatography (HPLC)", def: "Cromatografía con fase móvil líquida a alta presión." },
@@ -338,7 +338,7 @@ IPC de reacción y de pureza; en el CoA final: contenido, impurezas individuales
 - **Detector**: el más común es el **FID** (*Flame Ionization Detector*), que quema lo que sale y detecta los compuestos orgánicos. También **MS**.
 
 ### Espacio de cabeza (*headspace*)
-Para **disolventes residuales** no se inyecta el API. La muestra se disuelve en un vial cerrado que se **calienta**; los disolventes pasan al gas de encima (el espacio de cabeza) y se inyecta solo ese gas. Así el API no ensucia el equipo.
+Para **disolventes residuales** no se inyecta el API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*). La muestra se disuelve en un vial cerrado que se **calienta**; los disolventes pasan al gas de encima (el espacio de cabeza) y se inyecta solo ese gas. Así el API no ensucia el equipo.
 
 ### Disolventes residuales (ICH Q3C)
 | Clase | Significado | Ejemplos |
@@ -348,10 +348,10 @@ Para **disolventes residuales** no se inyecta el API. La muestra se disuelve en 
 | 3 | Baja toxicidad (en general ≤ 5000 ppm) | Etanol, acetona, isopropanol, acetato de etilo, heptano |
 `,
     plant: `
-Antes de envasar el API se analizan los disolventes residuales por GC headspace. Si el tolueno sale por encima de 890 ppm, el lote no cumple: puede volver a secarse si el procedimiento lo prevé (reprocesado autorizado).
+Antes de envasar el API se analizan los disolventes residuales por GC (cromatografía de gases, *gas chromatography*) headspace. Si el tolueno sale por encima de 890 ppm, el lote no cumple: puede volver a secarse si el procedimiento lo prevé (reprocesado autorizado).
 `,
     batchRecord: `
-Disolventes residuales en el análisis final; a veces como IPC de fin de secado.
+Disolventes residuales en el análisis final; a veces como IPC (control en proceso, *in-process control*) de fin de secado.
 `,
     terms: [
       { es: "Cromatografía de gases", en: "Gas chromatography (GC)", def: "Cromatografía con un gas como fase móvil." },
@@ -486,7 +486,7 @@ No tendrás que manejarlas, pero sí entender qué miden:
 | HPLC quiral | *Chiral HPLC* | Separa enantiómeros | Pureza **enantiomérica** |
 `,
     plant: `
-En el CoA del API lees "Forma cristalina por XRPD: conforme con la forma I". Significa que el producto ha cristalizado en la forma correcta. Por eso la cristalización tiene parámetros tan estrictos.
+En el CoA del API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) lees "Forma cristalina por XRPD: conforme con la forma I". Significa que el producto ha cristalizado en la forma correcta. Por eso la cristalización tiene parámetros tan estrictos.
 `,
     batchRecord: `
 Ensayos especiales en el CoA final o en investigaciones de desviaciones.

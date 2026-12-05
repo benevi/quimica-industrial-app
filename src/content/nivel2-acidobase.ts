@@ -103,7 +103,7 @@ Con el atajo saldría [H₃O⁺] = raíz de (Ka·c) = 1,318 × 10⁻⁴, α = 13
 **Ejercicio resuelto 4. Una base débil: amoníaco 0,05 mol/L.** Con Kb = 1,778 × 10⁻⁵, la misma ecuación da [OH⁻] = 9,34 × 10⁻⁴ mol/L (α = 1,87 %). pOH = 3,03 y **pH = 14 − 3,03 = 10,97**.
 
 ### Hidrólisis de sales: cuando la sal no es neutra
-Kuphaldt explica que el cloruro de sodio o el de potasio no cambian el pH del agua: sus iones no aportan ni quitan H⁺. No vale para todas las sales. Las fichas internacionales de seguridad química (ICSC) de la OIT lo dicen así: la disolución en agua del **acetato de sodio** «es una base débil» (ICSC 0565) y la del **cloruro de amonio** «es un ácido débil» (ICSC 1051).
+Kuphaldt explica que el cloruro de sodio o el de potasio no cambian el pH del agua: sus iones no aportan ni quitan H⁺. No vale para todas las sales. Las fichas internacionales de seguridad química (ICSC) de la OIT (Organización Internacional del Trabajo) lo dicen así: la disolución en agua del **acetato de sodio** «es una base débil» (ICSC 0565) y la del **cloruro de amonio** «es un ácido débil» (ICSC 1051).
 
 La razón está en Ka·Kb = Kw. Al disolverse, la sal se separa en sus iones. Si uno de ellos es la pareja conjugada de un ácido o una base débil, reacciona con el agua. A esto se le llama **hidrólisis** (*hydrolysis*) de la sal.
 

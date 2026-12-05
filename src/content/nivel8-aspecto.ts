@@ -13,7 +13,7 @@ export const aspectoAFondo: Lesson = {
 En «Aspecto, color y solubilidad» viste los ensayos en pocas líneas. Aquí verás por qué están en la especificación, qué dice de tu lote un color raro y cómo evitarlo en planta. Cuánto soluto cabe en un disolvente y la curva de solubilidad están en «Disoluciones y solubilidad a fondo: la base de la cristalización»; aquí no se repiten.
 
 ### El ensayo más sencillo de la especificación
-La **especificación** (*specification*) de un principio activo es la lista de ensayos que tiene que pasar cada lote, con sus límites. La guía ICH Q6A, que dice qué ensayos lleva la especificación de un principio activo nuevo, llama **ensayos universales** (*universal tests*) a los que se aplican a todos: la descripción o aspecto, la identificación, la riqueza y las impurezas.
+La **especificación** (*specification*) de un principio activo es la lista de ensayos que tiene que pasar cada lote, con sus límites. La guía ICH Q6A (del Consejo Internacional de Armonización, *International Council for Harmonisation*), que dice qué ensayos lleva la especificación de un principio activo nuevo, llama **ensayos universales** (*universal tests*) a los que se aplican a todos: la descripción o aspecto, la identificación, la riqueza y las impurezas.
 
 Sobre los dos primeros, Q6A (apartado 3.2.1) dice:
 
@@ -60,11 +60,11 @@ Q7 pide que las superficies del equipo en contacto con el producto **no alteren 
 «Lo he mirado y está blanco» no basta. Dos personas, con dos luces distintas, ven colores distintos. Por eso el laboratorio describe el aspecto **siempre igual**:
 
 - Con la **misma cantidad** de muestra, en el mismo tipo de recipiente o superficie.
-- Con la **misma luz** y sobre un **fondo** fijo. La guía de la FDA sobre inspección de partículas visibles en inyectables (borrador de 2021) pide que los puestos de inspección manual tengan un fondo de uno o más colores sólidos, por ejemplo **negro y blanco**, para dar contraste, y que la **intensidad de la luz** sea la adecuada y esté cualificada. El fondo blanco hace resaltar los puntos oscuros; el negro, las fibras claras y los brillos.
+- Con la **misma luz** y sobre un **fondo** fijo. La guía de la FDA (agencia de medicamentos de Estados Unidos, *Food and Drug Administration*) sobre inspección de partículas visibles en inyectables (borrador de 2021) pide que los puestos de inspección manual tengan un fondo de uno o más colores sólidos, por ejemplo **negro y blanco**, para dar contraste, y que la **intensidad de la luz** sea la adecuada y esté cualificada. El fondo blanco hace resaltar los puntos oscuros; el negro, las fibras claras y los brillos.
 - Por personas **formadas**. La misma guía pide inspectores con visión de cerca normal (con gafas si hacen falta) y sin alteraciones de la visión de los colores.
 - Comparando, si el método lo dice, con una **muestra de referencia** o con un lote patrón, uno al lado del otro.
 
-La FDA recuerda además que detectar una partícula a simple vista es **probabilístico**: depende, entre otras cosas, de su tamaño y su forma. Una partícula pequeña puede verse en una inspección y no en la siguiente. Por eso se registra lo que se vio, se guarda la muestra y se avisa. La guía es para inyectables, no para un API en polvo, pero sus ideas valen para cualquier inspección visual seria.
+La FDA recuerda además que detectar una partícula a simple vista es **probabilístico**: depende, entre otras cosas, de su tamaño y su forma. Una partícula pequeña puede verse en una inspección y no en la siguiente. Por eso se registra lo que se vio, se guarda la muestra y se avisa. La guía es para inyectables, no para un API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) en polvo, pero sus ideas valen para cualquier inspección visual seria.
 
 ### El color de una solución y las escalas de comparación
 El color de un polvo blanco esconde mucho: una pequeña cantidad de impureza coloreada se nota más cuando el producto se **disuelve**. Por eso muchas especificaciones piden, además del aspecto del sólido, el **color de la solución** (*colour of solution*).
@@ -133,7 +133,7 @@ Las **partículas visibles** (*visible particulates*) son las que se ven a simpl
 Según la FDA, las extrínsecas pueden indicar un problema de buenas prácticas de la instalación, y la investigación debe examinar las partículas para entender su **origen** y fijar acciones correctoras y preventivas. Como idea, el laboratorio las aísla y las mira al microscopio o por infrarrojo para saber si son caucho, plástico, metal o producto quemado.
 
 ### Qué pasa con un lote de aspecto no conforme
-Si el aspecto no cumple la especificación, el resultado es un **fuera de especificación** (*out of specification*, OOS). Q7 (apartado 11.15) pide investigarlo y documentarlo según un procedimiento, con análisis de los datos, valoración de si hay un problema significativo, reparto de acciones correctoras y conclusiones. Cómo se hace paso a paso está en «Resultados OOS y OOT: cómo se investigan» (nivel 10).
+Si el aspecto no cumple la especificación, el resultado es un **fuera de especificación** (*out of specification*, OOS). Q7 (apartado 11.15) pide investigarlo y documentarlo según un procedimiento, con análisis de los datos, valoración de si hay un problema significativo, reparto de acciones correctoras y conclusiones. Cómo se hace paso a paso está en «Resultados OOS y OOT: cómo se investigan» (nivel 10; OOT: resultado fuera de tendencia, *out of trend*).
 
 En el aspecto, la investigación tiene algunas particularidades:
 
@@ -142,7 +142,7 @@ En el aspecto, la investigación tiene algunas particularidades:
 - **La muestra se conserva**: el punto negro aislado es una prueba; nadie lo tira ni lo «limpia».
 - **Mezclar no vale**: según Q7 (apartado 8.41), un lote fuera de especificación no se mezcla con otros para que cumpla.
 
-El destino del lote lo decide la unidad de calidad, no el operador. Si la causa está en planta, se abre una desviación, como cuenta «Desviaciones y CAPA a fondo: de «ha pasado algo» a «no vuelve a pasar»».
+El destino del lote lo decide la unidad de calidad, no el operador. Si la causa está en planta, se abre una desviación, como cuenta «Desviaciones y CAPA a fondo: de «ha pasado algo» a «no vuelve a pasar»» (CAPA: acciones correctivas y preventivas, *Corrective And Preventive Actions*).
 
 ### Cómo previene el operador los fallos de aspecto
 Casi todo lo que estropea el aspecto se evita en planta:

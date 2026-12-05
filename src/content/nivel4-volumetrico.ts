@@ -16,7 +16,7 @@ En «Material volumétrico y cómo medir volúmenes» conociste las piezas y la 
 Con tu muestra, el analista pesa, disuelve en un matraz, toma una parte con una pipeta y la diluye en otro matraz antes de meterla en el equipo. El resultado que te llega (por ejemplo, la riqueza del producto) se calcula con esos volúmenes. Si uno está mal, el número está mal aunque el equipo funcione perfecto, y un resultado falsamente bajo puede dejar retenido un lote que estaba bien.
 
 ### Para contener y para verter
-- **Para contener** (*to contain*, TC, marcado «In»): el volumen marcado es el que hay **dentro** al llegar a la marca. El manual de orientación de laboratorio de la FDA dice que muchos matraces aforados están calibrados así.
+- **Para contener** (*to contain*, TC, marcado «In»): el volumen marcado es el que hay **dentro** al llegar a la marca. El manual de orientación de laboratorio de la FDA (agencia de medicamentos de Estados Unidos, *Food and Drug Administration*) dice que muchos matraces aforados están calibrados así.
 - **Para verter** (*to deliver*, TD, marcado «Ex»): el volumen marcado es el que **sale** al vaciarlo. Según ese manual, muchas pipetas aforadas están calibradas para verter un volumen dado tras un tiempo de vaciado dado.
 
 ¿Por qué no da lo mismo? Al vaciar un recipiente mojado, una película de líquido se queda en la pared y una gotita en la punta. La pipeta para verter ya está calibrada contando con eso. El matraz para contener, no: si lo vacías, sale algo menos de lo que marca. Por eso el matraz sirve para **preparar** un volumen exacto y la pipeta, para **trasladarlo**.
@@ -187,7 +187,7 @@ Cada paso suma su error; por eso los métodos prefieren pocas diluciones y pieza
 
 **Cuenta del lote bueno rechazado (valores de ejemplo).** La especificación de riqueza es de 98,0 a 102,0 % y la riqueza real, 98,4 %. El analista se pasa del aforo y su matraz de 100 mL queda con 100,6 mL. La muestra está más diluida y el resultado sale 98,4 × 100 / 100,6 = **97,81 %**: fuera de especificación por 0,6 mL.
 
-La ICH Q7 pide investigar y documentar todo resultado fuera de especificación (*out-of-specification*, OOS), y la guía de la OMS incluye en esa revisión comprobar que se usó el material de vidrio correcto. Si se identifica el error, el resultado se invalida y se repite el análisis; si no se encuentra, el resultado no se puede descartar.
+La ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*) pide investigar y documentar todo resultado fuera de especificación (*out-of-specification*, OOS), y la guía de la OMS incluye en esa revisión comprobar que se usó el material de vidrio correcto. Si se identifica el error, el resultado se invalida y se repite el análisis; si no se encuentra, el resultado no se puede descartar.
 
 ### Lo que te toca a ti
 Tú no enrasas matraces, pero tu muestra entra en ellos: tomarla bien, identificarla y entregarla a tiempo es la primera parte de un resultado correcto.

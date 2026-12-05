@@ -100,7 +100,7 @@ La NTP 338 del INSST explica que estas torres de absorción funcionan disolviend
 Un mol de sosa por mol de HCl, y sale sal y agua. Los números de neutralizar con sosa los tienes en «Ácidos, bases y pH a fondo: medir, ajustar y neutralizar sin riesgos». Lo nuevo aquí es el equipo: una **columna de relleno** (*packed column*), un tubo lleno de piezas que dan mucha superficie mojada; el gas sube, la sosa baja **a contracorriente** (*countercurrent*) impulsada por una bomba de recirculación, y por arriba sale el gas limpio. Lo que vigilas lo fija tu hoja, empezando por el pH o la concentración de la sosa y el caudal de recirculación. La guía británica de gestión de residuos químicos, al hablar de los lavadores, pide mantener su líquido al pH correcto y reponerlo o cambiarlo con la frecuencia adecuada.
 
 ### Ejercicio resuelto 3: la sosa para el HCl
-Valores de ejemplo. Una reacción libera 14,6 kg de HCl gas. El lavador tiene 500 kg de sosa al 10 % en masa. Masas molares del NIST: HCl 36,461 g/mol, NaOH 39,997 g/mol, NaCl 58,443 g/mol.
+Valores de ejemplo. Una reacción libera 14,6 kg de HCl gas. El lavador tiene 500 kg de sosa al 10 % en masa. Masas molares del NIST (instituto nacional de metrología de Estados Unidos):  HCl 36,461 g/mol, NaOH 39,997 g/mol, NaCl 58,443 g/mol.
 
 1. **Moles de HCl:** 14600 / 36,461 = 400,4 mol.
 2. **Sosa pura que se gasta:** 400,4 × 39,997 = 16015 g = **16,0 kg**.
@@ -111,7 +111,7 @@ Valores de ejemplo. Una reacción libera 14,6 kg de HCl gas. El lavador tiene 50
 La NTP 338 dice que la cantidad se calcula «en principio» con la estequiometría; la cantidad real, con su margen, la fija la hoja. La neutralización, además, desprende calor. Si el pH baja del límite, o la bomba de recirculación se para, el gas sale sin tratar: se avisa y se sigue el procedimiento, **sin seguir añadiendo el reactivo que suelta el HCl**.
 
 ### Evaporación y evaporadores
-**Evaporar** (*evaporation*) es quitar disolvente hirviéndolo para **concentrar** una disolución. Interesa lo que queda, no lo que sale. En una planta de API casi siempre se hace en el propio reactor («Destilación a fondo»); las plantas grandes usan además **evaporadores** (*evaporators*), equipos hechos solo para eso.
+**Evaporar** (*evaporation*) es quitar disolvente hirviéndolo para **concentrar** una disolución. Interesa lo que queda, no lo que sale. En una planta de principios activos farmacéuticos (API, *Active Pharmaceutical Ingredients*) casi siempre se hace en el propio reactor («Destilación a fondo»); las plantas grandes usan además **evaporadores** (*evaporators*), equipos hechos solo para eso.
 
 La clave es el calor latente. El libro de instrumentación de Tony Kuphaldt da para el agua 539,1 cal/g a presión atmosférica, es decir, 539,1 × 4,184 = **2256 kJ por kilo** evaporado. Y el vapor que sale guarda casi todo ese calor.
 

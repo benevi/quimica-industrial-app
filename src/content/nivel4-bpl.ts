@@ -13,8 +13,8 @@ En [Buenas prácticas en el laboratorio de control de calidad](/leccion/buenas-p
 
 Una analogía de desarrollo web: un resultado de laboratorio es como un *build* reproducible. No basta con el ejecutable; hace falta el código, la versión exacta de cada dependencia (el *package-lock.json*) y quién compiló y cuándo. Si falta una pieza, nadie puede reconstruirlo ni fiarse de él.
 
-### Dos normas con nombres parecidos: GMP del laboratorio y BPL
-**Las GMP del laboratorio de control de calidad.** El laboratorio de control de calidad (*Quality Control*, QC) de una planta de principios activos sigue las normas de correcta fabricación (*Good Manufacturing Practice*, GMP). Su guía es ICH Q7, que en la Unión Europea es la parte II del volumen 4 de EudraLex: el capítulo 11 trata los controles de laboratorio y el apartado 6.6, sus registros. Para medicamentos, el equivalente es el capítulo 6 de la parte I, «Control de calidad». Sus ideas sobre el laboratorio son las mismas; por eso aquí se citan los dos.
+### Dos normas con nombres parecidos: GMP del laboratorio y BPL (buenas prácticas de laboratorio)
+**Las GMP del laboratorio de control de calidad.** El laboratorio de control de calidad (*Quality Control*, QC) de una planta de principios activos sigue las normas de correcta fabricación (*Good Manufacturing Practice*, GMP). Su guía es ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), que en la Unión Europea es la parte II del volumen 4 de EudraLex: el capítulo 11 trata los controles de laboratorio y el apartado 6.6, sus registros. Para medicamentos, el equivalente es el capítulo 6 de la parte I, «Control de calidad». Sus ideas sobre el laboratorio son las mismas; por eso aquí se citan los dos.
 
 **Las Buenas Prácticas de Laboratorio (BPL).** En inglés, *Good Laboratory Practice* (GLP). Son los principios de la OCDE (Organización para la Cooperación y el Desarrollo Económicos). En España están en el anexo del Real Decreto 822/1993, que el Real Decreto 1369/2000, de 19 de julio, sustituyó entero al incorporar la Directiva 1999/11/CE. Se aplican a los **ensayos no clínicos de seguridad** (*non-clinical safety studies*) sobre productos farmacéuticos, plaguicidas, cosméticos, medicamentos veterinarios, aditivos para la alimentación humana y animal, y sustancias químicas industriales: estudios para conocer la inocuidad de una sustancia, que se presentan para registrar o autorizar un producto.
 
@@ -38,7 +38,7 @@ Traducido al turno:
 - Los controles en proceso, también los que hace el personal de producción, se hacen con métodos aprobados por control de calidad y se registran (EudraLex, 6.18). Tu medida de pH en el reactor sigue las reglas del laboratorio.
 
 ### La hoja de trabajo y el cuaderno, campo a campo
-La **hoja de trabajo analítica** (*analytical worksheet*) es el documento interno en el que el analista anota la muestra, el método, los reactivos, los patrones, los cálculos y los resultados, junto con todos los datos brutos del análisis; puede ser de papel o un sistema electrónico como un LIMS (OMS 1052, 6.33). Sirve para demostrar que la muestra cumple o para respaldar un resultado fuera de especificación (6.34). Se usa una por muestra numerada o grupo de muestras (6.35). El **cuaderno de laboratorio** (*laboratory notebook*) cumple la misma función; la FDA pone como buen control los cuadernos encuadernados, paginados y sellados por control de documentos (guía de integridad de datos de 2018, pregunta 6). EudraLex nombra los dos y pide conservarlos como datos brutos (6.7 y 6.10).
+La **hoja de trabajo analítica** (*analytical worksheet*) es el documento interno en el que el analista anota la muestra, el método, los reactivos, los patrones, los cálculos y los resultados, junto con todos los datos brutos del análisis; puede ser de papel o un sistema electrónico como un LIMS (OMS 1052, 6.33). Sirve para demostrar que la muestra cumple o para respaldar un resultado fuera de especificación (6.34). Se usa una por muestra numerada o grupo de muestras (6.35). El **cuaderno de laboratorio** (*laboratory notebook*) cumple la misma función; la FDA (agencia de medicamentos de Estados Unidos, *Food and Drug Administration*) pone como buen control los cuadernos encuadernados, paginados y sellados por control de documentos (guía de integridad de datos de 2018, pregunta 6). EudraLex nombra los dos y pide conservarlos como datos brutos (6.7 y 6.10).
 
 Esto es lo que pide la OMS que lleve una hoja de trabajo (6.37):
 
@@ -61,7 +61,7 @@ Esto es lo que pide la OMS que lleve una hoja de trabajo (6.37):
 ICH Q7 (6.60) y EudraLex (6.17) piden lo mismo con otras palabras.
 
 ### Cómo se escribe en ella
-Las reglas generales de escritura en papel (una sola raya, nada de corrector ni lápiz, formularios numerados y conciliados) ya las viste en [ALCOA+ a fondo: datos en los que se puede confiar](/leccion/alcoa-a-fondo). Lo propio del laboratorio:
+Las reglas generales de escritura en papel (una sola raya, nada de corrector ni lápiz, formularios numerados y conciliados) ya las viste en [ALCOA+ a fondo: datos en los que se puede confiar](/leccion/alcoa-a-fondo) (ALCOA+: atribuible, legible, contemporáneo, original y exacto, y además completo, coherente, duradero y disponible). Lo propio del laboratorio:
 
 - **En el momento.** Los controles de laboratorio se documentan cuando se hacen, y toda desviación del procedimiento se documenta y explica (ICH Q7, 11.14). La OMS pide anotar cada valor de inmediato, incluidos los blancos (6.38).
 - **En tinta que dure.** La guía de integridad de datos de la PIC/S (PI 041-1, 2021) pide tinta que no se borre, no se corra ni pierda color (8.6, punto 3). Los tiques en **papel térmico** (*thermal paper*) se borran: de ellos se guarda una copia verdadera firmada y fechada.
@@ -83,14 +83,14 @@ Cuando te llega «riqueza 99,8 %», detrás hay una cadena de piezas. Si una fal
 | Reactivos y disoluciones | Lote, preparación y caducidad (6.60) | Se usa una concentración que ya no es la que dice la etiqueta |
 | El equipo | Código, calibración y cualificación vigentes | Mide mal sin que se note |
 | El analista | Nombre, firma y formación en el método | Nadie responde del dato |
-| Los cálculos | Fórmula, unidades y factores de conversión (6.60) | Un error de cuenta se convierte en un OOS o lo esconde |
+| Los cálculos | Fórmula, unidades y factores de conversión (6.60) | Un error de cuenta se convierte en un OOS (resultado fuera de especificación, *out of specification*) o lo esconde |
 
 Sobre los equipos, ICH Q7 pide calibrarlos según un calendario (5.30), conocer y poder comprobar su estado de calibración (5.33) y no usar los que no cumplen (5.34); si una calibración sale mal, se investiga qué lotes pudo afectar desde la última buena (5.35). La OMS pide una etiqueta o código con su estado y la fecha de la próxima acción (5.36), y retirar del servicio, bien marcado, el que esté fuera de límites (5.40). La trazabilidad de los patrones la viste en [Metrología a fondo](/leccion/metrologia-a-fondo).
 
 ### Disoluciones y reactivos: lo justo
 Preparación, etiqueta y factor están en [Reactivos, patrones y disoluciones a fondo](/leccion/reactivos-patrones-a-fondo). Tres reglas: se preparan y etiquetan según procedimiento escrito, con fecha de «usar antes de» cuando proceda (ICH Q7, 11.16); llevan fecha de preparación o apertura y firma, y las volumétricas, su última valoración y su factor (EudraLex, 6.21); y su preparación queda en el registro del laboratorio o referenciada en él (ICH Q7, 6.60).
 
-### El dato original del HPLC y de la balanza es electrónico
+### El dato original del HPLC (cromatografía de líquidos de alta resolución) y de la balanza es electrónico
 La guía de la FDA (la agencia del medicamento de Estados Unidos) sobre integridad de datos, en forma de preguntas y respuestas (diciembre de 2018), separa dos clases de registros (pregunta 1d):
 
 - **Estático** (*static record*): fijo, como un papel o una imagen.

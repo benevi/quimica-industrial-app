@@ -212,7 +212,7 @@ Los números de esta lección son de ejemplo para aprender a razonar. En planta 
   plant: `
 Turno de mañana en la planta ficticia. En el reactor **R-205** se esterifica el ácido ficticio **AC-20** con etanol, en tolueno y con un poco de ácido sulfúrico como catalizador. Todos los valores son de ejemplo.
 
-La hoja dice: *«Cargar 400 mol de AC-20 y 3 equivalentes de etanol con agua ≤ 0,1 %. Reflujo separando agua en el Dean-Stark D-206. Continuar hasta que el agua recogida no aumente en 1 h. IPC: AC-20 ≤ 2,0 %.»*
+La hoja dice: *«Cargar 400 mol de AC-20 y 3 equivalentes de etanol con agua ≤ 0,1 %. Reflujo separando agua en el Dean-Stark D-206. Continuar hasta que el agua recogida no aumente en 1 h. IPC: AC-20 ≤ 2,0 %.»* (IPC: control en proceso, *in-process control*)
 
 Antes de cargar compruebas en el certificado que el etanol cumple el contenido en agua: un etanol mojado haría volver atrás la reacción. Haces la cuenta de cabeza: 400 mol de ácido dan, como mucho, 400 mol de agua, a 18 g/mol unos 7,2 kg, que son unos 7,2 L.
 

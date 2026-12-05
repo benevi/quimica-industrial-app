@@ -93,7 +93,7 @@ Es la regla que convierte una absorbancia en una concentración:
 El mismo manual cita la Farmacopea de Estados Unidos: para muchas sustancias farmacéuticas, unos 10 µg/mL dan absorbancias de 0,2 a 0,8 en el UV o el visible. Esa es la zona cómoda de trabajo.
 
 ### La recta de calibrado
-Muchos métodos usan varios patrones y una **recta de calibrado** (*calibration curve*). La guía ICH Q2(R2), sobre validación de métodos, pide evaluar la linealidad con un mínimo de cinco concentraciones repartidas por el intervalo, calcular la recta por **mínimos cuadrados** (*least squares*) y presentar el gráfico, la pendiente, la ordenada en el origen y el coeficiente de correlación o de determinación. También pide mirar los **residuos** (*residuals*), la distancia de cada punto a la recta.
+Muchos métodos usan varios patrones y una **recta de calibrado** (*calibration curve*). La guía ICH Q2(R2) (del Consejo Internacional de Armonización, *International Council for Harmonisation*), sobre validación de métodos, pide evaluar la linealidad con un mínimo de cinco concentraciones repartidas por el intervalo, calcular la recta por **mínimos cuadrados** (*least squares*) y presentar el gráfico, la pendiente, la ordenada en el origen y el coeficiente de correlación o de determinación. También pide mirar los **residuos** (*residuals*), la distancia de cada punto a la recta.
 
 **Cuenta 3: cinco patrones de ejemplo.**
 
@@ -115,7 +115,7 @@ Los mínimos cuadrados buscan la recta A = m · c + n con la menor suma de resid
 
 **Cuenta 4: interpolar una muestra.** La muestra de riqueza se prepara pesando 35,0 mg en 100 mL y diluyendo 2,00 mL hasta 100 mL: concentración teórica 35,0 / 100 × 2 / 100 = 0,00700 mg/mL, es decir, 7,00 mg/L. Da A = 0,362. Despejando la recta: c = (0,362 − 0,0012) / 0,0518 = 6,965 mg/L. Riqueza = 6,965 / 7,00 × 100 = 99,5 % (cuenta de ejemplo con patrón al 100 % y sin corregir agua). La muestra cae dentro de la recta: se **interpola** (*interpolate*). Fuera de los patrones no se lee nada, salvo que el método validado lo justifique.
 
-### El espectrofotómetro UV-Vis por dentro
+### El espectrofotómetro UV-Vis (ultravioleta y visible) por dentro
 El manual de la FDA enumera sus piezas:
 
 - **Fuente** (*source*): lámpara de **deuterio** y lámpara de **tungsteno-halógeno**. De libro de texto: la de deuterio da el UV y la de tungsteno el visible.
@@ -125,7 +125,7 @@ El manual de la FDA enumera sus piezas:
 
 **El blanco** (*blank*). Antes de la muestra se mide la cubeta con el disolvente solo. El equipo toma esa lectura como «cero absorbancia», y así lo que absorben el disolvente y la cubeta no se cuenta como producto. Según la FDA, muestra y patrón se miden cada uno frente a su blanco y uno inmediatamente detrás del otro.
 
-**Doble haz** (*double beam*). La guía de la OMS para laboratorios de control de calidad (WHO TRS 957, anexo 1) lista equipos de un haz y de doble haz. La idea: la luz se parte en dos caminos, muestra y referencia, que se comparan a la vez; si la lámpara flojea, flojea en los dos y el error se anula.
+**Doble haz** (*double beam*). La guía de la OMS (Organización Mundial de la Salud) para laboratorios de control de calidad (WHO TRS 957, anexo 1) lista equipos de un haz y de doble haz. La idea: la luz se parte en dos caminos, muestra y referencia, que se comparan a la vez; si la lámpara flojea, flojea en los dos y el error se anula.
 
 ### Las comprobaciones del equipo
 La guía de la OMS pide retirar, etiquetar y no usar un equipo con resultados sospechosos hasta repararlo y volver a cualificarlo, y remite a guías de cualificación de espectrofotómetros que esta lección no ha podido leer. El manual de la FDA dice:
@@ -168,7 +168,7 @@ Encaja con la regla del muelle: los enlaces con hidrógeno salen arriba y el tri
 
 Por debajo de unos 1500 cm⁻¹ está la **región de la huella dactilar** (*fingerprint region*): bandas que dependen de la molécula entera. Dos sustancias con los mismos grupos tienen distinta huella.
 
-### El equipo: FTIR y ATR
+### El equipo: FTIR (infrarrojo por transformada de Fourier) y ATR (reflectancia total atenuada)
 Casi todos los equipos actuales son **FTIR** (*Fourier transform infrared*). El manual de la FDA lo explica así: en vez de un monocromador, la luz pasa por un **interferómetro** (*interferometer*). El equipo registra una señal de intensidad frente al tiempo, el **interferograma** (*interferogram*), y el ordenador la convierte en el espectro normal con un cálculo llamado **transformada de Fourier**. La ventaja, según la FDA: entra más luz, porque no hay rendijas, y todas las longitudes de onda llegan al detector durante toda la medida, así que el espectro sale más rápido.
 
 Para preparar la muestra, el manual cita varias formas:
@@ -322,7 +322,7 @@ La identidad la mide el laboratorio, pero tú la ves en la hoja de producción (
       options: [
         "Un espectro IR que coincide con el del patrón",
         "Un solo tiempo de retención en cromatografía",
-        "Un HPLC con detector de matriz de diodos",
+        "Un HPLC (cromatografía de líquidos de alta resolución, *high-performance liquid chromatography*) con detector de matriz de diodos",
         "Dos cromatografías basadas en principios distintos",
       ],
       answer: 1,

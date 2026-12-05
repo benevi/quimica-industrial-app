@@ -185,7 +185,7 @@ Lo que haces, en este orden:
 
 Si se rearranca, cuándo y cómo lo decide el responsable según el procedimiento de tu planta.
 
-La guía ICH Q7 pide registrar cada actividad en el momento en que se hace (apartado 2.15) y documentar y explicar toda desviación (apartado 8.15). Una parada de agitación, aunque dure un minuto, es un dato del lote.
+La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*) pide registrar cada actividad en el momento en que se hace (apartado 2.15) y documentar y explicar toda desviación (apartado 8.15). Una parada de agitación, aunque dure un minuto, es un dato del lote.
 
 En planta manda siempre el procedimiento vigente (SOP) y la hoja de producción de cada lote.
 `,

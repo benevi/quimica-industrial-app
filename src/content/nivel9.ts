@@ -27,14 +27,14 @@ const micro: Lesson[] = [
 4. **Materias primas**, sobre todo las naturales.
 5. **Equipos** mal limpiados o mal secados.
 
-### ¿Importa en un API?
+### ¿Importa en un API (principio activo farmacéutico)?
 Muchos procesos de síntesis química usan disolventes orgánicos y temperaturas que **no favorecen** a los microorganismos. Pero las **etapas finales** (sobre todo si hay agua), el **envasado** y los API destinados a **inyectables** sí requieren control microbiológico. Las especificaciones de API suelen incluir **recuento microbiano** y, a veces, **endotoxinas**.
 
 ### Endotoxinas (*endotoxins*)
 Restos de la pared de las bacterias Gram negativas. Aunque las bacterias estén muertas, las endotoxinas producen **fiebre** si llegan a la sangre. **No se destruyen** con la esterilización normal: hacen falta temperaturas muy altas (despirogenación con calor seco a unos 250 °C) o evitarlas desde el principio.
 `,
     plant: `
-El agua purificada que se usa en el último lavado del producto tiene control microbiológico. Si el API se va a usar para fabricar un medicamento estéril (por ejemplo, un inyectable), ICH Q7 (apartado 4.34) pide controlar además las **endotoxinas** (restos de bacterias que provocan fiebre) en el agua de las últimas etapas. Si el sistema de agua da un resultado alto, puede afectar a los lotes en los que se usó.
+El agua purificada que se usa en el último lavado del producto tiene control microbiológico. Si el API se va a usar para fabricar un medicamento estéril (por ejemplo, un inyectable), ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*; apartado 4.34) pide controlar además las **endotoxinas** (restos de bacterias que provocan fiebre) en el agua de las últimas etapas. Si el sistema de agua da un resultado alto, puede afectar a los lotes en los que se usó.
 `,
     batchRecord: `
 Identificación del agua usada (punto de uso), cumplimiento de su análisis y tiempos máximos de almacenamiento de soluciones acuosas.
@@ -105,7 +105,7 @@ En el laboratorio de microbiología se trabaja en **cabinas de flujo laminar** o
 Resultado de un lote: TAMC 50 UFC/g, TYMC < 10 UFC/g, E. coli ausente en 1 g. Especificación (valores de ejemplo): TAMC ≤ 1000, TYMC ≤ 100, E. coli ausente. El lote cumple.
 `,
     batchRecord: `
-Resultados microbiológicos en el CoA. Tardan días, por eso el lote puede esperar en cuarentena a estos resultados.
+Resultados microbiológicos en el CoA (certificado de análisis, *Certificate of Analysis*). Tardan días, por eso el lote puede esperar en cuarentena a estos resultados.
 `,
     terms: [
       { es: "Unidad formadora de colonias", en: "Colony Forming Unit (CFU)", def: "Unidad que cuenta microorganismos vivos capaces de crecer." },
@@ -157,7 +157,7 @@ Una sala donde se controla el número de **partículas** y **microorganismos** e
 - Superficies lisas y fáciles de limpiar, **esclusas** (*airlocks*) para personas y materiales.
 
 ### Clasificación
-La norma **ISO 14644-1** clasifica por partículas por m³ de aire. Las GMP europeas (**Anexo 1**) usan **grados**:
+La norma **ISO 14644-1** (Organización Internacional de Normalización) clasifica por partículas por m³ de aire. Las GMP (buenas prácticas de fabricación, *Good Manufacturing Practice*) europeas (**Anexo 1**) usan **grados**:
 
 | Grado GMP | Uso típico | Equivalencia aproximada en reposo |
 |---|---|---|
@@ -186,7 +186,7 @@ Y los límites de **microorganismos** al cualificar la sala (UFC, unidades forma
 | C | 100 | 50 | 25 |
 | D | 200 | 100 | 50 |
 
-Para **API no estériles**, las etapas finales (secado, molienda, envasado) suelen hacerse en salas controladas, a menudo con requisitos parecidos a un grado D. Los **API estériles** requieren grados A/B.
+Para **API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) no estériles**, las etapas finales (secado, molienda, envasado) suelen hacerse en salas controladas, a menudo con requisitos parecidos a un grado D. Los **API estériles** requieren grados A/B.
 
 ### Monitorización ambiental (*environmental monitoring*)
 - **Contadores de partículas**.

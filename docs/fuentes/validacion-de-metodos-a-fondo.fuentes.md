@@ -61,6 +61,7 @@ Documentos descargados y leídos (texto con `pdftotext -layout`, copias en `scra
 | Conversión 0,05 %, 0,15 %, 0,18 % de 1000 µg/mL = 0,50, 1,50, 1,80 µg/mL | Cálculo | Recalculado |
 | Criterio 90–110 % de recuperación | Valor de ejemplo declarado («criterio de ejemplo») | No procede de ninguna norma |
 | Cuenta 2: media 99,9; suma de cuadrados 0,56; varianza 0,112; s = 0,335 (0,33); RSD 0,33 % | Valores de ejemplo declarados | Recalculado con python |
+| Corrección 02/12/2026 (revisión técnica niveles 8 a 11): la línea del RSD decía «0,335 / 99,9 × 100 = 0,33 %», cuenta que da 0,335; ahora usa s = 0,3347 y da RSD = 0,335 % | Cálculo | Recalculado con python: s = 0,33466; RSD = 0,33500 % (con s = 0,3347, 0,3350 %) |
 | t de Student 2,571 (95 %, 5 grados de libertad); semiintervalo 0,35; IC 99,55 a 100,25 | Cálculo | scipy.stats.t.ppf(0,975; 5) = 2,5706 |
 | Cuenta 3: x̄ 0,50; ȳ 5003,6; Sxx 0,025; Sxy 248,85; b 9954; a 26,6 (0,53 %); Syy 2477249,2; r 0,99996; R² 0,99992; residuos 3,8 / −7,9 / −0,6 / 9,7 / −5,0 | Valores de ejemplo declarados | Recalculado con python |
 | Cuenta 4: S 203; a 0,19; residuos y suma de cuadrados 0,507; σ residual 0,411; LD 0,0067 µg/mL; LC 0,020 µg/mL; 0,0020 %; unas 25 veces por debajo de 0,05 % | Valores de ejemplo declarados | Recalculado con python (0,05 / 0,002025 = 24,7) |

@@ -64,7 +64,7 @@ function load(): ErpState {
   return withFx(initialState());
 }
 
-/** Recoge el lote FX-101 que el simulador de planta dejó preparado para el ERP. */
+/** Recoge el lote FX-101 que el antiguo simulador «Lote completo» dejó preparado para el ERP, si lo hay (si no, se usa el lote de planta del propio ERP). */
 function withFx(s: ErpState): ErpState {
   try {
     const raw = window.localStorage.getItem(FX_KEY);
@@ -76,15 +76,18 @@ function withFx(s: ErpState): ErpState {
   }
 }
 
-const input = "w-full rounded-md border border-line-strong bg-surface px-2.5 py-1.5 text-sm tabular-nums focus:border-accent";
-/** Botones de la pantalla del ERP: más compactos que los de la app, pero con las mismas clases */
-const btn = `${ui.primary} px-3 py-1.5`;
-const btn2 = `${ui.secondary} px-3 py-1.5`;
+const input =
+  "h-9 w-full rounded-[8px] border border-line-strong bg-surface px-2.5 text-sm tabular-nums focus:border-accent disabled:opacity-60";
+/** Botones de la pantalla del ERP: más compactos que los de la app (misma altura que los campos), con los mismos colores */
+const btnBase = "inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-[8px] px-3.5 text-sm font-medium transition-colors disabled:opacity-50";
+const btn = `${btnBase} bg-accent text-[var(--on-accent)] shadow-[0_1px_2px_rgb(36_71_201/0.25)] hover:bg-accent-ink`;
+const btn2 = `${btnBase} border border-line bg-surface text-ink shadow-[var(--shadow)] hover:border-line-strong hover:bg-soft`;
+const btnBad = `${btnBase} border border-bad/60 bg-surface text-bad shadow-[var(--shadow)] hover:border-bad hover:bg-bad-soft`;
 const num = (v: string) => Number(v.replace(",", "."));
 
 function Field({ label, en, children }: { label: string; en?: string; children: React.ReactNode }) {
   return (
-    <label className="grid gap-1 text-sm">
+    <label className="grid gap-1.5 text-sm">
       <span className="text-muted">
         {label} {en && <span lang="en" className="text-xs">· {en}</span>}
       </span>
@@ -96,15 +99,25 @@ function Field({ label, en, children }: { label: string; en?: string; children: 
 function Table({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[480px] text-left text-sm">
+      <table className="w-full min-w-[480px] border-separate border-spacing-0 text-left text-sm">
         <thead className="text-xs text-muted">
-          <tr>{head.map((h) => <th key={h} className="border-b border-line px-2 py-1.5 font-medium">{h}</th>)}</tr>
+          <tr>
+            {head.map((h) => (
+              <th key={h} className="border-b border-line bg-soft px-3 py-2 font-medium first:rounded-l-[6px] last:rounded-r-[6px]">
+                {h}
+              </th>
+            ))}
+          </tr>
         </thead>
         <tbody>
           {rows.length === 0 ? (
-            <tr><td colSpan={head.length} className="px-2 py-3 text-muted">Sin datos.</td></tr>
+            <tr><td colSpan={head.length} className="px-3 py-3 text-muted">Sin datos.</td></tr>
           ) : (
-            rows.map((r, i) => <tr key={i} className="border-b border-line/60">{r.map((c, j) => <td key={j} className="px-2 py-1.5 tabular-nums">{c}</td>)}</tr>)
+            rows.map((r, i) => (
+              <tr key={i} className="hover:bg-soft/50">
+                {r.map((c, j) => <td key={j} className="border-b border-line px-3 py-2 align-top tabular-nums">{c}</td>)}
+              </tr>
+            ))
           )}
         </tbody>
       </table>
@@ -179,43 +192,64 @@ export function Simulator({ mode = "practice", initial, onState }: { mode?: "pra
 
   return (
     <div className="space-y-8">
-      <div className="overflow-hidden rounded-[var(--radius)] border border-line bg-surface">
+      <div className="overflow-hidden rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)]">
         {/* barra de comandos */}
         <form
           onSubmit={(e) => {
             e.preventDefault();
             go(cmd);
           }}
-          className="flex flex-wrap items-center gap-2 border-b border-line bg-soft px-3 py-2"
+          className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line bg-soft px-3 py-2.5 sm:px-4"
         >
-          <input
-            value={cmd}
-            onChange={(e) => setCmd(e.target.value)}
-            placeholder="Transacción (p. ej. MMBE)"
-            aria-label="Campo de comandos: escribe un código de transacción"
-            className="w-48 rounded-md border border-line-strong bg-surface px-2.5 py-1.5 font-mono text-sm uppercase focus:border-accent"
-          />
-          <button className={btn2}>Ir</button>
-          <span className="ml-auto font-mono text-xs text-muted">
-            Usuario {"ALUMNO"} · Mandante 100 · {TODAY.split("-").reverse().join("/")}
-          </span>
+          <div className="flex min-w-0 basis-full items-center gap-2 sm:basis-auto">
+            <input
+              value={cmd}
+              onChange={(e) => setCmd(e.target.value)}
+              placeholder="Transacción (p. ej. MMBE)"
+              aria-label="Campo de comandos: escribe un código de transacción"
+              spellCheck={false}
+              autoComplete="off"
+              className="h-9 min-w-0 flex-1 rounded-[8px] border border-line-strong bg-surface px-2.5 font-mono text-sm uppercase placeholder:font-sans placeholder:normal-case placeholder:text-muted focus:border-accent sm:w-64 sm:flex-none"
+            />
+            <button className={btn2}>Ir</button>
+          </div>
+          <dl className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted sm:ml-auto">
+            <div className="flex items-baseline gap-1">
+              <dt>Usuario</dt>
+              <dd className="font-mono text-ink">ALUMNO</dd>
+            </div>
+            <div className="flex items-baseline gap-1">
+              <dt>Mandante</dt>
+              <dd className="font-mono text-ink">100</dd>
+            </div>
+            <div className="flex items-baseline gap-1">
+              <dt className="sr-only">Fecha</dt>
+              <dd className="font-mono text-ink">{TODAY.split("-").reverse().join("/")}</dd>
+            </div>
+          </dl>
         </form>
 
-        <div className="grid md:grid-cols-[200px_1fr]">
+        <div className="grid md:grid-cols-[236px_1fr]">
           {/* menú */}
-          <nav className="border-b border-line p-2 md:border-b-0 md:border-r">
+          <nav aria-label="Transacciones" className="border-b border-line p-2 md:border-b-0 md:border-r md:bg-soft/40 md:py-3">
             {(["Datos maestros", "Producción", "Almacén", "Calidad"] as const).map((g) => (
-              <div key={g} className="mb-2">
+              <div key={g} className="mb-2 last:mb-0 md:mb-3">
                 <p className="px-2 py-1 text-xs font-medium text-muted">{g}</p>
-                <div className="flex flex-wrap gap-1 md:block">
+                <div className="flex flex-wrap gap-1 px-1 md:block md:space-y-0.5 md:px-0">
                   {TXS.filter((t) => t.group === g).map((t) => (
                     <button
                       key={t.code}
                       onClick={() => go(t.code)}
                       aria-current={t.code === tx ? "page" : undefined}
-                      className={`block rounded-md px-2 py-1 text-left text-sm md:w-full ${t.code === tx ? "bg-accent-soft font-medium text-ink" : "text-muted hover:bg-soft hover:text-ink"}`}
+                      title={`${t.code} · ${t.text}`}
+                      className={`rounded-[8px] border px-2 py-1 text-left text-sm md:grid md:w-full md:grid-cols-[3.1rem_1fr] md:items-baseline md:gap-1 md:border-transparent md:px-2 md:py-1.5 ${
+                        t.code === tx
+                          ? "border-accent/40 bg-accent-soft font-medium text-accent md:border-transparent"
+                          : "border-line bg-surface text-muted hover:bg-soft hover:text-ink md:bg-transparent"
+                      }`}
                     >
-                      <span className="font-mono text-xs">{t.code}</span> <span className="hidden md:inline">· {t.text}</span>
+                      <span className="font-mono text-xs">{t.code}</span>
+                      <span className="sr-only md:not-sr-only md:leading-snug">{t.text}</span>
                     </button>
                   ))}
                 </div>
@@ -224,8 +258,8 @@ export function Simulator({ mode = "practice", initial, onState }: { mode?: "pra
           </nav>
 
           {/* pantalla */}
-          <section className="min-h-[340px] p-4">
-            <h2 className="t-h3 mb-4 flex flex-wrap items-baseline gap-x-2">
+          <section className="min-h-[340px] min-w-0 p-4 sm:p-5">
+            <h2 className="t-h3 mb-5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 border-b border-line pb-3">
               <span className="font-mono text-accent">{cur.code}</span> {cur.text}
               <span lang="en" className="text-sm font-normal text-muted">{cur.en}</span>
             </h2>
@@ -236,7 +270,7 @@ export function Simulator({ mode = "practice", initial, onState }: { mode?: "pra
         {/* barra de estado */}
         <div
           role="status"
-          className={`flex gap-2 border-t border-line px-3 py-2 text-sm ${
+          className={`flex min-h-11 items-start gap-2 border-t border-line px-3 py-2.5 text-sm sm:px-4 ${
             !msg ? "bg-soft text-muted" : msg.type === "E" ? "bg-bad-soft" : msg.type === "W" ? "bg-warn-soft" : "bg-ok-soft"
           }`}
         >
@@ -259,9 +293,10 @@ export function Simulator({ mode = "practice", initial, onState }: { mode?: "pra
 
       {!exam && state.fx && (
         <Card className="p-4 text-sm">
-          <p className="font-medium">Lote FX-101 {state.fx.lote} recibido del simulador de planta</p>
+          <p className="font-medium">Lote FX-101 {state.fx.lote} recibido de planta</p>
           <p className="mt-1 text-muted">
-            Peso neto envasado {fmtQty(state.fx.netKg)} kg · lotes usados en la pesada: {Object.values(state.fx.lotes).join(", ")} · informe de QA: «{state.fx.qa}». Regístralo en el ERP con
+            Datos de su hoja de producción: peso neto envasado {fmtQty(state.fx.netKg)} kg · lotes usados en la pesada: {Object.values(state.fx.lotes).join(", ")} · resultados del
+            laboratorio: 4-aminofenol residual {fmtQty(state.fx.lab.AF)} % área, pérdida por secado {fmtQty(state.fx.lab.LOD)} % · informe de QA: «{state.fx.qa}». Regístralo en el ERP con
             la misión 10: orden de {fmtQty(FX_TEORICO)} kg de FG-6001, consumos con esos lotes, notificaciones, entrada, resultados y decisión de empleo.
           </p>
         </Card>
@@ -439,10 +474,14 @@ function Screen({
             const st = stockOf(s, m.id);
             return (
               <div className="space-y-3">
-                <p className="text-sm">
-                  Total · <span className="text-ok">libre {fmtQty(st.libre)} kg</span> · <span className={stockCls.calidad}>calidad {fmtQty(st.calidad)} kg</span> ·{" "}
-                  <span className="text-bad">bloqueado {fmtQty(st.bloqueado)} kg</span>
-                </p>
+                <dl className="grid grid-cols-3 gap-2 text-sm sm:max-w-lg">
+                  {(["libre", "calidad", "bloqueado"] as const).map((k) => (
+                    <div key={k} className="rounded-[8px] border border-line bg-soft px-3 py-2">
+                      <dt className="text-xs text-muted">{stockLabel[k]}</dt>
+                      <dd className={`mt-0.5 font-mono font-medium tabular-nums ${stockCls[k]}`}>{fmtQty(st[k])} kg</dd>
+                    </div>
+                  ))}
+                </dl>
                 <Table
                   head={["Lote", "Cantidad (kg)", "Tipo de stock", "Caducidad"]}
                   rows={st.batches.map((bt) => [
@@ -665,7 +704,7 @@ function Screen({
           </Field>
           <div className="flex flex-wrap gap-2">
             <button className={btn} onClick={() => apply(usageDecision(s, a || openLot, "A"))}>A · Aceptar</button>
-            <button className={`${btn2} border-bad text-bad hover:border-bad hover:text-bad`} onClick={() => apply(usageDecision(s, a || openLot, "R"))}>R · Rechazar</button>
+            <button className={btnBad} onClick={() => apply(usageDecision(s, a || openLot, "R"))}>R · Rechazar</button>
           </div>
           <p className="text-xs text-muted">Aceptar traspasa el lote a libre utilización. Rechazar lo pasa a stock bloqueado.</p>
         </div>

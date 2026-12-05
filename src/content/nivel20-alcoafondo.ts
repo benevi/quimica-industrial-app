@@ -17,9 +17,9 @@ Lo que el responsable de calidad (QA) revisa antes de liberar un lote son **dato
 
 Las definiciones oficiales:
 
-- La guía de la FDA *Data Integrity and Compliance With Drug CGMP* (diciembre de 2018) dice que la integridad de datos (*data integrity*) es **la completitud, la coherencia y la exactitud de los datos**. Y añade que esos datos deben ser atribuibles, legibles, registrados en el momento, originales o copia verdadera, y exactos: ALCOA.
+- La guía de la FDA (la agencia del medicamento de Estados Unidos, *Food and Drug Administration*) *Data Integrity and Compliance With Drug CGMP* (diciembre de 2018) dice que la integridad de datos (*data integrity*) es **la completitud, la coherencia y la exactitud de los datos**. Y añade que esos datos deben ser atribuibles, legibles, registrados en el momento, originales o copia verdadera, y exactos: ALCOA.
 - La guía PIC/S PI 041-1 (julio de 2021), escrita por la cooperación de autoridades de inspección, la define como el grado en que los datos son completos, coherentes, exactos, fiables y dignos de confianza, y en que esas características se mantienen durante todo el **ciclo de vida del dato** (*data lifecycle*): desde que se genera hasta que se destruye.
-- La OMS, en su *Guideline on data integrity* (Serie de Informes Técnicos 1033, anexo 4, 2021), dice que los datos y registros deben cumplir los nueve atributos y que a eso se le llama «ALCOA+».
+- La OMS (Organización Mundial de la Salud), en su *Guideline on data integrity* (Serie de Informes Técnicos 1033, anexo 4, 2021), dice que los datos y registros deben cumplir los nueve atributos y que a eso se le llama «ALCOA+».
 
 Si vienes del desarrollo web, piénsalo así: la integridad de datos es para una planta lo que la integridad de una base de datos es para una aplicación, con una diferencia. Aquí el riesgo no es solo un fallo técnico, sino también una persona que escribe lo que no ha pasado.
 
@@ -54,7 +54,7 @@ Las definiciones siguientes son un resumen en español de la tabla del apartado 
 
 **5. Exacto (*accurate*)**. El registro es un **reflejo fiel de los hechos** (PIC/S 7.5). Se consigue con equipos cualificados y calibrados, procedimientos, gestión de desviaciones y personal formado.
 - Papel, bien: copias la lectura tal cual, con todos sus decimales. Mal: redondear para que cuadre (lo verás en los casos).
-- Pantalla, bien: si un dato crítico se teclea a mano, lo comprueba una segunda persona o el propio sistema (ICH Q7, 5.45; OMS, ejemplo 11). Mal: teclear 1804 en vez de 180,4 y que nadie lo revise.
+- Pantalla, bien: si un dato crítico se teclea a mano, lo comprueba una segunda persona o el propio sistema (ICH Q7, la guía del Consejo Internacional de Armonización, 5.45; OMS, ejemplo 11). Mal: teclear 1804 en vez de 180,4 y que nadie lo revise.
 
 **6. Completo (*complete*)**. Está toda la información necesaria para **reconstruir** lo que pasó; no se pierde ni se borra nada. En electrónico, incluye los metadatos (PIC/S 7.5).
 - Papel, bien: todas las casillas llenas; las que no aplican, tachadas con N/A, fecha y firma (PIC/S 8.6). Mal: casillas vacías.
@@ -62,7 +62,7 @@ Las definiciones siguientes son un resumen en español de la tabla del apartado 
 
 **7. Coherente (*consistent*; en la lección corta, «consistente»)**. Los datos se crean y se guardan de forma lógica y uniforme: orden cronológico, formato de fecha, unidades, forma de redondear, cifras significativas (PIC/S 7.5).
 - Papel, bien: la fecha en el formato que fija la planta, por ejemplo dd/mm/aaaa (PIC/S 8.6). Mal: que «03/04» signifique 3 de abril en una página y 4 de marzo en otra, o que la descarga figure antes que la carga.
-- Pantalla, bien: los relojes de todos los sistemas sincronizados con una hora oficial que el usuario no puede cambiar (OMS, 4.15). Mal: el sistema de control y el MES con siete minutos de diferencia, de modo que las alarmas parecen ocurrir antes de su causa.
+- Pantalla, bien: los relojes de todos los sistemas sincronizados con una hora oficial que el usuario no puede cambiar (OMS, 4.15). Mal: el sistema de control y el MES (sistema de ejecución de fabricación) con siete minutos de diferencia, de modo que las alarmas parecen ocurrir antes de su causa.
 
 **8. Duradero (*enduring*)**. Los registros existen, intactos y accesibles, todo el tiempo que puedan hacer falta (PIC/S 7.5).
 - Papel, bien: tinta indeleble, nada de lápiz ni de bolígrafo borrable (OMS, 10.2). Mal: el ticket de una balanza en papel térmico, que se borra con el tiempo; de él se hace una copia verdadera firmada y fechada (PIC/S 8.6).

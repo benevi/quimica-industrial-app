@@ -24,6 +24,7 @@ Copias de trabajo en `src_grupos/dl/` (HTML y texto extraído). Cálculos en `sr
 | Tolueno 0,87 kg/L, poco conductor, se carga de estática; H304: no provocar vómito; H361d | `fds.ts`, ficha `tolueno`; CLP anexo VI 601-021-00-3 | Repo + leído |
 | Heptano bp 98 °C, tolueno 111 °C, DCM 40, acetona 56, metanol 65, THF 66, acetato de etilo 77, etanol 78, IPA 82; puntos de inflamación (metanol 11, etanol 13, IPA 12, acetona −20, acetato de etilo −4, THF −14); miscibilidad con agua | Lección `disolventes-organicos` (tabla «valores de referencia redondeados») | Repo |
 | Cuanto más larga la cadena, más alto hierve y peor se mezcla con agua | Lección `enlaces-a-fondo` | Repo (tendencia cualitativa) |
+| Revisión de diciembre de 2026: el ejemplo de «cuanto más larga la cadena, más alto hierven» comparaba heptano (98 °C) con tolueno (111 °C), que tienen los mismos 7 carbonos y no ilustran la regla. Se cambia a hexano 69 °C y heptano 98 °C, y el tolueno queda aparte por su anillo | NIST Chemistry WebBook, n-hexano (C110543), temperatura de ebullición = 341,9 ± 0,3 K (media de 85 valores), leído el 02/12/2026: 341,9 − 273,15 = 68,75 °C, redondeado 69 °C. Heptano 98 °C: lección `disolventes-organicos` | Leído y recalculado |
 | Diclorometano 1,33 kg/L, fase inferior | `nivel0.ts`, `nivel1-enlaces.ts`, `nivel12-separacion.ts` | Repo |
 | Alcanos poco reactivos; aromático estable por resonancia; enlaces dobles (π) más frágiles y reactivos | NTP 478 (resonancia, enlaces π); poca reactividad de alcanos: libro de texto | Leído / libro de texto |
 | Estireno y otros monómeros pueden polimerizar rápidamente y romper frascos | NTP 479, «Reacciones de polimerización» | Leído |
@@ -96,7 +97,7 @@ Copias de trabajo en `src_grupos/dl/` (HTML y texto extraído). Cálculos en `sr
 - Nada se usó como dato. La búsqueda sirvió solo para localizar las URL de NTP 478, 237, 725 y 1229, que después se leyeron.
 
 ## Dejado fuera por no poder verificarlo
-- Puntos de ebullición de una serie de alcanos (hexano, octano) y de la trietilamina, DMF, MTBE, éter dietílico, anhídrido acético y cloruro de acetilo: no están en la app ni en una fuente accesible; se dan tendencias cualitativas.
+- Puntos de ebullición de una serie de alcanos (octano; el del hexano se leyó en el NIST en la revisión de diciembre de 2026) y de la trietilamina, DMF, MTBE, éter dietílico, anhídrido acético y cloruro de acetilo: no están en la app ni en una fuente accesible; se dan tendencias cualitativas.
 - Miscibilidad del MTBE con agua (no leída en fuente accesible; se quitó del texto).
 - Densidad del cloroformo y valores de solubilidad en agua concretos.
 - Clasificaciones CLP posteriores a 2008 (adaptaciones al progreso técnico): por ejemplo, posibles cambios en diclorometano, cloroformo o formaldehído. El texto avisa de que la tabla de 2008 se ha actualizado y manda la FDS.

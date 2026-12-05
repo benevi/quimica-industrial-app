@@ -135,7 +135,7 @@ Cuando la decantación por gravedad es lenta, existen **separadoras centrífugas
 
 **Exposición.** Las fases llevan disolvente; tomar muestras y abrir líneas se hace con los controles que pida la hoja; el porqué está en «Exposición a productos químicos a fondo».
 
-**Residuos.** Cada fase que no se aprovecha es un residuo con su destino: los disolventes halogenados, como el diclorometano, van aparte de los no halogenados, y las aguas ácidas o básicas, a su propio depósito. Lo tienes en «Almacenamiento, emergencias y residuos a fondo» y en «Disolventes a fondo». Si una fase va a recuperación, la guía ICH Q7 (apartado 14.4) lo admite siempre que haya procedimientos aprobados y quede documentado.
+**Residuos.** Cada fase que no se aprovecha es un residuo con su destino: los disolventes halogenados, como el diclorometano, van aparte de los no halogenados, y las aguas ácidas o básicas, a su propio depósito. Lo tienes en «Almacenamiento, emergencias y residuos a fondo» y en «Disolventes a fondo». Si una fase va a recuperación, la guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*; apartado 14.4) lo admite siempre que haya procedimientos aprobados y quede documentado.
 
 ### Errores típicos y cómo se evitan
 | Error | Qué pasa | Cómo se evita |

@@ -51,6 +51,7 @@ No accesibles: www.itl.nist.gov (NIST/SEMATECH e-Handbook, 403 del proxy), goldb
 | No aplicables a uniformidad de contenido, disolución o velocidad de liberación | FDA OOS, IV.C.2 | Leído |
 | Invalidar solo con un hecho del ensayo observado y documentado | FDA OOS, V.A | Leído |
 | Semianchos con s = 0,30: 2,70; 0,75; 0,48; 0,32; 0,28; 0,22; 0,14 (n = 2, 3, 4, 6, 7, 10, 20) | Cálculo; s valor de ejemplo | Recalculado (ej.py) |
+| Corrección de la revisión de diciembre de 2026: con n = 10, 2,262 × 0,30 / √10 = 0,2146, que se expresa 0,21 (la tabla decía 0,22) | Cálculo; t(0,975; 9) = 2,262 | Recalculado con Python el 02/12/2026; cambiado en la lección |
 | Ejercicio 6: n = 6 da 0,315; n = 7 da 0,277: 7 réplicas | Cálculo | Recalculado |
 | Repetibilidad: mínimo 9 determinaciones (3 × 3) o 6 al 100 % | ICH Q2(R2), 3.3.2.1 | Leído |
 | Ante interferencia de matriz, lo habitual es diluir y reanalizar o usar adiciones estándar | EAM 3.6, 3.6.1.1 | Leído |

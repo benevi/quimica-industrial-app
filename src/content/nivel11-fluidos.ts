@@ -108,7 +108,7 @@ A más velocidad, más rozamiento y más electricidad estática. La nota técnic
 ### Viscosidad
 La **viscosidad** (*viscosity*) es la resistencia de un fluido a fluir: su rozamiento interno. Vuelca un vaso de agua y otro de miel: el agua cae al instante y la miel tarda. La miel es mucho más viscosa.
 
-No es lo mismo que la densidad. La densidad es cuánto pesa un litro; la viscosidad, cuánto le cuesta moverse. Se mide en pascales por segundo (Pa·s) o en milipascales por segundo (mPa·s), que es lo mismo que el centipoise (cP) de las fichas antiguas.
+No es lo mismo que la densidad. La densidad es cuánto pesa un litro; la viscosidad, cuánto le cuesta moverse. Se mide en pascales segundo (Pa·s, pascal multiplicado por segundo, no dividido) o en milipascales segundo (mPa·s), que es lo mismo que el centipoise (cP) de las fichas antiguas.
 
 **Cambia con la temperatura.** En los líquidos, al calentar baja: la miel tibia corre mejor que la fría. Al enfriar, sube.
 

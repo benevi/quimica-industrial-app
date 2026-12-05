@@ -7,6 +7,9 @@ import { useCertState } from "@/certs/useCertState";
 import { Icon } from "@/components/icons";
 import { Bar, Card, SectionTitle, Status, btn } from "@/components/ui";
 
+/** La siguiente misión: botón secundario con el acento (el primario de la página es el del simulacro) */
+const nextBtn = btn.secondary.replace("border-line ", "border-accent/50 ").replace("text-ink", "text-accent");
+
 const fecha = (iso: string) => new Date(iso).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
 
 /** Misiones de los simuladores de planta que cuentan para esta certificación, con su estado. */
@@ -43,32 +46,39 @@ export function MisionesPlanta({ certId }: { certId: string }) {
       </p>
       <div className="mt-3 flex items-center gap-3">
         <Bar pct={loaded ? Math.round((hechas / ms.length) * 100) : 0} label={`Misiones hechas: ${hechas} de ${ms.length}`} className="max-w-xs flex-1" />
-        <span className="shrink-0 text-sm">
+        <span className="shrink-0 text-sm tabular-nums text-muted">
           {hechas} de {ms.length}
         </span>
       </div>
-      <ul className="mt-4 space-y-3">
+      <Card as="div" className="mt-4">
+      <ul className="divide-y divide-line">
         {ms.map((m) => {
           const done = loaded ? state.missions[m.id] : undefined;
           return (
-            <Card as="li" key={m.id} className="flex flex-col gap-2 p-4 sm:flex-row sm:items-start sm:justify-between">
+            <li key={m.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6 sm:px-5">
               <div className="min-w-0">
-                <p className="flex flex-wrap items-center gap-2">
-                  <span className="font-medium">{m.titulo}</span>
-                  <Status kind={done ? "done" : "todo"}>{done ? `Hecha el ${fecha(done)}` : "Pendiente"}</Status>
-                  <span className="text-xs text-muted">{m.simulador}</span>
+                <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="t-card">{m.titulo}</span>
+                  <span className="tag text-muted">{m.simulador}</span>
+                  {done && (
+                    <Status kind="done">
+                      <Icon name="tick" className="h-3 w-3" />
+                      Hecha el {fecha(done)}
+                    </Status>
+                  )}
                 </p>
-                <p className="mt-1 text-sm">{m.reto}</p>
-                <p className="mt-0.5 text-sm text-muted">{m.porque}</p>
+                <p className="mt-1.5 max-w-[68ch] text-sm">{m.reto}</p>
+                <p className="mt-0.5 max-w-[68ch] text-sm text-muted">{m.porque}</p>
               </div>
-              <Link href={m.href} className={`${m.id === siguiente ? btn.primary : btn.secondary} shrink-0`}>
+              <Link href={m.href} className={`${m.id === siguiente ? nextBtn : btn.secondary} shrink-0 self-start`}>
                 {done ? "Repetir" : "Ir a practicar"}
                 {m.id === siguiente && <Icon name="arrow" className="h-4 w-4" />}
               </Link>
-            </Card>
+            </li>
           );
         })}
       </ul>
+      </Card>
     </section>
   );
 }

@@ -62,7 +62,7 @@ Dos de estas filas tienen su propia lección. Los permisos de trabajo no pasan d
 Un buen relevo se hace de las dos maneras, y cada una cubre lo que la otra no:
 
 - **De palabra, cara a cara.** Puedes preguntar en el momento: «¿cuántos litros?», «¿quién lo autorizó?».
-- **Por escrito.** No depende de la memoria y se puede releer a las cuatro de la mañana. Cumple además lo que pide ICH Q7, la guía internacional de buenas prácticas para principios activos, en su apartado 2.15: registrar las actividades de calidad en el momento en que se hacen.
+- **Por escrito.** No depende de la memoria y se puede releer a las cuatro de la mañana. Cumple además lo que pide ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), la guía internacional de buenas prácticas para principios activos, en su apartado 2.15: registrar las actividades de calidad en el momento en que se hacen.
 
 Lo hablado sin escribir se pierde. Lo escrito sin hablar se malinterpreta.
 
@@ -73,7 +73,7 @@ Una nota de relevo es un resumen hecho al final de un turno largo. No es la prue
 2. **El registro**: la hoja de producción y el registro electrónico del sistema de control.
 3. **La planta**: lo que marcan los instrumentos y lo que ves con tus ojos en la ronda (válvulas, etiquetas, candados, niveles).
 
-Si la nota dice «dos lavados hechos» y el totalizador del agua de lavado marca la mitad, no hay dos lavados. Manda lo que dicen el registro y los instrumentos. Es la idea del modo relevo del simulador del filtro-secador Nutsche de esta app.
+Si la nota dice «dos lavados hechos» y el totalizador del agua de lavado marca la mitad, no hay dos lavados. Manda lo que dicen el registro y los instrumentos.
 
 Si algo no cuadra:
 

@@ -17,14 +17,14 @@ Cuando vacías un reactor, dentro no queda «nada»: queda una película de líq
 
 La guía de validación de la Organización Mundial de la Salud (OMS, *Technical Report Series* n.º 1019, anexo 3, apéndice 3, apartado 1.2) enumera qué puede contaminar un producto:
 
-| Qué queda | Ejemplo en una planta de API | Por qué importa |
+| Qué queda | Ejemplo en una planta de principios activos (API) | Por qué importa |
 |---|---|---|
 | **Restos del producto anterior** | Cristales del lote anterior en el agitador | Pasan al siguiente producto: **contaminación cruzada** (*cross-contamination*) |
 | **Productos de descomposición** (*degradants*) | Restos que se han ido alterando con el calor o con los ácidos y bases de la limpieza | Son sustancias nuevas que el siguiente análisis quizá no busca |
 | **Restos de la limpieza** | Detergente, ácido, base o disolvente de lavado | No forman parte del proceso del siguiente producto |
 | **Microorganismos** | Agua estancada en una válvula | Crecen en el agua que se deja dentro |
 
-ICH Q7 define la contaminación cruzada en su glosario como la contaminación de un material o producto con otro material o producto. Un resto del producto anterior no le aporta nada a quien toma el siguiente medicamento y puede hacerle daño (guía de la Agencia Europea de Medicamentos, EMA, sobre límites basados en la salud, resumen inicial).
+ICH Q7, la guía de buenas prácticas para principios activos del Consejo Internacional de Armonización (ICH, *International Council for Harmonisation*), define la contaminación cruzada en su glosario como la contaminación de un material o producto con otro material o producto. Un resto del producto anterior no le aporta nada a quien toma el siguiente medicamento y puede hacerle daño (guía de la Agencia Europea de Medicamentos, EMA, sobre límites basados en la salud, resumen inicial).
 
 ### Qué dice la norma, apartado por apartado
 ICH Q7 es la guía de buenas prácticas de fabricación (GMP) de los principios activos. La parte II del volumen 4 de EudraLex, la guía GMP europea, recoge en estos apartados el mismo texto con la misma numeración.
@@ -73,7 +73,7 @@ No hemos encontrado este círculo en el texto de una norma oficial. Pero sus fac
 - **Limpieza en el sitio** (*clean in place*, CIP). Sin desmontar: el líquido entra por **bolas de lavado** (*spray balls*) o **cabezales giratorios** (*rotating spray heads*) instalados en la tapa, moja paredes y agitador y sale por el fondo. Es más repetible. Exige que el chorro llegue a todo: un caudal bajo deja zonas sin mojar.
 - **Limpieza con disolvente a reflujo** (*solvent reflux cleaning*). Se carga disolvente limpio, se calienta hasta que hierve y el vapor sube, se condensa en la tapa, en la columna y en el condensador y cae de nuevo. Ese condensado es disolvente limpio que lava justo las zonas altas que el líquido del fondo no toca. Lo viste en «El reactor a fondo».
 
-**¿Por qué tan a menudo disolvente y no agua con jabón?** La guía de la OMS pide elegir el agente de limpieza según la solubilidad de lo que hay que quitar, el material del equipo, la seguridad y lo fácil que sea eliminarlo y detectarlo (apéndice 3, 4.3). En síntesis química el resto suele ser una sustancia orgánica que se disuelve bien en el disolvente del proceso. Ese disolvente ya está en la planta, tiene su especificación y su límite de residuo en el producto. Un detergente, en cambio, es un residuo nuevo: la OMS pide conocer su composición, demostrar que se elimina en los aclarados y fijar su límite (apéndice 3, 7.1 a 7.3). Si el proceso es en agua, como el del lote FX-101 del simulador, el «disolvente del proceso» es el agua.
+**¿Por qué tan a menudo disolvente y no agua con jabón?** La guía de la OMS pide elegir el agente de limpieza según la solubilidad de lo que hay que quitar, el material del equipo, la seguridad y lo fácil que sea eliminarlo y detectarlo (apéndice 3, 4.3). En síntesis química el resto suele ser una sustancia orgánica que se disuelve bien en el disolvente del proceso. Ese disolvente ya está en la planta, tiene su especificación y su límite de residuo en el producto. Un detergente, en cambio, es un residuo nuevo: la OMS pide conocer su composición, demostrar que se elimina en los aclarados y fijar su límite (apéndice 3, 7.1 a 7.3). Si el proceso es en agua, como el del proceso ficticio FX-101 de los ejemplos, el «disolvente del proceso» es el agua.
 
 ### La secuencia típica, con valores de ejemplo
 Cada paso tiene su razón. Las cifras de esta tabla son **valores de ejemplo** para un reactor de 1000 L: las de tu planta están en su procedimiento.

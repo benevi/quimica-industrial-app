@@ -289,7 +289,7 @@ Con 250 kJ/kg y 2,0 kJ/(kg·K): ΔT = **125 °C**. Si partes de 20 °C, podrías
     plant: `
 *"Añadir NaOH 30 % en 2 h manteniendo T ≤ 25 °C. Si T > 25 °C, detener la adición."*
 
-A los 40 minutos la T llega a 25,5 °C. Detienes la bomba, esperas a que baje con la refrigeración, reanudas más despacio, y lo registras todo. Si se ha superado un límite crítico, además se comunica como desviación.
+A los 40 minutos la T llega a 25,5 °C. Detienes la bomba, avisas al supervisor, esperas a que baje con la refrigeración y reanudas más despacio, como diga el procedimiento. Lo registras todo con el valor real (25,5 °C): haber pasado del límite de la hoja se documenta y se explica, y es Calidad quien decide si es una desviación y cómo se clasifica.
 `,
     batchRecord: `
 - Hora de inicio y fin de la adición y T máxima alcanzada.
@@ -352,7 +352,7 @@ A los 40 minutos la T llega a 25,5 °C. Detienes la bomba, esperas a que baje co
 - **Catalizador** (*catalyst*).
 
 ### Catalizadores
-Aceleran la reacción **sin consumirse**. Ejemplos en API:
+Aceleran la reacción **sin consumirse**. Ejemplos en API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*):
 - **Pd/C** (paladio sobre carbón) en hidrogenaciones.
 - Ácidos o bases en pequeña cantidad.
 - **Enzimas** (catalizadores biológicos).
@@ -432,7 +432,7 @@ Si se cambian las condiciones, el equilibrio **se desplaza para compensar**. As�
 - **Temperatura**: en una reacción exotérmica, enfriar favorece los productos (pero va más lenta). En una endotérmica, calentar favorece los productos.
 
 ### Equilibrios que verás
-- **pH y sales**: la formación de una sal de un API es un equilibrio ácido-base.
+- **pH y sales**: la formación de una sal de un API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) es un equilibrio ácido-base.
 - **Solubilidad**: la cristalización es un equilibrio entre sólido y disolución.
 `,
     plant: `
@@ -503,7 +503,7 @@ Siempre van juntas: lo que uno pierde, otro lo gana. Por eso se llaman **redox**
 ### Ejemplos en planta
 | Tipo | Reactivo | Riesgo principal |
 |---|---|---|
-| Hidrogenación (reducción) | H₂ + catalizador Pd/C | H₂ muy inflamable; el catalizador seco con disolvente puede **inflamarse solo** (pirofórico) |
+| Hidrogenación (reducción) | H₂ + catalizador Pd/C | H₂ muy inflamable; el catalizador seco con disolvente, y sobre todo el usado, cargado de hidrógeno, puede **inflamarse solo** (pirofórico) |
 | Reducción con hidruros | NaBH₄, LiAlH₄ | Desprenden **H₂** con agua o ácidos |
 | Oxidación | Peróxido de hidrógeno (agua oxigenada) | Libera oxígeno y calor; puede descomponerse de forma violenta |
 | Oxidación | Hipoclorito sódico (lejía) | **Con ácidos libera cloro, un gas tóxico** (frase EUH031 de su etiqueta). Nunca se mezcla con ácidos ni con sus residuos |
@@ -571,7 +571,7 @@ No necesitas saber el mecanismo de cada reacción, pero sí **qué hace** y **qu
 
 | Reacción | Qué hace | Qué vigilar |
 |---|---|---|
-| **Formación de sal** (*salt formation*) | Une el API con un ácido (HCl, ácido maleico…) o una base para mejorar solubilidad o estabilidad | pH, temperatura, cristalización |
+| **Formación de sal** (*salt formation*) | Une el API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) con un ácido (HCl, ácido maleico…) o una base para mejorar solubilidad o estabilidad | pH, temperatura, cristalización |
 | **Hidrólisis** (*hydrolysis*) | Rompe un enlace usando agua (con ácido o base) | Exotermia al neutralizar, pH final |
 | **Esterificación / amidación** | Une un ácido con un alcohol (éster) o con una amina (amida) | Retirar agua, equivalentes |
 | **Acilación** (*acylation*) | Añade un grupo acilo, R–C(=O)–: el trozo de un ácido carboxílico sin su OH (por ejemplo, con anhídrido acético) | Exotermia, adición lenta |
@@ -582,7 +582,7 @@ No necesitas saber el mecanismo de cada reacción, pero sí **qué hace** y **qu
 | **Protección / desprotección** | "Tapa" temporalmente una parte de la molécula y luego la "destapa" | Desprenden gases (CO₂, isobuteno) en algunas desprotecciones |
 
 ### Impurezas mutagénicas
-Algunos reactivos (por ejemplo ciertos agentes alquilantes) pueden dañar el ADN. Su nivel en el API está muy limitado por la guía **ICH M7**. Por eso se controlan tan estrictamente las etapas que los usan y las que los eliminan.
+Algunos reactivos (por ejemplo ciertos agentes alquilantes) pueden dañar el ADN. Su nivel en el API está muy limitado por la guía **ICH M7** (del Consejo Internacional de Armonización, *International Council for Harmonisation*). Por eso se controlan tan estrictamente las etapas que los usan y las que los eliminan.
 `,
     plant: `
 En la hoja ves "Etapa 3: desprotección Boc con HCl en isopropanol". No hace falta saber química orgánica para notar lo importante: **desprende gas** (CO₂ e isobuteno), así que hay que asegurar que la salida de gases (venteo) está abierta y que la adición es lenta.
@@ -590,7 +590,7 @@ En la hoja ves "Etapa 3: desprotección Boc con HCl en isopropanol". No hace fal
     batchRecord: `
 - Nombre de la etapa y tipo de reacción.
 - Avisos de seguridad específicos (desprendimiento de gas, exotermia, sensibilidad al agua).
-- IPC de fin de reacción.
+- IPC (control en proceso, *in-process control*) de fin de reacción.
 `,
     terms: [
       { es: "Formación de sal", en: "Salt formation", def: "Reacción del API con un ácido o una base para obtener una sal." },

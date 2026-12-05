@@ -81,3 +81,9 @@ Documentos leídos de verdad (descargados y leídos en texto):
 - Gel de sílice con indicador como desecante: aparece en la EPA para el tren de muestreo, no para desecar muestras; se citó solo el sulfato de calcio anhidro.
 - Solubilidades del BaSO₄ y del AgCl, y la sensibilidad del AgCl a la luz: no leídas en fuente accesible; no se dan cifras.
 - Fragmentos de buscador que no se usaron para cifras: Indian Pharmacopoeia 2.3.18 (crisol de sílice, platino, porcelana o cuarzo a 600 ± 50 °C 30 min; 1-2 g; 1 mL de ácido sulfúrico; 0,5 mg), British Pharmacopoeia (cápsula de platino, 800 °C), fichas universitarias de mufla.
+
+## Revisión de diciembre de 2026
+
+| Cambio | Motivo | Estado |
+|---|---|---|
+| «La NTP 433 del INSST recuerda…» pasa a «La nota técnica de prevención (NTP) 433 del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) recuerda…», y la frase siguiente queda «la NTP 672 indica» | Regla del proyecto: la sigla se explica la primera vez que sale en la lección (antes se explicaba en la segunda mención). No cambia ningún dato | Corregido el 02/12/2026 |

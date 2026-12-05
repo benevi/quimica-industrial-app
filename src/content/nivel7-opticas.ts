@@ -21,7 +21,7 @@ En «Espectroscopia a fondo: lo que la luz cuenta de una molécula (UV-Vis e inf
 | ¿Qué color tiene este agua? | Colorimetría | mg de platino por litro (escala platino-cobalto) |
 
 ### La luz se frena al entrar en un líquido
-En el vacío la luz va a 299 792 458 m/s, la velocidad c que ya conoces. Dentro del agua, del vidrio o de un disolvente va **más despacio**. El **índice de refracción** (*refractive index*, símbolo n) mide cuánto. La definición oficial, tal como la recoge el método del BOE para aceites (Orden de 31 de enero de 1977):
+En el vacío la luz va a 299 792 458 m/s, la velocidad c que ya conoces. Dentro del agua, del vidrio o de un disolvente va **más despacio**. El **índice de refracción** (*refractive index*, símbolo n) mide cuánto. La definición oficial, tal como la recoge el método del BOE (Boletín Oficial del Estado) para aceites (Orden de 31 de enero de 1977):
 
 > n = velocidad de la luz en el vacío / velocidad de la luz en la sustancia
 
@@ -74,7 +74,7 @@ Ese factor es el de las grasas; cada sustancia tiene el suyo, y lo más seguro e
 ### Para qué sirve el índice de refracción
 **Identidad y pureza de líquidos.** Cada líquido puro tiene su índice. El mismo BOE pide, para el etilenglicol que usa como reactivo, un índice a 20 °C entre 1,4274 y 1,4292. Una mezcla da otro índice: con un disolvente recuperado por destilación, el refractómetro ayuda a ver en minutos si lleva algo que no debe, según fije su especificación.
 
-**Concentración.** En una disolución, el índice cambia con la cantidad disuelta. El método de zumos de uva del BOE convierte el índice en **grados Brix** con una tabla. En un laboratorio de API se hace con una recta de calibrado, como en espectroscopia.
+**Concentración.** En una disolución, el índice cambia con la cantidad disuelta. El método de zumos de uva del BOE convierte el índice en **grados Brix** con una tabla. En un laboratorio de API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) se hace con una recta de calibrado, como en espectroscopia.
 
 **Ejercicio resuelto 5 (valores de ejemplo).** Patrones de una sal ficticia en agua, a 20 °C: 0 % da 1,3330; 10 % da 1,3475; 20 % da 1,3620. Es una recta: cada 1 % sube el índice (1,3620 − 1,3330) / 20 = 0,00145. Una muestra da 1,3548:
 
@@ -82,7 +82,7 @@ Ese factor es el de las grasas; cada sustancia tiene el suyo, y lo más seguro e
 
 Ojo con el límite: el refractómetro mide el índice de **toda** la mezcla. No dice qué sustancia lo cambia; si hay dos disueltas, no las separa.
 
-**Detector de HPLC** (cromatografía de líquidos de alta resolución). La OMS cita el detector de **índice de refracción** entre los opcionales del HPLC (está en «HPLC a fondo: el equipo que da la riqueza y las impurezas de tu lote»).
+**Detector de HPLC** (cromatografía de líquidos de alta resolución). La OMS (Organización Mundial de la Salud) cita el detector de **índice de refracción** entre los opcionales del HPLC (está en «HPLC a fondo: el equipo que da la riqueza y las impurezas de tu lote»).
 
 ### Luz polarizada: la valla de barrotes
 La luz normal vibra en todas las direcciones a la vez, como una cuerda que agitas sin orden. Si la cuerda pasa por una valla de barrotes verticales, al otro lado solo sigue la vibración vertical. Un **polarizador** (*polarizer*) es esa valla para la luz: deja pasar la que vibra en un solo plano. Esa es la **luz polarizada** (*plane-polarized light*).
@@ -179,7 +179,7 @@ En Estados Unidos (40 CFR 141.173), el agua filtrada debe dar 0,3 NTU o menos en
 
 **Ejercicio resuelto 10.** Un agua muy coloreada se diluye 25 mL hasta 100 mL (factor 4) y da 30 mg Pt/L. Color = 30 × 4 = **120 mg Pt/L**, que ya cae en el tramo que se redondea de 10 en 10.
 
-El RD 3/2023 da para el color del agua de consumo un valor de referencia de **15 mg/L Pt/Co**. La comparación a ojo depende de la persona y de la luz («Aspecto, color, solubilidad y claridad a fondo»); por eso se usan también **colorímetros** de filtro y el espectrofotómetro en el visible.
+El RD 3/2023 (real decreto) da para el color del agua de consumo un valor de referencia de **15 mg/L Pt/Co**. La comparación a ojo depende de la persona y de la luz («Aspecto, color, solubilidad y claridad a fondo»); por eso se usan también **colorímetros** de filtro y el espectrofotómetro en el visible.
 
 ### Lo que haces tú
 | Muestra para | Cuidados del operador |

@@ -167,7 +167,7 @@ Tres reglas del pHmetro. Primera: se calibra antes de usar con tampones que enci
 **Advertencia: el pH en disolventes orgánicos o mezclas no es el pH del agua.** La escala y los tampones están definidos en agua. En metanol, acetona o una mezcla con mucho disolvente, la lectura (a veces llamada pH aparente) no se puede comparar con un pH acuoso, y el disolvente daña la membrana. Solo vale lo que fije el procedimiento validado, por ejemplo diluir la muestra en agua de una forma fija.
 
 ### Seguridad: corrosivos y mezclas prohibidas
-Los ácidos y bases concentrados destruyen piel y ojos. En sus etiquetas verás estas frases del Reglamento CLP, con su texto oficial:
+Los ácidos y bases concentrados destruyen piel y ojos. En sus etiquetas verás estas frases del Reglamento CLP (de clasificación, etiquetado y envasado, *Classification, Labelling and Packaging*), con su texto oficial:
 
 - **H314**: «Provoca quemaduras graves en la piel y lesiones oculares graves».
 - **H290**: «Puede ser corrosivo para los metales».
@@ -178,7 +178,7 @@ Reglas que no se discuten:
 
 - **El ácido sobre el agua, nunca al revés**, poco a poco y agitando. El agua echada sobre ácido concentrado se calienta de golpe, hierve y salpica ácido. Con la sosa, igual: la sosa sobre el agua.
 - **Ojos y cara**: gafas de montura integral y pantalla facial encima, como piden las fichas de la sosa y del clorhídrico de la app.
-- **Ducha y lavaojos**: según la NTP 500 del INSST, son el sistema de emergencia habitual ante proyecciones con riesgo de quemadura química; deben estar cerca, con agua templada y apertura rápida. Esa nota cita como tiempo mínimo de lavado de ojos «habitualmente 20 minutos»; las fichas de la app piden al menos 15. Manda tu ficha y tu procedimiento. Nunca se neutraliza en el ojo: solo agua, mucha y enseguida.
+- **Ducha y lavaojos**: según la NTP 500 (nota técnica de prevención) del INSST (Instituto Nacional de Seguridad y Salud en el Trabajo), son el sistema de emergencia habitual ante proyecciones con riesgo de quemadura química; deben estar cerca, con agua templada y apertura rápida. Esa nota cita como tiempo mínimo de lavado de ojos «habitualmente 20 minutos»; las fichas de la app piden al menos 15. Manda tu ficha y tu procedimiento. Nunca se neutraliza en el ojo: solo agua, mucha y enseguida.
 
 Mezclas que liberan gases o calor peligrosos:
 

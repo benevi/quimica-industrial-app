@@ -78,7 +78,7 @@ La NTP 376 recomienda asas desechables: un asa caliente metida en un cultivo for
 La guía de esterilización de la Agencia Europea de Medicamentos (EMA, EMA/CHMP/CVMP/QWP/850374/2015) explica que la muerte de los microbios es exponencial: siempre queda alguna probabilidad de que sobreviva uno. Por eso estéril se define con un **nivel de garantía de esterilidad** (*sterility assurance level*, SAL) de 10⁻⁶ o menos: como mucho una unidad no estéril por cada millón. Y la esterilidad **no se puede asegurar analizando**: se asegura con un proceso diseñado, validado y controlado.
 
 ### El autoclave: vapor a presión
-El **autoclave** (*autoclave*) esteriliza con vapor de agua a presión (NTP 807): para tener vapor por encima de unos 100 °C hay que subir la presión. Según las tablas del NIST, el vapor saturado está a 121 °C con 2,05 bar absolutos (unos 1,04 bar por encima de la presión atmosférica) y a 134 °C con 3,04 bar absolutos.
+El **autoclave** (*autoclave*) esteriliza con vapor de agua a presión (NTP 807): para tener vapor por encima de unos 100 °C hay que subir la presión. Según las tablas del NIST (instituto nacional de metrología de Estados Unidos, *National Institute of Standards and Technology*), el vapor saturado está a 121 °C con 2,05 bar absolutos (unos 1,04 bar por encima de la presión atmosférica) y a 134 °C con 3,04 bar absolutos.
 
 La condición de referencia de la Farmacopea Europea, que recoge la EMA, es **121 °C durante al menos 15 minutos** en todas las unidades. Lo que importa:
 

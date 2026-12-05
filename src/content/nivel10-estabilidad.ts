@@ -17,7 +17,7 @@ Un principio activo (*active pharmaceutical ingredient*, API) es una molécula. 
 
 Piensa en una manzana cortada: con el aire se oscurece, con calor se estropea antes y con humedad le sale moho. El producto no cambia de golpe; cambia poco a poco, y más deprisa cuanto peor se guarda.
 
-ICH Q1A(R2) lo resume así: el estudio de estabilidad sirve para demostrar cómo varía la calidad de un principio activo con el tiempo bajo la influencia de factores como la **temperatura**, la **humedad** y la **luz**. Las causas principales, explicadas desde cero:
+ICH Q1A(R2) (del Consejo Internacional de Armonización, *International Council for Harmonisation*) lo resume así: el estudio de estabilidad sirve para demostrar cómo varía la calidad de un principio activo con el tiempo bajo la influencia de factores como la **temperatura**, la **humedad** y la **luz**. Las causas principales, explicadas desde cero:
 
 | Causa | Qué pasa | Dónde lo tienes en el Aula |
 |---|---|---|
@@ -45,7 +45,7 @@ Es como un yogur frente a un saco de sal. Al yogur se le pone caducidad porque s
 Antes de los estudios formales se hacen los **estudios de estrés** (*stress testing*). Se maltrata al producto a propósito para ver cómo se rompe. ICH Q1A(R2) (apartado 2.1.2) dice que:
 
 - Suelen hacerse con **un solo lote**.
-- Incluyen **temperaturas** en saltos de 10 °C por encima de la del estudio acelerado (por ejemplo 50 °C, 60 °C), **humedad** del 75 % HR o más cuando proceda, **oxidación** y **luz**.
+- Incluyen **temperaturas** en saltos de 10 °C por encima de la del estudio acelerado (por ejemplo 50 °C, 60 °C), **humedad** del 75 % HR (humedad relativa) o más cuando proceda, **oxidación** y **luz**.
 - Evalúan la **hidrólisis** en un intervalo amplio de pH, con el producto en disolución o suspensión.
 
 Sirven para tres cosas: saber qué productos de degradación pueden aparecer, conocer por qué camino se forman y demostrar que el método analítico los detecta. Un método que sí los detecta se llama **indicador de estabilidad** (*stability-indicating*). ICH Q7 (11.51) exige que los métodos de los estudios de estabilidad estén validados y sean indicadores de estabilidad.
@@ -79,7 +79,7 @@ El **cambio significativo** (*significant change*) de un principio activo se def
 Los datos del acelerado y del intermedio sirven también para valorar excursiones cortas fuera de las condiciones de la etiqueta, como las que pueden ocurrir en un transporte. El estudio acelerado no «adivina» el futuro: el glosario de la guía avisa de que sus resultados no siempre predicen los cambios físicos.
 
 ### Zonas climáticas
-No hace el mismo tiempo en Madrid que en un país tropical. ICH Q1A(R2) explica que el mundo se divide en **cuatro zonas climáticas** (*climatic zones*), de la I a la IV, según sus condiciones climáticas anuales, y que esa guía solo cubre las zonas I y II. El borrador de la nueva guía ICH Q1 (versión de consulta aprobada el 11 de abril de 2025, publicada por la FDA) cita las zonas definidas en los informes técnicos de la OMS y da condiciones de largo plazo para todas. La más exigente es la **zona IVb**, con 30 °C / 75 % HR. La idea clave: un estudio hecho en condiciones más duras vale también para zonas más suaves. Ese borrador aún no es la guía definitiva; hoy rige Q1A(R2).
+No hace el mismo tiempo en Madrid que en un país tropical. ICH Q1A(R2) explica que el mundo se divide en **cuatro zonas climáticas** (*climatic zones*), de la I a la IV, según sus condiciones climáticas anuales, y que esa guía solo cubre las zonas I y II. El borrador de la nueva guía ICH Q1 (versión de consulta aprobada el 11 de abril de 2025, publicada por la FDA) cita las zonas definidas en los informes técnicos de la OMS (Organización Mundial de la Salud) y da condiciones de largo plazo para todas. La más exigente es la **zona IVb**, con 30 °C / 75 % HR. La idea clave: un estudio hecho en condiciones más duras vale también para zonas más suaves. Ese borrador aún no es la guía definitiva; hoy rige Q1A(R2).
 
 ### Cada cuánto se analiza
 ICH Q1A(R2) (2.1.6), para un periodo de reanálisis propuesto de al menos 12 meses:
@@ -140,7 +140,7 @@ Fijada la fecha, la vigilancia sigue. ICH Q7 (11.5) pide un **programa documenta
 - Después, **al menos un lote al año** de API fabricado, salvo que ese año no se fabrique ninguno, y se analiza al menos una vez al año (11.54).
 - Las condiciones, donde proceda, siguen las guías ICH de estabilidad (11.56).
 
-El capítulo 6 de la parte I de EudraLex, volumen 4, es para medicamentos, pero explica bien el mismo programa: protocolo escrito y resultados en un informe (6.29), cámaras cualificadas y mantenidas (6.29), lotes adicionales tras un cambio o una desviación importante en el proceso o el envase, y valorar incluir lotes reprocesados o recuperados (6.33). Los resultados fuera de especificación o las tendencias atípicas importantes se investigan (6.35), como en «Resultados OOS y OOT: cómo se investigan».
+El capítulo 6 de la parte I de EudraLex, volumen 4, es para medicamentos, pero explica bien el mismo programa: protocolo escrito y resultados en un informe (6.29), cámaras cualificadas y mantenidas (6.29), lotes adicionales tras un cambio o una desviación importante en el proceso o el envase, y valorar incluir lotes reprocesados o recuperados (6.33). Los resultados fuera de especificación o las tendencias atípicas importantes se investigan (6.35), como en «Resultados OOS y OOT: cómo se investigan» (OOT: resultado fuera de tendencia, *out of trend*).
 
 ### Las cámaras climáticas y su vigilancia
 Una **cámara climática** (*stability chamber*) es un armario o sala que mantiene temperatura y humedad fijas. El glosario de Q1A(R2) dice que:

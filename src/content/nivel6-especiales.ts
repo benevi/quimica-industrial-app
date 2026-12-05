@@ -76,7 +76,7 @@ Dos cobres dan un yodo y un yodo gasta dos tiosulfatos: al final, **un cobre por
 **Cerimetría**, solo como mención: se valora con una sal de cerio(IV), otro oxidante, normalmente con indicador o electrodo.
 
 ### El punto final con un electrodo
-En un laboratorio GMP lo habitual es el **valorador automático** (*autotitrator*): bureta motorizada, agitador y un electrodo que mide una tensión. En una redox el electrodo indicador suele ser de **platino**, un metal que no reacciona y solo «siente» lo oxidante o reductora que está la disolución (química de libro de texto). La tensión cambia poco mientras queda muestra y da un salto brusco en el punto de equivalencia.
+En un laboratorio GMP (buenas prácticas de fabricación, *Good Manufacturing Practice*) lo habitual es el **valorador automático** (*autotitrator*): bureta motorizada, agitador y un electrodo que mide una tensión. En una redox el electrodo indicador suele ser de **platino**, un metal que no reacciona y solo «siente» lo oxidante o reductora que está la disolución (química de libro de texto). La tensión cambia poco mientras queda muestra y da un salto brusco en el punto de equivalencia.
 
 El método oficial de cloruros de abonos (con electrodo de plata) explica cómo se localiza el salto: se añade en porciones de 0,1 o 0,05 mL, se espera a que la lectura se estabilice, se anotan volumen y tensión, y el final está donde el incremento de tensión entre dos adiciones es máximo. Con platino, en una redox, la idea es la misma. No depende del ojo y deja registro.
 
@@ -122,7 +122,7 @@ El reglamento europeo de análisis de piensos describe el Volhard: precipitar lo
 2. Cloruro: 8,56 × 0,1000 = 0,856 mmol, es decir, 0,856 × 35,45 = 30,35 mg.
 3. Contenido: 30,35 / 300,0 × 100 = **10,12 %**, junto al teórico.
 
-Bajo puede indicar sal incompleta, agua o disolvente; alto, ácido clorhídrico sobrante u otro cloruro. La guía ICH Q7 pide que el registro de laboratorio incluya los **factores de equivalencia** (*equivalency factors*) usados: aquí, 1 mL de AgNO₃ 0,1000 mol/L equivale a 3,545 mg de cloruro.
+Bajo puede indicar sal incompleta, agua o disolvente; alto, ácido clorhídrico sobrante u otro cloruro. La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*) pide que el registro de laboratorio incluya los **factores de equivalencia** (*equivalency factors*) usados: aquí, 1 mL de AgNO₃ 0,1000 mol/L equivale a 3,545 mg de cloruro.
 
 **Retroceso** (Volhard, valores de ejemplo): se añaden 25,00 mL de AgNO₃ 0,1000 mol/L (2,500 mmol) y la plata sobrante gasta 12,30 mL de tiocianato 0,1000 mol/L (1,230 mmol). Cloruro: 2,500 − 1,230 = 1,270 mmol, es decir, 45,02 mg.
 
@@ -148,7 +148,7 @@ Bajo puede indicar sal incompleta, agua o disolvente; alto, ácido clorhídrico 
 **Cuenta 6. Concentración de una disolución de yodo** (proporción 1:2; valores de ejemplo). Se valoran 25,00 mL de yodo con tiosulfato 0,1000 mol/L; gasto 24,60 mL. Tiosulfato: 2,460 mmol. Yodo: 2,460 / 2 = 1,230 mmol. Concentración: 1,230 / 25,00 = **0,04920 mol/L**. Sin el 1/2 saldría el doble, y mal todas las yodimetrías hechas con ella.
 
 ### Seguridad de los reactivos
-Clasificación del anexo VI del Reglamento CLP en su texto de 2008; las adaptaciones posteriores pueden haberla ampliado: manda la ficha de datos de seguridad (FDS) del proveedor.
+Clasificación del anexo VI del Reglamento CLP (de clasificación, etiquetado y envasado, *Classification, Labelling and Packaging*) en su texto de 2008; las adaptaciones posteriores pueden haberla ampliado: manda la ficha de datos de seguridad (FDS) del proveedor.
 
 | Reactivo | Peligros (CLP, texto de 2008) | Qué recordar |
 |---|---|---|
@@ -162,7 +162,7 @@ H410 es «Muy tóxico para los organismos acuáticos, con efectos nocivos durade
 
 ### Fuentes de error y qué controla el laboratorio
 
-**De todas.** El valorante cambia con el tiempo y se valora contra un patrón («Reactivos, patrones y disoluciones a fondo»). La guía de la OMS para laboratorios de control de calidad pide que su etiqueta lleve nombre, concentración, fecha y analista de preparación y de valoración y factor, con registros. El blanco se resta. Ante un resultado fuera de especificación, la guía de la FDA de 2022 manda revisar, entre otras cosas, las cuentas y que reactivos y disoluciones cumplían.
+**De todas.** El valorante cambia con el tiempo y se valora contra un patrón («Reactivos, patrones y disoluciones a fondo»). La guía de la OMS (Organización Mundial de la Salud) para laboratorios de control de calidad pide que su etiqueta lleve nombre, concentración, fecha y analista de preparación y de valoración y factor, con registros. El blanco se resta. Ante un resultado fuera de especificación, la guía de la FDA de 2022 manda revisar, entre otras cosas, las cuentas y que reactivos y disoluciones cumplían.
 
 **Redox.** El permanganato se revalora; la gota rosa se lee siempre igual, sobre fondo blanco. El tiosulfato se protege de la luz directa y el almidón se prepara reciente porque no se conserva mucho (método de cobre). El yodo se evapora: tapado y sin calentar (libro de texto).
 

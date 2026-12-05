@@ -20,7 +20,7 @@ Un lote (*batch* o *lot*) de principio activo tiene exactamente ese árbol:
 - **Trazabilidad hacia atrás** (*backward traceability*): de qué lotes de materias primas, disolventes, reactivos e intermedios salió, en qué equipos se hizo, quién lo hizo y cuándo.
 - **Trazabilidad hacia delante** (*forward traceability*): a qué lotes posteriores pasó y a qué clientes se envió, en qué envases y en qué cantidad.
 
-ICH Q7 define el número de lote (*batch number*) como una combinación única de números, letras o símbolos que identifica un lote «y a partir de la cual se puede determinar su historia de producción y de distribución». Es la llave del árbol.
+ICH Q7 (la guía de buenas prácticas para principios activos del Consejo Internacional de Armonización, *International Council for Harmonisation*) define el número de lote (*batch number*) como una combinación única de números, letras o símbolos que identifica un lote «y a partir de la cual se puede determinar su historia de producción y de distribución». Es la llave del árbol.
 
 ### Por qué es obligatoria y para qué sirve
 No es papeleo; sirve para:
@@ -115,7 +115,7 @@ ICH Q7 (capítulo 10) pide, entre otras cosas:
 
 Los envases que salen de la planta van precintados, para que quien recibe vea si alguien los abrió (9.46).
 
-Entre tu planta y el cliente puede haber agentes, comerciantes, distribuidores o reenvasadores. ICH Q7 (capítulo 17) les exige cumplir las GMP y guardar la trazabilidad completa: fabricante original, pedidos, documentos de transporte y de recepción, lote del fabricante, certificados de análisis auténticos y fecha de reanálisis o caducidad (17.20). Deben dar al cliente el nombre del fabricante original y los lotes (17.61) y pasar la información de calidad en las dos direcciones (17.60).
+Entre tu planta y el cliente puede haber agentes, comerciantes, distribuidores o reenvasadores. ICH Q7 (capítulo 17) les exige cumplir las GMP (normas de correcta fabricación) y guardar la trazabilidad completa: fabricante original, pedidos, documentos de transporte y de recepción, lote del fabricante, certificados de análisis auténticos y fecha de reanálisis o caducidad (17.20). Deben dar al cliente el nombre del fabricante original y los lotes (17.61) y pasar la información de calidad en las dos direcciones (17.60).
 
 La guía europea de distribución (2015/C 95/01) pide a los distribuidores registrar cada compra y venta con fecha, producto, lote, cantidad, proveedor, fabricante original y destinatario (4.9), y mantener siempre la identidad del producto, del lote y del envase, con las etiquetas originales legibles (6.14).
 

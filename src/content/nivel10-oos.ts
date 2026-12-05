@@ -10,7 +10,7 @@ export const oosAFondo: Lesson = {
   summary:
     "Qué es un resultado fuera de especificación, uno fuera de tendencia y uno atípico; cómo se investiga según la guía de la FDA de 2022 (fase de laboratorio y fase completa con producción); por qué no se repite el análisis hasta que cumpla; cuándo vale un promedio y cuándo engaña; cómo se vigila una tendencia con un gráfico de control; qué te preguntarán como operador y qué se decide con el lote.",
   body: `
-En «Resultados OOS y OOT: cómo se investigan» viste la idea general. Aquí lees de cerca las guías, con cuentas resueltas, y ves dónde entras tú.
+En «Resultados OOS y OOT: cómo se investigan» (OOS: resultado fuera de especificación, *out of specification*; OOT: resultado fuera de tendencia, *out of trend*) viste la idea general. Aquí lees de cerca las guías, con cuentas resueltas, y ves dónde entras tú.
 
 Piensa en un termómetro que marca 39 °C. Antes de tratar la fiebre se comprueba el termómetro. Si está bien, el problema está en el paciente. Una investigación de un resultado fuera de especificación sigue ese orden: primero la medida (el laboratorio) y después el proceso (la planta).
 
@@ -25,8 +25,8 @@ La **especificación** (*specification*) es la lista de ensayos con sus criterio
 
 Las definiciones vienen de guías que puedes leer gratis:
 
-- La guía de la FDA (la agencia del medicamento de Estados Unidos) llama OOS a todo resultado fuera de las especificaciones del registro, la farmacopea o el fabricante, también en ensayos de laboratorio en proceso. Deja fuera los controles que solo sirven para ajustar el equipo en tiempo real. ICH Q7 dice algo parecido en su apartado 8.36: normalmente no hace falta investigar como OOS un control hecho para vigilar o ajustar el proceso.
-- La guía de la OMS para laboratorios de control (serie de informes técnicos 1052, de 2024, anexo 4) separa el **OOS sospechoso** (el primer resultado, todavía sin investigar) del **OOS confirmado** (el que ya se ha investigado a fondo y sigue fuera). Y define el OOT como un resultado de una serie que cumple los criterios de aceptación pero cae fuera del intervalo esperado o de los criterios de control estadístico del proceso.
+- La guía de la FDA (la agencia del medicamento de Estados Unidos) llama OOS a todo resultado fuera de las especificaciones del registro, la farmacopea o el fabricante, también en ensayos de laboratorio en proceso. Deja fuera los controles que solo sirven para ajustar el equipo en tiempo real. ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*) dice algo parecido en su apartado 8.36: normalmente no hace falta investigar como OOS un control hecho para vigilar o ajustar el proceso.
+- La guía de la OMS (Organización Mundial de la Salud) para laboratorios de control (serie de informes técnicos 1052, de 2024, anexo 4) separa el **OOS sospechoso** (el primer resultado, todavía sin investigar) del **OOS confirmado** (el que ya se ha investigado a fondo y sigue fuera). Y define el OOT como un resultado de una serie que cumple los criterios de aceptación pero cae fuera del intervalo esperado o de los criterios de control estadístico del proceso.
 - Para la FDA, un *outlier* puede venir de un fallo al aplicar el método **o de la variabilidad real de la muestra**. Nunca se supone que la culpa es del ensayo.
 
 Un OOT no incumple, pero avisa de que algo ha cambiado; la FDA dice que buena parte de su guía sirve para ellos.
@@ -42,7 +42,7 @@ Un OOT no incumple, pero avisa de que algo ha cambiado; la FDA dice que buena pa
 | El laboratorio tiene un procedimiento para investigar resultados OOS y OOT; ciertos datos se registran de forma que permitan ver tendencias | EudraLex vol. 4, parte I, capítulo 6, 6.7 (iv) y 6.9 |
 | Los OOS y las tendencias atípicas importantes del programa de estabilidad se investigan; si afectan a lotes ya en el mercado, se comunican a las autoridades | EudraLex, capítulo 6, 6.35 |
 
-Ojo con el alcance. ICH Q7 es la guía de GMP para principios activos; el capítulo 6 de EudraLex es para medicamentos, aunque sus ideas sobre OOS y tendencias son las mismas. La guía de la FDA (*Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production*, revisión 1, mayo de 2022) es una recomendación, no una ley, y dice que se aplica también a los principios activos.
+Ojo con el alcance. ICH Q7 es la guía de GMP (buenas prácticas de fabricación, *Good Manufacturing Practice*) para principios activos; el capítulo 6 de EudraLex es para medicamentos, aunque sus ideas sobre OOS y tendencias son las mismas. La guía de la FDA (*Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production*, revisión 1, mayo de 2022) es una recomendación, no una ley, y dice que se aplica también a los principios activos.
 
 ### Fase I: la investigación en el laboratorio
 La FDA pide una investigación completa, a tiempo, imparcial, documentada y científica, que diga si el fallo está en **la medida** o en **la fabricación**.
@@ -199,11 +199,11 @@ Lote 0512 de FX-101, un producto ficticio. La especificación pide la impureza B
 
 La analista guarda las disoluciones y avisa a su supervisor. Repasan cálculos, patrones, idoneidad del sistema y cromatogramas; reinyectan la misma disolución y sale igual. No hay error de laboratorio: el OOS pasa a fase II y el lote sigue en cuarentena.
 
-Andrés, de QA, reúne a Producción, Mantenimiento y Desarrollo, y lee la hoja de producción del reactor R-101. Victor había anotado la adición del reactivo de 13:05 a 13:37, dentro del intervalo de la hoja (30 a 90 minutos). En los diez lotes anteriores la adición había durado entre 55 y 65 minutos. Victor, en la entrevista, recuerda que la bomba dosificadora P-104 era nueva y que la pantalla mostraba más caudal que la anterior. En este proceso ficticio, la impureza B se forma más cuanto más deprisa entra el reactivo.
+Andrés, de QA, reúne a Producción, Mantenimiento y Desarrollo, y lee la hoja de producción del reactor R-101. Raúl había anotado la adición del reactivo de 13:05 a 13:37, dentro del intervalo de la hoja (30 a 90 minutos). En los diez lotes anteriores la adición había durado entre 55 y 65 minutos. Raúl, en la entrevista, recuerda que la bomba dosificadora P-104 era nueva y que la pantalla mostraba más caudal que la anterior. En este proceso ficticio, la impureza B se forma más cuanto más deprisa entra el reactivo.
 
 Mantenimiento confirma que la P-104 se cambió el mes anterior y que nadie revisó el caudal en la hoja. La investigación se extiende a los dos lotes fabricados desde el cambio: uno dio 0,12 %, dentro pero fuera de tendencia.
 
-QA decide reprocesar el lote 0512 con la recristalización que ya forma parte del proceso, y volver a analizarlo. La hoja pasa a pedir un caudal y una duración de adición más estrechos, con la lectura del caudalímetro anotada. Se revisan las hojas de los demás equipos con bomba nueva. Sin las horas que Victor escribió, nadie habría visto que esa adición fue la más rápida de todas.
+QA decide reprocesar el lote 0512 con la recristalización que ya forma parte del proceso, y volver a analizarlo. La hoja pasa a pedir un caudal y una duración de adición más estrechos, con la lectura del caudalímetro anotada. Se revisan las hojas de los demás equipos con bomba nueva. Sin las horas que Raúl escribió, nadie habría visto que esa adición fue la más rápida de todas.
 `,
   batchRecord: `
 En la **hoja de producción** (*batch record*):

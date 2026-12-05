@@ -162,7 +162,7 @@ Dos bombas **en paralelo** (una al lado de otra, a la misma tubería) **suman su
 - **Bombas sin cierre**: de **accionamiento magnético** (*magnetic drive pump*). El motor hace girar unos imanes exteriores que arrastran a otros imanes interiores a través de una pared fija y estanca. El eje no atraviesa la carcasa, así que no hay cierre que pueda fugar. Por eso se usan con disolventes tóxicos o inflamables.
 
 ### Bombas de vacío
-Sacan gas de un equipo para bajar su presión. En una planta de API dan el vacío para destilar a menos temperatura, para secar, para filtrar y para los ciclos de inertización.
+Sacan gas de un equipo para bajar su presión. En una planta de principios activos farmacéuticos (API, *Active Pharmaceutical Ingredients*) dan el vacío para destilar a menos temperatura, para secar, para filtrar y para los ciclos de inertización.
 
 - **De anillo líquido** (*liquid ring pump*): un rodete descentrado gira dentro de una carcasa con algo de líquido. El líquido forma un anillo contra la pared y, entre los álabes, quedan cámaras de gas que se agrandan y se encogen. Tolera bien vapores y gotas. Su vacío máximo lo limita la presión de vapor del líquido del anillo.
 - **Secas** (*dry vacuum pumps*), como las de tornillo: comprimen el gas entre rotores sin ningún líquido de trabajo. No contaminan el vapor y llegan a vacíos más profundos. Son más sensibles a las partículas.

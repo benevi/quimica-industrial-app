@@ -15,7 +15,7 @@ En «Densidad a fondo: pasar de litros a kilos sin equivocarse» aprendiste qué
 ### Por qué el laboratorio mide estas cosas
 Tres motivos, todos con una norma detrás:
 
-- **Recepción.** La guía ICH Q7 (buenas prácticas de fabricación de principios activos) pide al menos un ensayo de identidad de cada lote de material que entra en fábrica (apartado 7.30). Para un disolvente, la densidad es un ensayo rápido que avisa de un bidón equivocado.
+- **Recepción.** La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*, sobre buenas prácticas de fabricación de principios activos) pide al menos un ensayo de identidad de cada lote de material que entra en fábrica (apartado 7.30). Para un disolvente, la densidad es un ensayo rápido que avisa de un bidón equivocado.
 - **Control en proceso** (*in-process control*). ICH Q7 permite que personal de producción cualificado haga controles en proceso y ajuste el proceso dentro de límites aprobados por calidad, documentándolo todo en la hoja de producción (apartado 8.33). Una medida de densidad en planta es uno de esos controles.
 - **Especificación.** La guía ICH Q6A dice que un ensayo entra en la especificación cuando influye en la calidad del lote. Cita las propiedades fisicoquímicas del principio activo como ensayos que se eligen caso por caso y, para los medicamentos líquidos orales bastante viscosos, la viscosidad y la densidad relativa.
 

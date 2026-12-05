@@ -144,7 +144,7 @@ El **totalizador** (*totalizer*) es el cuentakilómetros del caudalímetro: suma
 
 El patrón tiene que ser **trazable** (*traceable*): su valor está ligado a una referencia por una cadena ininterrumpida y documentada de calibraciones.
 
-La guía ICH Q7 lo pide así en su apartado 5.3:
+La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*) lo pide así en su apartado 5.3:
 
 - **5.30:** los equipos de control, pesada, medida, vigilancia y ensayo críticos para la calidad se calibran según procedimientos escritos y un calendario establecido.
 - **5.31 y 5.32:** con patrones trazables a patrones certificados, si existen, y guardando registros.

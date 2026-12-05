@@ -176,7 +176,7 @@ Un gas tiene una densidad unas mil veces menor y muy sensible a presión y tempe
 **Aire a 20 °C y 1 atmósfera** (101325 Pa; masa molar media del aire, 28,96 g/mol, dato de libro de texto):
 ρ = 101325 × 0,02896 / (8,314 × 293,15) = **1,20 kg/m³**. Un metro cúbico de aire pesa algo más de un kilo.
 
-**Vapor de tolueno puro a 20 °C.** El tolueno es C₇H₈. Con las masas atómicas de la IUPAC, M = 7 × 12,011 + 8 × 1,008 = 92,14 g/mol.
+**Vapor de tolueno puro a 20 °C.** El tolueno es C₇H₈. Con las masas atómicas de la IUPAC (Unión Internacional de Química Pura y Aplicada, *International Union of Pure and Applied Chemistry*), M = 7 × 12,011 + 8 × 1,008 = 92,14 g/mol.
 ρ = 101325 × 0,09214 / (8,314 × 293,15) = **3,83 kg/m³**. Más de tres veces el aire: 92,14 / 28,96 = 3,2. La ficha de la app da 3,1; la diferencia está en el redondeo y en los datos de partida, pero el mensaje es el mismo.
 
 En planta: el vapor de una boca de carga o de un derrame **baja**, se arrastra por el suelo hacia fosos y desagües y puede encontrar una chispa lejos de donde salió. Ya diluido pesa menos (con un 2,86 % de tolueno en aire, la mezcla solo pesa un 6 % más que el aire), pero cerca del derrame está concentrado. Cómo se controla está en «Atmósferas explosivas a fondo».

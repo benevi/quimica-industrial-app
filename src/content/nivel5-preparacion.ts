@@ -20,7 +20,7 @@ Casi ningún equipo analiza un sólido tal como sale del secadero. El HPLC neces
 
 La preparación también mete error. La guía de la Organización Mundial de la Salud (OMS) para laboratorios de control (*WHO TRS 1052, anexo 4*, apéndice 3) separa el error en el de la **medida** del equipo y el de la **preparación** (pesadas y diluciones). En su ejemplo de una riqueza por HPLC da a cada uno la mitad del error total permitido; pesar 50,0 mg con una incertidumbre de 0,2 mg ya aporta un 0,4 %, y coger 1,0 mL con pipeta graduada, un 0,74 %.
 
-La guía de la FDA sobre resultados fuera de especificación (*Investigating OOS Test Results*, 2022) admite que una investigación concluya que la muestra se preparó mal y no representaba al lote; una pista son resultados muy distintos entre porciones de la misma muestra.
+La guía de la FDA (agencia de medicamentos de Estados Unidos, *Food and Drug Administration*) sobre resultados fuera de especificación (*Investigating OOS Test Results*, 2022) admite que una investigación concluya que la muestra se preparó mal y no representaba al lote; una pista son resultados muy distintos entre porciones de la misma muestra.
 
 ### Los nombres de cada muestra
 Por el camino, la muestra cambia de nombre. El reglamento europeo de muestreo de piensos (Reglamento (CE) 152/2009, anexo I) lo explica con palabras sencillas:
@@ -109,7 +109,7 @@ Masa = 0,50 mg/mL × 100 mL = **50,0 mg**
 C = 50,8 mg / 100 mL = **0,508 mg/mL**
 
 ### Diluir para caer dentro del intervalo
-Cada método mide bien solo entre una concentración mínima y una máxima de lo que llega al equipo: la ICH Q2(R2) lo llama **intervalo de trabajo** (*working range*). El glosario de la ICH Q14 distingue el de la muestra antes de prepararla y el del equipo; la dilución lleva de uno a otro.
+Cada método mide bien solo entre una concentración mínima y una máxima de lo que llega al equipo: la ICH Q2(R2) (del Consejo Internacional de Armonización, *International Council for Harmonisation*) lo llama **intervalo de trabajo** (*working range*). El glosario de la ICH Q14 distingue el de la muestra antes de prepararla y el del equipo; la dilución lleva de uno a otro.
 
 El factor de cada paso es volumen final entre volumen tomado; en una cadena, los factores se multiplican.
 

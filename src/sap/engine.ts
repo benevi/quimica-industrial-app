@@ -53,7 +53,7 @@ export type InspectionLot = {
   /** Posición del lote (0 = primero): decide qué resultados da el laboratorio */
   seq: number;
   results: Record<string, number>;
-  /** Resultados del laboratorio cuando vienen del simulador de planta (lote FX-101) */
+  /** Resultados del laboratorio del lote FX-101 que llega de planta */
   lab?: Record<string, number>;
   ud?: "A" | "R";
   status: "REL" | "RREC" | "UD";
@@ -70,11 +70,11 @@ export type ErpState = {
   counters: { order: number; doc: number; lot: number; batch: number };
   /** Transacciones consultadas, para comprobar misiones de búsqueda */
   viewed: string[];
-  /** Lote FX-101 terminado en el simulador de planta, pendiente de registrar en el ERP */
+  /** Lote FX-101 fabricado en planta, pendiente de registrar en el ERP (misión 10) */
   fx?: FxHandoff;
 };
 
-/** Lo que el simulador de planta pasa al ERP al cerrar un lote FX-101. */
+/** Lo que planta pasa al ERP al cerrar un lote FX-101: peso neto envasado, lotes de la pesada, resultados e informe de QA. */
 export type FxHandoff = {
   lote: string;
   netKg: number;
@@ -84,9 +84,27 @@ export type FxHandoff = {
   at: string;
 };
 
+/**
+ * Clave donde el antiguo simulador «Lote completo» dejaba su lote FX-101 para el ERP. Ese simulador ya no existe
+ * (el de planta es ahora el R-204, docs/plan/reactor-v2.md, apartado 13); se sigue leyendo para no perder un lote
+ * que alguien ya hubiera pasado.
+ */
 export const FX_KEY = "quimica-app:erp-fx101";
 
-/** Lotes de materia prima de FX-101 (los mismos que ofrece la pesada del simulador). */
+/**
+ * El lote FX-101 26-0147 que llega de planta para registrarlo en el ERP (misión 10). Es del propio ERP: datos de su
+ * hoja de producción y del informe de QA, coherentes con la receta (100 kg de 4-aminofenol, rendimiento del 85 %).
+ */
+export const FX_LOTE_PLANTA: FxHandoff = {
+  lote: "26-0147",
+  netKg: 117.7,
+  lotes: { "RM-4001": "AF-24115", "RM-4002": "AA-0921", "RM-4003": "SE-0098" },
+  lab: { AF: 0.21, LOD: 0.18 },
+  qa: "Liberable",
+  at: "2026-11-18T12:00:00.000Z",
+};
+
+/** Lotes de materia prima de FX-101 (los que se usaron en la pesada del lote de planta y otros del almacén). */
 const fxBatches = (): Batch[] => [
   { id: "AF-24115", material: "RM-4001", qty: 120, stock: "libre", expiry: "2027-05-31", origin: "Recepción proveedor" },
   { id: "AF-24131", material: "RM-4001", qty: 150, stock: "calidad", expiry: "2028-01-31", origin: "Recepción proveedor (pendiente de análisis)" },
@@ -95,9 +113,10 @@ const fxBatches = (): Batch[] => [
   { id: "SE-0098", material: "RM-4003", qty: 2, stock: "libre", expiry: "2027-12-31", origin: "Lote de semilla, forma cristalina I" },
 ];
 
-/** Añade los datos de FX-101 a un estado guardado antes de que existieran. */
+/** Añade los datos de FX-101 (lotes de materia prima y el lote de planta) a un estado guardado antes de que existieran. */
 export function migrateErp(s: ErpState): ErpState {
-  return s.batches.some((b) => b.material === "RM-4001") ? s : { ...s, batches: [...s.batches, ...fxBatches()] };
+  const conLotes = s.batches.some((b) => b.material === "RM-4001") ? s : { ...s, batches: [...s.batches, ...fxBatches()] };
+  return conLotes.fx ? conLotes : { ...conLotes, fx: FX_LOTE_PLANTA };
 }
 
 export const USER = "ALUMNO";
@@ -108,11 +127,11 @@ export const materials: Material[] = [
   { id: "RM-2001", name: "Tolueno", nameEn: "Toluene", kind: "Disolvente", unit: "kg", inspectionOnReceipt: false },
   { id: "RM-3001", name: "Hidróxido de sodio al 50 %", nameEn: "Sodium hydroxide 50 %", kind: "Materia prima", unit: "kg", inspectionOnReceipt: false },
   { id: "FG-5001", name: "API-X (principio activo ficticio)", nameEn: "API-X drug substance", kind: "Producto terminado", unit: "kg", inspectionOnReceipt: true },
-  // El lote FX-101 del simulador de planta: mismos materiales y lotes que en la pesada del simulador
+  // El lote FX-101 que llega de planta (misión 10)
   { id: "RM-4001", name: "4-aminofenol", nameEn: "4-aminophenol", kind: "Materia prima", unit: "kg", inspectionOnReceipt: false },
   { id: "RM-4002", name: "Anhídrido acético", nameEn: "Acetic anhydride", kind: "Materia prima", unit: "kg", inspectionOnReceipt: false },
   { id: "RM-4003", name: "Semilla FX-101", nameEn: "FX-101 seed", kind: "Materia prima", unit: "kg", inspectionOnReceipt: false },
-  { id: "FG-6001", name: "FX-101 (principio activo ficticio del simulador de planta)", nameEn: "FX-101 drug substance", kind: "Producto terminado", unit: "kg", inspectionOnReceipt: true },
+  { id: "FG-6001", name: "FX-101 (principio activo ficticio)", nameEn: "FX-101 drug substance", kind: "Producto terminado", unit: "kg", inspectionOnReceipt: true },
 ];
 
 /** Rendimiento teórico de un lote FX-101 (100 kg de 4-aminofenol), en kg. */
@@ -159,7 +178,7 @@ export const characteristics: Characteristic[] = [
   { id: "IMP", text: "Impureza individual no especificada", textEn: "Any unspecified impurity", unit: "%", max: 0.1 },
 ];
 
-/** Características del lote FX-101: los resultados salen del lote que hiciste en el simulador de planta. */
+/** Características del lote FX-101: los resultados son los del lote que llega de planta. */
 export const fxCharacteristics: Characteristic[] = [
   { id: "AF", text: "4-aminofenol residual (último IPC de la reacción)", textEn: "Residual 4-aminophenol (last reaction IPC)", unit: "% área", max: 0.5 },
   { id: "LOD", text: "Pérdida por secado (último control del secado)", textEn: "Loss on drying (last drying IPC)", unit: "%", max: 0.5 },
@@ -196,6 +215,7 @@ export function initialState(): ErpState {
     log: [],
     counters: { order: 1000001, doc: 4900000001, lot: 890000000001, batch: 1 },
     viewed: [],
+    fx: FX_LOTE_PLANTA,
   };
 }
 
@@ -353,7 +373,7 @@ export function goodsReceipt(s: ErpState, orderId: string, qty: number): Result 
   const declared = o.confirmed["0040"]?.yield ?? 0;
   if (!(qty > 0)) return err(s, "Indica una cantidad mayor que cero.");
   if (o.material === "FG-6001") {
-    if (!s.fx) return err(s, "No hay ningún lote FX-101 terminado en el simulador de planta.", "Termina el lote en el simulador (Simulador de planta, Lote completo) y pulsa «Pasar el lote al ERP» en el informe de QA.");
+    if (!s.fx) return err(s, "No hay ningún lote FX-101 de planta pendiente de registrar.", "El lote de planta y sus datos (peso neto, lotes de la pesada, resultados e informe de QA) salen en la tarjeta de la misión 10.");
     if (Math.abs(qty - s.fx.netKg) > 0.05) return err(s, `La cantidad (${fmtQty(qty)} kg) no coincide con el peso neto envasado en planta (${fmtQty(s.fx.netKg)} kg).`, "El ERP debe reflejar lo que pasó en planta: el peso neto sale de la báscula del envasado (ALCOA+: exacto).");
   }
   if (Math.abs(qty - declared) > 0.001) return err(s, `La cantidad (${fmtQty(qty)} kg) no coincide con la notificada en la fase 0040 (${fmtQty(declared)} kg).`, "Los datos de un mismo lote deben ser coherentes en todos los registros (ALCOA+: exacto).");
@@ -499,9 +519,9 @@ export const missions: Mission[] = [
   },
   {
     id: "m10-fx101",
-    title: "Registra en el ERP el lote FX-101 que fabricaste en el simulador de planta",
-    taskEn: "Record in the ERP the FX-101 batch you produced in the plant simulator, from process order to usage decision.",
-    hint: `Termina el lote en el simulador y pásalo al ERP. Después: COR1 de ${String(FX_TEORICO).replace(".", ",")} kg de FG-6001, COR2, MIGO 261 con los lotes que usaste en la pesada, COR6N con el peso neto envasado, MIGO 101, QE51N con los resultados de tu lote y QA11 según el informe de QA.`,
+    title: "Registra en el ERP el lote FX-101 que llega de planta",
+    taskEn: "Record in the ERP the FX-101 batch produced in the plant, from process order to usage decision.",
+    hint: `Los datos del lote están en su tarjeta, encima de las misiones. COR1 de ${String(FX_TEORICO).replace(".", ",")} kg de FG-6001, COR2, MIGO 261 con los lotes que se usaron en la pesada, COR6N con el peso neto envasado, MIGO 101, QE51N con los resultados del lote y QA11 según el informe de QA.`,
     done: (s) => {
       if (!s.fx) return false;
       const lot = s.lots.find((l) => l.material === "FG-6001" && l.status === "UD");

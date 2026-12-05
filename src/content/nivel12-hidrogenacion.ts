@@ -15,7 +15,7 @@ En «Reacciones en la fabricación de API a fondo» y en «Oxidación y reducci�
 ### Qué es una hidrogenación catalítica
 Una **hidrogenación** (*hydrogenation*) añade hidrógeno a una molécula. El hidrógeno se usa como gas, H₂, y hace falta un **catalizador** (*catalyst*): un metal sobre el que el hidrógeno y la molécula se encuentran y reaccionan. Por eso se llama **hidrogenación catalítica** (*catalytic hydrogenation*). Cómo acelera un catalizador sin gastarse lo tienes en «Velocidad de reacción a fondo».
 
-En la fabricación de API se usa sobre todo para tres trabajos:
+En la fabricación de principios activos farmacéuticos (API, *Active Pharmaceutical Ingredients*) se usa sobre todo para tres trabajos:
 
 | Para qué | Qué pasa | Ejemplo sencillo de libro |
 |---|---|---|
@@ -31,7 +31,7 @@ Fíjate en el número delante del H₂: un doble enlace gasta un mol de hidróge
 - **Se escapa con facilidad** por cualquier junta, rosca o cierre que no esté perfecto.
 - **Sube y se acumula arriba**: bajo techos, en falsos techos y en los huecos altos de una sala. La guía técnica del INSST sobre atmósferas explosivas pide decidir la posición de los detectores según la densidad del gas y las zonas donde puede acumularse, como los falsos techos. Para el hidrógeno, en alto.
 
-**Arde con muchísima facilidad.** El Reglamento CLP lo clasifica como gas inflamable de categoría 1 con la frase H220 «Gas extremadamente inflamable». Además, una nota de ese reglamento (la nota U) obliga a clasificar los gases como gases a presión cuando se comercializan; a un gas comprimido le corresponde H280 «Contiene gas a presión; peligro de explosión en caso de calentamiento». Sus límites de inflamabilidad exactos están en la sección 9 de su ficha de datos de seguridad; en esta lección no se dan porque no se han podido leer en una fuente oficial gratuita. Lo que sí dice el CLP es el criterio de la categoría 1: un gas que arde con el aire en mezclas del 13 % o menos, o cuya banda de inflamabilidad tiene al menos 12 puntos.
+**Arde con muchísima facilidad.** El Reglamento CLP (de clasificación, etiquetado y envasado, *Classification, Labelling and Packaging*) lo clasifica como gas inflamable de categoría 1 con la frase H220 «Gas extremadamente inflamable». Además, una nota de ese reglamento (la nota U) obliga a clasificar los gases como gases a presión cuando se comercializan; a un gas comprimido le corresponde H280 «Contiene gas a presión; peligro de explosión en caso de calentamiento». Sus límites de inflamabilidad exactos están en la sección 9 de su ficha de datos de seguridad; en esta lección no se dan porque no se han podido leer en una fuente oficial gratuita. Lo que sí dice el CLP es el criterio de la categoría 1: un gas que arde con el aire en mezclas del 13 % o menos, o cuya banda de inflamabilidad tiene al menos 12 puntos.
 
 **Prende con una chispa diminuta.** La NTP 567 da 0,019 mJ como energía mínima de ignición de las atmósferas de hidrógeno, y la NTP 1138 toma 0,016 mJ como valor inferior. La guía de atmósferas explosivas dice que muchas mezclas necesitan solo décimas de milijulio y que el hidrógeno, el acetileno y el disulfuro de carbono se inflaman incluso por debajo. Una descarga de electricidad estática que ni notarías basta.
 
@@ -93,7 +93,7 @@ Lo habitual es trabajar a **presión constante**: el regulador deja entrar hidr�
 
 En una caída de presión da igual que el manómetro marque bar g: la atmosférica se resta sola. A estas presiones el hidrógeno no es exactamente un gas ideal, pero la cuenta sirve para saber qué esperar.
 
-**Cómo se ve en la pantalla.** Al principio el gas entra deprisa; luego el caudal baja y al final se para. Que se pare es una pista, no la prueba. La guía ICH Q7 lo dice en su apartado 8.20: los tiempos límite de la hoja pueden no ser adecuados cuando se trabaja hasta un objetivo, y pone como ejemplo la hidrogenación, porque el final de la reacción se decide con **muestreo y ensayo en proceso**. El apartado 8.33 permite que producción haga controles en proceso y ajuste el proceso solo dentro de límites aprobados por calidad, y todo queda en la hoja.
+**Cómo se ve en la pantalla.** Al principio el gas entra deprisa; luego el caudal baja y al final se para. Que se pare es una pista, no la prueba. La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*) lo dice en su apartado 8.20: los tiempos límite de la hoja pueden no ser adecuados cuando se trabaja hasta un objetivo, y pone como ejemplo la hidrogenación, porque el final de la reacción se decide con **muestreo y ensayo en proceso**. El apartado 8.33 permite que producción haga controles en proceso y ajuste el proceso solo dentro de límites aprobados por calidad, y todo queda en la hoja.
 
 | Lo que ves | Qué puede ser | Qué haces |
 |---|---|---|
@@ -142,7 +142,7 @@ Un poco de metal puede atravesar el filtro y quedarse en el API. La guía **ICH 
 
 La **exposición diaria permitida** (*permitted daily exposure*, PDE) es lo máximo aceptable al día. La opción 1 la pasa a concentración suponiendo 10 g de medicamento al día: 100 / 10 = 10 µg/g («Átomos y tabla periódica a fondo»).
 
-**Cuánto metal puede quedarse.** Siguiendo el ejemplo de antes, cargaste 0,4 kg de paladio, es decir, 400 g. Si obtienes 300 kg de producto con un límite de 10 µg/g, en todo el lote caben como mucho 300000 × 10 = 3000000 µg, es decir, **3 g** de paladio. Eso es el 0,75 % de lo cargado. El filtro tiene que retener más del 99 % del metal. Un cartucho mal colocado o roto basta para que el lote no cumpla. El análisis se hace por espectrometría de plasma acoplado inductivamente (ICP) en el laboratorio («Otras técnicas a fondo: difracción de rayos X, RMN, espectrometría de masas e ICP»).
+**Cuánto metal puede quedarse.** Siguiendo el ejemplo de antes, cargaste 0,4 kg de paladio, es decir, 400 g. Si obtienes 300 kg de producto con un límite de 10 µg/g, en todo el lote caben como mucho 300000 × 10 = 3000000 µg, es decir, **3 g** de paladio. Eso es el 0,75 % de lo cargado. El filtro tiene que retener más del 99 % del metal. Un cartucho mal colocado o roto basta para que el lote no cumpla. El análisis se hace por espectrometría de plasma acoplado inductivamente (ICP) en el laboratorio («Otras técnicas a fondo: difracción de rayos X, RMN (resonancia magnética nuclear), espectrometría de masas e ICP»).
 
 ### Detectores de hidrógeno y qué haces si salta uno
 Los detectores de gases inflamables suelen dar la lectura en **porcentaje del límite inferior de explosividad** (% del LIE). La relación entre % del LIE y % en volumen está en «Atmósferas explosivas a fondo». Un detector es una ayuda, no una garantía: puede estar mal ajustado o mal colocado.

@@ -53,6 +53,7 @@ Documentos leídos:
 | Espacio de cabeza 2 m³ a 0,5 bar g y 25 °C: 121 mol de N₂, 3,39 kg; con presión manométrica, 40,3 mol | Volumen y condiciones: valor de ejemplo declarado; cuenta | Recalculado |
 | 10 mol de CO₂ a 20 °C y 1 atm: 0,2405 m³ = 240 L; 440 g | Cantidad: valor de ejemplo declarado; cuenta | Recalculado |
 | Calentar de 20 a 80 °C a volumen y moles constantes: 1,2 bar a pasa a 1,45 bar a; con °C saldría 4,8 | Cálculo (P₁/T₁ = P₂/T₂, derivada de P·V = n·R·T) | Recalculado |
+| Redacción aclarada el 02/12/2026: el 4,8 bar a con °C es cuatro veces la presión de partida (1,2) y 3,3 veces el resultado correcto (1,45); en el test, 3,0 bar a es el triple de la de partida y 2,6 veces el correcto (1,1365) | Cálculo: 4,8 / 1,2 = 4; 4,8 / 1,45 = 3,31; 1,0 × 60 / 20 = 3,0; 3,0 / 1,1365 = 2,64 | Recalculado |
 | Ley de Boyle como caso de T constante | `gases-de-planta-a-fondo` | Lección de la app |
 | Con disolvente dentro, la presión sube además por su evaporación | Libro de texto (presión de vapor); se remite a «El reactor a fondo» sin dar cifras | Libro de texto |
 | Ejemplos de concentración: 40 kg NaOH en 500 L = 2 mol/L; 20 kg en 100 kg = 20 % m/m; 25 g en 500 mL = 5 % m/v; 70 L etanol hasta 100 L = 70 % v/v; 15 kg en 600 L = 25 g/L | Valores de ejemplo; cuentas | Recalculado |

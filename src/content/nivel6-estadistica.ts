@@ -46,7 +46,7 @@ El **intervalo de confianza** (*confidence interval*) de la media es:
 
 > media ± t × s / √n
 
-La guía ICH Q2(R2) pide dar la exactitud y la precisión de un método con un intervalo de confianza del 100(1 − α) % (con α = 0,05, del 95 %).
+La guía ICH Q2(R2) (del Consejo Internacional de Armonización, *International Council for Harmonisation*) pide dar la exactitud y la precisión de un método con un intervalo de confianza del 100(1 − α) % (con α = 0,05, del 95 %).
 
 **Ejercicio resuelto 1.** Cinco réplicas de riqueza: 99,2 · 99,6 · 99,4 · 99,8 · 99,5 %.
 
@@ -172,7 +172,7 @@ El semiancho del intervalo, t × s / √n, baja por dos lados al subir n: crece 
 
 | n | 2 | 3 | 4 | 6 | 7 | 10 | 20 |
 |---|---|---|---|---|---|---|---|
-| Semiancho (%) | 2,70 | 0,75 | 0,48 | 0,32 | 0,28 | 0,22 | 0,14 |
+| Semiancho (%) | 2,70 | 0,75 | 0,48 | 0,32 | 0,28 | 0,21 | 0,14 |
 
 Con dos réplicas, t = 12,706: la media apenas dice nada. De 2 a 4 réplicas se gana muchísimo; de 10 a 20, poco. Se busca la menor n con t × s / √n ≤ E, siendo E el semiancho que quieres; como t depende de n, se prueba fila a fila.
 

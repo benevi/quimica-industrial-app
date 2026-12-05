@@ -22,7 +22,7 @@ Un paciente no puede analizar el medicamento que toma. Tiene que **confiar** en 
 La idea clave: **la calidad no se analiza al final, se construye durante todo el proceso**. Un análisis solo revisa una muestra; si el proceso no está controlado, el resto del lote puede ser distinto.
 
 ### ICH Q7: las GMP de los principios activos
-La **ICH** (*International Council for Harmonisation*) reúne a las autoridades de Europa, EE. UU., Japón y otros países. Su guía **Q7** es la norma GMP para fabricar **API**. En Europa es la **Parte II** de las GMP de la UE (EudraLex, volumen 4).
+La **ICH** (*International Council for Harmonisation*) reúne a las autoridades de Europa, EE. UU., Japón y otros países. Su guía **Q7** es la norma GMP para fabricar **API** (principios activos farmacéuticos, *Active Pharmaceutical Ingredients*). En Europa es la **Parte II** de las GMP de la UE (EudraLex, volumen 4).
 
 Capítulos principales de ICH Q7:
 
@@ -214,7 +214,7 @@ Abrir una desviación **no es un castigo**: es la forma de aprender y evitar que
 | **Mayor** | Se incumple un procedimiento o un parámetro **no crítico**, y hay que evaluar si afecta al producto: un tiempo de agitación no crítico superado en 30 min |
 | **Menor** | Sin impacto en calidad: registro olvidado detectado y corregido el mismo día |
 
-Un **parámetro crítico** (*critical parameter*) es, según la guía ICH Q7, el que debe mantenerse dentro de unos límites fijados de antemano para que el producto cumpla su especificación. En la hoja de producción suelen venir marcados. La misma guía pide **documentar y explicar toda desviación** e **investigar siempre las críticas** (ICH Q7, apartados 2.16 y 8.15).
+Un **parámetro crítico** (*critical parameter*) es, según la guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), el que debe mantenerse dentro de unos límites fijados de antemano para que el producto cumpla su especificación. En la hoja de producción suelen venir marcados. La misma guía pide **documentar y explicar toda desviación** e **investigar siempre las críticas** (ICH Q7, apartados 2.16 y 8.15).
 
 Los nombres «mayor» y «menor» no vienen de la norma: cada empresa define sus categorías y criterios en su procedimiento, y quien clasifica la desviación es Calidad, no el operador.
 
@@ -239,7 +239,7 @@ Ninguna de estas decisiones es del operador: las toma Calidad y quedan escritas.
 Ejemplo de 5 porqués: la temperatura subió porque la refrigeración no respondió; no respondió porque la válvula estaba cerrada; estaba cerrada porque nadie la abrió tras el mantenimiento; y nadie la abrió porque el procedimiento de mantenimiento no incluía comprobar la posición de válvulas. **Causa raíz**: procedimiento incompleto.
 `,
     plant: `
-Durante una adición la temperatura llega a 31 °C y el máximo es 25 °C. Paras la adición, anotas la hora y el valor real (31 °C), avisas al supervisor. Él abre la desviación y QA evaluará si el lote está afectado (por ejemplo con análisis adicionales de impurezas).
+Durante una adición la temperatura llega a 31 °C y el máximo es 25 °C. Paras la adición, anotas la hora y el valor real (31 °C), avisas al supervisor. Él abre la desviación y QA (garantía de calidad, *Quality Assurance*) evaluará si el lote está afectado (por ejemplo con análisis adicionales de impurezas).
 `,
     batchRecord: `
 - Número de desviación anotado en el paso afectado.
@@ -314,7 +314,7 @@ Cualquier cambio que pueda afectar a la calidad se **propone, evalúa y aprueba 
 - Cambio de un parámetro del proceso o de un procedimiento.
 - Cambio en un sistema informático.
 
-Pasos: propuesta, evaluación de impacto (calidad, validación, regulatorio, seguridad), aprobación por QA, ejecución y cierre con verificación.
+Pasos: propuesta, evaluación de impacto (calidad, validación, regulatorio, seguridad), aprobación por QA (garantía de calidad, *Quality Assurance*), ejecución y cierre con verificación.
 
 Un cambio hecho sin control de cambios es una **desviación**, aunque el cambio sea una mejora.
 `,
@@ -371,7 +371,7 @@ Mantenimiento quiere sustituir una bomba por otro modelo "igual pero más modern
     body: `
 **Validar** es demostrar, **con pruebas documentadas**, que algo hace de forma consistente lo que tiene que hacer. Para equipos se suele decir **cualificar**.
 
-### Cualificación de equipos (EU GMP Anexo 15)
+### Cualificación de equipos (Anexo 15 de las GMP europeas, normas de correcta fabricación)
 | Fase | Inglés | Pregunta |
 |---|---|---|
 | DQ | *Design Qualification* | ¿El diseño cumple lo que necesitamos? |
@@ -385,17 +385,17 @@ Demostrar que el proceso produce lotes que cumplen especificaciones de forma **r
 ### Validación de limpieza (*cleaning validation*)
 Demostrar que la limpieza deja el equipo por debajo de los límites de **restos del producto anterior**, de detergente y de microorganismos. Se toman muestras con **hisopos** (*swabs*) y del **agua de aclarado** (*rinse*).
 
-### Validación de métodos analíticos (ICH Q2)
+### Validación de métodos analíticos (guía ICH Q2, del Consejo Internacional de Armonización)
 Demostrar que un método de laboratorio mide bien: exactitud, precisión, especificidad, linealidad, límites de detección y cuantificación.
 
-### Validación de sistemas informatizados (GAMP 5)
-Demostrar que un software (LIMS, MES, control de planta) hace lo que debe y protege los datos.
+### Validación de sistemas informatizados (guía GAMP 5, de buenas prácticas de fabricación automatizada)
+Demostrar que un software (LIMS, el sistema del laboratorio; MES, el sistema de ejecución de fabricación; control de planta) hace lo que debe y protege los datos.
 
 ### ¿Qué significa para ti?
 Un proceso validado solo es válido **si se hace exactamente igual**. Por eso los rangos de la hoja no se discuten: son los que se demostraron.
 `,
     plant: `
-En un reactor recién instalado verás etiquetas "Equipo en cualificación – no usar en producción". Hasta que QA apruebe el informe de PQ, ese equipo no se usa para lotes comerciales.
+En un reactor recién instalado verás etiquetas "Equipo en cualificación – no usar en producción". Hasta que QA (garantía de calidad, *Quality Assurance*) apruebe el informe de PQ, ese equipo no se usa para lotes comerciales.
 `,
     batchRecord: `
 - Equipos con su estado de cualificación vigente.
@@ -452,7 +452,7 @@ En un reactor recién instalado verás etiquetas "Equipo en cualificación – n
     minutes: 12,
     summary: "Cómo se decide qué es importante: probabilidad y gravedad del daño, y la detectabilidad como ayuda.",
     body: `
-No todo tiene la misma importancia. La **gestión de riesgos de calidad** (ICH Q9, revisada en 2023 como **Q9(R1)**) sirve para concentrar el esfuerzo donde más afecta al paciente. La revisión insiste en que las puntuaciones son **subjetivas**: hay que justificarlas con datos y no usar el número como excusa para no actuar.
+No todo tiene la misma importancia. La **gestión de riesgos de calidad** (guía ICH Q9 del Consejo Internacional de Armonización, revisada en 2023 como **Q9(R1)**) sirve para concentrar el esfuerzo donde más afecta al paciente. La revisión insiste en que las puntuaciones son **subjetivas**: hay que justificarlas con datos y no usar el número como excusa para no actuar.
 
 ### Riesgo
 ICH Q9 define el **riesgo** (*risk*) como la combinación de dos cosas:
@@ -473,7 +473,7 @@ Cuanto mayor, antes hay que actuar. Ojo: en detección, **10 = muy difícil de d
 Para decidir qué parámetros son críticos, qué validar, cómo clasificar una desviación, cuánto muestrear o qué cambios necesitan más pruebas.
 `,
     plant: `
-Fallo: "carga de un disolvente equivocado". G = 9 (impurezas desconocidas), P = 2 (hay doble verificación), D = 4 (el IPC lo detectaría en parte). NPR = 9 × 2 × 4 = 72.
+Fallo: "carga de un disolvente equivocado". G = 9 (impurezas desconocidas), P = 2 (hay doble verificación), D = 4 (el IPC, control en proceso, lo detectaría en parte). NPR = 9 × 2 × 4 = 72.
 
 Si se añade lectura de código de barras en la carga, P baja a 1 y el NPR baja a 36.
 `,

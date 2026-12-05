@@ -163,7 +163,7 @@ export const preps: ExamPrep[] = [
       { id: "quie-mf0048", title: "Prueba final MF0048_2", units: ["mf0048"], questions: 25, minutes: 50, pass: 0.5, scale: "0-10", cases: 1, note: "25 preguntas tipo test + 1 supuesto práctico." },
     ],
     practice: [
-      { label: "Hacer un lote completo en el simulador de planta", href: "/simulador" },
+      { label: "Hacer un lote de principio a fin en el simulador de planta", href: "/simulador" },
       { label: "Autoevaluación de las 4 unidades de competencia", href: "/autoevaluacion/uc0045" },
     ],
   },
@@ -196,7 +196,7 @@ export const preps: ExamPrep[] = [
     mocks: [
       { id: "gmp-final", title: "Examen final GMP + GDP", units: ["gmp1", "gmp2", "gmp3", "gmp4", "gmp5", "gmp6", "gmp7", "gmp8", "gmp9", "gdp"], questions: 40, minutes: 50, pass: 0.7, scale: "%", cases: 1, note: "40 preguntas de todo el temario + 1 caso práctico." },
     ],
-    practice: [{ label: "Revisar un lote en el simulador de planta (informe de QA)", href: "/simulador" }],
+    practice: [{ label: "Terminar un lote en el simulador de planta y leer la revisión de calidad", href: "/simulador" }],
   },
   {
     certId: "sap-pp",

@@ -39,7 +39,7 @@ Un líquido hierve cuando su vapor empuja con la misma fuerza que la presión qu
 | 50 mbar | 33 °C |
 | 20 mbar | 17,5 °C |
 
-Las cuatro filas de vacío salen de la **ecuación de Antoine** (*Antoine equation*), que relaciona la presión y la temperatura de ebullición: log₁₀(P) = A − B / (T + C), con P en bar y T en kelvin. Para el agua, la base de datos del NIST da A = 5,40221, B = 1838,675 y C = −31,737 entre 273 y 303 K, y A = 5,20389, B = 1733,926 y C = −39,485 entre 304 y 333 K. Cada disolvente tiene sus propios números, pero a todos les pasa lo mismo: a menos presión, hierven a menos temperatura.
+Las cuatro filas de vacío salen de la **ecuación de Antoine** (*Antoine equation*), que relaciona la presión y la temperatura de ebullición: log₁₀(P) = A − B / (T + C), con P en bar y T en kelvin. Para el agua, la base de datos del NIST (instituto nacional de metrología de Estados Unidos) da A = 5,40221, B = 1838,675 y C = −31,737 entre 273 y 303 K, y A = 5,20389, B = 1733,926 y C = −39,485 entre 304 y 333 K. Cada disolvente tiene sus propios números, pero a todos les pasa lo mismo: a menos presión, hierven a menos temperatura.
 
 Por eso con vacío se puede secar con la camisa a 50 o 60 °C un producto que no aguantaría 100 °C.
 
@@ -91,7 +91,7 @@ La clave de todos es la misma: **los kilos de sólido seco no cambian** durante 
 
 **Cálculo 3: masa seca esperada.** Cargas 80 kg de torta y el análisis de la torta húmeda da un 18 % de LOD. Masa seca esperada: 80 × (1 − 0,18) = 65,6 kg.
 
-**Cálculo 4: rendimiento del secado.** Descargas 64,9 kg. Rendimiento = 64,9 / 65,6 × 100 = 98,9 %. Lo que falta está en el filtro de polvo, pegado a las paredes o en las muestras. Las normas de fabricación de principios activos (ICH Q7) piden comparar el rendimiento real con el esperado e investigar las diferencias en los pasos críticos.
+**Cálculo 4: rendimiento del secado.** Descargas 64,9 kg. Rendimiento = 64,9 / 65,6 × 100 = 98,9 %. Lo que falta está en el filtro de polvo, pegado a las paredes o en las muestras. Las normas de fabricación de principios activos (ICH Q7, del Consejo Internacional de Armonización, *International Council for Harmonisation*) piden comparar el rendimiento real con el esperado e investigar las diferencias en los pasos críticos.
 
 ### Tipos de secadero y cuándo se usa cada uno
 

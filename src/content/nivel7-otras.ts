@@ -10,9 +10,9 @@ export const otrasTecnicasAFondo: Lesson = {
   summary:
     "Qué pregunta responde cada técnica especial del laboratorio (forma cristalina, estructura, masa de las moléculas, metales), cómo se mide una nitrosamina en trazas con LC-MS, la cuenta del paladio con la opción 2a de ICH Q3D, el análisis elemental, la rotación óptica y la microscopía, cuándo se usa cada una y qué cuidas tú al tomar la muestra para que el resultado diga la verdad.",
   body: `
-En «Otras técnicas: DRX, RMN, masas, ICP» viste una tabla con los nombres. Aquí vas a ver qué pregunta responde cada una y por qué una muestra mal tomada estropea el análisis. No las manejarás tú, pero sus resultados deciden si tu lote sale.
+En «Otras técnicas: DRX, RMN, masas, ICP» (DRX: difracción de rayos X; RMN: resonancia magnética nuclear; ICP: plasma acoplado inductivamente, *inductively coupled plasma*) viste una tabla con los nombres. Aquí vas a ver qué pregunta responde cada una y por qué una muestra mal tomada estropea el análisis. No las manejarás tú, pero sus resultados deciden si tu lote sale.
 
-El infrarrojo y el UV están en «Espectroscopia a fondo»; la separación por columnas, en «Cromatografía a fondo», «HPLC a fondo» y «Cromatografía de gases a fondo»; la calorimetría (DSC) y la termogravimetría (TGA), en «Punto de fusión y análisis térmico a fondo». Aquí no se repiten.
+El infrarrojo y el UV (ultravioleta) están en «Espectroscopia a fondo»; la separación por columnas, en «Cromatografía a fondo», «HPLC a fondo» (HPLC: cromatografía de líquidos de alta resolución, *high-performance liquid chromatography*) y «Cromatografía de gases a fondo»; la calorimetría (DSC) y la termogravimetría (TGA), en «Punto de fusión y análisis térmico a fondo». Aquí no se repiten.
 
 ### Cuatro preguntas, cuatro técnicas
 Cada una contesta una pregunta distinta:
@@ -22,7 +22,7 @@ Cada una contesta una pregunta distinta:
 | ¿En qué forma cristalina ha salido? | Difracción de rayos X de polvo (XRPD) | Un dibujo de picos que se compara con el de la forma buena |
 | ¿Es de verdad la molécula que creemos? | Resonancia magnética nuclear (RMN) | Un espectro que retrata cómo están unidos los átomos |
 | ¿Qué es esa impureza desconocida? ¿Hay trazas de algo peligroso? | Espectrometría de masas (MS), sola o con cromatografía | La masa de las moléculas y de sus trozos |
-| ¿Cuánto metal queda? | ICP-OES e ICP-MS | Microgramos de cada elemento por gramo de producto |
+| ¿Cuánto metal queda? | ICP-OES (plasma acoplado inductivamente con detección óptica) e ICP-MS (plasma acoplado inductivamente con espectrometría de masas) | Microgramos de cada elemento por gramo de producto |
 
 ### Difracción de rayos X de polvo: la huella del cristal
 Por «Polimorfismo, sales y solvatos a fondo» sabes que una molécula puede apilarse de varias maneras. La **difracción de rayos X de polvo** (*X-ray powder diffraction*, XRPD; en español también DRX) es la técnica que dice cuál de esas formas tienes.
@@ -32,7 +32,7 @@ Piensa en un olivar plantado en filas: solo desde ciertas direcciones ves un pas
 - **Cada forma cristalina tiene su propio dibujo.** Otra forma son otras filas y salen picos en otros sitios. El laboratorio compara el dibujo de tu lote con el de la forma de referencia.
 - **Prueba fuerte.** La guía sobre polimorfismo de la agencia de medicamentos de Estados Unidos (*Food and Drug Administration*, FDA), de 2007, dice que la difracción de un monocristal es la prueba definitiva de que hay otra forma, y que la de polvo también puede dar una prueba inequívoca. La microscopía, el análisis térmico y la espectroscopia (infrarrojo, Raman y RMN del sólido) ayudan a caracterizarlas.
 
-ICH Q6A, la guía de especificaciones, la cita para saber si un producto tiene varias formas. Su **árbol de decisión 4** pide primero buscar y caracterizar las formas posibles, y pone como ejemplo la XRPD, el DSC, la microscopía y la espectroscopia. Solo si las formas se comportan distinto y eso afecta al medicamento se fija un criterio de aceptación para la forma.
+ICH Q6A (del Consejo Internacional de Armonización, *International Council for Harmonisation*), la guía de especificaciones, la cita para saber si un producto tiene varias formas. Su **árbol de decisión 4** pide primero buscar y caracterizar las formas posibles, y pone como ejemplo la XRPD, el DSC, la microscopía y la espectroscopia. Solo si las formas se comportan distinto y eso afecta al medicamento se fija un criterio de aceptación para la forma.
 
 **Lo que esto significa para tu muestra.** La guía de la FDA avisa de que una forma puede convertirse en otra durante el secado, la molienda o la micronización, y también con la humedad y la temperatura. Una muestra para XRPD tiene que llegar al laboratorio tal como estaba el sólido en el equipo. Por eso, no la muelas, no la tamices, no la dejes al sol ni abierta, y llévala pronto. Un hidrato que pierde agua en la bandeja ya no es el sólido de tu lote. Si el método lo pide, el laboratorio la prepara después; eso lo decide su procedimiento, no tú.
 
@@ -58,8 +58,8 @@ El manual de laboratorio de la FDA para medicamentos (ORA, volumen IV, sección 
 
 **Sola o acoplada.** Una muestra real es una mezcla; por eso el espectrómetro suele ir detrás de un cromatógrafo:
 
-- **LC-MS**: cromatografía de líquidos más masas. La columna separa las sustancias y el espectrómetro pesa cada una al salir.
-- **GC-MS**: lo mismo con cromatografía de gases, para sustancias volátiles.
+- **LC-MS** (cromatografía de líquidos con espectrometría de masas): cromatografía de líquidos más masas. La columna separa las sustancias y el espectrómetro pesa cada una al salir.
+- **GC-MS** (cromatografía de gases con espectrometría de masas): lo mismo con cromatografía de gases, para sustancias volátiles.
 
 ICH Q6A dice que un solo tiempo de retención no basta para identificar una sustancia, pero acepta combinaciones en un solo ensayo como HPLC con masas o GC con masas.
 

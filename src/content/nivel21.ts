@@ -14,10 +14,10 @@ const validacion: Lesson[] = [
     minutes: 12,
     summary: "Cómo se demuestra que un programa GMP funciona bien y protege los datos.",
     body: `
-Un sistema informatizado que afecta a la calidad (LIMS, MES, ERP, control de planta, software de un equipo de laboratorio) debe estar **validado**: demostrado y documentado que hace lo que debe.
+Un sistema informatizado que afecta a la calidad (LIMS, MES o sistema de ejecución de fabricación, ERP o sistema de gestión de la empresa, control de planta, software de un equipo de laboratorio) debe estar **validado**: demostrado y documentado que hace lo que debe.
 
 ### GAMP 5
-Guía de la industria (ISPE) para validar sistemas con un enfoque **basado en riesgos**: más pruebas donde más riesgo hay. Según los resúmenes públicos (la guía es de pago y no se ha podido leer), GAMP 5 clasifica el software en estas categorías; ya no usa la 2 (firmware) de GAMP 4:
+Guía de la industria (ISPE), cuyo nombre significa buenas prácticas de fabricación automatizada (*Good Automated Manufacturing Practice*), para validar sistemas con un enfoque **basado en riesgos**: más pruebas donde más riesgo hay. Según los resúmenes públicos (la guía es de pago y no se ha podido leer), GAMP 5 clasifica el software en estas categorías; ya no usa la 2 (firmware) de GAMP 4:
 
 | Categoría | Tipo | Ejemplo | Esfuerzo de validación |
 |---|---|---|---|
@@ -27,12 +27,12 @@ Guía de la industria (ISPE) para validar sistemas con un enfoque **basado en ri
 | 5 | Software a medida | Programa desarrollado para la empresa | Alto |
 
 ### Ciclo de vida
-Por orden: requisitos del usuario (**URS**), especificaciones, configuración o desarrollo, pruebas (IQ, OQ, PQ), informe de validación, uso con **control de cambios**, copias de seguridad, gestión de accesos y revisiones periódicas, y retirada (conservando los datos).
+Por orden: requisitos del usuario (**URS**), especificaciones, configuración o desarrollo, pruebas (IQ, de instalación; OQ, de funcionamiento; PQ, de prestaciones), informe de validación, uso con **control de cambios**, copias de seguridad, gestión de accesos y revisiones periódicas, y retirada (conservando los datos).
 
 ### Qué significa para ti
 - Solo se usan **sistemas validados** y la versión aprobada.
 - Si un sistema hace algo raro (calcula mal, se cuelga, muestra datos extraños), **se comunica**: puede ser una desviación.
-- No se instalan programas ni se usan hojas de cálculo propias para datos GMP sin validar.
+- No se instalan programas ni se usan hojas de cálculo propias para datos GMP (sujetos a las normas de correcta fabricación) sin validar.
 `,
     plant: `
 Un compañero ha hecho una hoja de Excel para calcular las cargas "porque es más rápido". Aunque los números estén bien, no es un sistema validado ni controlado: los cálculos oficiales son los del MES o la hoja aprobada.
@@ -93,9 +93,9 @@ Un compañero ha hecho una hoja de Excel para calcular las cargas "porque es má
 ### Quién participa
 - **Dueño del proceso** (*process owner*): define qué necesita el negocio y acepta el sistema.
 - **Dueño del sistema** (*system owner*): lo mantiene disponible y con soporte (normalmente informática).
-- **QA**: aprueba la estrategia, los documentos clave y el informe final.
+- **QA** (garantía de calidad): aprueba la estrategia, los documentos clave y el informe final.
 - **Expertos en la materia** (*SME, subject matter experts*): usuarios clave, ingenieros, informáticos.
-- **Proveedor**: aporta su documentación y sus pruebas, que GAMP 5 anima a **aprovechar** (*leverage*) si son de calidad.
+- **Proveedor**: aporta su documentación y sus pruebas, que GAMP 5 (la guía de buenas prácticas de fabricación automatizada) anima a **aprovechar** (*leverage*) si son de calidad.
 
 ### Los documentos, en orden
 | Documento | Pregunta que responde |
@@ -105,7 +105,7 @@ Un compañero ha hecho una hoja de Excel para calcular las cargas "porque es má
 | **Evaluación del proveedor** | ¿Es fiable quien lo fabrica? (cuestionario o auditoría, según el riesgo) |
 | **Evaluación de riesgos** | ¿Qué funciones pueden afectar al paciente, al producto o a los datos? |
 | **FS / CS / DS** (*Functional, Configuration, Design Specification*) | ¿Cómo lo hace el sistema y cómo se ha configurado? |
-| **Protocolos de prueba** (IQ, OQ, PQ) | ¿Cómo demostramos que cumple? |
+| **Protocolos de prueba** (IQ, OQ, PQ: cualificación de instalación, de funcionamiento y de prestaciones) | ¿Cómo demostramos que cumple? |
 | **Matriz de trazabilidad** (*RTM, Requirements Traceability Matrix*) | ¿Cada requisito tiene su prueba? |
 | **Informe de validación** (*VR, Validation Report*) | ¿Qué salió, qué incidencias hubo y se puede usar? |
 
@@ -123,7 +123,7 @@ Un **guion de prueba** (*test script*) tiene pasos con **resultado esperado**, y
 
 | Paso | Acción | Resultado esperado | Obtenido | ¿Pasa? |
 |---|---|---|---|---|
-| 1 | Escanear un lote en **cuarentena** en el paso de carga | El MES muestra "Material no liberado" y bloquea el paso | Igual | Sí |
+| 1 | Escanear un lote en **cuarentena** en el paso de carga | El MES (sistema de ejecución de fabricación) muestra "Material no liberado" y bloquea el paso | Igual | Sí |
 | 2 | Escanear un lote **liberado** | El MES acepta y pide el peso | Igual | Sí |
 
 Este guion prueba el requisito **URS-014: "El MES no permite consumir material que no esté liberado"**. En la matriz de trazabilidad, URS-014 apunta a esta prueba.
@@ -133,10 +133,10 @@ Si una prueba **falla**, se registra una **incidencia de prueba** (*test inciden
 ### Más pruebas donde hay más riesgo
 GAMP 5 (2.ª edición) insiste en el **pensamiento crítico** (*critical thinking*): el esfuerzo se concentra en las funciones de **alto riesgo** (cálculos de cargas, estados de lote, firmas, audit trail) y se aligera en las de bajo riesgo (un informe de consulta). También admite métodos **ágiles** y pruebas **automatizadas**, siempre que la herramienta sea adecuada y la evidencia se conserve.
 
-La FDA publicó en **septiembre de 2025** su guía final **CSA** (*Computer Software Assurance*) y en **febrero de 2026** la sustituyó por una versión revisada (*Computer Software Assurance for Production and Quality Management System Software*). Está pensada para software de producción y del sistema de calidad de **productos sanitarios**. No es obligatoria para medicamentos ni para principios activos; su idea central es que, para funciones de bajo riesgo bastan pruebas **no guionizadas** (exploratorias o *ad hoc*) bien documentadas; las pruebas **guionizadas** se reservan para lo de alto riesgo.
+La FDA (la agencia del medicamento de Estados Unidos) publicó en **septiembre de 2025** su guía final **CSA** (*Computer Software Assurance*) y en **febrero de 2026** la sustituyó por una versión revisada (*Computer Software Assurance for Production and Quality Management System Software*). Está pensada para software de producción y del sistema de calidad de **productos sanitarios**. No es obligatoria para medicamentos ni para principios activos; su idea central es que, para funciones de bajo riesgo bastan pruebas **no guionizadas** (exploratorias o *ad hoc*) bien documentadas; las pruebas **guionizadas** se reservan para lo de alto riesgo.
 
 ### Para un desarrollador web
-Lo reconocerás: los requisitos son tus historias de usuario; la OQ, las pruebas funcionales y de integración; la PQ, las pruebas de aceptación; la RTM, la cobertura de requisitos; el control de cambios, los *pull requests* revisados; y hay entornos de **desarrollo**, **pruebas/validación** y **producción** separados. La diferencia es que en GMP **todo deja evidencia firmada** y QA lo aprueba.
+Lo reconocerás: los requisitos son tus historias de usuario; la OQ, las pruebas funcionales y de integración; la PQ, las pruebas de aceptación; la RTM, la cobertura de requisitos; el control de cambios, los *pull requests* revisados; y hay entornos de **desarrollo**, **pruebas/validación** y **producción** separados. La diferencia es que en GMP (normas de correcta fabricación) **todo deja evidencia firmada** y QA lo aprueba.
 `,
     plant: `
 Tu planta va a implantar un MES nuevo. Te eligen como **usuario clave** para la PQ: durante dos semanas fabricas "lotes de prueba" en el entorno de validación siguiendo guiones. En uno, el sistema acepta un peso fuera de rango sin pedir comentario. Lo anotas como resultado obtenido, marcas "No pasa" y se abre una incidencia de prueba. El proveedor lo corrige en una versión nueva, se repite la prueba y pasa.
@@ -216,12 +216,12 @@ Cualquier cambio en un sistema GMP (versión nueva, parche, cambio de configurac
 2. Se **evalúa el impacto y el riesgo**: ¿afecta a funciones GMP? ¿a datos ya guardados?
 3. Se decide qué **pruebas** hacen falta (puede ser una revalidación parcial o solo una verificación).
 4. Se prueba en el **entorno de pruebas**, nunca directamente en producción.
-5. QA **aprueba**, se implanta y se **cierra** con evidencia.
+5. QA (garantía de calidad) **aprueba**, se implanta y se **cierra** con evidencia.
 
 Los **parches de seguridad** del sistema operativo también pasan por aquí, a menudo con un procedimiento ágil preaprobado para no dejar el sistema vulnerable.
 
 ### Incidencias (apartado 13)
-Si el sistema falla (se cuelga, calcula mal, pierde una conexión), la incidencia se **registra**, se evalúa si afecta a algún lote o dato, se investiga la **causa raíz** y, si procede, se abre una **desviación** y una **CAPA**.
+Si el sistema falla (se cuelga, calcula mal, pierde una conexión), la incidencia se **registra**, se evalúa si afecta a algún lote o dato, se investiga la **causa raíz** y, si procede, se abre una **desviación** y una **CAPA** (acción correctiva y preventiva).
 
 ### Evaluación periódica (apartado 11)
 Cada cierto tiempo, con la frecuencia que fija la empresa según el riesgo, se revisa el sistema: cambios acumulados, incidencias, desviaciones, accesos, copias de seguridad probadas, rendimiento y si la documentación sigue al día. La conclusión puede ser "sigue validado" o "hay que revalidar".
@@ -243,7 +243,7 @@ El borrador del **Anexo 22** (julio de 2025; en noviembre de 2026 seguía sin pu
 Cuando un sistema se sustituye, sus datos se **migran** (con verificación de que llegan completos) o se **archivan** de forma que sigan siendo legibles durante todo el periodo de conservación. Apagar el servidor sin más no está permitido.
 `,
     plant: `
-Informática anuncia un parche urgente de Windows para las estaciones del SCADA. No se instala directamente: se abre un cambio, se instala primero en la estación de pruebas, se comprueba que el SCADA arranca, comunica con los PLC y el historiador sigue guardando datos, y QA aprueba. Se instala en producción en una **parada programada**, nunca con un lote en marcha.
+Informática anuncia un parche urgente de Windows para las estaciones del SCADA (sistema de supervisión). No se instala directamente: se abre un cambio, se instala primero en la estación de pruebas, se comprueba que el SCADA arranca, comunica con los PLC (autómatas programables) y el historiador sigue guardando datos, y QA aprueba. Se instala en producción en una **parada programada**, nunca con un lote en marcha.
 `,
     batchRecord: `
 - Si una incidencia informática ocurrió durante el lote, aparece la referencia de la **desviación** y su evaluación de impacto.

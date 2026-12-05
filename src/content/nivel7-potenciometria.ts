@@ -95,7 +95,7 @@ Según Kuphaldt, una pendiente baja puede indicar que hay que cambiar la sonda. 
 
 Con valores de ejemplo, un electrodo viejo da +18 mV en pH 7,00 y +166 mV en pH 4,01: (166 − 18) / 2,99 = 49,50 mV/pH, un 83,7 %. No se usa.
 
-La guía ICH Q7, de buenas prácticas de fabricación de principios activos, es clara (5.34): un instrumento que no cumple los criterios de calibración no se usa. Se limpia el electrodo, se comprueba que no está seco, que el diafragma no está tapado y que tiene electrolito si es de los que se rellenan, se recalibra con tampones nuevos y, si sigue sin cumplir, se retira, se etiqueta y se avisa.
+La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), de buenas prácticas de fabricación de principios activos, es clara (5.34): un instrumento que no cumple los criterios de calibración no se usa. Se limpia el electrodo, se comprueba que no está seco, que el diafragma no está tapado y que tiene electrolito si es de los que se rellenan, se recalibra con tampones nuevos y, si sigue sin cumplir, se retira, se etiqueta y se avisa.
 
 ### Temperatura: dos efectos que no son lo mismo
 **Efecto 1: la pendiente cambia.** Es lo que se ve en la tabla de Nernst. La **compensación de temperatura** (*automatic temperature compensation*, ATC) mide la temperatura con la sonda y usa la pendiente correcta. Ejemplo con el electrodo calibrado antes a 25 °C (57,02 mV/pH): a 50 °C su pendiente pasa a 57,02 × 323,15 / 298,15 = 61,80 mV/pH. Una muestra a 50 °C da −110,0 mV:

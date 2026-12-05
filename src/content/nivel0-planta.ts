@@ -13,7 +13,7 @@ export const plantaAFondo: Lesson = {
 La lección anterior te dio una primera foto de la planta. Esta es el mapa completo: qué se fabrica, por dónde pasa un lote, quién hace cada cosa, qué se escribe y en qué lección del temario se explica cada pieza a fondo. Vuelve a ella cuando te pierdas.
 
 ### Qué es un principio activo y qué no es
-ICH Q7 es la guía internacional de normas de correcta fabricación (*good manufacturing practice*, GMP) para principios activos. Su glosario (apartado 20) define el **principio activo** (*active pharmaceutical ingredient*, API) como la sustancia destinada a fabricar un medicamento que, dentro de él, se convierte en el ingrediente activo: la parte que cura, alivia, previene o ayuda a diagnosticar.
+ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*) es la guía internacional de normas de correcta fabricación (*good manufacturing practice*, GMP) para principios activos. Su glosario (apartado 20) define el **principio activo** (*active pharmaceutical ingredient*, API) como la sustancia destinada a fabricar un medicamento que, dentro de él, se convierte en el ingrediente activo: la parte que cura, alivia, previene o ayuda a diagnosticar.
 
 El **medicamento** (*drug product*) es, según el mismo glosario, la forma farmacéutica en su envase final, lista para venderse: el comprimido en su blíster, el jarabe en su frasco.
 
@@ -127,7 +127,7 @@ En las plantas se repite: **«lo que no está escrito no se ha hecho»**. No es 
 
 Las GMP europeas de medicamentos (EudraLex, volumen 4, parte I, capítulo 4) dicen lo mismo: registrar en el momento de cada acción (4.8) y corregir con firma y fecha dejando leer lo anterior (4.9). Para principios activos, la Unión Europea tiene la parte II del mismo volumen.
 
-Detrás está la idea de que un dato debe ser fiable: quién lo anotó, legible, anotado cuando pasó, original y exacto. Se llama ALCOA y se explica en «ALCOA+: datos en los que se puede confiar». Cómo se rellena y revisa la hoja está en «La hoja de producción a fondo: de la instrucción maestra a la revisión del lote».
+Detrás está la idea de que un dato debe ser fiable: quién lo anotó, legible, anotado cuando pasó, original y exacto. Se llama ALCOA y se explica en «ALCOA+: datos en los que se puede confiar» (ALCOA+: atribuible, legible, contemporáneo, original y exacto, y además completo, coherente, duradero y disponible). Cómo se rellena y revisa la hoja está en «La hoja de producción a fondo: de la instrucción maestra a la revisión del lote».
 
 ### Tus derechos y obligaciones en prevención
 ICH Q7 avisa (1.1) de que no trata la seguridad del personal ni el medio ambiente: eso lo regula la ley de cada país. En España, la Ley 31/1995, de Prevención de Riesgos Laborales.
@@ -171,7 +171,7 @@ Así encajan los 22 niveles de la app con tu trabajo.
 | 16 | GMP y calidad | Hoja, desviaciones, cambios, validación. |
 | 17 | Acondicionamiento y almacén | Recepción, envasado, etiquetas, trazabilidad. |
 | 18 | Arquitectura de sistemas | Cómo se conectan los sistemas informáticos. |
-| 19 | LIMS, MES, SCADA y ERP | Los programas del turno. |
+| 19 | LIMS (sistema de gestión de la información del laboratorio, *Laboratory Information Management System*), MES (sistema de ejecución de la fabricación, *Manufacturing Execution System*), SCADA (sistema de supervisión, control y adquisición de datos) y ERP (sistema de gestión de la empresa, *Enterprise Resource Planning*) | Los programas del turno. |
 | 20 | Integridad de datos y registros electrónicos | Registrar y firmar en electrónico con garantías. |
 | 21 | Validación de sistemas informatizados | Por qué un sistema se valida antes de usarse. |
 

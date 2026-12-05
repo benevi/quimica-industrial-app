@@ -10,12 +10,12 @@ export const custodiaAFondo: Lesson = {
   summary:
     "El viaje completo de una muestra y quién firma cada paso, qué es la cadena de custodia y por qué salva una investigación, ALCOA+ aplicado a la toma, cómo se estropea una muestra por agua, disolvente, luz o tiempo (con cuentas), transporte, recepción en el laboratorio, muestras de reserva según ICH Q7, eliminación y los errores que más lotes complican.",
   body: `
-En «Conservación, transporte y cadena de custodia» viste lo básico. Aquí sigues a una muestra de principio a fin y ves por qué importa cada firma y cada hora. Los principios de integridad de datos ya están explicados en «ALCOA+: datos en los que se puede confiar», en «Buenas prácticas de documentación» y en «Las normas: 21 CFR Part 11, Anexo 11 y guías de integridad de datos»; el programa del laboratorio, en «LIMS: el sistema del laboratorio». Aquí solo se aplican a las muestras.
+En «Conservación, transporte y cadena de custodia» viste lo básico. Aquí sigues a una muestra de principio a fin y ves por qué importa cada firma y cada hora. Los principios de integridad de datos ya están explicados en «ALCOA+: datos en los que se puede confiar» (ALCOA+: atribuible, legible, contemporáneo, original y exacto, y además completo, coherente, duradero y disponible), en «Buenas prácticas de documentación» y en «Las normas: 21 CFR Part 11, Anexo 11 y guías de integridad de datos» (CFR: código de reglamentos federales de Estados Unidos, *Code of Federal Regulations*); el programa del laboratorio, en «LIMS: el sistema del laboratorio» (LIMS: sistema de gestión de la información del laboratorio, *Laboratory Information Management System*). Aquí solo se aplican a las muestras.
 
 ### Por qué te importa a ti, que trabajas en planta
 Tú tomas la muestra; el laboratorio de control de calidad (*quality control*, QC) te devuelve un número, y con él se decide si sigues secando, si el lote avanza o si se rechaza. Ese número solo vale si se puede demostrar que lo analizado es exactamente lo que sacaste del equipo y que no cambió por el camino. Es como una carta certificada: si falta el sello de una oficina, nadie asegura que la carta que llega es la que salió.
 
-La guía de normas de correcta fabricación de principios activos, ICH Q7, lo pide así para las muestras de proceso: debe haber procedimientos que aseguren la integridad de las muestras después de tomarlas (punto 8.35).
+La guía de normas de correcta fabricación de principios activos, ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), lo pide así para las muestras de proceso: debe haber procedimientos que aseguren la integridad de las muestras después de tomarlas (punto 8.35).
 
 ### El viaje de una muestra, paso a paso
 Una muestra pasa por muchas manos. En cada paso alguien hace algo y deja constancia: su nombre o sus iniciales, la fecha y la hora. ICH Q7 (6.14) pide que cada anotación se haga de forma indeleble, justo después de hacer la tarea, y que identifique a quien la hace.
@@ -167,7 +167,7 @@ En tu planta manda siempre el procedimiento vigente (SOP): envase, plazo, condic
   plant: `
 Lote ficticio K7-2611, producto ficticio API-K7. El secadero de vacío SD-305 lleva 14 horas. La hoja de producción pide una muestra de control en proceso para medir disolvente residual, con un plazo de análisis de 4 horas desde la toma (valor de ejemplo).
 
-A las 02:15, según el reloj del panel, Victor toma la muestra por la válvula tomamuestras cerrada del secadero. Usa un vial de vidrio ámbar con tapón de rosca y sello interior, lo llena casi hasta arriba y lo cierra al momento. Allí mismo pega la etiqueta impresa del sistema del laboratorio, con el lote, el punto SD-305, la fecha, la hora 02:15 y sus iniciales. Pone el precinto numerado que pide el procedimiento y anota su número en la hoja.
+A las 02:15, según el reloj del panel, Raúl toma la muestra por la válvula tomamuestras cerrada del secadero. Usa un vial de vidrio ámbar con tapón de rosca y sello interior, lo llena casi hasta arriba y lo cierra al momento. Allí mismo pega la etiqueta impresa del sistema del laboratorio, con el lote, el punto SD-305, la fecha, la hora 02:15 y sus iniciales. Pone el precinto numerado que pide el procedimiento y anota su número en la hoja.
 
 Firma el paso de la hoja con la hora real de la toma, no con la hora prevista que figura en la instrucción (02:00). Lleva el vial al laboratorio en la caja de transporte, sin paradas. A las 02:31 lo entrega en la ventanilla de recepción. La analista comprueba que la etiqueta coincide con la solicitud, que el precinto está entero y que hay cantidad suficiente. Registra la muestra con el número de laboratorio QC-26-11873 (ficticio) y anota la hora de recepción.
 

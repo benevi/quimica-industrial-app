@@ -123,7 +123,7 @@ Ejemplo con seis inyecciones del patrón de KR-7 (valores de ejemplo): 1520300, 
 ¿Cuántas inyecciones? El manual de verificación de métodos de la FDA dice que, si el método no fija otra cosa, se usan cinco cuando el límite de RSD es de 2,0 % o menos, y seis cuando es mayor de 2,0 %.
 
 ### La idoneidad del sistema
-Estas cuentas se juntan en la **prueba de idoneidad del sistema** (*system suitability test*, SST). Las buenas prácticas de la Organización Mundial de la Salud (OMS) para laboratorios de control de calidad la definen como una prueba que se hace **antes de empezar el análisis**, y se repite a lo largo de la serie, para asegurar que el procedimiento cumple los criterios fijados en su validación. ICH Q2(R2) dice que forma parte del propio procedimiento y se fija durante su desarrollo.
+Estas cuentas se juntan en la **prueba de idoneidad del sistema** (*system suitability test*, SST). Las buenas prácticas de la Organización Mundial de la Salud (OMS) para laboratorios de control de calidad la definen como una prueba que se hace **antes de empezar el análisis**, y se repite a lo largo de la serie, para asegurar que el procedimiento cumple los criterios fijados en su validación. ICH Q2(R2) (del Consejo Internacional de Armonización, *International Council for Harmonisation*) dice que forma parte del propio procedimiento y se fija durante su desarrollo.
 
 ¿Por qué cada vez? La validación demostró que el método funciona, no que funcione hoy en este equipo, como las comprobaciones previas de un reactor ya cualificado. Una idoneidad típica comprueba, con el patrón:
 
@@ -147,10 +147,10 @@ El programa del cromatógrafo (*chromatography data system*, CDS) mide las área
 2. **Decide dónde empieza y dónde acaba** el pico, según unos ajustes llamados **parámetros de integración** (*integration parameters*).
 3. **Suma la superficie** entre la curva y la línea base.
 
-Con picos solapados, con cola o sobre una línea base que se mueve, el programa tiene que decidir por dónde cortar, y cada decisión da un área distinta. La FDA lo dice claro: un registro cromatográfico «dinámico» permite cambiar la línea base y reprocesar, de modo que los picos pueden parecer más pequeños o más grandes. Por eso en GMP la integración está muy vigilada:
+Con picos solapados, con cola o sobre una línea base que se mueve, el programa tiene que decidir por dónde cortar, y cada decisión da un área distinta. La FDA lo dice claro: un registro cromatográfico «dinámico» permite cambiar la línea base y reprocesar, de modo que los picos pueden parecer más pequeños o más grandes. Por eso en GMP (buenas prácticas de fabricación, *Good Manufacturing Practice*) la integración está muy vigilada:
 
 - Según la guía de integridad de datos de la FDA, el **registro de auditoría** (*audit trail*) de una serie de HPLC incluye usuario, fecha y hora, parámetros de integración y el detalle de cualquier reprocesado, con su justificación. Si se reprocesa, hay procedimiento escrito y se conserva cada resultado, no solo el último.
-- Según la guía de integridad de datos de PIC/S, las **integraciones manuales** (*manual integration*) se hacen de forma aprobada y controlada, solo cuando hace falta y por personas designadas; el dato original se conserva y cada cambio lo revisa al menos una persona formada.
+- Según la guía de integridad de datos de PIC/S (convenio internacional de cooperación entre inspecciones farmacéuticas), las **integraciones manuales** (*manual integration*) se hacen de forma aprobada y controlada, solo cuando hace falta y por personas designadas; el dato original se conserva y cada cambio lo revisa al menos una persona formada.
 
 El porqué está en las lecciones de integridad de datos.
 

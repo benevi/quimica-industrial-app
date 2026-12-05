@@ -32,7 +32,7 @@ Las moléculas de un polímero no miden todas lo mismo (REACH habla de una **dis
 
 La n es el grado de polimerización. Sin subproducto, **la masa del polímero es la de los monómeros enganchados**: 1000 kg de etileno dan, como máximo, 1000 kg de polietileno.
 
-Algo tiene que arrancar la cadena. La ficha internacional de seguridad química (ICSC, de la Organización Internacional del Trabajo, OIT, y la Organización Mundial de la Salud, OMS) del estireno dice que puede polimerizar por calentamiento suave y por la luz, los oxidantes, el oxígeno y los peróxidos. Ese es el peligro en planta: la NTP 479 avisa de que algunos monómeros (acetato de vinilo, acrilonitrilo, 1,3-butadieno, estireno…) pueden polimerizar rápidamente y provocar una explosión o la rotura del envase, y pide guardarlos en pequeñas cantidades y con **inhibidores de polimerización** (*polymerisation inhibitors*). La reacción fuera de control está en «Reacciones en la fabricación de API a fondo: tipos, etapas y seguridad de reacción».
+Algo tiene que arrancar la cadena. La ficha internacional de seguridad química (ICSC, de la Organización Internacional del Trabajo, OIT, y la Organización Mundial de la Salud, OMS) del estireno dice que puede polimerizar por calentamiento suave y por la luz, los oxidantes, el oxígeno y los peróxidos. Ese es el peligro en planta: la NTP 479 avisa de que algunos monómeros (acetato de vinilo, acrilonitrilo, 1,3-butadieno, estireno…) pueden polimerizar rápidamente y provocar una explosión o la rotura del envase, y pide guardarlos en pequeñas cantidades y con **inhibidores de polimerización** (*polymerisation inhibitors*). La reacción fuera de control está en «Reacciones en la fabricación de API a fondo: tipos, etapas y seguridad de reacción» (API: principio activo farmacéutico, *Active Pharmaceutical Ingredient*).
 
 Los monómeros de los plásticos de esta lección, con sus datos de la ICSC y del NIST:
 
@@ -181,7 +181,7 @@ En la hoja de producción (*batch record*) y en los registros de mantenimiento v
 - **Materiales de envase primario**: bolsas interiores con su referencia, lote y estado «aprobado». Si la bolsa que te llega no coincide con la de la hoja, no se usa.
 - **Juntas cambiadas**: material, referencia y lote de la junta puesta, igual a la lista de repuestos; en un cambio de campaña, comprobación de que las juntas son las de la nueva campaña.
 - **Inspección visual**: juntas, mangueras, revestimientos de PTFE, telas y sacos filtrantes, sin hinchamientos, grietas ni deformaciones.
-- **Guantes y EPI**: el modelo que fija la instrucción de la etapa, con tu firma de «EPI revisado».
+- **Guantes y EPI** (equipos de protección individual): el modelo que fija la instrucción de la etapa, con tu firma de «EPI revisado».
 - **Monómeros o productos que polimerizan**, si los hubiera: estabilizante, fecha y temperatura de almacenamiento.
 - **Incidencias**: junta hinchada, humo al cortar plástico, bolsa rota, con hora y aviso al responsable.
 - **Residuos**: envases y guantes contaminados a su contenedor con su código; envases limpios separados por material.

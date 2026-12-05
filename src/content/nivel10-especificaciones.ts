@@ -13,7 +13,7 @@ export const especificacionesAFondo: Lesson = {
 En «Especificaciones y métodos analíticos» viste la idea en una página. Aquí verás de dónde sale cada línea, quién la decide y cómo decide el laboratorio si tu lote cumple. Los umbrales de impurezas y disolventes están en «Impurezas a fondo: de dónde vienen, cuánto se permite y cómo las evita el operador» y «Disolventes a fondo: elegir, usar, recuperar y no dejar restos en el producto».
 
 ### Qué es una especificación, con las palabras de la guía
-La guía **ICH Q6A**, sobre especificaciones de principios activos y medicamentos nuevos de síntesis química (versión de octubre de 1999), define la **especificación** (*specification*) como **una lista de ensayos, referencias a procedimientos analíticos y criterios de aceptación adecuados**, que son límites numéricos, intervalos u otros criterios para los ensayos descritos. Tiene tres piezas:
+La guía **ICH Q6A** (del Consejo Internacional de Armonización, *International Council for Harmonisation*), sobre especificaciones de principios activos y medicamentos nuevos de síntesis química (versión de octubre de 1999), define la **especificación** (*specification*) como **una lista de ensayos, referencias a procedimientos analíticos y criterios de aceptación adecuados**, que son límites numéricos, intervalos u otros criterios para los ensayos descritos. Tiene tres piezas:
 
 1. **Ensayos** (*tests*): qué se mide. Por ejemplo, el agua.
 2. **Referencias a procedimientos analíticos** (*analytical procedures*): con qué método escrito se mide. Por ejemplo, «método MA-07, valoración de Karl Fischer».
@@ -181,7 +181,7 @@ Especificación del principio activo ficticio **VR-260**, versión 3. Todos los 
 | Paladio (catalizador) | MA-260-07 | ≤ 10 ppm |
 | Forma cristalina | MA-260-08, difracción de rayos X | Conforme con la forma I |
 | Tamaño de partícula | MA-260-09, difracción láser | d90 ≤ 100 µm |
-| Recuento de aerobios totales | MA-260-10 | ≤ 1000 UFC/g |
+| Recuento de aerobios totales | MA-260-10 | ≤ 1000 UFC/g (unidades formadoras de colonias, *colony-forming units*) |
 | *Escherichia coli* | MA-260-10 | Ausencia en 1 g |
 
 Todo se analiza en cada lote salvo la microbiología, que es un ensayo periódico: 1 de cada 10 lotes.

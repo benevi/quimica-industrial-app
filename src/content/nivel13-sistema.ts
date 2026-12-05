@@ -10,7 +10,7 @@ export const sistemaDeControlAFondo: Lesson = {
   summary:
     "Cómo llega una medida desde el reactor hasta tu pantalla, qué significa cada símbolo y cada estado, cómo se lee una tendencia, cómo avanza una receta de lote y qué queda registrado con tu nombre.",
   body: `
-En la lección anterior viste los nombres: PLC, DCS, SCADA, receta, fase. Aquí te sientas en la sala de control: qué hay detrás de la pantalla, qué te dice cada dibujo y qué queda escrito cada vez que pulsas un botón.
+En la lección anterior viste los nombres: PLC (autómata programable), DCS (sistema de control distribuido), SCADA (sistema de supervisión, control y adquisición de datos), receta, fase. Aquí te sientas en la sala de control: qué hay detrás de la pantalla, qué te dice cada dibujo y qué queda escrito cada vez que pulsas un botón.
 
 Cada planta dibuja las pantallas a su manera. Aquí aprendes las ideas que se repiten.
 
@@ -136,7 +136,7 @@ Cada fase está siempre en un estado. En la documentación de fabricante consult
 
 Y las órdenes: iniciar (*start*), retener (*hold*), reanudar (*restart*), parar (*stop*), abortar (*abort*) y reiniciar (*reset*), que devuelve la fase a reposo. El sistema solo acepta las órdenes que tienen sentido en cada estado: no se puede reanudar una fase que no está retenida. Algunos sistemas añaden una pausa, distinta de la retención.
 
-**Mensajes y preguntas al operador** (*prompts*). La receta se detiene y pregunta: «Confirme carga manual de 25 kg de catalizador», «Introduzca el peso real cargado». Contesta solo lo que has hecho o medido tú, después de hacerlo. Un dato crítico tecleado a mano lleva una comprobación adicional, de una segunda persona o del propio sistema: lo piden el anexo 11 de las GMP europeas (punto 6) e ICH Q7 (5.45).
+**Mensajes y preguntas al operador** (*prompts*). La receta se detiene y pregunta: «Confirme carga manual de 25 kg de catalizador», «Introduzca el peso real cargado». Contesta solo lo que has hecho o medido tú, después de hacerlo. Un dato crítico tecleado a mano lleva una comprobación adicional, de una segunda persona o del propio sistema: lo piden el anexo 11 de las GMP europeas (normas de correcta fabricación, *Good Manufacturing Practice*; punto 6) e ICH Q7 (guía del Consejo Internacional de Armonización, *International Council for Harmonisation*; 5.45).
 
 ### Secuencias, pasos y transiciones
 Por dentro, una fase es una secuencia: **pasos** unidos por **condiciones de transición**. El sistema no pasa al paso siguiente hasta que la condición se cumple. Por ejemplo: «pasa al paso siguiente cuando la temperatura llegue a 65 °C y hayan transcurrido 30 min».

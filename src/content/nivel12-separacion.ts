@@ -34,7 +34,7 @@ Así se separa el producto de impurezas ácidas, básicas o neutras: es el "lava
 ### Problemas típicos
 - **Emulsión** (*emulsion*): las fases no se separan bien. Ayuda esperar, añadir salmuera (agua con NaCl), calentar un poco o filtrar. Nunca se fuerza sin instrucción.
 - **Capa intermedia** (*rag layer*): sólidos o "nata" entre fases; la hoja dice con qué fase se va.
-- Equivocarse de fase = **perder el lote**. Por eso cada fase se **identifica y etiqueta** y no se tira nada hasta que el IPC lo confirma.
+- Equivocarse de fase = **perder el lote**. Por eso cada fase se **identifica y etiqueta** y no se tira nada hasta que el control en proceso (IPC, *in-process control*) lo confirma.
 `,
     plant: `
 Hoja: "Añadir 300 L de HCl 1 M. Agitar 20 min. Decantar ≥ 30 min. Separar la fase acuosa inferior (contiene el producto como clorhidrato) al tanque T-12. Conservar la fase orgánica en el reactor hasta resultado de IPC".
@@ -95,7 +95,7 @@ El operador anota hora de parada de agitación, hora de separación, volumen de 
     summary: "Separar líquidos por su punto de ebullición, concentrar soluciones y cambiar de disolvente.",
     body: `
 ### Qué es
-Calentar una mezcla para **evaporar** el componente más volátil y **condensarlo** en otro sitio. En una planta de API se usa sobre todo para:
+Calentar una mezcla para **evaporar** el componente más volátil y **condensarlo** en otro sitio. En una planta de principios activos farmacéuticos (API, *Active Pharmaceutical Ingredients*) se usa sobre todo para:
 - **Concentrar** (*concentrate*): quitar disolvente para que el producto quede más concentrado o cristalice.
 - **Cambio de disolvente** (*solvent swap*): destilar el disolvente A y añadir el B.
 - **Recuperar disolventes** para reutilizarlos.
@@ -180,7 +180,7 @@ Mezclas que hierven a temperatura fija y destilan con composición constante, as
     summary: "El paso que purifica el API y decide su forma cristalina y su tamaño de partícula.",
     body: `
 ### Por qué es tan importante
-La cristalización es la **principal etapa de purificación** de un API: las impurezas se quedan en el líquido (las **aguas madres**, *mother liquor*) y el producto sale como sólido puro. Además fija la **forma cristalina** (polimorfo) y el **tamaño de partícula**.
+La cristalización es la **principal etapa de purificación** de un principio activo farmacéutico (API, *Active Pharmaceutical Ingredient*): las impurezas se quedan en el líquido (las **aguas madres**, *mother liquor*) y el producto sale como sólido puro. Además fija la **forma cristalina** (polimorfo) y el **tamaño de partícula**.
 
 ### Solubilidad y sobresaturación
 - **Solubilidad** (*solubility*): máximo que se disuelve a una temperatura. Normalmente sube con la temperatura.
@@ -288,7 +288,7 @@ Velocidad del rotor, tamaño de la **malla o criba** (*screen*), presión de air
 - **Contaminación**: la malla rota o desgastada deja trozos de metal. Por eso se **revisa la integridad de la malla** antes y después, y muchas líneas llevan **detector de metales**.
 
 ### Control
-IPC o ensayo final de tamaño de partícula por **difracción láser**. Rendimiento de la etapa (lo que se pierde en el equipo y los filtros).
+Control en proceso (IPC, *in-process control*) o ensayo final de tamaño de partícula por **difracción láser**. Rendimiento de la etapa (lo que se pierde en el equipo y los filtros).
 `,
     plant: `
 Antes de micronizar se comprueba que la malla del tamiz de seguridad está íntegra y se registra. Se procesan 50,0 kg y se recogen 48,6 kg: rendimiento 97,2 %. Al terminar se revisa de nuevo la malla: si estuviera rota, todo el lote quedaría en investigación por posibles partículas metálicas.
@@ -347,7 +347,7 @@ Antes de micronizar se comprueba que la malla del tamiz de seguridad está ínte
     summary: "Cómo se evita que restos de un producto contaminen el siguiente y cómo se demuestra.",
     body: `
 ### Por qué es crítica
-En una planta multiproducto el mismo reactor fabrica varios API. Si quedan restos del anterior, pasan al siguiente: **contaminación cruzada** (*cross-contamination*). ICH Q7 pide procedimientos de limpieza **escritos** (apartado 5.21) y que **normalmente se validen** (apartado 12.70).
+En una planta multiproducto el mismo reactor fabrica varios principios activos farmacéuticos (API, *Active Pharmaceutical Ingredients*). Si quedan restos del anterior, pasan al siguiente: **contaminación cruzada** (*cross-contamination*). ICH Q7 (la guía de buenas prácticas para principios activos del Consejo Internacional de Armonización, *International Council for Harmonisation*) pide procedimientos de limpieza **escritos** (apartado 5.21) y que **normalmente se validen** (apartado 12.70).
 
 ### Tipos de limpieza
 - **Entre lotes del mismo producto** (*minor cleaning / campaign cleaning*): más sencilla.

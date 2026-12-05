@@ -183,17 +183,17 @@ Reglas para ti:
 Los números de esta lección sirven para entender. En planta manda siempre el procedimiento vigente (SOP): el método, las presiones, el número de ciclos y el límite de oxígeno son los que diga tu hoja.
 `,
   plant: `
-Turno de mañana. Vas a preparar el reactor R-204 para cargar tolueno en el lote del intermedio ficticio AX-22. La hoja dice: *«Inertizar R-204 con 3 ciclos de vacío hasta 150 mbar abs, rompiendo con nitrógeno hasta 1000 mbar abs. Verificar O₂ ≤ 2,0 % con el analizador AI-204. Mantener con nitrógeno.»*
+Turno de mañana. Vas a preparar el reactor R-204 para cargar tolueno en el lote del intermedio ficticio AX-22. La hoja dice: *«Inertizar R-204 con 3 ciclos de vacío hasta 200 mbar abs, rompiendo con nitrógeno hasta 1000 mbar abs. Verificar O₂ ≤ 2,0 % con el analizador AI-204. Mantener con nitrógeno.»*
 
-Haces la cuenta de cabeza para saber qué esperar: el factor es 150 / 1000 = 0,15. Del 21 % pasarías a 3,15 %, luego a 0,47 % y al final a 0,07 %.
+Haces la cuenta de cabeza para saber qué esperar: el factor es 200 / 1000 = 0,2. Del 21 % pasarías a 4,2 %, luego a 0,84 % y al final a 0,17 %.
 
-Cierras boca de hombre y válvula de fondo, arrancas el vacío y llegas a 150 mbar abs. Rompes con nitrógeno. Repites dos veces más y anotas la presión alcanzada en cada ciclo. Mides: el AI-204 marca 3,8 %.
+Cierras boca de hombre y válvula de fondo, arrancas el vacío y llegas a 200 mbar abs. Rompes con nitrógeno. Repites dos veces más y anotas la presión alcanzada en cada ciclo. Mides: el AI-204 marca 3,8 %.
 
-No cuadra. Esperabas en torno al 0,07 % y tienes unas cincuenta veces más. No cargas. Haces vacío otra vez, aíslas el reactor y miras el vacuómetro: la presión sube sola, poco a poco. Está entrando aire.
+No cuadra. Esperabas en torno al 0,17 % y tienes unas veinte veces más. No cargas. Haces vacío otra vez, aíslas el reactor y miras el vacuómetro: la presión sube sola, poco a poco. Está entrando aire.
 
 Avisas a la jefa de turno. Mantenimiento encuentra la junta de la boca de hombre mal asentada y la recoloca. Repites los tres ciclos: ahora la presión se mantiene con el reactor aislado y el analizador marca 0,2 %. Cumple.
 
-Anotas las dos medidas, la primera también, con su hora, y la incidencia. Dejas el reactor con nitrógeno, conectas la pinza de tierra y empiezas la carga de tolueno.
+Anotas las dos medidas, la primera también, con su hora, y la incidencia. Dejas el reactor con nitrógeno, compruebas la puesta a tierra de la línea y empiezas la carga de tolueno, que baja por gravedad desde el tanque de cabeza HT-211.
 
 En ningún momento te has asomado a la boca de hombre para «ver qué pasa».
 `,

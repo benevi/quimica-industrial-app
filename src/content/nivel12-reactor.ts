@@ -29,7 +29,7 @@ En la lección anterior viste el reactor por fuera. Ahora lo abrimos pieza a pie
 | Línea de vapores y condensador | *Vapour line and condenser* | Sacan los vapores y los convierten otra vez en líquido |
 | Disco de ruptura y válvula de seguridad | *Rupture disc and pressure safety valve* | Dejan salir la presión antes de que el reactor se rompa |
 
-La guía ICH Q7 (apartado 5.13) pide que los reactores y las líneas fijas estén identificados. Por eso todo lleva su código.
+La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*; apartado 5.13) pide que los reactores y las líneas fijas estén identificados. Por eso todo lleva su código.
 
 ### Agitación: para qué sirve
 
@@ -194,7 +194,7 @@ La hoja dice: *«Cargar 2610 kg de tolueno. Agitar a 90 rpm. Calentar a 70 °C c
 
 Antes de cargar miras el manómetro que hay entre el disco de ruptura y la válvula de seguridad: marca cero. El depósito del líquido de barrera tiene el nivel entre las dos marcas. La válvula del condensador está en posición de reflujo.
 
-Cargas el tolueno. Son 3000 L, la mitad del reactor, muy por encima del volumen mínimo de agitación de la ficha del equipo. Arrancas el agitador y la pantalla confirma 90 rpm.
+Cargas la solución en tolueno: baja por gravedad desde el tanque de cabeza HT-211, despacio hasta cubrir el tubo buzo y luego con la válvula abierta del todo, y cierras tú al llegar al peso. Son 3000 L, la mitad del reactor, muy por encima del volumen mínimo de agitación de la ficha del equipo. Arrancas el agitador y la pantalla confirma 90 rpm.
 
 Empiezas a calentar. Con la masa a 20 °C, la camisa no puede pasar de 70 °C. Según sube la masa, el sistema sube la camisa. Los últimos grados van lentos, como esperabas.
 

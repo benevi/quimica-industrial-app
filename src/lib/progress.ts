@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 
 const KEY = "quimica-app:progreso:v1";
+/** Aviso interno de que el progreso ha cambiado en esta pestaña (no es una clave de almacenamiento). */
+const EVENT = "quimica-app:progreso-cambia";
 
 export type LessonProgress = { done: boolean; score: number; total: number; date: string };
 export type Progress = Record<string, LessonProgress>;
@@ -23,6 +25,17 @@ export function useProgress() {
   useEffect(() => {
     setProgress(read());
     setLoaded(true);
+    // Todas las piezas de la página (test, columna de la lección, portada) y las demás pestañas ven el mismo progreso
+    const sync = (e: Event) => {
+      if (e instanceof StorageEvent && e.key !== null && e.key !== KEY) return;
+      setProgress(read());
+    };
+    window.addEventListener(EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
   }, []);
 
   const save = useCallback((slug: string, p: LessonProgress) => {
@@ -35,6 +48,7 @@ export function useProgress() {
       /* sin almacenamiento disponible: el progreso solo dura esta visita */
     }
     setProgress(next);
+    window.dispatchEvent(new Event(EVENT));
   }, []);
 
   return { progress, loaded, save };

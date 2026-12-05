@@ -13,7 +13,7 @@ export const gruposFuncionalesAFondo: Lesson = {
 En «Grupos funcionales» viste la tabla de las piezas que deciden cómo se porta una molécula. Aquí recorres las familias una a una para que, al leer un nombre en la hoja, sepas qué esperar.
 
 ### Cómo leer cada ficha
-Cada familia lleva cinco apartados: **cómo se reconoce** (el grupo en la fórmula y la terminación del nombre), **qué notas en planta**, **con qué reacciona** según las notas técnicas de prevención (NTP) del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST), **peligros** con las frases H de la tabla de clasificación armonizada del Reglamento CLP en su texto original de 2008 (se ha actualizado después: manda la ficha de datos de seguridad, FDS, de tu proveedor) y **ejemplos**. R es «el resto de la molécula».
+Cada familia lleva cinco apartados: **cómo se reconoce** (el grupo en la fórmula y la terminación del nombre), **qué notas en planta**, **con qué reacciona** según las notas técnicas de prevención (NTP) del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST), **peligros** con las frases H de la tabla de clasificación armonizada del Reglamento CLP (de clasificación, etiquetado y envasado, *Classification, Labelling and Packaging*) en su texto original de 2008 (se ha actualizado después: manda la ficha de datos de seguridad, FDS, de tu proveedor) y **ejemplos**. R es «el resto de la molécula».
 
 Tres ideas que ya tienes:
 
@@ -24,11 +24,11 @@ Tres ideas que ya tienes:
 ### 1. Hidrocarburos: alifáticos y aromáticos
 **Cómo se reconocen.** Solo carbono e hidrógeno. Los **alcanos** (*alkanes*) terminan en **-ano** (heptano); los **alquenos** (*alkenes*), con un doble enlace, en **-eno**; los **aromáticos** (*aromatics*) llevan un anillo de benceno (tolueno).
 
-**En planta.** Son **apolares**: no se mezclan con el agua y flotan (el tolueno pesa 0,87 kg/L). Cuanto más larga la cadena, más alto hierven: heptano 98 °C, tolueno 111 °C. Conducen mal la electricidad: la FDS del tolueno de la app avisa de que se carga de estática al bombearlo.
+**En planta.** Son **apolares**: no se mezclan con el agua y flotan (el tolueno pesa 0,87 kg/L). Cuanto más larga la cadena, más alto hierven: hexano 69 °C, heptano 98 °C; el tolueno, con su anillo, 111 °C. Conducen mal la electricidad: la FDS del tolueno de la app avisa de que se carga de estática al bombearlo.
 
 **Reaccionan** casi con nada, y por eso son buenos disolventes. El anillo aromático es especialmente estable por la **resonancia** (*resonance*) de sus dobles enlaces; un doble enlace suelto es más frágil (NTP 478), y monómeros como el estireno pueden **polimerizar** de golpe y romper el envase (NTP 479). Incompatibles, según la NTP 479: flúor, cloro, bromo, ácido crómico y peróxido sódico.
 
-**Peligros.** Arden (heptano, hexano y tolueno son H225). Heptano y tolueno llevan **H304**, «Puede ser mortal en caso de ingestión y penetración en las vías respiratorias»: si alguien lo traga, no se provoca el vómito. El benceno lleva H350 (puede provocar cáncer) y es de clase 1 en la guía ICH Q3C de disolventes residuales.
+**Peligros.** Arden (heptano, hexano y tolueno son H225). Heptano y tolueno llevan **H304**, «Puede ser mortal en caso de ingestión y penetración en las vías respiratorias»: si alguien lo traga, no se provoca el vómito. El benceno lleva H350 (puede provocar cáncer) y es de clase 1 en la guía ICH Q3C (del Consejo Internacional de Armonización, *International Council for Harmonisation*) de disolventes residuales.
 
 ### 2. Derivados halogenados
 **Cómo se reconocen.** Cloro, bromo, flúor o yodo unidos al carbono; el nombre lleva **cloro-, bromo-, fluoro-**: diclorometano (CH₂Cl₂) y triclorometano o cloroformo (CHCl₃).
@@ -179,7 +179,7 @@ En el R-310, el siguiente paso es un cambio de disolvente a acetato de etilo y u
   batchRecord: `
 En la hoja de producción (*batch record*) de etapas con estos reactivos verás y anotarás:
 
-- **Identidad de cada material**: nombre, código interno, lote y cantidad real. Si el nombre de la etiqueta y el de la hoja no coinciden (acetona y propanona), se comprueba por código y número CAS.
+- **Identidad de cada material**: nombre, código interno, lote y cantidad real. Si el nombre de la etiqueta y el de la hoja no coinciden (acetona y propanona), se comprueba por código y número CAS (número de registro del *Chemical Abstracts Service*).
 - **Avisos de familia**: «Reactivo sensible a la humedad: equipo seco e inertizado», «Disolvente con control de peróxidos: fecha de apertura», «Fase orgánica inferior».
 - **Comprobaciones previas**: equipo seco (por ejemplo, agua en el aclarado anterior por debajo del límite), oxígeno tras la inertización, venteo alineado al lavador de gases.
 - **Adiciones**: hora de inicio y fin, caudal, temperatura máxima frente al límite (T ≤ 20 °C en el apagado con agua).

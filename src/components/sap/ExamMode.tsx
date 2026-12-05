@@ -116,7 +116,7 @@ export function ExamMode() {
                     value={answers[l.id] ?? ""}
                     onChange={(e) => setAnswers((a) => ({ ...a, [l.id]: e.target.value }))}
                     aria-label={l.q}
-                    className="w-40 rounded-md border border-line-strong bg-surface px-2.5 py-1.5 text-sm tabular-nums focus:border-accent"
+                    className="w-44 rounded-[var(--radius)] border border-line-strong bg-surface px-3 py-2 font-mono text-sm tabular-nums focus:border-accent"
                   />
                   {l.unit && <span className="text-muted">{l.unit}</span>}
                 </div>

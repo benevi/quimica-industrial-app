@@ -24,7 +24,7 @@ export type CertState = {
   cases: Record<string, number>;
   /** Examen práctico de SAP: mejor y último */
   sapExam?: { best: ExamResult; last: ExamResult };
-  /** Mejor lote cerrado en el simulador de planta */
+  /** Mejor lote cerrado en el antiguo simulador «Lote completo» FX-101 (ya no se escribe; se conserva para la preparación) */
   plant?: { score: number; decision: string; date: string };
   /** Tarjetas de repaso rápido: id de tarjeta → caja 1–5 y fecha en que vuelve (mismo sistema Leitner que el repaso de fallos) */
   cards?: Record<string, SrsCard>;

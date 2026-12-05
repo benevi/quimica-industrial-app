@@ -10,10 +10,10 @@ export const impurezasAFondo: Lesson = {
   summary:
     "La definición de impureza de ICH Q3A y sus tres familias, de dónde salen las impurezas orgánicas en una síntesis, los umbrales de notificación, identificación y cualificación con sus cuentas, el perfil de impurezas de ICH Q7, las impurezas mutagénicas y el umbral de 1,5 µg al día de ICH M7, las nitrosaminas según la EMA, el factor de purga y lo que hace el operador para no crear impurezas.",
   body: `
-En «Impurezas en el API» viste las familias de impurezas y la tabla de umbrales. Aquí vas más despacio: qué dice cada guía, de dónde sale cada impureza en una síntesis, cómo se hacen las cuentas y qué puedes hacer tú en el turno para que no aparezcan.
+En «Impurezas en el API» (API: principio activo farmacéutico, *Active Pharmaceutical Ingredient*) viste las familias de impurezas y la tabla de umbrales. Aquí vas más despacio: qué dice cada guía, de dónde sale cada impureza en una síntesis, cómo se hacen las cuentas y qué puedes hacer tú en el turno para que no aparezcan.
 
 ### Qué es una impureza, con las palabras de la guía
-La guía **ICH Q3A(R2)**, sobre impurezas en principios activos nuevos (*impurities in new drug substances*), la define así: **cualquier componente del principio activo que no es la entidad química definida como principio activo**.
+La guía **ICH Q3A(R2)** (del Consejo Internacional de Armonización, *International Council for Harmonisation*), sobre impurezas en principios activos nuevos (*impurities in new drug substances*), la define así: **cualquier componente del principio activo que no es la entidad química definida como principio activo**.
 
 Piensa en un saco de arroz: una piedrecita no es arroz, aunque venga en el saco. En un principio activo las impurezas son moléculas invisibles que el laboratorio encuentra, casi siempre con un cromatógrafo de líquidos (HPLC), como picos en un gráfico.
 
@@ -100,7 +100,7 @@ ICH Q7 lo trata en su apartado 11.2:
 
 Además, el **12.52** pide que la validación confirme que el perfil está dentro de límites y es comparable o mejor que el histórico, y el **8.50**, que los restos que pasan de un lote al siguiente, como los cristales que quedan en la cesta de una centrífuga, no alteren el perfil establecido.
 
-¿Por qué una impureza nueva o un aumento se investigan aunque estén dentro de límite? Porque el perfil es la prueba de que el proceso se comporta como cuando se demostró seguro. Si sale un pico nunca visto, o uno conocido pasa del 0,04 % habitual al 0,09 %, **algo ha cambiado**: una materia prima, una temperatura, un tiempo, una limpieza. Y una impureza nueva no está cualificada. Q7 (8.15) pide documentar y explicar toda desviación e investigar las críticas; cómo se sigue lo tienes en «Desviaciones y CAPA a fondo».
+¿Por qué una impureza nueva o un aumento se investigan aunque estén dentro de límite? Porque el perfil es la prueba de que el proceso se comporta como cuando se demostró seguro. Si sale un pico nunca visto, o uno conocido pasa del 0,04 % habitual al 0,09 %, **algo ha cambiado**: una materia prima, una temperatura, un tiempo, una limpieza. Y una impureza nueva no está cualificada. Q7 (8.15) pide documentar y explicar toda desviación e investigar las críticas; cómo se sigue lo tienes en «Desviaciones y CAPA a fondo» (CAPA: acciones correctivas y preventivas, *Corrective And Preventive Actions*).
 
 ### Impurezas mutagénicas: las que pueden dañar el ADN
 En cada célula hay **ADN** (*DNA*), una molécula larguísima que guarda las instrucciones del cuerpo como una receta de millones de letras. Una **mutación** es una errata en esa receta; la mayoría no tiene consecuencias o la célula la repara, pero algunas pueden hacer que una célula se multiplique sin control: un cáncer (conocimiento de libro de texto).

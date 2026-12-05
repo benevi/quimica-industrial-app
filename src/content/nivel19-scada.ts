@@ -17,7 +17,7 @@ Los códigos de equipo, las horas y los valores numéricos de esta lección son 
 ### Detrás de cada dibujo hay una etiqueta
 El libro libre de instrumentación de Tony Kuphaldt (*Lessons in Industrial Instrumentation*, capítulo de las interfaces persona-máquina) explica que las pantallas modernas funcionan **por etiquetas** (*tag-based*): cada objeto gráfico está asociado al menos a una etiqueta, y cada etiqueta apunta a un dato de la memoria del controlador mediante una base de datos de etiquetas guardada en la pantalla. Un dibujo de válvula no «es» la válvula: es un componente que lee una etiqueta y cambia de color según su valor.
 
-Es un *frontend* que lee y escribe en una API, con campos de solo lectura y campos editables. El mismo libro da dos reglas de diseño:
+Es un *frontend* que lee y escribe en una API (interfaz de programación), con campos de solo lectura y campos editables. El mismo libro da dos reglas de diseño:
 
 - Las etiquetas que vienen de **entradas reales** (un pulsador, un final de carrera, una sonda) se configuran **de solo lectura** en la pantalla: si la pantalla pudiera escribirlas, se pelearía con la señal de campo.
 - **Nunca más de un elemento escribe en el mismo dato.** Si el programa del controlador y un botón de la pantalla escriben a la vez en el mismo bit, uno gana y otro pierde, con resultados extraños. Es una condición de carrera.
@@ -25,7 +25,7 @@ Es un *frontend* que lee y escribe en una API, con campos de solo lectura y camp
 Añade que la pantalla puede restringir lo que ve y cambia cada usuario según sus privilegios, y que una buena interfaz parte de saber **la información mínima** que el usuario necesita ver y manejar. Existen normas específicas sobre diseño de pantallas de proceso, pero son de pago y ningún documento gratuito leído para esta lección las reproduce, así que aquí no se dan sus reglas.
 
 ### Una pantalla de supervisión, como la verás en el turno
-Imagina la pantalla del reactor ficticio R-204 del [simulador del reactor](/simulador/reactor) de esta app:
+Imagina la pantalla del reactor ficticio R-204 del [simulador de planta](/simulador) de esta app:
 
 | Zona | Qué ves | Qué te dice |
 |---|---|---|
@@ -87,24 +87,24 @@ Aunque se muestree deprisa, el historiador no suele guardarlo todo. La forma má
 2. Pero tres lecturas (61,1; 61,4 y 61,3 °C) superaron el límite de 61,0 °C durante unos 30 s, con un máximo de 61,4 °C. El registro dice «todo bien» y no es verdad.
 3. Con banda de 0,5 °C se guardan tres puntos y el máximo, 61,4 °C, queda registrado.
 
-La regla que te llevas: **con compresión, la tendencia puede esconder cualquier subida menor que la banda**. Por eso la banda de las variables críticas se elige, se justifica y se prueba en la validación, y se cambia solo con control de cambios (anexo 11 de las GMP europeas, punto 10). No la toca el operador. Si una alarma saltó y la tendencia no lo muestra, ese desacuerdo se comunica: apunta a compresión o muestreo mal ajustados.
+La regla que te llevas: **con compresión, la tendencia puede esconder cualquier subida menor que la banda**. Por eso la banda de las variables críticas se elige, se justifica y se prueba en la validación, y se cambia solo con control de cambios (anexo 11 de las GMP europeas, las normas de correcta fabricación, punto 10). No la toca el operador. Si una alarma saltó y la tendencia no lo muestra, ese desacuerdo se comunica: apunta a compresión o muestreo mal ajustados.
 
 ### La hora: el dato que ordena todos los demás
-El historiador recibe datos de varios controladores, y las alarmas, las acciones del operador y el MES tienen cada uno su reloj. Si no coinciden, la historia del lote se desordena.
+El historiador recibe datos de varios controladores, y las alarmas, las acciones del operador y el MES (sistema de ejecución de fabricación) tienen cada uno su reloj. Si no coinciden, la historia del lote se desordena.
 
 **Cuenta 4.** El reloj del controlador del reactor va 4 min por detrás de la hora oficial. La alarma de temperatura alta aparece con hora 10:14. El cambio de consigna de la camisa, registrado por el servidor con la hora correcta, aparece a las 10:16. Leído tal cual, la alarma saltó **antes** de su causa. Corregido: 10:14 + 4 min = **10:18**: primero el cambio de consigna y dos minutos después la alarma. Sin corregir, la investigación buscaría otra causa.
 
 Lo que piden las guías:
 
-- PIC/S PI 041-1 (2021), apartado 9.5: el reloj del sistema operativo debe estar **sincronizado** con el de los sistemas conectados, y el acceso a todos los relojes, restringido a personal autorizado.
+- PIC/S PI 041-1 (2021; PIC/S es la cooperación internacional de inspecciones farmacéuticas), apartado 9.5: el reloj del sistema operativo debe estar **sincronizado** con el de los sistemas conectados, y el acceso a todos los relojes, restringido a personal autorizado.
 - La guía de la FDA de 2003 sobre el alcance de Part 11 (*Scope and Application*) pide que las marcas de tiempo se usen sabiendo con claridad qué referencia horaria emplean, y que la documentación del sistema lo explique. El ejemplo de UTC frente a hora local lo tienes en [Audit trail y firma electrónica a fondo](/leccion/audit-trail-a-fondo).
 
-Para ALCOA+, la hora sostiene dos atributos: **contemporáneo** (se registró cuando pasó) y **coherente** (los hechos aparecen en orden lógico). Lo tienes desarrollado en [ALCOA+ a fondo](/leccion/alcoa-a-fondo).
+Para ALCOA+ (los principios de integridad de datos: atribuible, legible, contemporáneo, original y exacto, más completo, coherente, duradero y disponible), la hora sostiene dos atributos: **contemporáneo** (se registró cuando pasó) y **coherente** (los hechos aparecen en orden lógico). Lo tienes desarrollado en [ALCOA+ a fondo](/leccion/alcoa-a-fondo).
 
 ### Leer una tendencia para diagnosticar
 En la lección del sistema de control viste las escalas, la rampa, el escalón y la lectura congelada. Tres hábitos más:
 
-**Elige la ventana de tiempo.** En el simulador del R-204 puedes ver 30 min, 2 h u 8 h. La corta enseña el detalle (una oscilación); la larga, la forma del lote (una rampa lenta). El simulador guarda un punto cada 10 s: lo que dure menos no lo verás.
+**Elige la ventana de tiempo.** En el simulador del R-204 puedes ver 30 min, 2 h, 8 h o 24 h (el lote entero, que dura un día). La corta enseña el detalle (una oscilación); la larga, la forma del lote (una rampa lenta). El simulador guarda un punto cada 10 s en las dos últimas horas y uno por minuto antes: lo que dure menos no lo verás, y lo antiguo se ve con menos detalle.
 
 **Mira PV, SP y OUT juntas.** Kuphaldt explica que un registro con las tres es muy útil para diagnosticar. Una salida que se mueve mucho mientras la PV sigue a la consigna **no es un problema**: el controlador está compensando perturbaciones. Lo sospechoso es otra cosa: la PV se separa de la consigna y la salida está ya al 100 %. El controlador pide todo lo que puede y no basta: falta capacidad (camisa sucia, poco caudal del fluido térmico, una válvula que no abre del todo).
 
@@ -121,7 +121,7 @@ En la lección del sistema de control viste las escalas, la rampa, el escalón y
 En el simulador del reactor lo puedes practicar: la avería «camisa sucia» deja el coeficiente U en el 60 % de su valor durante todo el lote, y la «sonda congelada» deja fija TT-204A mientras TT-204B sigue subiendo.
 
 ### El historiador como registro GMP
-No todo lo que guarda el historiador es registro del lote, pero mucho sí. La guía de la FDA de 2018 (pregunta 12) lo resume: cuando se generan para cumplir un requisito GMP, **todos los datos pasan a ser registro GMP**. ICH Q7, la guía de GMP para principios activos, pide en el registro de lote (6.52) los **resultados reales de los parámetros críticos del proceso**, las fechas y horas y toda desviación observada. El anexo 11 (punto 1) pide basar en una evaluación de riesgos documentada el alcance de la validación y de los controles de integridad de datos; en la práctica, esa evaluación dice qué etiquetas son críticas.
+No todo lo que guarda el historiador es registro del lote, pero mucho sí. La guía de la FDA de 2018 (pregunta 12) lo resume: cuando se generan para cumplir un requisito GMP, **todos los datos pasan a ser registro GMP**. ICH Q7, la guía de GMP del Consejo Internacional de Armonización para principios activos, pide en el registro de lote (6.52) los **resultados reales de los parámetros críticos del proceso**, las fechas y horas y toda desviación observada. El anexo 11 (punto 1) pide basar en una evaluación de riesgos documentada el alcance de la validación y de los controles de integridad de datos; en la práctica, esa evaluación dice qué etiquetas son críticas.
 
 | Dato del sistema | ¿Registro del lote? |
 |---|---|

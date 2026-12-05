@@ -29,12 +29,12 @@ Dos productos son **incompatibles** (*incompatible*) cuando su mezcla provoca un
 Los productos que reaccionan con el agua se guardan lejos de los inflamables: un incendio se suele apagar con agua (NTP 237).
 
 ### Qué regula el Reglamento de almacenamiento
-El Real Decreto 656/2017 aprueba el Reglamento de almacenamiento de productos químicos. Su artículo 1 dice que fija las condiciones de seguridad de las instalaciones de almacenamiento, carga, descarga y trasiego de productos químicos peligrosos, es decir, los que el Reglamento CLP considera peligrosos. Dos matices del artículo 2:
+El Real Decreto 656/2017 aprueba el Reglamento de almacenamiento de productos químicos. Su artículo 1 dice que fija las condiciones de seguridad de las instalaciones de almacenamiento, carga, descarga y trasiego de productos químicos peligrosos, es decir, los que el Reglamento CLP (de clasificación, etiquetado y envasado, *Classification, Labelling and Packaging*) considera peligrosos. Dos matices del artículo 2:
 
 - No se aplica a las instalaciones integradas en las unidades de proceso. La nave de reactores no es un almacén.
 - No se aplica por debajo de ciertas cantidades.
 
-El detalle está en las instrucciones técnicas complementarias (ITC), llamadas MIE APQ. Las que tocan a una planta de principios activos:
+El detalle está en las instrucciones técnicas complementarias (ITC), llamadas MIE APQ (de almacenamiento de productos químicos). Las que tocan a una planta de principios activos:
 
 | ITC | Título en el BOE | Dónde la notas |
 |---|---|---|

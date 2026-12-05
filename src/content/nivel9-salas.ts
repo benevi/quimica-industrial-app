@@ -105,7 +105,7 @@ El apartado 9.9 dice que los límites de acción pueden ser más estrictos que l
 - 3520 por m³ × 0,028317 = 99,7 por ft³, casi 100.
 - 352000 por m³ × 0,028317 = 9968 por ft³, casi 10000.
 
-Por eso la guía de la FDA de 2004 sobre fabricación aséptica llama «clase 100» a 3520 por m³ (ISO 5) y «clase 10000» a 352000 (ISO 7).
+Por eso la guía de la FDA (agencia de medicamentos de Estados Unidos, *Food and Drug Administration*) de 2004 sobre fabricación aséptica llama «clase 100» a 3520 por m³ (ISO 5) y «clase 10000» a 352000 (ISO 7).
 
 **Cuenta 2. Al revés.** Un contador marca 20000 partículas de 0,5 µm por ft³. En m³: 20000 × 35,31467 = 706293 por m³. Comparado con la tabla 1, supera el límite de un grado C en reposo (352000) y queda por debajo del de un grado C en operación (3520000).
 
@@ -120,7 +120,7 @@ Basta con que **un** tamaño supere su límite para no cumplir.
 
 **Cuenta 5. Reposo frente a operación.** Grado B, partículas de 0,5 µm: 352000 / 3520 = 100. Con personas trabajando se admiten cien veces más partículas. Ese salto lo producen sobre todo las personas y las máquinas en marcha.
 
-### Qué exige ICH Q7 a un API no estéril
+### Qué exige ICH Q7 (del Consejo Internacional de Armonización) a un API (principio activo farmacéutico) no estéril
 Ahora lo importante para tu planta. **El anexo 1 es para medicamentos estériles.** Su apartado 1 (ámbito) admite que algunos de sus principios, como la clasificación o la vigilancia, se usen en productos no estériles, pero entonces el fabricante debe documentar cuáles aplica y demostrar que los cumple. La norma de un principio activo es **ICH Q7**, y **no usa grados A, B, C ni D**. Lo que pide, por apartados:
 
 - **1.3**: la exigencia de las normas debe **aumentar** a medida que el proceso avanza hacia las etapas finales, la purificación y el envasado. El procesado físico, como la molienda o la micronización, se hace como mínimo según esta guía.
@@ -133,7 +133,7 @@ Ahora lo importante para tu planta. **El anexo 1 es para medicamentos estériles
 - **5.15**: equipos cerrados siempre que se pueda; si se abren, precauciones para minimizar la contaminación.
 - **8.52**: precauciones contra la contaminación cuando se maneja el API **después de la purificación**.
 
-En la práctica: la síntesis va en equipos cerrados, y la zona de **aislamiento final, secado, molienda y envasado**, donde la torta húmeda sale de la centrífuga o del filtro y el producto final se ve, es la que lleva sala con aire tratado, presiones y esclusas. La guía de la OMS sobre climatización para productos no estériles (TRS 1010, anexo 8) dice que sus principios pueden aplicarse a las etapas de acabado de los API, y que, si se especifica una clasificación, hay que decir en qué estado vale: construida, en reposo o en operación (apartado 4.5). La misma guía define la zona **controlada no clasificada** (*controlled not classified*): se controlan algunas condiciones, como la temperatura, pero no tiene clasificación de sala limpia. Qué es tu sala lo decide y documenta tu empresa.
+En la práctica: la síntesis va en equipos cerrados, y la zona de **aislamiento final, secado, molienda y envasado**, donde la torta húmeda sale de la centrífuga o del filtro y el producto final se ve, es la que lleva sala con aire tratado, presiones y esclusas. La guía de la OMS (Organización Mundial de la Salud) sobre climatización para productos no estériles (TRS 1010, anexo 8) dice que sus principios pueden aplicarse a las etapas de acabado de los API, y que, si se especifica una clasificación, hay que decir en qué estado vale: construida, en reposo o en operación (apartado 4.5). La misma guía define la zona **controlada no clasificada** (*controlled not classified*): se controlan algunas condiciones, como la temperatura, pero no tiene clasificación de sala limpia. Qué es tu sala lo decide y documenta tu empresa.
 
 **¿Y si el API es estéril?** ICH Q7 (1.3) se aplica solo **hasta justo antes** de esterilizar el API. La esterilización y el procesado aséptico siguen las normas de medicamentos; en Europa, el anexo 1, cuyo ámbito incluye expresamente las sustancias activas estériles. Ahí sí rigen los grados: zona A con fondo B para lo aséptico. Y un punto intermedio: si un API **no estéril** se va a usar para fabricar un medicamento estéril, ICH Q7 pide controlar microorganismos y endotoxinas en el agua de las etapas finales (4.34) y tenerlos en cuenta en los estudios de limpieza de equipos (12.75).
 

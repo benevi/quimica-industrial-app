@@ -15,6 +15,11 @@ Documentos leídos en esta sesión (copias en `src_unid/dl/`):
 
 | Afirmación / dato | Fuente | Cómo se comprobó |
 |---|---|---|
+| Sección «La presión en planta» (3/12/2026): bar autorizado, 1 bar = 100 kPa = 0,1 MPa; atmósfera normal 1,013 25 bar | RD2032, cap. IV, tabla 8 y nota histórica (filas ya leídas de esta tabla) | Leído |
+| Absoluta = relativa + atmosférica; ejemplos 50 mbar abs = −0,95 bar g, 0,5 bar g = 1,5 bar abs (atmósfera redondeada a 1 bar) | Definición de presión relativa y absoluta; cálculo | Recalculado |
+| La atmósfera de cada día varía con el tiempo y la altitud; los vacíos finos se dan en absoluta | Conocimiento general de física; coherente con las lecciones de vacío y destilación del repo | No leído en fuente oficial: redactado como explicación, sin cifras |
+| Lo habitual es que un manómetro de aguja de planta marque presión relativa aunque la esfera solo diga «bar» | Práctica de planta; no hay norma leída en la sesión | No leído en fuente oficial: por eso la lección dice «lo habitual» y manda preguntar si no consta |
+| El vacío se da también en bar negativos (relativa, de 0 a −1 bar); un valor negativo siempre es relativa porque la absoluta no baja de 0 | Definición de presión absoluta y relativa; práctica de planta señalada por Victor (3/12/2026) | Recalculado (la absoluta parte del vacío total, no puede ser negativa) |
 | Definiciones de magnitud, unidad de medida, medición, valor de una magnitud | VIM 1.1, 1.9, 2.1, 1.19 | Leído (traducción propia) |
 | El valor de una magnitud es el producto de un número por una unidad | RD2032, anexo, cap. III, 2.1 | Leído |
 | «Presión: 500» puede ser 500 mbar abs o 500 kPa (5 bar) | Cálculo (1 bar = 100 kPa, RD2032 tabla 8) | Recalculado |

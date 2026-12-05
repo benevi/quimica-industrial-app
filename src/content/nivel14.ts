@@ -18,9 +18,9 @@ const servicios: Lesson[] = [
 El agua que toca el producto (en reacciones, lavados, limpieza final) puede aportarle **impurezas, microorganismos o endotoxinas**. Por eso se trata como una materia prima con especificación.
 
 ### Calidades
-| Calidad | En inglés | Uso típico en API |
+| Calidad | En inglés | Uso típico en principios activos (API) |
 |---|---|---|
-| Agua potable | *Potable / drinking water* | Mínimo exigido por ICH Q7 para el proceso; servicios, limpiezas iniciales |
+| Agua potable | *Potable / drinking water* | Mínimo exigido por la guía ICH Q7 (del Consejo Internacional de Armonización) para el proceso; servicios, limpiezas iniciales |
 | Agua purificada (PW) | *Purified water* | Etapas finales, lavados del API, aclarados finales |
 | Agua para inyectables (WFI) | *Water for injections* | API estériles o destinados a inyectables, cuando el cliente lo exige |
 
@@ -119,7 +119,7 @@ El aire tiene un **20,9 %** de oxígeno. El nitrógeno **no huele, no se ve y no
 Para destilar, secar y transferir. Lo generan **bombas de vacío** (de anillo líquido, secas de tornillo…). Los vapores que salen se condensan antes de la bomba para recuperar disolvente y no contaminar.
 `,
     plant: `
-Un compañero quiere mirar dentro de un reactor vacío pero inertizado para ver si quedan restos. Le paras: el reactor contiene nitrógeno. Tampoco vale asomarse "solo un momento" con una linterna: junto a la boca de hombre abierta ya falta oxígeno. Si hay que mirar dentro sin entrar, se hace por la mirilla o con una cámara, con iluminación apta para zona ATEX y sin acercar la cara a la boca. Si hay que acercarse o entrar, primero se ventila, se mide el O₂ y se sigue el procedimiento de espacio confinado con su permiso.
+Un compañero quiere mirar dentro de un reactor vacío pero inertizado para ver si quedan restos. Le paras: el reactor contiene nitrógeno. Tampoco vale asomarse "solo un momento" con una linterna: junto a la boca de hombre abierta ya falta oxígeno. Si hay que mirar dentro sin entrar, se hace por la mirilla o con una cámara, con iluminación apta para zona ATEX (con atmósfera explosiva) y sin acercar la cara a la boca. Si hay que acercarse o entrar, primero se ventila, se mide el O₂ y se sigue el procedimiento de espacio confinado con su permiso.
 `,
     batchRecord: `
 - Comprobación de inertización: "O₂ ≤ x % (lectura del analizador)".
@@ -185,7 +185,7 @@ El aire siempre va de **mayor a menor presión**. Se diseñan las salas para que
 - **Proteger a las personas y a otras zonas** (*containment*): una sala con producto potente o polvo está a **menos presión** que el entorno, para que el polvo no salga.
 - A menudo se combinan con **esclusas** (*airlocks*) de presión intermedia (o "burbuja" / "sumidero").
 
-Entre salas de distinta clasificación se suele pedir una diferencia de al menos **10 Pa** (valor orientativo del Anexo 1 de las GMP de la UE).
+Entre salas de distinta clasificación se suele pedir una diferencia de al menos **10 Pa** (valor orientativo del Anexo 1 de las GMP de la UE, las normas de correcta fabricación, *Good Manufacturing Practice*).
 
 ### Qué hace el operador
 - Mirar los **manómetros diferenciales** (*differential pressure gauges*) de la sala al entrar, si el procedimiento lo pide.
@@ -262,7 +262,7 @@ En la sala de envasado del API (con requisitos similares a un grado D; los grado
 - El operador **notifica la avería** (*maintenance request*) con la máxima información: equipo, síntoma, cuándo empezó.
 - Antes de intervenir: **permiso de trabajo** y **aislamiento** del equipo (consignación, lo verás en el nivel 15).
 
-### Lo que añade GMP
+### Lo que añaden las normas de correcta fabricación (GMP)
 - **Diario de equipo** (*equipment logbook*): registro de uso, limpieza, mantenimiento y calibración de cada equipo.
 - **Piezas y materiales**: las juntas y repuestos en contacto con el producto deben ser los **especificados** (mismo material). Los **lubricantes** que puedan tocar producto deben ser de **grado alimentario** (H1).
 - **Cambio "igual por igual"** (*like-for-like*) frente a un **cambio**: si la pieza no es idéntica, hay que pasar por **control de cambios** y valorar si se requiere recualificación.

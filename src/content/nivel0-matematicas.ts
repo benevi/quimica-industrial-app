@@ -135,7 +135,7 @@ Algunas normas tratan el 5 exacto de otra manera; vale la regla de tu procedimie
 
 **No redondees en los pasos intermedios.** Si en la receta redondeas el factor 1,3125 a 1,3, salen 286 L de metanol en vez de 288,75 L. Se calcula con todo y se redondea solo el resultado final, a los decimales que pida la hoja.
 
-**Para comparar con una especificación.** ICH Q3A(R2), la guía de impurezas en principios activos nuevos, pide dar los resultados con dos decimales por debajo del 1,0 % y con uno desde el 1,0 %, con las reglas convencionales de redondeo. La nota 2 de su anexo 2 añade que, para ver si se supera un umbral en %, el resultado se redondea **a los mismos decimales que el umbral** y se compara directamente. En sus ejemplos, con un umbral del 0,10 %, un resultado bruto de 0,0963 % se informa como 0,10 % y no lo supera; con uno del 0,15 %, un 0,1649 % se informa como 0,16 % y sí lo supera. Ese redondeo lo hace el laboratorio según su método («Cálculo y expresión de resultados»).
+**Para comparar con una especificación.** ICH Q3A(R2) (del Consejo Internacional de Armonización, *International Council for Harmonisation*), la guía de impurezas en principios activos nuevos, pide dar los resultados con dos decimales por debajo del 1,0 % y con uno desde el 1,0 %, con las reglas convencionales de redondeo. La nota 2 de su anexo 2 añade que, para ver si se supera un umbral en %, el resultado se redondea **a los mismos decimales que el umbral** y se compara directamente. En sus ejemplos, con un umbral del 0,10 %, un resultado bruto de 0,0963 % se informa como 0,10 % y no lo supera; con uno del 0,15 %, un 0,1649 % se informa como 0,16 % y sí lo supera. Ese redondeo lo hace el laboratorio según su método («Cálculo y expresión de resultados»).
 
 **En el registro, lo que marca el instrumento.** El vocabulario internacional de metrología (VIM) define la **resolución de un dispositivo visualizador** (*resolution of a displaying device*) como la menor diferencia entre indicaciones que se puede distinguir con sentido. Si la báscula muestra décimas y marca 125,3 kg, se anota **125,3 kg**: ni 125 (pierdes información) ni 125,30 (inventas una cifra). Si marca 125,0, se escribe 125,0. ICH Q7 pide que la hoja recoja los resultados reales de los parámetros críticos y los pesos y medidas de cada material.
 
@@ -168,7 +168,7 @@ Antes que la curva, mira los **ejes** (*axes*): qué magnitud, qué **unidades**
 
 Errores típicos: coma por punto, dividir al revés (182 / 167,4), mezclar gramos y kilos y no mirar el signo.
 
-### Las cuentas en GMP: se hacen y se verifican
+### Las cuentas en GMP (buenas prácticas de fabricación): se hacen y se verifican
 ICH Q7, la guía de buenas prácticas para principios activos, pide que la instrucción maestra incluya la cuenta de cada carga para cada tamaño de lote cuando la cantidad no es fija; que las pesadas y medidas críticas tengan un testigo o un control equivalente; que en la hoja firmen quien hace y quien supervisa o comprueba cada paso crítico; y que se compare el rendimiento real con el esperado. De ahí las casillas «calculado por» y «verificado por»: quien verifica rehace la cuenta.
 
 **Si una cuenta de la hoja no te cuadra**:

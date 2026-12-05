@@ -31,7 +31,7 @@ Entre uno y otro está la **exposición** (*exposure*): que el producto llegue a
 **¿Dónde aparece?**
 
 - **Efecto local** (*local effect*): en el punto de contacto, como la piel o los ojos.
-- **Efecto sistémico** (*systemic effect*): el producto se absorbe, viaja por el cuerpo y daña un órgano lejano. La guía técnica del INSST pone como ejemplos el hígado y el riñón.
+- **Efecto sistémico** (*systemic effect*): el producto se absorbe, viaja por el cuerpo y daña un órgano lejano. La guía técnica del INSST (Instituto Nacional de Seguridad y Salud en el Trabajo) pone como ejemplos el hígado y el riñón.
 
 Un mismo producto puede tener varios. El documento de límites del INSST recoge para el tolueno, entre otras, dos frases de peligro: H336, «puede provocar somnolencia o vértigo» (agudo y sistémico), y H373, «puede provocar daños en los órganos tras exposiciones prolongadas o repetidas» (crónico y sistémico). Para el cloruro de hidrógeno recoge H314, «provoca quemaduras graves en la piel y lesiones oculares graves» (agudo y local).
 

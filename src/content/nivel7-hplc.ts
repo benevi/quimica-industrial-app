@@ -10,7 +10,7 @@ export const hplcAFondo: Lesson = {
   summary:
     "El cromatógrafo de líquidos módulo a módulo y sus fallos típicos, la columna C18 desde cero, la fase móvil con su tampón y su pH, las cuentas de consumo y de tiempo de una secuencia, cómo se ordena la secuencia de un lote, los problemas más corrientes, la cualificación del equipo y por qué un control en proceso por HPLC tarda horas.",
   body: `
-En la lección anterior viste las partes de un HPLC y las fórmulas del contenido y de las impurezas. La teoría de la separación, los parámetros de los picos, la idoneidad del sistema y la integración van en «Cromatografía a fondo». Aquí vas a ver el equipo por dentro, la columna, la fase móvil, el trabajo de un día y por qué tu control en proceso no llega en cinco minutos.
+En la lección anterior viste las partes de un HPLC (cromatografía de líquidos de alta resolución, *high-performance liquid chromatography*) y las fórmulas del contenido y de las impurezas. La teoría de la separación, los parámetros de los picos, la idoneidad del sistema y la integración van en «Cromatografía a fondo». Aquí vas a ver el equipo por dentro, la columna, la fase móvil, el trabajo de un día y por qué tu control en proceso no llega en cinco minutos.
 
 ### Para qué sirve, en una frase
 El HPLC separa los componentes de una muestra disuelta y mide cuánto hay de cada uno. De él sale la **riqueza** (*assay*) de tu producto, sus **impurezas** una a una y la respuesta a la pregunta de fin de reacción: cuánto material de partida queda.
@@ -43,7 +43,7 @@ Es una pequeña planta: depósitos, bomba, válvula de carga, separación, medid
 
 La OMS cita como detectores opcionales el de **fluorescencia** (*fluorescence*), el de **índice de refracción** (*refractive index*), otros dos menos corrientes y el de **espectrometría de masas** (*mass spectrometry*, MS), que pesa las moléculas y ayuda a identificar una impureza desconocida.
 
-**El sistema de datos.** La OMS pide usuarios con permisos según su función, fecha y hora bloqueadas, **pista de auditoría** (*audit trail*) activa desde la instalación y revisada en cada secuencia, y copias de seguridad en otro sitio. Es ALCOA+, como en tu hoja de producción.
+**El sistema de datos.** La OMS pide usuarios con permisos según su función, fecha y hora bloqueadas, **pista de auditoría** (*audit trail*) activa desde la instalación y revisada en cada secuencia, y copias de seguridad en otro sitio. Es ALCOA+ (atribuible, legible, contemporáneo, original y exacto, y además completo, coherente, duradero y disponible), como en tu hoja de producción.
 
 ### La columna a fondo
 **Qué hay dentro.** Un tubo lleno de partículas de sílice de unas pocas micras (milésimas de milímetro). En los dos métodos del INSST consultados la columna mide 150 mm de largo y 4,6 mm de diámetro interior, con relleno de 3,5 µm.
@@ -155,7 +155,7 @@ Una prueba que el **equipo** funciona; la otra, que el **método** sirve para lo
 
 **Cualificación** (*qualification*). Para la OMS es la evidencia documentada de que un equipo está bien instalado, funciona y da los resultados esperados. Para cromatógrafos cita las etapas URS (requisitos del usuario), DQ (diseño), FAT y SAT (pruebas en fábrica y en planta), IQ (instalación), OQ (funcionamiento) y PQ (prestaciones), más mantenimiento y calibración por escrito y un análisis de causa e impacto si algo sale fuera de calibración. Su guía de laboratorios de control (informe técnico 957, anexo 1) añade que tras una reparación importante se recualifica, y que un equipo con resultados sospechosos se retira y se etiqueta. Es la idea de «Cualificación y validación a fondo», del nivel 16, aplicada a un instrumento.
 
-**Validación del método.** ICH Q2(R2), adoptada el 1 de noviembre de 2023, pide demostrar **especificidad** (mide lo que debe sin interferencias), **intervalo** (*range*) con respuesta adecuada (la **linealidad**, si es una recta), **exactitud** y **precisión**. La **robustez**, aguantar pequeños cambios deliberados de los parámetros del método (por ejemplo, el caudal), se estudia en el desarrollo según ICH Q14. Para la riqueza de un producto, la tabla de ejemplos de Q2(R2) propone un intervalo del 80 % al 120 % del contenido declarado o de los límites de especificación. Más en «Validación de métodos analíticos» (nivel 10). La guía de la FDA de 1994 *Validation of Chromatographic Methods* figura como retirada desde el 25 de noviembre de 2024 en la lista de la propia FDA.
+**Validación del método.** ICH Q2(R2) (del Consejo Internacional de Armonización, *International Council for Harmonisation*), adoptada el 1 de noviembre de 2023, pide demostrar **especificidad** (mide lo que debe sin interferencias), **intervalo** (*range*) con respuesta adecuada (la **linealidad**, si es una recta), **exactitud** y **precisión**. La **robustez**, aguantar pequeños cambios deliberados de los parámetros del método (por ejemplo, el caudal), se estudia en el desarrollo según ICH Q14. Para la riqueza de un producto, la tabla de ejemplos de Q2(R2) propone un intervalo del 80 % al 120 % del contenido declarado o de los límites de especificación. Más en «Validación de métodos analíticos» (nivel 10). La guía de la FDA de 1994 *Validation of Chromatographic Methods* figura como retirada desde el 25 de noviembre de 2024 en la lista de la propia FDA.
 
 ### Seguridad: disolventes y residuos
 Límites de exposición del INSST (edición de 2021, la que se ha podido leer); el VLA-ED es el valor límite ambiental de exposición diaria:
@@ -179,7 +179,7 @@ En planta manda siempre el procedimiento vigente (SOP): los tiempos, los límite
   plant: `
 En el reactor R-301 (equipo ficticio) termina la adición de reactivo del lote FX-24-117 del intermedio INT-7 (producto ficticio). La hoja manda mantener a 45 °C con agitación y tomar una muestra a las 2 h para el control en proceso: el material de partida debe quedar por debajo del 1,0 % en área (valor de ejemplo).
 
-Victor toma la muestra a las 10:00 con el tomamuestras cerrado, la rotula con lote, etapa, hora y su firma, y la lleva al laboratorio. Allí la registran a las 10:15.
+Raúl toma la muestra a las 10:00 con el tomamuestras cerrado, la rotula con lote, etapa, hora y su firma, y la lleva al laboratorio. Allí la registran a las 10:15.
 
 La analista ya tiene preparado el cromatógrafo HP-701 (equipo ficticio) con la columna C18 COL-034, que lleva 412 inyecciones registradas. Al arrancar, la presión sube a 160 bar cuando lo normal con ese método son 110 bar (valores de ejemplo). En vez de lanzar la secuencia, cambia la precolumna, que estaba sucia, y la presión vuelve a 112 bar. Anota el cambio en el cuaderno del equipo.
 

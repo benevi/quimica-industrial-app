@@ -10,7 +10,7 @@ export const termicoAFondo: Lesson = {
   summary:
     "Qué es fundir y por qué un sólido puro funde en un intervalo estrecho, cómo lo bajan y lo ensanchan las impurezas y el disolvente retenido, cómo se mide el punto de fusión y se verifica el aparato, cómo se lee un termograma de DSC y se calibra con indio, qué cuenta la termogravimetría frente a la pérdida por secado, y qué pasa con tu lote cuando funde bajo.",
   body: `
-En «Punto de fusión y DSC» viste las palabras. Aquí verás qué pasa dentro del cristal al fundir, cómo se leen las curvas de los equipos térmicos y qué hace la planta cuando un lote funde bajo. Las formas cristalinas están en «Polimorfismo, sales y solvatos a fondo» y el agua en «El agua en la muestra a fondo: Karl Fischer y pérdida por secado».
+En «Punto de fusión y DSC» (DSC: calorimetría diferencial de barrido, *differential scanning calorimetry*) viste las palabras. Aquí verás qué pasa dentro del cristal al fundir, cómo se leen las curvas de los equipos térmicos y qué hace la planta cuando un lote funde bajo. Las formas cristalinas están en «Polimorfismo, sales y solvatos a fondo» y el agua en «El agua en la muestra a fondo: Karl Fischer y pérdida por secado».
 
 ### Fundir, desde cero
 Un **sólido cristalino** (*crystalline solid*) es como un muro de piezas de lego: moléculas en orden, sujetas por atracciones. Al calentar, vibran cada vez más fuerte, hasta que la vibración vence a la atracción, el orden se deshace y las moléculas se deslizan unas sobre otras. Eso es la **fusión** (*melting*).
@@ -48,10 +48,10 @@ El **disolvente retenido** (agua o disolvente del lavado que no se fue en el sec
 | Con disolvente retenido | Más bajo | Algo más bajo | Ancho; puede verse burbujeo o empañado |
 | Otra forma cristalina | Distinto, puede ser más alto o más bajo | Distinto | Puede ser estrecho: es otro producto sólido, no uno sucio |
 
-La última fila es la trampa: **otra forma cristalina no siempre funde «mal»**, funde «en otro sitio». La guía de la FDA sobre polimorfismo en sólidos farmacéuticos incluye el punto de fusión entre las propiedades que pueden cambiar de un polimorfo a otro.
+La última fila es la trampa: **otra forma cristalina no siempre funde «mal»**, funde «en otro sitio». La guía de la FDA (agencia de medicamentos de Estados Unidos, *Food and Drug Administration*) sobre polimorfismo en sólidos farmacéuticos incluye el punto de fusión entre las propiedades que pueden cambiar de un polimorfo a otro.
 
 ### Qué dice y qué no dice el punto de fusión
-La guía ICH Q6A, sobre especificaciones de principios activos, cita el punto o intervalo de fusión entre las propiedades fisicoquímicas que pueden entrar en la especificación (apartado 3.3.1 a), con el capilar como ejemplo de procedimiento.
+La guía ICH Q6A (del Consejo Internacional de Armonización, *International Council for Harmonisation*), sobre especificaciones de principios activos, cita el punto o intervalo de fusión entre las propiedades fisicoquímicas que pueden entrar en la especificación (apartado 3.3.1 a), con el capilar como ejemplo de procedimiento.
 
 Lo que da: una comprobación rápida de identidad y una alarma de pureza, secado y forma. Lo que no da: **qué** impureza hay ni **cuánta**; eso lo dicen la cromatografía de líquidos, la de gases y el Karl Fischer. Un punto de fusión bajo es una pregunta, no una respuesta.
 
@@ -74,7 +74,7 @@ Los **aparatos automáticos** (*automatic melting point apparatus*) miden varios
 ### Verificar el aparato con sustancias de referencia
 Un termómetro que lee medio grado de más da lotes falsamente buenos o falsamente malos. Por eso:
 
-- La guía de la OMS sobre buenas prácticas en laboratorios de control de calidad (WHO TRS 957, anexo 1) dice que los **materiales de referencia** pueden hacer falta para calibrar o cualificar equipos (11.2), que el funcionamiento se verifica a intervalos según un plan (12.4), que para los termómetros de temperaturas de fusión se siguen los procedimientos de la Farmacopea Internacional (nota del 12.12) y que las calibraciones deben ser trazables a materiales de referencia certificados y al Sistema Internacional (13.2). Un **material de referencia certificado** (*certified reference material*) trae un certificado con el valor, su incertidumbre y su trazabilidad.
+- La guía de la OMS (Organización Mundial de la Salud) sobre buenas prácticas en laboratorios de control de calidad (WHO TRS 957, anexo 1) dice que los **materiales de referencia** pueden hacer falta para calibrar o cualificar equipos (11.2), que el funcionamiento se verifica a intervalos según un plan (12.4), que para los termómetros de temperaturas de fusión se siguen los procedimientos de la Farmacopea Internacional (nota del 12.12) y que las calibraciones deben ser trazables a materiales de referencia certificados y al Sistema Internacional (13.2). Un **material de referencia certificado** (*certified reference material*) trae un certificado con el valor, su incertidumbre y su trazabilidad.
 
 - ICH Q7 pide calibrar los equipos críticos según procedimientos y calendario (5.30), **no usar** los que no cumplen (5.34) e investigar si una desviación afectó a los lotes analizados desde la última calibración buena (5.35).
 

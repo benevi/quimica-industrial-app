@@ -35,7 +35,7 @@ Casi siempre hay además un pequeño **repecho** antes de la bajada: un empujón
 | Formar | 2 H–Cl (2 × 431) | Libera 862 |
 | Balance | 679 − 862 | **−183** |
 
-Sobran 183 kJ por mol: es exotérmica. Los valores de enlace son medias: solo da una estimación. La NTP 302 del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) explica que el calor de reacción también puede estimarse a partir de datos termodinámicos de las sustancias, pero que para las descomposiciones a temperaturas bajas, entre 100 y 400 °C, es imprescindible medirlo con un análisis calorimétrico.
+Sobran 183 kJ por mol: es exotérmica. Los valores de enlace son medias: solo da una estimación. La NTP 302 (nota técnica de prevención) del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) explica que el calor de reacción también puede estimarse a partir de datos termodinámicos de las sustancias, pero que para las descomposiciones a temperaturas bajas, entre 100 y 400 °C, es imprescindible medirlo con un análisis calorimétrico.
 
 ### La entalpía de reacción y su signo
 El calor que da o toma una reacción a presión constante, como en un reactor abierto al venteo, se llama **entalpía de reacción** (*reaction enthalpy*), y se escribe **ΔH**. Se da en **kJ/mol**: kilojulios por cada mol de reacción tal como está escrita.

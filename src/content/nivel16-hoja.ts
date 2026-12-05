@@ -12,7 +12,7 @@ export const hojaDeProduccionAFondo: Lesson = {
   body: `
 En la lección anterior aprendiste las reglas básicas para escribir en un documento de planta. Aquí vas a ver el recorrido completo de la hoja de producción: de dónde sale, qué se anota en ella, quién la revisa y cuánto tiempo se guarda.
 
-Casi todo sale de la sección 6, «Documentación y registros», de la guía ICH Q7, la norma de correcta fabricación (*Good Manufacturing Practice*, GMP) para principios activos. Un número como 6.52 es el apartado de esa guía donde está escrito. La guía usa la palabra «debería» (*should*). Su introducción aclara que son recomendaciones que se espera que se apliquen, salvo que se demuestre que no proceden o que otra solución garantiza al menos lo mismo.
+Casi todo sale de la sección 6, «Documentación y registros», de la guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), la norma de correcta fabricación (*Good Manufacturing Practice*, GMP) para principios activos. Un número como 6.52 es el apartado de esa guía donde está escrito. La guía usa la palabra «debería» (*should*). Su introducción aclara que son recomendaciones que se espera que se apliquen, salvo que se demuestre que no proceden o que otra solución garantiza al menos lo mismo.
 
 ### Una idea para empezar: la receta y el diario
 Piensa en una pastelería que hace siempre la misma tarta. Tiene dos papeles:
@@ -172,11 +172,11 @@ Un sistema **híbrido** tiene parte en papel y parte en pantalla. El Capítulo 4
 Los números, códigos y formatos de esta lección son ejemplos para entender. En planta manda siempre el procedimiento vigente (SOP): él te dice cómo se rellena, se corrige, se verifica y se archiva la hoja en tu empresa.
 `,
   plant: `
-Turno de mañana del 14/01/2027. Nerea, operadora, fabrica el lote L-27-003 del intermedio ficticio LM-22. Antes de empezar revisa la hoja: lleva el número de lote, la firma de emisión y todas las páginas. Empieza.
+Turno de mañana del 21/01/2027. Nerea, operadora, fabrica el lote L-27-005 del intermedio ficticio LM-22. Antes de empezar revisa la hoja: lleva el número de lote, la firma de emisión y todas las páginas. Empieza.
 
 La hoja pide cargar en el reactor R-301 entre 179,0 y 181,0 kg de la materia prima KS-40. Nerea lee la etiqueta del bidón: KS-40, lote MP-26-0412. Coincide con la hoja. Llama a Íker, que hoy verifica las pesadas. Íker mira la etiqueta y la pantalla de la báscula BA-12: 180,4 kg. Nerea anota el peso y la hora, firma, e Íker firma al lado. Con las prisas ha escrito «18,4». Lo tacha con una raya, escribe 180,4, pone sus iniciales y la fecha.
 
-Por la tarde, después de centrifugar en la CF-302 y secar en el secadero SV-303, pesa el producto: 195,0 kg. La hoja da un teórico de 250,0 kg y un rango esperado del 82 al 90 %. Hace la cuenta: 195,0 / 250,0 × 100 = 78,0 %. Está por debajo.
+Al día siguiente, después de centrifugar en la CF-302 y secar en el secadero SV-303, pesa el producto: 195,0 kg. La hoja da un teórico de 250,0 kg y un rango esperado del 82 al 90 %. Hace la cuenta: 195,0 / 250,0 × 100 = 78,0 %. Está por debajo.
 
 Un compañero le dice que ponga 205 kg, «que es casi lo mismo y así entra». Nerea no lo hace. Anota 195,0 kg y 78,0 %, y avisa a Marta, la jefa de turno. Se abre la desviación DV-27-011 y Nerea escribe la referencia en la hoja.
 

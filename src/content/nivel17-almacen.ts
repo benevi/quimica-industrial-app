@@ -10,17 +10,17 @@ export const almacenAFondo: Lesson = {
   summary:
     "Qué piden ICH Q7, las GMP europeas y la OMS a un almacén, cómo se vigila la temperatura y qué haces si se sale de rango, por qué manda el estado y no la posición, cuándo se aplica el Reglamento de almacenamiento de productos químicos, qué se guarda con qué y cómo se mueven, apilan, trasvasan y cuentan los envases, con sus cuentas.",
   body: `
-En «Almacenamiento: condiciones, FEFO y fechas» viste las ideas básicas, y en «Almacenamiento, emergencias y residuos a fondo», las reglas de la instrucción técnica complementaria MIE APQ-10 para bidones. Aquí entramos en el día a día del almacén de una planta de principios activos.
+En «Almacenamiento: condiciones, FEFO y fechas» viste las ideas básicas, y en «Almacenamiento, emergencias y residuos a fondo», las reglas de la instrucción técnica complementaria MIE APQ-10 (del reglamento de almacenamiento de productos químicos) para bidones. Aquí entramos en el día a día del almacén de una planta de principios activos.
 
 ### Las dos caras del almacén
 Un almacén tiene que cumplir dos cosas a la vez:
 
-- **Calidad** (*quality*): que el material no se degrade, no se contamine, no se mezcle con otro y no se confunda de lote ni de estado. ICH Q7 lo resume así: los materiales se manipulan y almacenan de forma que se evite su degradación, su contaminación y la contaminación cruzada (7.40).
+- **Calidad** (*quality*): que el material no se degrade, no se contamine, no se mezcle con otro y no se confunda de lote ni de estado. ICH Q7 (la guía de buenas prácticas para principios activos del Consejo Internacional de Armonización) lo resume así: los materiales se manipulan y almacenan de forma que se evite su degradación, su contaminación y la contaminación cruzada (7.40).
 - **Seguridad** (*safety*): que nada arda, reaccione con su vecino, se derrame o caiga encima de alguien. De eso se ocupan el Reglamento de almacenamiento de productos químicos (Real Decreto 656/2017) y las notas técnicas de prevención (NTP) del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST).
 
 Piensa en la nevera de casa: si la temperatura sube, la leche se estropea (calidad); si un bote se cae del estante de arriba, alguien se hace daño (seguridad). En planta, con toneladas, las dos cosas se vigilan por escrito.
 
-### Lo que piden las GMP al almacén
+### Lo que piden las normas de correcta fabricación (GMP) al almacén
 | Requisito | Dónde lo dice |
 |---|---|
 | Bidones de cartón, sacos y cajas, separados del suelo y con espacio para limpiar e inspeccionar | ICH Q7, 7.41 |
@@ -29,7 +29,7 @@ Piensa en la nevera de casa: si la temperatura sube, la leche se estropea (calid
 | Zonas separadas para lo que está en cuarentena, rechazado, devuelto o retirado, salvo que otro sistema impida su uso | ICH Q7, 10.11 |
 | Almacenes limpios y secos, dentro de límites de temperatura; las condiciones especiales se aseguran, comprueban y vigilan | EudraLex, volumen 4, capítulo 3, 3.19 |
 | Protección contra la entrada de insectos y otros animales | EudraLex, capítulo 3, 3.4 |
-| Material fuera del suelo, lejos de paredes y techo, sin sol directo, con palés limpios y en buen estado | OMS, informe técnico 1025, anexo 7, 12.23 |
+| Material fuera del suelo, lejos de paredes y techo, sin sol directo, con palés limpios y en buen estado | OMS (Organización Mundial de la Salud), informe técnico 1025, anexo 7, 12.23 |
 | Programa de control de roedores y plagas; prohibido comer, beber o fumar donde se guarda producto | OMS, anexo 7, 12.8 y 12.9 |
 | Envases rotos o dañados, fuera del stock utilizable y apartados | OMS, anexo 7, 12.32 |
 
@@ -91,7 +91,7 @@ Hay 7 lecturas por encima de 25 °C. Cada una representa unos 10 minutos: 7 × 1
 
 Con FIFO sacarías el A, porque llegó antes. Con FEFO sacas el B: le quedan 160 días, menos que a nadie. Pero si el B está bloqueado por una investigación, no sale: coges el siguiente aprobado por FEFO, el A. Por eso en un almacén GMP la ubicación no decide nada: decide el **estado** del lote. ICH Q7 exige un sistema que identifique el estado de cada lote (7.24).
 
-**Cuenta 4. Fecha de reanálisis.** Un API ficticio se fabricó el 15/03/2025 y su periodo de reanálisis es de 24 meses (valor de ejemplo). Fecha de reanálisis: 15/03/2027. Desde el 21/11/2026 quedan 114 días. La fecha se basa en datos de estabilidad y en API lo habitual es usar fecha de reanálisis, no de caducidad (ICH Q7, 11.61). La OMS pide revisar el stock con regularidad para detectar lo que se acerca a su fecha y apartarlo (informe técnico 1025, anexo 7, 13.4).
+**Cuenta 4. Fecha de reanálisis.** Un principio activo (API) ficticio se fabricó el 15/03/2025 y su periodo de reanálisis es de 24 meses (valor de ejemplo). Fecha de reanálisis: 15/03/2027. Desde el 21/11/2026 quedan 114 días. La fecha se basa en datos de estabilidad y en API lo habitual es usar fecha de reanálisis, no de caducidad (ICH Q7, 11.61). La OMS pide revisar el stock con regularidad para detectar lo que se acerca a su fecha y apartarlo (informe técnico 1025, anexo 7, 13.4).
 
 ### Estados y zonas
 | Estado | Qué significa | Dónde va |
@@ -125,7 +125,7 @@ Los disolventes a granel van en **recipientes fijos** (más de 3000 L o no trasl
 **Cuenta 6. Cubeto de dos tanques.** El cubeto de un tanque ocupa como mínimo lo que el mayor de estos valores: la capacidad del tanque mayor, contando que no existe él pero sí los demás, o el 10 % de la capacidad total sin ningún tanque dentro (artículo 20). Entre la pared del tanque y el pie del cubeto debe haber al menos 1 m. Dos tanques de un disolvente clase B (valores de ejemplo): TK-211, de 50 m³, y TK-212, de 30 m³ y 3 m de diámetro. El 10 % de 80 m³ son 8 m³; manda el mayor, 50 m³. Cubeto interior de 15 m × 10 m = 150 m². El TK-212 sigue ahí y ocupa su huella: π × 1,5² = 7,07 m². Superficie libre: 150 − 7,07 = 142,93 m². Altura que alcanzarían los 50 m³: 50 / 142,93 = 0,35 m. El murete tiene que retener al menos esa altura.
 
 ### Qué se guarda con qué
-La NTP 725 (2006) recoge esta tabla de almacenamiento conjunto. Usa los símbolos anteriores al Reglamento CLP: bomba que explota (explosivos), llama sobre un círculo (comburentes), llama (inflamables), calavera (tóxicos), líquido que ataca una mano y una superficie (corrosivos) y aspa (nocivos).
+La NTP 725 (2006) recoge esta tabla de almacenamiento conjunto. Usa los símbolos anteriores al Reglamento CLP (de clasificación, etiquetado y envasado): bomba que explota (explosivos), llama sobre un círculo (comburentes), llama (inflamables), calavera (tóxicos), líquido que ataca una mano y una superficie (corrosivos) y aspa (nocivos).
 
 | | Explosivos | Comburentes | Inflamables | Tóxicos | Corrosivos | Nocivos |
 |---|---|---|---|---|---|---|

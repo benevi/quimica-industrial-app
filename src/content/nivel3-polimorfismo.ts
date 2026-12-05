@@ -23,7 +23,7 @@ El montón se deshace antes y el muro aguanta más.
 ### Polimorfos: las mismas piezas, montadas de dos formas
 Con las mismas piezas puedes levantar dos muros ordenados distintos: uno con las piezas en vertical y otro con las piezas tumbadas. Eso son dos **polimorfos** (*polymorphs*): la misma molécula, la misma fórmula, pero distinta red cristalina. Se llaman forma I y forma II, o forma A y forma B.
 
-La guía ICH Q6A, sobre especificaciones de principios activos nuevos, define el **polimorfismo** (*polymorphism*) como la existencia de distintas formas cristalinas de la misma sustancia, y dice que puede incluir también los solvatos, los hidratos (a los que llama «pseudopolimorfos», *pseudopolymorphs*) y las formas amorfas. La FDA usa la misma idea amplia.
+La guía ICH Q6A (del Consejo Internacional de Armonización, *International Council for Harmonisation*), sobre especificaciones de principios activos nuevos, define el **polimorfismo** (*polymorphism*) como la existencia de distintas formas cristalinas de la misma sustancia, y dice que puede incluir también los solvatos, los hidratos (a los que llama «pseudopolimorfos», *pseudopolymorphs*) y las formas amorfas. La FDA usa la misma idea amplia.
 
 Lo importante: **la molécula no cambia**. Una cromatografía ve la misma sustancia en las dos formas. Hacen falta técnicas que «vean» el orden, no la molécula.
 
@@ -88,7 +88,7 @@ Un ejemplo de hoja para el clorhidrato del producto ficticio **VX-30**, que se f
 ICH Q7, la guía de buenas prácticas para principios activos, pide anotar los resultados reales de los parámetros críticos (apartado 6.52), cumplir los tiempos que fije la hoja (8.20) y documentar y explicar cualquier desviación (8.15).
 
 ### Cómo se reconoce la forma
-Aquí solo la idea; las técnicas están en «Punto de fusión y DSC» (nivel 8), «Infrarrojo (IR) y Raman: la huella dactilar de la molécula» y «Otras técnicas: DRX, RMN, masas, ICP» (nivel 7).
+Aquí solo la idea; las técnicas están en «Punto de fusión y DSC» (nivel 8; DSC: calorimetría diferencial de barrido, *differential scanning calorimetry*), «Infrarrojo (IR) y Raman: la huella dactilar de la molécula» y «Otras técnicas: DRX, RMN, masas, ICP» (nivel 7; RMN: resonancia magnética nuclear; ICP: plasma acoplado inductivamente, *inductively coupled plasma*).
 
 - **Difracción de rayos X de polvo** (*X-ray powder diffraction*, XRPD). Los rayos X rebotan en las capas ordenadas del cristal y dan un dibujo de picos propio de cada forma, como una huella dactilar; un amorfo no da picos, solo una joroba ancha. Según la FDA, la difracción de polvo puede dar una prueba inequívoca de que dos formas son distintas.
 - **Calorimetría diferencial de barrido** (*differential scanning calorimetry*, DSC). Cada forma funde a su temperatura, y un solvato muestra la salida del disolvente.
@@ -183,7 +183,7 @@ En la hoja de producción (*batch record*) de una cristalización con forma cont
 - **Enfriamiento**: temperatura inicial y final, duración real y velocidad; gráfico del sistema de control adjunto si se pide.
 - **IPC**: forma por XRPD o aspecto al microscopio, con resultado y hora.
 - **Separación y lavado**: tiempo de filtración, aspecto de la torta, temperatura del lavado.
-- **Secado**: temperatura de producto y de camisa, presión absoluta, tiempo; LOD o Karl Fischer y su resultado. Si el producto es un hidrato, el límite de agua tiene mínimo y máximo.
+- **Secado**: temperatura de producto y de camisa, presión absoluta, tiempo; LOD (pérdida por secado, *loss on drying*) o Karl Fischer y su resultado. Si el producto es un hidrato, el límite de agua tiene mínimo y máximo.
 - **Molienda**: equipo, criba, velocidad, temperatura del producto.
 - **Observaciones**: color, hábito de los cristales, filtrabilidad, grumos; cualquier valor fuera de rango tal cual, con hora y aviso.
 - **Resultados de liberación**: forma cristalina conforme, tamaño de partícula, agua, riqueza (indicando si es como sal o como base).
@@ -247,7 +247,7 @@ En la hoja de producción (*batch record*) de una cristalización con forma cont
     },
     {
       kind: "choice",
-      q: "La forma A y la forma B de un producto dan el mismo resultado en el HPLC. ¿Qué significa?",
+      q: "La forma A y la forma B de un producto dan el mismo resultado en el HPLC (cromatografía de líquidos de alta resolución, *high-performance liquid chromatography*). ¿Qué significa?",
       options: [
         "Que A y B son la misma forma cristalina y basta con un solo ensayo",
         "Que una de las dos está contaminada y hay que repetir el análisis",

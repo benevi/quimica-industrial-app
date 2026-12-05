@@ -27,7 +27,7 @@ const bases: Lesson[] = [
 Todo lo que ocupa espacio y tiene masa es **materia** (*matter*).
 
 ### Estados (*states*)
-- **Sólido** (*solid*): forma fija. Tu API al final es un sólido.
+- **Sólido** (*solid*): forma fija. Tu API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) al final es un sólido.
 - **Líquido** (*liquid*): toma la forma del recipiente. Disolventes, soluciones.
 - **Gas** (*gas*): ocupa todo el espacio. Nitrógeno, vapores de disolvente.
 
@@ -435,7 +435,7 @@ Normalmente de 0 a 14 (con ácidos o bases muy concentrados puede salirse de ese
 Es **exotérmica** (desprende calor): por eso se añade despacio y con refrigeración.
 
 ### ¿Por qué se ajusta el pH en planta?
-- Para **precipitar** el producto: muchos API son insolubles a cierto pH y solubles a otro.
+- Para **precipitar** el producto: muchos API (principios activos farmacéuticos, *Active Pharmaceutical Ingredient*) son insolubles a cierto pH y solubles a otro.
 - Para que el producto pase a la fase acuosa u orgánica en una extracción.
 - Para **neutralizar** antes de enviar a residuos.
 

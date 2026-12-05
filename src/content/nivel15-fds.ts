@@ -13,7 +13,7 @@ export const pictogramasYFdsAFondo: Lesson = {
 En la lección «Pictogramas, frases H y P y fichas de datos de seguridad» viste qué es cada cosa. Aquí aprendes a leerlas como un profesional: qué reglas tiene la etiqueta, qué hay en cada epígrafe de la ficha y qué decides con ella antes de tocar un producto.
 
 ### Dos documentos que dicen lo mismo
-Un producto peligroso llega con una **etiqueta**, que es el resumen, y una **ficha de datos de seguridad** (FDS; *safety data sheet*, SDS), que es el documento completo. Las dos salen de la misma **clasificación** (*classification*): la decisión de qué peligros tiene según el Reglamento (CE) n.º 1272/2008, el Reglamento CLP. Por eso deben coincidir. La nota técnica NTP 1198 del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) pide a la empresa comprobar esa coherencia. Si ves que no coinciden, no decides tú cuál vale: avisas.
+Un producto peligroso llega con una **etiqueta**, que es el resumen, y una **ficha de datos de seguridad** (FDS; *safety data sheet*, SDS), que es el documento completo. Las dos salen de la misma **clasificación** (*classification*): la decisión de qué peligros tiene según el Reglamento (CE) n.º 1272/2008, el Reglamento CLP (de clasificación, etiquetado y envasado, *Classification, Labelling and Packaging*). Por eso deben coincidir. La nota técnica NTP 1198 del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) pide a la empresa comprobar esa coherencia. Si ves que no coinciden, no decides tú cuál vale: avisas.
 
 Según la misma nota, el proveedor entrega la FDS con el primer suministro aunque no se la pidan, en el idioma del país, y la actualiza cuando hay información nueva. La versión nueva llega gratis a quien recibió el producto en los 12 meses anteriores. Y la Guía técnica del INSST sobre agentes químicos dice que las fichas deben estar «a disposición del personal sin ninguna restricción».
 
@@ -103,7 +103,7 @@ Se combinan con el signo +: P303+P361+P353 es una sola instrucción para el cont
 En algunas mezclas peligrosas verás «UFI» y un código: el identificador único de la fórmula (*unique formula identifier*, anexo VIII del CLP). Une la mezcla con la composición que el proveedor ha comunicado a los servicios de urgencias toxicológicas. En el texto español de 2017 la sigla era «IUF». En mezclas de uso industrial puede ir en la sección 1 de la ficha en vez de en la etiqueta.
 
 ### La ficha: reglas del documento
-El anexo II de REACH, redactado por el Reglamento (UE) 2020/878, fija cómo se hace una FDS. Lo que te dice si la tuya es buena y vigente:
+El anexo II de REACH (el reglamento europeo de registro, evaluación, autorización y restricción de sustancias químicas), redactado por el Reglamento (UE) 2020/878, fija cómo se hace una FDS. Lo que te dice si la tuya es buena y vigente:
 
 - La **primera página** lleva la fecha de emisión y, si se revisó, «Revisión: (fecha)» y la versión que sustituye. Los cambios, en la sección 16.
 - **Páginas numeradas** con el total o con aviso de si sigue. Sin la última página, está incompleta.
@@ -140,7 +140,7 @@ Tres matices que ahorran errores:
 - **Sección 8.** Cómo se pasa del dato de la ficha a un guante concreto está en «Los equipos de protección individual a fondo».
 
 ### Los valores límite: de dónde salen y cómo se usan
-En España, los límites de la sección 8 salen del documento «Límites de exposición profesional para agentes químicos en España» del INSST, revisado cada año. La sección 8.1 debe darlos con su base legal. Edición de 2026:
+En España, los límites de la sección 8 salen del documento «Límites de exposición profesional para agentes químicos en España» del INSST, revisado cada año. La sección 8.1 debe darlos con su base legal. Edición de 2026 (VLA-ED es el valor límite ambiental de exposición diaria, para 8 horas; VLA-EC, el de exposición de corta duración, para 15 minutos):
 
 | Agente | VLA-ED | VLA-EC | Notas |
 |---|---|---|---|
@@ -159,7 +159,7 @@ En las notas, «vía dérmica» es que la piel puede aportar mucho de lo absorbi
 ### El recipiente que rellenas tú también lleva etiqueta
 El Real Decreto 485/1997, anexo VII, apartado 4, dice que los recipientes y tuberías visibles con productos peligrosos se etiquetan según el CLP. Solo exceptúa recipientes de uso muy breve o de contenido cambiante, y con medidas alternativas equivalentes. En las tuberías, las etiquetas van a lo largo del tubo y cerca de válvulas y conexiones. La Guía técnica del INSST lo extiende a cualquier envase intermedio o temporal, y el Real Decreto 374/2001 (artículo 9) pide que el contenido y sus peligros sean siempre «claramente reconocibles».
 
-En una planta de principios activos se suma la guía ICH Q7. Su apartado 8.11 pide que el recipiente al que se subdivide un material lleve nombre o código, número de recepción o de control, cantidad y, si procede, fecha de reanálisis; el 5.26, que los equipos indiquen contenido y estado de limpieza. El recipiente que rellenas lleva dos informaciones: calidad y seguridad.
+En una planta de principios activos se suma la guía ICH Q7, del Consejo Internacional de Armonización (ICH, *International Council for Harmonisation*). Su apartado 8.11 pide que el recipiente al que se subdivide un material lleve nombre o código, número de recepción o de control, cantidad y, si procede, fecha de reanálisis; el 5.26, que los equipos indiquen contenido y estado de limpieza. El recipiente que rellenas lleva dos informaciones: calidad y seguridad.
 
 **Ojo con las diluciones.** Al diluir, la clasificación puede cambiar. El anexo VI fija para el hidróxido de sodio corrosión 1A desde el 5 %, 1B entre el 2 y el 5 % e irritación entre el 0,5 y el 2 %: una sosa al 4 % sigue siendo corrosiva, con «Peligro». El ácido acético entre el 10 y el 25 % pasa a irritante de piel y ojos (la inflamabilidad de la dilución se determina aparte). La etiqueta de una dilución la define tu procedimiento, no se improvisa. Y nunca reutilices un envase con la etiqueta de otro producto.
 
@@ -181,13 +181,13 @@ En planta mandan siempre el procedimiento vigente (SOP) y la ficha vigente de tu
   plant: `
 Turno de mañana en la nave B. La hoja del lote FX-330 (producto ficticio) pide ajustar el pH en el reactor R-102 con 12,5 kg de sosa al 4 %, preparada en planta.
 
-Victor saca la ficha de la sosa al 50 % (la de práctica de la app). En la sección 2 lee: corrosión, «Peligro», H314. En la 7: añadir la sosa al agua, nunca al revés, y nada de recipientes de aluminio. En la 8: pantalla facial sobre gafas de montura integral, guantes de puño largo, delantal y botas.
+Raúl saca la ficha de la sosa al 50 % (la de práctica de la app). En la sección 2 lee: corrosión, «Peligro», H314. En la 7: añadir la sosa al agua, nunca al revés, y nada de recipientes de aluminio. En la 8: pantalla facial sobre gafas de montura integral, guantes de puño largo, delantal y botas.
 
 Comprueba que el lavaojos y la ducha de la zona funcionan. Toma 1 kg de sosa al 50 % del contenedor IBC-115 y lo vierte, despacio y agitando, sobre 11,5 kg de agua en una garrafa de polietileno de 25 L. La cuenta da 0,5 kg de hidróxido en 12,5 kg: un 4 %.
 
 Antes de moverla, la garrafa lleva su etiqueta. La de seguridad, del modelo que define el procedimiento: «Hidróxido de sodio 4 %», el pictograma de corrosión, «Peligro» y H314, porque entre el 2 y el 5 % sigue siendo corrosiva. Y la de fabricación: código del material, número de control, peso neto y fecha de preparación.
 
-Su compañera le pregunta si hace falta tanta etiqueta «para una garrafa que se gasta en media hora». Victor le enseña el procedimiento: no hay excepción para ese recipiente. Si se queda en la zona y alguien la confunde con agua, el error se paga en los ojos.
+Su compañera le pregunta si hace falta tanta etiqueta «para una garrafa que se gasta en media hora». Raúl le enseña el procedimiento: no hay excepción para ese recipiente. Si se queda en la zona y alguien la confunde con agua, el error se paga en los ojos.
 `,
   batchRecord: `
 - Material, código y número de control del recipiente de origen, copiados de su etiqueta, no de memoria.

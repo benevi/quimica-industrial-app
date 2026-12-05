@@ -25,9 +25,9 @@ Como has programado aplicaciones web, piensa en un LIMS (*laboratory information
 | **Usuarios y roles** (*users, roles*) | Quién puede registrar, introducir, revisar o aprobar | Cliente, empleado, administrador |
 | **Auditoría** (*audit trail*) | Cada creación, cambio o borrado, con valor anterior y motivo | El historial de cambios que nadie puede editar |
 
-La diferencia con una tienda web es que aquí cada fila es un registro GMP. La guía de la Organización Mundial de la Salud (OMS) para laboratorios de control de calidad (informe técnico 1052, anexo 4, de 2024) pide un sistema que asegure la trazabilidad de las operaciones y pone como ejemplo el LIMS (3.25); pide que se valide, que cada cambio de configuración se autorice y valide antes de aplicarlo y que el audit trail esté activado y se revise (3.30 a 3.34); y admite que la hoja de trabajo del analista (*analytical worksheet*) sea electrónica (6.33).
+La diferencia con una tienda web es que aquí cada fila es un registro GMP (de las normas de correcta fabricación). La guía de la Organización Mundial de la Salud (OMS) para laboratorios de control de calidad (informe técnico 1052, anexo 4, de 2024) pide un sistema que asegure la trazabilidad de las operaciones y pone como ejemplo el LIMS (3.25); pide que se valide, que cada cambio de configuración se autorice y valide antes de aplicarlo y que el audit trail esté activado y se revise (3.30 a 3.34); y admite que la hoja de trabajo del analista (*analytical worksheet*) sea electrónica (6.33).
 
-La separación entre especificaciones y resultados es la clave del diseño. La especificación es un **dato maestro**: se escribe una vez, la aprueba la unidad de calidad (ICH Q7, 11.12) y sirve para todos los lotes. Los resultados son **datos de transacción**: nacen con cada muestra. Lo viste en [Datos maestros e integración a fondo](/leccion/datos-maestros-a-fondo).
+La separación entre especificaciones y resultados es la clave del diseño. La especificación es un **dato maestro**: se escribe una vez, la aprueba la unidad de calidad (ICH Q7, guía del Consejo Internacional de Armonización, 11.12) y sirve para todos los lotes. Los resultados son **datos de transacción**: nacen con cada muestra. Lo viste en [Datos maestros e integración a fondo](/leccion/datos-maestros-a-fondo).
 
 ### El viaje de una muestra dentro del sistema
 Ahora no seguimos la muestra física, sino su fila en la base de datos.
@@ -35,13 +35,13 @@ Ahora no seguimos la muestra física, sino su fila en la base de datos.
 | Paso | Qué pasa en el LIMS | Quién lo dispara | Estado de ejemplo |
 |---|---|---|---|
 | 1. Plan de muestreo | Para el lote, el sistema ya sabe qué muestras tocan y en qué etapa, porque la especificación y el plan están cargados | La creación del lote o de la orden | Prevista |
-| 2. Registro | Se crea la fila con número único y se imprime la etiqueta con código de barras | Tú en planta, el MES o el laboratorio, según la planta | Registrada |
+| 2. Registro | Se crea la fila con número único y se imprime la etiqueta con código de barras | Tú en planta, el MES (sistema de ejecución de fabricación) o el laboratorio, según la planta | Registrada |
 | 3. Toma | Se anota la hora real de toma y quién la tomó | Tú | Tomada |
 | 4. Recepción | El laboratorio escanea la etiqueta: queda hora y persona | Analista | Recibida |
 | 5. Análisis | Cada ensayo recibe sus datos, a mano o desde el instrumento | Analista e instrumentos | En curso |
 | 6. Cálculo y comparación | El sistema calcula, redondea y compara con el límite | El LIMS | Introducido |
 | 7. Revisión | Una segunda persona revisa datos, cálculos y audit trail | Revisor | Revisado |
-| 8. Aprobación | Se aprueba la muestra completa; los resultados se pasan al ERP | Persona autorizada | Aprobada |
+| 8. Aprobación | Se aprueba la muestra completa; los resultados se pasan al ERP (sistema de gestión de la empresa) | Persona autorizada | Aprobada |
 | 9. Certificado | Con los resultados aprobados del lote se genera el certificado de análisis | Unidad de calidad | Emitido |
 
 El **código de barras** (*barcode*) es el número único de la muestra escrito para que lo lea una máquina: al escanearlo, el LIMS busca esa clave primaria y abre su fila. La OMS (6.13) pide una etiqueta con el número de registro único en cada envase. Por eso una etiqueta no se reutiliza ni se pega en otro vial: ese número ya apunta a un material, un lote y una hora.
@@ -63,7 +63,7 @@ Esta es la cuenta de una riqueza por HPLC hecha por duplicado y corregida con el
 
 **Paso 1. Los datos que llegan.** El sistema de datos cromatográficos envía dos resultados de riqueza «tal cual», uno por cada preparación de la muestra: 98,91 % y 99,17 %. El valorador Karl Fischer envía dos determinaciones de agua: 0,45 % y 0,47 %.
 
-**Paso 2. ¿Se pueden promediar?** El método, aprobado por calidad, dice que el resultado es la media de las dos preparaciones si se diferencian como mucho en 0,50 puntos (criterio de ejemplo). Diferencia: 99,17 − 98,91 = 0,26. Cumple, así que el LIMS sigue. La guía de la FDA sobre resultados fuera de especificación (revisión 1, mayo de 2022) lo explica así: el número de réplicas para llegar a un resultado y el límite de variación entre ellas se fijan en el método escrito; si las réplicas no cumplen ese límite, los resultados no se usan.
+**Paso 2. ¿Se pueden promediar?** El método, aprobado por calidad, dice que el resultado es la media de las dos preparaciones si se diferencian como mucho en 0,50 puntos (criterio de ejemplo). Diferencia: 99,17 − 98,91 = 0,26. Cumple, así que el LIMS sigue. La guía de la FDA (la agencia del medicamento de Estados Unidos) sobre resultados fuera de especificación (revisión 1, mayo de 2022) lo explica así: el número de réplicas para llegar a un resultado y el límite de variación entre ellas se fijan en el método escrito; si las réplicas no cumplen ese límite, los resultados no se usan.
 
 **Paso 3. Las medias.** Riqueza: (98,91 + 99,17) / 2 = 99,04 %. Agua: (0,45 + 0,47) / 2 = 0,46 %.
 
@@ -83,7 +83,7 @@ Las normas lo cubren por varios lados:
 - **ICH Q7:** los sistemas informatizados GMP se validan según su complejidad y criticidad (5.40), y el registro de laboratorio incluye todos los cálculos, con unidades y factores (6.60).
 - **Anexo 11, 4.7:** las pruebas de validación tienen en cuenta los límites de los parámetros y de los datos y el tratamiento de errores.
 - **FDA, guía de integridad de datos (preguntas y respuestas, diciembre de 2018), pregunta 3:** cada flujo de trabajo GMP de un sistema se valida para su uso previsto. Su ejemplo es el sistema de fabricación: cualificar la plataforma no demuestra que los cálculos de una receta concreta sean correctos. Con el LIMS igual: validar el programa no valida tu plantilla.
-- **PIC/S PI 041-1 (2021), apartado 8.8:** quien revisa registros del laboratorio comprueba todas las anotaciones y los cálculos críticos, y debe mirar los datos originales para confirmar que se usaron los correctos en el cálculo.
+- **PIC/S PI 041-1 (2021), apartado 8.8** (PIC/S es la cooperación internacional de inspecciones farmacéuticas): quien revisa registros del laboratorio comprueba todas las anotaciones y los cálculos críticos, y debe mirar los datos originales para confirmar que se usaron los correctos en el cálculo.
 
 Validar una fórmula es meterle datos de prueba de resultado conocido, con casos límite (102,05, réplicas que no cumplen, un dato vacío), y comprobar que el sistema responde bien en cada uno.
 
@@ -248,7 +248,7 @@ A las 15:40 un segundo analista revisa datos, cálculos y audit trail y aprueba.
       answer: 0.65,
       tolerance: 0.001,
       unit: "puntos",
-      explain: "Diferencia = 99,40 − 98,75 = 0,65 puntos, mayor que 0,50. Según la guía de la FDA sobre OOS, si las réplicas no cumplen su límite los resultados no se usan: no se promedian y se sigue el procedimiento.",
+      explain: "Diferencia = 99,40 − 98,75 = 0,65 puntos, mayor que 0,50. Según la guía de la FDA sobre OOS (resultados fuera de especificación), si las réplicas no cumplen su límite los resultados no se usan: no se promedian y se sigue el procedimiento.",
     },
     {
       kind: "choice",

@@ -23,7 +23,7 @@ Tu planta fabrica el principio activo (*API, active pharmaceutical ingredient*).
 - La superficie va con el cuadrado del diámetro. Una de 100 µm: 100 × 100 = 10 000. Mil de 10 µm: 1000 × 10 × 10 = 100 000.
 - Mismo peso, **diez veces más superficie**.
 
-ICH Q6A (apartado 3.3.1 b) dice que en algunos principios activos el tamaño puede afectar mucho a la velocidad de disolución, a la biodisponibilidad (cuánto fármaco llega a la sangre) o a la estabilidad.
+ICH Q6A (guía del Consejo Internacional de Armonización, ICH, *International Council for Harmonisation*; apartado 3.3.1 b) dice que en algunos principios activos el tamaño puede afectar mucho a la velocidad de disolución, a la biodisponibilidad (cuánto fármaco llega a la sangre) o a la estabilidad.
 
 **2. La uniformidad de contenido** (*content uniformity*): que cada comprimido lleve la misma dosis. Es una de las razones del árbol de decisión n.º 3 de Q6A para fijar un límite de tamaño. Piensa en pasas en una masa: si son enormes, un trozo lleva tres y otro ninguna; picadas, todos llevan casi lo mismo.
 
@@ -63,7 +63,7 @@ Los catálogos dan el tamaño que consigue cada molino. No van aquí porque no l
 ### Tamices y tamizadoras
 Una **tamizadora vibratoria** (*vibratory sifter*) hace vibrar una malla para que el polvo avance y lo fino pase. Sirve para separar por tamaño y para retener lo que no debe estar en el producto: un grumo duro, un cuerpo extraño.
 
-**La malla.** El texto de tamizado armonizado por las farmacopeas europea, japonesa y estadounidense (que reproduce gratis la EMA en el anexo 12 de ICH Q4B) describe los **tamices** (*sieves*) del laboratorio: malla de hilo tejido con agujeros casi cuadrados, de acero inoxidable o, menos recomendable, de latón. La abertura se da en **micrómetros**; el **número de malla** (*mesh number*) sale en su tabla solo para convertir, y cuanto mayor, más fino: malla 20 = 850 µm, malla 60 = 250 µm, malla 100 = 150 µm.
+**La malla.** El texto de tamizado armonizado por las farmacopeas europea, japonesa y estadounidense (que reproduce gratis la EMA, la Agencia Europea de Medicamentos, en el anexo 12 de ICH Q4B) describe los **tamices** (*sieves*) del laboratorio: malla de hilo tejido con agujeros casi cuadrados, de acero inoxidable o, menos recomendable, de latón. La abertura se da en **micrómetros**; el **número de malla** (*mesh number*) sale en su tabla solo para convertir, y cuanto mayor, más fino: malla 20 = 850 µm, malla 60 = 250 µm, malla 100 = 150 µm.
 
 **La integridad.** El mismo texto pide examinar los tamices **antes de usarlos**, buscando deformaciones y roturas, **sobre todo en la unión de la malla con el marco**. En planta, con más motivo: una malla rota deja pasar grumos y suelta hilo metálico al producto. ICH Q7 llama contaminación a la entrada no deseada de impurezas o de **materia extraña** (*foreign matter*). Por eso se comprueba **antes y después**: si al terminar aparece rota, no sabes cuándo se rompió, y todo lo tamizado desde la última comprobación buena queda en investigación.
 

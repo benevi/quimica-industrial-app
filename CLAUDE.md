@@ -11,8 +11,10 @@ Tiene tres partes:
 1. **Aula**: lecciones cortas con idea clave, ejemplo de planta, qué verías en la hoja de producción,
    vocabulario ES-EN y test. Temario alineado con los ciclos de FP de grado superior (Química Industrial,
    Laboratorio de Análisis y Control de Calidad, Fabricación de Productos Farmacéuticos).
-2. **Simulador de planta**: fabricar un lote ficticio siguiendo la hoja de producción (*batch record*),
-   registrando datos según GMP y ALCOA+, con alarmas, incidentes, desviaciones y auditoría de hojas.
+2. **Simulador de planta**: un solo simulador de lote, de principio a fin (decisión de Victor, 5/12/2026): el reactor
+   R-204 con su sistema de control, desde las comprobaciones previas hasta el producto seco en el filtro-secador FN-210,
+   siguiendo la hoja de producción (*batch record*) y registrando datos según GMP y ALCOA+, con alarmas, averías y
+   revisión de calidad. Aparte, como ejercicio, la auditoría de hojas.
 3. **Certificaciones y SAP**: preparación de certificaciones oficiales (exámenes, simulacros, autoevaluación de
    unidades de competencia, supuestos prácticos) y un simulador de ERP tipo SAP.
 
@@ -33,11 +35,14 @@ Tiene tres partes:
      todo en profundidad. Es la prioridad. La auditoría de noviembre de 2026 midió 27 horas de estudio frente a las
      610 del certificado QUIE0108 y las 2000 de un ciclo de FP: hay que ampliarla, empezando por reactores,
      centrífugas, filtros y secaderos.
-  2. **Edición de operador** (después, cuando la completa esté lista): una versión aparte con solo lo imprescindible
+  2. **Edición de operador** (empezada el 23/11/2026 con el ok de Victor; **retirada el 2/12/2026**: Victor presenta a la
+     empresa la edición completa, publicada en https://aula-quimica-industrial.netlify.app): una versión aparte con solo lo imprescindible
      para trabajar como operador de planta, pensada para presentarla a la empresa de Victor y, si les gusta, que la
-     usen las nuevas incorporaciones. Su punto de partida es la ruta del operador (`src/content/operador.ts`).
-     No se empieza hasta que Victor lo diga. Sigue valiendo la regla de confidencialidad: nada de datos, documentos
-     ni procedimientos reales de la empresa salvo que la empresa los aporte y lo autorice por escrito.
+     usen las nuevas incorporaciones. Vive en `operador/` (ver `docs/edicion-operador.md`): 12 etapas del proceso,
+     las lecciones del temario con ajustes de texto, sin simuladores, SAP, certificaciones ni
+     simulaciones PhET (licencia no comercial), y sin nube. Los vídeos de YouTube solo se enlazan, no se insertan. Sigue valiendo la regla de confidencialidad: nada de datos,
+     documentos ni procedimientos reales de la empresa salvo que la empresa los aporte y lo autorice por escrito.
+     Tampoco sale el nombre de Victor.
 - **Simulador del reactor, lo más realista posible** (petición de Victor, noviembre de 2026): cuando se trabaje en el
   simulador del reactor, el objetivo es practicar lo más cerca posible de la realidad de planta. Eso significa, entre
   otras cosas: un modelo físico creíble (calentar y enfriar con Q = U·A·ΔT y tiempos reales, no minutos; presión que
@@ -55,7 +60,7 @@ Tiene tres partes:
   En planta manda siempre el procedimiento vigente (SOP).
 - **Imágenes y vídeos**: solo material con licencia libre (Wikimedia Commons, UNECE para pictogramas GHS, ISO 7010)
   o vídeos de fuentes fiables, con créditos en `src/content/media.ts`.
-- **Publicar** (Vercel u otro hosting) o cualquier paso irreversible: solo con el ok explícito de Victor.
+- **Publicar** (Netlify u otro hosting) o cualquier paso irreversible: solo con el ok explícito de Victor.
   No inscribir ni pagar nada en su nombre.
 - **Base de datos**: el progreso en la nube vive en un proyecto de Supabase compartido con otra app de Victor
   (proyecto `kultura-test`). Cambios de esquema **solo en tablas `aula_*`**; no toques las demás tablas.
@@ -78,11 +83,21 @@ npm run check:certs    # bancos de preguntas, simulacros y supuestos de certific
 npm run check:repaso   # tarjetas de repaso y fichas FDS
 npm run check:media    # imágenes y vídeos: archivo existe y tiene créditos
 npm run check:cloud    # lógica de sincronización con la nube (src/lib/cloud.ts)
-npm run check:sim      # simulador de planta: lote completo, informe de QA y Nutsche (src/sim)
+npm run check:sim      # auditoría de hojas, reactor anterior (v1), botones «Practicar», lote FX-101 del ERP y misiones de planta
+npm run check:sim-v2   # simulador de planta (reactor R-204 v2): lote completo, errores, averías y misiones (src/sim/reactor/v2)
 npm run check:problemas # banco de problemas: cada generador da cuentas coherentes (src/problemas)
+npm run check:operador # edición de operador: índice, ajustes, textos, licencias y que no cargue simuladores ni SAP
+
+# Edición de operador (carpeta operador/)
+npm run dev:operador   # http://localhost:3001
+npm run build:operador
+npm run export:operador  # web estática en operador/out (ya no se publica)
+npm run export:completa  # web estática de la edición completa en out/ (lo que se publica en Netlify)
+npm run export:pages     # la misma web con el prefijo /quimica-industrial-app, para GitHub Pages (rama gh-pages)
 ```
 
-Antes de dar un cambio por terminado: `npm run lint`, `npx tsc --noEmit`, los `check:*` afectados y `npm run build`.
+Antes de dar un cambio por terminado: `npm run lint`, `npx tsc --noEmit`, los `check:*` afectados y `npm run build`
+(y `npm run build:operador` si tocas lecciones de la edición de operador, componentes compartidos o `operador/`).
 El CI de GitHub (`.github/workflows/ci.yml`) ejecuta todo eso en cada PR y en cada cambio de `main`: un PR en rojo no se fusiona.
 
 Variables de entorno (opcionales, solo para la nube): copia `.env.example` a `.env.local` y rellena
@@ -94,7 +109,7 @@ Sin ellas la app funciona igual y guarda el progreso en el navegador.
 Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido como datos TS, sin backend propio.
 
 - `src/app/`: páginas. Rutas principales: `/` (Hoy), `/operador`, `/temario`, `/nivel/[n]`, `/leccion/[slug]`, `/mapa`,
-  `/glosario`, `/simulador` (+ `/reactor`, `/auditoria`, `/nutsche`), `/sap` (+ `/sap/examen`), `/calculadoras`, `/tarjetas`,
+  `/glosario`, `/simulador` (el lote del R-204; + `/simulador/auditoria`, `/simulador/reactor-v1` solo para partidas antiguas; `/simulador/reactor` y `/simulador/nutsche` solo redirigen a `/simulador`), `/sap` (+ `/sap/examen`), `/calculadoras`, `/tarjetas`,
   `/repaso`, `/problemas`, `/fds` (+ `/fds/[id]`), `/certificaciones` (+ `/certificaciones/[id]`), `/examen/[modulo]`, `/simulacro/[mock]`,
   `/supuesto/[caso]`, `/autoevaluacion/[uc]`, `/progreso`, `/creditos`.
 - `src/content/`: lecciones, en `nivelN.ts` (más `nivel12-separacion.ts` y `nivel20-alcoa.ts`, que son lecciones cortas en archivo
@@ -109,21 +124,37 @@ Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido c
   - `siglas.ts`: significado de las siglas, en el glosario y el buscador. Una sigla nueva en una lección se explica la
     primera vez que sale en esa lección y, si se va a repetir en otras, se añade aquí.
   - `media.ts`: imágenes (`public/media`), señales ISO 7010, vídeos por lección (`lessonMedia`).
-- `src/sim/`: motor del simulador. `engine.ts` (lote FX-101, incidentes en `INCIDENTS` + `raise()`), `nutsche.ts`
-  (filtro-secador FD-401, modo relevo de turno), `audit.ts` (hojas con errores para auditar, `AUDIT_CASES`), `review.ts`.
-  `reactor/model.ts` y `reactor/hoja.ts`: reactor R-204 con modelo físico segundo a segundo (camisa Q = U·A·ΔT, cascada de
-  temperatura, reacción con acumulación, presión con N₂, vacío y vapor, interlocks, alarmas por prioridad, averías) y
-  hoja con revisión de calidad. Parámetros y coherencia con las lecciones en `docs/simulador-reactor.md`.
-- `src/components/sim/`: vista de planta, paneles SCADA de equipos (`Equipment.tsx`), pestañas entre modos (`SimModes.tsx`),
-  pantalla del reactor en `reactor/`.
+- `src/sim/`: `audit.ts` (hojas del FX-101 con errores para auditar, `AUDIT_CASES`), `misiones.ts` (cómo se cumple cada
+  misión de planta) y el motor del simulador de planta en `reactor/v2/`. El «Lote completo» FX-101 (`engine.ts`) y el
+  Nutsche FD-401 (`nutsche.ts`) se retiraron el 5/12/2026 (un solo simulador de principio a fin, `docs/plan/reactor-v2.md`,
+  apartado 13); sus claves viejas (`quimica-app:simulador:v1`, `quimica-app:nutsche:v1`) ya no se leen.
+  `reactor/v2/`: reactor R-204 v2 (diciembre de 2026, rediseño pedido por Victor para que se parezca a la planta real;
+  especificación en `docs/plan/reactor-v2.md`, parámetros y coherencia con las lecciones en `docs/simulador-reactor.md`):
+  tanques de cabeza HT que cargan por gravedad al abrir su válvula (la carga la corta el operador; solo avisa), camisa
+  monofluido con TCU y cascada, reacción con acumulación, lavados con decantación en el reactor o en la bola de fondo
+  S-206, secado azeotrópico con la bola de cabeza S-204, concentración a vacío a D-204, cristalización con siembra,
+  descarga a centrífuga C-215 o filtro FN-210 con aguas madres a T-208 y limpieza; válvulas con carrera, enclavamientos,
+  permisivos, 21 averías, hoja de 21 pasos, tiempos reales (unas 25 h de planta) con aceleración y pausas; el lote
+  siempre empieza por el principio (los puntos de partida de `tramos.ts` solo son para pruebas). Guardado en `quimica-app:reactor-r204:v2`; pruebas en `npm run check:sim-v2`. El reactor anterior
+  (`reactor/model.ts`, `hoja.ts`) queda en `/simulador/reactor-v1` solo para partidas antiguas.
+- `src/components/sim/`: marco de las páginas del simulador sin pestañas de modos (`SimModes.tsx`, `SimShell`), página que
+  redirige en el cliente (`Redirige.tsx`, la web es estática), auditoría (`AuditMode.tsx`) y pantalla del reactor en
+  `reactor/v2/` (la de `reactor/` es la versión anterior).
 - `src/certs/`: certificaciones. `misiones-planta.ts` (misiones de los simuladores, ids estables), `prep.ts` (temario oficial), `bancos/*` y `casos.ts` (**añadir solo al final**: el índice
   es el id del repaso), `data.ts`, `autoevaluacion.ts`, `useCertState.ts` (Leitner compartido con las tarjetas).
 - `src/problemas/`: banco de problemas (`/problemas`). Cada tipo es un generador con semilla que da enunciado, respuesta y
   solución paso a paso; todos los datos van en el enunciado. Ids estables (se guardan en `quimica-app:problemas:v1`).
-- `src/sap/`: simulador ERP (`engine.ts`) y su examen (`exam.ts`).
+- `src/sap/`: simulador ERP (`engine.ts`) y su examen (`exam.ts`). La misión 10 registra el lote FX-101 que llega de
+  planta (`FX_LOTE_PLANTA`, datos fijos del propio ERP): ya no depende de ningún simulador de planta.
 - `src/lib/`: `progress.ts` (progreso en localStorage), `backup.ts` (exportar/importar), `cloud.ts` (Supabase).
 - `src/components/shell/`: barra lateral y navegación. Una sección nueva se añade en `nav.ts` (también la encuentra el buscador).
 - `src/components/ui/index.tsx`: piezas comunes (PageHeader, Card, btn.*, Bar, Status, Disclosure).
+- `operador/`: edición de operador, una segunda app Next.js que usa `src/` (alias `@/`) y lo suyo (alias `@op/`).
+  Índice en `operador/src/edicion.ts`, ajustes de texto de las lecciones en `operador/src/ajustes.ts`. Si cambias un
+  componente compartido, comprueba las dos ediciones; lo que solo es de la completa (simuladores, nube, buscador, vídeos)
+  va en un componente aparte (`Sidebar`/`SidebarFrame`, `Flashcards`/`FlashcardsBase`, `Quiz`/`QuizCore`,
+  `LessonMedia`/`LessonImages`, `certs/pool`/`certs/fdsPool`). Si una lección de la edición deja de cuadrar con un
+  ajuste, `check:operador` lo dice.
 - `supabase/migrations/`: SQL de la tabla `aula_progreso` (con RLS).
 - `scripts/`: los `check-*.mjs`.
 - `docs/fuentes/`: tabla de fuentes de cada lección «a fondo», afirmación por afirmación, con lo que se leyó en la
@@ -135,8 +166,11 @@ Convenciones:
 - Accesibilidad: todo lo que se pulsa se usa también con teclado y muestra el foco; el estado nunca va solo por color
   (texto, forma o icono además); contraste AA en claro y oscuro (comprobado con axe-core en noviembre de 2026).
 - Cabeceras de seguridad en `next.config.ts` (CSP): si se añade un servicio externo, hay que permitirlo allí.
-- Toda página nueva empieza con `PageHeader` y sigue `docs/diseno.md`: papel cálido y tinta azul, un solo color de señal
-  (ámbar) para el siguiente paso, sin etiquetas en mayúsculas ni flechas «→» en los textos. Victor rechazó el verde.
+- Toda página nueva empieza con `PageHeader` y sigue `docs/diseno.md`: plataforma de formación limpia y precisa (segundo
+  rediseño, 29/11/2026, dirección «B · Plataforma» elegida por Victor): fondo gris muy claro, tarjetas blancas con borde
+  fino, esquinas suaves y sombra ligera, un único acento azul cobalto, fotos de planta en portadas y etapas, Geist para
+  todo y Geist Mono solo para códigos y valores. Ámbar solo dentro de los simuladores. Sin etiquetas en mayúsculas ni
+  flechas «→» en los textos. Victor rechazó el verde y el rediseño anterior «mundo de planta» (no volver a él).
 - Códigos de equipo y productos siempre inventados.
 
 ## Documentos de referencia
@@ -152,20 +186,29 @@ Los planes son de noviembre de 2026; parte ya está construida. Compara siempre 
 ## Estado y pendientes (noviembre de 2026)
 
 - Hecho: Aula con 252 lecciones (todos los niveles tienen lecciones «a fondo» con su tabla de fuentes, y cada lección corta tiene ya su versión «a fondo»; `reactivo-limitante` se trata a fondo dentro de `estequiometria-a-fondo`; temas nuevos sin lección corta: materiales y corrosión, hidrogenación, turno y factor humano), ruta del operador,
-  simulador (lote FX-101 con válvulas manuales, incidentes, paneles de filtro/centrífuga/secadero, Nutsche con relevo de
-  turno, auditoría de hojas y reactor R-204 con modelo físico, 13 averías, turno real, pistas y guía), certificaciones y
+  simulador de planta (un solo lote del reactor R-204 de principio a fin, que se está ampliando hasta el producto seco
+  en el FN-210) y auditoría de hojas, certificaciones y
   simulador ERP, tarjetas y FDS, imágenes y vídeos con licencia, rediseño de la interfaz, progreso en la nube con Supabase,
   accesibilidad AA y páginas ligeras. Auditoría de noviembre de 2026: fases 1 a 8 hechas (la 7, de contenido, se puede
   seguir ampliando).
-- Plan del simulador (`docs/plan/simulador-lotes-gmp.md`): hechas a 22/11/2026 las fases B (modo guiado en
-  `src/sim/guiado.ts` e incidencias elegibles o al azar), D (botones «Practicar» en las lecciones, `src/content/practica.ts`),
-  E (el lote FX-101 pasa al ERP y se registra allí, misión 10) y la etapa de limpieza. El lote completo tiene las 13 incidencias
-  del apartado 3.2 (`EVENTS` en `engine.ts`; las 4 de siempre en `CLASICAS`): báscula, etiqueta, oxígeno, puesta a tierra,
-  agitador, frío, sonda, IPC, filtro, junta, vibración, vacío y LOD (las de documentación se practican en la auditoría).
-  Hecha también la 3.7: misiones de planta en las certificaciones QUIE0108 y GMP (lista en `src/certs/misiones-planta.ts`,
-  comprobación en `src/sim/misiones.ts`; se marcan solas al terminar cada simulador). Decidir con
-  Victor si el verde de las válvulas abiertas se queda como código de planta.
+- Simulador de planta (5/12/2026): el «Lote completo» FX-101, el Nutsche FD-401 y las pestañas de modos se retiraron; el
+  simulador es el lote del R-204 de principio a fin. Botones «Practicar» de las lecciones (`src/content/practica.ts`): todos
+  llevan a `/simulador` y dicen en qué paso del lote se practica y, si toca, qué avería elegir al empezar. Misiones de
+  planta de QUIE0108 y GMP (lista en `src/certs/misiones-planta.ts`, comprobación en `src/sim/misiones.ts`): las del
+  FX-101 y la del Nutsche conservan su id y se cumplen con el lote del R-204 (`misionesLoteR204`); `pl-nutsche-relevo`
+  quedó retirada. La preparación de certificaciones cuenta como práctica en planta un lote sin hallazgos críticos ni
+  mayores (misiones `pl-r204-conforme` o `pl-lote-liberable`).
+- Edición de operador: hecha la primera versión (12 etapas, 54 lecciones básicas y 5 de ampliación, glosario, tarjetas,
+  fichas de seguridad y calculadoras). Ya no se publica (ver `docs/edicion-operador.md`); su dirección antigua redirige
+  a la edición completa.
+- Edición completa también en GitHub Pages (https://benevi.github.io/quimica-industrial-app/, 5/12/2026, ok de Victor,
+  mientras Netlify no tenga créditos): `npm run export:pages` y subir `out/` a la rama `gh-pages`. Las imágenes de
+  `public/` usan `pub()` de `src/lib/ruta.ts` para llevar el prefijo. Sin cabeceras CSP (Pages no las admite).
+- Edición completa publicada en Netlify como web estática (proyecto `aula-quimica-industrial`, `npm run export:completa`,
+  2/12/2026, ok de Victor), sin nube hasta que haya un proyecto de Supabase propio (el actual se comparte con otra app).
+  Antes de presentarla: «Victor» ya no sale en los ejemplos (el operador es Raúl); PhET se mantiene por decisión de Victor
+  aunque su licencia es no comercial. Revisión técnica de diciembre de 2026 en `docs/revision/`. Victor descartó la lección «Un lote de principio a fin».
 - Pendiente además: biotecnología (módulos FP 1390/1393) queda fuera del
   temario; vigilar cuándo se publiquen como definitivos los borradores 2025 del Anexo 11, Capítulo 4 y Anexo 22 de EU GMP
   (a 21/11/2026 siguen siendo borradores) y actualizar entonces `part-11-y-anexo-11`, `normas-integridad-a-fondo`,
-  `sistemas-en-operacion` y `sistemas-en-operacion-a-fondo`; publicación en Vercel en curso (requiere pasos de Victor).
+  `sistemas-en-operacion` y `sistemas-en-operacion-a-fondo`.

@@ -103,7 +103,7 @@ Su ajuste es el **tiempo derivativo** (*derivative time*, Td). Aporte = ganancia
 Su problema es el ruido. Una señal que tiembla un 0,5 % de un segundo al siguiente «cambia» a 0,5 × 60 = 30 % por minuto, y la derivativa respondería con 2 × 1 × 30 = 60 % de golpe. Por eso se usa poco en caudal y presión, que son señales nerviosas, y sí en temperatura, que es lenta y limpia.
 
 ### El PID junto
-El controlador **PID** suma las tres acciones:
+El controlador **PID** (proporcional, integral y derivativo) suma las tres acciones:
 
 > Salida = ganancia × [ error + (suma del error en el tiempo) / Ti + Td × (velocidad de cambio del error) ] + sesgo
 
@@ -133,7 +133,7 @@ Un lazo de caudal o de presión es **rápido**: responde en segundos. La tempera
 | Perezoso (poca ganancia o integral lenta) | Tarda mucho en llegar y en corregir una perturbación |
 | Bien sintonizado | Llega sin tardar, se pasa poco o nada y se queda quieto |
 
-La sintonía la hace instrumentación y control, no el operador. En una planta farmacéutica, además, es un cambio en un sistema informatizado validado. ICH Q7 pide un sistema formal de control de cambios, y que los cambios en sistemas informatizados se autoricen, documenten y prueben. El Anexo 11 de las normas europeas pide lo mismo para la configuración. Tu parte es ver el síntoma, avisar y dejarlo registrado.
+La sintonía la hace instrumentación y control, no el operador. En una planta farmacéutica, además, es un cambio en un sistema informatizado validado. ICH Q7 (la guía de buenas prácticas para principios activos del Consejo Internacional de Armonización, *International Council for Harmonisation*) pide un sistema formal de control de cambios, y que los cambios en sistemas informatizados se autoricen, documenten y prueben. El Anexo 11 de las normas europeas pide lo mismo para la configuración. Tu parte es ver el síntoma, avisar y dejarlo registrado.
 
 ### Manual y automático
 | Modo | Qué fijas tú | Qué hace el controlador |
