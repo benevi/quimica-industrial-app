@@ -25,8 +25,8 @@ const CAJA_MOVIL: Record<Region, { a: [number, number, number, number]; b: [numb
   reactor: { a: [184, 330, 286, 410], b: [0, 330, 200, 410] },
   cabeza: { a: [470, 0, 286, 420], b: [694, 30, 226, 440] },
   servicios: { a: [470, 476, 450, 230], b: null },
-  decantacion: { a: [176, 740, 294, 420], b: [0, 850, 200, 190] },
-  descarga: { a: [470, 750, 214, 400], b: [680, 750, 240, 400] },
+  decantacion: { a: [176, 740, 294, 420], b: [0, 856, 200, 224] },
+  descarga: { a: [470, 750, 214, 400], b: [680, 956, 240, 194] },
 };
 
 const CAJA: Record<Region, [number, number, number, number]> = {
