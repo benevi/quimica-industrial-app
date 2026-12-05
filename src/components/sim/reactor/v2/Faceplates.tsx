@@ -673,6 +673,46 @@ function FaceRecipiente({ id }: { id: RecipienteId }) {
         </p>
       )}
       {id === "S-204" && (
+        <dl>
+          <Fila k="Agua purgada en el lote">{`${fmt(s.registros.kgAguaPurgada ?? 0, 1)} kg`}</Fila>
+          <Fila k="Agua llegó al rebose">{s.registros.reboseS204 ? "sí (volvió al reactor)" : "no"}</Fila>
+        </dl>
+      )}
+      {id === "S-204" && (
+        <p className="flex flex-wrap gap-1 text-sm">
+          <Ir sel={{ k: "valvula", id: "XV-204SP" }}>XV-204SP (entrada)</Ir>
+          <Ir sel={{ k: "valvula", id: "XV-204S" }}>XV-204S (purga)</Ir>
+          <Ir sel={{ k: "mirilla", id: "SG-204S" }}>Mirar la bola</Ir>
+        </p>
+      )}
+      {id === "D-204" && (
+        <>
+          <dl>
+            <Fila k="Destilado recogido en el lote">{`${fmt(s.registros.volDestilado ?? 0, 0)} L`}</Fila>
+            <Fila k="Arrastre de producto por espuma">{`${fmt(s.registros.arrastreEspuma, 1)} kg AX-22`}</Fila>
+          </dl>
+          <p className="text-sm text-muted">Por encima del 85 % no deja abrir XV-204D (P-4); al 95 % el condensado pasa solo a reflujo (I-07).</p>
+          <p className="flex flex-wrap gap-1 text-sm">
+            <Ir sel={{ k: "valvula", id: "XV-204D" }}>XV-204D (entrada)</Ir>
+            <Ir sel={{ k: "valvula", id: "XV-204R" }}>XV-204R (vaciado)</Ir>
+            <Ir sel={{ k: "motor", id: "P-209" }}>P-209</Ir>
+          </p>
+        </>
+      )}
+      {id === "R-204" && (
+        <dl>
+          <Fila k="Ebullición">{s.r.hirviendo ? "hierve" : "no hierve"}</Fila>
+          <Fila k="Espuma">{s.r.espuma ? "sí, sobre la superficie" : "no"}</Fila>
+          <Fila k="Cristales">
+            {s.r.cristal.nucleacion === "no"
+              ? "sin cristales"
+              : `${s.r.cristal.nucleacion === "siembra" ? "nacidos de la siembra" : "nucleación espontánea"}${s.r.cristal.sembrado !== null ? `, sembrado a las ${fmtHora(s.r.cristal.sembrado)}` : ""}`}
+          </Fila>
+          {s.r.cristal.nucleacion !== "no" && <Fila k="Finos (índice 0 a 1)">{fmt(s.r.cristal.finos, 2)}</Fila>}
+          {s.r.cristal.costra > 0.05 && <Fila k="Costra en la pared">{`${fmt(s.r.cristal.costra, 1)} kg`}</Fila>}
+        </dl>
+      )}
+      {id === "S-204" && (
         <Seccion titulo="Purga del agua (XV-204S)">
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="Modo de la purga de S-204">
             {(["MAN", "AUTO"] as const).map((m) => (

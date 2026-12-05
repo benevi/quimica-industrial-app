@@ -13,6 +13,18 @@ import { BarraTiempo } from "./BarraTiempo";
 import { Dibujo, DibujoMovil, REGIONES_AREA } from "./Sinoptico";
 import { Faceplate, tituloSel } from "./Faceplates";
 import { Alarmas, Laboratorio, LineasActivas, Registro, ResumenAreas, Tiempos } from "./Paneles";
+import { Tendencias } from "./Tendencias";
+import { GuiaPanel, HojaPanel, Revision } from "./Hoja";
+import { Inicio } from "./Inicio";
+import { type Hoja, newHoja } from "./hojaV2";
+import type { NuevoLote, State } from "@/sim/reactor/v2/tipos";
+
+/** Partida v2 guardada en este navegador (provisional hasta que el motor publique su guardado). */
+const KEY = "quimica-app:reactor-r204-v2";
+const KEY_GUIA = "quimica-app:reactor-r204-v2-guia";
+/** Partida del simulador anterior (v1), solo para avisar de que sigue guardada. */
+const KEY_V1 = "quimica-app:reactor-r204";
+type Guardado = { version: 2; s: State; hoja: Hoja; empezado: boolean };
 
 /*
  * Pantalla del reactor R-204 v2 (docs/plan/reactor-v2.md, 8). Fases 1 y 2 de la pantalla: sinóptico general y por
@@ -140,7 +152,7 @@ function HojaInferior({ titulo, que, onCerrar, children }: { titulo: string; que
   );
 }
 
-type PestanaAbajo = "tiempos" | "lab" | "lineas" | "registro";
+type PestanaAbajo = "hoja" | "tiempos" | "tendencias" | "lab" | "lineas" | "registro" | "revision";
 
 export function ReactorV2() {
   const motor = useMotor(() => newState());
@@ -148,7 +160,81 @@ export function ReactorV2() {
   const movil = useEsMovil();
   const [area, setArea] = useState<AreaId>("general");
   const [sel, setSel] = useState<Sel | null>(null);
-  const [abajo, setAbajo] = useState<PestanaAbajo>("tiempos");
+  const [abajo, setAbajo] = useState<PestanaAbajo>("hoja");
+  const [empezado, setEmpezado] = useState(false);
+  const [hoja, setHojaState] = useState<Hoja>(newHoja());
+  const [verGuia, setVerGuia] = useState(true);
+  const [hayV1, setHayV1] = useState(false);
+  const cargado = useRef(false);
+
+  // Recupera la partida v2 y la preferencia de la guía; mira si hay una partida v1
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const d = JSON.parse(raw) as Guardado;
+        if (d?.version === 2 && d.s?.version === 2) {
+          cargar(d.s);
+          setHojaState(d.hoja ?? newHoja());
+          setEmpezado(!!d.empezado);
+        }
+      }
+      if (localStorage.getItem(KEY_GUIA) === "0") setVerGuia(false);
+      setHayV1(!!localStorage.getItem(KEY_V1));
+    } catch {
+      /* sin almacenamiento: se empieza de cero */
+    }
+    cargado.current = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const guardar = useCallback(
+    (h: Hoja = hoja, e: boolean = empezado) => {
+      if (!cargado.current) return;
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ version: 2, s, hoja: h, empezado: e } satisfies Guardado));
+      } catch {
+        /* almacenamiento lleno o bloqueado */
+      }
+    },
+    [hoja, empezado, s],
+  );
+
+  // Guarda cada 5 s de pantalla mientras corre el tiempo y al cambiar de hoja
+  useEffect(() => {
+    const id = setInterval(() => guardar(), 5000);
+    return () => clearInterval(id);
+  }, [guardar]);
+
+  const setHoja = (fn: (h: Hoja) => void) => {
+    const h = structuredClone(hoja);
+    fn(h);
+    setHojaState(h);
+    guardar(h);
+  };
+
+  const empezar = (o: NuevoLote) => {
+    const nuevo = newState(o);
+    cargar(nuevo);
+    const h = newHoja();
+    setHojaState(h);
+    setEmpezado(true);
+    setSel(null);
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ version: 2, s: nuevo, hoja: h, empezado: true } satisfies Guardado));
+    } catch {
+      /* sin almacenamiento */
+    }
+  };
+
+  const ocultarGuia = (v: boolean) => {
+    setVerGuia(v);
+    try {
+      localStorage.setItem(KEY_GUIA, v ? "1" : "0");
+    } catch {
+      /* no se guarda */
+    }
+  };
   const [anuncio, setAnuncio] = useState("");
   const [fixture, setFixture] = useState("nuevo");
   const origen = useRef<string>("");
@@ -230,6 +316,7 @@ export function ReactorV2() {
                 setSel(null);
                 const f = FIXTURES.find((x) => x.id === v);
                 cargar(f ? f.crear() : newState({ modo: v === "aprendizaje" ? "aprendizaje" : "realista" }));
+                setEmpezado(true);
               }}
               className="rounded-[var(--radius)] border border-line-strong bg-surface px-2 py-1 text-ink"
             >
@@ -244,6 +331,17 @@ export function ReactorV2() {
           </div>
         )}
 
+        {!empezado ? (
+          <Inicio onEmpezar={empezar} hayV1={hayV1} tramosListos={["A"]} />
+        ) : (
+        <>
+        {verGuia ? (
+          <GuiaPanel hoja={hoja} onOcultar={() => ocultarGuia(false)} />
+        ) : (
+          <button type="button" onClick={() => ocultarGuia(true)} className="rounded-[8px] px-2 py-1 text-sm font-medium text-accent hover:bg-accent-soft">
+            Mostrar «Qué hacer ahora»
+          </button>
+        )}
         <BarraTiempo
           s={s}
           vel={motor.vel}
@@ -286,16 +384,22 @@ export function ReactorV2() {
             idBase="abajo"
             etiqueta="Más información del lote"
             items={[
+              { id: "hoja", titulo: "Hoja" },
               { id: "tiempos", titulo: "Tiempos de la hoja" },
+              { id: "tendencias", titulo: "Tendencias" },
               { id: "lab", titulo: "Laboratorio" },
               { id: "lineas", titulo: "Qué se mueve ahora" },
               { id: "registro", titulo: "Registro de acciones" },
+              { id: "revision", titulo: "Revisión de Calidad" },
             ]}
             actual={abajo}
             onChange={setAbajo}
           />
           <div id="abajo-panel" role="tabpanel" aria-labelledby={`abajo-tab-${abajo}`} className="pt-3">
+            {abajo === "hoja" && <HojaPanel hoja={hoja} setHoja={setHoja} />}
             {abajo === "tiempos" && <Tiempos />}
+            {abajo === "tendencias" && <Tendencias />}
+            {abajo === "revision" && <Revision hoja={hoja} />}
             {abajo === "lab" && <Laboratorio />}
             {abajo === "lineas" && <LineasActivas />}
             {abajo === "registro" && <Registro />}
@@ -311,6 +415,21 @@ export function ReactorV2() {
             <li>Lecturas fuera de límite: borde rojo y el texto «fuera de límite» o «sin señal».</li>
           </ul>
         </Disclosure>
+        <button
+          type="button"
+          onClick={() => {
+            if (window.confirm("¿Empezar otro lote? El actual se pierde.")) {
+              setEmpezado(false);
+              setSel(null);
+              guardar(hoja, false);
+            }
+          }}
+          className="rounded-[8px] px-2 py-1 text-sm font-medium text-accent hover:bg-accent-soft"
+        >
+          Empezar otro lote
+        </button>
+        </>
+        )}
       </div>
 
       {movil && sel && titulo && (

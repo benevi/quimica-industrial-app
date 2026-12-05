@@ -193,6 +193,23 @@ function RegionReactor({ parte }: { parte?: Parte }) {
       <T x={210} y={490} size={12} mono bold>
         R-204
       </T>
+      {(() => {
+        const ySup = 472 + 206 * (1 - Math.min(1, nivelPct(s, "R-204") / 100));
+        const marca = s.r.espuma ? "espuma" : s.r.hirviendo ? "hierve" : null;
+        if (!marca || nivelPct(s, "R-204") < 2) return null;
+        return (
+          <g pointerEvents="none">
+            {s.r.espuma ? (
+              <path d={`M204 ${ySup} q9 -9 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0`} fill="none" stroke="var(--equipo)" strokeWidth={2} />
+            ) : (
+              [222, 250, 300, 330].map((x) => <circle key={x} cx={x} cy={ySup + 8} r={2.5} fill="none" stroke="var(--equipo)" strokeWidth={1.2} />)
+            )}
+            <T x={210} y={Math.max(504, ySup - 6)} size={10.5} bold>
+              {marca}
+            </T>
+          </g>
+        );
+      })()}
       <MirillaSim id="SG-204" x={340} y={512} lado="l" />
 
       {/* Agitador */}
