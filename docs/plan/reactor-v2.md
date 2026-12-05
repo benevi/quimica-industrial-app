@@ -1443,3 +1443,24 @@ Riesgos:
 3.14, 4.3, 5 (pasos 3, 10, 12, 19 y 20), 6.1, 6.2, 6.3, 7 (htValvula) y 10.4; la 4 en 1.2, 2.1 (C-215), 2.3 (XV-210C,
 XV-210F), 3.9, 3.12 (P-6), 5 (paso 19), 6.1 (destino) y 6.3. La centrífuga se llama C-215 (código inventado). En el
 código: `src/sim/reactor/v2/tipos.ts` y `planta.ts`.
+
+## 13. Decisiones de Victor (5/12/2026, tarde) — un solo simulador de principio a fin
+
+Victor, al ver la app: «lo que quiero no es que lo distingas si no que el simulador sea completo desde principio a fin,
+no por secciones». Respuestas a las preguntas de ese día:
+
+1. **Un único simulador de lote.** El R-204 v2 deja de terminar en la descarga de la suspensión: el lote sigue hasta el
+   producto seco envasado. Sustituye al «Lote completo» FX-101 (`src/sim/engine.ts`) y al Nutsche FD-401
+   (`src/sim/nutsche.ts`), que dejan de ser modos del simulador. `/simulador` es el R-204; la auditoría de hojas sigue
+   como ejercicio aparte (no es un simulador de lote).
+2. **Filtro-secador.** El equipo de aislamiento y secado es el filtro-secador agitado FN-210 (tipo Nutsche, con camisa,
+   agitador de palas que sube y baja, placa filtrante, vacío y N₂): filtrar la suspensión, lavar la torta con tolueno
+   frío de HT-214, escurrir y soplar con N₂, secar a vacío con la camisa caliente y el agitador, IPC de pérdida por
+   secado (LOD), enfriar la torta (≤ 30 °C, como el Nutsche actual) y descargar el producto seco por la válvula lateral
+   a bidones o big-bag con báscula, etiquetas y muestra para control de calidad. La centrífuga C-215 se mantiene como
+   alternativa que dice la hoja (decisión 12.4): centrifuga y lava en cargas sucesivas de la cesta, y la torta húmeda
+   se pasa al FN-210 solo para secarla.
+3. **Sin tramos.** El lote siempre empieza por el principio y llega al final; se guarda y se sigue otro día. Los puntos
+   de partida (`tramos.ts`) solo quedan para las pruebas y los arranques internos, no en la pantalla.
+4. Todo lo que la planta hace sola lo hace sola (caudales, filtración que avanza con la torta, secado que avanza con la
+   temperatura y el vacío, LOD que baja con el tiempo) y con tiempos reales de planta, con la aceleración de siempre.
