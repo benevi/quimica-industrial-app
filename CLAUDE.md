@@ -91,6 +91,7 @@ npm run dev:operador   # http://localhost:3001
 npm run build:operador
 npm run export:operador  # web estática en operador/out (ya no se publica)
 npm run export:completa  # web estática de la edición completa en out/ (lo que se publica en Netlify)
+npm run export:pages     # la misma web con el prefijo /quimica-industrial-app, para GitHub Pages (rama gh-pages)
 ```
 
 Antes de dar un cambio por terminado: `npm run lint`, `npx tsc --noEmit`, los `check:*` afectados y `npm run build`
@@ -196,6 +197,9 @@ Los planes son de noviembre de 2026; parte ya está construida. Compara siempre 
 - Edición de operador: hecha la primera versión (12 etapas, 54 lecciones básicas y 5 de ampliación, glosario, tarjetas,
   fichas de seguridad y calculadoras). Ya no se publica (ver `docs/edicion-operador.md`); su dirección antigua redirige
   a la edición completa.
+- Edición completa también en GitHub Pages (https://benevi.github.io/quimica-industrial-app/, 5/12/2026, ok de Victor,
+  mientras Netlify no tenga créditos): `npm run export:pages` y subir `out/` a la rama `gh-pages`. Las imágenes de
+  `public/` usan `pub()` de `src/lib/ruta.ts` para llevar el prefijo. Sin cabeceras CSP (Pages no las admite).
 - Edición completa publicada en Netlify como web estática (proyecto `aula-quimica-industrial`, `npm run export:completa`,
   2/12/2026, ok de Victor), sin nube hasta que haya un proyecto de Supabase propio (el actual se comparte con otra app).
   Antes de presentarla: «Victor» ya no sale en los ejemplos (el operador es Raúl); PhET se mantiene por decisión de Victor
