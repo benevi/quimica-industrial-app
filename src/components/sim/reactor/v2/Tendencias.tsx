@@ -47,6 +47,15 @@ const GRAFICOS: Grafico[] = [
     ],
   },
   { id: "cond", titulo: "Conductividad en el fondo", unidad: "mS/cm", series: [{ k: "cond", nombre: "AI-204C", color: "var(--accent)", dec: 1 }] },
+  // Secado en el filtro-secador FN-210 (apartado 14): el producto sube hacia la camisa al irse el disolvente
+  {
+    id: "secadoFN", titulo: "Secado en el FN-210: producto y camisa", unidad: "°C",
+    series: [
+      { k: "tfn", nombre: "TI-210 producto", color: "var(--accent)", dec: 1 },
+      { k: "tjfn", nombre: "TI-210J camisa", color: "var(--muted)", trazo: "2 3", dec: 1 },
+    ],
+  },
+  { id: "vacioFN", titulo: "Secado en el FN-210: presión", unidad: "mbar abs", series: [{ k: "pfn", nombre: "PI-210 abs", color: "var(--accent)", dec: 0 }] },
 ];
 
 const VENTANAS = [
@@ -80,7 +89,7 @@ function Chart({ g, datos, t0, t1, cursor }: { g: Grafico; datos: Hist[]; t0: nu
         <span className="font-medium text-ink">{g.titulo}</span>
         <span className="text-muted">{g.unidad}</span>
       </figcaption>
-      <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label={`${g.titulo}: ${g.series.map((s) => `${s.nombre} ${datos.length ? fmt(datos[datos.length - 1][s.k] as number, s.dec) : "sin datos"}`).join("; ")} ${g.unidad} ahora`}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label={`${g.titulo}: ${g.series.map((s) => `${s.nombre} ${datos.length && Number.isFinite(datos[datos.length - 1][s.k]) ? fmt(datos[datos.length - 1][s.k] as number, s.dec) : "sin datos"}`).join("; ")} ${g.unidad} ahora`}>
         {ticks.map((v, i) => (
           <g key={i}>
             <line x1={M.l} x2={W - M.r} y1={y(v)} y2={y(v)} stroke="var(--line)" />
@@ -102,7 +111,7 @@ function Chart({ g, datos, t0, t1, cursor }: { g: Grafico; datos: Hist[]; t0: nu
             stroke={s.color}
             strokeWidth={2}
             strokeDasharray={s.trazo}
-            points={datos.map((d) => `${x(d.t).toFixed(1)},${y(d[s.k] as number).toFixed(1)}`).join(" ")}
+            points={datos.filter((d) => Number.isFinite(d[s.k])).map((d) => `${x(d.t).toFixed(1)},${y(d[s.k] as number).toFixed(1)}`).join(" ")}
           />
         ))}
         {cursor && <line x1={x(cursor.t)} x2={x(cursor.t)} y1={M.t} y2={H - M.b} stroke="var(--ink)" strokeWidth={1} />}
@@ -114,7 +123,7 @@ function Chart({ g, datos, t0, t1, cursor }: { g: Grafico; datos: Hist[]; t0: nu
               <line x1="0" y1="3" x2="22" y2="3" stroke={s.color} strokeWidth="2" strokeDasharray={s.trazo} />
             </svg>
             {s.nombre}
-            {cursor && <span className="font-mono tabular-nums">{fmt(cursor[s.k] as number, s.dec)}</span>}
+            {cursor && <span className="font-mono tabular-nums">{Number.isFinite(cursor[s.k]) ? fmt(cursor[s.k] as number, s.dec) : "sin datos"}</span>}
           </li>
         ))}
       </ul>

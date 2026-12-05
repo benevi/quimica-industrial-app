@@ -1,42 +1,52 @@
+import Link from "next/link";
 import { Disclosure } from "@/components/ui";
-import { Simulator } from "@/components/sim/Simulator";
 import { SimShell } from "@/components/sim/SimModes";
+import { ReactorV2 } from "@/components/sim/reactor/v2/ReactorV2";
 
 export const metadata = { title: "Simulador de planta · Aula de Química" };
 
+// El simulador de planta es uno solo: el lote del R-204 de principio a fin, hasta el producto seco
+// (docs/plan/reactor-v2.md, apartado 13). La auditoría de hojas es un ejercicio aparte en /simulador/auditoria.
 export default function SimuladorPage() {
   return (
     <SimShell
       wide
-      mode="Lote completo"
-      title="Fabrica un lote completo"
-      en="Full batch · plant simulator"
+      title="Fabrica un lote de principio a fin"
+      en="Batch production · plant simulator"
       lead={
         <>
-          Produce el <span className="font-mono">FX-101</span> pasando por reactor, filtro, cristalizador, centrífuga y secadero, y anota cada dato en la hoja de producción (batch record) como en planta. Al final, QA revisa tu registro.
+          Etapa ficticia del intermedio <span className="font-mono">AX-22</span> en el reactor vitrificado <span className="font-mono">R-204</span> de <span className="font-mono">6000 L</span>: comprobaciones previas, inertización, cargas desde los tanques de cabeza, reacción, lavados, destilación, cristalización y, en el filtro-secador <span className="font-mono">FN-210</span>, filtración, lavado de la torta, secado y descarga del producto seco. Con su hoja de producción (batch record), que calidad revisa al final.
+        </>
+      }
+      aside={
+        <>
+          Para entrenar el ojo de calidad sin fabricar:{" "}
+          <Link className="text-accent underline underline-offset-2" href="/simulador/auditoria">
+            auditoría de hojas de lote
+          </Link>
+          .
         </>
       }
     >
-      <Simulator />
-      <Disclosure summary={<span className="font-medium">Cómo funciona el simulador</span>}>
+      <ReactorV2 />
+      <Disclosure summary={<span className="font-medium">Cómo funciona este simulador</span>}>
         <div className="max-w-[68ch] space-y-3 text-sm leading-relaxed text-muted">
-          <p>
-            Producto didáctico <span className="font-mono">FX-101</span>: acetilación de 4-aminofenol con anhídrido acético en agua, inspirada en la síntesis de libro del
-            paracetamol y muy simplificada. QA revisa tu registro con criterios ALCOA+ y el laboratorio analiza el producto.
-          </p>
           <ul className="list-disc space-y-1 pl-5">
-            <li>Arriba ves la planta: el equipo en uso está marcado en ámbar y la tarjeta ámbar «Qué hacer ahora» te dice el siguiente paso, por qué y, con su botón, te lleva al mando o a la casilla. Pulsa un equipo para ver su panel.</li>
-            <li>Debajo están los mandos del equipo y tu hoja de producción. La casilla que toca rellenar también está en ámbar.</li>
-            <li>Anota cada dato en el momento (botón «Registrar»): el sistema guarda la hora. Si corriges, el valor anterior queda tachado y hay que dar motivo.</li>
-            <li>Las válvulas manuales (<span className="font-mono">XV-…</span>) se abren y se cierran a mano: abierta, símbolo hueco; cerrada, símbolo relleno en rojo. Sin abrirlas no pasa nada por la línea, y al terminar cada operación hay que cerrarlas.</li>
-            <li>Los errores tienen consecuencias reales: desbordamientos, sobrepresiones que rompen el disco de ruptura, roturas de vidrio, fugas, producto perdido a aguas madres… Cuando salta un incidente verás qué pasó, por qué, sus consecuencias y qué se hace en planta. Puedes rehacer la fase desde el principio (o volver a la fase donde está la causa).</li>
-            <li>Cada etapa se firma. Las pesadas las verifica una segunda persona.</li>
-            <li>En el reactor el tiempo corre: ponlo en marcha, controla la adición y la temperatura, y pide el IPC. El reloj se para solo cuando salta una alarma, llega un resultado o toca anotar una hora, para que te dé tiempo a pensar.</li>
-            <li>En los lotes de práctica puedes ocultar las pistas y trabajar solo con la hoja, como en planta.</li>
-            <li>Si algo se sale de lo normal: actúa con seguridad, avisa al supervisor y abre una desviación.</li>
-            <li>El lote se guarda en este navegador; puedes dejarlo a medias y seguir otro día.</li>
+            <li>Mandas como en un sistema de control: pulsas un equipo, una válvula o un lazo en el sinóptico y se abre su panel. Nada se hace solo: cargar, decantar o destilar es abrir y cerrar válvulas, arrancar bombas y poner consignas.</li>
+            <li>Las cargas desde los tanques de cabeza van por gravedad y las cortas tú: el sistema solo avisa al acercarte a la cantidad objetivo. Pasarse es un hallazgo en la revisión.</li>
+            <li>Las válvulas manuales y las mirillas están en campo: ir a ellas tarda 1 min de planta en el modo realista. La mirilla enseña lo que viste la última vez que fuiste.</li>
+            <li>El lote siempre empieza por el principio y llega hasta el producto seco, con tiempos reales de planta. Con la barra de tiempo (×10, ×60, ×300 y «Hasta el próximo evento») se acelera, y el tiempo se para solo cuando pasa algo. El lote se guarda en este navegador: puedes dejarlo a medias y seguir otro día.</li>
+            <li>«Qué hacer ahora» te lleva paso a paso por la hoja. Anota cada dato cuando lo lees y firma el paso: al final, calidad revisa la hoja y lo que guardó el sistema.</li>
+            <li>Con averías nadie te dice qué pasa: tienes que verlo en las lecturas, las alarmas y las tendencias, avisar y actuar. Si te atascas, pide una pista.</li>
           </ul>
-          <p className="text-xs">Proceso ficticio con modelos simplificados para aprender causa y efecto. No es un procedimiento real ni sustituye a los de tu empresa.</p>
+          <p>
+            ¿Tenías una partida del simulador anterior del reactor? Sigue en{" "}
+            <Link className="underline" href="/simulador/reactor-v1">
+              la versión anterior
+            </Link>
+            .
+          </p>
+          <p className="text-xs">Modelo didáctico. Proceso, producto, equipos y límites son ficticios; en planta manda el procedimiento vigente (SOP) y la hoja de cada lote.</p>
         </div>
       </Disclosure>
     </SimShell>

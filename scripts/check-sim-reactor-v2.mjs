@@ -1,4 +1,4 @@
-// Reactor R-204 v2: pruebas del motor (docs/plan/reactor-v2.md, 10.4), fases 1 a 5. Uso: npm run check:sim-v2 [-v]
+// Reactor R-204 v2: pruebas del motor (docs/plan/reactor-v2.md, 10.4 y 14.8), fases 1 a 6. Uso: npm run check:sim-v2 [-v]
 // Un operador automático lleva el lote usando SOLO `mandar` y `step`, como haría la pantalla. Comprueba la coherencia
 // física con las lecciones del nivel 12 y con docs/simulador-reactor.md, los avisos de carga, los interlocks, la
 // decantación en el reactor y en la bola S-206, los errores típicos y el rendimiento de `step`.
@@ -391,8 +391,11 @@ function tramoD(s, opts = {}) {
   out.crist = { rampaMin: (tRampa - t0) / 60, finos: s.r.cristal.finos, tNuc, maxDT: s.registros.maxDTcrist, costra: s.r.cristal.costra,
     sobresat: s.registros.finos30, maxRampa: s.registros.maxRampa, cristal: R.m.ax22s, disuelto: R.m.ax22, T: M.tmReal(s) };
   if (opts.hastaPaso === "cristalizacion") return out;
-  // 19. Descarga con agitación al destino de la hoja; aclarado con 300 kg de tolueno frío de HT-214; aguas madres a T-208
+  // 19. Preparación del destino (14.2): FN-210 inerte con dos ciclos de vacío y N₂; C-215 en marcha a 800 rpm
   const dest = opts.destino ?? s.destinoHoja;
+  prepararDestino(s, o, dest);
+  // 20. Descarga con agitación al destino de la hoja; aclarado con 300 kg de tolueno frío de HT-214. A C-215 se carga
+  // vigilando el líquido de la cesta (P-207 se para a 250 L y vuelve a 100 L); al FN-210 entra todo y se filtra después
   const xvDest = dest === "C-215" ? "XV-210C" : "XV-210F";
   o.xv(xvDest, true);
   o.xv("XV-210", true);
@@ -403,19 +406,28 @@ function tramoD(s, opts = {}) {
   if (opts.sinAgitarDescarga) o.motor("M-204", false);
   const t1 = s.t;
   let i06 = false, maxCesta = 0;
-  const vig = () => { if (s.trips.includes("I-06")) i06 = true; maxCesta = Math.max(maxCesta, s.receptores["C-215"].liquido); };
+  const vig = () => {
+    if (s.trips.includes("I-06")) i06 = true;
+    const liq = s.receptores["C-215"].liquido;
+    maxCesta = Math.max(maxCesta, liq);
+    if (dest !== "C-215") return;
+    if (liq > 250 && s.inputs.motores["P-207"]) M.mandar(s, { tipo: "motor", id: "P-207", marcha: false });
+    else if (liq < 100 && !s.inputs.motores["P-207"] && M.volumen(s, "R-204") > 0.5 && !alFinal) M.mandar(s, { tipo: "motor", id: "P-207", marcha: true });
+  };
+  let alFinal = false;
   o.hasta(() => M.volumen(s, "R-204") < 400, 3 * 3600, vig);
   o.manda({ tipo: "preseleccion", id: "WQ-214", kg: 300, preaviso: 20 });
   o.manda({ tipo: "valvula", id: "HV-214", valor: 100 });
   let sinCaudal = 0;
-  const parado = () => (sinCaudal = s.caudales["FONDO-P207"] < 1 ? sinCaudal + 1 : 0) >= 60;
+  const parado = () => (sinCaudal = s.inputs.motores["P-207"] && s.caudales["FONDO-P207"] < 1 ? sinCaudal + 1 : 0) >= 60;
   o.hasta(() => M.volumen(s, "R-204") < 30 || parado(), 3 * 3600, vig);
   o.xv("XV-214", true);
   o.hasta(() => s.totales["WQ-214"] >= 297 || M.volumen(s, "HT-214") < 0.5, 3600, vig);
   o.xv("XV-214", false);
   o.hv("HV-214", 0);
   sinCaudal = 0;
-  o.hasta(() => !s.inputs.motores["P-207"] || parado(), 3600, vig);
+  o.hasta(() => (dest === "C-215" ? M.volumen(s, "R-204") < 0.5 && s.receptores["C-215"].liquido < 100 : !s.inputs.motores["P-207"]) || parado(), 3600, vig);
+  alFinal = true;
   o.motor("P-207", false);
   out.descMin = (s.t - t1) / 60;
   o.xv("XV-204F", false); o.xv("XV-210", false); o.xv(xvDest, false);
@@ -425,8 +437,119 @@ function tramoD(s, opts = {}) {
   o.xv("XV-204R", false);
   o.espera(1200, vig);
   const rc = s.receptores[dest];
-  out.desc = { i06, maxCesta, fondo: s.registros.productoEnFondo, torta: rc.mTorta, l208: M.volumen(s, "T-208"), ax22T208: s.recipientes["T-208"].m.ax22,
+  out.desc = { liqFN: s.receptores["FN-210"].liquido, i06, maxCesta, fondo: s.registros.productoEnFondo, torta: rc.mTorta, l208: M.volumen(s, "T-208"), ax22T208: s.recipientes["T-208"].m.ax22,
     aclarado: s.totales["WQ-214"], tAclarado: s.registros.tAclarado, mDesc: s.mDescargado, destinoUsado: s.registros.destinoUsado, rend: rc.mTorta / 600 };
+  return out;
+}
+
+/** FN-210 inerte (dos ciclos de vacío con P-211 y N₂) y, si el destino es C-215, la cesta a 800 rpm (14.2). */
+function prepararDestino(s, o, dest) {
+  for (let c = 0; c < 2; c++) {
+    o.xv("XV-210P", true);
+    o.hasta(() => s.valvulas["XV-210P"].pos >= 95, 30);
+    o.motor("P-211", true);
+    o.hasta(() => s.fn.p * 1000 <= 190, 3600);
+    o.motor("P-211", false);
+    o.xv("XV-210P", false);
+    o.hasta(() => s.valvulas["XV-210P"].pos <= 5, 30);
+    o.xv("XV-210N", true);
+    o.hasta(() => s.fn.p * 1000 >= 960, 600);
+    o.xv("XV-210N", false);
+    o.hasta(() => s.valvulas["XV-210N"].pos <= 5, 30);
+  }
+  if (dest === "C-215") {
+    o.manda({ tipo: "centrifuga", sp: 800 });
+    o.motor("M-215", true);
+    o.hasta(() => s.receptores["C-215"].listo, 600);
+  }
+}
+
+/**
+ * Tramo E del FN-210 (14.2–14.4) desde el punto de partida E (suspensión y aclarado ya en el filtro): filtrar, lavar,
+ * soplar, secar, LOD, enfriar y envasar. Las opciones hacen los errores típicos de la prueba 24.
+ */
+function aislamiento(s, opts = {}) {
+  const o = operador(s, opts);
+  const PATM = M.P2.pAtm;
+  const abre = (id) => { o.xv(id, true); o.hasta(() => s.valvulas[id].pos >= 95, 30); };
+  const cierra = (id) => { o.xv(id, false); o.hasta(() => s.valvulas[id].pos <= 5, 30); };
+  const atm = () => {
+    if (s.fn.p < PATM - 0.02) { abre("XV-210N"); o.hasta(() => s.fn.p >= PATM - 0.04, 600); cierra("XV-210N"); }
+    if (s.fn.p > PATM + 0.02) { abre("XV-210V"); o.hasta(() => s.fn.p <= PATM + 0.02, 1800); cierra("XV-210V"); }
+  };
+  const ht214 = () => M.kgTotal(s.recipientes["HT-214"].m);
+  const filtrarHastaTorta = () => { abre("XV-210S"); abre("XV-210N"); o.hasta(() => s.receptores["FN-210"].liquido <= 10, 4 * 3600); cierra("XV-210N"); cierra("XV-210S"); };
+  // Relleno de HT-214 (300 kg) y filtración con N₂
+  o.hv("HV-210", 100); abre("XV-210B"); o.motor("P-210", true);
+  o.hasta(() => ht214() >= 297, 1800);
+  o.motor("P-210", false); cierra("XV-210B"); o.hv("HV-210", 0);
+  const t0 = s.t;
+  if (opts.soplarAntes) { abre("XV-210S"); abre("XV-210N"); o.hasta(() => s.fn.grietas, 3 * 3600); cierra("XV-210N"); cierra("XV-210S"); }
+  else filtrarHastaTorta();
+  const out = { filtrMin: (s.t - t0) / 60, filtrado: M.volumen(s, "T-208") };
+  o.hasta(() => s.recipientes["HT-214"].T <= 8, 3600);
+  if (!opts.sinLavar) {
+    for (let k = 0; k < 2; k++) {
+      atm();
+      const w0 = ht214();
+      o.hv("HV-214", 100); abre("XV-214F");
+      o.hasta(() => w0 - ht214() >= 149 || M.volumen(s, "HT-214") < 0.5, 1800);
+      cierra("XV-214F"); o.hv("HV-214", 0);
+      o.espera(60);
+      filtrarHastaTorta();
+    }
+  }
+  out.lavados = s.registros.lavadosTorta.length;
+  abre("XV-210S"); abre("XV-210N");
+  o.hasta(() => o.cron("soplado").cumplido !== null || s.t - t0 > 6 * 3600, 2 * 3600);
+  cierra("XV-210N"); cierra("XV-210S");
+  out.lodSoplado = s.receptores["FN-210"].mTorta > 0 ? (s.fn.retenido.tol + s.fn.retenido.agua) / (s.receptores["FN-210"].mTorta + M.kgTotal(s.fn.retenido)) * 100 : 0;
+  // Secado: a vacío (o, con `sinVacio`, solo con la camisa a presión atmosférica)
+  atm();
+  if (!opts.sinVacio) { abre("XV-210P"); o.motor("P-211", true); }
+  o.manda({ tipo: "camisaFN", sp: opts.camisa ?? 50 });
+  const t1 = s.t;
+  o.espera(90 * 60);
+  o.motor("M-210", true);
+  o.manda({ tipo: "palasFN", altura: 10 });
+  out.pSecado = s.fn.p * 1000;
+  // Con la camisa por encima de 55 °C se sigue hasta que el producto pasa de 55 °C (lo que pasaría sin vigilar TI-210)
+  const tFin = (opts.camisa ?? 50) > 55 ? 57 : 44;
+  o.hasta(() => s.recipientes["FN-210"].T >= tFin, 12 * 3600);
+  o.espera(opts.sinVacio ? 0 : 1);
+  out.secadoH = (s.t - t1) / 3600;
+  // LOD: romper con N₂, muestra con las palas arriba
+  if (!opts.sinVacio) { o.motor("P-211", false); cierra("XV-210P"); }
+  o.manda({ tipo: "palasFN", altura: 100 });
+  atm();
+  o.hasta(() => s.fn.altura >= 99, 300);
+  o.manda({ tipo: "campo", accion: "muestraSecado", que: "lod" });
+  o.campo();
+  o.hasta(() => s.muestrasSecado.some((x) => x.que === "lod" && x.ready <= s.t), 3600);
+  out.lod = s.muestrasSecado.find((x) => x.que === "lod").lod;
+  // Enfriar a ≤ 30 °C (salvo `sinEnfriar`) y envasar en bidones de 50 kg
+  if (!opts.sinEnfriar) {
+    o.manda({ tipo: "camisaFN", sp: 15 });
+    o.manda({ tipo: "palasFN", altura: 10 });
+    const t2 = s.t;
+    o.hasta(() => o.L("TI-210") <= 29.5 && o.L("TI-210B") <= 29.5, 8 * 3600);
+    out.enfriadoH = (s.t - t2) / 3600;
+  }
+  atm();
+  o.manda({ tipo: "campo", accion: "verificarBascula" });
+  o.campo();
+  for (let n = 0; n < 40 && s.registros.finEnvasado === null; n++) {
+    o.manda({ tipo: "envase", accion: "poner", envase: "bidon" });
+    atm();
+    abre("XV-210D");
+    o.manda({ tipo: "palasFN", altura: 0 });
+    let quieto = 0, antes = 0;
+    o.hasta(() => { const w = s.envasado.enBascula?.kg ?? 0; quieto = w - antes < 1e-6 ? quieto + 1 : 0; antes = w; return o.L("WI-210E") >= 49.7 || quieto >= 60; }, 3600);
+    cierra("XV-210D");
+    o.manda({ tipo: "envase", accion: "cerrar" });
+    if (n === 0) { o.manda({ tipo: "campo", accion: "muestraSecado", que: "qc" }); o.campo(); }
+  }
+  out.envases = s.envasado.cerrados.length;
   return out;
 }
 
@@ -764,25 +887,26 @@ contarPasos(s);
   for (const x of [n, a, f, k, o]) contarPasos(x);
 }
 
-// 13. Descarga a C-215 o FN-210, aclarado y aguas madres a T-208 (3.9, decisión 12.4)
+// 13. Descarga a FN-210 (por defecto, 14.1) o a C-215, aclarado y aguas madres a T-208 (3.9, decisión 12.4)
 {
   const d = Dd.desc;
   expect(Dd.descMin >= 20 && Dd.descMin <= 35, `13: la descarga dura 20–35 min (${Dd.descMin.toFixed(0)})`);
   expect(d.i06, "13: I-06 para el agitador al bajar de 500 L");
   expect(d.fondo < 5, `13: queda menos de 5 kg de producto en el fondo (${d.fondo.toFixed(2)})`);
-  expect(d.destinoUsado === "C-215" && d.maxCesta <= 300, `13: a C-215, la cesta no pasa de 300 L (${d.maxCesta.toFixed(0)} L)`);
+  expect(d.destinoUsado === "FN-210" && d.torta > 500 && d.liqFN > 1500, `13: al FN-210 entra toda la suspensión y espera a filtrarse (${d.torta.toFixed(0)} kg de cristal, ${d.liqFN.toFixed(0)} L encima)`);
   expect(d.aclarado >= 295 && d.aclarado <= 305 && d.tAclarado <= 10, `13: aclarado de 295–305 kg a ≤ 10 °C (${d.aclarado.toFixed(0)} kg, ${d.tAclarado} °C)`);
-  expect(d.l208 > 1800 && d.ax22T208 > 30 && d.ax22T208 < 45, `13: T-208 recibe las aguas madres y el aclarado (${d.l208.toFixed(0)} L, ${d.ax22T208.toFixed(1)} kg de AX-22)`);
+  expect(s.registros.o2FN !== null && s.registros.o2FN < 2 && s.registros.ciclosFN.length >= 2, `13: el FN-210 se inertiza antes de recibir (${s.registros.ciclosFN.length} ciclos, O₂ ${s.registros.o2FN?.toFixed(2)} %)`);
   // Balance de materia de todo el lote (1.3): lo que entra frente a lo que hay en todos los recipientes y lo emitido
   const entra = 2610 + 600 + 800 + 600 + 3 + 300 + 260;
-  const hay = ["R-204", "S-204", "S-206", "D-204", "T-207", "T-208", "T-209", "C-215", "FN-210"].reduce((a, id) => a + M.kgTotal(s.recipientes[id].m), 0);
+  const hay = ["R-204", "S-204", "S-206", "D-204", "T-207", "T-208", "T-209", "C-215", "FN-210", "D-210"].reduce((a, id) => a + M.kgTotal(s.recipientes[id].m), 0) + M.kgTotal(s.envasado.m);
   const fuera = s.registros.emisionVapor + s.registros.co2Total * 0.044;
   const err = Math.abs(hay + fuera - entra) / entra;
   expect(err < 0.02, `13: el balance de materia del lote cuadra (±2 %: entra ${entra} kg, hay ${hay.toFixed(0)} + ${fuera.toFixed(0)} kg fuera, ${(err * 100).toFixed(2)} %)`);
-  // Al filtro FN-210 (otro lote): también llegan las aguas madres a T-208
+  // A la centrífuga C-215 (otro lote): la cesta escurre a T-208 mientras se carga, sin pasar de 300 L
   const fx = clonar(trasC);
-  const Df = tramoD(fx, { destino: "FN-210" });
-  expect(Df.desc.destinoUsado === "FN-210" && fx.receptores["FN-210"].mTorta > 500 && Df.desc.l208 > 1500, `13: por FN-210 la torta queda en el filtro (${fx.receptores["FN-210"].mTorta.toFixed(0)} kg) y el filtrado va a T-208 (${Df.desc.l208.toFixed(0)} L)`);
+  const Df = tramoD(fx, { destino: "C-215" });
+  expect(Df.desc.destinoUsado === "C-215" && Df.desc.maxCesta <= 300 && fx.receptores["C-215"].mTorta > 500, `13: a C-215, la cesta no pasa de 300 L (${Df.desc.maxCesta.toFixed(0)} L) y retiene la torta (${fx.receptores["C-215"].mTorta.toFixed(0)} kg)`);
+  expect(Df.desc.l208 > 1800 && Df.desc.ax22T208 > 30 && Df.desc.ax22T208 < 45, `13: T-208 recibe las aguas madres y el aclarado (${Df.desc.l208.toFixed(0)} L, ${Df.desc.ax22T208.toFixed(1)} kg de AX-22)`);
   // Sin agitar desde el principio: producto en el fondo
   const sa = clonar(trasC);
   const Ds = tramoD(sa, { sinAgitarDescarga: true });
@@ -790,13 +914,13 @@ contarPasos(s);
   contarPasos(fx); contarPasos(sa);
 }
 
-// 14. Limpieza y duración del lote completo
+// 14. Limpieza y duración de la parte del reactor (sin filtrar ni secar: el lote completo está en la prueba 16)
 {
   expect(Ee.relleno >= 255 && Ee.relleno <= 265 && Ee.kgLimp >= 255 && Ee.kgLimp <= 265, `14: relleno de HT-211 y limpieza con 255–265 kg (${Ee.relleno.toFixed(0)}, ${Ee.kgLimp.toFixed(0)})`);
   expect(s.inputs.etiqueta === "Sucio" && M.volumen(s, "R-204") < 1, "14: el reactor queda vacío y con la etiqueta «Sucio»");
   const h = s.t / 3600;
   // (el documento estimaba 20–21 h; el secado y la limpieza sin agitación, por debajo de 500 L, tardan más)
-  expect(h >= 19 && h <= 27, `14: el lote completo dura 19–27 h de planta (${h.toFixed(1)} h)`);
+  expect(h >= 19 && h <= 27, `14: el lote hasta la limpieza del reactor, sin el aislamiento, dura 19–27 h de planta (${h.toFixed(1)} h)`);
 }
 
 // 17 (parte). Lecturas, flujos, mandos rechazados con texto y estados de ejemplo
@@ -944,14 +1068,46 @@ contarPasos(s);
   }
 }
 
-// 16. Lote completo con el operador automático (solo mandar y step), hoja anotada y firmada: conforme y misión
+// 16. Lote completo con el operador automático (solo mandar y step), hoja anotada y firmada: conforme y misión. Por
+// los dos caminos de la hoja (14.1): FN-210 directo (por defecto) y C-215 por cargas con el secado en el FN-210
+const tLotes = performance.now();
 const lote = OP.loteBienHecho();
+const loteC = OP.loteBienHecho({ destinoHoja: "C-215" });
+const segLotes = (performance.now() - tLotes) / 1000;
+for (const [nombre, L] of [["FN-210", lote], ["C-215", loteC]]) {
+  const x = L.s;
+  const r = x.registros;
+  const rv = H.revisar(x, L.h);
+  expect(rv.hallazgos.length === 0, `16: por ${nombre}, el lote bien hecho no tiene hallazgos (${rv.hallazgos.map((y) => y.texto).join(" | ")})`);
+  const horas = x.t / 3600;
+  expect(horas >= 35 && horas <= 45, `16: por ${nombre}, el lote completo dura 35–45 h de planta (${horas.toFixed(1)} h)`);
+  expect(r.finEnvasado !== null && x.registros.destinoUsado === nombre, `16: por ${nombre}, el lote termina con el producto envasado`);
+  // Balance de materia de toda la planta (1.3): lo que había al empezar más el agua de la red es lo que hay al terminar
+  // en todos los recipientes, los envases y lo que salió como gas (vapor por el venteo y CO₂)
+  const ini = M.newState({ destinoHoja: nombre });
+  const total = (st) => Object.values(st.recipientes).reduce((a, rr) => a + M.kgTotal(rr.m), 0);
+  const antes = total(ini) + x.totales["WQ-212A"];
+  const despues = total(x) + M.kgTotal(x.envasado.m) + r.emisionVapor + r.co2Total * 0.044;
+  const err = Math.abs(despues - antes) / antes;
+  expect(err < 0.002, `16: por ${nombre}, el balance de materia de toda la planta cuadra (±0,2 %: ${antes.toFixed(0)} kg al empezar, ${despues.toFixed(0)} kg al terminar, ${(err * 100).toFixed(3)} %)`);
+  // Producto: lo envasado, lo que queda en el FN-210 (talón) y lo perdido en las aguas madres cuadran con el AX-22 formado
+  const env = x.envasado.cerrados.reduce((a, e) => a + e.neto, 0);
+  const cristal = x.envasado.m.ax22s + x.envasado.m.semilla;
+  expect(env > 540 && env < 580 && Math.abs(env - M.kgTotal(x.envasado.m)) < 0.5, `16: por ${nombre}, 540–580 kg envasados y la suma de las etiquetas cuadra con lo descargado (${env.toFixed(1)} kg)`);
+  expect(cristal / M.kgTotal(x.envasado.m) > 0.99, `16: por ${nombre}, lo envasado es producto seco (${((1 - cristal / M.kgTotal(x.envasado.m)) * 100).toFixed(2)} % de otra cosa)`);
+  const lod = x.muestrasSecado.find((m) => m.que === "lod");
+  expect(lod && lod.lod <= 0.5 && r.tDescargaFN !== null && r.tDescargaFN <= 30 && r.tmaxProducto <= 55, `16: por ${nombre}, LOD ≤ 0,5 % (${lod?.lod}), descarga a ≤ 30 °C (${r.tDescargaFN?.toFixed(1)}) y producto ≤ 55 °C (${r.tmaxProducto.toFixed(1)})`);
+  const condensado = x.recipientes["D-210"].m.tol;
+  expect(condensado > 30 && condensado < 150 && r.emisionVapor < 10, `16: por ${nombre}, el tolueno de la torta acaba en D-210 (${condensado.toFixed(0)} kg) y no por el venteo`);
+  expect(MI.misionesReactorV2(x, L.h).includes("pl-r204-conforme"), `16: por ${nombre}, el lote completo cumple la misión pl-r204-conforme`);
+  log(nombre, "horas", horas.toFixed(1), "envasado", env.toFixed(1), "LOD", lod?.lod, "D-210", condensado.toFixed(0), "kg", "filtración", ((r.finFiltracion ?? 0) - (r.iniFiltracion ?? 0)) / 60, "min", "secado", ((r.iniEnfriado ?? 0) - (r.iniSecadoFN ?? 0)) / 3600, "h");
+}
 {
-  const r = H.revisar(lote.s, lote.h);
-  const graves = r.hallazgos.filter((x) => x.grav !== "menor");
-  expect(graves.length === 0, `16: el lote bien hecho no tiene hallazgos críticos ni mayores (${graves.map((x) => x.texto).join(" | ")})`);
-  expect(r.hallazgos.length === 0, `16: ni menores (${r.hallazgos.map((x) => x.texto).join(" | ")})`);
-  expect(MI.misionesReactorV2(lote.s, lote.h).includes("pl-r204-conforme"), "16: el lote completo cumple la misión pl-r204-conforme");
+  // Un lote al que le falta el envasado no cuenta como terminado para las misiones
+  const p = TR.puntoDePartida("E");
+  expect(MI.misionesReactorV2(p.s, p.h).length === 0, "16: sin envasar, el lote no cumple misiones");
+}
+{
   const b = TR.puntoDePartida("B");
   expect(b.s.tramo === "B" && b.h.firmas.ipc !== undefined && b.h.firmas.enfriamiento === undefined, "16: el tramo B empieza tras el IPC 1, con la hoja del tramo A firmada");
   const bOp = clonar(b.s);
@@ -978,7 +1134,7 @@ const lote = OP.loteBienHecho();
     for (const f of FX.FIXTURES) expect(g.mirar(f.crear()).length > 0, `17: «${p.id}» lee sus lecturas en el estado «${f.id}»`);
     expect(g.mirar(lote.s).length > 0, `17: «${p.id}» lee sus lecturas al acabar el lote`);
   }
-  expect(PL.PASOS_V2.length === 21 && H.PASOS.length === 21, "17: 21 pasos en la hoja");
+  expect(PL.PASOS_V2.length === 29 && H.PASOS.length === 29, "17: 29 pasos en la hoja");
   for (const a of PL.ALARMAS) expect(AY.AYUDA_ALARMA_V2[a.id], `17: la alarma ${a.id} tiene su ayuda`);
   for (const t of Object.keys(PL.INTERLOCKS)) expect(AY.AYUDA_INTERLOCK_V2[t], `17: el interlock ${t} dice qué hacer`);
   for (const f of M.FAULTS_V2) expect(GU.GUIA_V2[f.id]?.pistas.length === 2, `17: la avería ${f.id} tiene su guía con dos pistas`);
@@ -1005,7 +1161,7 @@ const lote = OP.loteBienHecho();
   { const x = clonar(trasC); tramoD(x, { tSiembra: 58 }); casos.push(["siembra a 58 °C", x, /semilla se disolvió|Siembra a/]); }
   { const x = clonar(trasC); tramoD(x, { rampa: 49 }); casos.push(["rampa de 60 min", x, /Rampa de|Tramos de enfriamiento/]); }
   { const x = clonar(trasC); tramoD(x, { sinAgitarDescarga: true }); casos.push(["descarga sin agitar", x, /fondo del reactor/]); }
-  { const x = clonar(trasC); tramoD(x, { destino: "FN-210" }); casos.push(["destino equivocado", x, /hoja del lote dice/]); }
+  { const x = clonar(trasC); tramoD(x, { destino: "C-215" }); casos.push(["destino equivocado", x, /hoja del lote dice/]); }
   for (const [n, x, re] of casos) { expect(hall(x, re), `18: «${n}»: la revisión lo señala (${H.revisar(x, H.newHoja()).hallazgos.filter((h) => h.grav !== "menor").map((h) => h.texto).join(" | ")})`); contarPasos(x); }
   // Bola sin vaciar (menor) y secado corto (mayor)
   { const x = clonar(trasA); tramoB(x, { sinVaciarBola: true }); const h = H.newHoja(); h.firmas.decantacion2 = x.t; expect(H.revisar(x, h).hallazgos.some((y) => /S-206 quedó/.test(y.texto)), "18: «bola sin vaciar»: la revisión lo señala"); }
@@ -1024,7 +1180,7 @@ const bueno = (x) => {
   const i = x.inputs;
   for (const f of x.faults) {
     if (f.estado === "activa") {
-      if (f.aviso === null) M.avisar(x, "avería " + f.id);
+      if (f.aviso === null && (f.id !== "vacioSecado" || x.alarms.some((a) => a.id === "PVH-210" && a.active)) && (f.id !== "bascula" || x.registros.verificacionBascula)) M.avisar(x, "avería " + f.id);
       if (f.id === "agua") M.mandar(x, { tipo: "frio", valor: "glicol" });
       if (f.id === "sensor") M.mandar(x, { tipo: "sonda", valor: "B" });
       if (f.id === "valvulaB" && x.valvulas["HV-205"].pos > 5 && x.campo.length === 0) M.mandar(x, { tipo: "valvula", id: "HV-205", valor: 0 });
@@ -1036,27 +1192,56 @@ const bueno = (x) => {
       if (f.id === "receptor" && i.valvulas["XV-204D"] === 100) { M.mandar(x, { tipo: "valvula", id: "XV-204RF", valor: 100 }); M.mandar(x, { tipo: "valvula", id: "XV-204D", valor: 0 }); }
       if (f.id === "bombaCamisa" && !i.motores["P-204JB"]) M.mandar(x, { tipo: "motor", id: "P-204JB", marcha: true });
       if (f.id === "vacioBomba" && i.lazos["TIC-204"].sp > 70) M.mandar(x, { tipo: "lazo", id: "TIC-204", cambios: { sp: 70 } });
+      // Aislamiento y secado (14.6)
+      if (f.id === "vacioSecado" && x.alarms.some((a) => a.id === "PVH-210" && a.active) || (f.id === "vacioSecado" && f.respuesta === null && f.aviso !== null)) {
+        if (i.valvulas["XV-210P"] === 100) { M.mandar(x, { tipo: "valvula", id: "XV-210P", valor: 0 }); M.mandar(x, { tipo: "motor", id: "P-211", marcha: false }); }
+        else if (x.valvulas["XV-210P"].pos <= 5 && x.fn.p < 0.99 && i.valvulas["XV-210N"] === 0) M.mandar(x, { tipo: "valvula", id: "XV-210N", valor: 100 });
+      }
+      // Roto el vacío, cerrar el N₂ al llegar a presión atmosférica (si no, el FN-210 sube hasta la presión de la red)
+      if (f.id === "vacioSecado" && x.fn.p >= 0.99 && i.valvulas["XV-210N"] === 100 && x.valvulas["XV-210P"].pos <= 5) M.mandar(x, { tipo: "valvula", id: "XV-210N", valor: 0 });
+      if (f.id === "agitadorSecador" && x.fn.alturaSp < 100) M.mandar(x, { tipo: "palasFN", altura: 100 });
     }
     if (f.estado === "resuelta" && f.fin !== null && x.t - f.fin < 3) {
       if (f.id === "corte") { for (const mo of ["P-204J", "M-204"]) M.mandar(x, { tipo: "motor", id: mo, marcha: true }); M.mandar(x, { tipo: "lazo", id: "TIC-204J", cambios: { modo: "CAS" } }); M.mandar(x, { tipo: "lazo", id: "TIC-204", cambios: { on: true } }); }
       if (f.id === "condensador") M.mandar(x, { tipo: "lazo", id: "TIC-204", cambios: { sp: 120 } });
       if (f.id === "agitador") { M.mandar(x, { tipo: "rearme", id: "M-204" }); M.mandar(x, { tipo: "motor", id: "M-204", marcha: true }); }
       if (f.id === "htN2" && x.inputs.valvulas["XV-211"] === 0 && x.totales["WQ-211"] < 2600) M.mandar(x, { tipo: "valvula", id: "XV-211", valor: 100 });
+      if (f.id === "vacioSecado" && x.registros.iniEnfriado === null && x.valvulas["XV-210N"].pos <= 5) { M.mandar(x, { tipo: "valvula", id: "XV-210P", valor: 100 }); M.mandar(x, { tipo: "motor", id: "P-211", marcha: true }); }
+      if (f.id === "agitadorSecador") M.mandar(x, { tipo: "rearme", id: "M-210" });
+    }
+    // M-210 rearmado tras la avería: arrancarlo con las palas arriba y volver a bajarlas
+    if (f.id === "agitadorSecador" && f.estado === "resuelta" && !x.motores["M-210"].disparado && !x.trips.includes("I-14") && !i.motores["M-210"] && x.registros.iniEnfriado === null) {
+      M.mandar(x, { tipo: "motor", id: "M-210", marcha: true });
+      M.mandar(x, { tipo: "palasFN", altura: 10 });
     }
   }
   const ag = M.averia(x, "agitador");
   if (ag && ag.estado === "resuelta" && x.registros.finAdicion === null && !i.motores["P-205"] && x.r.rpm > 85 && M.tmReal(x) > 68 && M.tmReal(x) < 73) { M.mandar(x, { tipo: "valvula", id: "XV-205", valor: 100 }); M.mandar(x, { tipo: "motor", id: "P-205", marcha: true }); }
 };
 {
-  const hastaDe = (id) => { const k = TR.AVERIAS_POR_TRAMO.findIndex((g) => g.includes(id)); return ["B", "B", "C", "C", undefined][k]; };
+  const hastaDe = (id) => { const k = TR.AVERIAS_POR_TRAMO.findIndex((g) => g.includes(id)); return ["B", "B", "C", "C", undefined, undefined][k]; };
   for (const f of M.FAULTS_V2) {
     if (f.id === "aire") continue; // prueba 22
-    const L = OP.loteBienHecho({ averias: [f.id], cada: bueno, hasta: hastaDe(f.id), incidencias: `Avería: ${f.title}. Se avisó y se actuó según la guía.` });
+    const vistas = new Set();
+    let lecturaBascula = null;
+    const cada = (x) => {
+      bueno(x);
+      for (const a of x.alarms) if (a.active) vistas.add(a.id);
+      if (lecturaBascula === null && x.registros.verificacionBascula) lecturaBascula = x.registros.verificacionBascula.leido;
+    };
+    const L = OP.loteBienHecho({ averias: [f.id], cada, hasta: hastaDe(f.id), destinoHoja: f.id === "telaRota" ? "C-215" : undefined, incidencias: `Avería: ${f.title}. Se avisó y se actuó según la guía.` });
     const st = M.averia(L.s, f.id);
     expect(st.desde !== null, `20: la avería «${f.id}» aparece en su fase (${f.when})`);
     expect(st.respuesta !== null && st.aviso !== null, `20: la respuesta a «${f.id}» y el aviso quedan registrados`);
     const crit = H.revisar(L.s, L.h).hallazgos.filter((x) => x.grav === "crítica");
     expect(crit.length === 0, `20: «${f.id}» bien llevada no deja hallazgos críticos (${crit.map((x) => x.texto).join(" | ")})`);
+    // Lo que se ve en la planta con cada avería del aislamiento (14.6)
+    const r = L.s.registros;
+    if (f.id === "telaRota") expect(vistas.has("SAH-215") && r.finosT208 > 0 && r.finosT208 < 20 && r.finEnvasado !== null, `20: con la tela rota sale cristal a T-208 (SAH-215; ${r.finosT208.toFixed(1)} kg) y, cambiada la tela, el lote termina`);
+    if (f.id === "vacioSecado") expect(vistas.has("PVH-210") && vistas.has("OAH-210") && !r.aireEnFN && r.finEnvasado !== null, `20: sin vacío salta PVH-210, sube el O₂ (OAH-210) y, rompiendo con N₂, no entra aire con disolvente (${[...vistas].filter((v) => v.endsWith("210")).join(",")})`);
+    if (f.id === "agitadorSecador") expect(r.disparos.some((d) => d.id === "I-14") && vistas.has("IAH-210") && r.finEnvasado !== null, "20: las palas atascadas disparan M-210 (IAH-210, I-14) y, subiéndolas, el lote termina");
+    if (f.id === "sondaTorta") expect(vistas.has("TDA-210") && r.tDescargaFN !== null && r.tDescargaFN <= 30, `20: con la sonda al aire salta TDA-210 y, fiándose de TI-210B, se descarga a ≤ 30 °C (${r.tDescargaFN?.toFixed(1)} °C)`);
+    if (f.id === "bascula") expect(lecturaBascula !== null && Math.abs(lecturaBascula - 19.2) < 0.05 && L.s.envasado.cerrados.every((e) => Math.abs(e.neto - e.indicado) < 0.05), `20: la báscula descalibrada marca ${lecturaBascula} kg con la pesa de 20 kg y no se envasa con ella`);
     contarPasos(L.s);
   }
   const sin = OP.loteBienHecho({ averias: ["disco"], hasta: "B" });
@@ -1073,6 +1258,47 @@ const bueno = (x) => {
     const tramos = t.map((id) => TR.AVERIAS_POR_TRAMO.findIndex((g) => g.includes(id)));
     expect(t.length >= 2 && t.length <= 4 && new Set(tramos).size === t.length, `21: turno real con 2–4 averías en tramos distintos (${t})`);
   }
+}
+
+// 24. Aislamiento y secado (14.2–14.5): física del FN-210 y errores típicos desde el punto de partida del tramo E
+{
+  const base = TR.puntoDePartida("E");
+  const bien = clonar(base.s);
+  const B = aislamiento(bien);
+  log("24", JSON.stringify(B));
+  // Filtración (Darcy simplificada, `filtros-a-fondo`): 40–120 min con 1 bar de N₂ para unos 2400 L
+  expect(B.filtrMin >= 40 && B.filtrMin <= 120, `24: la filtración con N₂ dura 40–120 min (${B.filtrMin.toFixed(0)} min)`);
+  expect(B.lodSoplado > 5 && B.lodSoplado < 15, `24: tras el soplado la torta queda con un 5–15 % de LOD (${B.lodSoplado.toFixed(1)} %)`);
+  expect(B.secadoH >= 4 && B.secadoH <= 14 && B.lod <= 0.5 && B.pSecado <= 100, `24: a vacío (${B.pSecado.toFixed(0)} mbar abs) y camisa a 50 °C, el secado dura 4–14 h y llega a LOD ≤ 0,5 % (${B.secadoH.toFixed(1)} h, ${B.lod} %)`);
+  expect(B.enfriadoH >= 0.5 && B.enfriadoH <= 5, `24: enfriar el producto a ≤ 30 °C con la camisa a 15 °C lleva 0,5–5 h (${B.enfriadoH.toFixed(1)} h)`);
+  expect(B.envases >= 11 && B.envases <= 12 && bien.envasado.cerrados.slice(0, -1).every((e) => Math.abs(e.neto - 50) <= 0.5), `24: 11–12 bidones de 50,0 ± 0,5 kg (${bien.envasado.cerrados.map((e) => e.neto.toFixed(1)).join(" ")})`);
+  const graves = H.revisar(bien, H.newHoja()).hallazgos.filter((x) => x.grav !== "menor" && !/firma|anotar|Dato/.test(x.texto));
+  expect(graves.length === 0, `24: el aislamiento bien hecho no deja hallazgos de proceso (${graves.map((x) => x.texto).join(" | ")})`);
+  // Errores típicos
+  const hall = (st, re) => H.revisar(st, H.newHoja()).hallazgos.some((x) => x.grav !== "menor" && re.test(x.texto) && x.leccion);
+  const casos = [
+    ["no lavar la torta", { sinLavar: true }, /No se lavó la torta/],
+    ["soplar antes de lavar: torta agrietada", { soplarAntes: true }, /agrietó/],
+    ["secar sin vacío", { sinVacio: true }, /sin secar a vacío/],
+    ["camisa a 80 °C: producto por encima de 55 °C", { camisa: 80 }, /en el FN-210 \(máximo 55\)/],
+    ["descargar caliente", { sinEnfriar: true }, /Se abrió la descarga con el producto a/],
+  ];
+  for (const [n, opt, re] of casos) {
+    const x = clonar(base.s);
+    const R = aislamiento(x, opt);
+    expect(hall(x, re), `24: «${n}»: la revisión lo señala (${H.revisar(x, H.newHoja()).hallazgos.filter((h) => h.grav !== "menor").map((h) => h.texto).join(" | ")})`);
+    if (opt.sinVacio) expect(R.lod > 0.5, `24: secando sin vacío, a 50 °C el tolueno no hierve y la LOD sale alta (${R.lod} %)`);
+    if (opt.sinLavar) expect(x.envasado.m.imp + x.envasado.m.ax21 + x.envasado.m.hx > bien.envasado.m.imp + bien.envasado.m.ax21 + bien.envasado.m.hx, "24: sin lavar, el producto lleva más de lo que había disuelto en las aguas madres");
+    contarPasos(x);
+  }
+  // Permisivos e interlocks del FN-210
+  const y = clonar(base.s);
+  expect(M.mandar(y, { tipo: "valvula", id: "XV-210D", valor: 100 }) !== null, "24: P-9: XV-210D no abre sin envase ni M-210 en marcha");
+  M.mandar(y, { tipo: "valvula", id: "XV-210N", valor: 100 });
+  M.step(y, 6);
+  expect(M.mandar(y, { tipo: "valvula", id: "XV-210P", valor: 100 }) !== null && M.mandar(y, { tipo: "motor", id: "P-211", marcha: true }) !== null, "24: P-8: con N₂ entrando no abre el vacío ni arranca P-211");
+  expect(M.mandar(y, { tipo: "rasquetear" }) !== null, "24: P-10: la rasqueta no baja sin torta, con la cesta girando o sin XV-215D");
+  contarPasos(bien); contarPasos(y);
 }
 
 // 23. Compatibilidad: la misión se lee de la partida v2 guardada y las partidas v1 siguen contando
@@ -1102,7 +1328,8 @@ const bueno = (x) => {
   const decant = medir(fotos.decantacion, 300);
   const peor = Math.max(reflujo, decant);
   expect(peor <= 0.15, `15: step tarda ≤ 0,15 ms por paso (reflujo ${reflujo.toFixed(4)} ms, decantación ${decant.toFixed(4)} ms)`);
-  expect(segLote < 10, `15: el lote completo se simula en menos de 10 s (${segLote.toFixed(1)} s)`);
+  expect(segLote < 10, `15: el lote hasta la limpieza del reactor se simula en menos de 10 s (${segLote.toFixed(1)} s)`);
+  expect(segLotes < 40, `15: los dos lotes completos (con aislamiento y secado) se simulan en menos de 40 s (${segLotes.toFixed(1)} s)`);
   console.log(`Rendimiento de step: ${(reflujo * 1000).toFixed(1)} µs por paso a reflujo, ${(decant * 1000).toFixed(1)} µs decantando; lote completo (${(s.t / 3600).toFixed(1)} h de planta) en ${segLote.toFixed(1)} s con el operador automático; ${pasos} pasos en todas las pruebas en ${((Date.now() - t00) / 1000).toFixed(1)} s`);
 }
 

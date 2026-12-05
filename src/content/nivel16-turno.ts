@@ -73,7 +73,7 @@ Una nota de relevo es un resumen hecho al final de un turno largo. No es la prue
 2. **El registro**: la hoja de producción y el registro electrónico del sistema de control.
 3. **La planta**: lo que marcan los instrumentos y lo que ves con tus ojos en la ronda (válvulas, etiquetas, candados, niveles).
 
-Si la nota dice «dos lavados hechos» y el totalizador del agua de lavado marca la mitad, no hay dos lavados. Manda lo que dicen el registro y los instrumentos. Es la idea del modo relevo del simulador del filtro-secador Nutsche de esta app.
+Si la nota dice «dos lavados hechos» y el totalizador del agua de lavado marca la mitad, no hay dos lavados. Manda lo que dicen el registro y los instrumentos.
 
 Si algo no cuadra:
 

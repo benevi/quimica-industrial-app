@@ -231,7 +231,7 @@ function Welcome() {
             photo="reactores-encamisados.jpg"
             title="Simulador de planta"
             en="Plant simulator"
-            text="Fabrica un lote ficticio paso a paso, de la pesada al envasado: reactor, filtro, centrífuga y secadero, con alarmas, averías y la revisión de Calidad (QA) al final. Empieza por el lote guiado."
+            text="Fabrica un lote ficticio de principio a fin, del reactor al producto seco en el filtro-secador, con alarmas, averías y la revisión de Calidad (QA) al final. La guía «Qué hacer ahora» te lleva paso a paso."
             cta="Probar el simulador"
           />
           <PathCard
@@ -324,8 +324,8 @@ function SimulatorCard() {
         <span>
           <span className="t-card block group-hover:text-accent">Fabrica un lote en el simulador de planta</span>
           <span className="mt-0.5 block max-w-[62ch] text-sm leading-relaxed text-muted">
-            Reactor, filtro, centrífuga y secadero con su hoja de producción, alarmas e incidencias. También el reactor con modelo físico, el
-            filtro-secador Nutsche y la auditoría de hojas.
+            Un lote entero en el reactor R-204, de las comprobaciones previas al producto seco en el filtro-secador, con su hoja de producción,
+            alarmas y averías. Aparte, la auditoría de hojas.
           </span>
           <span className="mt-3 inline-flex items-center gap-1.5 text-[0.94rem] font-medium text-accent">
             Abrir el simulador

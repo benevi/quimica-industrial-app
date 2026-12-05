@@ -703,7 +703,7 @@ export function cristalizar(s: State): number {
       m.ax22s -= d;
       m.ax22 += d;
       q -= d * P2.hCrist;
-      if (m.ax22s < 0.01 && r.siembra !== null && c.nucleacion === "siembra") {
+      if (m.ax22s < 0.01 && r.siembra !== null && r.iniDescarga === null && c.nucleacion === "siembra") {
         r.semillaDisuelta = true;
         c.nucleacion = "no";
         evento(s, "La semilla se ha disuelto: la masa estaba por encima de la saturación");
@@ -799,31 +799,4 @@ export function descarga(s: State) {
   }
   // Producto que queda en el reactor al acabar la descarga (hasta 10 min después del último caudal a C-215 o FN-210)
   if (r.finDescarga !== null && s.t - r.finDescarga <= 600) r.productoEnFondo = R.m.ax22s;
-}
-
-/** C-215 y FN-210 (fuera de alcance): retienen el sólido y dejan pasar las aguas madres a T-208 (3.9, VE). */
-export function receptores(s: State) {
-  for (const id of ["C-215", "FN-210"] as const) {
-    const m = s.recipientes[id].m;
-    const solido = m.ax22s + m.semilla;
-    const liq = masaVacia();
-    for (const c of Object.keys(m) as (keyof Masa)[]) if (c !== "ax22s" && c !== "semilla") liq[c] = m[c];
-    const vLiq = litros(liq);
-    const mT = solido * (1 + s.r.cristal.finos);
-    const q = id === "C-215" ? P2.qC215 / (1 + mT / P2.mC215) : P2.qFN210 / (1 + mT / P2.mFN210);
-    if (vLiq > 0.01) {
-      const f = Math.min(1, q / vLiq);
-      const out = masaVacia();
-      for (const c of Object.keys(liq) as (keyof Masa)[]) {
-        out[c] = liq[c] * f;
-        m[c] = Math.max(0, m[c] - out[c]);
-      }
-      anadir(s, "T-208", out, s.recipientes[id].T);
-      s.caudales[id === "C-215" ? "C215-T208" : "FN210-T208"] = Math.min(q, vLiq) * 60;
-    }
-    const rc = s.receptores[id];
-    rc.mTorta = solido;
-    rc.liquido = litros(liq) * (vLiq > 0.01 ? 1 - Math.min(1, q / vLiq) : 0);
-    if (id === "C-215") s.registros.maxLiquidoCesta = Math.max(s.registros.maxLiquidoCesta, rc.liquido);
-  }
 }

@@ -1464,3 +1464,163 @@ no por secciones». Respuestas a las preguntas de ese día:
    de partida (`tramos.ts`) solo quedan para las pruebas y los arranques internos, no en la pantalla.
 4. Todo lo que la planta hace sola lo hace sola (caudales, filtración que avanza con la torta, secado que avanza con la
    temperatura y el vacío, LOD que baja con el tiempo) y con tiempos reales de planta, con la aceleración de siempre.
+
+## 14. Aislamiento y secado: filtro-secador FN-210 y centrífuga C-215
+
+Desarrollo de la decisión 13.2 (5/12/2026, motor en `src/sim/reactor/v2/aislamiento.ts`). Todo es ficticio y las cifras
+marcadas «VE» son valores de ejemplo elegidos para que el modelo cuadre con las lecciones `filtros-a-fondo`,
+`secado-a-fondo` y `centrifuga-a-fondo` (nivel 12); no son datos de ningún fabricante ni de ninguna planta. En planta
+manda el SOP vigente.
+
+### 14.1 Dos caminos de la hoja
+
+- **FN-210 directo** (por defecto desde este cambio; `newState` pone `destinoHoja: "FN-210"`): la suspensión entera y
+  el aclarado entran en el filtro-secador, que filtra, lava, sopla, seca, enfría y descarga.
+- **C-215 y secado en FN-210** (si la hoja del lote dice centrífuga): la suspensión se centrifuga en cargas sucesivas
+  de la cesta (cargar, escurrir, lavar, escurrir, rasquetear) y cada torta húmeda cae por la tolva (XV-215D) al FN-210,
+  que solo la seca, la enfría y la descarga.
+
+Los dos caminos terminan igual: producto seco en bidones de 50 kg con su etiqueta y la muestra para Calidad. Después
+viene la limpieza del R-204 y el cierre de la hoja (el cierre es siempre el último paso).
+
+### 14.2 Filtro-secador FN-210
+
+**Equipo e instrumentos.** FN-210 (4000 L, placa filtrante, camisa, agitador de palas M-210 que gira a 8 rpm y sube y
+baja a 1 %/s), TCU-210 (TIC-210, 5–90 °C, la camisa sigue la consigna con 10 min de constante), PCV-210 (N₂ a
+1,0 bar g), PSV-210 (2,0 bar g), condensador E-210 con glicol, bomba de vacío seca P-211 (30 mbar abs con el equipo
+estanco), receptor de condensado D-210 (500 L). Lecturas: AI-210 (O₂), PI-210 y PI-210.abs, TI-210 (sonda A, en la
+placa) y TI-210B (sonda B, en el eje), TI-210J, TIC-210, ZI-210 (altura de las palas), SI-210, II-210 (intensidad de
+M-210), FI-210S (filtrado), LI-210F (líquido sobre la torta), WI-210F (torta), LI-210C (condensado en D-210).
+
+**Válvulas (todas XV de fallo cerrado).** XV-210N (N₂), XV-210V (venteo al lavador), XV-210P (vacío por E-210),
+XV-210S (filtrado a T-208), XV-210D (descarga lateral al envase), XV-214F (tolueno frío de HT-214 a la bola de lavado),
+XV-210B (relleno de HT-214 desde T-210 con P-210). La entrada de suspensión sigue siendo XV-210F.
+
+**Física (cada segundo, sin que el operador haga nada más que abrir, arrancar y poner consignas).**
+
+- *Gas.* La presión va hacia 1,0 bar g con N₂ (τ 20 s), hacia la atmosférica con el venteo y hacia 30 mbar abs con
+  P-211 (τ 120 s). El N₂ que entra diluye el oxígeno en la proporción de presiones (como `inertizacion-a-fondo`): dos
+  ciclos de 1000 a 190 mbar abs dejan el O₂ por debajo del 1 %. Cada bajada de 200 mbar y subida a 950 mbar abs
+  queda en `registros.ciclosFN`.
+- *Torta.* El cristal es la torta; el líquido se reparte entre el retenido en los poros (`fn.retenido`, hasta 0,40 kg
+  por kg de cristal, VE) y el libre que queda encima.
+- *Filtración.* Darcy simplificada: Q = 2 L/s · ΔP / (1 + m_torta/200 kg) (VE), con ΔP = presión de N₂ más 0,1 bar de
+  columna de líquido; solo con XV-210S abierta. Con unos 2400 L y 1 bar g tarda unos 50 min, más despacio a medida que
+  crece la torta. Termina cuando el líquido llega a la torta (LI-210F ≤ 10 L).
+- *Lavado por desplazamiento.* Cada kg de lavado que atraviesa la torta empuja 0,9 kg de aguas madres retenidas (VE);
+  con la torta agrietada solo 0,3 (`filtros-a-fondo`: el lavado se va por las grietas). La torta se agrieta si el gas
+  la atraviesa descubierta más de 2 min antes de terminar los dos lavados (VE).
+- *Soplado.* Con la torta descubierta y N₂ empujando, el retenido baja hacia 0,12 kg/kg con una constante de 900 s a
+  1 bar (VE): tras 30 min la torta queda con un 12–14 % de LOD.
+- *Secado.* Calor de la camisa Q = U·A·(Tj − T), A = 6 m², U = 15 W/(m²·K) sin agitar y 35 con las palas dentro
+  girando (VE). A vacío el tolueno hierve a unos 20 °C (Antoine, el mismo `tEbullicion` del reactor). Por debajo de la
+  humedad crítica (0,20 kg/kg, VE: la torta soplada ya está debajo) la evaporación es la fracción
+  f = (X − Xeq)/(Xc − Xeq) de la máxima y el producto se calienta hacia Tj − f·(Tj − Tb): el periodo decreciente de
+  `secado-a-fondo`. Lo evaporado va a D-210 por E-210; sin vacío, a 50 °C el tolueno no hierve y la torta no seca. Si
+  se agita la torta aún pastosa (LOD > 15 %, VE) se forman bolas y el periodo decreciente va al 60 % (VE).
+- *LOD.* Pérdida por secado en base húmeda de la torta: volátiles retenidos / (cristal + retenido). El operador solo la
+  conoce por la muestra (resultado a los 20 min, VE); las tendencias guardan la del modelo (`Hist.lodfn`).
+- *Descarga.* Con XV-210D abierta, M-210 en marcha y las palas por debajo del 50 %, salen hasta 0,1 kg/s (VE) al
+  envase de la báscula; queda un talón de unos 4 kg sobre la tela. Sin envase, o con el envase lleno, cae al suelo
+  (`registros.derramado`).
+
+### 14.3 Centrífuga C-215
+
+M-215 con variador (0–1200 rpm, 10 rpm/s); rasqueta; tubo de lavado desde HT-214 (XV-214C); tolva con XV-215D al FN-210.
+Escurrido Q = 4,2 L/s · (rpm/1000)² / (1 + m_torta/300 kg) (VE): a 800 rpm escurre más deprisa que lo que manda P-207
+(100 L/min) al principio de la carga y más despacio al final, así que el líquido de la cesta (LI-215, LAH-215 a 300 L)
+se controla parando y arrancando P-207. La torta escurrida a 1000 rpm retiene 0,10 kg/kg (VE). La rasqueta solo baja
+con la cesta a ≤ 100 rpm y XV-215D abierta, corta la torta en 2 min y deja 3 kg de talón (VE). Cada carga queda en
+`registros.cargasC215`. Con el FN-210 el lote de ejemplo da 4 cargas de unos 150 kg de torta húmeda y una pequeña con
+el aclarado.
+
+### 14.4 Envasado
+
+Báscula WI-210E bajo XV-210D, que se verifica con una pesa patrón de 20 kg antes de empezar (19,9–20,1 kg). Bidones de
+50 kg netos (WAH-210E avisa a 50 kg; no cierra nada) o big-bag. Al cerrar cada envase queda su etiqueta con el peso que
+marca la báscula y el peso real (`envasado.cerrados`). Muestra para Calidad del primer bidón (`muestrasSecado`,
+`que: "qc"`). Nota de exactitud: la LOD no distingue disolventes; para un disolvente de clase 2 de ICH Q3C como el
+tolueno, en planta el disolvente residual se mide por cromatografía de gases (`secado-a-fondo`). El simulador solo
+modela la LOD.
+
+### 14.5 Enclavamientos, permisivos y alarmas
+
+| Id | Qué hace |
+|---|---|
+| I-13 | FN-210 a 1,5 bar g o más: cierra XV-210N y XV-210F |
+| I-14 | II-210 ≥ 130 % durante 3 s: dispara M-210 (rearme manual) |
+| I-08 | Ahora también cierra XV-210S si T-208 llega al 95 % |
+| I-05 | XV-214F no abre con más de un 2 % de O₂ en el FN-210 |
+| P-8 | XV-210P no abre con XV-210N o XV-210V abiertas (ni al revés); P-211 no arranca con XV-210N abierta |
+| P-9 | XV-210D solo a presión atmosférica (± 50 mbar), con M-210 en marcha y un envase en la báscula |
+| P-10 | XV-215D solo con el FN-210 listo para recibir; la rasqueta solo a ≤ 100 rpm y con XV-215D abierta |
+
+El FN-210 está «listo para recibir» (permisivo P-6 de XV-210F) con las palas arriba (≥ 90 %), XV-210D y XV-210P
+cerradas, O₂ < 2 % y sin presión (≤ 0,2 bar g). Alarmas nuevas: PAH-210 (> 1,3 bar g), PVH-210 (> 100 mbar abs 15 min
+con P-211), TAH-210 (producto > 55 °C), TDA-210 (sondas A y B separadas más de 3 °C), OAH-210 (O₂ > 2 % con tolueno
+dentro), IAH-210 (sobreintensidad de M-210), WAH-210E (bidón a 50 kg) y SAH-215 (filtrado turbio en C-215).
+
+### 14.6 Averías nuevas
+
+| Id | Cuándo | Qué se ve | Respuesta que cuenta |
+|---|---|---|---|
+| `telaRota` | 2.ª carga de C-215 | SG-215 turbio, SAH-215; el 5 % del cristal que entra va a T-208 (VE) | avisar y parar P-207; la tela se cambia con la cesta vacía y parada (20 min desde el aviso) |
+| `vacioSecado` | a los 5 min de secado | PI-210 se queda en unos 400 mbar abs; PVH-210; el O₂ sube 0,004 %/s (VE) y salta OAH-210 antes que PVH-210 | avisar y romper el vacío con N₂ (no subir la camisa) |
+| `agitadorSecador` | secando, palas abajo, LOD < 10 % | II-210 150 %, IAH-210, I-14 | avisar y subir las palas antes de rearmar |
+| `sondaTorta` | al enfriar, producto < 50 °C | TI-210 marca casi la camisa; TDA-210 | avisar y fiarse de TI-210B |
+| `bascula` | al empezar el enfriado (antes de verificar) | la pesa de 20 kg marca 19,2 kg (−4 %, VE) | avisar y no cerrar ningún envase hasta que la ajusten |
+
+`telaRota` y `sondaTorta` no las repara mantenimiento a los 20 min (como `receptor`); la tela se cambia con la cesta
+vacía y parada. Las cinco tienen su guía con dos pistas (`guia.ts`) y entran en el «turno real» como sexto grupo
+(`AVERIAS_POR_TRAMO`); `sortearTurno(rnd, destino)` quita `telaRota` si la hoja dice FN-210.
+
+### 14.7 Hoja y revisión de Calidad
+
+Pasos nuevos (la hoja pasa de 21 a 29): 19 `preparacionFN`, 20 `descarga`, 21 `filtracion`, 22 `lavadoTorta`,
+23 `soplado`, 24 `secadoFN`, 25 `lod`, 26 `enfriadoFN`, 27 `envasado`, 28 `limpieza`, 29 `cierre`. Los datos que solo
+valen para un camino llevan `aplica` en `Campo` y la revisión no los pide en el otro. Hallazgos nuevos (con su lección):
+
+- **Críticos:** suspensión en el FN-210 con O₂ > 2 %; aire con disolvente en el FN-210; producto descargado sin secar
+  a vacío, sin LOD o con LOD > 0,5 %; producto por encima de 55 °C.
+- **Mayores:** torta sin lavar o con un solo lavado (o cargas de C-215 sin lavar); torta agrietada; descarga con el
+  producto a más de 30 °C; vacío del secado > 100 mbar abs; FN-210 a más de 1,3 bar g; cristal en T-208 por la tela
+  rota; báscula sin verificar o verificada fuera de tolerancia; envases fuera de 50,0 ± 0,5 kg; falta la muestra para
+  Calidad; producto derramado.
+- **Menores:** sin los 30 min de soplado; lavado a más de 10 °C; agitar la torta pastosa; carga de C-215 con más de
+  300 L.
+
+El rendimiento se calcula con el cristal envasado, el del FN-210 y el de C-215. El balance de materia suma D-210 y lo
+envasado.
+
+### 14.8 Tiempos del lote completo y pruebas
+
+Con el operador automático (`operador.ts`, solo `mandar` y `step`), el lote completo dura unas **41 h de planta** por
+los dos caminos (dentro de los 35–45 h previstos):
+
+| Tramo | Duración aproximada |
+|---|---|
+| Reactor hasta la descarga | unas 24 h |
+| Filtración con N₂ | unos 50 min |
+| Dos lavados | unos 25 min |
+| Soplado | 30 min |
+| Secado a vacío | unas 9 h |
+| LOD | 20 min |
+| Enfriado a ≤ 30 °C | unas 2,5 h |
+| Envasado de unos 560 kg en 12 bidones | unas 1,6 h |
+| Limpieza del R-204 | unas 2 h |
+
+`npm run check:sim-v2` comprueba:
+
+- los dos caminos sin ningún hallazgo, con el balance de toda la planta dentro del ± 0,2 %;
+- LOD ≤ 0,5 %, descarga a ≤ 30 °C y el tolueno de la torta en D-210;
+- cada avería nueva con lo que se ve;
+- los errores típicos: no lavar, soplar antes de lavar, secar sin vacío, camisa a 80 °C y descargar caliente;
+- los permisivos P-8, P-9 y P-10.
+
+### 14.9 Compatibilidad
+
+El estado gana `fn`, `cf`, `envasado`, `muestrasSecado`, el recipiente D-210 y registros nuevos (cambio n.º 5 de
+`tipos.ts`, todo aditivo). La clave sigue siendo `quimica-app:reactor-r204:v2`. `esPartidaV2` rechaza las partidas
+guardadas antes de este cambio (sin `fn`) y `hayPartidaAntigua()` permite avisar de que hay que empezar un lote nuevo.
+Las misiones `pl-r204-*` y las del lote (`loteTerminado` en `src/sim/misiones.ts`) cuentan solo con el producto
+envasado; `pl-nutsche` se cumple al secar y descargar en el FN-210.

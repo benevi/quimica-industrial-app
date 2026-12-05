@@ -10,10 +10,10 @@ export const cristalizacionAFondo: Lesson = {
   summary:
     "Cómo se lee la curva de solubilidad de un proceso, qué pasa dentro del cristalizador entre la siembra y el final de la rampa, por qué enfriar deprisa da finos, cuánto producto se queda en las aguas madres, qué estropea la pureza, por qué importa la forma cristalina y qué vigila y anota el operador cuando algo sale mal.",
   body: `
-En «Cristalización» viste las palabras, y en «Disoluciones y solubilidad a fondo» aprendiste qué es la solubilidad, qué es una disolución sobresaturada y cómo se hacen las cuentas de rendimiento con una curva. Aquí no se repite: vas a meterte dentro del cristalizador y seguir un lote de principio a fin, con los números del proceso FX-101 del simulador. La forma cristalina, los solvatos y las sales están en «Polimorfismo, sales y solvatos a fondo»; aquí solo se toca lo que depende de ti durante la cristalización.
+En «Cristalización» viste las palabras, y en «Disoluciones y solubilidad a fondo» aprendiste qué es la solubilidad, qué es una disolución sobresaturada y cómo se hacen las cuentas de rendimiento con una curva. Aquí no se repite: vas a meterte dentro del cristalizador y seguir un lote de principio a fin, con los números del proceso ficticio FX-101, el mismo de las hojas de la auditoría de la app. La forma cristalina, los solvatos y las sales están en «Polimorfismo, sales y solvatos a fondo»; aquí solo se toca lo que depende de ti durante la cristalización.
 
 ### La curva de solubilidad de un proceso
-Cada producto tiene su curva, medida en el laboratorio de desarrollo. Esta es la del producto ficticio del lote FX-101 en agua. **Todos los valores son de ejemplo**, inventados para esta lección; de 0 a 20 °C coinciden con los que usa el simulador para calcular lo que se pierde en las aguas madres (*mother liquor*).
+Cada producto tiene su curva, medida en el laboratorio de desarrollo. Esta es la del producto ficticio del lote FX-101 en agua. **Todos los valores son de ejemplo**, inventados para esta lección; con ellos se calcula lo que se pierde en las aguas madres (*mother liquor*).
 
 | Temperatura | Producto que cabe disuelto, en gramos por litro de líquido (valor de ejemplo) |
 |---|---|
@@ -72,17 +72,17 @@ La **siembra** (*seeding*) consiste en añadir cristales del propio producto, de
 Después de sembrar, la hoja suele pedir un rato de **maduración** (*aging*) a temperatura constante, para que la semilla «agarre» antes de empezar a enfriar. Señal de que ha ido bien: la suspensión se va enturbiando poco a poco y de forma pareja. Señal de que algo va mal: la semilla desaparece (sembraste caliente) o, de pronto, la masa se vuelve blanca y espesa en un minuto (nucleación de golpe).
 
 ### La rampa de enfriamiento
-La hoja del FX-101 pide enfriar hasta 0–5 °C en **120 minutos como mínimo** y mantener a esa temperatura **60 minutos como mínimo**. Si se cuenta desde 60 °C hasta 0 °C, la velocidad media máxima es 60 / 120 = **0,5 °C por minuto**, 30 °C por hora. En la auditoría de hojas del simulador hay un lote que bajó en 95 minutos: de 60 a 3 °C son 57 / 95 = 0,6 °C por minuto, más rápido de lo permitido.
+La hoja del FX-101 pide enfriar hasta 0–5 °C en **120 minutos como mínimo** y mantener a esa temperatura **60 minutos como mínimo**. Si se cuenta desde 60 °C hasta 0 °C, la velocidad media máxima es 60 / 120 = **0,5 °C por minuto**, 30 °C por hora. En la auditoría de hojas de la app hay un lote que bajó en 95 minutos: de 60 a 3 °C son 57 / 95 = 0,6 °C por minuto, más rápido de lo permitido.
 
 Que la duración sea «como mínimo» no es casual. Al principio de la rampa hay pocos cristales y poca superficie donde depositar producto, y además es justo donde la curva es más empinada: cada grado libera mucho producto. Si se enfría deprisa en ese tramo, la sobresaturación se acumula, sale de la zona metaestable y nuclea. Por eso, en muchos procesos, la rampa no es una recta: va despacio al principio y más deprisa al final, cuando ya hay mucha superficie de cristal y la curva es casi plana. El perfil exacto lo define desarrollo y lo ejecuta el sistema de control en modo automático; tú lo vigilas.
 
-**La camisa y la pared.** El calor sale por la pared, que siempre está más fría que la masa. Junto a la pared el líquido está más frío y, por tanto, más sobresaturado que en el centro. Si la diferencia entre camisa y masa es muy grande, el producto cristaliza **sobre la pared**: son las **incrustaciones** (*encrustation*). Esa costra frena el paso del calor (el ensuciamiento de «Intercambio de calor y frío a fondo»), se suelta a trozos y ensucia el lote. Y en un reactor vitrificado como el R-102, meter glicol a −10 °C con la masa a 80 °C es un **choque térmico** que puede agrietar el vidrio («El reactor a fondo»). En el simulador, programar la rampa en menos de 30 minutos rompe el vidrio del R-102.
+**La camisa y la pared.** El calor sale por la pared, que siempre está más fría que la masa. Junto a la pared el líquido está más frío y, por tanto, más sobresaturado que en el centro. Si la diferencia entre camisa y masa es muy grande, el producto cristaliza **sobre la pared**: son las **incrustaciones** (*encrustation*). Esa costra frena el paso del calor (el ensuciamiento de «Intercambio de calor y frío a fondo»), se suelta a trozos y ensucia el lote. Y en un reactor vitrificado como el R-102, meter glicol a −10 °C con la masa a 80 °C es un **choque térmico** que puede agrietar el vidrio («El reactor a fondo»).
 
 ### Enfriar deprisa: finos que filtran mal
 Un enfriamiento demasiado rápido produce finos, y los finos se pagan aguas abajo:
 
 - **Filtran despacio.** En «Filtros a fondo» verás que la finura de los cristales hace la torta menos permeable, y en «La centrífuga a fondo», que una torta de finos escurre peor.
-- **Retienen más aguas madres.** En el simulador, una torta buena sale de la centrífuga C-201 con un 13 % de líquido y una de finos con un 25 % (valores del simulador). Con 130 kg de producto seco: 130 / (1 − 0,13) = 149,4 kg de torta húmeda, con 19,4 kg de líquido; o 130 / (1 − 0,25) = 173,3 kg, con **43,3 kg** de líquido. Más del doble de aguas madres, con sus impurezas, y más líquido que evaporar en el secadero.
+- **Retienen más aguas madres.** Una torta buena puede salir de la centrífuga C-201 con un 13 % de líquido y una de finos con un 25 % (valores de ejemplo). Con 130 kg de producto seco: 130 / (1 − 0,13) = 149,4 kg de torta húmeda, con 19,4 kg de líquido; o 130 / (1 − 0,25) = 173,3 kg, con **43,3 kg** de líquido. Más del doble de aguas madres, con sus impurezas, y más líquido que evaporar en el secadero.
 - **Se lavan peor**, porque el líquido de lavado busca los caminos fáciles y deja zonas sin lavar.
 
 ### El rendimiento: cuánto se queda en las aguas madres
@@ -100,7 +100,7 @@ Con los 130,0 kg disueltos en 420 L del ejemplo (tomando el volumen como constan
 
 Terminar a 20 °C en vez de a 3 °C se lleva más del doble de producto al tanque de aguas madres.
 
-Dos matices. Primero, la tabla supone que se ha llegado al equilibrio: por eso existe el **mantenimiento** final de 60 minutos, para que la sobresaturación que queda se gaste en los cristales. En el simulador, mantener menos de 60 minutos cuesta 1,5 kg (valor del simulador). Segundo, la tabla es un techo: luego se pierde algo más en el lavado, que también redisuelve producto (por eso el agua de lavado va fría, como explica «Disoluciones y solubilidad a fondo»).
+Dos matices. Primero, la tabla supone que se ha llegado al equilibrio: por eso existe el **mantenimiento** final de 60 minutos, para que la sobresaturación que queda se gaste en los cristales. Segundo, la tabla es un techo: luego se pierde algo más en el lavado, que también redisuelve producto (por eso el agua de lavado va fría, como explica «Disoluciones y solubilidad a fondo»).
 
 La guía de buenas prácticas para principios activos, ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), pide comparar el rendimiento real con el esperado en las etapas fijadas e investigar las desviaciones de rendimiento en pasos críticos (apartado 8.14). Y permite recuperar producto de las aguas madres solo con procedimientos aprobados y si lo recuperado cumple especificaciones (apartado 14.40).
 

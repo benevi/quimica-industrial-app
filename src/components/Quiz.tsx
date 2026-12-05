@@ -166,7 +166,7 @@ export function QuizCore({
                 <p className="text-sm font-medium">Practícalo antes de seguir</p>
                 <ul className="mt-1.5 space-y-1 text-sm">
                   {practice.map((p) => (
-                    <li key={p.href + p.label}>
+                    <li key={p.href + p.label + p.detalle}>
                       <Link href={p.href} className="font-medium text-accent underline-offset-2 hover:underline">
                         {p.label}
                       </Link>

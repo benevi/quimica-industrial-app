@@ -122,7 +122,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
             </h2>
             <ul className="grid gap-3 sm:grid-cols-2">
               {practicas[lesson.slug].map((p) => (
-                <li key={p.href}>
+                <li key={p.href + p.label + p.detalle}>
                   <Link href={p.href} className="card-link block h-full rounded-[var(--radius)] border border-line bg-surface p-4">
                     <span className="font-medium text-accent">{p.label}</span>
                     <span className="mt-1 block text-sm text-muted">{p.detalle}</span>

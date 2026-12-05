@@ -3,6 +3,7 @@
 
 import { RECIPIENTES } from "./planta";
 import { evento, faseInferior, litros, tmReal } from "./nucleo";
+import { lodFN } from "./aislamiento";
 import type { Fault, FaultState, State } from "./tipos";
 
 function disparo(s: State, f: FaultState): boolean {
@@ -33,6 +34,12 @@ function disparo(s: State, f: FaultState): boolean {
     case "receptor": return s.valvulas["XV-204D"].pos > 5;
     case "bombaCamisa": return r.volDestilado > 300 && s.motores["P-206"].funciona;
     case "vacioBomba": return r.volDestilado > 150 && s.motores["P-206"].funciona;
+    // Aislamiento y secado (apartado 14.6)
+    case "telaRota": return r.cargasC215.length >= 1 && s.caudales["P207-C215"] > 0;
+    case "vacioSecado": return r.iniSecadoFN !== null && s.t - r.iniSecadoFN > 300 && s.motores["P-211"].funciona && s.valvulas["XV-210P"].pos > 50;
+    case "agitadorSecador": return r.iniSecadoFN !== null && s.motores["M-210"].funciona && s.fn.altura < 60 && lodFN(s) < 10;
+    case "sondaTorta": return r.iniEnfriado !== null && s.recipientes["FN-210"].T < 50;
+    case "bascula": return r.iniEnfriado !== null; // antes de verificarla para envasar
     default: return false;
   }
 }
@@ -52,6 +59,7 @@ function alActivar(s: State, f: FaultState) {
       break;
     }
     case "conductimetro": f.dato = Math.max(25, faseInferior(s, "R-204").cond); break;
+    case "telaRota": evento(s, "C-215: el filtrado sale turbio"); break;
   }
 }
 
@@ -97,13 +105,17 @@ export function activarAverias(s: State) {
       }
       resolver(s, f, "Vuelve el aire de instrumentos: las válvulas automáticas siguen en su posición de fallo");
     }
+    // La tela de la cesta se cambia con la cesta vacía y parada (20 min desde que se avisa)
+    if (f.id === "telaRota" && f.aviso !== null && s.cf.rpm === 0 && s.recipientes["C-215"].m.ax22s < 5 && s.t - f.aviso >= 20 * 60) {
+      resolver(s, f, "Mantenimiento cambia la tela de la cesta de C-215");
+    }
     // La emulsión se rompe sola a los 50 min de reposo
     const rd = s.fases["R-204"].reposoDesde;
     if (f.id === "emulsion" && rd !== null && s.t - rd >= 50 * 60) resolver(s, f, "La emulsión se rompe sola");
   }
 }
 
-const URGENTES: Fault[] = ["agua", "agitador", "condensador", "caudalimetro", "sensor", "tcuAtascada", "valvulaB", "corte", "htValvula", "bombaCamisa"];
+const URGENTES: Fault[] = ["agua", "agitador", "condensador", "caudalimetro", "sensor", "tcuAtascada", "valvulaB", "corte", "htValvula", "bombaCamisa", "telaRota", "agitadorSecador"];
 
 /** Comprueba si el operador ya ha hecho lo que pide cada avería (la revisión lo lee en `respuesta`). */
 export function evaluarRespuestas(s: State) {
@@ -131,6 +143,10 @@ export function evaluarRespuestas(s: State) {
       case "receptor": ok = avisado && i.valvulas["XV-204D"] === 0; break;
       case "bombaCamisa": ok = s.motores["P-204JB"].funciona; break;
       case "vacioBomba": ok = avisado && i.lazos["TIC-204"].sp <= 70; break;
+      case "telaRota": ok = avisado && !s.motores["P-207"].funciona; break;
+      case "vacioSecado": ok = avisado && s.valvulas["XV-210P"].pos <= 5 && s.fn.p >= 0.9; break; // romper el vacío con N₂: deja de entrar aire
+      case "agitadorSecador": ok = avisado && s.fn.alturaSp >= 90; break;
+      case "bascula": ok = avisado && s.envasado.cerrados.every((e) => e.t < (f.desde ?? 0)); break;
       default: ok = avisado; // vacio, disco, nitrogeno, camisaSucia, tcuAtascada, aire: lo primero es avisar
     }
     if (ok) f.respuesta = s.t;

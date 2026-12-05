@@ -3,7 +3,8 @@
 // permisivos, con todas las etiquetas. Lo usan el motor y la pantalla. Todo es ficticio; las cifras marcadas «VE» son
 // valores de ejemplo coherentes entre sí (el origen de cada una está en el documento).
 //
-// Historial de cambios: n.º 1 (5/12/2026), versión inicial de la fase 0.
+// Historial de cambios: n.º 1 (5/12/2026), versión inicial de la fase 0. n.º 5 (5/12/2026, decisión 13): filtro-secador
+// FN-210, centrífuga C-215 por cargas, receptor D-210, envasado y su hoja (apartado 14 del documento).
 
 import type {
   AlarmDef, AreaId, DestinoDescarga, Fluido, HtId, InterlockId, LazoId, LineaId, LoopMode, MotorId, PasoId,
@@ -40,7 +41,7 @@ export type RecipienteDef = {
   mantaN2?: number;
   /** Contenido previsto y estado de la etiqueta (para el faceplate). */
   contenido?: string;
-  /** Sumidero fuera de alcance (C-215, FN-210) o almacén sin límite práctico (T-210). */
+  /** Almacén sin límite práctico (T-210). C-215 y FN-210 ya no lo son: tienen su modelo (apartado 14). */
   sumidero?: boolean;
 };
 
@@ -103,12 +104,16 @@ export const RECIPIENTES: Record<RecipienteId, RecipienteDef> = {
     capacidadL: 20000, diametro: 2.8, material: "Acero inoxidable", sumidero: true,
   },
   "C-215": {
-    id: "C-215", nombre: "C-215", descripcion: "Centrífuga de cesta vertical, inertizada (solo recibe; destino por defecto)",
-    area: "fondo", capacidadL: 1000, diametro: 1.25, material: "Acero inoxidable", sumidero: true,
+    id: "C-215", nombre: "C-215", descripcion: "Centrífuga de cesta vertical con rasqueta, inertizada (alternativa si lo dice la hoja)",
+    area: "aislamiento", capacidadL: 1000, diametro: 1.25, material: "Acero inoxidable",
   },
   "FN-210": {
-    id: "FN-210", nombre: "FN-210", descripcion: "Filtro Nutsche cerrado (solo recibe; destino alternativo)", area: "fondo",
-    capacidadL: 4000, diametro: 2.0, material: "Acero inoxidable", sumidero: true,
+    id: "FN-210", nombre: "FN-210", descripcion: "Filtro-secador agitado (tipo Nutsche) con camisa, palas que suben y bajan, vacío y N₂", area: "aislamiento",
+    capacidadL: 4000, diametro: 2.0, material: "Acero inoxidable",
+  },
+  "D-210": {
+    id: "D-210", nombre: "D-210", descripcion: "Receptor del condensado del secado del FN-210", area: "aislamiento",
+    capacidadL: 500, diametro: 0.8, material: "Acero inoxidable",
   },
 };
 
@@ -129,6 +134,16 @@ export const EQUIPOS: { id: string; descripcion: string; area: AreaId; datos: st
   { id: "E-204V", descripcion: "Condensador de venteo con glicol, antes de la bomba de vacío", area: "cabeza", datos: "Trampa fría" },
   { id: "SC-201", descripcion: "Lavador de gases (destino del venteo)", area: "servicios", datos: "Solo cuenta emisiones" },
   { id: "PSV-204", descripcion: "Disco de ruptura y válvula de seguridad del R-204", area: "reactor", datos: "Tarados a 3,0 bar g; PI-204D entre los dos" },
+  // Cambio n.º 5 (apartado 14.1)
+  { id: "M-210", descripcion: "Agitador de palas del FN-210 con elevación hidráulica (sube y baja)", area: "aislamiento", datos: "8 rpm; elevación 1 %/s (100 s de arriba abajo); II-210 en % de la nominal" },
+  { id: "TCU-210", descripcion: "Unidad de la camisa del FN-210 (agua templada o caliente)", area: "aislamiento", datos: "TIC-210 de 5 a 90 °C; la camisa sigue la consigna con una constante de 10 min" },
+  { id: "PCV-210", descripcion: "Regulador de N₂ del FN-210", area: "aislamiento", datos: "1,0 bar g para filtrar y soplar" },
+  { id: "PSV-210", descripcion: "Válvula de seguridad del FN-210", area: "aislamiento", datos: "Tarada a 2,0 bar g; I-13 corta el N₂ a 1,5 bar g" },
+  { id: "E-210", descripcion: "Condensador del secado del FN-210, con glicol", area: "aislamiento", datos: "Glicol a −10 °C; el condensado va a D-210" },
+  { id: "P-211", descripcion: "Bomba de vacío seca del secado del FN-210", area: "aislamiento", datos: "Hasta 30 mbar abs con el equipo estanco" },
+  { id: "WI-210E", descripcion: "Báscula de envasado bajo la descarga lateral XV-210D", area: "aislamiento", datos: "0–600 kg, división 0,1 kg; se verifica con la pesa patrón de 20 kg" },
+  { id: "M-215", descripcion: "Motor de la cesta de C-215 con variador", area: "aislamiento", datos: "0–1200 rpm; carga a 800, escurre a 1000, rasquetea a 60 rpm" },
+  { id: "Rasqueta C-215", descripcion: "Cuchilla que corta la torta de la cesta y la deja caer por la tolva a XV-215D", area: "aislamiento", datos: "Ciclo de 2 min a ≤ 100 rpm; deja un talón de 3 kg" },
 ];
 
 /* ───────────────────────────── Instrumentos (2.2) ───────────────────────────── */
@@ -232,13 +247,13 @@ export const INSTRUMENTOS_LISTA: InstrumentoDef[] = [
   ins("LI-208", "Nivel de T-208 (aguas madres)", "%", 1, "fondo", "T-208", { rango: [0, 100], limites: { alto: 85 } }),
   ins("LI-208.L", "Contenido de T-208 (aguas madres)", "L", 0, "fondo", "T-208"),
   ins("LI-209", "Nivel de T-209 (limpieza y destilado)", "%", 1, "fondo", "T-209", { rango: [0, 100], limites: { alto: 85 } }),
-  txt("XI-215", "Estado de la centrífuga C-215 («lista para cargar», «parada»)", "fondo", "C-215"),
-  ins("SI-215", "Velocidad de la centrífuga C-215", "rpm", 0, "fondo", "C-215", { rango: [0, 1500] }),
-  ins("LI-215", "Líquido en la cesta de C-215", "L", 0, "fondo", "C-215", { rango: [0, 500], limites: { alto: 300 } }),
-  ins("WI-215", "Torta estimada en la cesta de C-215", "kg", 0, "fondo", "C-215"),
-  txt("XI-210", "Estado del filtro FN-210 («listo para recibir», «no listo»)", "fondo", "FN-210"),
-  ins("LI-210F", "Líquido sobre la torta en FN-210", "L", 0, "fondo", "FN-210", { rango: [0, 4000] }),
-  ins("WI-210F", "Torta estimada en FN-210", "kg", 0, "fondo", "FN-210"),
+  txt("XI-215", "Estado de la centrífuga C-215 («lista para cargar», «parada»)", "aislamiento", "C-215"),
+  ins("SI-215", "Velocidad de la centrífuga C-215", "rpm", 0, "aislamiento", "C-215", { rango: [0, 1500] }),
+  ins("LI-215", "Líquido en la cesta de C-215", "L", 0, "aislamiento", "C-215", { rango: [0, 500], limites: { alto: 300 } }),
+  ins("WI-215", "Torta estimada en la cesta de C-215", "kg", 0, "aislamiento", "C-215"),
+  txt("XI-210", "Estado del filtro FN-210 («listo para recibir», «no listo»)", "aislamiento", "FN-210"),
+  ins("LI-210F", "Líquido sobre la torta en FN-210", "L", 0, "aislamiento", "FN-210", { rango: [0, 4000] }),
+  ins("WI-210F", "Torta estimada en FN-210", "kg", 0, "aislamiento", "FN-210"),
   // Servicios
   ins("PI-N2", "Presión de la red de nitrógeno", "bar g", 1, "servicios", "Red de N₂", { limites: { bajo: 4 } }),
   ins("PI-AI", "Presión del aire de instrumentos", "bar g", 1, "servicios", "Aire de instrumentos", { limites: { bajo: 4.5 } }),
@@ -247,6 +262,23 @@ export const INSTRUMENTOS_LISTA: InstrumentoDef[] = [
   ins("FI-CW", "Caudal de agua de torre a la TCU", "m³/h", 1, "servicios", "Agua de torre", { limites: { bajo: 5 } }),
   ins("TI-GL", "Temperatura del glicol", "°C", 1, "servicios", "Glicol"),
   ins("LI-210", "Nivel del almacén de tolueno T-210", "%", 0, "servicios", "T-210", { rango: [0, 100] }),
+  // Cambio n.º 5 (apartado 14.1): filtro-secador FN-210, centrífuga C-215 y envasado
+  ins("AI-210", "Oxígeno en la cabeza del FN-210", "%", 2, "aislamiento", "FN-210", { rango: [0, 21], limites: { alto: 2 } }),
+  ins("PI-210", "Presión del FN-210", "bar g", 2, "aislamiento", "FN-210", { rango: [-1, 2.5], limites: { alto: 1.3 } }),
+  ins("PI-210.abs", "Presión del FN-210 en absoluta", "mbar abs", 0, "aislamiento", "FN-210", { rango: [0, 3500] }),
+  ins("TI-210", "Temperatura del producto en el FN-210 (sonda A, en la placa)", "°C", 1, "aislamiento", "FN-210", { rango: [-20, 150], limites: { alto: 55 } }),
+  ins("TI-210B", "Temperatura del producto en el FN-210 (sonda B, en el eje de las palas)", "°C", 1, "aislamiento", "FN-210", { rango: [-20, 150], limites: { alto: 55 } }),
+  ins("TI-210J", "Temperatura de la camisa del FN-210", "°C", 1, "aislamiento", "TCU-210", { rango: [-20, 150] }),
+  ins("TIC-210", "Consigna de la camisa del FN-210", "°C", 1, "aislamiento", "TCU-210", { rango: [0, 100] }),
+  ins("ZI-210", "Altura de las palas de M-210 (100 arriba, 0 sobre la placa)", "%", 0, "aislamiento", "M-210", { rango: [0, 100] }),
+  ins("SI-210", "Giro del agitador M-210", "rpm", 0, "aislamiento", "M-210", { rango: [0, 20] }),
+  ins("II-210", "Intensidad del motor de M-210 (100 = nominal)", "%", 0, "aislamiento", "M-210", { rango: [0, 200], limites: { alto: 110 } }),
+  ins("FI-210S", "Caudal de filtrado del FN-210 a T-208", "L/min", 0, "aislamiento", "FN-210", { rango: [0, 300] }),
+  ins("LI-210C", "Condensado del secado en D-210", "L", 0, "aislamiento", "D-210", { rango: [0, 500], limites: { alto: 425 } }),
+  ins("WI-210E", "Báscula de envasado (neto del envase en la báscula)", "kg", 1, "aislamiento", "WI-210E", { rango: [0, 600] }),
+  txt("XI-210E", "Envase en la báscula de envasado", "aislamiento", "WI-210E"),
+  txt("SG-215", "Mirilla del filtrado de C-215 (claro o turbio)", "aislamiento", "C-215"),
+  txt("XI-215R", "Rasqueta de C-215", "aislamiento", "C-215"),
 ];
 
 export const INSTRUMENTOS: Record<string, InstrumentoDef> = Object.fromEntries(
@@ -309,6 +341,16 @@ export const VALVULAS: Record<ValvulaId, ValvulaDef> = {
   "HV-206F": hv("HV-206F", true, "Manual reguladora después de XV-206F", "XV-206F", "Ruta de S-206", "S206-FONDO", "fondo", "Para frenar al ver llegar la interfase"),
   "XV-206W": xv("XV-206W", "FC", "Fase inferior de S-206 a T-207", "Ruta de S-206", "T-207", "S206-T207", "fondo", "P-7"),
   "XV-206R": xv("XV-206R", "FC", "Retorno de S-206 al R-204 con P-208", "Ruta de S-206", "P-208", "S206-R204", "fondo", "P-7"),
+  // Cambio n.º 5 (apartado 14.1)
+  "XV-210B": xv("XV-210B", "FC", "Relleno de HT-214 desde T-210 con P-210", "P-210", "HT-214", "T210-HT214", "ht", "La cierra el operador al llegar al peso (WI-214)"),
+  "XV-214F": xv("XV-214F", "FC", "Tolueno frío de HT-214 a la bola de lavado del FN-210", "HT-214", "FN-210", "HT214-FN210", "aislamiento", "Por gravedad con HV-214; con el FN-210 a presión no baja. I-05 no la deja abrir con O₂ > 2 % en el FN-210"),
+  "XV-214C": xv("XV-214C", "FC", "Tolueno frío de HT-214 al tubo de lavado de la cesta de C-215", "HT-214", "C-215", "HT214-C215", "aislamiento", "Por gravedad con HV-214"),
+  "XV-210N": xv("XV-210N", "FC", "Nitrógeno al FN-210 por PCV-210 (1,0 bar g)", "Red de N₂", "FN-210", "N2-FN210", "aislamiento", "P-8; I-13 la cierra a 1,5 bar g"),
+  "XV-210V": xv("XV-210V", "FC", "Venteo del FN-210 al lavador", "FN-210", "SC-201", "FN210-VENT", "aislamiento", "P-8"),
+  "XV-210P": xv("XV-210P", "FC", "Vacío del FN-210 por el condensador E-210 y P-211", "FN-210", "E-210", "FN210-E210", "aislamiento", "P-8"),
+  "XV-210S": xv("XV-210S", "FC", "Salida del filtrado (bajo la placa) del FN-210 a T-208", "FN-210", "T-208", "FN210-T208", "aislamiento", "I-08 para el filtrado si T-208 llega al 95 %"),
+  "XV-210D": xv("XV-210D", "FC", "Descarga lateral de producto seco del FN-210", "FN-210", "Envase", "FN210-ENV", "aislamiento", "P-9: solo a presión atmosférica, palas en marcha y envase en la báscula"),
+  "XV-215D": xv("XV-215D", "FC", "Tolva de la torta de C-215 al FN-210", "C-215", "FN-210", "C215-FN210", "aislamiento", "P-10: FN-210 listo para recibir"),
 };
 
 export const VALVULAS_LAZO: Record<ValvulaLazoId, { descripcion: string; lazo: LazoId; fallo: "FC" | "FO"; linea: LineaId }> = {
@@ -329,9 +371,13 @@ export const MOTORES: Record<MotorId, { descripcion: string; tipo: "agitador" | 
   "P-207": { descripcion: "Bomba de membrana neumática de la suspensión (a C-215 o FN-210)", tipo: "bomba", area: "fondo", datos: "100 L/min fijos", linea: "FONDO-P207" },
   "P-208": { descripcion: "Bomba centrífuga de retorno de la bola S-206 al R-204", tipo: "bomba", area: "fondo", datos: "100 L/min fijos", linea: "S206-R204" },
   "P-209": { descripcion: "Bomba de vaciado de D-204 a T-209", tipo: "bomba", area: "cabeza", datos: "150 L/min", linea: "D204-T209" },
-  "P-210": { descripcion: "Bomba de T-210 a HT-211 (limpieza)", tipo: "bomba", area: "servicios", datos: "150 L/min", linea: "T210-HT211" },
+  "P-210": { descripcion: "Bomba de T-210 a HT-211 (limpieza) y a HT-214 (lavados de la torta)", tipo: "bomba", area: "servicios", datos: "150 L/min", linea: "T210-HT211" },
   "P-204J": { descripcion: "Bomba de circulación de la camisa", tipo: "bomba", area: "reactor", datos: "8 kg/s", linea: "TCU-CAMISA" },
   "P-204JB": { descripcion: "Bomba de circulación de reserva de la camisa", tipo: "bomba", area: "reactor", datos: "8 kg/s", linea: "TCU-CAMISA" },
+  // Cambio n.º 5 (apartado 14.1)
+  "M-210": { descripcion: "Agitador de palas del FN-210 (la altura se manda aparte)", tipo: "agitador", area: "aislamiento", datos: "8 rpm" },
+  "P-211": { descripcion: "Bomba de vacío seca del secado del FN-210", tipo: "bomba", area: "aislamiento", datos: "Hasta 30 mbar abs", linea: "FN210-E210" },
+  "M-215": { descripcion: "Motor de la cesta de C-215 (la velocidad se manda con SIC-215)", tipo: "agitador", area: "aislamiento", datos: "0–1200 rpm, 10 rpm/s" },
 };
 
 /* ───────────────────────────── Lazos ───────────────────────────── */
@@ -369,7 +415,7 @@ export const TOTALIZADORES: Record<TotalizadorId, TotalizadorDef> = {
   "WQ-212A": { id: "WQ-212A", descripcion: "Llenado de HT-212 desde la red de agua purificada", recipiente: "HT-212", sentido: "ganancia", corta: false, valvula: "XV-212A", objetivoHoja: 600, preavisoDef: 30, anticipoDef: 0, aviso: "212A" },
   "WQ-212": { id: "WQ-212", descripcion: "Carga desde HT-212 (agua del lavado 2)", recipiente: "HT-212", sentido: "perdida", corta: false, valvula: "XV-212", objetivoHoja: 600, preavisoDef: 30, anticipoDef: 0, aviso: "212" },
   "WQ-213": { id: "WQ-213", descripcion: "Carga desde HT-213 (bicarbonato del lavado 1)", recipiente: "HT-213", sentido: "perdida", corta: false, valvula: "XV-213", objetivoHoja: 800, preavisoDef: 30, anticipoDef: 0, aviso: "213" },
-  "WQ-214": { id: "WQ-214", descripcion: "Carga desde HT-214 (tolueno de aclarado)", recipiente: "HT-214", sentido: "perdida", corta: false, valvula: "XV-214", objetivoHoja: 300, preavisoDef: 20, anticipoDef: 0, aviso: "214" },
+  "WQ-214": { id: "WQ-214", descripcion: "Salida de HT-214 (aclarado del R-204 y lavados de la torta en FN-210 o C-215)", recipiente: "HT-214", sentido: "perdida", corta: false, valvula: "XV-214", objetivoHoja: 300, preavisoDef: 20, anticipoDef: 0, aviso: "214" },
   "FQ-205": { id: "FQ-205", descripcion: "Total de B dosificado (para P-205 y cierra XV-205 al llegar)", recipiente: "HT-205", sentido: "perdida", corta: true, valvula: "XV-205", objetivoHoja: 600, preavisoDef: 0, anticipoDef: 0.5 },
 };
 
@@ -424,8 +470,8 @@ export const LINEAS: Record<LineaId, LineaDef> = {
   "FONDO-S206": ln("FONDO-S206", "Ruta de fondo", "S-206", "acuosa", "L/min", ["XV-206"], "fondo", "Fase inferior o mezcla a la bola de fondo"),
   "P207-C215": ln("P207-C215", "P-207", "C-215", "suspension", "L/min", ["XV-210C"], "fondo", "Suspensión a la centrífuga", "P-207"),
   "P207-FN210": ln("P207-FN210", "P-207", "FN-210", "suspension", "L/min", ["XV-210F"], "fondo", "Suspensión al filtro", "P-207"),
-  "C215-T208": ln("C215-T208", "C-215", "T-208", "organica", "L/min", [], "fondo", "Aguas madres de la centrífuga"),
-  "FN210-T208": ln("FN210-T208", "FN-210", "T-208", "organica", "L/min", [], "fondo", "Filtrado del Nutsche"),
+  "C215-T208": ln("C215-T208", "C-215", "T-208", "organica", "L/min", [], "aislamiento", "Aguas madres y lavado de la centrífuga"),
+  "FN210-T208": ln("FN210-T208", "FN-210", "T-208", "organica", "L/min", ["XV-210S"], "aislamiento", "Filtrado y lavados del filtro-secador"),
   "S206-FONDO": ln("S206-FONDO", "S-206", "Ruta de S-206", "acuosa", "L/min", ["XV-206F", "HV-206F"], "fondo", "Salida de fondo de la bola, con AI-206C"),
   "S206-T207": ln("S206-T207", "Ruta de S-206", "T-207", "acuosa", "L/min", ["XV-206W"], "fondo", "Fase inferior de la bola a T-207"),
   "S206-R204": ln("S206-R204", "Ruta de S-206", "R-204", "organica", "L/min", ["XV-206R"], "fondo", "Retorno de la orgánica al reactor", "P-208"),
@@ -435,6 +481,16 @@ export const LINEAS: Record<LineaId, LineaDef> = {
   "VAPOR-E204H": ln("VAPOR-E204H", "Vapor", "E-204H", "vapor", "kg/h", ["TV-204H"], "reactor", "Vapor de calefacción de la TCU"),
   "CW-E204W": ln("CW-E204W", "Agua de torre", "E-204W", "agua", "m³/h", ["TV-204W"], "reactor", "Agua de torre de la TCU"),
   "GL-E204G": ln("GL-E204G", "Glicol", "E-204G", "glicol", "m³/h", ["TV-204G"], "reactor", "Glicol de la TCU"),
+  // Cambio n.º 5 (apartado 14.1)
+  "T210-HT214": ln("T210-HT214", "T-210", "HT-214", "organica", "L/min", ["HV-210", "XV-210B"], "servicios", "Relleno de HT-214 con tolueno para los lavados de la torta", "P-210"),
+  "HT214-FN210": ln("HT214-FN210", "HT-214", "FN-210", "organica", "L/min", ["HV-214", "XV-214F"], "aislamiento", "Tolueno frío a la bola de lavado del FN-210"),
+  "HT214-C215": ln("HT214-C215", "HT-214", "C-215", "organica", "L/min", ["HV-214", "XV-214C"], "aislamiento", "Tolueno frío al tubo de lavado de la cesta"),
+  "N2-FN210": ln("N2-FN210", "Red de N₂ (PCV-210)", "FN-210", "n2", "mol/s", ["XV-210N"], "aislamiento", "Nitrógeno para filtrar, soplar, inertizar y romper el vacío"),
+  "FN210-VENT": ln("FN210-VENT", "FN-210", "SC-201", "gases", "mol/s", ["XV-210V"], "aislamiento", "Venteo del FN-210 al lavador"),
+  "FN210-E210": ln("FN210-E210", "FN-210", "E-210", "vaporProceso", "kg/h", ["XV-210P"], "aislamiento", "Vapor de tolueno del secado al condensador (vacío de P-211)", "P-211"),
+  "E210-D210": ln("E210-D210", "E-210", "D-210", "condensado", "kg/h", [], "aislamiento", "Condensado del secado"),
+  "C215-FN210": ln("C215-FN210", "C-215", "FN-210", "solido", "kg/h", ["XV-215D"], "aislamiento", "Torta húmeda de la cesta al FN-210 por la tolva"),
+  "FN210-ENV": ln("FN210-ENV", "FN-210", "Envase", "solido", "kg/h", ["XV-210D"], "aislamiento", "Producto seco al bidón o big-bag de la báscula"),
 };
 
 /* ───────────────────────────── Alarmas (3.13 y las 25 de hoy) ───────────────────────────── */
@@ -498,6 +554,15 @@ const ALARMAS_V2: AlarmDef[] = [
   { id: "AIR", tag: "PI-AI", text: "Presión baja de aire de instrumentos: válvulas automáticas a posición de fallo", prio: "alta" },
   { id: "PVH", tag: "PIC-204", text: "El vacío no llega a la consigna en 15 min", prio: "media" },
   { id: "ESD", tag: "I-10", text: "Paro de emergencia activado", prio: "alta" },
+  // Cambio n.º 5 (apartado 14.5)
+  { id: "PAH-210", tag: "PI-210", text: "Presión alta en el FN-210 (> 1,3 bar g)", prio: "media" },
+  { id: "PVH-210", tag: "PI-210", text: "El vacío del FN-210 no baja de 100 mbar abs en 15 min con P-211 en marcha", prio: "media" },
+  { id: "TAH-210", tag: "TI-210", text: "Producto por encima de 55 °C en el FN-210", prio: "alta" },
+  { id: "TDA-210", tag: "TI-210/B", text: "Las dos sondas de producto del FN-210 no coinciden (más de 3 °C)", prio: "media" },
+  { id: "OAH-210", tag: "AI-210", text: "Oxígeno por encima del 2 % en el FN-210 con disolvente dentro", prio: "alta" },
+  { id: "IAH-210", tag: "II-210", text: "Sobreintensidad en M-210: las palas no pueden con la torta", prio: "alta" },
+  { id: "WAH-210E", tag: "WI-210E", text: "Envase con 50 kg netos: cierra XV-210D (aviso; no cierra nada)", prio: "media" },
+  { id: "SAH-215", tag: "SG-215", text: "Filtrado turbio en C-215: sale sólido con las aguas madres", prio: "media" },
 ];
 
 export const ALARMAS: AlarmDef[] = [...ALARMAS_V1, ...ALARMAS_V2];
@@ -517,6 +582,8 @@ export const INTERLOCKS: Record<InterlockId, { causa: string; accion: string; re
   "I-10": { causa: "Paro de emergencia del R-204 (seta en campo o botón en el DCS)", accion: "Para B, cierra todas las entradas, calor a 0 y frío al máximo; mantiene la agitación", rearme: "Rearme manual del operador" },
   "I-11": { causa: "Bomba P-207, P-208, P-209 o P-210 sin líquido en el origen durante 10 s", accion: "Para la bomba (marcha en seco)", rearme: "Al volver a arrancarla" },
   "I-12": { causa: "Sin circulación en la camisa (FI-204J < 2 kg/s durante 10 s)", accion: "Cierra el vapor de la TCU", rearme: "Al volver la circulación" },
+  "I-13": { causa: "Presión del FN-210 de 1,5 bar g o más", accion: "Cierra XV-210N y XV-210F (nitrógeno y entrada de suspensión)", rearme: "Al bajar la presión" },
+  "I-14": { causa: "Sobreintensidad de M-210 (II-210 ≥ 130 % durante 3 s)", accion: "Para M-210 (disparo térmico)", rearme: "Rearme manual del motor; antes, subir las palas" },
 };
 
 export const PERMISIVOS: Record<PermisivoId, string> = {
@@ -527,6 +594,9 @@ export const PERMISIVOS: Record<PermisivoId, string> = {
   "P-5": "Vapor de la TCU solo con P-204J o P-204JB en marcha",
   "P-6": "XV-210C solo con C-215 lista para cargar; XV-210F solo con FN-210 listo para recibir; nunca las dos",
   "P-7": "XV-206W y XV-206R: solo una abierta; P-208 solo con XV-206R abierta",
+  "P-8": "FN-210: XV-210P (vacío) no abre con XV-210N o XV-210V abiertas, y estas no abren con XV-210P abierta; P-211 solo con XV-210N cerrada",
+  "P-9": "XV-210D (descarga lateral) solo con el FN-210 a presión atmosférica (±50 mbar), M-210 en marcha y un envase en la báscula",
+  "P-10": "XV-215D solo con el FN-210 listo para recibir; la rasqueta de C-215 solo con la cesta a ≤ 100 rpm y XV-215D abierta",
 };
 
 /* ───────────────────────────── Pasos de la hoja (1.2) ───────────────────────────── */
@@ -550,12 +620,21 @@ export const PASOS_V2: { id: PasoId; n: number; titulo: string; tramo: "A" | "B"
   { id: "ipc2", n: 16, titulo: "Control en proceso 2 (Karl Fischer)", tramo: "C" },
   { id: "siembra", n: 17, titulo: "Siembra y maduración", tramo: "D" },
   { id: "cristalizacion", n: 18, titulo: "Cristalización", tramo: "D" },
-  { id: "descarga", n: 19, titulo: "Descarga de la suspensión a centrífuga o filtro", tramo: "D" },
-  { id: "limpieza", n: 20, titulo: "Limpieza", tramo: "E" },
-  { id: "cierre", n: 21, titulo: "Cierre de la hoja", tramo: "E" },
+  // Cambio n.º 5 (apartado 14.6): el lote sigue hasta el producto seco envasado; «cierre» va al final
+  { id: "preparacionFN", n: 19, titulo: "Preparación e inertización del filtro-secador FN-210", tramo: "D" },
+  { id: "descarga", n: 20, titulo: "Descarga de la suspensión al filtro-secador o a la centrífuga", tramo: "D" },
+  { id: "filtracion", n: 21, titulo: "Filtración en el FN-210", tramo: "E" },
+  { id: "lavadoTorta", n: 22, titulo: "Lavado de la torta con tolueno frío", tramo: "E" },
+  { id: "soplado", n: 23, titulo: "Escurrido y soplado con N₂", tramo: "E" },
+  { id: "secadoFN", n: 24, titulo: "Secado a vacío en el FN-210", tramo: "E" },
+  { id: "lod", n: 25, titulo: "Control en proceso 3 (pérdida por secado)", tramo: "E" },
+  { id: "enfriadoFN", n: 26, titulo: "Enfriado del producto y vacío roto con N₂", tramo: "E" },
+  { id: "envasado", n: 27, titulo: "Descarga y envasado del producto seco", tramo: "E" },
+  { id: "limpieza", n: 28, titulo: "Limpieza del reactor", tramo: "E" },
+  { id: "cierre", n: 29, titulo: "Cierre de la hoja", tramo: "E" },
 ];
 
 export const DESTINOS: Record<DestinoDescarga, { nombre: string; valvula: XvId; linea: LineaId; listo: string; noListo: string }> = {
   "C-215": { nombre: "Centrífuga C-215", valvula: "XV-210C", linea: "P207-C215", listo: "lista para cargar", noListo: "parada" },
-  "FN-210": { nombre: "Filtro FN-210", valvula: "XV-210F", linea: "P207-FN210", listo: "listo para recibir", noListo: "no listo" },
+  "FN-210": { nombre: "Filtro-secador FN-210", valvula: "XV-210F", linea: "P207-FN210", listo: "listo para recibir", noListo: "no listo" },
 };

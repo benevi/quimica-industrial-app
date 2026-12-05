@@ -508,6 +508,16 @@ export function Patrones() {
         <circle cx="1" cy="1" r="0.8" fill="var(--liq-puntos)" />
         <circle cx="3" cy="3" r="0.8" fill="var(--liq-puntos)" />
       </pattern>
+      <pattern id="tortaHumeda" width="5" height="5" patternUnits="userSpaceOnUse">
+        <rect width="5" height="5" fill="var(--torta-humeda)" />
+        <circle cx="1.2" cy="1.2" r="0.9" fill="var(--liq-puntos)" />
+        <circle cx="3.7" cy="3.7" r="0.9" fill="var(--liq-puntos)" />
+      </pattern>
+      <pattern id="tortaSeca" width="6" height="6" patternUnits="userSpaceOnUse">
+        <rect width="6" height="6" fill="var(--torta-seca)" />
+        <circle cx="1.5" cy="1.5" r="0.7" fill="var(--liq-puntos)" />
+        <circle cx="4.5" cy="4.5" r="0.7" fill="var(--liq-puntos)" />
+      </pattern>
       <linearGradient id="medio" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0.5" stopColor="var(--surface)" />
         <stop offset="0.5" stopColor="var(--accent)" />
@@ -529,6 +539,165 @@ export function Caja({ sel, x, y, w, h, titulo, lineas = [], label }: { sel: Sel
           {l}
         </T>
       ))}
+    </Pulsable>
+  );
+}
+
+/* ───────────────────────────── Aislamiento y secado ───────────────────────────── */
+
+const fr = (v: number) => Math.max(0, Math.min(1, Number.isFinite(v) ? v : 0));
+
+/**
+ * Filtro-secador agitado (tipo Nutsche), solo el dibujo: recipiente cilíndrico con tapa abombada, camisa, placa
+ * filtrante, torta, líquido sobre la torta, agitador de palas que sube y baja y boca de descarga lateral. Lo que se
+ * pulsa (válvulas, motor, lecturas) lo pone la región del sinóptico encima. Fracciones de 0 a 1:
+ * `liquido` (altura del líquido sobre la torta respecto a la zona útil), `torta` (altura de la torta), `altura` del
+ * agitador (0 abajo, sobre la placa; 1 arriba del todo). `humeda`: la torta aún lleva disolvente (trama más oscura;
+ * el valor de humedad va siempre escrito al lado).
+ */
+export function FiltroSecadorDibujo({ x, y, w, h, liquido, torta, altura, gira, humeda, camisa, tipoLiquido = "organica" }: {
+  x: number; y: number; w: number; h: number; liquido: number; torta: number; altura: number; gira: boolean; humeda: boolean;
+  camisa: "caliente" | "fria" | "parada"; tipoLiquido?: "organica" | "suspension";
+}) {
+  const yPlaca = y + h * 0.8;
+  const util = yPlaca - (y + h * 0.18);
+  const hT = fr(torta) * util * 0.45;
+  const hL = fr(liquido) * (util - hT);
+  const ySupTorta = yPlaca - hT;
+  // Las palas bajan hasta la placa: con la altura baja se ven dentro de la torta
+  const yPalaMin = yPlaca - 6;
+  const yPalaMax = y + h * 0.3;
+  const yPala = yPalaMin - fr(altura) * Math.max(0, yPalaMin - yPalaMax);
+  const cx = x + w / 2;
+  const trazoCamisa = camisa === "caliente" ? "var(--f-vapor)" : camisa === "fria" ? "var(--f-agua)" : "var(--pipe)";
+  const clip = `clip-fs-${Math.round(x)}-${Math.round(y)}`;
+  // Cuerpo: tapa abombada arriba, fondo plano bajo la placa con salida del filtrado
+  const cuerpo = `M${x} ${y + h * 0.16} Q${x} ${y} ${cx} ${y} Q${x + w} ${y} ${x + w} ${y + h * 0.16} V${y + h - 10} Q${x + w} ${y + h} ${x + w - 14} ${y + h} H${x + 14} Q${x} ${y + h} ${x} ${y + h - 10} Z`;
+  return (
+    <g pointerEvents="none">
+      <defs>
+        <clipPath id={clip}>
+          <path d={cuerpo} />
+        </clipPath>
+      </defs>
+      {/* Camisa: de la placa hasta un poco por encima de la torta máxima */}
+      <path
+        d={`M${x - 7} ${y + h * 0.34} V${y + h + 7} H${x + w + 7} V${y + h * 0.34}`}
+        fill="none"
+        stroke={trazoCamisa}
+        strokeWidth={camisa === "parada" ? 3 : 5}
+        strokeLinejoin="round"
+      />
+      <path d={cuerpo} fill="var(--equipo-fondo)" stroke="var(--equipo)" strokeWidth={1.6} />
+      <g clipPath={`url(#${clip})`}>
+        {hL > 0.3 && (
+          <rect className={css.nivel} x={x} y={ySupTorta - hL} width={w} height={hL} fill={tipoLiquido === "suspension" ? "url(#cristales)" : "var(--liq-organica)"} />
+        )}
+        {hT > 0.3 && <rect className={css.nivel} x={x} y={ySupTorta} width={w} height={hT} fill={humeda ? "url(#tortaHumeda)" : "url(#tortaSeca)"} />}
+        {/* Bajo la placa: cámara del filtrado */}
+        <rect x={x} y={yPlaca + 3} width={w} height={y + h - yPlaca} fill="var(--vidrio)" />
+      </g>
+      {/* Placa filtrante (malla perforada) */}
+      <line x1={x + 2} y1={yPlaca} x2={x + w - 2} y2={yPlaca} stroke="var(--equipo)" strokeWidth={4} strokeDasharray="5 3" />
+      {/* Agitador: motorreductor arriba, eje y palas a la altura que diga el cilindro hidráulico */}
+      <line x1={cx} y1={y - 16} x2={cx} y2={yPala} stroke="var(--equipo)" strokeWidth={3} />
+      <g className={gira ? css.palas : undefined} style={{ transformOrigin: `${cx}px ${yPala}px` }}>
+        <path
+          d={`M${x + w * 0.12} ${yPala + 4} L${x + w * 0.2} ${yPala - 3} H${x + w * 0.8} L${x + w * 0.88} ${yPala + 4}`}
+          fill="none"
+          stroke="var(--equipo)"
+          strokeWidth={3.5}
+          strokeLinejoin="round"
+        />
+      </g>
+      {/* Boca de descarga lateral, a ras de la placa */}
+      <rect x={x + w} y={yPlaca - 16} width={14} height={14} fill="var(--equipo-fondo)" stroke="var(--equipo)" strokeWidth={1.4} />
+    </g>
+  );
+}
+
+/**
+ * Centrífuga de cesta vertical, solo el dibujo: carcasa, cesta perforada, torta pegada a la pared de la cesta, anillo
+ * de líquido cuando gira (o charco en el fondo si está parada), eje y motor debajo, rascador y salida de torta por abajo.
+ */
+export function CentrifugaDibujo({ x, y, w, h, liquido, torta, gira, humeda }: {
+  x: number; y: number; w: number; h: number; liquido: number; torta: number; gira: boolean; humeda: boolean;
+}) {
+  const bx = x + 14;
+  const by = y + 16;
+  const bw = w - 28;
+  const bh = h - 40;
+  const eT = fr(torta) * bw * 0.28;
+  const eL = fr(liquido) * bw * 0.16;
+  const cx = x + w / 2;
+  return (
+    <g pointerEvents="none">
+      {/* Carcasa */}
+      <rect x={x} y={y} width={w} height={h} rx={10} fill="var(--equipo-fondo)" stroke="var(--equipo)" strokeWidth={1.6} />
+      {/* Cesta perforada */}
+      <path d={`M${bx} ${by} V${by + bh} H${bx + bw} V${by}`} fill="none" stroke="var(--equipo)" strokeWidth={3} strokeDasharray="4 3" />
+      {eT > 0.3 && (
+        <g>
+          <rect className={css.nivel} x={bx + 2} y={by + 2} width={eT} height={bh - 4} fill={humeda ? "url(#tortaHumeda)" : "url(#tortaSeca)"} />
+          <rect className={css.nivel} x={bx + bw - 2 - eT} y={by + 2} width={eT} height={bh - 4} fill={humeda ? "url(#tortaHumeda)" : "url(#tortaSeca)"} />
+        </g>
+      )}
+      {eL > 0.3 &&
+        (gira ? (
+          <g>
+            <rect className={css.nivel} x={bx + 2 + eT} y={by + 2} width={eL} height={bh - 4} fill="var(--liq-organica)" />
+            <rect className={css.nivel} x={bx + bw - 2 - eT - eL} y={by + 2} width={eL} height={bh - 4} fill="var(--liq-organica)" />
+          </g>
+        ) : (
+          <rect className={css.nivel} x={bx + 2 + eT} y={by + bh - 2 - eL * 2} width={bw - 4 - 2 * eT} height={eL * 2} fill="var(--liq-organica)" />
+        ))}
+      {/* Eje al motor de abajo */}
+      <line x1={cx} y1={by + bh} x2={cx} y2={y + h + 14} stroke="var(--equipo)" strokeWidth={3} />
+      {/* Flecha de giro: solo se mueve si gira (y no con movimiento reducido) */}
+      <g className={gira ? css.gira : undefined} style={{ transformOrigin: `${cx}px ${by + bh / 2}px` }}>
+        <path d={`M${cx - 12} ${by + bh / 2 - 8} A14 14 0 1 1 ${cx - 14} ${by + bh / 2 + 4}`} fill="none" stroke={gira ? "var(--accent)" : "var(--pipe)"} strokeWidth={2} />
+        <path d={`M${cx - 18} ${by + bh / 2 + 1} L${cx - 14} ${by + bh / 2 + 8} L${cx - 9} ${by + bh / 2 + 2} Z`} style={{ fill: gira ? "var(--accent)" : "var(--pipe)" }} />
+      </g>
+    </g>
+  );
+}
+
+/** Bidón sobre su báscula, con el producto a la altura que toca y los kg escritos. */
+export function BidonDibujo({ x, y, w, h, lleno, texto, actual }: { x: number; y: number; w: number; h: number; lleno: number; texto: string; actual?: boolean }) {
+  const hp = fr(lleno) * (h - 6);
+  return (
+    <g pointerEvents="none">
+      <rect x={x} y={y} width={w} height={h} rx={4} fill="var(--surface)" stroke={actual ? "var(--accent)" : "var(--equipo)"} strokeWidth={actual ? 2.2 : 1.4} />
+      <line x1={x} y1={y + h * 0.33} x2={x + w} y2={y + h * 0.33} stroke="var(--line)" />
+      <line x1={x} y1={y + h * 0.66} x2={x + w} y2={y + h * 0.66} stroke="var(--line)" />
+      {hp > 0.3 && <rect className={css.nivel} x={x + 2} y={y + h - 3 - hp} width={w - 4} height={hp} fill="url(#tortaSeca)" />}
+      <T x={x + w / 2} y={y + h + 13} size={10} anchor="middle" mono>
+        {texto}
+      </T>
+    </g>
+  );
+}
+
+/** Motor de un equipo (agitador, cesta): caja con «M», su etiqueta, su estado en texto y una línea más (rpm, altura). */
+export function MotorCaja({ id, x, y, extra, lado = "r" }: { id: MotorId; x: number; y: number; extra?: string; lado?: "r" | "l" }) {
+  const { s } = useSim();
+  const m = s.motores[id];
+  const est = estadoMotor(m);
+  const malo = m.disparado || (m.marcha && !m.funciona);
+  const tx = lado === "r" ? x + 20 : x - 20;
+  const a = lado === "r" ? "start" : "end";
+  return (
+    <Pulsable sel={{ k: "motor", id }} label={`${id}, ${est}${extra ? `, ${extra}` : ""}. ${MOTORES[id].descripcion}`} caja={lado === "r" ? [x - 16, y - 14, 100, 40] : [x - 100, y - 14, 116, 40]}>
+      <rect x={x - 14} y={y - 10} width={28} height={20} rx={4} fill={m.funciona ? "var(--accent-soft)" : "var(--surface)"} stroke={malo ? "var(--bad)" : m.funciona ? "var(--accent)" : "var(--equipo)"} strokeWidth={m.funciona ? 2.2 : 1.4} />
+      <T x={x} y={y + 4} size={10} anchor="middle" mono bold>
+        M
+      </T>
+      <T x={tx} y={y - 1} size={10.5} anchor={a} mono bold>
+        {id}
+      </T>
+      <T x={tx} y={y + 11} size={10.5} anchor={a} fill={malo ? "var(--bad)" : undefined} suave={!malo}>
+        {extra && m.funciona ? extra : est}
+      </T>
     </Pulsable>
   );
 }

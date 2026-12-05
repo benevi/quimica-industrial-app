@@ -64,7 +64,7 @@ function load(): ErpState {
   return withFx(initialState());
 }
 
-/** Recoge el lote FX-101 que el simulador de planta dejó preparado para el ERP. */
+/** Recoge el lote FX-101 que el antiguo simulador «Lote completo» dejó preparado para el ERP, si lo hay (si no, se usa el lote de planta del propio ERP). */
 function withFx(s: ErpState): ErpState {
   try {
     const raw = window.localStorage.getItem(FX_KEY);
@@ -293,9 +293,10 @@ export function Simulator({ mode = "practice", initial, onState }: { mode?: "pra
 
       {!exam && state.fx && (
         <Card className="p-4 text-sm">
-          <p className="font-medium">Lote FX-101 {state.fx.lote} recibido del simulador de planta</p>
+          <p className="font-medium">Lote FX-101 {state.fx.lote} recibido de planta</p>
           <p className="mt-1 text-muted">
-            Peso neto envasado {fmtQty(state.fx.netKg)} kg · lotes usados en la pesada: {Object.values(state.fx.lotes).join(", ")} · informe de QA: «{state.fx.qa}». Regístralo en el ERP con
+            Datos de su hoja de producción: peso neto envasado {fmtQty(state.fx.netKg)} kg · lotes usados en la pesada: {Object.values(state.fx.lotes).join(", ")} · resultados del
+            laboratorio: 4-aminofenol residual {fmtQty(state.fx.lab.AF)} % área, pérdida por secado {fmtQty(state.fx.lab.LOD)} % · informe de QA: «{state.fx.qa}». Regístralo en el ERP con
             la misión 10: orden de {fmtQty(FX_TEORICO)} kg de FG-6001, consumos con esos lotes, notificaciones, entrada, resultados y decisión de empleo.
           </p>
         </Card>

@@ -7,7 +7,7 @@ import { avisar, fmt, fmtHora, pedirPista, proximaReparacion } from "@/sim/react
 import { type Hoja, CAMPOS, PASOS, anotar, fueraDeSpec, revisar } from "@/sim/reactor/v2/hoja";
 import { GUIA_PASOS, pasoActual } from "@/sim/reactor/v2/pasos";
 import { GUIA_V2 } from "@/sim/reactor/v2/guia";
-import { misionesReactorV2 } from "@/sim/reactor/v2/misiones";
+import { misionesLoteR204 } from "@/sim/misiones";
 import { MisionesAviso } from "@/components/certs/MisionesAviso";
 import type { AreaId, PasoId } from "@/sim/reactor/v2/tipos";
 import { type Sel, useSim } from "./contexto";
@@ -140,7 +140,7 @@ export function Revision({ hoja }: { hoja: Hoja }) {
   const r = revisar(s, hoja);
   return (
     <div className="space-y-3">
-      <MisionesAviso ids={misionesReactorV2(s, hoja)} />
+      <MisionesAviso ids={misionesLoteR204(s, hoja)} />
       <p className="text-lg font-semibold text-ink">{r.veredicto}</p>
       <p className="text-sm text-muted">Crítica: pone en riesgo a las personas o la calidad del producto. Mayor: incumple la hoja y Calidad debe evaluarlo. Menor: fallo de documentación.</p>
       <ul className="list-disc space-y-0.5 pl-5 text-sm text-ink">

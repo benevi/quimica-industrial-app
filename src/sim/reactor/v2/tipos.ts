@@ -20,6 +20,19 @@
 //   vez que se fue a mirarla, con la hora: la pantalla enseña eso y no la mirilla en directo); en `EventoPausa`,
 //   `prio` y `velocidadMin` (desde qué velocidad pausa, 4.3); se aclara la semántica de `Lazo.rampa`. Los textos de
 //   ayuda de v2 están en `ayudas.ts` (AYUDA_ALARMA_V2, AYUDA_INTERLOCK_V2).
+// - n.º 5 (5/12/2026, decisión 13: el lote sigue hasta el producto seco envasado; apartado 14 del documento): solo se
+//   AÑADE. Ids nuevos en las uniones: `RecipienteId` "D-210"; `XvId` XV-210N, XV-210V, XV-210P, XV-210S, XV-210D,
+//   XV-210B, XV-214F, XV-214C, XV-215D; `MotorId` M-210, P-211, M-215; `LineaId` (las de FN-210, C-215 y envasado);
+//   `AreaId` "aislamiento" (no se añade a `AREAS`: la pantalla ya pone su pestaña); `PasoId` preparacionFN, filtracion,
+//   lavadoTorta, soplado, secadoFN, lod, enfriadoFN, envasado (la hoja pasa de 21 a 29 pasos; «cierre» sigue al
+//   final); `InterlockId` I-13, I-14; `PermisivoId` P-8, P-9, P-10; `Fault` telaRota, vacioSecado, agitadorSecador,
+//   sondaTorta, bascula; `AlarmIdV2` PAH-210, PVH-210, TAH-210, TDA-210, OAH-210, IAH-210, WAH-210E, SAH-215;
+//   `Cronometro.id` "soplado". Comandos nuevos: `camisaFN`, `palasFN`, `centrifuga`, `rasquetear`, `envase` y, en
+//   `campo`, `muestraSecado` (LOD o muestra de Calidad) y `verificarBascula`. Campos nuevos (obligatorios) en `State`:
+//   `fn` (filtro-secador), `cf` (centrífuga), `envasado` y `muestrasSecado`; en `Registros`, los del apartado 14 (ver
+//   abajo); en `Hist`, `tfn` y `pfn` (opcionales). Las muestras de LOD y de Calidad van en `muestrasSecado` y no en
+//   `samples`, para no cambiar `Sample`. Una partida guardada sin `fn` ya no vale (guardado.ts la descarta y avisa).
+//   `newState` pasa a dar por defecto `destinoHoja` "FN-210" (decisión 13.2: la centrífuga es la alternativa).
 
 /* ───────────────────────────── Materia ───────────────────────────── */
 
@@ -46,12 +59,14 @@ export const COMPONENTES: readonly Componente[] = [
 
 /* ───────────────────────────── Identificadores de planta ───────────────────────────── */
 
-/** Recipientes con inventario propio. C-215 y FN-210 son sumideros (fuera de alcance, 3.9). */
+/** Recipientes con inventario propio. C-215 y FN-210 tienen ya su modelo completo (apartado 14). */
 export type RecipienteId =
   | "HT-211" | "HT-212" | "HT-213" | "HT-214" | "HT-205"
   | "R-204" | "S-204" | "S-206" | "D-204"
   | "T-207" | "T-208" | "T-209" | "T-210"
-  | "C-215" | "FN-210";
+  | "C-215" | "FN-210"
+  // Cambio n.º 5: receptor de condensado del secado del FN-210
+  | "D-210";
 
 /** Tanques de cabeza que cargan por gravedad (decisión 12.3: los corta el operador). */
 export type HtId = "HT-211" | "HT-212" | "HT-213" | "HT-214";
@@ -62,7 +77,9 @@ export type XvId =
   | "XV-204N" | "XV-204V" | "XV-204RF" | "XV-204SP" | "XV-204D" | "XV-204S" | "XV-204R" | "XV-CC"
   | "XV-204F" | "XV-207" | "XV-210" | "XV-209" | "XV-206"
   | "XV-210C" | "XV-210F"
-  | "XV-206F" | "XV-206W" | "XV-206R";
+  | "XV-206F" | "XV-206W" | "XV-206R"
+  // Cambio n.º 5: filtro-secador FN-210, centrífuga C-215 y relleno de HT-214
+  | "XV-210N" | "XV-210V" | "XV-210P" | "XV-210S" | "XV-210D" | "XV-210B" | "XV-214F" | "XV-214C" | "XV-215D";
 
 /** Válvulas manuales de campo (el DCS no las mueve; el operador va a campo, 3.11). */
 export type HvId = "HV-211" | "HV-212" | "HV-213" | "HV-214" | "HV-205" | "HV-210" | "HV-204F" | "HV-206F";
@@ -87,7 +104,11 @@ export type MotorId =
   | "P-209" // vaciado de D-204 a T-209
   | "P-210" // T-210 a HT-211 (limpieza)
   | "P-204J" // circulación de la camisa
-  | "P-204JB"; // reserva de la circulación
+  | "P-204JB" // reserva de la circulación
+  // Cambio n.º 5
+  | "M-210" // agitador de palas del FN-210 (gira; la altura se manda con `palasFN`)
+  | "P-211" // bomba de vacío del secado del FN-210
+  | "M-215"; // motor de la cesta de C-215 (la velocidad se manda con `centrifuga`)
 
 export type LazoId = "TIC-204" | "TIC-204J" | "PIC-204" | "FIC-205";
 
@@ -113,12 +134,15 @@ export type LineaId =
   // Bola de fondo S-206
   | "S206-FONDO" | "S206-T207" | "S206-R204" | "S206-GAS"
   // Camisa y servicios de la TCU
-  | "TCU-CAMISA" | "CAMISA-TCU" | "VAPOR-E204H" | "CW-E204W" | "GL-E204G";
+  | "TCU-CAMISA" | "CAMISA-TCU" | "VAPOR-E204H" | "CW-E204W" | "GL-E204G"
+  // Cambio n.º 5: aislamiento y secado (apartado 14)
+  | "T210-HT214" | "HT214-FN210" | "HT214-C215" | "N2-FN210" | "FN210-VENT" | "FN210-E210" | "E210-D210"
+  | "C215-FN210" | "FN210-ENV";
 
 /** Mirillas y vistas de campo: la del reactor, la de la línea de fondo, la bola de cabeza y la bola de fondo. */
 export type Mirilla = "SG-204" | "SG-204F" | "SG-204S" | "SG-206";
 
-export type AreaId = "general" | "ht" | "reactor" | "cabeza" | "fondo" | "servicios";
+export type AreaId = "general" | "ht" | "reactor" | "cabeza" | "fondo" | "servicios" | "aislamiento";
 
 export type LoopMode = "MAN" | "AUTO" | "CAS";
 export type TramoId = "A" | "B" | "C" | "D" | "E";
@@ -132,12 +156,15 @@ export type DestinoDescarga = "C-215" | "FN-210";
 export type PasoId =
   | "previas" | "inertizacion" | "carga" | "agitacion" | "calentamiento" | "adicion" | "reflujo" | "ipc"
   | "enfriamiento" | "lavado1" | "decantacion1" | "lavado2" | "decantacion2" | "secado" | "concentracion" | "ipc2"
-  | "siembra" | "cristalizacion" | "descarga" | "limpieza" | "cierre";
+  | "siembra" | "cristalizacion" | "descarga" | "limpieza" | "cierre"
+  // Cambio n.º 5 (apartado 14): aislamiento, secado y envasado
+  | "preparacionFN" | "filtracion" | "lavadoTorta" | "soplado" | "secadoFN" | "lod" | "enfriadoFN" | "envasado";
 
 export type InterlockId =
-  | "I-01" | "I-02" | "I-03" | "I-04" | "I-05" | "I-06" | "I-07" | "I-08" | "I-09" | "I-10" | "I-11" | "I-12";
+  | "I-01" | "I-02" | "I-03" | "I-04" | "I-05" | "I-06" | "I-07" | "I-08" | "I-09" | "I-10" | "I-11" | "I-12"
+  | "I-13" | "I-14"; // cambio n.º 5
 
-export type PermisivoId = "P-1" | "P-2" | "P-3" | "P-4" | "P-5" | "P-6" | "P-7";
+export type PermisivoId = "P-1" | "P-2" | "P-3" | "P-4" | "P-5" | "P-6" | "P-7" | "P-8" | "P-9" | "P-10";
 
 /* ───────────────────────────── Averías ───────────────────────────── */
 
@@ -146,7 +173,9 @@ export type Fault =
   | "agua" | "agitador" | "sensor" | "vacio" | "condensador" | "disco" | "nitrogeno"
   | "barrera" | "valvulaB" | "caudalimetro" | "camisaSucia" | "tcuAtascada" | "corte"
   // Nuevas (apartado 7)
-  | "htValvula" | "htN2" | "emulsion" | "conductimetro" | "receptor" | "bombaCamisa" | "vacioBomba" | "aire";
+  | "htValvula" | "htN2" | "emulsion" | "conductimetro" | "receptor" | "bombaCamisa" | "vacioBomba" | "aire"
+  // Cambio n.º 5 (apartado 14.8)
+  | "telaRota" | "vacioSecado" | "agitadorSecador" | "sondaTorta" | "bascula";
 
 export type FaultState = {
   id: Fault;
@@ -182,7 +211,9 @@ export type AlarmIdV2 =
   | "LAH-207" | "LAH-208" | "LAH-209"
   | "LAH-206" | "LAHH-206" | "AAL-206C"
   | "LAH-215"
-  | "CSS" | "AAL-204C" | "FAL-204J" | "LAL-204J" | "CHG" | "ESP" | "DTC" | "AIR" | "PVH" | "ESD";
+  | "CSS" | "AAL-204C" | "FAL-204J" | "LAL-204J" | "CHG" | "ESP" | "DTC" | "AIR" | "PVH" | "ESD"
+  // Cambio n.º 5 (apartado 14.5)
+  | "PAH-210" | "PVH-210" | "TAH-210" | "TDA-210" | "OAH-210" | "IAH-210" | "WAH-210E" | "SAH-215";
 
 export type AlarmId = AlarmIdV1 | AlarmIdV2;
 
@@ -272,6 +303,15 @@ export type Comando =
   | { tipo: "campo"; accion: "muestra"; que: "ipc" | "ph" | "kf" }
   | { tipo: "campo"; accion: "rellenarBarrera" }
   | { tipo: "campo"; accion: "mirar"; que: Mirilla } // leer una mirilla de campo (1 min en realista)
+  // Cambio n.º 5 (apartado 14): FN-210, C-215 y envasado
+  | { tipo: "campo"; accion: "muestraSecado"; que: "lod" | "qc" } // LOD con el tomamuestras del FN-210; muestra para Calidad del producto envasado
+  | { tipo: "campo"; accion: "verificarBascula" } // pesa patrón de 20 kg sobre WI-210E
+  | { tipo: "camisaFN"; sp: number } // consigna de la camisa del FN-210 (TIC-210), 5–90 °C
+  | { tipo: "palasFN"; altura: number } // altura de las palas de M-210: 100 arriba, 0 abajo (sube y baja a 1 %/s)
+  | { tipo: "centrifuga"; sp: number } // consigna de velocidad de C-215 (SIC-215), 0–1200 rpm
+  | { tipo: "rasquetear" } // ciclo de la rasqueta de C-215 (2 min): la torta cae por XV-215D al FN-210
+  | { tipo: "envase"; accion: "poner"; envase: "bidon" | "bigbag" } // envase vacío en la báscula WI-210E (tara a cero)
+  | { tipo: "envase"; accion: "cerrar" } // cerrar, pesar y etiquetar el envase de la báscula
   | { tipo: "ackAlarma"; id?: AlarmId }
   | { tipo: "rearme"; id: "I-10" | MotorId }
   | { tipo: "paroEmergencia" }
@@ -344,7 +384,8 @@ export type Fases = {
 
 export type Cronometro = {
   id: "reflujo" | "agitLavado1" | "agitLavado2" | "reposo1" | "reposoR2" | "reposoBola" | "maduracion"
-    | "mantenimiento" | "limpieza";
+    | "mantenimiento" | "limpieza"
+    | "soplado"; // cambio n.º 5: soplado de la torta con N₂ en el FN-210
   texto: string; // «Reflujo», «Reposo del lavado 1»…
   desde: number | null; // cuándo empezó la cuenta actual
   cumpleEn: number; // s que pide la hoja
@@ -376,6 +417,14 @@ export type Hist = {
   tv: number; // TI-204V
   lr: number; // L en D-204
   cond: number; // AI-204C, mS/cm
+  /** Cambio n.º 5. TI-210 (producto en el FN-210), °C. */
+  tfn?: number;
+  /** Cambio n.º 5. PI-210.abs, mbar abs. */
+  pfn?: number;
+  /** Cambio n.º 5. TI-210J (camisa del FN-210), °C. */
+  tjfn?: number;
+  /** Cambio n.º 5. LOD real de la torta del FN-210 (%, la del modelo; el operador solo la conoce por la muestra). */
+  lodfn?: number;
 };
 
 /** Acción de campo en curso (3.11): 1 min de planta en modo realista; instantánea en aprendizaje. */
@@ -447,7 +496,85 @@ export type Registros = {
   kgAguaPurgada: number;
   /** Cambio n.º 3. Máximo de la sobresaturación relativa en la cristalización (0,15 = 15 %). */
   finos30: number;
+  // ── Cambio n.º 5 (apartado 14) ──
+  /** Ciclos de inertización del FN-210 (mbar abs mínimo y máximo de cada uno). */
+  ciclosFN: { pMin: number; pMax: number }[];
+  /** O₂ (%) en el FN-210 cuando entró disolvente por primera vez (suspensión o torta), o null. */
+  o2FN: number | null;
+  /** Filtración en el FN-210: inicio, fin (líquido sobre la torta ≤ 10 L) y presión máxima de N₂ (bar g). */
+  iniFiltracion: number | null;
+  finFiltracion: number | null;
+  pmaxFN: number;
+  /** Lavados de la torta (FN-210 o cesta de C-215): kg, °C del tolueno y si la torta estaba agrietada. */
+  lavadosTorta: { t: number; kg: number; T: number; equipo: "FN-210" | "C-215"; grietas: boolean }[];
+  /** Cargas de la cesta de C-215: kg de torta rasqueteada al FN-210 y líquido máximo en la cesta. */
+  cargasC215: { t: number; kg: number; maxLiquido: number }[];
+  /** kg de producto (cristal) que pasó a T-208 con el filtrado turbio (tela rota). */
+  finosT208: number;
+  /** Soplado con N₂: inicio y fin. */
+  iniSoplado: number | null;
+  finSoplado: number | null;
+  /** Secado: inicio (vacío ≤ 100 mbar con la camisa caliente), presión mínima y temperatura máxima del producto. */
+  iniSecadoFN: number | null;
+  pminSecado: number | null;
+  tmaxProducto: number;
+  /** Se agitó la torta pastosa (LOD > 12 %) con las palas dentro: bolas que secan mal. */
+  agitoPastosa: boolean;
+  /** Entró aire en el FN-210 con vapor de tolueno (O₂ > 2 % con disolvente dentro). */
+  aireEnFN: boolean;
+  /** Enfriado y descarga del producto seco. */
+  iniEnfriado: number | null;
+  /** Temperatura real del producto al abrir por primera vez la descarga lateral XV-210D, y presión (bar g). */
+  tDescargaFN: number | null;
+  pDescargaFN: number | null;
+  iniEnvasado: number | null;
+  finEnvasado: number | null;
+  /** Producto que cayó fuera de un envase (sin envase en la báscula o envase lleno), kg. */
+  derramado: number;
+  /** Verificación de la báscula WI-210E con la pesa patrón de 20 kg: lo que marcó. */
+  verificacionBascula: { t: number; leido: number } | null;
 };
+
+/** Cambio n.º 5. Filtro-secador agitado FN-210 (apartado 14.2). El contenido total está en `recipientes["FN-210"]`. */
+export type SecadorFN = {
+  /** Líquido retenido en los poros de la torta (kg por componente). Lo demás que no es cristal es líquido libre. */
+  retenido: Masa;
+  T: number; // °C del producto (TI-210 sin avería)
+  tj: number; // °C de la camisa (TI-210J)
+  spCamisa: number; // consigna de la camisa (TIC-210), °C
+  p: number; // bar a en la cabeza (PI-210)
+  o2: number; // % de O₂ en el gas de cabeza (AI-210)
+  altura: number; // % de la elevación de las palas: 100 arriba (fuera de la torta), 0 abajo (sobre la placa)
+  alturaSp: number; // % pedido
+  grietas: boolean; // la torta se agrietó (se secó por arriba antes de lavar)
+  talon: number; // kg que las palas no pueden sacar (capa sobre la tela)
+  vaciadoKg: number; // kg de producto que han salido por XV-210D
+};
+
+/** Cambio n.º 5. Centrífuga de cesta C-215 (apartado 14.3). El contenido de la cesta está en `recipientes["C-215"]`. */
+export type CentrifugaC215 = {
+  rpm: number; // SI-215
+  sp: number; // consigna (SIC-215)
+  retenido: Masa; // líquido en los poros de la torta de la cesta
+  rasqueteoHasta: number | null; // fin del ciclo de la rasqueta en curso
+  rasqueteoKg: number; // kg de la carga que se está rasqueteando
+  cargaMaxLiquido: number; // L máximos en la cesta en la carga en curso
+};
+
+/** Cambio n.º 5. Envase en la báscula y envases cerrados (apartado 14.4). */
+export type EnvaseCerrado = { n: number; envase: "bidon" | "bigbag"; neto: number; indicado: number; etiqueta: string; t: number; tProducto: number };
+export type Envasado = {
+  /** Envase en la báscula ahora (kg reales de producto dentro), o null. */
+  enBascula: { envase: "bidon" | "bigbag"; kg: number; desde: number } | null;
+  cerrados: EnvaseCerrado[];
+  /** Todo el producto envasado y derramado (kg por componente), para el balance de materia. */
+  m: Masa;
+};
+
+/** Cambio n.º 5. Muestras del secado: LOD (resultado a los 20 min) y la del producto para Calidad (sin resultado en el lote). */
+export type MuestraSecado =
+  | { que: "lod"; t: number; ready: number; lod: number }
+  | { que: "qc"; t: number; ready: number; envase: number };
 
 /**
  * Cambio n.º 2. Marcas y contadores que el motor necesita de un segundo a otro (interlocks con retardo, reposo,
@@ -534,7 +661,10 @@ export type State = {
     paroEmergencia: boolean;
   };
 
-  /** C-215 y FN-210: solo reciben (fuera de alcance). `listo` es su permisivo (P-6). */
+  /**
+   * C-215 y FN-210: resumen para la pantalla. `listo` es su permisivo (P-6); `mTorta`, kg de cristal en la cesta o en el
+   * filtro-secador; `liquido`, L de líquido libre (en la cesta, o sobre la torta). El detalle está en `fn` y `cf`.
+   */
   receptores: Record<DestinoDescarga, { listo: boolean; mTorta: number; liquido: number }>;
 
   valvulas: Record<ValvulaId, Valvula>;
@@ -569,6 +699,11 @@ export type State = {
   observaciones: Record<Mirilla, { t: number; texto: string } | null>;
   /** Cambio n.º 2. Solo para el motor. */
   interno: Interno;
+  /** Cambio n.º 5. Filtro-secador FN-210, centrífuga C-215, envasado y muestras del secado (apartado 14). */
+  fn: SecadorFN;
+  cf: CentrifugaC215;
+  envasado: Envasado;
+  muestrasSecado: MuestraSecado[];
 };
 
 /** Opciones de `newState`. */

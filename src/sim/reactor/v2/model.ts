@@ -24,7 +24,10 @@ import {
 } from "./nucleo";
 import { activarAverias, evaluarRespuestas } from "./averias";
 import { avisosCarga, ciclos, registrosCristal, controlPresion, controlTemperatura, cronometros, pausasProceso, registros, valvulasLazo } from "./control";
-import { bolaCabeza, bombas, camisa, cristalizar, descarga, receptores, dosificarB, feedIndicado, fondo, gas, masaYEbullicion, neutralizar, reaccion, reposo, trasvasesHT } from "./fisica";
+import { bolaCabeza, bombas, camisa, cristalizar, descarga, dosificarB, feedIndicado, fondo, gas, masaYEbullicion, neutralizar, reaccion, reposo, trasvasesHT } from "./fisica";
+import {
+  aislamiento, empezarRasqueteo, intensidadM210, lodFN, pesoBascula, solidoDe, tiFN,
+} from "./aislamiento";
 import { alarmas, bloqueoMotor, bloqueoValvula, forzadaCerrada, interlocks } from "./seguridad";
 import {
   type Comando, type Cronometro, type EventoPausa, type Fases, type Fault, type FaultState, type Flujo, type Fluido, type Inputs,
@@ -65,17 +68,22 @@ export const FAULTS_V2: { id: Fault; title: string; when: string }[] = [
   { id: "bombaCamisa", title: "Dispara la bomba de circulación de la camisa", when: "en la concentración o la rampa" },
   { id: "vacioBomba", title: "La bomba de vacío pierde el líquido del anillo", when: "en la concentración" },
   { id: "nitrogeno", title: "Se queda sin presión la red de nitrógeno", when: "al romper el vacío" },
+  { id: "telaRota", title: "Se rompe la tela de la cesta de C-215 y pasan finos al filtrado", when: "en la segunda carga de la centrífuga" },
+  { id: "vacioSecado", title: "No baja el vacío del secado: entra aire por la junta de la tapa del FN-210", when: "en el secado" },
+  { id: "agitadorSecador", title: "Se bloquea el agitador del FN-210 con la torta", when: "en el secado" },
+  { id: "sondaTorta", title: "La sonda de temperatura del producto del FN-210 queda al aire", when: "al enfriar el producto" },
+  { id: "bascula", title: "La báscula de envasado marca de menos", when: "al verificarla antes de envasar" },
 ];
 
 /** Las averías que no arregla mantenimiento durante el lote (apartado 7). */
-const SIN_REPARACION: Fault[] = ["camisaSucia", "corte", "receptor", "emulsion", "aire"];
+const SIN_REPARACION: Fault[] = ["camisaSucia", "corte", "receptor", "emulsion", "aire", "telaRota", "sondaTorta"];
 
 /* ───────────────────────────── Estado inicial ───────────────────────────── */
 
 const XVS = (Object.keys(VALVULAS) as ValvulaId[]).filter((v): v is XvId => VALVULAS[v].tipo === "XV");
 const HVS = (Object.keys(VALVULAS) as ValvulaId[]).filter((v) => VALVULAS[v].tipo === "HV");
 const TODAS_VALVULAS = Object.keys(VALVULAS) as ValvulaId[];
-const MOTORES_IDS: MotorId[] = ["M-204", "P-205", "P-206", "P-207", "P-208", "P-209", "P-210", "P-204J", "P-204JB"];
+const MOTORES_IDS: MotorId[] = ["M-204", "P-205", "P-206", "P-207", "P-208", "P-209", "P-210", "P-204J", "P-204JB", "M-210", "P-211", "M-215"];
 const LINEAS_IDS = Object.keys(LINEAS) as LineaId[];
 const TOTALES_IDS = Object.keys(TOTALIZADORES) as TotalizadorId[];
 
@@ -94,6 +102,7 @@ function cronometrosIniciales(): Cronometro[] {
     c("reposoBola", "Reposo en la bola S-206", 20),
     c("maduracion", "Maduración tras la siembra", 30),
     c("mantenimiento", "Mantenimiento a 0–5 °C", 60),
+    c("soplado", "Soplado de la torta con N₂", 30),
     c("limpieza", "Limpieza a 60 °C", 60),
   ];
 }
@@ -109,6 +118,10 @@ function registrosIniciales(): Registros {
     iniDescarga: null, finDescarga: null, destinoUsado: null, maxLiquidoCesta: 0, productoEnFondo: 0,
     tAclarado: null, relevos: [], disparos: [], co2Max: 0, semillaDisuelta: false, volDestilado: 0, kgAguaPurgada: 0,
     finos30: 0,
+    ciclosFN: [], o2FN: null, iniFiltracion: null, finFiltracion: null, pmaxFN: 0, lavadosTorta: [], cargasC215: [],
+    finosT208: 0, iniSoplado: null, finSoplado: null, iniSecadoFN: null, pminSecado: null, tmaxProducto: 20,
+    agitoPastosa: false, aireEnFN: false, iniEnfriado: null, tDescargaFN: null, pDescargaFN: null, iniEnvasado: null,
+    finEnvasado: null, derramado: 0, verificacionBascula: null,
   };
 }
 
@@ -165,6 +178,7 @@ export function newState(o: NuevoLote = {}): State {
     "T-210": rec(masa({ tol: 8700 }), 20, P2.pAtm),
     "C-215": rec(masaVacia(), 20, P2.pAtm),
     "FN-210": rec(masaVacia(), 20, P2.pAtm),
+    "D-210": rec(masaVacia(), 20, P2.pAtm),
   };
   const valvulas = Object.fromEntries(
     TODAS_VALVULAS.map((v) => {
@@ -183,7 +197,7 @@ export function newState(o: NuevoLote = {}): State {
     t: 0,
     tramo: o.tramo ?? "A",
     modo: o.modo ?? "realista",
-    destinoHoja: o.destinoHoja ?? "C-215",
+    destinoHoja: o.destinoHoja ?? "FN-210",
     recipientes,
     fases: { "R-204": fasesVacias(), "S-206": fasesVacias() },
     r: {
@@ -196,8 +210,15 @@ export function newState(o: NuevoLote = {}): State {
     },
     receptores: {
       "C-215": { listo: true, mTorta: 0, liquido: 0 },
-      "FN-210": { listo: true, mTorta: 0, liquido: 0 }, // los dos listos: elegir el que no dice la hoja es un hallazgo
+      "FN-210": { listo: false, mTorta: 0, liquido: 0 }, // listo al inertizarlo (paso preparacionFN)
     },
+    fn: {
+      retenido: masaVacia(), T: 20, tj: 20, spCamisa: 20, p: P2.pAtm, o2: 20.9, altura: 100, alturaSp: 100,
+      grietas: false, talon: P2.talonFN, vaciadoKg: 0,
+    },
+    cf: { rpm: 0, sp: 800, retenido: masaVacia(), rasqueteoHasta: null, rasqueteoKg: 0, cargaMaxLiquido: 0 },
+    envasado: { enBascula: null, cerrados: [], m: masaVacia() },
+    muestrasSecado: [],
     valvulas,
     valvulasLazo: { "PV-204N": 0, "PV-204V": 0, "PV-204P": 0, "TV-204H": 0, "TV-204W": 0, "TV-204G": 0 },
     motores,
@@ -291,6 +312,7 @@ function registrarHist(s: State) {
     p: pGauge(s), pAbs: s.recipientes["R-204"].pGas * 1000, feed: s.caudales["HT205-R204"], nivel: volumen(s, "R-204"),
     rpm: s.r.rpm, tv: s.r.tv, lr: volumen(s, "D-204"),
     cond: s.caudales["R204-FONDO"] > 0.01 ? faseInferior(s, "R-204").cond : 0,
+    tfn: tiFN(s), pfn: s.fn.p * 1000, tjfn: s.fn.tj, lodfn: lodFN(s),
   });
   // Muestra cada 10 s en las últimas 2 h y cada 60 s del resto (9.1)
   const corte = s.t - 2 * 3600;
@@ -329,7 +351,7 @@ function paso(s: State) {
   reposo(s);
   neutralizar(s);
   descarga(s);
-  receptores(s);
+  aislamiento(s);
   const qr = reaccion(s) + cristalizar(s);
   const qj = camisa(s);
   masaYEbullicion(s, qj, qr);
@@ -365,6 +387,8 @@ function textoCampo(c: Comando): string {
     if (c.accion === "sembrar") return `En campo: sembrando ${fmt(c.kg, 1)} kg por la tolva SH-204`;
     if (c.accion === "muestra") return `En campo: tomando muestra (${c.que === "ipc" ? "control en proceso" : c.que === "ph" ? "pH de la acuosa" : "Karl Fischer"})`;
     if (c.accion === "rellenarBarrera") return "En campo: rellenando el líquido de barrera";
+    if (c.accion === "muestraSecado") return c.que === "lod" ? "En campo: tomando muestra del FN-210 para la pérdida por secado (LOD)" : "En campo: tomando la muestra del producto para Calidad";
+    if (c.accion === "verificarBascula") return "En campo: verificando WI-210E con la pesa patrón de 20 kg";
     return `En campo: mirando ${MIRILLA_TEXTO[c.que]}`;
   }
   return "En campo";
@@ -413,6 +437,20 @@ function aplicarCampo(s: State, c: Comando) {
   } else if (c.accion === "rellenarBarrera") {
     s.r.barrera = 65;
     evento(s, "Líquido de barrera rellenado");
+  } else if (c.accion === "muestraSecado") {
+    if (c.que === "lod") {
+      const lod = redondea(lodFN(s), 2);
+      s.muestrasSecado.push({ que: "lod", t: s.t, ready: s.t + P2.lodLab, lod });
+      evento(s, "Muestra del FN-210 para la pérdida por secado (LOD) tomada");
+    } else {
+      const n = s.envasado.cerrados.length + (s.envasado.enBascula ? 1 : 0);
+      s.muestrasSecado.push({ que: "qc", t: s.t, ready: s.t, envase: Math.max(1, n) });
+      evento(s, `Muestra del producto para Calidad tomada (envase ${Math.max(1, n)})`);
+    }
+  } else if (c.accion === "verificarBascula") {
+    const leido = redondea(20 * (activa(s, "bascula") ? 1 - P2.errorBascula : 1), 1);
+    s.registros.verificacionBascula = { t: s.t, leido };
+    evento(s, `Verificación de WI-210E con la pesa de 20 kg: marca ${fmt(leido, 1)} kg`);
   } else {
     const texto = String(valor(s, c.que));
     s.observaciones[c.que] = { t: s.t, texto };
@@ -546,7 +584,70 @@ export function mandar(s: State, c: Comando): string | null {
         if (c.que === "ph" && reparto(s.recipientes["R-204"].m).aguaLibre <= 0.5) return rechazo("No hay fase acuosa en el reactor para medir el pH");
         if (s.samples.some((x) => x.ready > s.t && x.que === c.que)) return rechazo("Ya hay una muestra de ese tipo pendiente; espera el resultado");
       }
+      if (c.accion === "muestraSecado") {
+        if (c.que === "lod") {
+          if (solidoDe(s.recipientes["FN-210"].m) < 20) return rechazo("No hay torta en el FN-210 para muestrear");
+          if (s.fn.p < P2.pAtm - 0.05 || s.fn.p > P2.pAtm + 0.05) return rechazo("El tomamuestras del FN-210 solo se abre a presión atmosférica: rompe el vacío con N₂ antes");
+          if (s.muestrasSecado.some((x) => x.que === "lod" && x.ready > s.t)) return rechazo("Ya hay una muestra de LOD pendiente; espera el resultado");
+        } else if (!s.envasado.enBascula && s.envasado.cerrados.length === 0) return rechazo("Aún no hay producto envasado que muestrear");
+      }
+      if (c.accion === "verificarBascula" && s.envasado.enBascula && s.envasado.enBascula.kg > 0) return rechazo("Para verificar la báscula, quita antes el envase con producto");
       aCampo(s, c);
+      return null;
+    }
+    case "camisaFN": {
+      if (!Number.isFinite(c.sp) || c.sp < 5 || c.sp > 90) return rechazo("TIC-210: la consigna va de 5 a 90 °C");
+      auditar(s, "operador", "TIC-210 consigna", `${fmt(s.fn.spCamisa, 1)} °C`, `${fmt(c.sp, 1)} °C`);
+      s.fn.spCamisa = c.sp;
+      evento(s, `TIC-210: camisa del FN-210 a ${fmt(c.sp, 1)} °C`);
+      return null;
+    }
+    case "palasFN": {
+      if (!Number.isFinite(c.altura) || c.altura < 0 || c.altura > 100) return rechazo("M-210: la altura de las palas va de 0 a 100 %");
+      auditar(s, "operador", "M-210 altura", `${fmt(s.fn.alturaSp, 0)} %`, `${fmt(c.altura, 0)} %`);
+      s.fn.alturaSp = c.altura;
+      evento(s, `M-210: palas a ${fmt(c.altura, 0)} %`);
+      return null;
+    }
+    case "centrifuga": {
+      if (!Number.isFinite(c.sp) || c.sp < 0 || c.sp > 1200) return rechazo("SIC-215: la consigna va de 0 a 1200 rpm");
+      auditar(s, "operador", "SIC-215 consigna", `${fmt(s.cf.sp, 0)} rpm`, `${fmt(c.sp, 0)} rpm`);
+      s.cf.sp = c.sp;
+      evento(s, `C-215 a ${fmt(c.sp, 0)} rpm`);
+      return null;
+    }
+    case "rasquetear": {
+      const b = empezarRasqueteo(s);
+      if (b) return rechazo(b);
+      auditar(s, "operador", "Rasqueta C-215", "arriba", "ciclo");
+      return null;
+    }
+    case "envase": {
+      const E = s.envasado;
+      if (c.accion === "poner") {
+        if (E.enBascula) return rechazo("Ya hay un envase en la báscula: ciérralo antes de poner otro");
+        E.enBascula = { envase: c.envase, kg: 0, desde: s.t };
+        evento(s, `${c.envase === "bidon" ? "Bidón" : "Big-bag"} vacío en la báscula WI-210E (tara hecha)`);
+        return null;
+      }
+      const e = E.enBascula;
+      if (!e) return rechazo("No hay envase en la báscula");
+      if (s.valvulas["XV-210D"].pos > 5) return rechazo("Cierra XV-210D antes de cerrar el envase");
+      if (e.kg < 0.05) {
+        E.enBascula = null;
+        evento(s, "Envase vacío retirado de la báscula");
+        return null;
+      }
+      const n = E.cerrados.length + 1;
+      const indicado = redondea(pesoBascula(s), 1);
+      const etiqueta = `Lote ficticio AX-22 · envase ${n} · ${fmt(indicado, 1)} kg netos`;
+      E.cerrados.push({ n, envase: e.envase, neto: redondea(e.kg, 2), indicado, etiqueta, t: s.t, tProducto: redondea(s.recipientes["FN-210"].T, 1) });
+      E.enBascula = null;
+      evento(s, `Envase ${n} cerrado y etiquetado: ${fmt(indicado, 1)} kg en la báscula`);
+      if (solidoDe(s.recipientes["FN-210"].m) <= s.fn.talon + 0.5 && s.registros.finEnvasado === null) {
+        s.registros.finEnvasado = s.t;
+        evento(s, `Fin del envasado: ${n} envases`);
+      }
       return null;
     }
     case "ackAlarma":
@@ -714,12 +815,35 @@ function valor(s: State, tag: string): number | string {
     case "LI-208.L": return volumen(s, "T-208");
     case "LI-209": return nivelPct(s, "T-209");
     case "XI-215": return s.receptores["C-215"].listo ? DESTINOS["C-215"].listo : DESTINOS["C-215"].noListo;
-    case "SI-215": return s.receptores["C-215"].listo ? 600 : 0;
+    case "SI-215": return s.cf.rpm;
     case "LI-215": return s.receptores["C-215"].liquido;
     case "WI-215": return s.receptores["C-215"].mTorta;
     case "XI-210": return s.receptores["FN-210"].listo ? DESTINOS["FN-210"].listo : DESTINOS["FN-210"].noListo;
     case "LI-210F": return s.receptores["FN-210"].liquido;
     case "WI-210F": return s.receptores["FN-210"].mTorta;
+    case "AI-210": return s.fn.o2;
+    case "PI-210": return s.fn.p - P2.pAtm;
+    case "PI-210.abs": return s.fn.p * 1000;
+    case "TI-210": return tiFN(s);
+    case "TI-210B": return s.recipientes["FN-210"].T;
+    case "TI-210J": return s.fn.tj;
+    case "TIC-210": return s.fn.spCamisa;
+    case "ZI-210": return s.fn.altura;
+    case "SI-210": return s.motores["M-210"].funciona ? P2.mPalasRpm : 0;
+    case "II-210": return s.motores["M-210"].disparado ? 0 : intensidadM210(s);
+    case "FI-210S": return s.caudales["FN210-T208"];
+    case "LI-210C": return volumen(s, "D-210");
+    case "WI-210E": return pesoBascula(s);
+    case "XI-210E": {
+      const e = s.envasado.enBascula;
+      if (!e) return `Sin envase (${s.envasado.cerrados.length} cerrados)`;
+      return `${e.envase === "bidon" ? "Bidón" : "Big-bag"} ${s.envasado.cerrados.length + 1} en la báscula`;
+    }
+    case "SG-215": {
+      if (s.caudales["C215-T208"] <= 0.1) return "Sin filtrado";
+      return (s.interno.cont.finosHasta ?? 0) >= s.t ? "Filtrado turbio, blanco: pasan cristales" : "Filtrado amarillo claro";
+    }
+    case "XI-215R": return s.cf.rasqueteoHasta !== null ? "Rasqueteando" : "Arriba (en reposo)";
     case "PI-N2": return activa(s, "nitrogeno") ? 0.3 : 4.1;
     case "PI-AI": return s.r.sinAire ? 0.8 : 6.0;
     case "PI-VAP": return 6.0;

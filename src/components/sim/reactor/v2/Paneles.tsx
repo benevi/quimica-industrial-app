@@ -280,10 +280,25 @@ export function ResumenAreas({ irArea }: { irArea: (a: AreaId) => void }) {
       flujos: flujoDe(["R204-FONDO", "FONDO-T207", "FONDO-S206", "FONDO-P207", "FONDO-T209", "S206-FONDO", "S206-T207", "S206-R204", "P207-C215", "P207-FN210"]),
     },
     {
+      area: "aislamiento",
+      titulo: "Aislamiento y secado: C-215 y FN-210",
+      filas: [
+        `C-215: ${L("XI-215")}, ${L("SI-215")}, torta ${L("WI-215")}`,
+        `FN-210: ${L("XI-210")}`,
+        `Líquido sobre la torta LI-210F: ${L("LI-210F")}`,
+        `Torta WI-210F: ${L("WI-210F")}`,
+        `Producto TI-210: ${L("TI-210")}; camisa TI-210J: ${L("TI-210J")}`,
+        `Presión PI-210: ${L("PI-210.abs")}; palas ZI-210: ${L("ZI-210")}`,
+        `Báscula WI-210E: ${L("WI-210E")}; envases cerrados: ${s.envasado.cerrados.length}`,
+        `Aguas madres LI-208: ${L("LI-208")}`,
+      ],
+      flujos: flujoDe(["P207-C215", "P207-FN210", "C215-T208", "FN210-T208", "HT214-FN210", "HT214-C215", "N2-FN210", "FN210-VENT", "FN210-E210", "E210-D210", "C215-FN210", "FN210-ENV"]),
+    },
+    {
       area: "servicios",
       titulo: "Servicios",
       filas: [`Nitrógeno PI-N2: ${L("PI-N2")}`, `Aire PI-AI: ${L("PI-AI")}`, `Vapor PI-VAP: ${L("PI-VAP")}`],
-      flujos: flujoDe(["T210-HT211"]),
+      flujos: flujoDe(["T210-HT211", "T210-HT214"]),
     },
   ];
   return (

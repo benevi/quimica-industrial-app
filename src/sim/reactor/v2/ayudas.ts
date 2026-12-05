@@ -1,6 +1,6 @@
 // Reactor R-204 v2: qué significa cada alarma e interlock y qué se hace (para la pantalla y la guía).
 // Las 25 alarmas de v1 reutilizan sus textos (src/sim/reactor/ayudas.ts) salvo las que nombraban equipos de v1;
-// las nuevas (3.13) y los interlocks I-01…I-12 se escriben aquí con los equipos de v2.
+// las nuevas (3.13 y 14.4) y los interlocks I-01…I-14 se escriben aquí con los equipos de v2.
 // Material didáctico sobre un equipo ficticio: en planta manda el procedimiento vigente (SOP).
 
 import { AYUDA_ALARMA as AYUDA_V1, type Ayuda } from "../ayudas";
@@ -37,6 +37,14 @@ const FIJAS: Record<string, Ayuda> = {
   DTC: { significa: "La camisa va más lejos de la masa que el límite puesto en TIC-204 (15 °C en la cristalización).", hacer: "Comprueba el límite del TIC-204 y la rampa: con mucha diferencia el producto se pega a la pared." },
   AIR: { significa: "Sin aire de instrumentos: las válvulas automáticas van a su posición de fallo.", hacer: "Reconoce, comprueba posiciones y avisa. Al volver el aire nada se reabre solo." },
   PVH: { significa: "El vacío no llega a la consigna en 15 min.", hacer: "Mira P-206 y las fugas; no subas la camisa para compensar. Avisa." },
+  "PAH-210": { significa: "El FN-210 pasa de 1,3 bar g: más de lo que pide la filtración.", hacer: "Cierra XV-210N y comprueba PCV-210. A 1,5 bar g el I-13 corta el N₂ y la entrada de suspensión; la PSV-210 abre a 2,0." },
+  "PVH-210": { significa: "Con P-211 en marcha 15 min, el FN-210 sigue por encima de 100 mbar abs: entra aire o gas por algún sitio.", hacer: "No subas la camisa para compensar: rompe el vacío con N₂ (nunca con aire), avisa a mantenimiento y vigila AI-210." },
+  "TAH-210": { significa: "El producto pasa de 55 °C en el FN-210, el máximo de la hoja.", hacer: "Baja la consigna de TIC-210 y avisa: el producto puede degradarse. Anótalo en incidencias." },
+  "TDA-210": { significa: "Las dos sondas del producto del FN-210 se separan más de 3 °C.", hacer: "Fíate de la que está dentro de la torta (TI-210B en el eje si las palas están abajo); avisa a instrumentación. No descargues hasta saber la temperatura real." },
+  "OAH-210": { significa: "Más de un 2 % de oxígeno en el FN-210 con tolueno dentro: la atmósfera no es inerte.", hacer: "No abras XV-214F (I-05); para la descarga y repite los ciclos de vacío y N₂. Si fue al romper el vacío, avisa: es un hallazgo crítico." },
+  "IAH-210": { significa: "M-210 tira por encima de la intensidad nominal: las palas no pueden con la torta.", hacer: "Sube las palas (ZI-210) y avisa. Si ha disparado (I-14), no rearmes con las palas abajo." },
+  "WAH-210E": { significa: "El bidón llega a 50 kg netos en WI-210E. Es un aviso: XV-210D sigue abierta.", hacer: "Cierra XV-210D, comprueba el peso y cierra y etiqueta el bidón antes de poner otro." },
+  "SAH-215": { significa: "El filtrado de C-215 sale turbio, blanco: pasa cristal a las aguas madres.", hacer: "Para P-207 (no cargues más) y avisa: la tela de la cesta está rota o mal puesta." },
   ESD: { significa: "Paro de emergencia del R-204 (I-10).", hacer: "Todo queda seguro: sin entradas, sin calor, frío al máximo y agitación en marcha. Rearma solo con permiso." },
 };
 
@@ -65,4 +73,6 @@ export const AYUDA_INTERLOCK_V2: Record<InterlockId, string> = {
   "I-10": "Paro de emergencia: busca la causa con el jefe de turno y rearma solo con permiso.",
   "I-11": "La bomba se ha quedado sin líquido en el origen y se ha parado: es normal al terminar un trasvase. Cierra su ruta.",
   "I-12": "Sin circulación en la camisa se corta el vapor: arranca la reserva P-204JB y avisa.",
+  "I-13": "El FN-210 llegó a 1,5 bar g: el interlock cierra el N₂ y la entrada de suspensión. Ventea con XV-210V hasta 1,0 bar g y busca la causa (PCV-210).",
+  "I-14": "M-210 disparó por sobreintensidad: sube las palas del todo antes de rearmar y avisa. Rearmar con las palas en la torta lo vuelve a disparar.",
 };

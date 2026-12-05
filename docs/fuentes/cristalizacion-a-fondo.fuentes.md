@@ -4,7 +4,7 @@ Niveles de comprobación:
 
 - **Leído**: documento oficial descargado con curl, pasado a texto con `pdftotext -layout` y leído el pasaje (copias en `src_crist/dl/` y `src_polimorf/dl/`). El árbol de decisión 4 de ICH Q6A es una imagen: leída en `src_polimorf/dl/t-28.png`.
 - **Recalculado**: `src_crist/calc.py` (Python), redondeado igual que en el texto.
-- **Simulador**: valor tomado del código de la app (`src/sim/engine.ts`, `src/sim/audit.ts`, `src/sim/review.ts`); es ficticio y está declarado así.
+- **Simulador**: valor tomado del código de la app (`src/sim/engine.ts`, `src/sim/audit.ts`, `src/sim/review.ts`); es ficticio y está declarado así. El 5/12/2026 se retiró el simulador «Lote completo» FX-101 (`engine.ts` y `review.ts` ya no existen); la lección dejó de citarlo y sus valores quedan como ejemplo declarado.
 - **Libro de texto**: conocimiento general de cristalización, no leído en una fuente oficial en esta sesión.
 - **Fragmento de buscador**: visto solo en el resumen de la búsqueda web; no se usa para cifras.
 - **Valor de ejemplo declarado**: inventado y declarado así en la lección.
@@ -38,13 +38,13 @@ Documentos leídos:
 | Pared más fría que la masa: más sobresaturación junto a la pared; incrustaciones si la diferencia camisa-masa es grande | Patentes vistas en el buscador (la velocidad de incrustación crece con la diferencia de temperatura con el refrigerante) y libro de texto | Fragmento de buscador / libro de texto. Sin cifras |
 | La costra frena el calor (ensuciamiento) | Lección de la app «Intercambio de calor y frío a fondo» | Leído en la app |
 | Choque térmico del vidrio | Lección de la app «El reactor a fondo» | Leído en la app |
-| Simulador: rampa < 30 min rompe el vidrio del R-102 (glicol a −10 °C con la masa a 80 °C) | `engine.ts`, `runCrystallization` | Simulador |
+| (Retirado el 5/12/2026 con el simulador FX-101) Simulador: rampa < 30 min rompe el vidrio del R-102 | `engine.ts`, `runCrystallization` | Ya no sale en la lección |
 | Finos: torta menos permeable, escurre peor | Lecciones de la app «Filtros a fondo» y «La centrífuga a fondo» | Leído en la app |
-| Humedad de torta 13 % (buena) y 25 % (finos) | `engine.ts`, `centriAction` (`moisture`) | Simulador |
+| Humedad de torta 13 % (buena) y 25 % (finos) | Antes `engine.ts`, `centriAction` (`moisture`); desde el 5/12/2026, valor de ejemplo declarado | Valor de ejemplo declarado |
 | 130 / 0,87 = 149,4 kg (19,4 kg de líquido); 130 / 0,75 = 173,3 kg (43,3 kg) | Cálculo | Recalculado |
 | Masa cristalizada = disuelta − solubilidad final × volumen | Balance de materia | Libro de texto |
 | 3 °C: 2,73 kg disueltos, 127,27 kg, 97,9 %; 10 °C: 4,20 kg, 125,80 kg, 96,8 %; 20 °C: 6,30 kg, 123,70 kg, 95,2 % | Cálculo con la curva de ejemplo | Recalculado (97,90; 96,77; 95,15) |
-| Mantener < 60 min cuesta 1,5 kg en el simulador | `engine.ts` (`holdBonus`) | Simulador |
+| (Retirado el 5/12/2026 con el simulador FX-101) Mantener < 60 min cuesta 1,5 kg | `engine.ts` (`holdBonus`) | Ya no sale en la lección |
 | Q7 8.14: comparar rendimiento real con el esperado; investigar desviaciones de rendimiento en pasos críticos | ICH Q7, 8.14 | Leído |
 | Q7 14.40: recuperar de aguas madres con procedimientos aprobados y si cumple especificaciones | ICH Q7, 14.40 | Leído |
 | Q11: la cristalización elimina impurezas (*purge … via crystallisation*); propiedades físicas determinadas en la última cristalización y operaciones posteriores (molienda, micronización) | ICH Q11, apartado 3.1.4 y 3.2.1 (texto en `q11.txt`, líneas ~300 y ~500) | Leído |

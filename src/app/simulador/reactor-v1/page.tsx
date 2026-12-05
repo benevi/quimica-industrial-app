@@ -4,19 +4,19 @@ import { SimShell } from "@/components/sim/SimModes";
 import { ReactorSim } from "@/components/sim/reactor/ReactorSim";
 
 // Versión anterior del simulador del reactor: solo para terminar una partida guardada antes del cambio a la v2 (y
-// para las misiones que ya se marcaron con ella). No sale en la navegación; se llega desde el aviso de /simulador/reactor.
+// para las misiones que ya se marcaron con ella). No sale en la navegación; se llega desde los avisos de /simulador.
 export const metadata = { title: "Reactor R-204, versión anterior · Aula de Química", robots: { index: false } };
 
 export default function ReactorPage() {
   return (
     <SimShell
       wide
-      mode="Reactor, versión anterior"
+      crumb="Reactor, versión anterior"
       title="Reactor R-204, versión anterior"
       en="Batch reactor operation"
       lead={
         <>
-          Para terminar una partida empezada antes del cambio. La versión nueva, con tanques de cabeza, lavados, destilación y cristalización, está en <Link className="underline" href="/simulador/reactor">el simulador del reactor</Link>.{" "}
+          Para terminar una partida empezada antes del cambio. La versión nueva, con el lote entero de principio a fin, está en <Link className="underline" href="/simulador">el simulador de planta</Link>.{" "}
           Reactor vitrificado <span className="font-mono">R-204</span> de <span className="font-mono">6000 L</span> con camisa, condensador, nitrógeno y vacío. El modelo calcula cada segundo el calor que pasa por la camisa, el que desprende la reacción, la presión y el oxígeno. Etapa ficticia del intermedio <span className="font-mono">AX-22</span>.
         </>
       }

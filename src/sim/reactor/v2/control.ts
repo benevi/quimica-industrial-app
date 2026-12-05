@@ -218,6 +218,8 @@ export function cronometros(s: State) {
   const hayCristal = R.ax22s > 1 && r.iniDescarga === null;
   cron(s, "maduracion", r.siembra !== null && hayCristal && r.iniRampa === null, null);
   cron(s, "mantenimiento", hayCristal && T >= 0 && T <= 5, hayCristal && T > 5.5 && r.mantenimientoDesde !== null ? "la masa sale de 0–5 °C" : null);
+  // Soplado de la torta del FN-210 con N₂ (después de los lavados)
+  cron(s, "soplado", s.interno.cont.soplando === 1 && r.lavadosTorta.length > 0, null);
   cron(s, "limpieza", r.finDescarga !== null && T >= 55 && T <= 65 && volumen(s, "R-204") > 100, null);
 }
 

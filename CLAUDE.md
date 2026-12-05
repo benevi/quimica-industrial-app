@@ -11,8 +11,10 @@ Tiene tres partes:
 1. **Aula**: lecciones cortas con idea clave, ejemplo de planta, qué verías en la hoja de producción,
    vocabulario ES-EN y test. Temario alineado con los ciclos de FP de grado superior (Química Industrial,
    Laboratorio de Análisis y Control de Calidad, Fabricación de Productos Farmacéuticos).
-2. **Simulador de planta**: fabricar un lote ficticio siguiendo la hoja de producción (*batch record*),
-   registrando datos según GMP y ALCOA+, con alarmas, incidentes, desviaciones y auditoría de hojas.
+2. **Simulador de planta**: un solo simulador de lote, de principio a fin (decisión de Victor, 5/12/2026): el reactor
+   R-204 con su sistema de control, desde las comprobaciones previas hasta el producto seco en el filtro-secador FN-210,
+   siguiendo la hoja de producción (*batch record*) y registrando datos según GMP y ALCOA+, con alarmas, averías y
+   revisión de calidad. Aparte, como ejercicio, la auditoría de hojas.
 3. **Certificaciones y SAP**: preparación de certificaciones oficiales (exámenes, simulacros, autoevaluación de
    unidades de competencia, supuestos prácticos) y un simulador de ERP tipo SAP.
 
@@ -81,8 +83,8 @@ npm run check:certs    # bancos de preguntas, simulacros y supuestos de certific
 npm run check:repaso   # tarjetas de repaso y fichas FDS
 npm run check:media    # imágenes y vídeos: archivo existe y tiene créditos
 npm run check:cloud    # lógica de sincronización con la nube (src/lib/cloud.ts)
-npm run check:sim      # simulador de planta: lote completo, informe de QA y Nutsche (src/sim)
-npm run check:sim-v2   # reactor R-204 v2: lote completo, errores, averías y misiones (src/sim/reactor/v2)
+npm run check:sim      # auditoría de hojas, reactor anterior (v1), botones «Practicar», lote FX-101 del ERP y misiones de planta
+npm run check:sim-v2   # simulador de planta (reactor R-204 v2): lote completo, errores, averías y misiones (src/sim/reactor/v2)
 npm run check:problemas # banco de problemas: cada generador da cuentas coherentes (src/problemas)
 npm run check:operador # edición de operador: índice, ajustes, textos, licencias y que no cargue simuladores ni SAP
 
@@ -107,7 +109,7 @@ Sin ellas la app funciona igual y guarda el progreso en el navegador.
 Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido como datos TS, sin backend propio.
 
 - `src/app/`: páginas. Rutas principales: `/` (Hoy), `/operador`, `/temario`, `/nivel/[n]`, `/leccion/[slug]`, `/mapa`,
-  `/glosario`, `/simulador` (+ `/reactor`, `/auditoria`, `/nutsche`), `/sap` (+ `/sap/examen`), `/calculadoras`, `/tarjetas`,
+  `/glosario`, `/simulador` (el lote del R-204; + `/simulador/auditoria`, `/simulador/reactor-v1` solo para partidas antiguas; `/simulador/reactor` y `/simulador/nutsche` solo redirigen a `/simulador`), `/sap` (+ `/sap/examen`), `/calculadoras`, `/tarjetas`,
   `/repaso`, `/problemas`, `/fds` (+ `/fds/[id]`), `/certificaciones` (+ `/certificaciones/[id]`), `/examen/[modulo]`, `/simulacro/[mock]`,
   `/supuesto/[caso]`, `/autoevaluacion/[uc]`, `/progreso`, `/creditos`.
 - `src/content/`: lecciones, en `nivelN.ts` (más `nivel12-separacion.ts` y `nivel20-alcoa.ts`, que son lecciones cortas en archivo
@@ -122,24 +124,28 @@ Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido c
   - `siglas.ts`: significado de las siglas, en el glosario y el buscador. Una sigla nueva en una lección se explica la
     primera vez que sale en esa lección y, si se va a repetir en otras, se añade aquí.
   - `media.ts`: imágenes (`public/media`), señales ISO 7010, vídeos por lección (`lessonMedia`).
-- `src/sim/`: motor del simulador. `engine.ts` (lote FX-101, incidentes en `INCIDENTS` + `raise()`), `nutsche.ts`
-  (filtro-secador FD-401, modo relevo de turno), `audit.ts` (hojas con errores para auditar, `AUDIT_CASES`), `review.ts`.
+- `src/sim/`: `audit.ts` (hojas del FX-101 con errores para auditar, `AUDIT_CASES`), `misiones.ts` (cómo se cumple cada
+  misión de planta) y el motor del simulador de planta en `reactor/v2/`. El «Lote completo» FX-101 (`engine.ts`) y el
+  Nutsche FD-401 (`nutsche.ts`) se retiraron el 5/12/2026 (un solo simulador de principio a fin, `docs/plan/reactor-v2.md`,
+  apartado 13); sus claves viejas (`quimica-app:simulador:v1`, `quimica-app:nutsche:v1`) ya no se leen.
   `reactor/v2/`: reactor R-204 v2 (diciembre de 2026, rediseño pedido por Victor para que se parezca a la planta real;
   especificación en `docs/plan/reactor-v2.md`, parámetros y coherencia con las lecciones en `docs/simulador-reactor.md`):
   tanques de cabeza HT que cargan por gravedad al abrir su válvula (la carga la corta el operador; solo avisa), camisa
   monofluido con TCU y cascada, reacción con acumulación, lavados con decantación en el reactor o en la bola de fondo
   S-206, secado azeotrópico con la bola de cabeza S-204, concentración a vacío a D-204, cristalización con siembra,
   descarga a centrífuga C-215 o filtro FN-210 con aguas madres a T-208 y limpieza; válvulas con carrera, enclavamientos,
-  permisivos, 21 averías, hoja de 21 pasos, tiempos reales (unas 25 h de planta) con aceleración y pausas, tramos A–E
-  (`?tramo=`). Guardado en `quimica-app:reactor-r204:v2`; pruebas en `npm run check:sim-v2`. El reactor anterior
+  permisivos, 21 averías, hoja de 21 pasos, tiempos reales (unas 25 h de planta) con aceleración y pausas; el lote
+  siempre empieza por el principio (los puntos de partida de `tramos.ts` solo son para pruebas). Guardado en `quimica-app:reactor-r204:v2`; pruebas en `npm run check:sim-v2`. El reactor anterior
   (`reactor/model.ts`, `hoja.ts`) queda en `/simulador/reactor-v1` solo para partidas antiguas.
-- `src/components/sim/`: vista de planta, paneles SCADA de equipos (`Equipment.tsx`), pestañas entre modos (`SimModes.tsx`),
-  pantalla del reactor en `reactor/`.
+- `src/components/sim/`: marco de las páginas del simulador sin pestañas de modos (`SimModes.tsx`, `SimShell`), página que
+  redirige en el cliente (`Redirige.tsx`, la web es estática), auditoría (`AuditMode.tsx`) y pantalla del reactor en
+  `reactor/v2/` (la de `reactor/` es la versión anterior).
 - `src/certs/`: certificaciones. `misiones-planta.ts` (misiones de los simuladores, ids estables), `prep.ts` (temario oficial), `bancos/*` y `casos.ts` (**añadir solo al final**: el índice
   es el id del repaso), `data.ts`, `autoevaluacion.ts`, `useCertState.ts` (Leitner compartido con las tarjetas).
 - `src/problemas/`: banco de problemas (`/problemas`). Cada tipo es un generador con semilla que da enunciado, respuesta y
   solución paso a paso; todos los datos van en el enunciado. Ids estables (se guardan en `quimica-app:problemas:v1`).
-- `src/sap/`: simulador ERP (`engine.ts`) y su examen (`exam.ts`).
+- `src/sap/`: simulador ERP (`engine.ts`) y su examen (`exam.ts`). La misión 10 registra el lote FX-101 que llega de
+  planta (`FX_LOTE_PLANTA`, datos fijos del propio ERP): ya no depende de ningún simulador de planta.
 - `src/lib/`: `progress.ts` (progreso en localStorage), `backup.ts` (exportar/importar), `cloud.ts` (Supabase).
 - `src/components/shell/`: barra lateral y navegación. Una sección nueva se añade en `nav.ts` (también la encuentra el buscador).
 - `src/components/ui/index.tsx`: piezas comunes (PageHeader, Card, btn.*, Bar, Status, Disclosure).
@@ -180,20 +186,18 @@ Los planes son de noviembre de 2026; parte ya está construida. Compara siempre 
 ## Estado y pendientes (noviembre de 2026)
 
 - Hecho: Aula con 252 lecciones (todos los niveles tienen lecciones «a fondo» con su tabla de fuentes, y cada lección corta tiene ya su versión «a fondo»; `reactivo-limitante` se trata a fondo dentro de `estequiometria-a-fondo`; temas nuevos sin lección corta: materiales y corrosión, hidrogenación, turno y factor humano), ruta del operador,
-  simulador (lote FX-101 con válvulas manuales, incidentes, paneles de filtro/centrífuga/secadero, Nutsche con relevo de
-  turno, auditoría de hojas y reactor R-204 con modelo físico, 13 averías, turno real, pistas y guía), certificaciones y
+  simulador de planta (un solo lote del reactor R-204 de principio a fin, que se está ampliando hasta el producto seco
+  en el FN-210) y auditoría de hojas, certificaciones y
   simulador ERP, tarjetas y FDS, imágenes y vídeos con licencia, rediseño de la interfaz, progreso en la nube con Supabase,
   accesibilidad AA y páginas ligeras. Auditoría de noviembre de 2026: fases 1 a 8 hechas (la 7, de contenido, se puede
   seguir ampliando).
-- Plan del simulador (`docs/plan/simulador-lotes-gmp.md`): hechas a 22/11/2026 las fases B (modo guiado en
-  `src/sim/guiado.ts` e incidencias elegibles o al azar), D (botones «Practicar» en las lecciones, `src/content/practica.ts`),
-  E (el lote FX-101 pasa al ERP y se registra allí, misión 10) y la etapa de limpieza. El lote completo tiene las 13 incidencias
-  del apartado 3.2 (`EVENTS` en `engine.ts`; las 4 de siempre en `CLASICAS`): báscula, etiqueta, oxígeno, puesta a tierra,
-  agitador, frío, sonda, IPC, filtro, junta, vibración, vacío y LOD (las de documentación se practican en la auditoría).
-  Hecha también la 3.7: misiones de planta en las certificaciones QUIE0108 y GMP (lista en `src/certs/misiones-planta.ts`,
-  comprobación en `src/sim/misiones.ts`; se marcan solas al terminar cada simulador). Las válvulas
-  abiertas ya no van en verde (2/12/2026): hueco con borde azul y texto «abierta»; el agua de servicio va en violeta.
-  El Nutsche tiene el paso de enfriar el producto (≤ 30 °C) antes de descargar.
+- Simulador de planta (5/12/2026): el «Lote completo» FX-101, el Nutsche FD-401 y las pestañas de modos se retiraron; el
+  simulador es el lote del R-204 de principio a fin. Botones «Practicar» de las lecciones (`src/content/practica.ts`): todos
+  llevan a `/simulador` y dicen en qué paso del lote se practica y, si toca, qué avería elegir al empezar. Misiones de
+  planta de QUIE0108 y GMP (lista en `src/certs/misiones-planta.ts`, comprobación en `src/sim/misiones.ts`): las del
+  FX-101 y la del Nutsche conservan su id y se cumplen con el lote del R-204 (`misionesLoteR204`); `pl-nutsche-relevo`
+  quedó retirada. La preparación de certificaciones cuenta como práctica en planta un lote sin hallazgos críticos ni
+  mayores (misiones `pl-r204-conforme` o `pl-lote-liberable`).
 - Edición de operador: hecha la primera versión (12 etapas, 54 lecciones básicas y 5 de ampliación, glosario, tarjetas,
   fichas de seguridad y calculadoras). Ya no se publica (ver `docs/edicion-operador.md`); su dirección antigua redirige
   a la edición completa.

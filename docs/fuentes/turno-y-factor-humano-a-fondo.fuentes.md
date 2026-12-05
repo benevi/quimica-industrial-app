@@ -34,7 +34,7 @@ URLs:
 | Alarmas inhibidas y fuera de servicio quitan una capa de protección y se repasan en cada relevo | Lección `alarmas-y-seguridad-a-fondo` (src/content/nivel13-alarmas.ts) | Leído en la lección del repo (remisión) |
 | Registrar las actividades de calidad en el momento en que se hacen | ICH Q7, 2.15 | Leído en el PDF |
 | Ventajas de de palabra y por escrito | Razonamiento propio | Sin norma; la guía del HSE solo se vio en fragmento (ver abajo), no se usa |
-| Tres fuentes que deben cuadrar (parte, registro, planta) y «manda el registro y los instrumentos» | Modo relevo del simulador Nutsche (src/sim/nutsche.ts, HANDOVER_QUESTIONS) | Leído en el código del repo |
+| Tres fuentes que deben cuadrar (parte, registro, planta) y «manda el registro y los instrumentos» | Modo relevo del simulador Nutsche (src/sim/nutsche.ts, HANDOVER_QUESTIONS; simulador retirado el 5/12/2026 y la lección ya no lo cita) | Leído en el código del repo |
 | Qué hacer si no cuadra (estado seguro, preguntar, avisar, anotar) | src/sim/nutsche.ts (respuesta «primero»); ICH Q7 2.16 (toda desviación de procedimientos se documenta y explica) | Leído |
 | Repetir lo recibido, preguntar, unidades y códigos, una sola fuente, nada de «todo bien» | Prácticas de comunicación | Declarado en el texto como práctica, no requisito de las guías leídas |
 | Error humano: comportamiento que excede el límite de tolerancia definido para la seguridad del sistema | NTP 360, «Definiciones» | Leído en la ficha HTML |

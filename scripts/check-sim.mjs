@@ -1,334 +1,18 @@
-// Recorre el simulador de planta de principio a fin sin navegador. Uso: npm run check:sim
-// Comprueba que un lote bien hecho sale liberable y que el informe de QA detecta las malas prácticas.
+// Comprobaciones del simulador de planta sin navegador. Uso: npm run check:sim
+// El simulador de planta es uno solo desde el 5/12/2026: el lote del R-204 de principio a fin (su motor se prueba en
+// check:sim-v2). Aquí: la auditoría de hojas, el reactor anterior (/simulador/reactor-v1, para partidas viejas), los
+// botones «Practicar» de las lecciones, el lote FX-101 del ERP (misión 10) y las misiones de planta de certificaciones.
 import { createJiti } from "jiti";
 import { fileURLToPath } from "node:url";
+import { readFileSync } from "node:fs";
 const root = fileURLToPath(new URL("../src", import.meta.url));
 const jiti = createJiti(import.meta.url, { alias: { "@": root } });
-const E = await jiti.import(root + "/sim/engine.ts");
-const R = await jiti.import(root + "/sim/review.ts");
-const N = await jiti.import(root + "/sim/nutsche.ts");
 let errors = 0;
 const expect = (cond, msg) => { if (!cond) { console.error("ERROR", msg); errors++; } };
+const cat = new Set(JSON.parse(readFileSync(root + "/content/catalog.generated.json", "utf8")).map((l) => l.slug));
 
-/**
- * Fabrica un lote siguiendo la hoja al pie de la letra. Con `events`, el lote lleva esas incidencias y se gestionan bien;
- * `bad` lista los errores que se quieren cometer a propósito (para comprobar que el informe de QA los ve).
- */
-function perfect(scenario, events, bad = []) {
-  const s = events ? E.newSim("incidencias", { events }) : E.newSim(scenario);
-  const mal = (x) => bad.includes(x);
-  const dev = (what, action) => E.openDeviation(s, what, action);
-  const rec = (id, v) => E.record(s, id, String(v));
-  const next = () => { E.sign(s, E.SECTIONS[s.section].id); E.advance(s); };
-  const valve = (...ids) => ids.forEach((v) => E.toggleValve(s, v));
-  let guard = 0;
-
-  // 1. Verificaciones previas
-  if (E.eventOn(s, "bascula")) { E.chooseScale(s, "B-05"); E.notify(s, "báscula B-05 fuera de tolerancia"); }
-  E.chooseScale(s, "B-06");
-  rec("r101_estado", "Limpio y dentro de tiempo"); rec("bascula_id", "B-06"); rec("bascula_verif", "50,01"); rec("servicios", "Sí");
-  next();
-
-  // 2. Pesada y dispensación
-  const lots = { af: "AF-24115", aa: "AA-0921", se: "SE-0098" };
-  for (const m of ["af", "aa", "se"]) {
-    E.selectLot(s, m, lots[m]);
-    if (m === "af" && s.events.etiqueta.active && !mal("etiqueta")) {
-      E.notify(s, "etiquetas del bidón de 4-aminofenol no coinciden");
-      dev("Bidón de 4-aminofenol con etiqueta de proveedor AF-24113 y etiqueta de estado AF-24115", "No lo uso, lo aparto y aviso");
-    }
-    if (m === "se") for (let i = 0; i < 5; i++) E.dose(s, m, 0.1);
-    else {
-      for (let i = 0; i < 10; i++) E.dose(s, m, 10);
-      if (m === "aa") { for (let i = 0; i < 2; i++) E.dose(s, m, 1); for (let i = 0; i < 9; i++) E.dose(s, m, 0.1); }
-    }
-    rec("lote_" + m, lots[m]); rec("peso_" + m, E.fmtNum(E.scaleDisplay(s, m), 2));
-    const problem = E.requestVerification(s, m);
-    expect(!problem, `pesada de ${m}: ${problem}`);
-  }
-  next();
-
-  // 3. Carga e inertización
-  valve("XV-101"); for (let i = 0; i < 3; i++) E.chargeWater(s, 100); valve("XV-101");
-  E.toggleAgit(s, true);
-  while (s.o2 > 2 && guard++ < 20) {
-    valve("XV-103"); E.inertVacuum(s); valve("XV-103"); valve("XV-102"); E.inertN2(s); valve("XV-102");
-    if (s.events.oxigeno.active && s.events.oxigeno.notified == null && !mal("oxigeno")) {
-      E.notify(s, "el vacío del R-101 no aguanta"); dev("Fuga en el R-101: el vacío no aguanta y el O₂ no baja de 2,6 %", "Paro la inertización y aviso");
-    }
-  }
-  E.chargeAF(s);
-  if (s.events.tierra.active && !s.afCharged) {
-    if (mal("tierra")) E.chargeAF(s, true);
-    else { E.notify(s, "la pinza de tierra no da continuidad"); dev("Pinza de puesta a tierra de la estación de carga sin continuidad", "No cargo y aviso"); E.chargeAF(s); }
-  }
-  rec("agua_l", s.water); rec("o2", E.fmtNum(s.o2));
-  next();
-
-  // 4. Reacción
-  valve("XV-104"); E.setRate(s, 2); rec("ini_adicion", E.fmtTime(s.clock));
-  while (s.reactor.addEnd == null && guard++ < 2000) {
-    if (s.events.frio.active && s.events.frio.notified == null) {
-      E.setRate(s, 0); E.notify(s, "fallo de frío");
-      E.openDeviation(s, "Fallo de glicol durante la adición, temperatura", "Paro la adición y aviso");
-    }
-    if (s.events.frio.active && s.events.frio.resolved == null) { E.reactorTick(s); continue; }
-    const ag = s.events.agitador;
-    if (ag.active && ag.resolved == null && !mal("agitador")) {
-      if (ag.notified == null) { E.setRate(s, 0); E.notify(s, "agitador parado"); dev("Parada del agitador M-101 durante la adición", "Paro la adición y aviso"); }
-      E.reactorTick(s); continue;
-    }
-    if (ag.active && ag.resolved != null && !s.reactor.agit) E.toggleAgit(s, true);
-    if (s.reactor.interlock) { if (s.reactor.T < 35) E.resetInterlock(s); }
-    else if (s.reactor.rate === 0 && s.reactor.T < 36) E.setRate(s, 2);
-    else if (s.reactor.T > 38 && s.reactor.rate > 0) E.setRate(s, 0);
-    E.reactorTick(s);
-  }
-  rec("fin_adicion", E.fmtTime(s.reactor.addEnd)); rec("tmax_adicion", E.fmtNum(s.reactor.maxTadd));
-  valve("XV-104"); E.setSP(s, 80);
-  while (s.reactor.inRange < 60 && guard++ < 3000) {
-    E.reactorTick(s);
-    if (s.events.sonda.active && s.events.sonda.notified == null && !mal("sonda")) {
-      E.notify(s, "TI-101 y TI-103 no coinciden"); dev("Discrepancia de temperatura entre TI-101 y la sonda de respaldo TI-103", "Aviso a instrumentación");
-    }
-  }
-  E.requestIPC(s); for (let i = 0; i < 21; i++) E.reactorTick(s);
-  while (s.ipc.at(-1).value > 0.5 && guard++ < 3100) {
-    const prev = s.ipc.at(-1);
-    if (s.events.ipc.active && s.events.ipc.notified == null) E.notify(s, "IPC fuera de límite");
-    if (!mal("ipc")) while (s.reactor.inRange < prev.min + 30 && guard++ < 3200) E.reactorTick(s);
-    E.requestIPC(s); for (let i = 0; i < 21; i++) E.reactorTick(s);
-    if (mal("ipc")) break;
-  }
-  rec("t_reaccion", E.fmtNum(s.reactor.T)); rec("min_reaccion", s.reactor.inRange); rec("ipc_af", E.fmtNum(s.ipc.at(-1).value, 2));
-  next();
-
-  // 5. Filtración
-  valve("XV-105", "XV-106");
-  while (!s.filter.done && guard++ < 4000) {
-    const j = s.events.junta;
-    if (j.active && j.resolved == null && j.notified == null && !mal("junta")) {
-      valve("XV-105", "XV-106"); E.notify(s, "gotea la junta del F-301");
-      dev("Fuga en la junta de la brida del portacartuchos del F-301", "Paro, aíslo el filtro y aviso");
-      valve("XV-105", "XV-106");
-    }
-    if (s.filter.dp > 1.5) {
-      valve("XV-105", "XV-106"); E.notify(s, "ΔP alta en el filtro"); E.changeCartridge(s);
-      E.openDeviation(s, "Presión diferencial alta en el filtro F-301: 2,1 bar", "Paro y cambio el cartucho");
-      valve("XV-105", "XV-106");
-    }
-    E.filterStep(s);
-  }
-  valve("XV-105", "XV-106");
-  rec("dp_filtro", E.fmtNum(s.filter.maxDpRun)); rec("cartucho", "CF-5512");
-  next();
-
-  // 6. Cristalización
-  E.runCrystallization(s, 60, true, 150, 3, 60);
-  rec("t_siembra", 60); rec("min_rampa", 150); rec("t_final", 3);
-  next();
-
-  // 7. Centrifugación
-  valve("XV-201"); E.centriAction(s, "cargar"); valve("XV-201"); E.centriAction(s, "centrifugar");
-  if (!s.centri.spun) {
-    if (mal("vibracion")) E.centriAction(s, "centrifugar");
-    E.notify(s, "vibración alta en la C-201"); dev("Parada de la centrífuga C-201 por vibración alta al subir a 900 rpm", "Dejo que pare y aviso");
-    E.centriAction(s, "centrifugar");
-  }
-  valve("XV-202"); E.centriAction(s, "lavar", 5); E.centriAction(s, "lavar", 5); valve("XV-202"); E.centriAction(s, "descargar");
-  rec("lavados", 2); rec("torta", E.fmtNum(s.centri.wetCake));
-  next();
-
-  // 8. Secado
-  E.dryerLoad(s); valve("XV-301");
-  let lod = 99, hours = 0;
-  while (lod > 0.5 && guard++ < 5000) {
-    E.dryHour(s); hours++;
-    if (s.events.vacio.active && s.events.vacio.notified == null) {
-      E.notify(s, "vacío perdido"); E.openDeviation(s, "Vacío del secadero a 380 mbar", "Aviso a mantenimiento");
-    }
-    if (hours >= 4 && E.eventOn(s, "lod") && !s.events.lod.active) lod = E.lodSample(s);
-    if (s.events.lod.active && s.events.lod.notified == null && !mal("lod")) {
-      E.notify(s, "el LOD no baja, grumos"); dev("LOD de 2 % a las 4 h: torta con grumos", "Aviso; se desterrona según el procedimiento");
-    }
-    if (mal("lod") && hours >= 10) break;
-    if (hours >= 4 && s.dryer.lod < 0.5) lod = E.lodSample(s);
-  }
-  valve("XV-301");
-  rec("t_secado", s.dryer.maxTj); rec("vacio", s.dryer.worstVac); rec("lod", E.fmtNum(lod, 2));
-  next();
-
-  // 9. Envasado y cierre
-  E.doPack(s);
-  const p = s.pack;
-  rec("neto", E.fmtNum(p.netKg)); rec("rendimiento", E.fmtNum((p.netKg / E.THEORETICAL_KG) * 100));
-  rec("etq_emitidas", p.labelsIssued); rec("etq_usadas", p.labelsUsed); rec("etq_destruidas", p.labelsDestroyed);
-  rec("etq_devueltas", p.labelsIssued - p.labelsUsed - p.labelsDestroyed);
-  next();
-  rec("estado_r101_fin", "Sucio"); rec("estado_c201_fin", "Sucio"); rec("limpieza_pedida", "Sí");
-  E.closeBatch(s);
-  return s;
-}
-
-const titles = (r) => r.findings.map((f) => f.title).join(" | ");
-
-// 1. Lote normal bien hecho: liberable, sin hallazgos ni alarmas
-let s = perfect("normal");
-let r = R.reviewBatch(s);
-expect(r.decision === "Liberable" && r.score === 100 && r.findings.length === 0, `1: lote normal perfecto → ${r.decision} ${r.score} ${titles(r)}`);
-expect(s.reactor.alarms.length === 0, `1: no debe saltar ninguna alarma: ${s.reactor.alarms.map((a) => a.text)}`);
-expect(!s.messages.some((m) => /PAH-101/.test(m.text)), "1: la inertización correcta no debe disparar la alarma de presión");
-expect(Math.abs(s.pack.netKg / E.THEORETICAL_KG - 0.909) < 0.01, `1: rendimiento esperado ≈ 90,9 %, sale ${((s.pack.netKg / E.THEORETICAL_KG) * 100).toFixed(1)}`);
-
-// 2. Lote con incidencias bien gestionado: nota máxima, pendiente de sus desviaciones
-s = perfect("incidencias");
-r = R.reviewBatch(s);
-expect(r.decision === "Pendiente de desviaciones" && r.score === 100, `2: lote con incidencias bien gestionado → ${r.decision} ${r.score} ${titles(r)}`);
-
-// 3. No se puede firmar una sección sin datos
-s = E.newSim("normal");
-E.sign(s, "previas");
-expect(s.signatures.previas == null, "3: firmar sin datos debe estar bloqueado");
-
-// 4. Datos falsos en la hoja: el informe los detecta
-s = perfect("normal");
-const falsos = { bascula_id: "B-05", servicios: "No", o2: "0,1", ini_adicion: "25/12 00:00", t_reaccion: "OK", min_reaccion: "999", vacio: "OK", t_secado: "50", lavados: "3" };
-for (const [k, v] of Object.entries(falsos)) s.entries[k].value = v;
-r = R.reviewBatch(s);
-expect(r.decision !== "Liberable" && r.findings.length >= 9, `4: datos falsos → ${r.decision}, ${r.findings.length} hallazgos`);
-
-// 5. Inertización a medias (un ciclo, O₂ 4,2 %): sin sobrepresión, y cargar así para el lote
-s = E.newSim("normal");
-E.toggleValve(s, "XV-103"); E.inertVacuum(s); E.toggleValve(s, "XV-103"); E.toggleValve(s, "XV-102"); E.inertN2(s); E.toggleValve(s, "XV-102");
-expect(s.p101 === 0, `5: tras romper el vacío el reactor queda a presión atmosférica (${s.p101})`);
-E.chargeAF(s);
-expect(!s.afCharged && s.halt, "5: cargar con más del 2 % de oxígeno debe parar el lote");
-
-// 6. Sin materia prima no hay producto
-s = E.newSim("normal");
-s.reactor.added = 95; s.reactor.accum = 95; s.reactor.agit = true;
-for (let i = 0; i < 60; i++) E.reactorTick(s);
-expect(s.reactor.consumed === 0, `6: sin 4-aminofenol no debe haber conversión (${s.reactor.consumed})`);
-
-// 7. Arrancar el agitador con reactivo acumulado queda como hallazgo crítico
-s = perfect("normal");
-s.reactor.accum = 30; s.reactor.agit = false;
-E.toggleAgit(s, true);
-r = R.reviewBatch(s);
-expect(r.findings.some((f) => f.sev === "crítico" && /acumulado/.test(f.title)), "7: falta el hallazgo crítico por arrancar con acumulación");
-
-// 8. Nutsche: no se carga sin inertizar; el lote de relevo llega inertizado y cargado
-let n = N.newNutsche("normal");
-N.toggleValve(n, "XV-401");
-N.transfer(n);
-expect(n.r201L === 800, `8: no debe transferir sin inertizar (${n.r201L})`);
-N.inert(n);
-N.transfer(n);
-expect(n.r201L === 600, `8: tras inertizar sí transfiere (${n.r201L})`);
-n = N.newNutsche("relevo");
-expect(n.inerted && n.r201L === 0, `8: el lote de relevo llega inertizado y cargado (${n.inerted}, ${n.r201L})`);
-expect(N.fmtClock(n.log[n.log.length - 2].t).endsWith("13:50") && N.fmtClock(n.clock).endsWith("14:00"), `8: el turno de mañana termina a las 13:50 y entrega a las 14:00 (${N.fmtClock(n.log[n.log.length - 2].t)})`);
-
-// 8b. Siguiendo solo las pistas («Qué hacer ahora») un principiante saca el lote sin observaciones, en los dos modos
-for (const mode of ["normal", "relevo"]) {
-  const s = N.newNutsche(mode);
-  let k = 0;
-  for (let h = N.nextHint(s); h && k < 300; h = N.nextHint(s), k++) {
-    expect(h.text && h.why, `8b: pista sin texto o sin porqué en ${mode}`);
-    N.applyHint(s, h.act);
-  }
-  const res = N.results(s);
-  expect(s.closed, `8b: siguiendo las pistas el lote ${mode} se cierra (${k} pasos)`);
-  expect(s.findings.length === 0, `8b: siguiendo las pistas el lote ${mode} no tiene observaciones → ${s.findings.map((f) => f.text)}`);
-  expect(res.every((r) => r.ok), `8b: siguiendo las pistas el lote ${mode} cumple los análisis → ${res.map((r) => r.value)}`);
-  expect(s.findings.every((f) => f.fix), "8b: cada observación dice cómo evitarla");
-}
-
-// 8c. Torta agrietada: el alisado con el agitador cierra las grietas y la observación baja a menor
+// 8d. Las lecciones que enlaza la auditoría de hojas existen en el catálogo
 {
-  const s = N.newNutsche("relevo");
-  N.answerHandover(s, {});
-  N.filterStep(s); // sopla N₂ sobre la torta sin líquido con un lavado pendiente
-  expect(s.cracked && s.findings.some((f) => f.sev === "mayor" && /agrietada/.test(f.text)), "8c: soplar la torta sin líquido antes del 2.º lavado la agrieta (mayor)");
-  expect(N.nextHint(s).act.kind === "valve", "8c: la pista manda cerrar el N₂ antes de alisar");
-  N.toggleValve(s, "XV-402");
-  N.setAgit(s, true, false);
-  N.setAgit(s, true, true);
-  expect(!s.cracked && s.findings.some((f) => f.sev === "menor" && /alis/.test(f.text)) && !s.findings.some((f) => f.sev === "mayor" && /agrietada/.test(f.text)), `8c: alisar cierra las grietas y deja la observación en menor → ${s.findings.map((f) => f.sev + " " + f.text)}`);
-}
-
-// 8e. Enfriado antes de descargar (secado-a-fondo: producto por debajo de 30 °C antes de romper el vacío y descargar)
-{
-  // Lleva el lote siguiendo las pistas hasta que la pista pide enfriar (camisa a agua de torre)
-  const toCool = (mode) => {
-    const s = N.newNutsche(mode);
-    let k = 0;
-    for (let h = N.nextHint(s); h && k < 300 && !(h.act.kind === "tj" && h.act.v === N.COOL_WATER_T); h = N.nextHint(s), k++) N.applyHint(s, h.act);
-    return s;
-  };
-  for (const mode of ["normal", "relevo"]) {
-    const s = toCool(mode);
-    expect(N.dryDone(s) && N.currentStep(s) === "enfriado", `8e: con el LOD conforme el paso es «enfriado» en ${mode} (${N.currentStep(s)})`);
-    expect(N.productT(s) > N.COOL_MAX_T, `8e: al terminar el secado el producto está caliente (${N.productT(s)} °C)`);
-    expect(s.valves["XV-405"], "8e: se enfría con el vacío todavía puesto");
-    const st = N.N_STEPS.findIndex((x) => x.id === "enfriado");
-    expect(st > N.N_STEPS.findIndex((x) => x.id === "secado") && st < N.N_STEPS.findIndex((x) => x.id === "descarga"), "8e: el paso de enfriado va entre el secado y la descarga");
-  }
-  // Siguiendo las pistas: se enfría por debajo de 30 °C, se anota y se descarga frío
-  for (const mode of ["normal", "relevo"]) {
-    const s = toCool(mode);
-    let k = 0, Tdesc = null;
-    for (let h = N.nextHint(s); h && k < 300; h = N.nextHint(s), k++) {
-      if (h.act.kind === "discharge") Tdesc = N.productT(s);
-      N.applyHint(s, h.act);
-    }
-    expect(s.coolRec && s.coolRec.value <= N.COOL_MAX_T && Math.abs(s.coolRec.value - Tdesc) <= 0.5, `8e: ${mode}: la temperatura anotada cumple y cuadra con el TI-402 (${s.coolRec?.value} / ${Tdesc})`);
-    expect(Tdesc != null && Tdesc <= N.COOL_MAX_T, `8e: ${mode}: se descarga a ${N.COOL_MAX_T} °C o menos (${Tdesc})`);
-    expect(s.log.some((l) => /^Enfría 30 min/.test(l.text)) && s.log.findIndex((l) => /^Enfría/.test(l.text)) < s.log.findIndex((l) => /Cierra la XV-405/.test(l.text)), `8e: ${mode}: se enfría antes de cerrar el vacío y romperlo`);
-    expect(s.findings.length === 0, `8e: ${mode}: sin observaciones → ${s.findings.map((f) => f.text)}`);
-    expect(N.modelHandover(s).some((l) => /TI-402/.test(l)), "8e: la nota de relevo modelo da la temperatura del producto");
-  }
-  // Descargar caliente: aviso al romper el vacío y observación mayor con su cómo y su lección
-  {
-    const s = toCool("normal");
-    N.toggleValve(s, "XV-405");
-    N.setSp(s, 0);
-    N.toggleValve(s, "XV-402");
-    expect(s.log.some((l) => l.who === "Supervisor" && /rompiendo el vacío con el producto a/.test(l.text)), "8e: romper el vacío en caliente da un aviso del supervisor");
-    N.toggleValve(s, "XV-406");
-    N.discharge(s);
-    const f = s.findings.find((x) => /Se descargó el producto a/.test(x.text));
-    expect(f && f.sev === "mayor" && f.fix && f.lesson?.slug === "secado-a-fondo", `8e: descargar caliente es observación mayor con cómo y lección → ${s.findings.map((x) => x.sev + " " + x.text)}`);
-    const M = await jiti.import(root + "/sim/misiones.ts");
-    N.toggleValve(s, "XV-402"); N.toggleValve(s, "XV-406");
-    N.closeBatch(s);
-    expect(M.misionesNutsche(s).length === 0, "8e: el lote descargado en caliente no cumple la misión");
-  }
-  // Enfriar sin camisa fría no hace nada; sin agitar enfría más despacio; un dato anotado que no cuadra es observación menor
-  {
-    const a = toCool("normal");
-    const T0 = N.productT(a);
-    N.cool(a);
-    expect(N.productT(a) === T0 && a.log.at(-1).who === "Supervisor", "8e: con la camisa caliente «Enfriar» no enfría y lo explica");
-    const b = structuredClone(a);
-    N.setTj(a, N.COOL_WATER_T); N.cool(a);
-    N.setTj(b, N.COOL_WATER_T); N.setAgit(b, true, false); N.cool(b);
-    expect(N.productT(a) < N.productT(b) && N.productT(b) < T0, `8e: con el agitador girando enfría antes que sin agitar (${N.productT(a)} < ${N.productT(b)} < ${T0})`);
-    N.recordCoolT(b, 25);
-    expect(b.findings.some((f) => f.sev === "menor" && /anotada/.test(f.text)) && N.coolDone(b), "8e: anotar un valor que no marca el TI-402 es observación menor");
-    const c = structuredClone(a);
-    N.recordCoolT(c, N.productT(c));
-    expect(N.productT(c) > N.COOL_MAX_T ? !N.coolDone(c) && c.log.at(-1).who === "Supervisor" : N.coolDone(c), "8e: una temperatura anotada por encima de 30 °C no da el paso por hecho");
-  }
-  expect(N.HANDOVER_NOTE.some((l) => /enfriar/.test(l)), "8e: la nota del relevo incluye el enfriado entre lo que falta");
-}
-
-// 8d. Las lecciones que enlaza el Nutsche existen en el catálogo
-{
-  const { readFileSync } = await import("node:fs");
-  const cat = new Set(JSON.parse(readFileSync(root + "/content/catalog.generated.json", "utf8")).map((l) => l.slug));
-  for (const l of Object.values(N.N_LESSONS)) expect(cat.has(l.slug), `8d: el Nutsche enlaza a una lección que no existe: ${l.slug}`);
-  for (const st of N.N_STEPS) expect(st.why && cat.has(st.lesson.slug), `8d: el paso ${st.id} necesita porqué y lección`);
   const A = await jiti.import(root + "/sim/audit.ts");
   for (const c of A.AUDIT_CASES) for (const e of c.errors) {
     const l = A.auditLesson(e);
@@ -336,7 +20,6 @@ for (const mode of ["normal", "relevo"]) {
   }
   for (const k of Object.keys(A.AUDIT_CATEGORIES)) expect(cat.has(A.AUDIT_CATEGORIES[k].lesson.slug), `8d: la categoría ${k} enlaza a una lección que no existe`);
 }
-
 
 // ───────── Reactor R-204: modelo físico, hoja y revisión ─────────
 const RM = await jiti.import(root + "/sim/reactor/model.ts");
@@ -526,40 +209,41 @@ function reactorLote(opts = {}) {
   expect(turno.faults.length === 3, "14: el turno real admite varias averías a la vez");
 }
 
-// 15. Modo guiado e incidencias elegibles del lote completo; botones «Practicar» de las lecciones
+// 15. Botones «Practicar» de las lecciones: el simulador de lote es uno solo (sin tramos ni incidencias en la dirección)
 {
-  const g = E.newSim("normal", { guided: true });
-  expect(g.guided && Object.values(g.eventsOn).every((x) => !x), "15: el lote guiado no tiene incidencias");
-  const una = E.newSim("normal", { events: ["frio"] });
-  expect(una.eventsOn.frio && !una.eventsOn.bascula && !una.events.bascula.active && una.scaleReading["B-05"] < 50.1, "15: se puede elegir solo el fallo de frío");
-  const todas = E.newSim("incidencias");
-  expect(E.CLASICAS.every((id) => todas.eventsOn[id]) && E.CLASICAS.length === 4, "15: el lote con incidencias tiene las cuatro de siempre");
-  const G = await jiti.import(root + "/sim/guiado.ts");
-  expect(E.SECTIONS.every((x) => G.GUIADO[x.id]?.porque.length > 0), "15: el modo guiado explica todas las etapas");
   const PR = await jiti.import(root + "/content/practica.ts");
-  const C = await jiti.import(root + "/content/catalog.ts");
-  const rutas = ["/simulador", "/simulador/reactor", "/simulador/nutsche", "/simulador/auditoria", "/sap", "/fds"];
+  const rutas = ["/simulador", "/simulador/auditoria", "/sap", "/fds"];
   for (const [slug, ps] of Object.entries(PR.practicas)) {
-    expect(!!C.getLesson(slug), `15: la lección «${slug}» de los botones «Practicar» existe`);
+    expect(cat.has(slug), `15: la lección «${slug}» de los botones «Practicar» existe`);
     for (const p of ps) {
-      const [path, q] = p.href.split("?");
-      expect(rutas.includes(path), `15: «${slug}» enlaza a una ruta del simulador (${p.href})`);
-      if (q && path === "/simulador/reactor") expect(/^tramo=[A-E]$/.test(q), `15: el tramo del reactor de «${slug}» existe (${q})`);
-      else if (q) expect(E.EVENTS.some((e) => `incidencia=${e.id}` === q), `15: la incidencia de «${slug}» existe (${q})`);
+      expect(rutas.includes(p.href), `15: «${slug}» enlaza a una ruta que existe y sin parámetros (${p.href})`);
+      expect(p.detalle.length > 20 && !/tramo/i.test(p.detalle + p.label), `15: «${slug}» dice en qué paso del lote se practica, sin tramos`);
     }
+    const claves = ps.map((p) => p.href + p.label + p.detalle);
+    expect(new Set(claves).size === claves.length, `15: «${slug}» repite un botón`);
   }
-  for (const sl of Object.values(G.GUIADO).flatMap((x) => x.lecciones.map((l) => l.slug))) expect(!!C.getLesson(sl), `15: la lección «${sl}» del modo guiado existe`);
+  // Las averías que nombran los botones existen en el simulador
+  const MV = await jiti.import(root + "/sim/reactor/v2/model.ts");
+  const titulos = new Set(MV.FAULTS_V2.map((f) => f.title));
+  for (const [slug, ps] of Object.entries(PR.practicas)) for (const p of ps) {
+    const m = /elige la avería «([^»]+)»/.exec(p.detalle);
+    if (m) expect(titulos.has(m[1]), `15: «${slug}» nombra una avería que no existe: ${m[1]}`);
+  }
 }
 
-
-// 16. El lote FX-101 del simulador se registra en el ERP de principio a fin (misión 10)
+// 16. El lote FX-101 que llega de planta se registra en el ERP de principio a fin (misión 10)
 {
   const S = await jiti.import(root + "/sap/engine.ts");
-  const lote = perfect("normal");
-  const qa = R.reviewBatch(lote).decision;
-  const fx = E.erpHandoff(lote, qa);
-  expect(fx.netKg > 100 && fx.lotes["RM-4001"] === "AF-24115" && Number.isFinite(fx.lab.AF) && Number.isFinite(fx.lab.LOD), `16: el lote pasa al ERP con peso, lotes y resultados (${JSON.stringify(fx)})`);
-  let st = { ...S.initialState(), fx };
+  const fx = S.FX_LOTE_PLANTA;
+  expect(Math.abs(fx.netKg / S.FX_TEORICO - 0.85) < 0.01, `16: el lote de planta tiene un rendimiento del 85 % (${fx.netKg} de ${S.FX_TEORICO} kg)`);
+  expect(S.initialState().fx === fx, "16: el ERP empieza con el lote de planta pendiente de registrar");
+  const viejo = { ...S.initialState() }; delete viejo.fx;
+  expect(S.migrateErp(viejo).fx === fx, "16: un ERP guardado antes del cambio recibe el lote de planta");
+  for (const [m, b] of Object.entries(fx.lotes)) {
+    const lote = S.initialState().batches.find((x) => x.id === b);
+    expect(lote && lote.material === m && lote.stock === "libre", `16: el lote ${b} de la pesada existe en el ERP y está libre`);
+  }
+  let st = S.initialState();
   const ok = (r, msg) => { expect(r.msg.type !== "E", `16: ${msg}: ${r.msg.text}`); st = r.state; };
   ok(S.createOrder(st, "FG-6001", S.FX_TEORICO), "crear la orden");
   const id = st.orders.at(-1).id;
@@ -575,15 +259,15 @@ function reactorLote(opts = {}) {
   expect(S.goodsReceipt(st, id, fx.netKg + 1).msg.type === "E", "16: la entrada debe coincidir con el peso neto envasado en planta");
   ok(S.goodsReceipt(st, id, fx.netKg), "entrada");
   const lot = st.lots.at(-1);
-  expect(lot.material === "FG-6001" && lot.lab.AF === fx.lab.AF, "16: el lote de inspección trae los resultados del simulador");
+  expect(lot.material === "FG-6001" && lot.lab.AF === fx.lab.AF, "16: el lote de inspección trae los resultados de planta");
   ok(S.recordResults(st, lot.id, { AF: fx.lab.AF, LOD: fx.lab.LOD }), "resultados");
-  ok(S.usageDecision(st, lot.id, qa === "Liberable" ? "A" : "R"), "decisión de empleo");
+  ok(S.usageDecision(st, lot.id, fx.qa === "Liberable" ? "A" : "R"), "decisión de empleo");
   const m10 = S.missions.find((m) => m.id === "m10-fx101");
   expect(m10.done(st), "16: la misión 10 queda hecha");
   expect(!S.missions.find((m) => m.id === "m7-entrada").done(st), "16: el lote FX-101 no cuenta como misión del API-X");
-  // Con un informe de QA que no lo deja liberar, el ERP no deja aceptarlo
+  // Con un informe de QA que no lo deja liberar (un lote pasado por el antiguo simulador), el ERP no deja aceptarlo
   let st2 = { ...S.initialState(), fx: { ...fx, qa: "Pendiente de desviaciones" } };
-  for (const step of [(x) => S.createOrder(x, "FG-6001", S.FX_TEORICO)]) st2 = step(st2).state;
+  st2 = S.createOrder(st2, "FG-6001", S.FX_TEORICO).state;
   const id2 = st2.orders.at(-1).id;
   st2 = S.releaseOrder(st2, id2).state;
   for (const [b, q] of [["AF-24115", 100], ["AA-0921", 102.9], ["SE-0098", 0.5]]) st2 = S.goodsIssue(st2, id2, b, q).state;
@@ -592,58 +276,6 @@ function reactorLote(opts = {}) {
   st2 = S.goodsReceipt(st2, id2, fx.netKg).state;
   st2 = S.recordResults(st2, st2.lots.at(-1).id, { AF: fx.lab.AF, LOD: fx.lab.LOD }).state;
   expect(S.usageDecision(st2, st2.lots.at(-1).id, "A").msg.type === "E", "16: no se acepta un lote que el informe de QA no deja liberar");
-}
-
-// 17. Las incidencias nuevas (y las cuatro de siempre) bien gestionadas: nota máxima, pendiente de desviaciones
-{
-  const all = E.EVENTS.map((e) => e.id);
-  const s17 = perfect(null, all);
-  const r17 = R.reviewBatch(s17);
-  expect(r17.decision === "Pendiente de desviaciones" && r17.score === 100, `17: lote con todas las incidencias bien gestionado → ${r17.decision} ${r17.score} ${titles(r17)}`);
-  for (const id of all) expect(s17.events[id].active, `17: la incidencia ${id} debe haber salido`);
-  expect(s17.o2 <= 2, `17: tras cambiar la junta el O₂ debe bajar de 2 %: ${s17.o2}`);
-  expect(s17.ipc.length >= 2 && s17.ipc[0].value > 0.5 && s17.ipc.at(-1).value <= 0.5, `17: el primer IPC no cumple y el repetido sí: ${s17.ipc.map((i) => i.value)}`);
-  expect(!s17.incidents.length, `17: no debe haber incidentes: ${s17.incidents.map((i) => i.kind)}`);
-  expect(s17.reactor.maxTreact <= 90, `17: con la sonda bien gestionada la masa no pasa de 90 °C: ${s17.reactor.maxTreact}`);
-  expect(s17.events.junta.isolated && s17.events.junta.resolved != null, "17: la junta se cambia con el filtro aislado");
-  // Un lote antiguo sin las incidencias nuevas se completa al cargarlo
-  const old = JSON.parse(JSON.stringify(E.newSim("normal")));
-  delete old.events.lod; delete old.eventsOn.lod;
-  const m = E.migrate(old);
-  expect(m.events.lod && m.eventsOn.lod === false, "17: migrate completa las incidencias que faltan");
-  expect(E.newSim("incidencias").eventsOn.lod === false && E.newSim("incidencias").eventsOn.frio, "17: el escenario «incidencias» sigue siendo el de las 4 de siempre");
-}
-
-// 18. Cada incidencia nueva mal gestionada deja su hallazgo
-{
-  // Etiqueta: sin avisar, el verificador no firma
-  const s = E.newSim("incidencias", { events: ["etiqueta"] });
-  E.chooseScale(s, "B-06"); E.selectLot(s, "af", "AF-24115");
-  for (let i = 0; i < 10; i++) E.dose(s, "af", 10);
-  E.record(s, "lote_af", "AF-24115"); E.record(s, "peso_af", E.fmtNum(E.scaleDisplay(s, "af"), 2));
-  expect(/etiqueta/.test(E.requestVerification(s, "af") ?? ""), "18: con las etiquetas cruzadas el verificador no firma");
-  E.notify(s, "etiquetas"); expect(s.dosed.af === 0 && s.events.etiqueta.resolved != null, "18: tras avisar se devuelve lo pesado y llega otro bidón");
-
-  // Oxígeno: sin avisar, por muchos ciclos el O₂ se queda en ~2,6 %
-  const o = E.newSim("incidencias", { events: ["oxigeno"] });
-  for (let i = 0; i < 8; i++) { E.toggleValve(o, "XV-103"); E.inertVacuum(o); E.toggleValve(o, "XV-103"); E.toggleValve(o, "XV-102"); E.inertN2(o); E.toggleValve(o, "XV-102"); }
-  expect(o.o2 > 2.5 && o.o2 < 2.7, `18: con la fuga el O₂ se queda en ~2,6 %: ${o.o2}`);
-  expect(R.reviewBatch(o).findings.some((f) => /No se avisó de la fuga de vacío/.test(f.title)), "18: oxígeno sin avisar debe dar su hallazgo");
-
-  const bads = [
-    ["agitador", /Se siguió añadiendo anhídrido con el agitador parado/],
-    ["ipc", /Se repitió el IPC sin prolongar/],
-    ["tierra", /Se cargó el polvo sin continuidad/],
-    ["sonda", /No se actuó ante la discrepancia/],
-    ["junta", /Se siguió transfiriendo con la junta goteando/],
-    ["vibracion", /Se rearrancó la centrífuga/],
-    ["lod", /No se avisó de que el LOD no bajaba/],
-  ];
-  for (const [id, re] of bads) {
-    const sb = perfect(null, [id], [id]);
-    const rb = R.reviewBatch(sb);
-    expect(rb.findings.some((f) => re.test(f.title)), `18: ${id} mal gestionado debe dar «${re.source}» → ${titles(rb)}`);
-  }
 }
 
 // 19. Misiones de certificaciones: cada simulador marca las suyas cuando se cumplen, y solo entonces
@@ -655,32 +287,48 @@ function reactorLote(opts = {}) {
   expect(ids.size === MP.MISIONES_PLANTA.length, "19: ids de misión repetidas");
   for (const m of MP.MISIONES_PLANTA) {
     expect(m.certs.every((c) => ["quie0108", "upv-gmp"].includes(c)), `19: ${m.id} apunta a una certificación que no existe`);
-    expect(/^\/simulador(\/(reactor|nutsche|auditoria))?(\?modo=guiado)?$/.test(m.href), `19: ${m.id} enlaza a una ruta que no existe: ${m.href}`);
+    expect(m.href === "/simulador" || m.href === "/simulador/auditoria", `19: ${m.id} enlaza a una ruta que no existe: ${m.href}`);
   }
-  const todas = (xs) => xs.every((x) => ids.has(x));
+  // Las ids de siempre siguen en la lista (se guardan en el estado de certificaciones), salvo la retirada
+  for (const id of ["pl-lote-guiado", "pl-lote-liberable", "pl-lote-incidencias", "pl-lote-turno-duro", "pl-r204-conforme", "pl-r204-turno", "pl-nutsche"]) {
+    expect(ids.has(id), `19: falta la misión ${id}`);
+  }
+  expect(!ids.has("pl-nutsche-relevo"), "19: la misión del relevo del Nutsche está retirada");
 
-  const normal = M.misionesLote(perfect("normal"));
-  expect(normal.includes("pl-lote-liberable") && !normal.includes("pl-lote-incidencias") && todas(normal), `19: lote normal perfecto → ${normal}`);
-  const duro = M.misionesLote(perfect(null, E.EVENTS.map((e) => e.id)));
-  expect(duro.includes("pl-lote-incidencias") && duro.includes("pl-lote-turno-duro") && !duro.includes("pl-lote-liberable"), `19: lote con todas las incidencias → ${duro}`);
-  const malo = M.misionesLote(perfect(null, ["tierra", "frio"], ["tierra"]));
-  expect(!malo.includes("pl-lote-incidencias"), `19: cargar sin tierra no cumple la misión de incidencias → ${malo}`);
-  const abierto = E.newSim("normal");
-  expect(M.misionesLote(abierto).length === 0, "19: un lote sin cerrar no cumple nada");
-  const g = E.newSim("normal", { guided: true }); g.closed = true;
-  expect(M.misionesLote(g).includes("pl-lote-guiado"), "19: un lote guiado cerrado cumple la misión del guiado");
+  // Simulador de planta: lote del R-204 de principio a fin
+  const OP = await jiti.import(root + "/sim/reactor/v2/operador.ts");
+  const H2 = await jiti.import(root + "/sim/reactor/v2/hoja.ts");
+  const M2 = await jiti.import(root + "/sim/reactor/v2/model.ts");
+  const lote = OP.loteBienHecho();
+  const lm = M.misionesLoteR204(lote.s, lote.h);
+  expect(lm.every((x) => ids.has(x)), `19: el lote marca misiones que no existen (${lm})`);
+  expect(lm.includes("pl-lote-guiado") && lm.includes("pl-r204-conforme"), `19: un lote bien hecho cumple el primer lote y reactor conforme (${lm})`);
+  expect(lm.includes("pl-lote-liberable") === (lote.s.modo === "realista"), `19: «un lote que calidad libera» solo en el modo realista (${lote.s.modo}: ${lm})`);
+  expect(!lm.includes("pl-lote-incidencias") && !lm.includes("pl-lote-turno-duro") && !lm.includes("pl-r204-turno"), `19: sin averías no se cumplen las de incidencias (${lm})`);
+  expect(lm.includes("pl-nutsche") === (lote.s.receptores["FN-210"].mTorta > 0), `19: el filtro-secador cuenta solo si el lote pasa por el FN-210 (${lm})`);
+  const fn = OP.loteBienHecho({ destinoHoja: "FN-210" });
+  expect(M.misionesLoteR204(fn.s, fn.h).includes("pl-nutsche"), `19: un lote bien hecho que pasa por el FN-210 cumple «Filtro-secador conforme» (${M.misionesLoteR204(fn.s, fn.h)})`);
+  expect(M.misionesLoteR204(M2.newState(), H2.newHoja()).length === 0, "19: un lote sin terminar no cumple nada");
+  // Averías: se simulan las marcas de las que salieron sobre el lote terminado
+  const conAverias = (n, avisa, responde) => {
+    const s = structuredClone(lote.s);
+    s.faults = ["agua", "agitador", "sensor", "vacio"].slice(0, n).map((id) => ({ id, estado: "resuelta", desde: 100, fin: 200, aviso: avisa ? 110 : null, reparacion: 150, respuesta: responde ? 120 : null, pistas: 0, dato: 0 }));
+    const h = structuredClone(lote.h);
+    h.entries.incidencias = { ...(h.entries.incidencias ?? {}), value: "Averías del turno: se avisó y se actuó según el procedimiento." };
+    return M.misionesLoteR204(s, h);
+  };
+  expect(conAverias(2, true, false).includes("pl-lote-incidencias"), "19: dos averías avisadas cumplen «Incidencias sin riesgos»");
+  expect(!conAverias(2, false, false).includes("pl-lote-incidencias"), "19: sin avisar no se cumple «Incidencias sin riesgos»");
+  expect(!conAverias(2, true, true).includes("pl-lote-turno-duro") && conAverias(4, true, true).includes("pl-lote-turno-duro"), "19: «Turno complicado» pide cuatro averías bien respondidas");
+  expect(!conAverias(4, true, false).includes("pl-lote-turno-duro"), "19: «Turno complicado» no cuenta si alguna avería quedó sin respuesta");
 
+  // Reactor anterior (partidas viejas)
   const L = reactorLote();
   const rm = M.misionesReactor(L.s, L.h);
-  expect(rm.includes("pl-r204-conforme") && !rm.includes("pl-r204-turno"), `19: R-204 conforme → ${rm} (${L.r.hallazgos.map((x) => x.texto)})`);
-  expect(M.misionesReactor(RM.newState(null), RH.newHoja()).length === 0, "19: un R-204 sin descargar no cumple nada");
+  expect(rm.includes("pl-r204-conforme") && !rm.includes("pl-r204-turno"), `19: R-204 anterior conforme → ${rm} (${L.r.hallazgos.map((x) => x.texto)})`);
+  expect(M.misionesReactor(RM.newState(null), RH.newHoja()).length === 0, "19: un R-204 anterior sin descargar no cumple nada");
 
-  const ns = (mode, told) => Object.assign(N.newNutsche(mode), { closed: true, samples: [{ time: 0, value: 0.3 }], imp: 0.05, Tj: 50, lumps: false, findings: [], supervisorTold: told });
-  expect(M.misionesNutsche(ns("normal", false)).join() === "pl-nutsche", "19: Nutsche conforme cumple su misión");
-  expect(M.misionesNutsche(ns("relevo", false)).length === 0, "19: relevo sin avisar no cumple");
-  expect(M.misionesNutsche(ns("relevo", true)).includes("pl-nutsche-relevo"), "19: relevo bien hecho cumple su misión");
-  expect(M.misionesNutsche(Object.assign(ns("normal", false), { findings: [{ sev: "mayor", text: "x" }] })).length === 0, "19: Nutsche con hallazgo mayor no cumple");
-
+  // Auditoría de hojas
   for (const c of A.AUDIT_CASES) {
     const res = A.gradeAudit(c, c.errors.map((e) => ({ line: e.line, cat: e.cat })));
     expect(M.misionesAuditoria({ [c.id]: { score: res.score, max: res.max } }).includes(`pl-auditoria-${c.id}`), `19: auditoría ${c.id} perfecta cumple su misión`);
@@ -689,104 +337,17 @@ function reactorLote(opts = {}) {
     expect(M.misionesAuditoria({ [c.id]: { score: res2.score, max: res2.max } }).length === 0, `19: auditoría ${c.id} con un falso positivo no cumple`);
     expect(ids.has(`pl-auditoria-${c.id}`), `19: falta la misión de la auditoría ${c.id}`);
   }
+
+  // Las partidas guardadas en el navegador se leen sin fallar (y las del «Lote completo» y el Nutsche ya no cuentan)
+  const almacen = new Map();
+  globalThis.window = globalThis;
+  globalThis.localStorage = { getItem: (k) => almacen.get(k) ?? null, setItem: (k, v) => almacen.set(k, String(v)), removeItem: (k) => almacen.delete(k) };
+  almacen.set("quimica-app:simulador:v1", JSON.stringify({ version: 1, closed: true }));
+  almacen.set("quimica-app:nutsche:v1", "{rota");
+  almacen.set("quimica-app:reactor-r204:v2", JSON.stringify({ version: 2, s: lote.s, hoja: lote.h, started: true, scenario: "", tramo: "A", modo: lote.s.modo }));
+  const g = M.misionesGuardadas();
+  expect(g.includes("pl-lote-guiado") && g.includes("pl-r204-conforme"), `19: el lote guardado del simulador de planta cuenta (${g})`);
 }
 
-// 20. Lote completo: un principiante que solo sigue «Qué hacer ahora» (src/sim/guiado.ts) saca un lote liberable,
-// anota las horas en el momento y cada casilla de la hoja le dice dónde leer el dato.
-{
-  const G = await jiti.import(root + "/sim/guiado.ts");
-  const { readFileSync } = await import("node:fs");
-  const cat = new Set(JSON.parse(readFileSync(root + "/content/catalog.generated.json", "utf8")).map((l) => l.slug));
-  for (const f of E.FIELDS) expect(G.FIELD_HINT[f.id], `20: la casilla ${f.id} no tiene pista de dónde leer el dato`);
-  for (const g of Object.values(G.GUIADO)) for (const l of g.lecciones) expect(cat.has(l.slug), `20: el modo guiado enlaza a una lección que no existe: ${l.slug}`);
-  expect(cat.has("pid-y-simbologia"), "20: los códigos de la pantalla enlazan a una lección que no existe");
-
-  /** Hace lo que dice la pista, como lo haría quien la lee en pantalla. Devuelve false si no sabe hacerlo. */
-  const lots = { "4-aminofenol": ["af", "AF-24115"], "Anhídrido acético": ["aa", "AA-0921"], "Semilla FX-101": ["se", "SE-0098"] };
-  const value = (s, id) => {
-    const r = s.reactor, p = s.pack, ready = s.ipc.filter((i) => i.ready <= s.clock).at(-1);
-    const m = { r101_estado: "Limpio y dentro de tiempo", bascula_id: s.scaleUsed, bascula_verif: E.fmtNum(s.scaleReading[s.scaleUsed] ?? 0, 2), servicios: "Sí",
-      agua_l: s.water, o2: E.fmtNum(s.o2), ini_adicion: E.fmtTime(s.clock), fin_adicion: E.fmtTime(s.clock), tmax_adicion: E.fmtNum(r.maxTadd), t_reaccion: E.fmtNum(Math.min(85, r.maxTreact)),
-      min_reaccion: r.inRange, ipc_af: ready ? E.fmtNum(ready.value, 2) : "", dp_filtro: E.fmtNum(s.filter.maxDpRun), cartucho: "CF-5512", t_siembra: 60, min_rampa: 150, t_final: 3,
-      lavados: s.centri.washes, torta: E.fmtNum(s.centri.wetCake), t_secado: s.dryer.maxTj, vacio: s.dryer.worstVac, lod: E.fmtNum(s.dryer.samples.at(-1)?.value ?? 0, 2),
-      neto: E.fmtNum(p.netKg), rendimiento: E.fmtNum((p.netKg / E.THEORETICAL_KG) * 100), etq_emitidas: p.labelsIssued, etq_usadas: p.labelsUsed, etq_destruidas: p.labelsDestroyed,
-      etq_devueltas: p.labelsIssued - p.labelsUsed - p.labelsDestroyed, estado_r101_fin: "Sucio", estado_c201_fin: "Sucio", limpieza_pedida: "Sí" };
-    for (const [name, [k, lot]] of Object.entries(lots)) { m["lote_" + k] = lot; m["peso_" + k] = E.fmtNum(E.scaleDisplay(s, k), 2); void name; }
-    return String(m[id]);
-  };
-  const doTask = (s, t) => {
-    const x = t.title;
-    let m;
-    if (t.kind === "hoja") { E.record(s, t.field, value(s, t.field)); return true; }
-    if (t.kind === "firma") { E.sign(s, E.SECTIONS[s.section].id); return true; }
-    if (t.kind === "siguiente") { E.advance(s); return true; }
-    if (t.valve) { E.toggleValve(s, t.valve); return true; }
-    if (/^Verifica una báscula/.test(x)) { E.chooseScale(s, "B-06"); return true; }
-    if ((m = x.match(/^Elige el lote de (.+)$/))) { E.selectLot(s, lots[m[1]][0], lots[m[1]][1]); return true; }
-    if ((m = x.match(/^Pesa ([\d,]+) kg de (.+)$/))) {
-      const k = lots[m[2]][0], target = Number(m[1].replace(",", "."));
-      for (const d of k === "se" ? [0.1, 0.01] : [10, 1, 0.1]) while (s.dosed[k] + d <= target + 1e-9) E.dose(s, k, d);
-      return true;
-    }
-    if ((m = x.match(/^Anota lote y peso de (.+) y pide/))) {
-      const k = lots[m[1]][0];
-      for (const f of ["lote_" + k, "peso_" + k]) if (!s.entries[f]) E.record(s, f, value(s, f));
-      return E.requestVerification(s, k) == null;
-    }
-    if (/^Carga 300 L/.test(x)) { E.chargeWater(s, 300 - s.water >= 100 ? 100 : 300 - s.water >= 10 ? 10 : 1); return true; }
-    if (/^Arranca/.test(x)) { E.toggleAgit(s, true); return true; }
-    if (/^Haz vacío/.test(x)) { E.inertVacuum(s); return true; }
-    if (/^Rompe el vacío/.test(x)) { E.inertN2(s); return true; }
-    if (/^Carga el 4-aminofenol/.test(x)) { E.chargeAF(s); return true; }
-    if (/^Pon el reloj en marcha/.test(x)) { E.setRate(s, 2); E.reactorTick(s); return true; }
-    if (/^Añade el anhídrido/.test(x)) {
-      const r = s.reactor;
-      if (r.T > 38 && r.rate > 0) E.setRate(s, 0); else if (r.rate === 0 && r.T < 36 && !r.interlock) E.setRate(s, 2);
-      E.reactorTick(s); return true;
-    }
-    if (/^Sube la consigna/.test(x)) { E.setSP(s, 80); return true; }
-    if (/^Mantén 75|^Espera el resultado/.test(x)) { E.reactorTick(s); return true; }
-    if (/^Toma la muestra de IPC/.test(x)) { E.requestIPC(s); return true; }
-    if (/^Transfiere/.test(x)) { E.filterStep(s); return true; }
-    if (/^Programa y ejecuta/.test(x)) { E.runCrystallization(s, 60, true, 150, 3, 60); return true; }
-    if (/^Carga la suspensión/.test(x)) { E.centriAction(s, "cargar"); return true; }
-    if (/^Centrifuga/.test(x)) { E.centriAction(s, "centrifugar"); return true; }
-    if (/^Lava la torta/.test(x)) { E.centriAction(s, "lavar", 5); return true; }
-    if (/^Descarga la torta/.test(x)) { E.centriAction(s, "descargar"); return true; }
-    if (/^Carga la torta en el secadero/.test(x)) { E.dryerLoad(s); return true; }
-    if (/^Pon la camisa/.test(x)) { E.dryerSet(s, 60); return true; }
-    if (/^Seca hasta/.test(x)) { E.dryHour(s); return true; }
-    if (/^Toma muestra de LOD/.test(x)) { if (s.dryer.samples.length && s.dryer.samples.at(-1).value > 0.5) E.dryHour(s); E.lodSample(s); return true; }
-    if (/^Descarga y envasa/.test(x)) { E.doPack(s); return true; }
-    if (/^Repasa el registro/.test(x)) { E.closeBatch(s); return true; }
-    return false;
-  };
-  const sg = E.newSim("normal", { guided: true });
-  let k = 0, stuck = null;
-  while (!sg.closed && !sg.halt && k++ < 3000) {
-    const t = G.currentTask(sg);
-    expect(t.title && t.detail, `20: pista sin texto (${t.title})`);
-    if (!doTask(sg, t)) { stuck = t.title; break; }
-  }
-  expect(!stuck && sg.closed, `20: siguiendo las pistas el lote guiado no se cierra (atasco en «${stuck}», ${k} pasos, halt ${sg.halt})`);
-  const rg = R.reviewBatch(sg);
-  expect(rg.decision === "Liberable" && rg.findings.length === 0, `20: siguiendo las pistas el lote sale ${rg.decision} → ${titles(rg)}`);
-  expect(rg.good.length >= 3, "20: el informe dice lo que se hizo bien");
-  // La hora de inicio de la adición se pide en el momento en que empieza, no al final de la etapa
-  const sa = E.newSim("normal");
-  while (E.SECTIONS[sa.section].id !== "reaccion" && k++ < 6000) doTask(sa, G.currentTask(sa));
-  while (sa.reactor.addStart == null && k++ < 6100) doTask(sa, G.currentTask(sa));
-  const ta = G.currentTask(sa);
-  expect(ta.kind === "hoja" && ta.field === "ini_adicion", `20: al empezar la adición la pista pide anotar la hora (${ta.title})`);
-  // Anotar la hora real mucho después es un registro no contemporáneo (menor)
-  E.record(sa, "ini_adicion", E.fmtTime(sa.reactor.addStart));
-  sa.entries.ini_adicion.time = sa.reactor.addStart + 120;
-  expect(R.reviewBatch(sa).findings.some((f) => f.sev === "menor" && /ini|inicio/i.test(f.title) && /después/.test(f.title)), "20: la hora de inicio anotada 2 h tarde da un hallazgo menor");
-  // Con el agitador parado, la pista manda parar la adición antes que anotar nada
-  const sb = E.newSim("incidencias", { events: ["agitador"] });
-  while (!(sb.events.agitador.active) && k++ < 9000 && !sb.halt) doTask(sb, G.currentTask(sb));
-  expect(/^Para la adición/.test(G.currentTask(sb).title), `20: con el agitador parado la pista es parar la adición (${G.currentTask(sb).title})`);
-}
-
-console.log(errors ? `${errors} errores` : "Simulador de planta: 20 escenarios OK");
+console.log(errors ? `${errors} errores` : "Simulador de planta: auditoría, reactor anterior, botones «Practicar», ERP y misiones OK");
 process.exit(errors ? 1 : 0);

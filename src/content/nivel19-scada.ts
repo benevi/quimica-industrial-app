@@ -25,7 +25,7 @@ Es un *frontend* que lee y escribe en una API (interfaz de programación), con c
 Añade que la pantalla puede restringir lo que ve y cambia cada usuario según sus privilegios, y que una buena interfaz parte de saber **la información mínima** que el usuario necesita ver y manejar. Existen normas específicas sobre diseño de pantallas de proceso, pero son de pago y ningún documento gratuito leído para esta lección las reproduce, así que aquí no se dan sus reglas.
 
 ### Una pantalla de supervisión, como la verás en el turno
-Imagina la pantalla del reactor ficticio R-204 del [simulador del reactor](/simulador/reactor) de esta app:
+Imagina la pantalla del reactor ficticio R-204 del [simulador de planta](/simulador) de esta app:
 
 | Zona | Qué ves | Qué te dice |
 |---|---|---|

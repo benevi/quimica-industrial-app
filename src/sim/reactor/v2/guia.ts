@@ -19,9 +19,14 @@ const L = {
   alarmas: { slug: "alarmas-y-seguridad-a-fondo", titulo: "Alarmas, enclavamientos y sistemas de seguridad a fondo" },
   hoja: { slug: "hoja-de-produccion-a-fondo", titulo: "La hoja de producción a fondo" },
   desv: { slug: "desviaciones-y-capa-a-fondo", titulo: "Desviaciones y CAPA a fondo" },
+  filtros: { slug: "filtros-a-fondo", titulo: "Filtros a fondo" },
+  secado: { slug: "secado-a-fondo", titulo: "Secado a fondo" },
+  centr: { slug: "centrifuga-a-fondo", titulo: "La centrífuga a fondo" },
+  metro: { slug: "metrologia-a-fondo", titulo: "Metrología a fondo" },
+  envasado: { slug: "envasado-a-fondo", titulo: "Envasado a fondo" },
 };
 
-const NUEVAS: Record<Exclude<Fault, keyof typeof GUIA_V1>, Guia> = {
+const NUEVAS: Record<Exclude<Fault, keyof typeof GUIA_V1 | keyof typeof AISLAMIENTO>, Guia> = {
   htValvula: {
     titulo: "XV-211 no cierra",
     sintomas: ["Mandas cerrar XV-211 y su estado se queda en «cerrando» y luego «discrepancia» (ZA-XV-211).", "WQ-211 sigue subiendo después de los 2610 kg, a menos ritmo."],
@@ -104,4 +109,57 @@ const NUEVAS: Record<Exclude<Fault, keyof typeof GUIA_V1>, Guia> = {
   },
 };
 
-export const GUIA_V2: Record<Fault, Guia> = { ...GUIA_V1, ...NUEVAS };
+const AISLAMIENTO: Record<"telaRota" | "vacioSecado" | "agitadorSecador" | "sondaTorta" | "bascula", Guia> = {
+  telaRota: {
+    titulo: "Se rompe la tela de la cesta de C-215",
+    sintomas: ["SG-215 pasa de amarillo claro a turbio y blanco; salta SAH-215.", "La torta de la carga crece menos de lo esperado (WI-215) y sube el sólido en T-208."],
+    pistas: ["Mira la mirilla del filtrado de la centrífuga.", "Si sale cristal con las aguas madres, ¿tiene sentido seguir cargando?"],
+    clave: "parar P-207, avisar y no cargar más hasta cambiar la tela",
+    pasos: ["Para P-207: no metas más suspensión en la cesta.", "Avisa al jefe de turno y a mantenimiento.", "Termina la carga que hay (escurrir y rasquetear) para dejar la cesta vacía: así se puede cambiar la tela.", "Anota en incidencias; Calidad decide qué hacer con las aguas madres de T-208 (pueden volver a filtrarse)."],
+    porque: "Por una tela rota el cristal sale con el filtrado: es producto perdido y puede ensuciar el tanque de aguas madres.",
+    enPlanta: "El filtrado turbio es la señal clásica de tela rota o mal colocada en centrífugas y filtros.",
+    lecciones: [L.centr, L.desv],
+  },
+  vacioSecado: {
+    titulo: "El vacío del secado no baja",
+    sintomas: ["PI-210 se queda en unos 400 mbar abs con P-211 en marcha; a los 15 min salta PVH-210.", "El oxígeno AI-210 sube poco a poco y el secado casi no avanza."],
+    pistas: ["Compara el vacío con lo que da P-211 con el equipo estanco.", "Si entra algo por una junta y el equipo tiene tolueno, ¿qué gas está entrando?"],
+    clave: "romper el vacío con N₂, avisar y no subir la camisa para compensar",
+    pasos: ["Cierra XV-210P y para P-211.", "Rompe el vacío con N₂ (XV-210N) hasta 0 bar g: deja de entrar aire y el oxígeno baja.", "Avisa a mantenimiento: la junta de la tapa o del tomamuestras no cierra.", "Cuando esté reparada, vuelve a hacer vacío y sigue secando."],
+    porque: "Con aire entrando en un equipo con vapor de tolueno, el oxígeno sube hacia la zona inflamable; y con peor vacío el tolueno hierve más caliente, así que subir la camisa calentaría el producto.",
+    enPlanta: "Un vacío que no llega es casi siempre una fuga: juntas, tomamuestras, mirillas o la válvula de descarga mal cerrada.",
+    lecciones: [L.secado, L.gases, L.inert],
+  },
+  agitadorSecador: {
+    titulo: "Se bloquea el agitador del FN-210",
+    sintomas: ["II-210 sube por encima de la nominal (IAH-210) y M-210 dispara: I-14.", "Las palas se quedan quietas dentro de la torta."],
+    pistas: ["Mira la intensidad del motor y la altura de las palas.", "Si el motor no puede con la torta, ¿qué cambias antes de rearmarlo?"],
+    clave: "subir las palas del todo, avisar y rearmar solo con las palas fuera de la torta",
+    pasos: ["Sube las palas a 100 % (ZI-210).", "Avisa a mantenimiento.", "Rearma M-210 con las palas arriba y vuelve a bajarlas despacio cuando lo diga mantenimiento."],
+    porque: "Rearmar con las palas clavadas en la torta vuelve a disparar el motor y puede romper el eje o la reductora.",
+    enPlanta: "La torta compacta o con grumos frena las palas; por eso los secadores agitados miden la intensidad del motor.",
+    lecciones: [L.secado, L.alarmas],
+  },
+  sondaTorta: {
+    titulo: "La sonda del producto del FN-210 queda al aire",
+    sintomas: ["Al enfriar, TI-210 baja mucho más deprisa que TI-210B y se acerca a la camisa (TI-210J).", "Salta TDA-210."],
+    pistas: ["Compara las dos sondas del producto con la camisa.", "Una sonda que marca lo mismo que la camisa, ¿está midiendo el producto?"],
+    clave: "fiarse de TI-210B, avisar y no descargar hasta que el producto esté de verdad a ≤ 30 °C",
+    pasos: ["Avisa a instrumentación.", "Usa TI-210B, la del eje dentro de la torta, para decidir cuándo descargar.", "Anota en la hoja la lectura buena y en incidencias lo que pasó."],
+    porque: "Si te fías de la sonda al aire descargas el producto caliente: coge humedad del aire, apelmaza y puede quemar al tocarlo.",
+    enPlanta: "Con poca torta o las palas subidas, la sonda de la placa puede quedar fuera del producto y medir el gas o la pared.",
+    lecciones: [L.instr, L.secado],
+  },
+  bascula: {
+    titulo: "La báscula de envasado marca de menos",
+    sintomas: ["La verificación con la pesa patrón de 20 kg da 19,2 kg.", "Los bidones necesitan más producto del normal para llegar a 50 kg."],
+    pistas: ["¿Qué marca la báscula con la pesa patrón encima?", "Si la báscula miente, ¿qué pasa con todas las etiquetas que salgan de ella?"],
+    clave: "no envasar con esa báscula, avisar y esperar a que la cambien o la ajusten",
+    pasos: ["No cierres ni etiquetes ningún envase con esa báscula.", "Avisa a mantenimiento o metrología.", "Cuando esté ajustada, verifícala otra vez con la pesa de 20 kg y anota la verificación.", "Si ya habías cerrado envases, avisa a Calidad: hay que volver a pesarlos."],
+    porque: "Con un 4 % de error cada bidón de «50 kg» lleva 52 kg: las etiquetas, el balance y el inventario del ERP quedan mal.",
+    enPlanta: "Por eso las básculas se verifican al empezar el turno o el envasado con una pesa patrón certificada.",
+    lecciones: [L.metro, L.envasado],
+  },
+};
+
+export const GUIA_V2: Record<Fault, Guia> = { ...GUIA_V1, ...NUEVAS, ...AISLAMIENTO };

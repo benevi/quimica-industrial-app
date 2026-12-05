@@ -6,6 +6,7 @@
 // ni a arrancar solo: el operador tiene que volver a mandarlo.
 
 import { DESTINOS, INTERLOCKS, PERMISIVOS } from "./planta";
+import { intensidadM210, pesoBascula, solidoDe, tiFN } from "./aislamiento";
 import {
   P2, abiertaOPedida, activa, contar, evento, faseInferior, kgTotal, litros, nivelPct, o2, pGauge, pausar, setAlarm,
   tmControl, tmReal, tmSondaA, volumen,
@@ -26,6 +27,7 @@ const CIERRA: Partial<Record<InterlockId, XvId[]>> = {
   "I-07": ["XV-204D"],
   "I-09": ["XV-212A"],
   "I-10": ENTRADAS_LIQUIDO,
+  "I-13": ["XV-210N", "XV-210F"],
 };
 
 /** Motores que para cada interlock. */
@@ -35,12 +37,13 @@ const PARA: Partial<Record<InterlockId, MotorId[]>> = {
   "I-03": ["P-205"],
   "I-04": ["P-205", "P-208"],
   "I-10": ["P-205", "P-208"],
+  "I-14": ["M-210"],
 };
 
 /** I-08: el tanque que se llena y lo que lo llena. */
 const I08: { id: "T-207" | "T-208" | "T-209" | "S-206"; xv: XvId[]; motores: MotorId[] }[] = [
   { id: "T-207", xv: ["XV-207", "XV-204S", "XV-206W"], motores: [] },
-  { id: "T-208", xv: [], motores: ["P-207"] },
+  { id: "T-208", xv: ["XV-210S"], motores: ["P-207"] },
   { id: "T-209", xv: ["XV-209"], motores: ["P-209"] },
   { id: "S-206", xv: ["XV-206"], motores: [] },
 ];
@@ -102,6 +105,15 @@ export function interlocks(s: State) {
   trip(s, "I-11", i11);
   // I-12: sin circulación en la camisa durante 10 s
   trip(s, "I-12", contar(s, "I-12", s.r.circ < P2.circMin) >= 10);
+  // I-13: sobrepresión del FN-210 (antes de la PSV-210 a 2,0 bar g)
+  trip(s, "I-13", s.fn.p - P2.pAtm >= 1.5);
+  // I-14: sobreintensidad de M-210 durante 3 s: dispara el térmico (rearme manual del motor)
+  const sobre = contar(s, "I-14", intensidadM210(s) >= 130) >= 3;
+  if (sobre && !s.motores["M-210"].disparado) {
+    s.motores["M-210"].disparado = true;
+    evento(s, "M-210 disparado por sobreintensidad");
+  }
+  trip(s, "I-14", sobre || (s.trips.includes("I-14") && s.motores["M-210"].disparado));
   // Acciones
   for (const id of s.trips) {
     for (const v of CIERRA[id] ?? []) i.valvulas[v] = 0;
@@ -152,6 +164,26 @@ export function bloqueoValvula(s: State, id: ValvulaId, valor: number): string |
     case "XV-204D":
       if (nivelPct(s, "D-204") >= 85) return "XV-204D no abre: D-204 por encima del 85 % (permisivo P-4)";
       return null;
+    case "XV-214F":
+      if (s.fn.o2 > 2) return "XV-214F no abre: oxígeno en el FN-210 por encima del 2 % (interlock I-05)";
+      return null;
+    case "XV-210N":
+    case "XV-210V":
+      if (abiertaOPedida(s, "XV-210P")) return `${id} no abre: XV-210P (vacío) está abierta (permisivo P-8: ${PERMISIVOS["P-8"]})`;
+      if (id === "XV-210N" && abiertaOPedida(s, "XV-210V")) return "XV-210N no abre: XV-210V (venteo) está abierta; el nitrógeno se iría al lavador";
+      if (id === "XV-210V" && abiertaOPedida(s, "XV-210N")) return "XV-210V no abre: XV-210N (nitrógeno) está abierta; el nitrógeno se iría al lavador";
+      return null;
+    case "XV-210P":
+      if (abiertaOPedida(s, "XV-210N") || abiertaOPedida(s, "XV-210V")) return `XV-210P no abre: XV-210N o XV-210V están abiertas (permisivo P-8: ${PERMISIVOS["P-8"]})`;
+      return null;
+    case "XV-210D":
+      if (Math.abs(s.fn.p - P2.pAtm) > 0.05) return `XV-210D no abre: el FN-210 no está a presión atmosférica (permisivo P-9: ${PERMISIVOS["P-9"]})`;
+      if (!s.motores["M-210"].funciona) return "XV-210D no abre: M-210 parado (permisivo P-9)";
+      if (!s.envasado.enBascula) return "XV-210D no abre: no hay envase en la báscula (permisivo P-9)";
+      return null;
+    case "XV-215D":
+      if (!s.receptores["FN-210"].listo) return `XV-215D no abre: el FN-210 no está listo para recibir (permisivo P-10: ${PERMISIVOS["P-10"]})`;
+      return null;
     case "XV-210C":
     case "XV-210F": {
       const destino: DestinoDescarga = id === "XV-210C" ? "C-215" : "FN-210";
@@ -175,6 +207,7 @@ export function bloqueoMotor(s: State, id: MotorId): string | null {
     return "P-206 no arranca: entra nitrógeno por XV-204N o PV-204N (permisivo P-3)";
   }
   if (id === "P-208" && !abiertaOPedida(s, "XV-206R")) return "P-208 no arranca: XV-206R cerrada (permisivo P-7)";
+  if (id === "P-211" && abiertaOPedida(s, "XV-210N")) return "P-211 no arranca: entra nitrógeno al FN-210 por XV-210N (permisivo P-8)";
   if (id === "M-204" && volumen(s, "R-204") < P2.volMin) return "M-204 no arranca: menos de 500 L en el reactor (volumen mínimo)";
   if (id === "P-205" && s.r.rpm < 45) return "P-205 no arranca: agitador parado o por debajo de 45 rpm (interlock I-01)";
   return null;
@@ -254,6 +287,20 @@ export function alarmas(s: State, feedIndicado: number) {
   on("CHG", s.r.tcu.cambiandoHasta !== null);
   on("ESP", s.r.espuma);
   on("AIR", s.r.sinAire);
+  // FN-210, C-215 y envasado (apartado 14)
+  const F = s.fn;
+  const conDisolvente = s.recipientes["FN-210"].m.tol > 1;
+  const pfn = F.p - P2.pAtm;
+  on("PAH-210", pfn > 1.3);
+  on("PVH-210", contar(s, "PVH-210", s.motores["P-211"].funciona && s.valvulas["XV-210P"].pos > 50 && F.p * 1000 > 100) >= 900);
+  const tA = s.recipientes["FN-210"].T;
+  const hayTorta = solidoDe(s.recipientes["FN-210"].m) > 10;
+  on("TAH-210", hayTorta && tA > 55);
+  on("TDA-210", hayTorta && Math.abs(tiFN(s) - tA) > 3);
+  on("OAH-210", conDisolvente && F.o2 > 2);
+  on("IAH-210", intensidadM210(s) > 110 || s.motores["M-210"].disparado);
+  on("WAH-210E", s.envasado.enBascula !== null && s.envasado.enBascula.envase === "bidon" && pesoBascula(s) >= P2.bidonKg);
+  on("SAH-215", (s.interno.cont.finosHasta ?? 0) >= s.t);
   on("PVH", contar(s, "PVH", s.inputs.lazos["PIC-204"].on && s.inputs.lazos["PIC-204"].pModo === "vacio" && R.pGas * 1000 > s.inputs.lazos["PIC-204"].sp + 20) >= 900);
 }
 

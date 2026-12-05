@@ -18,13 +18,14 @@ export type Backup = {
 export const KEY_LABELS: Record<string, string> = {
   "quimica-app:progreso:v1": "Lecciones y tests",
   "quimica-app:certificaciones:v1": "Certificaciones, simulacros, repaso de fallos, tarjetas y ejercicios de FDS",
-  "quimica-app:simulador:v1": "Lote en curso del simulador de planta",
+  "quimica-app:simulador:v1": "Lote del antiguo simulador «Lote completo» FX-101 (ya no se usa)",
   "quimica-app:erp:v1": "Simulador ERP",
-  "quimica-app:nutsche:v1": "Lote en curso del filtro-secador Nutsche",
+  "quimica-app:nutsche:v1": "Lote del antiguo simulador del Nutsche FD-401 (ya no se usa)",
+  "quimica-app:erp-fx101": "Lote FX-101 que el antiguo simulador «Lote completo» pasó al ERP",
   "quimica-app:auditoria:v1": "Auditoría de hojas de producción",
   "quimica-app:reactor-r204": "Lote en curso del reactor R-204 (versión anterior)",
-  "quimica-app:reactor-r204:v2": "Lote en curso del reactor R-204",
-  "quimica-app:reactor-r204-prefs": "Preferencias del simulador del reactor (guía, pausas)",
+  "quimica-app:reactor-r204:v2": "Lote en curso del simulador de planta (reactor R-204)",
+  "quimica-app:reactor-r204-prefs": "Preferencias del simulador de planta (guía, pausas)",
 };
 
 export function collectBackup(): Backup {
@@ -95,7 +96,7 @@ export function summarize(data: Record<string, string>) {
     missions: count(certs?.missions),
     cards: count(certs?.cards),
     fds: count(certs?.fds),
-    simulator: "quimica-app:simulador:v1" in data,
+    simulator: "quimica-app:reactor-r204:v2" in data || "quimica-app:simulador:v1" in data,
     erp: "quimica-app:erp:v1" in data,
     keys: Object.keys(data),
   };

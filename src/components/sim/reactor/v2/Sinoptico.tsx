@@ -5,8 +5,9 @@ import { DESTINOS, TOTALIZADORES } from "@/sim/reactor/v2/planta";
 import { fmt, kgTotal, litros, nivelPct } from "@/sim/reactor/v2/model";
 import type { AreaId, HtId, LineaId, TotalizadorId, ValvulaId } from "@/sim/reactor/v2/tipos";
 import { useSim } from "./contexto";
-import { Bomba, Caja, Conector, Lect, LectLinea, LazoCaja, Linea, MirillaSim, Patrones, Pulsable, Recipiente, T, Tubo, VReg, Valv, estadoMotor } from "./Simbolos";
+import { BidonDibujo, Bomba, CentrifugaDibujo, Caja, Conector, FiltroSecadorDibujo, MotorCaja, Lect, LectLinea, LazoCaja, Linea, MirillaSim, Patrones, Pulsable, Recipiente, T, Tubo, VReg, Valv, estadoMotor } from "./Simbolos";
 import css from "./sinoptico.module.css";
+import { ultimoLod } from "./Faceplates";
 
 /*
  * Sinóptico del R-204 v2 (docs/plan/reactor-v2.md, 8.1–8.3). Un único dibujo de planta en coordenadas fijas, partido
@@ -14,19 +15,23 @@ import css from "./sinoptico.module.css";
  * que se llegue con el tabulador) y recorta el viewBox. En móvil, el área de fondo se parte en dos dibujos.
  */
 
-type Region = "ht" | "reactor" | "cabeza" | "servicios" | "decantacion" | "descarga";
-/** En móvil cada región se parte en dos dibujos (a y b) para que se lea a 360 px. */
-type Parte = "a" | "b" | undefined;
-const ver = (parte: Parte, p: "a" | "b") => !parte || parte === p;
+type Region = "ht" | "reactor" | "cabeza" | "servicios" | "decantacion" | "descarga" | "centrifuga" | "secado";
+/** En móvil cada región se parte en dibujos (a, b, c…) para que se lea a 360 px. */
+type ParteId = "a" | "b" | "c" | "d" | "e";
+type Parte = ParteId | undefined;
+const ver = (parte: Parte, ...p: ParteId[]) => !parte || p.includes(parte);
 
-/** Recortes de cada mitad en móvil. */
-const CAJA_MOVIL: Record<Region, { a: [number, number, number, number]; b: [number, number, number, number] | null }> = {
-  ht: { a: [0, 0, 286, 340], b: [250, 46, 220, 294] },
+type Vb = [number, number, number, number];
+/** Recortes de cada parte en móvil (en orden). */
+const CAJA_MOVIL: Record<Region, Partial<Record<ParteId, Vb | null>>> = {
+  ht: { a: [0, 0, 286, 340], b: [250, 0, 228, 340] },
   reactor: { a: [184, 330, 286, 410], b: [0, 330, 200, 410] },
   cabeza: { a: [470, 0, 286, 420], b: [694, 30, 226, 440] },
   servicios: { a: [470, 476, 450, 230], b: null },
   decantacion: { a: [176, 740, 294, 420], b: [0, 856, 200, 224] },
-  descarga: { a: [470, 750, 214, 400], b: [680, 956, 240, 194] },
+  descarga: { a: [470, 738, 214, 422], b: [680, 956, 240, 204] },
+  centrifuga: { a: [0, 1160, 372, 274], b: [150, 1350, 250, 290] },
+  secado: { a: [530, 1160, 270, 370], b: [778, 1226, 164, 300], c: [400, 1270, 160, 270], d: [540, 1520, 200, 180], e: [740, 1520, 190, 180] },
 };
 
 const CAJA: Record<Region, [number, number, number, number]> = {
@@ -36,6 +41,8 @@ const CAJA: Record<Region, [number, number, number, number]> = {
   servicios: [470, 470, 450, 270],
   decantacion: [0, 740, 470, 420],
   descarga: [470, 740, 450, 420],
+  centrifuga: [0, 1160, 400, 540],
+  secado: [400, 1160, 542, 540],
 };
 
 const TITULO: Record<Region, string> = {
@@ -45,16 +52,19 @@ const TITULO: Record<Region, string> = {
   servicios: "Servicios",
   decantacion: "Fondo: decantación y bola S-206",
   descarga: "Descarga a centrífuga o filtro",
+  centrifuga: "Centrífuga C-215 y aguas madres",
+  secado: "Filtro-secador FN-210 y envasado",
 };
 
 
 export const REGIONES_AREA: Record<AreaId, Region[]> = {
-  general: ["ht", "reactor", "cabeza", "servicios", "decantacion", "descarga"],
+  general: ["ht", "reactor", "cabeza", "servicios", "decantacion", "descarga", "centrifuga", "secado"],
   ht: ["ht"],
   reactor: ["reactor"],
   cabeza: ["cabeza"],
   fondo: ["decantacion", "descarga"],
   servicios: ["servicios"],
+  aislamiento: ["centrifuga", "secado"],
 };
 
 /* ───────────────────────────── Tanques de cabeza ───────────────────────────── */
@@ -142,6 +152,12 @@ function RegionHT({ parte }: { parte?: Parte }) {
       ))}
       {ver(parte, "b") && (
         <>
+      {/* Relleno de HT-214 desde T-210 para los lavados de la torta (14.1) */}
+      <T x={286} y={11} size={10} anchor="middle" suave>
+        De T-210
+      </T>
+      <Linea id="T210-HT214" d="M286 16 V70" />
+      <Valv id="XV-210B" x={286} y={38} vertical />
       {/* HT-205 y la dosificación de B */}
       <Linea id="HT205-R204" d={`M390 144 V${Y_COLECTOR} H${X_ENTRADA} V510`} />
       <LazoLinea id="FIC-205" x={404} y={266} />
@@ -383,9 +399,13 @@ function RegionServicios() {
       {/* Almacén de tolueno para la limpieza */}
       <Recipiente id="T-210" x={484} y={598} w={64} h={84} />
       <Linea id="T210-HT211" d="M548 668 H700" />
+      <Linea id="T210-HT214" d="M548 668 H700" />
       <Valv id="HV-210" x={586} y={668} lado="t" />
       <Bomba id="P-210" x={640} y={668} lado="t" />
       <Conector x={700} y={668} texto="A HT-211 (XV-210A)" />
+      <T x={713} y={686} size={10.5} suave>
+        y a HT-214 (XV-210B)
+      </T>
       <Caja
         sel={{ k: "equipo", id: "SC-201" }}
         x={772}
@@ -457,61 +477,280 @@ function RegionDecantacion({ parte }: { parte?: Parte }) {
 /* ───────────────────────────── Fondo: descarga ───────────────────────────── */
 
 function RegionDescarga({ parte }: { parte?: Parte }) {
-  const { s, lec } = useSim();
-  const c = s.receptores["C-215"];
-  const f = s.receptores["FN-210"];
+  const { s } = useSim();
   const destino = DESTINOS[s.destinoHoja];
-  const txt = (tag: string) => {
-    const l = lec[tag];
-    return l ? String(typeof l.valor === "number" ? fmt(l.valor, 0) : l.valor) : "—";
-  };
   return (
     <g transform="translate(0 40)">
       {ver(parte, "a") && (
         <>
-      <T x={490} y={724} size={11}>
-        {`Destino de la hoja: ${destino.nombre}`}
+      <T x={490} y={712} size={11}>
+        Destino de la hoja:
+      </T>
+      <T x={490} y={726} size={11}>
+        {destino.nombre}
       </T>
       <Linea id="FONDO-P207" d={`M470 ${Y_COLECTOR_FONDO} H520 V940`} />
       <Valv id="XV-210" x={520} y={862} vertical />
       <Bomba id="P-207" x={520} y={906} />
-      <Linea id="P207-C215" d="M520 940 H570 V1000" />
-      <Valv id="XV-210C" x={570} y={968} vertical />
-      <Caja
-        sel={{ k: "recipiente", id: "C-215" }}
-        x={512}
-        y={1000}
-        w={124}
-        h={60}
-        titulo="C-215 centrífuga"
-        lineas={[c.listo ? DESTINOS["C-215"].listo : DESTINOS["C-215"].noListo, `cesta ${txt("LI-215")} L`]}
-        label={`C-215, centrífuga, ${c.listo ? DESTINOS["C-215"].listo : DESTINOS["C-215"].noListo}; líquido en la cesta ${txt("LI-215")} L`}
-      />
-      <Linea id="C215-T208" d="M574 1060 V1096 H684" />
+      <Linea id="P207-C215" d="M520 940 H570 V1120" texto={[580, 1030]} />
+      <Valv id="XV-210C" x={570} y={988} vertical />
+      <Conector x={570} y={1100} dir="d" texto="" />
+      <T x={582} y={1112} size={10.5} suave>
+        A C-215
+      </T>
         </>
       )}
       {ver(parte, "b") && (
         <>
-      <Linea id="P207-FN210" d="M520 940 H760 V1000" />
-      <Valv id="XV-210F" x={760} y={968} vertical />
-      <Caja
-        sel={{ k: "recipiente", id: "FN-210" }}
-        x={700}
-        y={1000}
-        w={124}
-        h={60}
-        titulo="FN-210 filtro"
-        lineas={[f.listo ? DESTINOS["FN-210"].listo : DESTINOS["FN-210"].noListo, `líquido ${txt("LI-210F")} L`]}
-        label={`FN-210, filtro Nutsche, ${f.listo ? DESTINOS["FN-210"].listo : DESTINOS["FN-210"].noListo}; líquido sobre la torta ${txt("LI-210F")} L`}
-      />
-      <Linea id="C215-T208" d="M574 1060 V1096 H880 V1060" />
-      <Linea id="FN210-T208" d="M762 1060 V1096 H880 V1060" />
-      <Recipiente id="T-208" x={850} y={960} w={60} h={100} />
+      <Linea id="P207-FN210" d="M520 940 H760 V1120" texto={[770, 1030]} />
+      <Valv id="XV-210F" x={760} y={988} vertical />
+      <Conector x={760} y={1100} dir="d" texto="" />
+      <T x={772} y={1112} size={10.5} suave>
+        Al FN-210
+      </T>
         </>
       )}
     </g>
   );
 }
+
+/* ───────────────────────────── Aislamiento: centrífuga C-215 ───────────────────────────── */
+
+/** Texto de una lectura del motor (o «—» si aún no existe). */
+function useTxt() {
+  const { lec } = useSim();
+  return (tag: string, dec = 0) => {
+    const l = lec[tag];
+    return l ? String(typeof l.valor === "number" ? fmt(l.valor, dec) : l.valor) : "—";
+  };
+}
+
+function RegionCentrifuga({ parte }: { parte?: Parte }) {
+  const { s } = useSim();
+  const txt = useTxt();
+  const c = s.receptores["C-215"];
+  const gira = s.cf.rpm > 5;
+  const rasqueta = s.cf.rasqueteoHasta !== null && s.cf.rasqueteoHasta > s.t;
+  const estado = c.listo ? DESTINOS["C-215"].listo : DESTINOS["C-215"].noListo;
+  return (
+    <g>
+      {ver(parte, "a") && (
+        <>
+      {/* Suspensión desde P-207 (área de fondo) y tolueno frío de HT-214 para lavar la torta en la cesta */}
+      <Linea id="P207-C215" d="M570 1160 V1180 H240 V1250" texto={[250, 1216]} />
+      <T x={250} y={1198} size={10.5} suave>
+        De P-207 (XV-210C)
+      </T>
+      <T x={180} y={1174} size={10.5} anchor="middle" suave>
+        De HT-214
+      </T>
+      <Linea id="HT214-C215" d="M180 1180 V1250" />
+      <Valv id="XV-214C" x={180} y={1212} vertical lado="l" />
+      <Pulsable
+        sel={{ k: "recipiente", id: "C-215" }}
+        label={`C-215, centrífuga de cesta, ${estado}; ${gira ? `gira a ${fmt(s.cf.rpm, 0)} rpm` : "parada"}${rasqueta ? ", rasqueta cortando la torta" : ""}; líquido en la cesta ${txt("LI-215")} L; torta ${txt("WI-215")} kg`}
+        caja={[144, 1230, 182, 142]}
+      >
+        <CentrifugaDibujo x={150} y={1236} w={170} h={124} liquido={c.liquido / 300} torta={c.mTorta / 250} gira={gira} humeda />
+        <T x={158} y={1250} size={11.5} mono bold>
+          C-215
+        </T>
+        {rasqueta && (
+          <T x={312} y={1250} size={10.5} anchor="end" bold>
+            rasqueta
+          </T>
+        )}
+      </Pulsable>
+      <MotorCaja id="M-215" x={235} y={1394} extra={`${fmt(s.cf.rpm, 0)} rpm`} lado="l" />
+      <LectLinea tag="XI-215" x={8} y={1250} rotulo="XI-215 estado" />
+      <LectLinea tag="SI-215" x={8} y={1282} rotulo="SI-215 giro" />
+      <LectLinea tag="LI-215" x={8} y={1314} rotulo="LI-215 líquido" />
+      <LectLinea tag="WI-215" x={8} y={1346} rotulo="WI-215 torta" />
+      <LectLinea tag="XI-215R" x={8} y={1378} rotulo="XI-215R rasqueta" />
+      <LectLinea tag="SG-215" x={8} y={1410} rotulo="SG-215 filtrado" />
+        </>
+      )}
+      {ver(parte, "b") && (
+        <>
+      {/* Aguas madres y lavados de la cesta a T-208 */}
+      <Linea id="C215-T208" d="M166 1360 V1480 H318 V1520" texto={[174, 1474]} />
+      <T x={174} y={1448} size={10.5} suave>
+        Aguas madres
+      </T>
+      {/* Torta húmeda: la rasqueta la corta y cae por la tolva y XV-215D al FN-210 (13.2) */}
+      <Linea id="C215-FN210" d="M290 1360 V1440 H400" texto={[300, 1472]} />
+      <Valv id="XV-215D" x={290} y={1398} vertical />
+      <T x={300} y={1458} size={10.5} suave>
+        Torta al FN-210
+      </T>
+      <Recipiente id="T-208" x={286} y={1520} w={64} h={96} rotulo="dentro" />
+      <LectLinea tag="LI-208" x={278} y={1560} anchor="end" rotulo="LI-208" />
+        </>
+      )}
+    </g>
+  );
+}
+
+/* ───────────────────────────── Secado: filtro-secador FN-210 ───────────────────────────── */
+
+/** Geometría del FN-210 en el dibujo (coordenadas absolutas). */
+const FN = { x: 560, y: 1300, w: 180, h: 210 };
+const Y_PLACA = FN.y + FN.h * 0.8;
+
+/** Envase dibujado: capacidad de referencia para el nivel del dibujo (bidón 50 kg, big-bag 500 kg). */
+const CAP_ENVASE = { bidon: 60, bigbag: 550 } as const;
+
+function RegionSecado({ parte }: { parte?: Parte }) {
+  const { s, lec } = useSim();
+  const txt = useTxt();
+  const f = s.receptores["FN-210"];
+  const fn = s.fn;
+  const estado = f.listo ? DESTINOS["FN-210"].listo : DESTINOS["FN-210"].noListo;
+  const m210 = s.motores["M-210"];
+  const lod = ultimoLod(s);
+  // El dibujo enseña lo que se vería: líquido sobre la torta, torta (unos 560 kg el lote entero) y si aún moja
+  const retenido = kgTotal(fn.retenido);
+  const humeda = f.mTorta > 1 && retenido / (retenido + f.mTorta) > 0.02;
+  const camisa = fn.tj >= 35 ? "caliente" : fn.tj <= 18 ? "fria" : "parada";
+  const camisaTxt = camisa === "caliente" ? "camisa caliente" : camisa === "fria" ? "camisa fría" : "camisa templada";
+  const env = s.envasado;
+  const cerrados = env.cerrados.slice(-3);
+  return (
+    <g>
+      {ver(parte, "c") && (
+        <>
+      {/* Torta húmeda de C-215 por la boca de carga */}
+      <Linea id="C215-FN210" d="M400 1440 H424 V1282 H576 V1330" />
+      {/* Nitrógeno (PCV-210, 1,0 bar g) y venteo al lavador, por el lado izquierdo */}
+      <Linea id="N2-FN210" d="M440 1340 H562" texto={[440, 1356]} />
+      <T x={440} y={1334} size={10.5} suave>
+        N₂
+      </T>
+      <Valv id="XV-210N" x={520} y={1340} lado="t" />
+      <Linea id="FN210-VENT" d="M562 1368 H440" />
+      <T x={440} y={1386} size={10.5} suave>
+        Lavador
+      </T>
+      <Valv id="XV-210V" x={520} y={1368} lado="b" />
+      {/* Unidad de la camisa */}
+      <Tubo d="M546 1436 H554" />
+      <Caja
+        sel={{ k: "equipo", id: "TCU-210" }}
+        x={420}
+        y={1410}
+        w={126}
+        h={52}
+        titulo="TCU-210"
+        lineas={[`consigna ${fmt(fn.spCamisa, 0)} °C`, `camisa ${fmt(fn.tj, 1)} °C`]}
+        label={`TCU-210, camisa del FN-210: consigna ${fmt(fn.spCamisa, 0)} °C, camisa ${fmt(fn.tj, 1)} °C`}
+      />
+      <LectLinea tag="ZI-210" x={420} y={1484} rotulo="ZI-210 palas" />
+      <LectLinea tag="II-210" x={496} y={1484} rotulo="II-210" />
+      <LectLinea tag="SI-210" x={420} y={1516} rotulo="SI-210 giro" />
+        </>
+      )}
+      {ver(parte, "a") && (
+        <>
+      {/* Entradas por arriba: tolueno frío de HT-214, suspensión de P-207; salida de vacío al E-210 */}
+      <T x={604} y={1174} size={10.5} anchor="middle" suave>
+        De HT-214
+      </T>
+      <Linea id="HT214-FN210" d="M604 1180 V1330" />
+      <Valv id="XV-214F" x={604} y={1222} vertical lado="l" />
+      <Linea id="P207-FN210" d="M760 1160 V1170 H716 V1330" texto={[724, 1212]} />
+      <T x={724} y={1188} size={10.5} suave>
+        De P-207
+      </T>
+      <Linea id="FN210-E210" d="M736 1330 V1250 H790" />
+      <Valv id="XV-210P" x={764} y={1250} lado="t" />
+      {/* Eje del agitador desde el motorreductor */}
+      <line x1={650} y1={1210} x2={650} y2={1290} stroke="var(--equipo)" strokeWidth={3} pointerEvents="none" />
+      <MotorCaja id="M-210" x={650} y={1200} extra={`${fmt(Number(lec["SI-210"]?.valor ?? 0), 0)} rpm`} />
+      <Pulsable
+        sel={{ k: "recipiente", id: "FN-210" }}
+        label={`FN-210, filtro-secador agitado, ${estado}; líquido sobre la torta ${txt("LI-210F")} L; torta ${txt("WI-210F")} kg${humeda ? ", húmeda" : ""}; palas al ${fmt(fn.altura, 0)} %${m210.funciona ? " girando" : " paradas"}; ${camisaTxt}; producto ${txt("TI-210", 1)} °C${lod ? `; último LOD ${fmt(lod.lod, 2)} %` : ""}`}
+        caja={[548, 1290, 206, 232]}
+      >
+        <FiltroSecadorDibujo x={FN.x} y={FN.y} w={FN.w} h={FN.h} liquido={f.liquido / 1600} torta={f.mTorta / 600} altura={fn.altura / 100} gira={m210.funciona} humeda={humeda} camisa={camisa} />
+        <T x={572} y={1414} size={12} mono bold>
+          FN-210
+        </T>
+        <T x={572} y={1428} size={10} suave>
+          {camisaTxt}
+        </T>
+        <T x={572} y={Y_PLACA + 24} size={10} suave>
+          placa filtrante
+        </T>
+        <T x={728} y={Y_PLACA + 24} size={10.5} anchor="end" mono>
+          {lod ? `LOD ${fmt(lod.lod, 2)} %` : f.mTorta > 1 ? (humeda ? "torta húmeda" : "torta") : ""}
+        </T>
+      </Pulsable>
+        </>
+      )}
+      {ver(parte, "b") && (
+        <>
+      <Caja sel={{ k: "equipo", id: "E-210" }} x={790} y={1236} w={80} h={28} titulo="E-210" label="E-210, condensador del secado del FN-210, con glicol" />
+      <Linea id="FN210-E210" d="M870 1250 H922" />
+      <Bomba id="P-211" x={900} y={1250} lado="b" />
+      <Linea id="E210-D210" d="M830 1264 V1296" />
+      <Recipiente id="D-210" x={804} y={1296} w={52} h={70} rotulo="dentro" />
+      <LectLinea tag="LI-210C" x={862} y={1322} rotulo="LI-210C" />
+      <LectLinea tag="PI-210" x={784} y={1392} rotulo="PI-210" />
+      <LectLinea tag="PI-210.abs" x={852} y={1424} rotulo="PI-210.abs" />
+      <LectLinea tag="AI-210" x={784} y={1424} rotulo="AI-210 O₂" />
+      <LectLinea tag="TI-210" x={784} y={1456} rotulo="TI-210" />
+      <LectLinea tag="TI-210B" x={852} y={1456} rotulo="TI-210B" />
+      <LectLinea tag="TI-210J" x={784} y={1488} rotulo="TI-210J" />
+        </>
+      )}
+      {ver(parte, "d") && (
+        <>
+      {/* Filtrado y lavados por debajo de la placa a T-208 */}
+      <Linea id="FN210-T208" d={`M650 ${FN.y + FN.h} V1650 H318 V1616`} texto={[660, 1644]} />
+      <Valv id="XV-210S" x={650} y={1540} vertical />
+      <LectLinea tag="FI-210S" x={664} y={1580} rotulo="FI-210S" />
+      <LectLinea tag="XI-210" x={556} y={1550} rotulo="XI-210" />
+      <LectLinea tag="LI-210F" x={556} y={1582} rotulo="LI-210F líq." />
+      <LectLinea tag="WI-210F" x={556} y={1614} rotulo="WI-210F torta" />
+        </>
+      )}
+      {ver(parte, "e") && (
+        <>
+      {/* Descarga lateral al envase sobre la báscula WI-210E */}
+      <Linea id="FN210-ENV" d={`M754 ${Y_PLACA - 9} H770 V1596`} texto={[778, 1572]} />
+      <Valv id="XV-210D" x={770} y={1548} vertical />
+      <Pulsable
+        sel={{ k: "equipo", id: "WI-210E" }}
+        label={`WI-210E, báscula de envasado: ${env.enBascula ? `${env.enBascula.envase === "bidon" ? "bidón" : "big-bag"} con ${txt("WI-210E", 1)} kg` : "sin envase"}; ${env.cerrados.length} envases cerrados`}
+        caja={[746, 1594, 50, 100]}
+      >
+        {env.enBascula ? (
+          <BidonDibujo x={754} y={1600} w={env.enBascula.envase === "bidon" ? 32 : 36} h={44} lleno={env.enBascula.kg / CAP_ENVASE[env.enBascula.envase]} texto="" actual />
+        ) : (
+          <T x={770} y={1630} size={10} anchor="middle" suave>
+            vacía
+          </T>
+        )}
+        <rect x={748} y={1650} width={44} height={6} rx={2} fill="var(--equipo)" />
+        <T x={770} y={1670} size={10.5} anchor="middle" mono bold>
+          WI-210E
+        </T>
+        <T x={770} y={1684} size={10.5} anchor="middle" mono>
+          {`${txt("WI-210E", 1)} kg`}
+        </T>
+      </Pulsable>
+      {cerrados.map((c, i) => (
+        <BidonDibujo key={c.n} x={806 + i * 40} y={1606} w={30} h={44} lleno={c.neto / CAP_ENVASE[c.envase]} texto={`${fmt(c.indicado, 0)} kg`} />
+      ))}
+      <T x={846} y={1592} size={10.5} suave>
+        {`Cerrados: ${env.cerrados.length}`}
+      </T>
+        </>
+      )}
+    </g>
+  );
+}
+
 
 /* ───────────────────────────── Dibujo ───────────────────────────── */
 
@@ -522,6 +761,8 @@ const DIBUJO: Record<Region, (p: { parte?: Parte }) => React.JSX.Element> = {
   servicios: RegionServicios,
   decantacion: RegionDecantacion,
   descarga: RegionDescarga,
+  centrifuga: RegionCentrifuga,
+  secado: RegionSecado,
 };
 
 function unir(regiones: Region[]): [number, number, number, number] {
@@ -556,17 +797,18 @@ export function Dibujo({ regiones, titulo, maxW }: { regiones: Region[]; titulo:
   );
 }
 
-/** En móvil: cada región del área en uno o dos dibujos estrechos, uno debajo de otro. */
+/** En móvil: cada región del área en uno o varios dibujos estrechos, uno debajo de otro. */
 export function DibujoMovil({ area }: { area: AreaId }) {
   return (
     <div className="space-y-3">
       {REGIONES_AREA[area].flatMap((r) => {
         const D = DIBUJO[r];
-        const c = CAJA_MOVIL[r];
-        const partes: ["a" | "b", [number, number, number, number]][] = c.b ? [["a", c.a], ["b", c.b]] : [["a", c.a]];
+        const partes = (Object.entries(CAJA_MOVIL[r]) as [ParteId, Vb | null][]).filter((x): x is [ParteId, Vb] => !!x[1]);
+        const n = partes.length;
         return partes.map(([p, vb], i) => (
-          <Lienzo key={`${r}-${p}`} vb={vb} titulo={`${TITULO[r]}${c.b ? `, parte ${i + 1} de 2` : ""}`}>
-            <D parte={c.b ? p : undefined} />
+          // Las partes estrechas no se estiran a todo el ancho: como mucho 1,35 px por unidad del dibujo
+          <Lienzo key={`${r}-${p}`} vb={vb} titulo={`${TITULO[r]}${n > 1 ? `, parte ${i + 1} de ${n}` : ""}`} maxW={vb[2] < 200 ? Math.round(vb[2] * 1.35) : undefined}>
+            <D parte={n > 1 ? p : undefined} />
           </Lienzo>
         ));
       })}

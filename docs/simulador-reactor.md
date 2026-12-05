@@ -15,20 +15,21 @@ con las lecciones, no para diseñar procesos. En planta manda el procedimiento v
 **VE** = valor de ejemplo elegido para que todo cuadre; **v1** = viene del simulador anterior, que ya cuadraba con las
 lecciones; *slug* = lección del repo de la que sale el número.
 
-## El lote (21 pasos, 5 tramos, unas 25 h de planta)
+## El lote (29 pasos, unas 41 h de planta)
 
 | Tramo | Pasos | Qué ocurre solo en el motor |
 |---|---|---|
 | A. Preparación y reacción | previas, inertización, carga por gravedad desde HT-211, agitación, calentamiento, adición de B, reflujo, IPC 1 | Caudal por gravedad, peso del HT y nivel del reactor; avisos WAP/WAH (el operador cierra); FQ-205 para P-205; cascada; reacción con acumulación; ebullición y reflujo |
 | B. Lavados | enfriamiento, lavado 1 (bicarbonato), decantación 1 en el reactor, lavado 2 (agua), decantación 2 en la bola de fondo S-206 | CO₂ y presión; reparto del HX; reposo con banda dispersa y capa intermedia; salida de fondo capa a capa; conductividad; P-208 |
 | C. Destilación | secado azeotrópico con la bola S-204, concentración a vacío a D-204, Karl Fischer | Azeótropo y purga del agua; vacío con escalones; ebullición de golpe y espuma |
-| D. Cristalización y descarga | siembra, rampa, mantenimiento, descarga a C-215 o FN-210, aclarado | Solubilidad, crecimiento, nucleación, costra; sedimentación sin agitar; aguas madres a T-208 |
-| E. Limpieza | relleno de HT-211 desde T-210, lavado a 60 °C, descarga a T-209, cierre | Calentamiento sin agitación (300 L < volumen mínimo) |
+| D. Cristalización y descarga | siembra, rampa, mantenimiento, preparación del FN-210 (y de C-215), descarga al FN-210 (o a C-215 por cargas), aclarado | Solubilidad, crecimiento, nucleación, costra; sedimentación sin agitar; inertización del FN-210; escurrido de la cesta y rasqueta al FN-210 |
+| E. Aislamiento, secado, envasado y limpieza | filtración con N₂, lavados de la torta, soplado, secado a vacío, LOD, enfriado, envasado; limpieza del R-204 y cierre | Filtración que se frena con la torta (Darcy); lavado por desplazamiento; soplado; secado por periodo decreciente con la camisa y el vacío; descarga lateral a la báscula; calentamiento sin agitación en la limpieza |
 
 Tiempos de un lote bien hecho (operador automático, `check:sim-v2`): carga 18 min de caudal; calentar a 70 °C 72 min;
 adición 59,9 min; reflujo 2 h; enfriar a 55 °C con glicol 84 min; bicarbonato 23 min; secado 87 min de ebullición;
-concentración 124 min; rampa de cristalización 184 min; descarga 25 min; lote completo unas 25 h (el plan estimaba 20–21 h:
-el secado y la limpieza sin agitación tardan más). Se juega con aceleración (×1 a ×300 y «hasta el próximo evento») y con
+concentración 124 min; rampa de cristalización 184 min; descarga 25 min; filtración con N₂ unos 50 min; dos lavados unos 25 min; soplado 30 min;
+secado a vacío unas 9 h; enfriado del producto unas 2,5 h; envasado unas 1,6 h; lote completo unas 41 h por los dos caminos
+(FN-210 directo o C-215 y secado en FN-210; apartado 14 del plan). Se juega con aceleración (×1 a ×300 y «hasta el próximo evento») y con
 pausas automáticas en los eventos (apartado 4.3 del plan; cada pausa dice desde qué velocidad pausa).
 
 ## Qué calcula, segundo a segundo
@@ -130,7 +131,15 @@ pausas automáticas en los eventos (apartado 4.3 del plan; cada pausa dice desde
 | Espuma | 5 °C por encima de la ebullición y 200 kg/h; 2 % de arrastre | VE |
 | Solubilidad del AX-22 | 20 × e^(T/19) g/L | VE (forma de la curva de `cristalizacion-a-fondo`) |
 | Cristalización | metaestable 8 °C; k 0,015; 120 kJ/kg; costra con > 15 °C 10 min | VE |
-| C-215 y FN-210 | 200 y 120 L/min; 600 y 200 kg de torta de referencia | VE |
+| FN-210: filtración | 2 L/s por bar; la mitad con 200 kg de torta; 0,1 bar de columna | VE (Darcy simplificada de `filtros-a-fondo`) |
+| FN-210: gas | N₂ a 1,0 bar g (τ 20 s); P-211 hasta 30 mbar abs (τ 120 s); PSV 2,0 bar g; I-13 1,5 bar g | VE |
+| Torta | retenido saturado 0,40 kg/kg; soplado hacia 0,12 kg/kg (τ 900 s a 1 bar); lavado desplaza 0,9 (0,3 con grietas); grietas con 2 min de gas sin lavar | VE (`filtros-a-fondo`) |
+| FN-210: secado | camisa 6 m², U 15 sin agitar y 35 W/(m²·K) agitando; acero 1,25 MJ/K; humedad crítica 0,20 y de equilibrio 0,0005 kg/kg; torta pastosa > 15 % de LOD; bolas 60 % | VE (periodos de `secado-a-fondo`) |
+| FN-210: palas y descarga | 8 rpm; 1 %/s; 0,1 kg/s por XV-210D; talón 4 kg | VE |
+| LOD del laboratorio | 20 min | VE |
+| C-215 | 4,2 L/s a 1000 rpm vacía (∝ rpm²); la mitad con 300 kg; 0,10 kg/kg escurrida; 10 rpm/s; rasqueta 2 min, talón 3 kg; tela rota 5 % | VE (`centrifuga-a-fondo`) |
+| Envasado | bidón de 50 kg (60 de capacidad), big-bag 600 kg; pesa patrón 20 kg; báscula descalibrada −4 % | VE |
+| HT-214 | se rellena desde T-210 con P-210 (XV-210B); su camisa de glicol lo devuelve a 6 °C con τ 20 min | VE |
 | Especificaciones de la hoja | las del apartado 6.1 del plan, con los rangos ajustados al lote bien hecho (10.6–10.7) | VE |
 
 ## Revisión del lote
@@ -153,5 +162,8 @@ sale conforme sin ningún hallazgo (prueba 16).
 - El secado azeotrópico interpola la presión de vapor del agua con w / (w + 5 kg) y la composición del vapor con
   0,20 × w / (w + 5); no hay un equilibrio líquido-vapor riguroso.
 - El condensador es un único coeficiente; el condensado sale a 30 °C (VE).
-- C-215 y FN-210 son sumideros: no se simula centrifugar, filtrar, lavar ni secar la torta (eso son otros simuladores).
+- La torta es un único bloque con dos reservas de líquido (en los poros y libre encima); no hay perfil de humedad ni de
+  temperatura dentro de la torta. La LOD del modelo cuenta tolueno y agua; no hay análisis de disolventes residuales por
+  cromatografía (en planta, para el tolueno, clase 2 de ICH Q3C, es el análisis que manda).
+- Por debajo de la temperatura de ebullición a la presión del equipo no se evapora nada (sin arrastre por el N₂).
 - Densidad y cp no cambian con la temperatura.

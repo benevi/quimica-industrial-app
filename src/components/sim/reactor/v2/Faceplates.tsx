@@ -6,7 +6,7 @@ import {
   VALVULAS_LAZO,
 } from "@/sim/reactor/v2/planta";
 import { bloqueoMotor, bloqueoValvula, fmt, fmtHora, kgTotal, litros, spEfectiva } from "@/sim/reactor/v2/model";
-import type { Comando, Etiqueta, HtId, LazoId, Lazo, LoopMode, Mirilla, MotorId, RecipienteId, TotalizadorId, ValvulaId } from "@/sim/reactor/v2/tipos";
+import type { Comando, Etiqueta, HtId, LazoId, Lazo, LoopMode, Mirilla, MotorId, MuestraSecado, RecipienteId, TotalizadorId, ValvulaId } from "@/sim/reactor/v2/tipos";
 import { type Sel, useSim } from "./contexto";
 import { capas, estadoMotor, valorTxt } from "./Simbolos";
 import { VistaMirilla } from "./Mirilla";
@@ -299,6 +299,26 @@ function FaceMotor({ id }: { id: MotorId }) {
         </p>
       )}
       {(id === "P-204J" || id === "P-204JB") && <Ir sel={{ k: "tcu" }}>Unidad de la camisa (TCU)</Ir>}
+      {id === "M-210" && (
+        <>
+          <MandoPalas />
+          <Lecturas tags={["SI-210", "II-210", "ZI-210"]} />
+          <Ir sel={{ k: "recipiente", id: "FN-210" }}>Filtro-secador FN-210</Ir>
+        </>
+      )}
+      {id === "M-215" && (
+        <>
+          <MandoCentrifuga />
+          <Ir sel={{ k: "recipiente", id: "C-215" }}>Centrífuga C-215</Ir>
+        </>
+      )}
+      {id === "P-211" && (
+        <p className="flex flex-wrap gap-1 text-sm">
+          <Ir sel={{ k: "valvula", id: "XV-210P" }}>XV-210P (vacío)</Ir>
+          <Ir sel={{ k: "equipo", id: "E-210" }}>Condensador E-210</Ir>
+          <Ir sel={{ k: "recipiente", id: "D-210" }}>Receptor D-210</Ir>
+        </p>
+      )}
       <Mensaje />
       <Ultimas id={id} />
     </div>
@@ -685,6 +705,8 @@ function FaceRecipiente({ id }: { id: RecipienteId }) {
           </Seccion>
         </>
       )}
+      {id === "FN-210" && <PanelFN />}
+      {id === "C-215" && <PanelC215 />}
       {id === "S-206" && (
         <p className="flex flex-wrap gap-1 text-sm">
           <Ir sel={{ k: "mirilla", id: "SG-206" }}>Mirar la bola (SG-206)</Ir>
@@ -786,7 +808,297 @@ function FaceEquipo({ id }: { id: string }) {
     <div className="space-y-3">
       {def && <p className="text-sm text-muted">{def.datos}</p>}
       <Lecturas tags={tagsDe(id)} />
+      {id === "TCU-210" && <MandoCamisaFN />}
+      {id === "WI-210E" && <PanelBascula />}
+      {id === "E-210" && (
+        <p className="flex flex-wrap gap-1 text-sm">
+          <Ir sel={{ k: "recipiente", id: "D-210" }}>Receptor D-210</Ir>
+          <Ir sel={{ k: "motor", id: "P-211" }}>Bomba de vacío P-211</Ir>
+        </p>
+      )}
     </div>
+  );
+}
+
+/* ───────────────────────────── Aislamiento y secado (apartado 14) ───────────────────────────── */
+
+/** Consigna de la camisa del FN-210 (TIC-210, de 5 a 90 °C). */
+function MandoCamisaFN() {
+  const { s } = useSim();
+  const { enviar, Mensaje } = useMando();
+  const [sp, setSp] = useState(String(Math.round(s.fn.spCamisa)));
+  return (
+    <Seccion titulo="Camisa del FN-210 (TIC-210)">
+      <dl>
+        <Fila k="Consigna">{`${fmt(s.fn.spCamisa, 1)} °C`}</Fila>
+        <Fila k="Camisa TI-210J">{`${fmt(s.fn.tj, 1)} °C`}</Fila>
+      </dl>
+      <form
+        className="flex flex-wrap items-center gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          enviar({ tipo: "camisaFN", sp: num(sp) }, `Consigna de la camisa del FN-210: ${sp} °C.`);
+        }}
+      >
+        <Numero id="sp-tic210" label="Consigna" value={sp} onChange={setSp} unidad="°C" min={5} max={90} step={1} />
+        <button type="submit" className={boton()}>
+          Poner consigna
+        </button>
+      </form>
+      <p className="text-sm text-muted">La camisa sigue la consigna poco a poco (constante de unos 10 min).</p>
+      <Mensaje />
+    </Seccion>
+  );
+}
+
+/** Altura de las palas de M-210: 100 % arriba (fuera de la torta), 0 % sobre la placa. Suben y bajan a 1 %/s. */
+function MandoPalas() {
+  const { s } = useSim();
+  const { enviar, Mensaje } = useMando();
+  const [alt, setAlt] = useState(String(Math.round(s.fn.alturaSp)));
+  const mover = (a: number) => enviar({ tipo: "palasFN", altura: a }, `Palas de M-210 hacia el ${fmt(a, 0)} %.`);
+  const enMarcha = Math.abs(s.fn.altura - s.fn.alturaSp) > 0.5;
+  return (
+    <Seccion titulo="Altura de las palas (M-210)">
+      <dl>
+        <Fila k="Altura ZI-210">{`${fmt(s.fn.altura, 0)} %`}</Fila>
+        <Fila k="Pedida">{`${fmt(s.fn.alturaSp, 0)} %${enMarcha ? (s.fn.alturaSp > s.fn.altura ? ", subiendo" : ", bajando") : ""}`}</Fila>
+      </dl>
+      <div className="flex flex-wrap gap-1.5">
+        {(
+          [
+            [100, "Arriba (100 %)"],
+            [50, "A media altura (50 %)"],
+            [0, "Abajo, sobre la placa (0 %)"],
+          ] as const
+        ).map(([a, t]) => (
+          <button key={a} type="button" className={boton(Math.round(s.fn.alturaSp) === a)} aria-pressed={Math.round(s.fn.alturaSp) === a} onClick={() => mover(a)}>
+            {t}
+          </button>
+        ))}
+      </div>
+      <form
+        className="flex flex-wrap items-center gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          mover(num(alt));
+        }}
+      >
+        <Numero id="alt-m210" label="Otra altura" value={alt} onChange={setAlt} unidad="%" min={0} max={100} step={1} />
+        <button type="submit" className={boton()}>
+          Mover las palas
+        </button>
+      </form>
+      <p className="text-sm text-muted">Con la torta aún pastosa, las palas abajo hacen bolas y suben la intensidad (II-210): bájalas poco a poco.</p>
+      <Mensaje />
+    </Seccion>
+  );
+}
+
+/** Velocidad de la cesta de C-215 (SIC-215) y rasqueta. */
+function MandoCentrifuga() {
+  const { s } = useSim();
+  const { enviar, Mensaje } = useMando();
+  const [sp, setSp] = useState(String(Math.round(s.cf.sp)));
+  const rasqueteando = s.cf.rasqueteoHasta !== null && s.cf.rasqueteoHasta > s.t;
+  const velocidad = (v: number, t: string) => enviar({ tipo: "centrifuga", sp: v }, `Consigna de C-215: ${v} rpm (${t}).`);
+  return (
+    <Seccion titulo="Velocidad de la cesta (SIC-215)">
+      <dl>
+        <Fila k="Giro SI-215">{`${fmt(s.cf.rpm, 0)} rpm`}</Fila>
+        <Fila k="Consigna">{`${fmt(s.cf.sp, 0)} rpm`}</Fila>
+        <Fila k="Rasqueta">{rasqueteando ? `cortando la torta hasta las ${fmtHora(s.cf.rasqueteoHasta!)}` : "parada"}</Fila>
+      </dl>
+      <div className="flex flex-wrap gap-1.5">
+        {(
+          [
+            [800, "Cargar (800 rpm)"],
+            [1000, "Escurrir (1000 rpm)"],
+            [60, "Rasquetear (60 rpm)"],
+            [0, "Parar (0 rpm)"],
+          ] as const
+        ).map(([v, t]) => (
+          <button key={v} type="button" className={boton(Math.round(s.cf.sp) === v)} aria-pressed={Math.round(s.cf.sp) === v} onClick={() => velocidad(v, t)}>
+            {t}
+          </button>
+        ))}
+      </div>
+      <form
+        className="flex flex-wrap items-center gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          velocidad(num(sp), "a mano");
+        }}
+      >
+        <Numero id="sp-sic215" label="Otra consigna" value={sp} onChange={setSp} unidad="rpm" min={0} max={1200} step={10} />
+        <button type="submit" className={boton()}>
+          Poner consigna
+        </button>
+      </form>
+      <button type="button" className={boton()} disabled={rasqueteando} onClick={() => enviar({ tipo: "rasquetear" }, "Ciclo de rasqueta en marcha (2 min): la torta cae por XV-215D al FN-210.")}>
+        Rasquetear la cesta
+      </button>
+      <p className="text-sm text-muted">La rasqueta solo corta con la cesta a 100 rpm o menos y XV-215D abierta (P-10).</p>
+      <Mensaje />
+    </Seccion>
+  );
+}
+
+type Lod = Extract<MuestraSecado, { que: "lod" }>;
+
+/** Muestras del secado: LOD (resultado a los 20 min) y la del producto envasado para Calidad. */
+function MuestrasSecado() {
+  const { s } = useSim();
+  const { enviar, Mensaje } = useMando();
+  const lista = s.muestrasSecado;
+  return (
+    <Seccion titulo="Muestras del secado">
+      <div className="flex flex-wrap gap-1.5">
+        <button type="button" className={boton()} onClick={() => enviar({ tipo: "campo", accion: "muestraSecado", que: "lod" }, s.modo === "realista" ? "Vas a campo a sacar la muestra de LOD (1 min de planta)." : "Muestra de LOD al laboratorio.")}>
+          Sacar muestra de LOD (campo)
+        </button>
+        <button type="button" className={boton()} onClick={() => enviar({ tipo: "campo", accion: "muestraSecado", que: "qc" }, "Muestra del producto envasado para Calidad.")}>
+          Muestra para Calidad (campo)
+        </button>
+      </div>
+      {lista.length > 0 ? (
+        <ul className="space-y-0.5 text-sm text-ink">
+          {lista.map((m, i) => (
+            <li key={i}>
+              <span className="font-mono">{fmtHora(m.t)}</span>{" "}
+              {m.que === "lod"
+                ? m.ready <= s.t
+                  ? `LOD: ${fmt(m.lod, 2)} %`
+                  : `LOD: en el laboratorio, resultado a las ${fmtHora(m.ready)}`
+                : `Muestra para Calidad del envase ${m.envase} (sin resultado en el lote)`}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-sm text-muted">Aún no has sacado muestras del secado.</p>
+      )}
+      <Mensaje />
+    </Seccion>
+  );
+}
+
+/** Último LOD con resultado, si lo hay. */
+export function ultimoLod(s: ReturnType<typeof useSim>["s"]): Lod | null {
+  const l = s.muestrasSecado.filter((m): m is Lod => m.que === "lod" && m.ready <= s.t);
+  return l.length ? l[l.length - 1] : null;
+}
+
+function PanelFN() {
+  const { s } = useSim();
+  const lod = ultimoLod(s);
+  return (
+    <>
+      <Lecturas tags={["PI-210", "PI-210.abs", "AI-210", "TI-210", "TI-210B", "TI-210J", "TIC-210", "FI-210S", "ZI-210", "SI-210", "II-210", "LI-210C"]} />
+      {lod && (
+        <p className="text-sm text-ink">
+          Último LOD: <span className="font-mono">{fmt(lod.lod, 2)} %</span> (muestra de las {fmtHora(lod.t)}).
+        </p>
+      )}
+      <MandoCamisaFN />
+      <MandoPalas />
+      <MuestrasSecado />
+      <p className="flex flex-wrap gap-1 text-sm">
+        <Ir sel={{ k: "motor", id: "M-210" }}>Agitador M-210</Ir>
+        <Ir sel={{ k: "valvula", id: "XV-210N" }}>XV-210N (N₂)</Ir>
+        <Ir sel={{ k: "valvula", id: "XV-210V" }}>XV-210V (venteo)</Ir>
+        <Ir sel={{ k: "valvula", id: "XV-210P" }}>XV-210P (vacío)</Ir>
+        <Ir sel={{ k: "valvula", id: "XV-210S" }}>XV-210S (filtrado)</Ir>
+        <Ir sel={{ k: "valvula", id: "XV-210D" }}>XV-210D (descarga)</Ir>
+        <Ir sel={{ k: "motor", id: "P-211" }}>P-211 (bomba de vacío)</Ir>
+        <Ir sel={{ k: "equipo", id: "WI-210E" }}>Báscula WI-210E</Ir>
+      </p>
+    </>
+  );
+}
+
+function PanelC215() {
+  const { s } = useSim();
+  const cargas = s.registros.cargasC215;
+  return (
+    <>
+      <MandoCentrifuga />
+      {cargas.length > 0 && (
+        <Seccion titulo="Cargas de la cesta">
+          <ul className="space-y-0.5 text-sm text-ink">
+            {cargas.map((c, i) => (
+              <li key={i}>
+                <span className="font-mono">{fmtHora(c.t)}</span> carga {i + 1}: {fmt(c.kg, 0)} kg de torta al FN-210, líquido máximo en la cesta {fmt(c.maxLiquido, 0)} L
+              </li>
+            ))}
+          </ul>
+        </Seccion>
+      )}
+      <p className="flex flex-wrap gap-1 text-sm">
+        <Ir sel={{ k: "motor", id: "M-215" }}>Motor M-215</Ir>
+        <Ir sel={{ k: "valvula", id: "XV-210C" }}>XV-210C (suspensión)</Ir>
+        <Ir sel={{ k: "valvula", id: "XV-214C" }}>XV-214C (lavado)</Ir>
+        <Ir sel={{ k: "valvula", id: "XV-215D" }}>XV-215D (torta al FN-210)</Ir>
+      </p>
+    </>
+  );
+}
+
+/** Báscula de envasado WI-210E: poner envase, cerrar y etiquetar, verificar con la pesa patrón. */
+function PanelBascula() {
+  const { s } = useSim();
+  const { enviar, Mensaje } = useMando();
+  const e = s.envasado;
+  const v = s.registros.verificacionBascula;
+  return (
+    <>
+      <Seccion titulo="Envase en la báscula">
+        <p className="text-sm text-ink">
+          {e.enBascula ? `${e.enBascula.envase === "bidon" ? "Bidón" : "Big-bag"} desde las ${fmtHora(e.enBascula.desde)}.` : "No hay envase en la báscula: XV-210D no abre (P-9)."}
+        </p>
+        <div className="flex flex-wrap gap-1.5">
+          <button type="button" className={boton()} disabled={!!e.enBascula} onClick={() => enviar({ tipo: "envase", accion: "poner", envase: "bidon" }, "Bidón vacío en la báscula; tara a cero.")}>
+            Poner un bidón vacío
+          </button>
+          <button type="button" className={boton()} disabled={!!e.enBascula} onClick={() => enviar({ tipo: "envase", accion: "poner", envase: "bigbag" }, "Big-bag vacío en la báscula; tara a cero.")}>
+            Poner un big-bag vacío
+          </button>
+          <button type="button" className={boton()} disabled={!e.enBascula} onClick={() => enviar({ tipo: "envase", accion: "cerrar" }, "Envase cerrado, pesado y etiquetado.")}>
+            Cerrar, pesar y etiquetar
+          </button>
+        </div>
+      </Seccion>
+      <Seccion titulo="Verificación con la pesa patrón de 20 kg">
+        <p className="text-sm text-ink">{v ? `Hecha a las ${fmtHora(v.t)}: marcó ${fmt(v.leido, 1)} kg.` : "Sin hacer en este lote."}</p>
+        <button type="button" className={boton()} onClick={() => enviar({ tipo: "campo", accion: "verificarBascula" }, s.modo === "realista" ? "Vas a campo a verificar la báscula (1 min de planta)." : "Báscula verificada.")}>
+          Verificar la báscula (campo)
+        </button>
+      </Seccion>
+      {e.cerrados.length > 0 && (
+        <Seccion titulo="Envases cerrados">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="text-left text-muted">
+                <th className="py-1 font-medium">N.º</th>
+                <th className="py-1 font-medium">Envase</th>
+                <th className="py-1 text-right font-medium">Neto (kg)</th>
+                <th className="py-1 font-medium">Etiqueta</th>
+              </tr>
+            </thead>
+            <tbody className="font-mono tabular-nums text-ink">
+              {e.cerrados.map((c) => (
+                <tr key={c.n} className="border-t border-line">
+                  <td className="py-1">{c.n}</td>
+                  <td className="py-1 font-sans">{c.envase === "bidon" ? "bidón" : "big-bag"}</td>
+                  <td className="py-1 text-right">{fmt(c.indicado, 1)}</td>
+                  <td className="py-1">{c.etiqueta}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Seccion>
+      )}
+      <Mensaje />
+    </>
   );
 }
 

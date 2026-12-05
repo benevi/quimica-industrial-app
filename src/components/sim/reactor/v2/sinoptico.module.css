@@ -30,6 +30,8 @@
   --liq-intermedia: #c9ccd3;
   --liq-suspension: #ece6dc;
   --liq-puntos: #8b7f70;
+  --torta-humeda: #d8cdb8;
+  --torta-seca: #f4efe6;
   --lectura-fondo: #ffffff;
   --alarma: var(--bad);
   --sel: var(--accent);
@@ -62,6 +64,8 @@
     --liq-intermedia: #4a4f5a;
     --liq-suspension: #4f4a42;
     --liq-puntos: #d5ccbf;
+    --torta-humeda: #5a5244;
+    --torta-seca: #3a362f;
     --lectura-fondo: #11151d;
   }
 }
@@ -108,8 +112,30 @@
   }
 }
 
+/* Palas del filtro-secador que giran (se ven estrecharse y ensancharse) y flecha de giro de la centrífuga */
+.palas {
+  transform-box: view-box;
+  animation: palas 1.6s ease-in-out infinite;
+}
+@keyframes palas {
+  50% {
+    transform: scaleX(0.25);
+  }
+}
+.gira {
+  transform-box: view-box;
+  animation: gira 1.2s linear infinite;
+}
+@keyframes gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .flujo {
+  .flujo,
+  .palas,
+  .gira {
     animation: none;
   }
   .nivel {

@@ -1,4 +1,4 @@
-// Reactor R-204 v2: guía «Qué hacer ahora» para los 21 pasos de la hoja (docs/plan/reactor-v2.md, 5 y 8.4).
+// Reactor R-204 v2: guía «Qué hacer ahora» para los 29 pasos de la hoja (docs/plan/reactor-v2.md, 5 y 8.4).
 // Para cada paso: qué conseguir, qué mandos tocar y con qué valor, qué lecturas vigilar (en vivo, con si cumplen),
 // por qué se hace así, a qué velocidad ir y qué lección lo explica. No dice qué avería hay. Los números cuadran con el
 // motor y con la hoja (hoja.ts). Material didáctico sobre un equipo ficticio: en planta manda el SOP vigente.
@@ -34,6 +34,9 @@ const L = {
   centr: { slug: "centrifuga-a-fondo", titulo: "La centrífuga a fondo" },
   limp: { slug: "limpieza-a-fondo", titulo: "Limpieza de equipos a fondo" },
   hoja: { slug: "hoja-de-produccion-a-fondo", titulo: "La hoja de producción a fondo" },
+  filtros: { slug: "filtros-a-fondo", titulo: "Filtros a fondo" },
+  secado: { slug: "secado-a-fondo", titulo: "Secado a fondo" },
+  envasado: { slug: "envasado-a-fondo", titulo: "Envasado a fondo" },
 };
 
 /** Lectura de un instrumento con su unidad y si cumple (`ok` null si no aplica). */
@@ -147,7 +150,67 @@ export const GUIA_PASOS: Record<PasoId, PasoGuia> = {
   ipc2: { objetivo: "Comprobar el agua (KF ≤ 0,05 %) y romper el vacío con nitrógeno.", hacer: ["Muestra para Karl Fischer (campo, con agitación).", "Para P-206 y pasa PIC-204 a presión (0,05 bar g): entra nitrógeno."], porque: "El vacío se rompe con nitrógeno, nunca con aire.", mirar: (s) => [lee(s, "PI-204"), lee(s, "AI-204", (v) => v < 2)], leccion: L.kf },
   siembra: { objetivo: "Sembrar 3 kg a 51–53 °C.", hacer: ["Medio glicol; TIC-204 a 52 °C con límite camisa-masa de 15 °C.", "Con la masa estable, siembra 3 kg por la tolva SH-204 (campo) y anota el lote.", "Madura 30 min."], porque: "La semilla da dónde crecer dentro de la zona metaestable; por encima de la saturación se disuelve.", mirar: (s) => [lee(s, "TI-204", entre(51, 53)), lee(s, "SG-204"), crono(s, "maduracion")], leccion: L.crist },
   cristalizacion: { objetivo: "Enfriar a 3 °C en ≥ 180 min y mantener 60 min a 0–5 °C.", hacer: ["TIC-204: rampa a 3 °C a 16 °C/h (límite 15 °C).", "Al llegar, espera 60 min (cronómetro)."], porque: "Enfriar deprisa da finos; con mucha diferencia camisa-masa el producto se pega a la pared.", tiempo: "×60 y ×300.", mirar: (s) => [lee(s, "TI-204", entre(0, 5)), lee(s, "TDI-204", (v) => Math.abs(v) <= 15), crono(s, "mantenimiento")], leccion: L.crist },
-  descarga: { objetivo: "Llevar la suspensión al destino de la hoja, con agitación, y aclarar.", hacer: ["Comprueba el destino en la hoja (C-215 por defecto) y que está listo.", "Abre XV-210C (o XV-210F), XV-210 y XV-204F; arranca P-207 con el agitador en marcha.", "Cerca del final, aclara con 300 kg de HT-214 (objetivo WQ-214); para P-207 al vaciar.", "Vacía D-204 a T-209 con XV-204R y P-209."], porque: "Sin agitación los cristales se van al fondo y se compactan.", mirar: (s) => [lee(s, "LI-204"), lee(s, "LI-215", (v) => v <= 300), lee(s, "LI-208.L"), lee(s, "WQ-214")], leccion: L.centr },
+  preparacionFN: {
+    objetivo: "Dejar el FN-210 inerte y listo para recibir (y la centrífuga, si la hoja dice C-215).",
+    hacer: ["Palas arriba (ZI-210 100 %) y XV-210D, XV-210S cerradas.", "Dos ciclos: XV-210P y P-211 hasta ≤ 200 mbar abs; para P-211, cierra XV-210P y abre XV-210N hasta ≥ 950 mbar abs.", "Con AI-210 ≤ 2 %, ventea a 0 bar g (XV-210V) y cierra.", "Si la hoja dice C-215: rellena HT-214 a 425 kg (XV-210B, HV-210, P-210) y arranca M-215 a 800 rpm."],
+    porque: "El tolueno de la suspensión con aire dentro del filtro forma una atmósfera inflamable: se inertiza antes de que entre.",
+    mirar: (s) => [lee(s, "AI-210", (v) => v <= 2), lee(s, "PI-210.abs"), lee(s, "ZI-210", (v) => v >= 90), lee(s, "XI-210"), lee(s, "XI-215"), lee(s, "WI-214")],
+    leccion: L.inert,
+  },
+  descarga: { objetivo: "Llevar la suspensión al destino de la hoja, con agitación, y aclarar.", hacer: ["Comprueba el destino en la hoja (FN-210 por defecto) y que está listo.", "Abre XV-210F (o XV-210C), XV-210 y XV-204F; arranca P-207 con el agitador en marcha.", "Con C-215, por cargas: para P-207 a unos 280 L en la cesta y sigue con «Filtración».", "Cerca del final, aclara con 300 kg de HT-214 (objetivo WQ-214); para P-207 al vaciar.", "Vacía D-204 a T-209 con XV-204R y P-209."], porque: "Sin agitación los cristales se van al fondo y se compactan.", mirar: (s) => [lee(s, "LI-204"), lee(s, "LI-210F"), lee(s, "LI-215", (v) => v <= 300), lee(s, "LI-208.L"), lee(s, "WQ-214")], leccion: L.filtros },
+  filtracion: {
+    objetivo: "Separar las aguas madres del cristal sin dejar la torta seca.",
+    hacer: ["FN-210: XV-210V cerrada; abre XV-210S y XV-210N (1,0 bar g).", "Mira LI-210F: cuando el líquido llegue a la torta (≤ 10 L), cierra XV-210N y XV-210S.", "C-215: llena a 800 rpm; con la cesta escurrida, lava (paso siguiente), escurre 5 min a 1000 rpm, baja a 60 rpm, abre XV-215D y rasquetea."],
+    porque: "La filtración se frena a medida que crece la torta (Darcy). Si el gas atraviesa la torta antes de lavar, se seca, encoge y se agrieta.",
+    tiempo: "×60.",
+    mirar: (s) => [lee(s, "PI-210", (v) => v <= 1.3), lee(s, "LI-210F"), lee(s, "FI-210S"), lee(s, "WI-210F"), lee(s, "SI-215"), lee(s, "LI-215", (v) => v <= 300), lee(s, "SG-215")],
+    leccion: L.filtros,
+  },
+  lavadoTorta: {
+    objetivo: "Desplazar las aguas madres de la torta con tolueno frío.",
+    hacer: ["FN-210: rellena HT-214 a 300 kg; ventea a 0 bar g; WQ-214 a cero, objetivo 150; HV-214 y XV-214F hasta el aviso.", "Presuriza (XV-210N, XV-210S) y filtra hasta la torta; repite con el segundo lavado.", "C-215: 30 kg por carga con XV-214C, la cesta a 800 rpm."],
+    porque: "El lavado por desplazamiento empuja las aguas madres (con las impurezas) fuera de los poros; frío para no redisolver producto.",
+    mirar: (s) => [lee(s, "WI-214"), lee(s, "WQ-214"), lee(s, "TI-214", (v) => v <= 10), lee(s, "LI-210F"), lee(s, "PI-210")],
+    leccion: L.filtros,
+  },
+  soplado: {
+    objetivo: "Quitar con N₂ todo el líquido que se pueda antes de secar.",
+    hacer: ["Con el último lavado en la torta, XV-210N y XV-210S abiertas; 30 min (cronómetro).", "Cierra XV-210N y XV-210S al cumplir."],
+    porque: "Soplar es casi gratis; lo que no se sopla hay que evaporarlo con calor y vacío.",
+    tiempo: "×60.",
+    mirar: (s) => [crono(s, "soplado"), lee(s, "PI-210"), lee(s, "FI-210S")],
+    leccion: L.filtros,
+  },
+  secadoFN: {
+    objetivo: "Secar a vacío con la camisa caliente hasta LOD ≤ 0,5 %.",
+    hacer: ["Ventea a 0 bar g y cierra XV-210V; abre XV-210P y arranca P-211.", "TIC-210 a 50 °C.", "La primera hora y media con las palas arriba; después M-210 en marcha y palas a 10 %.", "Vigila II-210, PI-210 y TI-210."],
+    porque: "A vacío el tolueno hierve a unos 20 °C: el calor de la camisa se va en evaporar. Cuando la torta ya casi no tiene líquido, el secado se frena y el producto se calienta hacia la camisa.",
+    tiempo: "×300.",
+    mirar: (s) => [lee(s, "PI-210.abs", (v) => v <= 100), lee(s, "TI-210", (v) => v <= 55), lee(s, "TI-210J"), lee(s, "ZI-210"), lee(s, "II-210", (v) => v <= 110), lee(s, "LI-210C")],
+    leccion: L.secado,
+  },
+  lod: {
+    objetivo: "Comprobar con el laboratorio que el producto está seco (LOD ≤ 0,5 %).",
+    hacer: ["Para P-211, cierra XV-210P y rompe el vacío con N₂ (XV-210N) hasta 0 bar g.", "Palas arriba; muestra por el tomamuestras (campo).", "Si da > 0,5 %, vuelve a hacer vacío y sigue secando."],
+    porque: "Se rompe con nitrógeno, nunca con aire: hay vapor de tolueno dentro.",
+    mirar: (s) => [lee(s, "PI-210", (v) => Math.abs(v) <= 0.05), lee(s, "AI-210", (v) => v <= 2)],
+    leccion: L.secado,
+  },
+  enfriadoFN: {
+    objetivo: "Enfriar el producto a ≤ 30 °C antes de descargar.",
+    hacer: ["TIC-210 a 15 °C; M-210 en marcha con las palas abajo para mover el producto.", "Espera a que TI-210 y TI-210B marquen ≤ 30 °C; si no coinciden, fíate de la que está dentro de la torta."],
+    porque: "El producto caliente coge humedad al enfriarse en el envase y apelmaza.",
+    tiempo: "×300.",
+    mirar: (s) => [lee(s, "TI-210", (v) => v <= 30), lee(s, "TI-210B", (v) => v <= 30), lee(s, "TI-210J")],
+    leccion: L.secado,
+  },
+  envasado: {
+    objetivo: "Descargar el producto seco en bidones de 50 kg pesados y etiquetados.",
+    hacer: ["Verifica WI-210E con la pesa de 20 kg (19,9–20,1).", "Bidón en la báscula; abre XV-210D con M-210 en marcha y baja las palas.", "Cierra XV-210D a 50 kg (WAH-210E); cierra y etiqueta el bidón; pon otro.", "Muestra para Calidad del primer bidón."],
+    porque: "Cada etiqueta lleva el peso de una báscula verificada: de ahí sale el rendimiento y el inventario.",
+    mirar: (s) => [lee(s, "WI-210E", entre(0, 50.5)), lee(s, "XI-210E"), lee(s, "WI-210F"), lee(s, "PI-210", (v) => Math.abs(v) <= 0.05), valv(s, "XV-210D")],
+    leccion: L.envasado,
+  },
   limpieza: { objetivo: "Lavar el reactor con 260 kg de tolueno a 60 °C durante 60 min.", hacer: ["WQ-211 a cero, objetivo 260; HV-210, XV-210A y P-210 hasta el aviso.", "WQ-211 a cero; HV-211 y XV-211 hasta 260 kg.", "TIC-204 a 60 °C (límite 50); 60 min.", "Descarga a T-209 (XV-209, XV-204F); etiqueta «Sucio»."], porque: "Es el lavado con disolvente; la limpieza completa la decide el SOP.", mirar: (s) => [lee(s, "TI-204", entre(55, 65)), crono(s, "limpieza")], leccion: L.limp },
   cierre: { objetivo: "Cerrar la hoja.", hacer: ["Escribe el parte de relevo y las incidencias.", "Reconoce las alarmas y firma."], porque: "Lo que no está escrito no ha pasado.", mirar: (s) => [{ tag: "Alarmas sin reconocer", texto: String(s.alarms.filter((a) => !a.acked).length), ok: s.alarms.every((a) => a.acked) }], leccion: L.hoja },
 };

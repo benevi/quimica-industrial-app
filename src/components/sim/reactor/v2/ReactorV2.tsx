@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent }
 import { AREAS } from "@/sim/reactor/v2/planta";
 import { lecturas, newState } from "@/sim/reactor/v2/model";
 import { FIXTURES } from "@/sim/reactor/v2/fixtures";
-import type { AreaId } from "@/sim/reactor/v2/tipos";
 import { Disclosure } from "@/components/ui";
 import { Icon } from "@/components/icons";
 import { type Sel, SimCtx, selKey } from "./contexto";
@@ -18,8 +17,7 @@ import { GuiaPanel, HojaPanel, Revision } from "./Hoja";
 import { Inicio } from "./Inicio";
 import { type Hoja, newHoja, valorParaAnotar } from "@/sim/reactor/v2/hoja";
 import { CLAVE_PREFS, guardarPartida, leerPartida } from "@/sim/reactor/v2/guardado";
-import { puntoDePartida } from "@/sim/reactor/v2/tramos";
-import type { NuevoLote, State, TramoId } from "@/sim/reactor/v2/tipos";
+import type { AreaId, NuevoLote, State } from "@/sim/reactor/v2/tipos";
 
 /** Partida del simulador anterior (v1), solo para avisar de que sigue guardada. */
 const KEY_V1 = "quimica-app:reactor-r204";
@@ -52,8 +50,14 @@ const NOMBRE_AREA: Record<AreaId, string> = {
   reactor: "Reactor y camisa",
   cabeza: "Cabeza",
   fondo: "Fondo",
+  aislamiento: "Centrífuga y secador",
   servicios: "Servicios",
 };
+
+/** Pestañas de áreas: las del motor y, tras el fondo, la de aislamiento y secado (13.2), que pone la pantalla. */
+const AREAS_VISTA: { id: AreaId; titulo: string }[] = AREAS.filter((a) => a.id !== "aislamiento").flatMap((a) =>
+  a.id === "fondo" ? [a, { id: "aislamiento" as const, titulo: "Aislamiento y secado (centrífuga C-215 y filtro-secador FN-210)" }] : [a],
+);
 
 /** Pestañas con flechas del teclado (patrón «tabs» de ARIA). */
 function Pestanas<T extends string>({ items, actual, onChange, etiqueta, idBase }: {
@@ -165,9 +169,7 @@ export function ReactorV2() {
   const [hoja, setHojaState] = useState<Hoja>(newHoja());
   const [verGuia, setVerGuia] = useState(true);
   const [hayV1, setHayV1] = useState(false);
-  const [preparando, setPreparando] = useState<TramoId | null>(null);
   const [escenario, setEscenario] = useState("ninguna");
-  const [tramoUrl, setTramoUrl] = useState<TramoId | null>(null);
   const [hayEnCurso, setHayEnCurso] = useState(false);
   const cargado = useRef(false);
 
@@ -189,19 +191,14 @@ export function ReactorV2() {
   // Recupera la partida v2 (guardado del motor) y las preferencias; mira si hay una partida v1
   useEffect(() => {
     const d = leerPartida();
-    // «Practicar» desde una lección llega con ?tramo=B…: se abre el inicio con ese tramo elegido
-    const q = new URLSearchParams(window.location.search).get("tramo");
-    const t = q && /^[A-E]$/.test(q) ? (q as TramoId) : null;
-    setTramoUrl(t);
+    // Sin tramos (decisión 13.3): el lote guardado se sigue donde se dejó; si no hay, se abre el inicio
     if (d) {
       cargar(d.s);
       setHojaState(d.hoja);
-      setEmpezado(d.started && !t);
+      setEmpezado(d.started);
       setHayEnCurso(d.started);
       setEscenario(d.scenario);
     }
-    // Sin partida en curso que pisar, el tramo del enlace se abre directamente; si la hay, se pregunta en el inicio
-    if (t && !d?.started) empezarRef.current({ tramo: t }, "ninguna");
     const pr = leerPrefs();
     if (pr.guia === false) setVerGuia(false);
     if (pr.pausaAuto === false) motor.setPausaAuto(false);
@@ -235,25 +232,19 @@ export function ReactorV2() {
     guardar(h);
   };
 
+  /** Lote nuevo, siempre desde las comprobaciones previas (decisión 13.3). */
   const empezar = (o: NuevoLote, esc: string) => {
-    const tramo = o.tramo ?? "A";
-    setPreparando(tramo);
-    // Deja pintar el aviso: generar el punto de partida de los tramos D y E tarda unos segundos
-    setTimeout(() => {
-      const lote = puntoDePartida(tramo, { averias: o.averias, destinoHoja: o.destinoHoja, modo: o.modo });
-      cargar(lote.s);
-      setHojaState(lote.h);
-      setEmpezado(true);
-      setHayEnCurso(true);
-      setEscenario(esc);
-      setSel(null);
-      setPreparando(null);
-      guardarPartida({ version: 2, s: lote.s, hoja: lote.h, started: true, scenario: esc, tramo, modo: lote.s.modo });
-    }, 60);
+    const st = newState({ averias: o.averias, destinoHoja: o.destinoHoja, modo: o.modo });
+    const h = newHoja();
+    cargar(st);
+    setHojaState(h);
+    setEmpezado(true);
+    setHayEnCurso(true);
+    setEscenario(esc);
+    setSel(null);
+    setArea("general");
+    guardarPartida({ version: 2, s: st, hoja: h, started: true, scenario: esc, tramo: st.tramo, modo: st.modo });
   };
-
-  const empezarRef = useRef(empezar);
-  empezarRef.current = empezar;
 
   const ocultarGuia = (v: boolean) => {
     setVerGuia(v);
@@ -364,7 +355,7 @@ export function ReactorV2() {
         )}
 
         {!empezado ? (
-          <Inicio onEmpezar={empezar} hayV1={hayV1} preparando={preparando} tramoInicial={tramoUrl ?? "A"} onSeguir={hayEnCurso ? () => setEmpezado(true) : undefined} />
+          <Inicio onEmpezar={empezar} hayV1={hayV1} onSeguir={hayEnCurso ? () => setEmpezado(true) : undefined} />
         ) : (
         <>
         {verGuia ? (
@@ -392,7 +383,7 @@ export function ReactorV2() {
 
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="min-w-0 space-y-3">
-            <Pestanas idBase="area" etiqueta="Áreas del sinóptico" items={AREAS.map((a) => ({ id: a.id, titulo: NOMBRE_AREA[a.id], hint: a.titulo }))} actual={area} onChange={setArea} />
+            <Pestanas idBase="area" etiqueta="Áreas del sinóptico" items={AREAS_VISTA.map((a) => ({ id: a.id, titulo: NOMBRE_AREA[a.id], hint: a.titulo }))} actual={area} onChange={setArea} />
             <div id="area-panel" role="tabpanel" aria-labelledby={`area-tab-${area}`}>
               {sinoptico}
             </div>

@@ -3,7 +3,8 @@
 // pantalla reutilice `HojaPanel` y `Review`. Proceso, producto y equipos ficticios; en planta manda el SOP vigente.
 
 import { PASOS_V2 } from "./planta";
-import { fmt, fmtHora, kgTotal, o2, tmControl, tmReal, volumen } from "./nucleo";
+import { P2, fmt, fmtHora, kgTotal, o2, tmControl, tmReal, volumen } from "./nucleo";
+import { solidoDe } from "./aislamiento";
 import { lecturas } from "./model";
 import { GUIA_V2 } from "./guia";
 import type { PasoId, State } from "./tipos";
@@ -26,6 +27,8 @@ export type Campo = {
   cuando?: (s: State) => number | null;
   /** Dónde se lee el dato en la pantalla. */
   donde?: string;
+  /** Cambio n.º 5. Solo para un camino (FN-210 directo o C-215 y secado en FN-210); sin él, siempre. */
+  aplica?: (s: State) => boolean;
 };
 
 /** Instrucciones de cada paso (6.2): «Qué se hace» de 1.2 y «Operador» de 5, con sus especificaciones. */
@@ -74,9 +77,34 @@ const INSTR: Record<PasoId, string[]> = {
   ipc2: ["Muestra para Karl Fischer (campo, con agitación): agua ≤ 0,05 %. Romper el vacío con nitrógeno (PIC-204 en presión), nunca con aire."],
   siembra: ["TIC-204 a 52 °C; con la masa estable, sembrar 3 kg (2,9–3,1) de AX-22 por la tolva SH-204 a 51–53 °C; anotar el lote de semilla; madurar 30 min."],
   cristalizacion: ["TIC-204 con límite camisa-masa de 15 °C y rampa a 3 °C a 16 °C/h (≥ 180 min); medio glicol; mantener ≥ 60 min a 0–5 °C."],
+  preparacionFN: [
+    "FN-210 limpio, tela revisada, palas arriba (ZI-210 ≥ 90 %), XV-210D, XV-210S y XV-210P cerradas; D-210 vacío; báscula WI-210E libre.",
+    "Inertizar el FN-210: dos ciclos de vacío con P-211 por XV-210P hasta ≤ 200 mbar abs y N₂ por XV-210N hasta ≥ 950 mbar abs; O₂ (AI-210) ≤ 2,0 %. Dejar a 0 bar g (XV-210V) con el XI-210 «listo para recibir».",
+    "Si la hoja del lote dice centrífuga: C-215 inertizada, en marcha a 800 rpm (XI-215 «lista para cargar»), y HT-214 rellenado a 420–430 kg desde T-210 (XV-210B, P-210) para los lavados de la cesta y el aclarado.",
+  ],
   descarga: [
-    "Destino según la hoja del lote (por defecto la centrífuga C-215; o el filtro FN-210), comprobando que está listo. Abrir XV-210C (o XV-210F), XV-210 y XV-204F; arrancar P-207 con agitación.",
+    "Destino según la hoja del lote (por defecto el filtro-secador FN-210; o la centrífuga C-215 por cargas), comprobando que está listo. Abrir XV-210F (o XV-210C), XV-210 y XV-204F; arrancar P-207 con agitación.",
+    "Con C-215: cargas de unos 140 kg de cristal (hasta ≤ 300 L en la cesta, LI-215); parar P-207 entre cargas (ver «Filtración»).",
     "Aclarado con 300 kg (295–305) de tolueno a ≤ 10 °C de HT-214 por la bola de lavado. Vaciar D-204 a T-209 con P-209.",
+  ],
+  filtracion: [
+    "FN-210: con toda la suspensión dentro, XV-210V cerrada, abrir XV-210S y presurizar con N₂ (XV-210N, PCV-210 a 1,0 bar g; máximo 1,3). Filtrar hasta que el líquido llegue a la torta (LI-210F ≤ 10 L): no dejar que la torta se quede seca.",
+    "C-215: por cada carga, llenar a 800 rpm, escurrir, lavar (ver «Lavado de la torta»), escurrir a 1000 rpm 5 min, bajar a ≤ 100 rpm, abrir XV-215D y rasquetear (2 min) al FN-210. Filtrado claro en SG-215: si sale turbio, parar P-207 y avisar.",
+  ],
+  lavadoTorta: [
+    "Tolueno frío (≤ 10 °C) de HT-214 por gravedad (HV-214 y XV-214F al FN-210, o XV-214C a la cesta). FN-210: rellenar HT-214 a 300 kg (XV-210B, P-210); dos lavados de 150 kg (145–155): ventear a 0 bar g, cargar, presurizar y filtrar hasta la torta.",
+    "C-215: 30 kg (25–35) por carga con la cesta a 800 rpm. Antes de cada lavado la torta no debe quedarse seca: se agrieta y el lavado se va por las grietas.",
+  ],
+  soplado: ["FN-210: con el último lavado filtrado, soplar la torta con N₂ a 1,0 bar g y XV-210S abierta ≥ 30 min (cronómetro). Con C-215 la torta llega escurrida: no se sopla."],
+  secadoFN: [
+    "XV-210S y XV-210N cerradas; ventear a 0 bar g, cerrar XV-210V; abrir XV-210P y arrancar P-211 (≤ 100 mbar abs, PI-210). TIC-210 a 50 °C (máximo 55 °C en el producto, TI-210).",
+    "La primera hora con las palas arriba (torta pastosa, LOD > 15 %: agitar hace bolas); después M-210 en marcha y palas abajo (ZI-210 ≤ 20 %). Vigilar II-210.",
+  ],
+  lod: ["Romper el vacío con N₂ hasta 0 bar g (nunca con aire), muestra por el tomamuestras con las palas arriba; LOD ≤ 0,5 % (20 min de laboratorio). Si no cumple, volver a hacer vacío y seguir secando."],
+  enfriadoFN: ["TIC-210 a 15 °C con el FN-210 inerte y agitando; producto ≤ 30 °C en las dos sondas (TI-210 y TI-210B) antes de descargar."],
+  envasado: [
+    "Verificar WI-210E con la pesa patrón de 20 kg (19,9–20,1). FN-210 a 0 bar g, M-210 en marcha; bidón en la báscula (tara), abrir XV-210D y bajar las palas; cerrar XV-210D a 50 kg (WAH-210E avisa); cerrar y etiquetar cada bidón (50,0 ± 0,5 kg).",
+    "Muestra del producto para Calidad del primer bidón. Al terminar, palas arriba y M-210 parado; queda un talón de unos 4 kg sobre la tela.",
   ],
   limpieza: ["Rellenar HT-211 con 260 kg desde T-210 (P-210); cargar 255–265 kg al R-204; 60 min a 55–65 °C; descargar a T-209; etiqueta «Sucio»."],
   cierre: ["Parte de relevo en cada cambio de turno, incidencias y firma."],
@@ -101,6 +129,19 @@ const interfase = (s: State, id: "R-204" | "S-206") => {
   return fa.capaIntermedia > 1 ? "Con capa intermedia fina" : "Nítida";
 };
 export const DESTINO_TEXTO = { "C-215": "Centrífuga C-215", "FN-210": "Filtro FN-210" } as const;
+/** Camino del aislamiento que sigue el lote (el que se usó o, si aún no se ha descargado, el de la hoja). */
+const camino = (s: State) => s.registros.destinoUsado ?? s.destinoHoja;
+const viaFN = (s: State) => camino(s) === "FN-210";
+const viaC = (s: State) => camino(s) === "C-215";
+const kgLavados = (s: State) => s.registros.lavadosTorta.reduce((a, l) => a + l.kg, 0);
+/** Tolueno de HT-214 que fue al reactor (aclarado): todo lo que salió de HT-214 menos los lavados de la torta. */
+export const kgAclarado = (s: State) => Math.max(0, s.totales["WQ-214"] - kgLavados(s));
+const ultimaLod = (s: State) => {
+  const m = [...s.muestrasSecado].reverse().find((x) => x.que === "lod" && x.ready <= s.t);
+  return m && m.que === "lod" ? m : null;
+};
+/** Cristal envasado, en los equipos de aislamiento y derramado (kg). */
+export const productoAislado = (s: State) => solidoDe(s.envasado.m) + solidoDe(s.recipientes["FN-210"].m) + solidoDe(s.recipientes["C-215"].m);
 
 type C = Omit<Campo, "paso">;
 const num = (id: string, label: string, unit: string, spec: string | undefined, min: number | undefined, max: number | undefined, real: Campo["real"], tol: number, donde: string, cuando?: Campo["cuando"]): C =>
@@ -217,10 +258,52 @@ const POR_PASO: Record<PasoId, C[]> = {
     sel("destino", "Destino de la suspensión", ["Centrífuga C-215", "Filtro FN-210"], undefined, (s) => (s.registros.destinoUsado ? DESTINO_TEXTO[s.registros.destinoUsado] : null), "Hoja del lote y faceplate de P-207"),
     hora("iniDesc", "Inicio de la descarga", (s) => s.registros.iniDescarga, "Registro de P-207"),
     hora("finDesc", "Fin de la descarga", (s) => s.registros.finDescarga, "Registro de P-207"),
-    num("kgAclarado", "Tolueno de aclarado (WQ-214)", "kg", "295–305", 295, 305, (s) => s.totales["WQ-214"], 2, "Faceplate de HT-214"),
+    num("kgAclarado", "Tolueno de aclarado (WQ-214, sin los lavados de la torta)", "kg", "295–305", 295, 305, (s) => kgAclarado(s), 2, "Faceplate de HT-214"),
     num("l208", "Aguas madres en T-208", "L", undefined, undefined, undefined, (s) => L(s, "LI-208.L"), 20, "Área Fondo"),
     num("kgDesc", "Masa descargada", "kg", undefined, undefined, undefined, (s) => s.mDescargado, 10, "Faceplate de P-207"),
     num("volD204", "Destilado vaciado a T-209", "L", undefined, undefined, undefined, (s) => s.registros.volDestilado, 20, "LI-204R antes y después"),
+  ],
+  preparacionFN: [
+    num("ciclosFN", "Ciclos de vacío y N₂ en el FN-210", "", "≥ 2", 2, undefined, (s) => s.registros.ciclosFN.length, 0, "Faceplate del FN-210"),
+    num("o2FN", "Oxígeno en el FN-210 (AI-210)", "%", "≤ 2,0", undefined, 2, (s) => s.fn.o2, 0.2, "Área Centrífuga y secador"),
+    num("palasPrep", "Altura de las palas (ZI-210)", "%", "≥ 90", 90, undefined, (s) => s.fn.altura, 2, "Faceplate de M-210"),
+  ],
+  filtracion: [
+    { ...hora("iniFiltr", "Inicio de la filtración con N₂", (s) => s.registros.iniFiltracion, "Faceplate del FN-210"), aplica: viaFN },
+    { ...hora("finFiltr", "Fin de la filtración (líquido en la torta)", (s) => s.registros.finFiltracion, "LI-210F"), aplica: viaFN },
+    { ...num("pmaxFN", "Presión máxima del FN-210 (PI-210)", "bar g", "≤ 1,3", undefined, 1.3, (s) => s.registros.pmaxFN, 0.05, "Tendencia de PI-210"), aplica: viaFN },
+    { ...num("cargasC215", "Cargas de la centrífuga", "", undefined, undefined, undefined, (s) => s.registros.cargasC215.length, 0, "Registro de C-215"), aplica: viaC },
+    { ...num("liqCesta", "Líquido máximo en la cesta (LI-215)", "L", "≤ 300", undefined, 300, (s) => s.registros.maxLiquidoCesta, 10, "Tendencia de LI-215"), aplica: viaC },
+  ],
+  lavadoTorta: [
+    num("nLav", "Lavados de la torta", "", "≥ 2", 2, undefined, (s) => s.registros.lavadosTorta.length, 0, "Faceplate de HT-214"),
+    num("kgLav", "Tolueno de los lavados de la torta", "kg", undefined, undefined, undefined, (s) => kgLavados(s), 2, "Faceplate de HT-214"),
+    num("tLav", "Temperatura del tolueno de lavado (TI-214)", "°C", "≤ 10", undefined, 10, (s) => s.recipientes["HT-214"].T, 0.5, "Faceplate de HT-214"),
+  ],
+  soplado: [
+    { ...num("minSoplado", "Tiempo de soplado con N₂", "min", "≥ 30", 30, undefined, (s) => (cron(s, "soplado")?.acumulado ?? 0) / 60, 2, "Tiempos de la hoja"), aplica: viaFN },
+  ],
+  secadoFN: [
+    hora("iniSecFN", "Inicio del secado a vacío", (s) => s.registros.iniSecadoFN, "Faceplate del FN-210"),
+    num("spCamisaFN", "Consigna de la camisa (TIC-210)", "°C", "≤ 55", undefined, 55, (s) => s.fn.spCamisa, 0.5, "Faceplate de TCU-210"),
+    num("pSecado", "Vacío del secado (PI-210)", "mbar abs", "≤ 100", undefined, 100, (s) => s.fn.p * 1000, 5, "Faceplate del FN-210"),
+  ],
+  lod: [
+    hora("horaLod", "Hora de la muestra de LOD", (s) => ultimaLod(s)?.t ?? null, "Tomamuestras del FN-210"),
+    num("lod", "Pérdida por secado (LOD)", "%", "≤ 0,5", undefined, 0.5, (s) => ultimaLod(s)?.lod ?? null, 0.02, "Resultado del laboratorio"),
+    num("tmaxProd", "Temperatura máxima del producto en el secado", "°C", "≤ 55", undefined, 55, (s) => s.registros.tmaxProducto, 0.5, "Tendencia de TI-210"),
+  ],
+  enfriadoFN: [
+    num("tProdA", "Temperatura del producto TI-210", "°C", "≤ 30", undefined, 30, (s) => L(s, "TI-210"), 0.5, "Faceplate del FN-210"),
+    num("tProdB", "Temperatura del producto TI-210B", "°C", "≤ 30", undefined, 30, (s) => L(s, "TI-210B"), 0.5, "Faceplate del FN-210"),
+    num("pAntesDesc", "Presión del FN-210 antes de descargar (PI-210)", "bar g", "−0,05 a 0,05", -0.05, 0.05, (s) => s.fn.p - P2.pAtm, 0.02, "Faceplate del FN-210"),
+  ],
+  envasado: [
+    num("verifBasc", "Verificación de WI-210E con la pesa de 20 kg", "kg", "19,9–20,1", 19.9, 20.1, (s) => s.registros.verificacionBascula?.leido ?? null, 0.05, "Báscula WI-210E"),
+    num("nEnvases", "Envases llenados", "", undefined, undefined, undefined, (s) => s.envasado.cerrados.length, 0, "Etiquetas"),
+    num("kgEnvasado", "Producto envasado (suma de las etiquetas)", "kg", undefined, undefined, undefined, (s) => s.envasado.cerrados.reduce((a, e) => a + e.indicado, 0), 1, "Etiquetas"),
+    sel("muestraQC", "Muestra del producto para Calidad", ["Tomada", "No tomada"], "Tomada", (s) => (s.muestrasSecado.some((x) => x.que === "qc") ? "Tomada" : "No tomada"), "Registro de muestras"),
+    hora("finEnv", "Fin del envasado", (s) => s.registros.finEnvasado, "Registro de envasado"),
   ],
   limpieza: [
     num("kgLimp", "Tolueno de limpieza (WQ-211)", "kg", "255–265", 255, 265, (s) => s.totales["WQ-211"], 2, "Faceplate de HT-211"),
@@ -400,16 +483,19 @@ export function revisar(s: State, h: Hoja): { hallazgos: Hallazgo[]; veredicto: 
     if (r.destinoUsado && r.destinoUsado !== s.destinoHoja) add("mayor", `La suspensión fue a ${DESTINO_TEXTO[r.destinoUsado]} y la hoja del lote dice ${DESTINO_TEXTO[s.destinoHoja]}.`, "El producto acaba en un equipo que no estaba previsto para este lote.", r.destinoUsado === "C-215" ? LEC.centr : LEC.filtros);
     if (r.maxLiquidoCesta > 300) add("menor", `La cesta de C-215 llegó a ${fmt(r.maxLiquidoCesta, 0)} L de líquido (máximo 300).`, "Con mucho líquido la cesta se desequilibra y vibra.", LEC.centr);
     if (r.tAclarado !== null && r.tAclarado > 10) add("menor", `Aclarado con tolueno a ${fmt(r.tAclarado)} °C (máximo 10).`, undefined, LEC.crist);
-    const torta = s.receptores["C-215"].mTorta + s.receptores["FN-210"].mTorta;
+    const torta = productoAislado(s);
     if (r.finDescarga !== null && s.t - r.finDescarga > 600 && torta < 540) add("mayor", `Rendimiento estimado del ${fmt((torta / 600) * 100, 0)} % (mínimo 90).`, undefined, LEC.balance);
   }
   // Balance de materia (1.3): lo que entra frente a lo que hay más lo que salió como gas
   if (r.finDescarga !== null) {
-    const hay = (["R-204", "S-204", "S-206", "D-204", "T-207", "T-208", "T-209", "C-215", "FN-210"] as const).reduce((a, id) => a + kgTotal(s.recipientes[id].m), 0);
+    const hay = (["R-204", "S-204", "S-206", "D-204", "T-207", "T-208", "T-209", "C-215", "FN-210", "D-210"] as const).reduce((a, id) => a + kgTotal(s.recipientes[id].m), 0)
+      + kgTotal(s.envasado.m);
     const ent = entradas(s);
     const fuera = r.emisionVapor + r.co2Total * 0.044;
     if (ent > 0 && Math.abs(hay + fuera - ent) / ent > 0.02) add("mayor", `El balance de materia no cuadra: entran ${fmt(ent, 0)} kg y se encuentran ${fmt(hay + fuera, 0)} kg.`, undefined, LEC.balance);
   }
+  // Aislamiento, secado y envasado (apartado 14.5)
+  revisarAislamiento(s, h, add);
   // Seguridad y camisa
   if (r.tiempoDTexcedido > 0) add("mayor", `La diferencia camisa-masa superó los 50 °C durante ${fmt(r.tiempoDTexcedido / 60, 0)} min.`, "El vitrificado tiene un límite de diferencia de temperatura.", LEC.calor);
   if (r.maxP >= 1.5) add("crítica", `La presión llegó a ${fmt(r.maxP, 2)} bar g y disparó I-03.`, undefined, LEC.alarmas);
@@ -434,6 +520,7 @@ export function revisar(s: State, h: Hoja): { hallazgos: Hallazgo[]; veredicto: 
   // Hoja: datos sin anotar, inexactos, fuera de especificación sin explicar, no contemporáneos; firmas
   for (const c of CAMPOS) {
     if (h.firmas[c.paso] === undefined && !h.entries[c.id]) continue; // pasos aún sin hacer: se ven en las firmas
+    if (c.aplica && !c.aplica(s) && !h.entries[c.id]) continue; // dato del otro camino (FN-210 o C-215)
     const e = h.entries[c.id];
     if (!e || e.value.trim() === "") {
       if (c.id !== "incidencias" && c.id !== "relevo") add("menor", `Dato sin anotar: «${c.label}».`);
@@ -462,12 +549,61 @@ export function revisar(s: State, h: Hoja): { hallazgos: Hallazgo[]; veredicto: 
     : may > 0
       ? "Lote con desviaciones: Calidad debe evaluarlas antes de liberar."
       : out.length > 0 ? "Lote conforme con observaciones menores de documentación." : "Lote conforme: hoja completa y proceso dentro de lo que pide la hoja.";
-  const torta = s.receptores["C-215"].mTorta + s.receptores["FN-210"].mTorta;
+  const torta = productoAislado(s);
+  const lodFinal = ultimaLod(s);
   const resumen = [
     `Carga: ${fmt(c211?.kg ?? 0, 0)} kg · B: ${fmt(s.bAlimentado, 0)} kg · adición ${r.inicioAdicion !== null ? fmt(((r.finAdicion ?? s.t) - r.inicioAdicion) / 60, 0) : "–"} min · reflujo ${fmt(r.tiempoReflujo / 60, 0)} min`,
     `A T-207: ${fmt(kgTotal(s.recipientes["T-207"].m), 0)} kg · agua purgada de S-204: ${fmt(r.kgAguaPurgada, 1)} kg · destilado: ${fmt(r.volDestilado, 0)} L`,
     `KF: ${kf && kf.que === "kf" ? fmt(kf.agua, 3) + " %" : "sin muestra"} · torta: ${fmt(torta, 0)} kg (rendimiento ${fmt((torta / 600) * 100, 0)} %) · AX-22 en aguas madres: ${fmt(s.recipientes["T-208"].m.ax22, 1)} kg`,
+    `Envasado: ${s.envasado.cerrados.length} envases, ${fmt(s.envasado.cerrados.reduce((a, e) => a + e.indicado, 0), 1)} kg · LOD ${lodFinal ? fmt(lodFinal.lod, 2) + " %" : "sin muestra"} · condensado del secado: ${fmt(volumen(s, "D-210"), 0)} L`,
     `Temperatura máxima ${fmt(r.maxTm)} °C · presión máxima ${fmt(r.maxP, 2)} bar g · emisiones ${fmt(r.emisionVapor, 1)} kg · masa ahora ${fmt(tmReal(s))} °C`,
   ];
   return { hallazgos: out, veredicto, resumen };
+}
+
+/** Hallazgos del aislamiento, el secado y el envasado (apartado 14.5). */
+function revisarAislamiento(s: State, h: Hoja, add: (g: Gravedad, texto: string, porque?: string, leccion?: Leccion) => void) {
+  const r = s.registros;
+  if (r.finDescarga === null) return;
+  const fn = viaFN(s);
+  const lavFN = r.lavadosTorta.filter((l) => l.equipo === "FN-210");
+  const lavC = r.lavadosTorta.filter((l) => l.equipo === "C-215");
+  // Recepción y filtración
+  if (r.o2FN !== null && r.o2FN > 2) add("crítica", `Entró la suspensión con tolueno en el FN-210 con un ${fmt(r.o2FN, 1)} % de oxígeno.`, "Sin inertizar, el vapor de tolueno y el aire forman una atmósfera inflamable dentro del filtro.", LEC.inert);
+  if (r.aireEnFN) add("crítica", "Entró aire en el FN-210 con disolvente dentro (oxígeno por encima del 2 %).", "El vacío se rompe con nitrógeno, nunca con aire; con vapor de tolueno la mezcla puede arder.", LEC.inert);
+  if (r.pmaxFN > 1.3) add("mayor", `El FN-210 llegó a ${fmt(r.pmaxFN, 2)} bar g (máximo 1,3).`, undefined, LEC.filtros);
+  if (r.finosT208 > 1) add("mayor", `Pasaron ${fmt(r.finosT208, 1)} kg de producto a las aguas madres (T-208) con el filtrado turbio.`, "Si el filtrado sale turbio hay que parar la alimentación: la tela está rota o mal puesta.", LEC.centr);
+  for (const [i, c] of r.cargasC215.entries()) {
+    if (c.maxLiquido > 300) add("menor", `Carga ${i + 1} de C-215 con ${fmt(c.maxLiquido, 0)} L en la cesta (máximo 300).`, "Con mucho líquido la cesta se desequilibra y vibra.", LEC.centr);
+  }
+  // Lavados de la torta
+  if (s.registros.iniSecadoFN !== null || r.finEnvasado !== null) {
+    if (fn && lavFN.length === 0) add("mayor", "No se lavó la torta en el FN-210.", "Sin lavado, las aguas madres que empapan la torta (con impurezas) se quedan en el producto al secarlo.", LEC.filtros);
+    else if (fn && lavFN.length < 2) add("mayor", `Un solo lavado de la torta (la hoja pide dos de 150 kg).`, undefined, LEC.filtros);
+    if (!fn && lavC.length < r.cargasC215.length) add("mayor", `Se lavaron ${lavC.length} de las ${r.cargasC215.length} cargas de la centrífuga.`, "Cada carga lleva sus aguas madres: sin su lavado quedan en el producto.", LEC.centr);
+  }
+  if (s.fn.grietas || r.lavadosTorta.some((l) => l.grietas)) add("mayor", "La torta del FN-210 se agrietó antes de terminar los lavados: el lavado se fue por las grietas.", "Si la torta se queda sin líquido encima entre lavados, se seca, encoge y se raja.", LEC.filtros);
+  if (r.lavadosTorta.some((l) => l.T > 10)) add("menor", "Se lavó la torta con tolueno a más de 10 °C: se redisuelve producto.", undefined, LEC.crist);
+  if (fn && r.lavadosTorta.length > 0 && r.iniSecadoFN !== null && (r.iniSoplado === null || (cron(s, "soplado")?.cumplido ?? null) === null)) add("menor", "No se sopló la torta los 30 min antes de secar.", "Soplar con nitrógeno quita líquido a coste casi cero: lo que no se sopla hay que evaporarlo.", LEC.filtros);
+  // Secado
+  const lod = ultimaLod(s);
+  if (r.iniEnvasado !== null) {
+    if (r.iniSecadoFN === null) add("crítica", "El producto se descargó sin secar a vacío.", "Sin vacío, a 50 °C el tolueno no hierve: el producto sale húmedo.", LEC.filtros);
+    if (!lod) add("crítica", "Se descargó sin el resultado de la pérdida por secado (LOD).", "La LOD dice si el producto está seco: sin ella no se puede envasar.", LEC.hoja);
+    else if (lod.lod > 0.5) add("crítica", `Se descargó con una LOD del ${fmt(lod.lod, 2)} % (máximo 0,5).`, undefined, LEC.hoja);
+    if (r.tDescargaFN !== null && r.tDescargaFN > 30) add("mayor", `Se abrió la descarga con el producto a ${fmt(r.tDescargaFN, 1)} °C (máximo 30).`, "El producto caliente absorbe humedad del aire al enfriarse en el envase, apelmaza y quema al tocarlo.", LEC.filtros);
+  }
+  if (r.pminSecado !== null && r.iniSecadoFN !== null && r.pminSecado > 100) add("mayor", `El vacío del secado no bajó de ${fmt(r.pminSecado, 0)} mbar abs (máximo 100).`, undefined, LEC.filtros);
+  if (r.tmaxProducto > 55) add("crítica", `El producto llegó a ${fmt(r.tmaxProducto, 1)} °C en el FN-210 (máximo 55).`, "Por encima del límite de la hoja el producto puede degradarse o cambiar de forma cristalina.", LEC.filtros);
+  if (r.agitoPastosa) add("menor", "Se agitó la torta cuando aún estaba pastosa: se formaron bolas que secan mal por dentro.", "Con la torta muy húmeda se seca primero sin agitar o con agitación muy lenta.", LEC.filtros);
+  // Envasado
+  if (r.iniEnvasado !== null) {
+    if (r.verificacionBascula === null || r.verificacionBascula.t > r.iniEnvasado) add("mayor", "No se verificó la báscula de envasado antes de empezar.", "Una báscula sin verificar puede dar pesos falsos en todas las etiquetas.", LEC.hoja);
+    else if (Math.abs(r.verificacionBascula.leido - 20) > 0.1 && s.envasado.cerrados.some((e) => e.t > (r.verificacionBascula?.t ?? 0))) add("mayor", `La báscula marcó ${fmt(r.verificacionBascula.leido, 1)} kg con la pesa de 20 kg y se envasó igual.`, "Con la verificación fuera de tolerancia se avisa y se cambia de báscula; las etiquetas saldrían mal.", LEC.hoja);
+    const mal = s.envasado.cerrados.filter((e, i, a) => i < a.length - 1 && Math.abs(e.neto - P2.bidonKg) > 0.5 && e.envase === "bidon");
+    if (mal.length > 0) add("mayor", `${mal.length} envase(s) fuera de 50,0 ± 0,5 kg netos reales (${mal.map((e) => fmt(e.neto, 1)).join(", ")} kg).`, undefined, LEC.hoja);
+    if (!s.muestrasSecado.some((x) => x.que === "qc")) add("mayor", "No se tomó la muestra del producto para Calidad.", "Sin muestra, Calidad no puede analizar el lote para liberarlo.", LEC.hoja);
+    if (r.derramado > 0.5) add("mayor", `Cayeron ${fmt(r.derramado, 1)} kg de producto fuera del envase.`, "Producto en el suelo: pérdida, contaminación y exposición del operador.", LEC.balance);
+  }
+  void h;
 }

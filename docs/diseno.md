@@ -16,7 +16,7 @@ Barra lateral fija (`src/components/shell/Sidebar.tsx`, configuración en `src/c
 
 - **Hoy** (`/`): una sola tarjeta con la siguiente lección, cómo vas y tres prácticas.
 - **Aprender**: Ruta del operador, Temario completo (`/temario`), Mapa de planta, Glosario.
-- **Practicar**: Simulador de planta, Simulador ERP, Calculadoras, Tarjetas (+ repaso de fallos), Fichas de seguridad.
+- **Practicar**: Simulador de planta (un solo lote del R-204, de principio a fin, sin pestañas de modos), Auditoría de hojas, Simulador ERP, Calculadoras, Tarjetas (+ repaso de fallos), Fichas de seguridad.
 - **Certificarte**: Certificaciones (+ exámenes, simulacros, autoevaluación, examen ERP).
 - Pie de la barra: Buscar (Ctrl K, también busca secciones) y Mi progreso.
 

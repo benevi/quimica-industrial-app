@@ -5,27 +5,26 @@ import { useEffect } from "react";
 import { readiness, type PrepSummary } from "@/certs/readiness";
 import { useCertState } from "@/certs/useCertState";
 import { useProgress } from "@/lib/progress";
-import { migrate, type Sim } from "@/sim/engine";
-import { reviewBatch } from "@/sim/review";
 import { Icon } from "@/components/icons";
 import { Bar, Card, Status, btn } from "@/components/ui";
 
-/** Si hay un lote cerrado en el simulador de planta, guarda su nota para el indicador */
+/**
+ * La práctica en planta cuenta con las misiones del simulador de planta (lote del R-204 de principio a fin): si hay
+ * un lote terminado guardado en este navegador, marca las que cumple. El motor solo se descarga aquí, no con la página.
+ */
 function usePlantResult() {
-  const { loaded, savePlant } = useCertState();
+  const { loaded, completeMissions } = useCertState();
   useEffect(() => {
     if (!loaded) return;
-    try {
-      const raw = window.localStorage.getItem("quimica-app:simulador:v1");
-      if (!raw) return;
-      const s = JSON.parse(raw) as Sim;
-      if (s.version !== 1 || !s.closed) return;
-      const r = reviewBatch(migrate(s));
-      savePlant({ score: r.score, decision: r.decision, date: new Date().toISOString() });
-    } catch {
-      /* sin datos del simulador */
-    }
-  }, [loaded, savePlant]);
+    let vivo = true;
+    import("@/sim/misiones").then(({ misionesGuardadas }) => {
+      const ids = misionesGuardadas();
+      if (vivo && ids.length) completeMissions(ids);
+    });
+    return () => {
+      vivo = false;
+    };
+  }, [loaded, completeMissions]);
 }
 
 export function Readiness({ summary, compact = false }: { summary: PrepSummary; compact?: boolean }) {

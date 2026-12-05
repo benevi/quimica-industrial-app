@@ -63,13 +63,18 @@ export function readiness(p: PrepSummary, s: CertState, progress: Progress) {
   });
 
   if (p.practice === "plant") {
+    // Cuenta un lote del simulador de planta (R-204, de principio a fin) sin hallazgos críticos ni mayores: las misiones
+    // «pl-r204-conforme» o «pl-lote-liberable». `plant` es la nota del antiguo «Lote completo» FX-101 (ya no existe):
+    // si alguien lo aprobó entonces, le sigue contando.
     const pl = s.plant;
+    const antiguo = !!pl && pl.score >= 80 && pl.decision === "Liberable";
+    const ok = antiguo || !!s.missions["pl-r204-conforme"] || !!s.missions["pl-lote-liberable"];
     crit.push({
       key: "practica",
       label: "Práctica en planta",
-      detail: pl ? `Mejor lote cerrado en el simulador: ${pl.score}/100 (${pl.decision}). Hace falta 80 y liberable.` : "Cierra un lote en el simulador de planta con 80/100 o más y liberable",
-      progress: pl ? Math.min(1, pl.score / 80) : 0,
-      ok: !!pl && pl.score >= 80 && pl.decision === "Liberable",
+      detail: ok ? "Lote terminado en el simulador de planta sin hallazgos críticos ni mayores." : "Termina un lote en el simulador de planta sin hallazgos críticos ni mayores en la revisión de calidad",
+      progress: ok ? 1 : 0,
+      ok,
       href: "/simulador",
     });
   } else {
