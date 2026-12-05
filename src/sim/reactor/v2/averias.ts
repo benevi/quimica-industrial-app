@@ -1,11 +1,9 @@
 // Reactor R-204 v2: cuándo aparece cada avería y qué hace en la planta (docs/plan/reactor-v2.md, apartado 7).
-// FASES 1 y 2: aparición y efecto físico de las 13 de v1 y de las nuevas que tocan los tramos A y B (htValvula, htN2,
-// emulsion, conductimetro, aire). La respuesta del operador (`evaluarRespuestas`), las pistas y la revisión de averías
-// llegan en la fase 5; receptor, bombaCamisa y vacioBomba aparecen en la concentración (fase 3).
+// Aparición y efecto físico de las 21 averías. La respuesta del operador está en `evaluarRespuestas` (al final).
 
 import { RECIPIENTES } from "./planta";
 import { evento, faseInferior, litros, tmReal } from "./nucleo";
-import type { FaultState, State } from "./tipos";
+import type { Fault, FaultState, State } from "./tipos";
 
 function disparo(s: State, f: FaultState): boolean {
   const r = s.registros;
@@ -31,8 +29,11 @@ function disparo(s: State, f: FaultState): boolean {
     case "emulsion": return r.co2Total > 0 && !r.decantaciones.some((d) => d.desde === "R-204") && s.fases["R-204"].reposoDesde !== null;
     case "conductimetro": return s.caudales["R204-FONDO"] > 0 && faseInferior(s, "R-204").tipo === "acuosa";
     case "aire": return s.totales["WQ-212"] > 100;
-    case "nitrogeno": return r.pminConc !== null && s.inputs.lazos["PIC-204"].pModo === "presion";
-    default: return false; // receptor, bombaCamisa y vacioBomba: fase 3
+    case "nitrogeno": return r.pminConc !== null && r.volDestilado > 600; // al final de la concentración, antes de romper el vacío
+    case "receptor": return s.valvulas["XV-204D"].pos > 5;
+    case "bombaCamisa": return r.volDestilado > 300 && s.motores["P-206"].funciona;
+    case "vacioBomba": return r.volDestilado > 150 && s.motores["P-206"].funciona;
+    default: return false;
   }
 }
 
@@ -43,6 +44,7 @@ function alActivar(s: State, f: FaultState) {
     case "tcuAtascada": f.dato = s.r.tcu.u; break;
     case "corte": s.r.sinCorriente = true; break;
     case "aire": s.r.sinAire = true; break;
+    case "bombaCamisa": s.motores["P-204J"].disparado = true; break;
     case "htN2": {
       // El regulador deja de abrir: el gas de cabeza de HT-211 queda encerrado (bar·L)
       const rec = s.recipientes["HT-211"];
@@ -58,6 +60,7 @@ function resolver(s: State, f: FaultState, texto: string) {
   f.fin = s.t;
   if (f.id === "sensor") s.r.tmSensorCongelado = null;
   if (f.id === "agitador") s.motores["M-204"].disparado = false;
+  if (f.id === "bombaCamisa") s.motores["P-204J"].disparado = false;
   evento(s, texto);
 }
 
@@ -97,5 +100,39 @@ export function activarAverias(s: State) {
     // La emulsión se rompe sola a los 50 min de reposo
     const rd = s.fases["R-204"].reposoDesde;
     if (f.id === "emulsion" && rd !== null && s.t - rd >= 50 * 60) resolver(s, f, "La emulsión se rompe sola");
+  }
+}
+
+const URGENTES: Fault[] = ["agua", "agitador", "condensador", "caudalimetro", "sensor", "tcuAtascada", "valvulaB", "corte", "htValvula", "bombaCamisa"];
+
+/** Comprueba si el operador ya ha hecho lo que pide cada avería (la revisión lo lee en `respuesta`). */
+export function evaluarRespuestas(s: State) {
+  const i = s.inputs;
+  const r = s.registros;
+  for (const f of s.faults) {
+    if (f.respuesta !== null || f.desde === null || f.estado === "pendiente") continue;
+    // En las urgentes, lo que se haga pasada una hora no cuenta como respuesta
+    if (URGENTES.includes(f.id) && s.t - f.desde > 3600) continue;
+    const avisado = f.aviso !== null;
+    let ok: boolean;
+    switch (f.id) {
+      case "agua": ok = r.finAdicion === null && (i.frio === "glicol" || (!i.motores["P-205"] && !s.trips.includes("I-02") && r.maxTm < 80)); break;
+      case "agitador": ok = !i.motores["P-205"] && avisado; break;
+      case "sensor": ok = i.sondaControl === "B"; break;
+      case "condensador": ok = s.r.tcu.u <= 0 || !i.lazos["TIC-204"].on || i.lazos["TIC-204"].sp < 100 || i.lazos["TIC-204J"].modo === "MAN"; break;
+      case "barrera": ok = avisado && s.r.barrera >= 40; break;
+      case "valvulaB": ok = s.valvulas["HV-205"].pos <= 5; break;
+      case "caudalimetro": ok = avisado && (!i.motores["P-205"] || i.lazos["FIC-205"].sp <= 480); break;
+      case "corte": ok = f.estado === "resuelta" && s.r.rpm > 45; break;
+      case "htValvula": ok = avisado && s.valvulas["HV-211"].pos <= 5; break;
+      case "htN2": ok = avisado && i.valvulas["XV-211"] === 0; break;
+      case "emulsion": ok = avisado && !r.decantaciones.some((d) => d.desde === "R-204" && d.reposo < 30 * 60); break;
+      case "conductimetro": ok = avisado && !r.decantaciones.some((d) => d.kgAx22 > 5); break;
+      case "receptor": ok = avisado && i.valvulas["XV-204D"] === 0; break;
+      case "bombaCamisa": ok = s.motores["P-204JB"].funciona; break;
+      case "vacioBomba": ok = avisado && i.lazos["TIC-204"].sp <= 70; break;
+      default: ok = avisado; // vacio, disco, nitrogeno, camisaSucia, tcuAtascada, aire: lo primero es avisar
+    }
+    if (ok) f.respuesta = s.t;
   }
 }

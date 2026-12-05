@@ -5,6 +5,8 @@ import { migrate, type Sim } from "./engine";
 import { results as nutscheResults, migrateN, type NState } from "./nutsche";
 import { revisar, type Hoja } from "./reactor/hoja";
 import type { State as ReactorState } from "./reactor/model";
+import { misionesReactorV2 } from "./reactor/v2/misiones";
+import { esPartidaV2 } from "./reactor/v2/guardado";
 import { reviewBatch } from "./review";
 
 /** Lote completo FX-101 cerrado. */
@@ -71,6 +73,8 @@ export function misionesGuardadas(): string[] {
   if (lote?.version === 1) intenta(() => misionesLote(migrate(lote)));
   const reactor = leer<{ s: ReactorState; hoja: Hoja }>("quimica-app:reactor-r204");
   if (reactor?.s && reactor.hoja && Array.isArray(reactor.s.faults)) intenta(() => misionesReactor(reactor.s, reactor.hoja));
+  const reactorV2 = leer<unknown>("quimica-app:reactor-r204:v2");
+  if (esPartidaV2(reactorV2)) intenta(() => misionesReactorV2(reactorV2.s, reactorV2.hoja));
   const nutsche = leer<NState>("quimica-app:nutsche:v1");
   if (nutsche) intenta(() => misionesNutsche(migrateN(nutsche)));
   const auditoria = leer<Record<string, { score: number; max: number }>>("quimica-app:auditoria:v1");

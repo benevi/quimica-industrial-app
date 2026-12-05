@@ -14,6 +14,12 @@
 // - n.º 2 (5/12/2026, fases 1 y 2 del motor): solo se AÑADE. `State.interno` (contadores y marcas internas del motor;
 //   la pantalla no lo lee), `Registros.disparos` (historial de interlocks disparados, para la revisión) y
 //   `Registros.co2Max` (pico de CO₂ en mol/s del lavado 1). Nada se renombra ni se quita.
+// - n.º 3 (5/12/2026, fases 3 a 5 del motor): solo se AÑADE. En `Interno`: `purgaKg`, `fondoCristal`, `nucleaDesde`,
+//   `ventana`, `flash`. En `Registros`: `semillaDisuelta`, `volDestilado`, `kgAguaPurgada` y `finos30`.
+// - n.º 4 (5/12/2026, para la pantalla): solo se AÑADE. `State.observaciones` (lo que se vio en cada mirilla la última
+//   vez que se fue a mirarla, con la hora: la pantalla enseña eso y no la mirilla en directo); en `EventoPausa`,
+//   `prio` y `velocidadMin` (desde qué velocidad pausa, 4.3); se aclara la semántica de `Lazo.rampa`. Los textos de
+//   ayuda de v2 están en `ayudas.ts` (AYUDA_ALARMA_V2, AYUDA_INTERLOCK_V2).
 
 /* ───────────────────────────── Materia ───────────────────────────── */
 
@@ -216,7 +222,11 @@ export type Lazo = {
   /** Salida en %: TIC-204J −100…+100 (rango partido); PIC-204 −100 (venteo/vacío)…+100 (N₂); FIC-205 0…100. */
   out: number;
   on: boolean;
-  /** Rampa de consigna: el DCS mueve `sp` sola hasta `destino` a `porHora` unidades por hora. */
+  /**
+   * Rampa de consigna: el DCS mueve `sp` sola hasta `destino` a `porHora` unidades del lazo por hora (°C/h en TIC-204,
+   * mbar/h en PIC-204 en vacío). `porHora` es una velocidad SIN signo: el sentido (subir o bajar) lo da `destino`
+   * frente a la `sp` actual; si llega con signo, el motor usa su valor absoluto. Al llegar, `rampa` vuelve a null.
+   */
   rampa: { destino: number; porHora: number } | null;
   limiteDT?: number; // solo TIC-204: diferencia camisa-masa máxima (°C), 50 por defecto, 15 en la cristalización
   pModo?: "presion" | "vacio"; // solo PIC-204
@@ -300,6 +310,13 @@ export type Flujo = {
 
 export type EventoPausa = {
   t: number;
+  /** Cambio n.º 4. Prioridad de la alarma que lo causa (solo en las de tipo alarma, fase o nivel). */
+  prio?: AlarmPriority;
+  /**
+   * Cambio n.º 4. Velocidad mínima a la que este evento pausa (4.3): 1 = pausa a cualquier velocidad; 60 = solo a ×60
+   * o más (la masa llega a la consigna); 300 = solo a ×300 (eventos menores: alarmas bajas). Si falta, 1.
+   */
+  velocidadMin?: number;
   tipo: "alarma" | "interlock" | "preseleccion" | "laboratorio" | "cronometro" | "fase" | "consigna" | "ebullicion"
     | "turno" | "nivel";
   texto: string;
@@ -422,6 +439,14 @@ export type Registros = {
   disparos: { t: number; id: InterlockId }[];
   /** Cambio n.º 2. Pico de CO₂ (mol/s) que ha salido de la masa (lavado 1). */
   co2Max: number;
+  /** Cambio n.º 3. La semilla se disolvió (se sembró por encima de la saturación). */
+  semillaDisuelta: boolean;
+  /** Cambio n.º 3. Litros que han llegado a D-204 en este lote. */
+  volDestilado: number;
+  /** Cambio n.º 3. kg de agua purgados de S-204 en total. */
+  kgAguaPurgada: number;
+  /** Cambio n.º 3. Máximo de la sobresaturación relativa en la cristalización (0,15 = 15 %). */
+  finos30: number;
 };
 
 /**
@@ -445,6 +470,16 @@ export type Interno = {
   bolaUsada: boolean;
   /** Entra líquido en la bola S-206 en este segundo. */
   entraBola: boolean;
+  /** Cambio n.º 3. kg purgados de S-204 en la purga en curso (se anota al cerrar XV-204S). */
+  purgaKg: number;
+  /** Cambio n.º 3. kg de cristal compactado en el fondo del R-204 que la bomba no saca (lo arrastra el aclarado). */
+  fondoCristal: number;
+  /** Cambio n.º 3. Inicio de la nucleación espontánea en curso, o null. */
+  nucleaDesde: number | null;
+  /** Cambio n.º 3. Temperatura de masa al empezar la ventana de 10 min con que se mide la velocidad de la rampa. */
+  ventana: { t: number; T: number } | null;
+  /** Cambio n.º 3. Vapor que sale de golpe ahora (kg/h) por bajar la presión sin escalones. */
+  flash: number;
 };
 
 /* ───────────────────────────── Estado completo ───────────────────────────── */
@@ -530,6 +565,8 @@ export type State = {
   /** Registro de auditoría del DCS (audit trail): cada cambio, quién, antes y después. */
   auditoria: { t: number; quien: "operador" | "DCS"; que: string; antes: string; despues: string }[];
   inputs: Inputs;
+  /** Cambio n.º 4. Última observación de cada mirilla (acción de campo «mirar»), o null si no se ha mirado. */
+  observaciones: Record<Mirilla, { t: number; texto: string } | null>;
   /** Cambio n.º 2. Solo para el motor. */
   interno: Interno;
 };

@@ -22,9 +22,9 @@ import {
   masa, masaVacia, nivelPct, o2, pGauge, pausar, qCamisa, redondea, reparto, setAlarm, solucionAX21, tmControl, tmReal,
   tmSondaA, volumen,
 } from "./nucleo";
-import { activarAverias } from "./averias";
-import { avisosCarga, ciclos, controlPresion, controlTemperatura, cronometros, pausasProceso, registros, valvulasLazo } from "./control";
-import { bombas, camisa, dosificarB, feedIndicado, fondo, gas, masaYEbullicion, neutralizar, reaccion, reposo, trasvasesHT } from "./fisica";
+import { activarAverias, evaluarRespuestas } from "./averias";
+import { avisosCarga, ciclos, registrosCristal, controlPresion, controlTemperatura, cronometros, pausasProceso, registros, valvulasLazo } from "./control";
+import { bolaCabeza, bombas, camisa, cristalizar, descarga, receptores, dosificarB, feedIndicado, fondo, gas, masaYEbullicion, neutralizar, reaccion, reposo, trasvasesHT } from "./fisica";
 import { alarmas, bloqueoMotor, bloqueoValvula, forzadaCerrada, interlocks } from "./seguridad";
 import {
   type Comando, type Cronometro, type EventoPausa, type Fases, type Fault, type FaultState, type Flujo, type Fluido, type Inputs,
@@ -37,7 +37,7 @@ export {
   P2, RHO, CP, masaVacia, masa, kgTotal, litros, volumen, nivelPct, reparto, separarFases, conductividad, faseInferior,
   capasFondo, alturaReactor, areaMojada, coefU, qCamisa, pGauge, o2, tmReal, tmSondaA, tmControl, activa, averia,
   hayAveriaActiva, solucionAX21, bicarbonato, setAlarm, pausar, evento, pSatTol, pSatAgua, tEbullicion, pAbsR,
-  pVaporMasa, fmt, fmtHora,
+  pVaporMasa, fmt, fmtHora, solubilidad, tSaturacion, tEbMasa, aguaLibre, aguaRetenida, xTolueno,
 } from "./nucleo";
 export { bloqueoMotor, bloqueoValvula } from "./seguridad";
 export { feedReal, feedIndicado, caudalGravedadHT } from "./fisica";
@@ -107,7 +107,8 @@ function registrosIniciales(): Registros {
     pminConc: null, tmaxConc: null, arrastreEspuma: 0, cristalizoEnConc: false, aireConMasaCaliente: false,
     siembra: null, iniRampa: null, finRampa: null, maxRampa: 0, maxDTcrist: 0, mantenimientoDesde: null,
     iniDescarga: null, finDescarga: null, destinoUsado: null, maxLiquidoCesta: 0, productoEnFondo: 0,
-    tAclarado: null, relevos: [], disparos: [], co2Max: 0,
+    tAclarado: null, relevos: [], disparos: [], co2Max: 0, semillaDisuelta: false, volDestilado: 0, kgAguaPurgada: 0,
+    finos30: 0,
   };
 }
 
@@ -195,7 +196,7 @@ export function newState(o: NuevoLote = {}): State {
     },
     receptores: {
       "C-215": { listo: true, mTorta: 0, liquido: 0 },
-      "FN-210": { listo: false, mTorta: 0, liquido: 0 },
+      "FN-210": { listo: true, mTorta: 0, liquido: 0 }, // los dos listos: elegir el que no dice la hoja es un hallazgo
     },
     valvulas,
     valvulasLazo: { "PV-204N": 0, "PV-204V": 0, "PV-204P": 0, "TV-204H": 0, "TV-204W": 0, "TV-204G": 0 },
@@ -217,9 +218,11 @@ export function newState(o: NuevoLote = {}): State {
     eventos: [],
     auditoria: [],
     inputs: inputsIniciales(),
+    observaciones: { "SG-204": null, "SG-204F": null, "SG-204S": null, "SG-206": null },
     interno: {
       mezclado: { "R-204": false, "S-206": false }, cont: {}, enConsigna: false, spAnterior: 20, co2Ahora: 0,
-      agitAntes: false, bolaUsada: false, entraBola: false,
+      agitAntes: false, bolaUsada: false, entraBola: false, purgaKg: 0, fondoCristal: 0, nucleaDesde: null,
+      ventana: null, flash: 0,
     },
   };
 }
@@ -325,17 +328,22 @@ function paso(s: State) {
   bombas(s);
   reposo(s);
   neutralizar(s);
-  const qr = reaccion(s);
+  descarga(s);
+  receptores(s);
+  const qr = reaccion(s) + cristalizar(s);
   const qj = camisa(s);
   masaYEbullicion(s, qj, qr);
+  bolaCabeza(s);
   gas(s);
   s.caudales["CW-E204"] = activa(s, "condensador") ? 0 : 20 * (s.valvulas["XV-CC"].pos / 100);
   avisosCarga(s);
   registros(s);
   ciclos(s);
+  registrosCristal(s);
   cronometros(s);
   alarmas(s, feedIndicado(s));
   pausasProceso(s);
+  evaluarRespuestas(s);
   if ((P2.turnos as readonly number[]).includes(s.t)) {
     pausar(s, "turno", `Cambio de turno a las ${fmtHora(s.t)}: anota el parte de relevo en la hoja`);
   }
@@ -406,7 +414,9 @@ function aplicarCampo(s: State, c: Comando) {
     s.r.barrera = 65;
     evento(s, "Líquido de barrera rellenado");
   } else {
-    evento(s, `Lectura de ${MIRILLA_TEXTO[c.que]}`);
+    const texto = String(valor(s, c.que));
+    s.observaciones[c.que] = { t: s.t, texto };
+    evento(s, `Lectura de ${MIRILLA_TEXTO[c.que]}: ${texto}`);
   }
 }
 
@@ -485,7 +495,7 @@ export function mandar(s: State, c: Comando): string | null {
       if (ch.pModo !== undefined && ch.pModo !== lz.pModo && ch.sp === undefined) {
         return rechazo("PIC-204: al cambiar de modo presión a vacío (o al revés) pon también la consigna en su unidad");
       }
-      if (ch.rampa && (ch.rampa.porHora <= 0 || !Number.isFinite(ch.rampa.destino))) return rechazo(`${c.id}: rampa no válida`);
+      if (ch.rampa && (ch.rampa.porHora === 0 || !Number.isFinite(ch.rampa.porHora) || !Number.isFinite(ch.rampa.destino))) return rechazo(`${c.id}: rampa no válida`);
       const antes = JSON.stringify(lz);
       Object.assign(lz, ch);
       auditar(s, "operador", c.id, antes, JSON.stringify(lz));
@@ -655,9 +665,9 @@ function valor(s: State, tag: string): number | string {
     }
     case "FI-CC": return abiertaOPedida(s, "XV-CC") && !activa(s, "condensador") ? 20 * (s.valvulas["XV-CC"].pos / 100) : 0;
     case "FI-V": return s.registros.vaporVenteo;
-    case "LI-204I": return reparto(s.recipientes["S-204"].m).aguaLibre;
+    case "LI-204I": return reparto(s.recipientes["S-204"].m, false).aguaLibre;
     case "SG-204S": {
-      const r = reparto(s.recipientes["S-204"].m);
+      const r = reparto(s.recipientes["S-204"].m, false);
       const vol = volumen(s, "S-204");
       if (vol < 1) return "Vacía";
       return `Agua abajo: ${Math.round(r.acuosaL)} L; tolueno arriba${vol > 150 ? ", rebosando al reactor" : ""}`;

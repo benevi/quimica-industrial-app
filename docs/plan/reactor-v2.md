@@ -1,9 +1,9 @@
 # Reactor R-204 v2: especificación del rediseño
 
 Estado: **en construcción** (5/12/2026). Fase 0 hecha: interfaz, catálogo de planta, firmas del motor y estados de
-ejemplo en `src/sim/reactor/v2/` (carpeta aparte para no romper el simulador de hoy mientras se construye). **Fases 1 y 2
-del motor hechas** (5/12/2026): tramos A y B completos en el motor, con sus pruebas en `npm run check:sim-v2`
-(`scripts/check-sim-reactor-v2.mjs`); notas y decisiones en 10.5. Lo implementan dos agentes en paralelo: uno el motor
+ejemplo en `src/sim/reactor/v2/` (carpeta aparte para no romper el simulador de hoy mientras se construye). **Fases 1 a 5
+del motor hechas** (5/12/2026): lote completo (tramos A–E), hoja, revisión, averías, guía, tramos, misiones y guardado,
+con sus pruebas en `npm run check:sim-v2` (`scripts/check-sim-reactor-v2.mjs`); notas y decisiones en 10.5–10.7. Lo implementan dos agentes en paralelo: uno el motor
 (`src/sim/reactor/v2/`) y otro la pantalla (`src/components/sim/reactor/`), con la interfaz de tipos del apartado 10.
 Las decisiones de Victor del apartado 12 ya están aplicadas en los apartados 0–10 (bola de fondo S-206, carga de HT
 cortada a mano, descarga a centrífuga o filtro).
@@ -1171,9 +1171,9 @@ fmt, fmtHora                                          // de hoy
 | 0 (1 día) | **Hecha (5/12/2026)** en `src/sim/reactor/v2/`: `tipos.ts`, `planta.ts` completos; `model.ts` con firmas y un `step` que solo mueve válvulas (carrera, finales de carrera, discrepancia, posición de fallo), motores y acciones de campo; `fixtures.ts` con 4 estados | Lee el documento y `planta.ts`; esqueleto de áreas | Los dos aprueban `tipos.ts` |
 | 1 | **Motor hecho (5/12/2026).** Recipientes y composición; trasvases por gravedad y por bomba; avisos de carga (WAP/WAH) y preselección de FQ-205; reactor de hoy portado (gases, camisa monofluido, reacción, reflujo); interlocks I-01…I-06, I-12 (y I-07…I-11, I-10); tramo A completo | Sinóptico general y áreas HT y reactor/camisa; faceplates de XV, HV, HT, motor, lazos y TCU; barra de tiempo con «Hasta el próximo evento» y pausas | Tramo A jugable de principio a fin; check:sim 9–11 en verde |
 | 2 | **Motor hecho (5/12/2026).** Fases, CO₂, pH, conductividad, decantación en el reactor y en la bola S-206 (P-208), T-207; lavados; cronómetros | Área fondo con S-206, mirillas, «Tiempos de la hoja» | Tramo B jugable |
-| 3 | S-204, D-204, secado azeotrópico, vacío del PIC, espuma, concentración | Área cabeza, faceplates S-204/D-204, PIC en vacío | Tramo C |
-| 4 | Cristalización, descarga a C-215 o FN-210, T-208, limpieza, T-209, T-210 | Tendencias nuevas, vista de cristales | Tramos D y E |
-| 5 | Hoja (6), revisión (6.3), averías nuevas (7) y `evaluarRespuestas`, `tramos.ts`, misiones v2 y v1 congelada, guardado v2 | `HojaPanel`, `Review`, `GuiaPanel` con 21 pasos, pantalla de inicio (tramo, modo), registro de acciones, aviso de partida v1 | check:sim completo; lote completo por la interfaz |
+| 3 | **Motor hecho (5/12/2026).** S-204, D-204, secado azeotrópico, vacío del PIC, espuma, concentración | Área cabeza, faceplates S-204/D-204, PIC en vacío | Tramo C |
+| 4 | **Motor hecho (5/12/2026).** Cristalización, descarga a C-215 o FN-210, T-208, limpieza, T-209, T-210 | Tendencias nuevas, vista de cristales | Tramos D y E |
+| 5 | **Motor hecho (5/12/2026)** salvo la copia congelada de v1 (ver 10.7). Hoja (6), revisión (6.3), averías nuevas (7) y `evaluarRespuestas`, `tramos.ts`, misiones v2 y v1 congelada, guardado v2 | `HojaPanel`, `Review`, `GuiaPanel` con 21 pasos, pantalla de inicio (tramo, modo), registro de acciones, aviso de partida v1 | check:sim completo; lote completo por la interfaz |
 | 6 | `docs/simulador-reactor.md`, lecciones de 9.4, `practica.ts`, `backup.ts`, CLAUDE.md | Accesibilidad (axe-core claro y oscuro), móvil a 360 px, Playwright: lote completo sin averías y con dos averías | lint, tsc, check:sim, check:certs, check, build y build:operador en verde |
 | 7 | Descartada (decisión 12.2: camisa monofluido con TCU) | — | — |
 
@@ -1304,6 +1304,82 @@ objetivo era ≤ 150 µs); los tramos A y B (10,5 h de planta) se simulan en 1,6
 11. *Averías*: ya aparecen y actúan las de los tramos A y B (las 13 de v1, htValvula, htN2, emulsion, conductimetro y
     aire). receptor deja 600 L en D-204 desde el principio; receptor, bombaCamisa, vacioBomba y nitrogeno se disparan en
     la fase 3. La respuesta del operador, las pistas y su revisión son de la fase 5.
+
+### 10.6 Fases 3 y 4 del motor: qué hay y qué se decidió (5/12/2026)
+
+`fisica.ts` añade la bola de cabeza S-204 (agua al fondo, rebose del tolueno a 160 L, el agua al rebose con 60 L, purga
+MAN o AUTO a T-207), el destilado a D-204, el vapor con agua (0,20 × w/(w + 5)) y el calor latente de la mezcla, la
+ebullición de golpe al bajar el vacío y la espuma con arrastre de producto, la cristalización (solubilidad, siembra,
+crecimiento, disolución, nucleación espontánea, costra), la descarga con P-207 a C-215 o FN-210 (cristales que
+sedimentan y se compactan sin agitar, aclarado que los arrastra) y las aguas madres a T-208. `control.ts` lleva los
+registros de la cristalización y los cronómetros de maduración, mantenimiento y limpieza. `tipos.ts`: cambios n.º 3
+(campos internos y registros) y n.º 4 (para la pantalla: `observaciones` de las mirillas, `prio` y `velocidadMin` en
+las pausas, semántica de la rampa sin signo).
+
+Resultados del lote bien hecho (`npm run check:sim-v2`): unos 23 kg de agua al empezar el secado; TI-204V empieza en
+85,7 °C y pasa de 109 °C a los 87 min de ebullición; 23 kg purgados de S-204 sin rebose; concentración en 124 min con la
+masa entre 64,6 y 67,7 °C, sin espuma, 903 L a D-204 y 2196 L en el reactor; KF 0,00 %; siembra a 51,8 °C; rampa de
+184 min a ≤ 19 °C/h, camisa-masa ≤ 14,9 °C; descarga en 25 min, 0,05 kg en el fondo; torta de 564 kg (94 %); 36,5 kg de
+AX-22 en las aguas madres; balance de materia del lote dentro del 2 %; emisiones 6,6 kg; lote completo 25,3 h.
+
+Decisiones y diferencias (VE nuevos marcados en el código):
+
+1. *Agua en la orgánica*: la orgánica retiene sin decantar 0,01 kg de agua en gotas finas por kg de tolueno (VE) además
+   de la disuelta: unos 24 kg tras los lavados (los «unos 25 kg» de 3.7). Por eso a T-207 van unos 975 kg en la
+   decantación 1 (la hoja da 950–1040, no 980–1060). El condensado de S-204 y D-204 no tiene gotas.
+2. *Secado*: tarda unos 87 min de ebullición, no 45–50: mientras sale la última agua, la masa tiene que calentarse de
+   unos 88 a 112 °C (unos 100 MJ). LAH-204I (40 L) no salta en un lote bien hecho (solo hay unos 23 kg): se purga al
+   acabar el secado. El rebose solo llega con agua de más (decantaciones malas) y sin purgar.
+3. *Concentración*: D-204 recoge unos 900 L, no 1090: la bola S-204 se queda unos 140 L de tolueno y el reactor empieza
+   con unos 3100 L. La hoja da 800–1000 L. Lo que E-204 no condensa al bajar la presión lo condensa la trampa E-204V
+   (glicol, unos −5 °C) y escurre a D-204 (VE).
+4. *Espuma*: a partir de 5 °C por encima de la ebullición (VE; el documento decía 6, que quedaba justo en el límite al
+   bajar de 400 a 200 mbar de golpe).
+5. *Cristalizar en la concentración*: con los números de 3.10 la masa (unos 68 °C a 1600 L) queda por encima de la
+   saturación (unos 65 °C); se cuenta que la superficie que se evapora y la pared por encima del nivel van 5 °C más
+   frías (VE), y así concentrar a 1600 L cristaliza sobre la pared.
+6. *Sobresaturación*: al sembrar a 52 °C ya es del 22 % (saturación a unos 56 °C); la de la rampa, que es la que pide
+   ≤ 15 %, se mide desde que empieza la rampa (k de crecimiento 0,015, VE).
+7. *Limpieza*: 300 L no llegan al volumen mínimo de agitación (500 L): se calienta sin agitar y tarda unos 2 h (el
+   documento estimaba 75 min). El lote completo dura unas 25 h (el documento, 20–21 h).
+8. *C-215 y FN-210* están los dos listos al empezar: elegir el que no dice la hoja es posible y es un hallazgo.
+
+### 10.7 Fase 5 del motor: qué hay y qué se decidió (5/12/2026)
+
+Archivos nuevos en `src/sim/reactor/v2/`: `hoja.ts` (21 pasos con sus instrucciones, los datos de 6.1 con su
+especificación, dónde se leen, valor real y momento; `anotar`, `revisar` con los hallazgos de 6.3, incluidos pasarse de
+carga desde un HT y el destino de descarga equivocado), `guia.ts` (las 13 averías de v1 reutilizadas y las 8 nuevas),
+`averias.ts` (`evaluarRespuestas` para las 21), `ayudas.ts` (`AYUDA_ALARMA_V2` para cada alarma de `planta.ts` y
+`AYUDA_INTERLOCK_V2` para I-01…I-12), `pasos.ts` (`GUIA_PASOS` de los 21 pasos y `pasoActual`), `operador.ts` (operador
+automático que lleva el lote solo con `mandar` y `step`, anota y firma), `tramos.ts` (`puntoDePartida` de los tramos B–E
+generados con ese operador y guardados en memoria; `sortearTurno` del turno real), `misiones.ts` (`misionesReactorV2`:
+mismos ids, solo si el lote empezó en el tramo A) y `guardado.ts` (`quimica-app:reactor-r204:v2`). Fuera de v2, un
+cambio que solo añade en `src/sim/misiones.ts`: `misionesGuardadas` lee también la partida v2.
+
+Pruebas (`check:sim-v2`, unos 70 s): el lote completo del operador automático sale **conforme, sin ningún hallazgo**, y
+cumple `pl-r204-conforme`; un lote empezado en el tramo B no la cumple; los cuatro puntos de partida se generan; la guía,
+las ayudas y la guía de averías cubren todos los pasos, alarmas, interlocks y averías; 15 errores típicos los señala la
+revisión con su lección; cada una de las 20 averías (la del aire, en la 22) aparece en su fase y, llevada como dice la
+guía, queda respondida y sin hallazgos críticos; sin aviso, la revisión lo señala; el turno real da 2–4 averías en tramos
+distintos; la misión se lee de la partida v2 guardada y no falla con partidas corruptas.
+
+Decisiones:
+
+1. *Adición de 59,7 min*: la adición termina cuando FQ-205 corta (599 kg reales, 599,5 en el totalizador): dura 59,9 min.
+   La hoja dice «≥ 60 min (el totalizador corta 0,5 kg antes: 59,9 min cuenta como 60)» y la revisión, como v1, señala
+   menos de 59,5 min.
+2. *Hallazgo camisa-masa*: es el del vitrificado (más de 50 °C, como v1); el de 15 °C de la cristalización es el de la
+   costra. Además, con la cascada en servicio la TCU no da más calor (ni frío) con la camisa ya en el límite de diferencia
+   (protección del vitrificado), para que el lazo esclavo no se pase del límite al calentar volúmenes pequeños.
+3. *Rango de la hoja* coherente con el lote bien hecho: fase acuosa del lavado 1 950–1040 kg; destilado 800–1000 L.
+4. *Falta de nitrógeno*: aparece al final de la concentración (N2L antes de romper el vacío), para que se pueda responder
+   como dice la guía (mantener el vacío y avisar); romper el vacío abriendo el venteo deja aire con la masa caliente.
+5. *Copia congelada de v1* (9.2): no se ha hecho, porque la pantalla de hoy sigue usando el motor v1 en su sitio y las
+   partidas v1 terminadas siguen contando sin cambios. `guia.ts` y `ayudas.ts` de v2 importan los textos de
+   `src/sim/reactor/guia.ts` y `ayudas.ts`: si la v1 se mueve a `v1/`, hay que cambiar esas dos rutas.
+6. *Pendiente para la pantalla y la fase 6*: añadir las dos partidas a `KEY_LABELS` de `src/lib/backup.ts`, guardar
+   solo si cambia algo y reducir el historial al guardar; generar el tramo E tarda unos 4 s (conviene un aviso de
+   «preparando el tramo»).
 
 ## 11. Dudas para decidir con Victor (y riesgos)
 

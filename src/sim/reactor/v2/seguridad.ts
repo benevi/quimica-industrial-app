@@ -140,11 +140,14 @@ export function bloqueoValvula(s: State, id: ValvulaId, valor: number): string |
       if (abiertaOPedida(s, "XV-204F") && s.r.rpm > 0) return "XV-207 no abre: agitador en marcha con la válvula de fondo abierta (permisivo P-1)";
       return otras(["XV-207", "XV-210", "XV-209", "XV-206"], "P-2");
     case "XV-210":
+      if (abiertaOPedida(s, "XV-204F") && s.r.rpm < 5 && volumen(s, "R-204") > P2.volMin) return "XV-210 no abre: agitador parado con la válvula de fondo abierta y el nivel por encima del mínimo (permisivo P-1)";
+      return otras(["XV-207", "XV-210", "XV-209", "XV-206"], "P-2");
     case "XV-209":
     case "XV-206":
       return otras(["XV-207", "XV-210", "XV-209", "XV-206"], "P-2");
     case "XV-204F":
       if (abiertaOPedida(s, "XV-207") && s.r.rpm > 0) return "XV-204F a T-207 no abre: agitador en marcha (permisivo P-1)";
+      if (abiertaOPedida(s, "XV-210") && s.r.rpm < 5 && volumen(s, "R-204") > P2.volMin) return "XV-204F hacia P-207 no abre: agitador parado con el nivel por encima del mínimo (permisivo P-1)";
       return null;
     case "XV-204D":
       if (nivelPct(s, "D-204") >= 85) return "XV-204D no abre: D-204 por encima del 85 % (permisivo P-4)";
@@ -231,7 +234,7 @@ export function alarmas(s: State, feedIndicado: number) {
     on(`FAL-${n}`, contar(s, `FAL-${n}`, abiertas && s.caudales[`HT${n}-R204` as "HT211-R204"] < 0.1) >= 10);
   }
   // Cabeza, receptores y tanques
-  on("LAH-204I", (s.recipientes["S-204"].m.agua) >= 40);
+  on("LAH-204I", s.recipientes["S-204"].m.agua >= 40);
   const nD = nivelPct(s, "D-204");
   on("LAH-204R", nD >= 85 && nD < 95);
   on("LAHH-204R", nD >= 95);

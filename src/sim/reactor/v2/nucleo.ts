@@ -54,6 +54,8 @@ export const P2 = {
   antTol: { A: 6.95464, B: 1344.8, C: 219.482 }, // mmHg, °C (v1): 110,6 °C a 760 mmHg
   antAgua: { A: 8.07131, B: 1730.63, C: 233.426 }, // mmHg, °C (`destilacion-a-fondo`)
   solubAguaTol: 0.0005, // fracción en masa de agua que se disuelve en el tolueno (VE)
+  gotasOrg: 0.01, // kg de agua en gotas finas que no decantan por kg de tolueno (VE: con los 2311 kg de tolueno del lote,
+  // unos 23 kg; más los 1,2 kg disueltos, los «unos 25 kg» que el apartado 3.7 da para el secado azeotrópico)
   kReparto: 0.05, // reparto del HX orgánica/acuosa (VE, 3.3)
   // Reacción (v1): AX-21 + B → AX-22 + HX
   kRef: 0.1 / 60, // s⁻¹ a 70 °C
@@ -100,7 +102,46 @@ export const P2 = {
   capaEmulsion: 80, // L (VE)
   aalFraccion: 0.2, // AAL-204C/206C: conductividad por debajo del 20 % de la de partida (VE)
   turnos: [8 * 3600, 16 * 3600], // 14:00 y 22:00
+  // Fase 3: cabeza, secado y concentración (3.7)
+  tAz: 84.4, // °C del azeótropo tolueno-agua a 1013 mbar (`destilacion-a-fondo`)
+  hVapAgua: 2256e3, // J/kg (`destilacion-a-fondo`, Kuphaldt: 539,1 cal/g)
+  aguaEnVapor: 0.2, // fracción en masa de agua en el vapor del azeótropo (`destilacion-a-fondo`)
+  wRef: 5, // kg: escala de w/(w + 5) del secado (3.7)
+  volS204: 160, // L de líquido en S-204 a partir de los que rebosa al reactor (VE; bola de 200 L)
+  reboseAguaS204: 60, // L de agua en S-204 con los que el agua llega al rebose (3.7)
+  qPurgaS204: 20 / 60, // L/s de la purga de S-204 a T-207 (VE)
+  purgaAutoAbre: 40, // L (3.7)
+  purgaAutoCierra: 5, // L (3.7)
+  tCondensado: 30, // °C del condensado (VE)
+  flashTau: 30, // s en que sale el vapor de golpe si la masa queda por encima de su ebullición (3.7)
+  espumaDT: 5, // °C por encima de la ebullición a partir de los que puede haber espuma (VE; el documento decía 6, pero
+  // entonces bajar de 400 a 200 mbar de golpe quedaba justo en el límite: con 5, los escalones de 50 mbar, que dejan
+  // unos 4 °C, no hacen espuma y el salto de golpe, unos 6 °C, sí)
+  espumaKgH: 200, // kg/h de vapor de golpe que el cuello no deja pasar sin espuma (VE, 3.7)
+  arrastreEspuma: 0.02, // fracción de lo que sube que es masa con producto (VE, 3.7)
+  // Fase 4: cristalización, descarga y limpieza (3.9, 3.10)
+  solA: 20, solB: 19, // S(T) = 20 × e^(T/19) g de AX-22 por L de tolueno (VE, 3.10)
+  metaestable: 8, // °C por debajo de la saturación para la nucleación espontánea (VE)
+  paredConc: 5, // °C que la pared y la superficie que se evapora van por debajo de la masa al concentrar (VE)
+  kCrec: 0.015, // s⁻¹·kg^(−2/3) del crecimiento (VE: la sobresaturación de la rampa de la hoja no pasa del 15 %)
+  kDisol: 0.01, // s⁻¹ de la disolución de cristales por debajo de la saturación (VE)
+  nucleacionSeg: 120, // s en que cristaliza el 40 % de lo sobresaturado en la nucleación espontánea (3.10)
+  hCrist: 120e3, // J/kg (VE)
+  costraDT: 15, // °C camisa-masa en la cristalización (VE, `cristalizacion-a-fondo`)
+  costraKg: 10, // kg pegados a la pared por la costra (VE)
+  qP207: 100 / 60, // L/s (VE)
+  sedimentaSeg: 120, // s en que se van al fondo los cristales sin agitar (VE, 3.9)
+  compacta: 0.002, // s⁻¹ con que el cristal sedimentado se compacta en el fondo (VE)
+  aclaraSeg: 120, // s de la constante con que el aclarado por la bola de lavado arrastra lo del fondo (VE)
+  qC215: 200 / 60, mC215: 600, // L/s y kg de la centrífuga (3.9, VE)
+  qFN210: 120 / 60, mFN210: 200, // L/s y kg del filtro (3.9, VE)
 } as const;
+
+/** Solubilidad del AX-22 en tolueno, g/L (VE, 3.10). */
+export const solubilidad = (T: number) => P2.solA * Math.exp(T / P2.solB);
+
+/** Temperatura de saturación para una concentración en g/L de tolueno. */
+export const tSaturacion = (gL: number) => P2.solB * Math.log(Math.max(gL, 1e-6) / P2.solA);
 
 /**
  * Densidad de cada componente, kg/L. Tolueno 0,87 (`densidad-a-fondo`). AX-21 y HA van a 0,87 para que la solución de
@@ -188,15 +229,19 @@ export const bicarbonato = (kg: number) => masa({ bic: kg * 0.05, agua: kg * 0.9
 
 /* ───────────────────────────── Fases ───────────────────────────── */
 
-export const aguaLibre = (m: Masa) => m.agua - Math.min(m.agua, m.tol * P2.solubAguaTol);
+/** Agua que la orgánica retiene sin separarse: la disuelta (0,05 %) y las gotas finas que no decantan (VE). */
+export const aguaRetenida = (m: Masa, gotas = true) => Math.min(m.agua, m.tol * (P2.solubAguaTol + (gotas ? P2.gotasOrg : 0)));
+
+/** Agua libre (fase acuosa aparte). `gotas` = false en el condensado limpio de S-204 y D-204, que no las tiene. */
+export const aguaLibre = (m: Masa, gotas = true) => m.agua - aguaRetenida(m, gotas);
 
 /**
  * Reparto en dos fases (3.3): el agua por encima de su solubilidad en el tolueno, las sales y el bicarbonato van a la
  * acuosa; el HX se reparte con K = 0,05 (fracción que queda en la orgánica = 1 / (1 + V_acuosa / (K × V_orgánica)),
  * `extraccion-a-fondo`); lo demás, a la orgánica.
  */
-export function reparto(m: Masa) {
-  const aguaDisuelta = Math.min(m.agua, m.tol * P2.solubAguaTol);
+export function reparto(m: Masa, gotas = true) {
+  const aguaDisuelta = aguaRetenida(m, gotas);
   const libre = m.agua - aguaDisuelta;
   const orgSinHx = m.tol + m.ax21 + m.b + m.ax22 + m.imp + m.ha + aguaDisuelta;
   const vOrg = orgSinHx / 0.87;
@@ -213,8 +258,8 @@ export function reparto(m: Masa) {
 }
 
 /** Separa la masa en fase acuosa y fase orgánica (con los sólidos en la orgánica). `aq` es null si hay una sola fase. */
-export function separarFases(m: Masa): { aq: Masa | null; org: Masa } {
-  const r = reparto(m);
+export function separarFases(m: Masa, gotas = true): { aq: Masa | null; org: Masa } {
+  const r = reparto(m, gotas);
   if (r.aguaLibre <= 0.5) return { aq: null, org: { ...m } };
   const aq = masa({ agua: r.aguaLibre, bic: m.bic, sal: m.sal, hx: r.hxAq });
   const org: Masa = { ...m, agua: m.agua - r.aguaLibre, bic: 0, sal: 0, hx: r.hxOrg };
@@ -353,7 +398,7 @@ export function areaMojada(s: State) {
 export function coefU(s: State) {
   const fAg = s.r.rpm > 1 ? Math.min(1.2, Math.max(0.3, Math.pow(s.r.rpm / P2.rpmRef, 0.6))) : 0.2;
   const fCirc = s.r.circ < P2.circMin ? 0.1 : 1;
-  return P2.U0 * fAg * fCirc * (activa(s, "camisaSucia") ? 0.6 : 1);
+  return P2.U0 * fAg * fCirc * (activa(s, "camisaSucia") ? 0.6 : 1) * (s.r.cristal.costra > 0 ? 0.8 : 1);
 }
 
 /** Potencia de la camisa a la masa, W (negativa si enfría). */
@@ -406,11 +451,32 @@ export function xTolueno(m: Masa) {
   return nTol + nOtros > 0 ? nTol / (nTol + nOtros) : 0;
 }
 
-/** Presión de vapor sobre la masa, bar a: tolueno por Raoult más el agua libre (inmiscible: su presión entera). */
+/** Factor del agua en el secado azeotrópico, w / (w + 5 kg) (3.7). */
+export const fAgua = (m: Masa) => m.agua / (m.agua + P2.wRef);
+
+/**
+ * Presión de vapor sobre la masa, bar a: tolueno por Raoult y el agua, inmiscible, con su presión de vapor entera
+ * mientras hay mucha y escalada por w / (w + 5) cuando queda poca (interpolación didáctica de 3.7: así la masa hierve
+ * cerca del azeótropo con agua y a la temperatura del tolueno cuando ya no queda).
+ */
 export function pVaporMasa(s: State) {
   const R = s.recipientes["R-204"];
-  const pw = aguaLibre(R.m) > 0.5 ? pSatAgua(R.T) : 0;
+  const pw = R.m.agua > 0.01 ? pSatAgua(R.T) * fAgua(R.m) : 0;
   return Math.min(xTolueno(R.m) * pSatTol(R.T) + pw, 20);
+}
+
+/** Temperatura a la que hierve la masa a la presión `p` (bar a), por bisección sobre la presión de vapor. */
+export function tEbMasa(s: State, p: number) {
+  const R = s.recipientes["R-204"];
+  const x = xTolueno(R.m);
+  const f = R.m.agua > 0.01 ? fAgua(R.m) : 0;
+  let lo = -20, hi = 200;
+  for (let k = 0; k < 30; k++) {
+    const t = (lo + hi) / 2;
+    if (x * pSatTol(t) + f * pSatAgua(t) > p) hi = t;
+    else lo = t;
+  }
+  return (lo + hi) / 2;
 }
 
 /** Volumen de gas en la cabeza del R-204, m³. */
@@ -454,13 +520,13 @@ export function setAlarm(s: State, id: AlarmId, on: boolean) {
       const def = ALARMA_DEF.get(id);
       if (def) {
         s.alarms.unshift({ ...def, since: s.t, acked: false, active: true });
-        if (def.prio !== "baja" || id.startsWith("WAP-")) pausar(s, tipoPausaAlarma(id), `${def.tag}: ${def.text}`);
+        pausar(s, tipoPausaAlarma(id), `${def.tag}: ${def.text}`, def.prio, def.prio === "baja" && !id.startsWith("WAP-") ? 300 : 1);
       }
     } else if (!a.active) {
       a.active = true;
       a.acked = false;
       a.since = s.t;
-      if (a.prio !== "baja" || id.startsWith("WAP-")) pausar(s, tipoPausaAlarma(id), `${a.tag}: ${a.text}`);
+      pausar(s, tipoPausaAlarma(id), `${a.tag}: ${a.text}`, a.prio, a.prio === "baja" && !id.startsWith("WAP-") ? 300 : 1);
     }
   } else if (a && a.active) {
     a.active = false;
@@ -468,9 +534,11 @@ export function setAlarm(s: State, id: AlarmId, on: boolean) {
   }
 }
 
-export function pausar(s: State, tipo: EventoPausa["tipo"], texto: string) {
-  s.pausas.push({ t: s.t, tipo, texto });
-  if (s.pausas.length > 200) s.pausas.splice(0, s.pausas.length - 200);
+/** Pausa automática (4.3). `velocidadMin`: desde qué velocidad pausa (1 siempre, 60 la consigna, 300 lo menor). */
+export function pausar(s: State, tipo: EventoPausa["tipo"], texto: string, prio?: AlarmDef["prio"], velocidadMin?: number) {
+  const v = velocidadMin ?? (tipo === "consigna" ? 60 : 1);
+  s.pausas.push(prio ? { t: s.t, tipo, texto, prio, velocidadMin: v } : { t: s.t, tipo, texto, velocidadMin: v });
+  if (s.pausas.length > 2000) s.pausas.splice(0, s.pausas.length - 2000);
 }
 
 /** Registra una acción o un aviso para la revisión. */

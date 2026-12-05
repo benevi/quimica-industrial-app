@@ -5,7 +5,7 @@
 
 import { TOTALIZADORES } from "./planta";
 import {
-  P2, aguaLibre, evento, fmt, fmtHora, kgTotal, pGauge, pausar, setAlarm, tmControl, tmReal, volumen,
+  P2, aguaLibre, contar, evento, fmt, fmtHora, kgTotal, pGauge, pausar, setAlarm, tmControl, tmReal, volumen,
 } from "./nucleo";
 import { enAdicion } from "./seguridad";
 import type { Cronometro, LazoId, State, TotalizadorId } from "./tipos";
@@ -16,7 +16,7 @@ import type { Cronometro, LazoId, State, TotalizadorId } from "./tipos";
 function rampa(s: State, id: LazoId) {
   const lz = s.inputs.lazos[id];
   if (!lz.rampa) return;
-  const paso = lz.rampa.porHora / 3600;
+  const paso = Math.abs(lz.rampa.porHora) / 3600;
   const d = lz.rampa.destino - lz.sp;
   if (Math.abs(d) <= paso) {
     lz.sp = lz.rampa.destino;
@@ -79,6 +79,12 @@ export function controlTemperatura(s: State) {
     u = Math.max(-100, Math.min(100, sinI + tcu.iJacket));
   }
   if (frioMax) u = -100;
+  // Protección del vitrificado: con la camisa ya en el límite de diferencia, la TCU no da más calor ni más frío
+  else if (ticj.modo === "CAS" && tic.on) {
+    const hay = s.recipientes["R-204"].m.tol + s.recipientes["R-204"].m.agua > 5;
+    if (hay && u > 0 && s.r.tj - tm >= lim) u = 0;
+    if (hay && u < 0 && tm - s.r.tj >= lim) u = 0;
+  }
   // Sin calor con presión muy alta (I-03), sin circulación (I-12, P-5) o con el paro de emergencia (I-10)
   if (u > 0 && (s.trips.includes("I-03") || s.trips.includes("I-12") || s.trips.includes("I-10") || s.r.circ < P2.circMin)) u = 0;
   tcu.u = u;
@@ -207,6 +213,44 @@ export function cronometros(s: State) {
   const bolaSinVaciar = s.interno.bolaUsada && !r.decantaciones.some((d) => d.desde === "S-206");
   const enBola = bolaSinVaciar && aguaLibre(S) > 0.5;
   cron(s, "reposoBola", enBola && !s.interno.entraBola, enBola && s.interno.entraBola ? "entra líquido en la bola" : null);
+  // Cristalización: maduración desde la siembra (hasta empezar la rampa), mantenimiento a 0–5 °C; limpieza a 55–65 °C
+  const T = tmReal(s);
+  const hayCristal = R.ax22s > 1 && r.iniDescarga === null;
+  cron(s, "maduracion", r.siembra !== null && hayCristal && r.iniRampa === null, null);
+  cron(s, "mantenimiento", hayCristal && T >= 0 && T <= 5, hayCristal && T > 5.5 && r.mantenimientoDesde !== null ? "la masa sale de 0–5 °C" : null);
+  cron(s, "limpieza", r.finDescarga !== null && T >= 55 && T <= 65 && volumen(s, "R-204") > 100, null);
+}
+
+/** Registros de la cristalización (3.10): rampa, ΔT camisa-masa, costra en la pared y mantenimiento. */
+export function registrosCristal(s: State) {
+  const r = s.registros;
+  const R = s.recipientes["R-204"];
+  const c = s.r.cristal;
+  const tic = s.inputs.lazos["TIC-204"];
+  const enCrist = R.m.ax22s > 1 && r.iniDescarga === null && (r.siembra !== null || c.nucleacion !== "no");
+  if (!enCrist) {
+    s.interno.ventana = null;
+    return;
+  }
+  if (tic.rampa && r.iniRampa === null) r.iniRampa = s.t;
+  if (r.iniRampa !== null && r.finRampa === null && !tic.rampa) r.finRampa = s.t;
+  // Velocidad de enfriamiento: la programada en la rampa y la de la masa en ventanas de 10 min
+  let v = tic.rampa && tic.rampa.destino < tic.sp ? Math.abs(tic.rampa.porHora) : 0;
+  const w = s.interno.ventana;
+  if (!w) s.interno.ventana = { t: s.t, T: R.T };
+  else if (s.t - w.t >= 600) {
+    v = Math.max(v, ((w.T - R.T) / (s.t - w.t)) * 3600);
+    s.interno.ventana = { t: s.t, T: R.T };
+  }
+  r.maxRampa = Math.max(r.maxRampa, v);
+  if (v > 30) c.finos = Math.max(c.finos, Math.min(1, (v - 30) / 30)); // «enfriar deprisa da finos»
+  const dT = Math.abs(s.r.tj - R.T);
+  r.maxDTcrist = Math.max(r.maxDTcrist, dT);
+  if (contar(s, "costra", dT > P2.costraDT) >= 600 && c.costra < P2.costraKg) {
+    c.costra = P2.costraKg;
+    evento(s, "Costra de producto en la pared: la camisa ha ido más de 15 °C por debajo de la masa durante 10 min");
+  }
+  if (R.T <= 5 && R.T >= 0 && r.mantenimientoDesde === null) r.mantenimientoDesde = s.t;
 }
 
 /* ───────────────────────────── Registros, ciclos y pausas ───────────────────────────── */
@@ -221,14 +265,15 @@ export function registros(s: State) {
   const dT = Math.abs(s.r.tj - tm);
   if (hay) {
     r.maxDT = Math.max(r.maxDT, dT);
-    const lim = s.inputs.lazos["TIC-204"].limiteDT ?? 50;
-    if (dT > lim + 0.5) r.tiempoDTexcedido += 1;
+    // Límite del vitrificado (50 °C, como v1); el de 15 °C de la cristalización tiene su propio hallazgo (costra)
+    if (dT > 50.5) r.tiempoDTexcedido += 1;
   }
   if (enAdicion(s)) {
     r.minTmAdicion = r.minTmAdicion === null ? tm : Math.min(r.minTmAdicion, tm);
     r.maxTmAdicion = r.maxTmAdicion === null ? tm : Math.max(r.maxTmAdicion, tm);
   }
-  if (r.inicioAdicion !== null && r.finAdicion === null && s.bAlimentado >= 597) r.finAdicion = s.t;
+  // La adición acaba cuando FQ-205 llega a la preselección menos el anticipo (599,5 kg): unos 59,9 min a 600 kg/h
+  if (r.inicioAdicion !== null && r.finAdicion === null && s.bAlimentado >= 599) r.finAdicion = s.t;
   // Presión máxima mientras entra el bicarbonato o sale CO₂ (lavado 1)
   if (s.caudales["HT213-R204"] > 0 || s.interno.co2Ahora > 0.001) r.pmaxBic = Math.max(r.pmaxBic ?? 0, pGauge(s));
   // Paros del agitador (para la hoja: hora de paro antes de cada decantación)

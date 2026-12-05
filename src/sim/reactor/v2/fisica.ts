@@ -7,6 +7,7 @@
 import { RECIPIENTES } from "./planta";
 import {
   P2, activa, alturaCilindro, alturaReactor, anadir, aguaLibre, ap, areaMojada, averia, capCalor, coefU, contar, evento,
+  fAgua, separarFases, solubilidad, sumar, tEbMasa, tSaturacion, xTolueno,
   extraerFondo, kgTotal, litros, masaVacia, nivelPct, o2, pAbsR, pSatTol, pVaporMasa, pausar, quitarFraccion, tEbullicion,
   trasvasar, volGasR, volumen,
 } from "./nucleo";
@@ -53,6 +54,8 @@ function presionHT(s: State, ht: HtId) {
 function registrarCarga(s: State, wq: TotalizadorId, Ls: number) {
   const r = s.registros.cargas;
   const c = r[wq];
+  // La carga de la hoja queda guardada; si se reutiliza el totalizador (limpieza, tras ponerlo a cero), no se pisa
+  if (c && c.fin !== null && s.totales[wq] < c.kg - 1) return;
   if (Ls > 0) {
     const lmin = Ls * 60;
     if (!c) r[wq] = { ini: s.t, fin: null, kg: s.totales[wq], caudalMaxIni: volumen(s, "R-204") < 300 ? lmin : 0 };
@@ -390,6 +393,7 @@ export function masaYEbullicion(s: State, qj: number, qr: number) {
   const m = R.m;
   const mTot = kgTotal(m);
   s.registros.vaporVenteo = 0;
+  s.interno.flash = 0;
   const hirviendoAntes = s.r.hirviendo;
   s.r.hirviendo = false;
   if (mTot <= 5) {
@@ -402,8 +406,21 @@ export function masaYEbullicion(s: State, qj: number, qr: number) {
   const qAgit = (s.r.rpm / P2.rpmRef) ** 3 * 2500 * (V / 3);
   let qNet = qj + qr + qAgit - P2.UAperdidas * (R.T - P2.tAmb);
   const g = salidaGases(s);
-  const hierve = g.camino && m.tol > 1 && pVaporMasa(s) >= g.pHold - 0.002 && qNet > 0;
+  const hierve = g.camino && m.tol > 1 && pVaporMasa(s) >= g.pHold - 0.002 && (qNet > 0 || g.vacioActivo);
   if (hierve) {
+    // Si la masa ha quedado por encima de su ebullición (se bajó la presión), sale vapor de golpe en unos 30 s (3.7)
+    const tb = tEbMasa(s, g.pHold);
+    const sobre = R.T - tb; // °C por encima de la ebullición
+    let qFlash = 0;
+    if (R.T > tb + 0.05) {
+      qFlash = (C * (R.T - tb)) / P2.flashTau;
+      R.T -= (R.T - tb) / P2.flashTau;
+    }
+    if (qNet + qFlash <= 0) {
+      R.T += qNet / C;
+      finEbullicion(s, hirviendoAntes);
+      return;
+    }
     s.r.hirviendo = true;
     if (!g.vacioActivo) {
       // El vapor empuja los inertes fuera por el venteo (v1)
@@ -411,41 +428,48 @@ export function masaYEbullicion(s: State, qj: number, qr: number) {
       s.r.nO2 *= 0.99;
       s.r.nCO2 *= 0.99;
     }
-    const pa = R.pGas;
-    const tb = tEbullicion(pa);
-    let mv = Math.min(qNet / P2.hVap, m.tol); // kg/s de tolueno que se evapora
-    // Condensador E-204: agua de torre por XV-CC; sin salida para el condensado se inunda (3.7)
+    // Vapor: tolueno y, mientras quede agua, el azeótropo (3.7: 0,20 × w / (w + 5) en masa)
+    const y = m.agua > 0.01 ? P2.aguaEnVapor * fAgua(m) : 0;
+    const hv = (1 - y) * P2.hVap + y * P2.hVapAgua;
+    let mv = (qNet + Math.max(0, qFlash)) / hv; // kg/s
+    mv = Math.min(mv, m.tol + m.agua);
+    const flashKgH = (qFlash / hv) * 3600;
+    // Espuma: si la masa queda más de 6 °C por encima de su ebullición y el vapor de golpe no cabe por el cuello (3.7)
+    const espuma = sobre > P2.espumaDT && flashKgH > P2.espumaKgH;
+    s.interno.flash = espuma ? flashKgH : 0; // vapor de golpe que hace espuma
+    const tbP = tEbullicion(R.pGas);
     const rutas = (["XV-204RF", "XV-204SP", "XV-204D"] as XvId[]).filter((v) => s.valvulas[v].pos > 50);
     const inundado = contar(s, "condInundado", rutas.length === 0) >= P2.inundaCond;
     const agua = s.valvulas["XV-CC"].pos > 5 && !activa(s, "condensador") && !s.r.sinCorriente;
-    let qcMax = agua ? P2.UAcond * (s.valvulas["XV-CC"].pos / 100) * Math.max(0, tb - P2.tAguaCond) : 2000;
+    let qcMax = agua ? P2.UAcond * (s.valvulas["XV-CC"].pos / 100) * Math.max(0, tbP - P2.tAguaCond) : 2000;
     if (inundado) qcMax *= 0.2;
-    const mc = Math.min(mv, qcMax / P2.hVap);
+    const mc = Math.min(mv, qcMax / hv);
     let mu = mv - mc;
     s.caudales["R204-E204"] = mv * 3600;
-    // Destino del condensado: a partes iguales entre las rutas abiertas (VE)
+    // Arrastre con la espuma: el 2 % de lo que sube es masa con producto, que acaba donde vaya el condensado (3.7)
+    const arrastre = espuma ? Math.min(P2.arrastreEspuma * mv * (m.ax22 / Math.max(1, mTot)), m.ax22) : 0;
+    // Condensado a partes iguales entre las rutas abiertas (VE); el agua y el tolueno en su proporción
     const parte = rutas.length ? mc / rutas.length : 0;
     for (const v of rutas) {
-      if (v === "XV-204RF") s.caudales["E204-R204"] = parte * 3600;
-      else if (v === "XV-204D") {
-        const d = masaVacia();
-        d.tol = parte;
-        m.tol -= parte;
-        anadir(s, "D-204", d, 30);
+      if (v === "XV-204RF") {
+        s.caudales["E204-R204"] = parte * 3600;
+        continue;
+      }
+      const d = masaVacia();
+      d.agua = Math.min(m.agua, parte * y);
+      d.tol = Math.min(m.tol, parte - d.agua);
+      if (arrastre > 0) d.ax22 = arrastre / rutas.length;
+      m.agua -= d.agua;
+      m.tol -= d.tol;
+      m.ax22 -= d.ax22;
+      if (v === "XV-204D") {
+        anadir(s, "D-204", d, P2.tCondensado);
+        s.registros.volDestilado += litros(d);
+        s.registros.arrastreEspuma += d.ax22;
         s.caudales["E204-D204"] = parte * 3600;
       } else {
-        // Bola de cabeza S-204: el tolueno rebosa y vuelve al reactor (el agua llega en la fase 3)
-        const d = masaVacia();
-        d.tol = parte;
-        m.tol -= parte;
-        anadir(s, "S-204", d, 30);
+        anadir(s, "S-204", d, P2.tCondensado);
         s.caudales["E204-S204"] = parte * 3600;
-        const exceso = volumen(s, "S-204") - 150;
-        if (exceso > 0) {
-          const vuelta = quitarFraccion(s.recipientes["S-204"].m, exceso / volumen(s, "S-204"));
-          anadir(s, "R-204", vuelta, s.recipientes["S-204"].T);
-          s.caudales["S204-R204"] = kgTotal(vuelta) * 3600;
-        }
       }
     }
     // Reflujo: cronómetro y registros (desde que hierve con XV-204RF tras la adición)
@@ -454,31 +478,105 @@ export function masaYEbullicion(s: State, qj: number, qr: number) {
       s.registros.tiempoReflujo += 1;
     }
     // Lo que no condensa sale por el venteo o la bomba de vacío; si no puede salir, se queda como calor
-    const pg = pa - P2.pAtm;
+    const pg = R.pGas - P2.pAtm;
     const sale = g.ventAbierto || (g.pic.on && g.pic.pModo === "presion" && pg > g.pic.sp + 0.02) || g.vacioActivo;
-    const ventKg = sale ? P2.ventMax * P2.mmTol : 0;
-    const fuera = Math.min(mu, ventKg);
+    const fuera = Math.min(mu, m.tol, sale ? P2.ventMax * P2.mmTol : 0);
     m.tol = Math.max(0, m.tol - fuera);
-    s.registros.emisionVapor += fuera;
-    s.registros.vaporVenteo = fuera * 3600;
+    if (g.vacioActivo && !g.ventAbierto) {
+      // Con vacío, lo que no condensa E-204 lo condensa la trampa fría E-204V y escurre a D-204 (VE)
+      const d = masaVacia();
+      d.tol = fuera;
+      anadir(s, "D-204", d, P2.tCondensado);
+      s.registros.volDestilado += litros(d);
+    } else {
+      s.registros.emisionVapor += fuera;
+      s.registros.vaporVenteo = fuera * 3600;
+    }
     if (fuera > 0) s.caudales["E204-E204V"] = fuera / P2.mmTol;
     mu -= fuera;
-    mv = mu;
-    qNet = mv * P2.hVap;
+    qNet = mu * hv;
   }
   R.T += qNet / C;
   finEbullicion(s, hirviendoAntes);
 }
 
+/** Bola de cabeza S-204 (3.7): el agua al fondo, el tolueno rebosa al reactor; purga del agua a T-207 por XV-204S. */
+export function bolaCabeza(s: State) {
+  const S = s.recipientes["S-204"];
+  const r = s.registros;
+  const aguaS = () => aguaLibre(S.m, false);
+  // Purga automática: abre a 40 L y cierra a 5 L (con la purga en AUTO)
+  if (s.inputs.purgaS204 === "AUTO" && !s.r.sinAire) {
+    if (aguaS() >= P2.purgaAutoAbre) s.inputs.valvulas["XV-204S"] = 100;
+    else if (aguaS() <= P2.purgaAutoCierra) s.inputs.valvulas["XV-204S"] = 0;
+  }
+  const a = ap(s, "XV-204S");
+  if (a > 0.05 && volumen(s, "S-204") > 0.01) {
+    const L = Math.min(P2.qPurgaS204 * a, volumen(s, "S-204"));
+    const { aq, org } = separarFases(S.m, false);
+    const vAq = aq ? litros(aq) : 0;
+    const out = masaVacia();
+    const tAq = Math.min(L, vAq);
+    if (aq && tAq > 0) sumar(out, aq, tAq / vAq);
+    const tOrg = L - tAq;
+    if (tOrg > 0) sumar(out, org, Math.min(1, tOrg / Math.max(1e-6, litros(org))));
+    for (const c of Object.keys(out) as (keyof Masa)[]) S.m[c] = Math.max(0, S.m[c] - out[c]);
+    anadir(s, "T-207", out, S.T);
+    s.interno.purgaKg += kgTotal(out);
+    r.kgAguaPurgada += out.agua;
+    s.caudales["S204-T207"] = L * 60;
+  } else if (s.interno.purgaKg > 0.01) {
+    r.purgasS204.push({ t: s.t, kg: Math.round(s.interno.purgaKg * 10) / 10 });
+    evento(s, `Purga de S-204: ${s.interno.purgaKg.toFixed(1).replace(".", ",")} kg a T-207`);
+    s.interno.purgaKg = 0;
+  }
+  // Rebose: por encima de 160 L vuelve al reactor lo de arriba: tolueno; con 60 L de agua, también agua (3.7)
+  const exceso = volumen(s, "S-204") - P2.volS204;
+  if (exceso > 0) {
+    let vuelta: Masa;
+    if (aguaS() >= P2.reboseAguaS204) {
+      vuelta = quitarFraccion(S.m, exceso / volumen(s, "S-204"));
+      if (!r.reboseS204) evento(s, "El agua de S-204 llega al rebose y vuelve al reactor");
+      r.reboseS204 = true;
+    } else {
+      const { org } = separarFases(S.m, false);
+      const f = Math.min(1, exceso / Math.max(1e-6, litros(org)));
+      vuelta = masaVacia();
+      sumar(vuelta, org, f);
+      for (const c of Object.keys(vuelta) as (keyof Masa)[]) S.m[c] = Math.max(0, S.m[c] - vuelta[c]);
+    }
+    anadir(s, "R-204", vuelta, S.T);
+    s.caudales["S204-R204"] = kgTotal(vuelta) * 3600;
+  }
+  S.pGas = s.recipientes["R-204"].pGas;
+  s.recipientes["D-204"].pGas = s.recipientes["R-204"].pGas;
+  // Registros del secado y de la concentración
+  const sp = s.valvulas["XV-204SP"].pos > 50;
+  if (s.r.hirviendo && sp && r.iniSecado === null) r.iniSecado = s.t;
+  if (r.iniSecado !== null && r.horaTv109 === null && sp && s.r.hirviendo && s.r.tv >= 109) r.horaTv109 = s.t;
+  const pic = s.inputs.lazos["PIC-204"];
+  if (pic.on && pic.pModo === "vacio" && s.valvulas["XV-204D"].pos > 50) {
+    const p = s.recipientes["R-204"].pGas * 1000;
+    r.pminConc = r.pminConc === null ? p : Math.min(r.pminConc, p);
+    r.tmaxConc = r.tmaxConc === null ? s.recipientes["R-204"].T : Math.max(r.tmaxConc, s.recipientes["R-204"].T);
+  }
+}
+
 function finEbullicion(s: State, antes: boolean) {
-  if (s.r.hirviendo !== antes) {
+  void antes;
+  // Aviso con histéresis de 60 s: la ebullición puede ir a ratos cuando la camisa va justa
+  const avisado = (s.interno.cont.hervAviso ?? 0) === 1;
+  if (contar(s, "hervCambio", s.r.hirviendo !== avisado) >= 60) {
+    s.interno.cont.hervAviso = s.r.hirviendo ? 1 : 0;
+    s.interno.cont.hervCambio = 0;
     pausar(s, "ebullicion", s.r.hirviendo ? "La masa empieza a hervir" : "La masa deja de hervir");
     evento(s, s.r.hirviendo ? "La masa empieza a hervir" : "La masa deja de hervir");
   }
-  // TI-204V: con ebullición, la temperatura del vapor de tolueno a la presión de cabeza; sin ella, el cuello se queda
-  // más frío que la masa (VE)
-  const T = s.recipientes["R-204"].T;
-  const obj = s.r.hirviendo ? tEbullicion(s.recipientes["R-204"].pGas) : P2.tAmb + 0.3 * (T - P2.tAmb);
+  // TI-204V: con ebullición, la masa menos lo que sube la ebullición el producto disuelto (unos 3 °C, 3.7); sin ella,
+  // el cuello se queda más frío que la masa (VE)
+  const R = s.recipientes["R-204"];
+  const x = Math.max(0.05, xTolueno(R.m));
+  const obj = s.r.hirviendo ? R.T - (tEbullicion(R.pGas / x) - tEbullicion(R.pGas)) : P2.tAmb + 0.3 * (R.T - P2.tAmb);
   s.r.tv += (obj - s.r.tv) / (s.r.hirviendo ? 20 : 300);
 }
 
@@ -535,7 +633,9 @@ export function gas(s: State) {
     s.r.nO2 *= 1 - frac;
     s.r.nCO2 *= 1 - frac;
     if (hayLiquido) {
-      const kgVap = frac * (1 - fracInertes) * ((pa * 1e5 * vg) / (P2.R * T)) * P2.mmTol;
+      // El vapor pasa por E-204 y por la trampa fría E-204V de glicol: a la bomba llega el de unos −5 °C (VE)
+      const pvTrampa = Math.min(pa * (1 - fracInertes), pSatTol(P2.tGlicol + 5));
+      const kgVap = frac * ((pvTrampa * 1e5 * vg) / (P2.R * T)) * P2.mmTol;
       R.m.tol = Math.max(0, R.m.tol - kgVap);
       s.registros.emisionVapor += kgVap;
     }
@@ -549,11 +649,18 @@ export function gas(s: State) {
     s.r.nO2 += aire * 0.21;
   }
   const vacioActivo = s.motores["P-206"].funciona && pv["PV-204P"] > 0;
-  if (hayLiquido && pa2 < P2.pAtm - 0.05 && !vacioActivo && n2 <= 0) {
+  const enVacio = s.motores["P-206"].funciona || (pic.on && pic.pModo === "vacio");
+  if (hayLiquido && pa2 < P2.pAtm - 0.05 && !vacioActivo && !enVacio && n2 <= 0) {
     s.r.nN2 += 0.79;
     s.r.nO2 += 0.21;
-    if (R.T > 60) s.registros.aireConMasaCaliente = true;
   }
+  // Romper el vacío abriendo el venteo: entra aire del lavador (3.5: «nunca con aire»)
+  if (s.valvulas["XV-204V"].pos > 5 && pa2 < P2.pAtm - 0.005) {
+    const aire = Math.min(P2.ventMax * 3, ((P2.pAtm - pa2) * 1e5 * vg) / (P2.R * T)) * ap(s, "XV-204V");
+    s.r.nN2 += aire * 0.79;
+    s.r.nO2 += aire * 0.21;
+  }
+  if (hayLiquido && R.T > 50 && o2(s) > 5) s.registros.aireConMasaCaliente = true;
   // Disco de ruptura y válvula de seguridad (v1)
   R.pGas = pAbsR(s);
   const pg3 = R.pGas - P2.pAtm;
@@ -562,5 +669,161 @@ export function gas(s: State) {
   if (s.r.discoRoto) s.r.pDisco = pg3;
   s.r.psvAbierta = s.r.discoRoto && pg3 >= P2.psvTarado * 0.95;
   // Espuma por el CO₂ (3.3)
-  s.r.espuma = s.interno.co2Ahora > P2.espumaCO2;
+  s.r.espuma = s.interno.co2Ahora > P2.espumaCO2 || s.interno.flash > P2.espumaKgH;
+}
+
+/* ───────────────────────────── Cristalización (3.10) ───────────────────────────── */
+
+/**
+ * Cristalización del AX-22 en tolueno. Solubilidad S(T) = 20 × e^(T/19) g/L (VE). Con cristales (semilla), lo
+ * sobresaturado crece sobre ellos (dm/dt = k × m^(2/3) × exceso, VE); por debajo de la saturación se disuelven. Sin
+ * cristales: nucleación espontánea 8 °C por debajo de la saturación (cristales finos y calor de golpe) o, si se
+ * concentra de más, sobre la pared durante la concentración (costra). Devuelve el calor de cristalización, W.
+ */
+export function cristalizar(s: State): number {
+  const R = s.recipientes["R-204"];
+  const m = R.m;
+  const r = s.registros;
+  const c = s.r.cristal;
+  if (m.tol < 1 || m.ax22 + m.ax22s < 1) return 0;
+  const cap = (solubilidad(R.T) * (m.tol / 0.87)) / 1000; // kg de AX-22 que caben disueltos
+  const exceso = m.ax22 - cap;
+  const pic = s.inputs.lazos["PIC-204"];
+  const enConc = pic.on && pic.pModo === "vacio" && s.r.hirviendo;
+  let q = 0;
+  if (m.ax22s > 0.01) {
+    if (exceso > 0) {
+      const g = Math.min(exceso, P2.kCrec * Math.pow(m.ax22s, 2 / 3) * exceso);
+      m.ax22 -= g;
+      m.ax22s += g;
+      q += g * P2.hCrist;
+      if (r.iniRampa !== null && !enConc) r.finos30 = Math.max(r.finos30, exceso / Math.max(1, cap)); // en la rampa
+    } else {
+      const d = Math.min(m.ax22s, -exceso, P2.kDisol * Math.max(m.ax22s, 1));
+      m.ax22s -= d;
+      m.ax22 += d;
+      q -= d * P2.hCrist;
+      if (m.ax22s < 0.01 && r.siembra !== null && c.nucleacion === "siembra") {
+        r.semillaDisuelta = true;
+        c.nucleacion = "no";
+        evento(s, "La semilla se ha disuelto: la masa estaba por encima de la saturación");
+      }
+    }
+  } else if (
+    (exceso > 0 && R.T < tSaturacion((m.ax22 * 1000) / (m.tol / 0.87)) - P2.metaestable) ||
+    // Concentrando: la superficie que se evapora y la pared por encima del nivel van unos 5 °C más frías (VE)
+    (enConc && m.ax22 > (solubilidad(R.T - P2.paredConc) * (m.tol / 0.87)) / 1000)
+  ) {
+    if (s.interno.nucleaDesde === null) {
+      s.interno.nucleaDesde = s.t;
+      c.nucleacion = "espontanea";
+      c.finos = 1;
+      if (enConc) {
+        r.cristalizoEnConc = true;
+        c.costra = Math.max(c.costra, P2.costraKg);
+      }
+      evento(s, enConc ? "Cristaliza durante la concentración, sobre la pared" : "Nucleación espontánea: cristaliza de golpe");
+    }
+  }
+  // Nucleación espontánea en curso: en unos 2 min cristaliza el 40 % de lo sobresaturado (3.10)
+  if (s.interno.nucleaDesde !== null && s.t - s.interno.nucleaDesde < P2.nucleacionSeg && exceso > 0 && !enConc) {
+    const g = exceso * (-Math.log(0.6) / P2.nucleacionSeg); // 40 % de lo sobresaturado en 2 min
+    m.ax22 -= g;
+    m.ax22s += g;
+    q += g * P2.hCrist;
+  }
+  if (r.siembra !== null && c.nucleacion === "no" && m.ax22s > 0.01) c.nucleacion = "siembra";
+  if (r.finos30 > 0.3) c.finos = Math.max(c.finos, Math.min(1, (r.finos30 - 0.3) / 0.3 + 0.3));
+  return q;
+}
+
+/* ───────────────────────────── Descarga de la suspensión y aguas madres (3.9) ───────────────────────────── */
+
+/** Saca `L` litros de suspensión del reactor; sin agitar, los cristales que hay en el fondo salen primero (VE). */
+function sacarSuspension(s: State, L: number): Masa {
+  const m = s.recipientes["R-204"].m;
+  const V = litros(m);
+  if (V <= 1e-6) return masaVacia();
+  L = Math.min(L, V);
+  if (s.r.rpm > 5) return quitarFraccion(m, L / V);
+  const sf = 1 - Math.exp(-(s.interno.cont.sinAgitar ?? 0) / P2.sedimentaSeg);
+  const libre = Math.max(0, m.ax22s - s.interno.fondoCristal);
+  const vSol = libre / RHO_CRISTAL;
+  const tomaSol = Math.min(vSol, ((vSol * L) / V) * (1 + 2 * sf), L);
+  const out = masaVacia();
+  out.ax22s = tomaSol * RHO_CRISTAL;
+  m.ax22s -= out.ax22s;
+  const liq = masaVacia();
+  for (const c of Object.keys(m) as (keyof Masa)[]) if (c !== "ax22s") liq[c] = m[c];
+  const vLiq = litros(liq);
+  const f = vLiq > 0 ? Math.min(1, (L - tomaSol) / vLiq) : 0;
+  for (const c of Object.keys(liq) as (keyof Masa)[]) {
+    if (c === "ax22s") continue; // el cristal ya está en `out`
+    out[c] = liq[c] * f;
+    m[c] = Math.max(0, m[c] - out[c]);
+  }
+  return out;
+}
+
+const RHO_CRISTAL = 1.3;
+
+export function descarga(s: State) {
+  const r = s.registros;
+  const R = s.recipientes["R-204"];
+  // Sedimentación y compactación del cristal sin agitar; el agitador y el aclarado lo levantan (VE)
+  const sinAgitar = contar(s, "sinAgitar", s.r.rpm <= 5);
+  if (R.m.ax22s > 1) {
+    const sf = 1 - Math.exp(-sinAgitar / P2.sedimentaSeg);
+    if (s.r.rpm <= 5 && sf > 0.5) s.interno.fondoCristal += P2.compacta * Math.max(0, R.m.ax22s - s.interno.fondoCristal) * sf;
+    if (s.r.rpm > 5) s.interno.fondoCristal *= Math.exp(-1 / 30);
+  }
+  if (s.caudales["HT214-R204"] > 0) {
+    s.interno.fondoCristal *= Math.exp(-1 / P2.aclaraSeg);
+    if (r.tAclarado === null) r.tAclarado = s.recipientes["HT-214"].T;
+  }
+  s.interno.fondoCristal = Math.min(s.interno.fondoCristal, R.m.ax22s);
+  const destino = s.valvulas["XV-210C"].pos > 50 ? "C-215" : s.valvulas["XV-210F"].pos > 50 ? "FN-210" : null;
+  const aF = ap(s, "XV-204F") * ap(s, "HV-204F");
+  if (destino && aF > 0.05 && s.valvulas["XV-210"].pos > 50 && s.motores["P-207"].funciona && volumen(s, "R-204") > 0.01) {
+    const L = Math.min(P2.qP207 * Math.min(1, aF * 2), volumen(s, "R-204"));
+    const m = sacarSuspension(s, L);
+    anadir(s, destino, m, R.T);
+    const kg = kgTotal(m);
+    s.mDescargado += kg;
+    if (r.iniDescarga === null) r.iniDescarga = s.t;
+    r.finDescarga = s.t;
+    if (r.destinoUsado === null) r.destinoUsado = destino;
+    s.caudales["R204-FONDO"] = L * 60;
+    s.caudales["FONDO-P207"] = L * 60;
+    s.caudales[destino === "C-215" ? "P207-C215" : "P207-FN210"] = L * 60;
+  }
+  // Producto que queda en el reactor al acabar la descarga (hasta 10 min después del último caudal a C-215 o FN-210)
+  if (r.finDescarga !== null && s.t - r.finDescarga <= 600) r.productoEnFondo = R.m.ax22s;
+}
+
+/** C-215 y FN-210 (fuera de alcance): retienen el sólido y dejan pasar las aguas madres a T-208 (3.9, VE). */
+export function receptores(s: State) {
+  for (const id of ["C-215", "FN-210"] as const) {
+    const m = s.recipientes[id].m;
+    const solido = m.ax22s + m.semilla;
+    const liq = masaVacia();
+    for (const c of Object.keys(m) as (keyof Masa)[]) if (c !== "ax22s" && c !== "semilla") liq[c] = m[c];
+    const vLiq = litros(liq);
+    const mT = solido * (1 + s.r.cristal.finos);
+    const q = id === "C-215" ? P2.qC215 / (1 + mT / P2.mC215) : P2.qFN210 / (1 + mT / P2.mFN210);
+    if (vLiq > 0.01) {
+      const f = Math.min(1, q / vLiq);
+      const out = masaVacia();
+      for (const c of Object.keys(liq) as (keyof Masa)[]) {
+        out[c] = liq[c] * f;
+        m[c] = Math.max(0, m[c] - out[c]);
+      }
+      anadir(s, "T-208", out, s.recipientes[id].T);
+      s.caudales[id === "C-215" ? "C215-T208" : "FN210-T208"] = Math.min(q, vLiq) * 60;
+    }
+    const rc = s.receptores[id];
+    rc.mTorta = solido;
+    rc.liquido = litros(liq) * (vLiq > 0.01 ? 1 - Math.min(1, q / vLiq) : 0);
+    if (id === "C-215") s.registros.maxLiquidoCesta = Math.max(s.registros.maxLiquidoCesta, rc.liquido);
+  }
 }
