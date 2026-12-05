@@ -1,7 +1,10 @@
 # Reactor R-204 v2: especificación del rediseño
 
-Estado: **diseño para implementar** (5/12/2026). No hay código todavía. Lo implementan dos agentes en paralelo: uno el
-motor (`src/sim/reactor/`) y otro la pantalla (`src/components/sim/reactor/`), con la interfaz de tipos del apartado 10.
+Estado: **en construcción** (5/12/2026). Fase 0 hecha: interfaz, catálogo de planta, firmas del motor y estados de
+ejemplo en `src/sim/reactor/v2/` (carpeta aparte para no romper el simulador de hoy mientras se construye). Lo
+implementan dos agentes en paralelo: uno el motor (`src/sim/reactor/v2/`) y otro la pantalla
+(`src/components/sim/reactor/`), con la interfaz de tipos del apartado 10. Las decisiones de Victor del apartado 12 ya
+están aplicadas en los apartados 0–10 (bola de fondo S-206, carga de HT cortada a mano, descarga a centrífuga o filtro).
 
 Origen del encargo (Victor, operador en una planta de API): «Añadir los disolventes se tendría que hacer que cuando abres
 la válvula vaya llenando el reactor automáticamente, no dándole a un botón. También hay que tener en cuenta que el
@@ -23,9 +26,9 @@ En planta manda siempre el procedimiento vigente (SOP).
 
 | Hoy (v1) | v2 |
 |---|---|
-| La carga es un interruptor «P-210 y válvula de carga» con caudal fijo | La solución baja **por gravedad** desde el tanque de cabeza HT-211 al abrir HV-211 (campo) y XV-211 (DCS). El caudal depende de la apertura y de la altura de líquido; el nivel del reactor sube y el peso del HT baja solos. XV-211 cierra sola al llegar a la preselección |
+| La carga es un interruptor «P-210 y válvula de carga» con caudal fijo | La solución baja **por gravedad** desde el tanque de cabeza HT-211 al abrir HV-211 (campo) y XV-211 (DCS). El caudal depende de la apertura y de la altura de líquido; el nivel del reactor sube y el peso del HT baja solos. **El operador cierra** XV-211 mirando la báscula WI-211; el DCS solo avisa («faltan 50 kg», «alcanzado»), sin actuar sobre la válvula |
 | Camisa: una temperatura y una «salida de TCU» abstracta | Circuito de camisa visible: unidad monofluido con bomba P-204J (y reserva), intercambiadores de vapor, agua de torre y glicol con válvulas en rango partido, temperaturas de entrada y salida de camisa, caudal de circulación, tanque de expansión |
-| Etapa: inertizar, cargar, calentar, adicionar, reflujo, enfriar, descargar a R-205 | Etapa completa: lo anterior más **dos lavados acuosos** (bicarbonato y agua) desde HT con reposo y **decantación de la fase inferior** a T-207, **secado azeotrópico** con la **bola de decantación S-204**, **concentración a vacío** al receptor D-204, **cristalización** con siembra y rampa, **descarga de la suspensión** al filtro FN-210 con las **aguas madres** llegando a T-208, y **limpieza** |
+| Etapa: inertizar, cargar, calentar, adicionar, reflujo, enfriar, descargar a R-205 | Etapa completa: lo anterior más **dos lavados acuosos** (bicarbonato y agua) desde HT con reposo y **decantación de la fase inferior** a T-207 (lavado 1 en el reactor; lavado 2 en la **bola de decantación de fondo S-206**), **secado azeotrópico** con la **bola de decantación de cabeza S-204**, **concentración a vacío** al receptor D-204, **cristalización** con siembra y rampa, **descarga de la suspensión** a la centrífuga C-215 o al filtro FN-210 (lo elige el operador según la hoja) con las **aguas madres** llegando a T-208, y **limpieza** |
 | Botones que hacen operaciones («Tomar muestra», interruptores de carga) | Solo mandos de DCS y de campo: abrir y cerrar válvulas (XV con finales de carrera, HV con apertura en %), arrancar y parar motores, consignas, modos, rampas, preselecciones. Las acciones de campo (sembrar, muestrear, rellenar barrera) son acciones del operador con su tiempo |
 | Unas 11 h de planta | Unas 20 h de planta (un lote a tres turnos), que se practican en 35–60 min reales con aceleración, pausas automáticas en eventos y **tramos** que empiezan en un punto guardado |
 
@@ -73,33 +76,34 @@ Composición de la carga (2610 kg de solución, 0,87 kg/L, 3000 L, como hoy y co
 | B. Lavados | 9 Enfriamiento | A 50–60 °C con glicol, ΔT ≤ 50 °C | `calor-y-frio-a-fondo` |
 | | 10 Lavado 1 | 800 kg de bicarbonato sódico al 5 % desde HT-213 en ≥ 20 min, con el control de presión venteando (CO₂); agitar 15 min a 80 rpm | `extraccion-a-fondo` («El bicarbonato hace gas») |
 | | 11 Decantación 1 | Reposo ≥ 30 min; pH de la fase acuosa ≥ 7,5; descargar la fase inferior (acuosa) a T-207 viendo la mirilla de línea y la conductividad; la capa intermedia va con la acuosa | `extraccion-a-fondo` (operación paso a paso, ver la interfase, capa intermedia) |
-| | 12 Lavado 2 | 600 kg de agua purificada desde HT-212 (que antes se llena desde la red con preselección); agitar 15 min | `extraccion-a-fondo` (lavar: «dos lavados pequeños limpian más que uno grande») |
-| | 13 Decantación 2 | Reposo ≥ 30 min; fase inferior a T-207 | igual |
+| | 12 Lavado 2 | 600 kg de agua purificada desde HT-212 (que antes se llena desde la red; el operador corta al peso); agitar 15 min | `extraccion-a-fondo` (lavar: «dos lavados pequeños limpian más que uno grande») |
+| | 13 Decantación 2 (en la bola de fondo) | Reposo ≥ 10 min en el reactor; pasar la fase inferior con la banda a la bola S-206 (unos 700 L); reposo ≥ 20 min en S-206; fase inferior a T-207 viendo la bola; la orgánica que pasó vuelve al R-204 con P-208 | igual; decisión 12.1 (practicar las dos formas de decantar) |
 | C. Destilación | 14 Secado azeotrópico | A presión atmosférica, condensado por la bola S-204, purgando el agua, hasta TI-204V ≥ 109 °C | `destilacion-a-fondo` (su ejemplo de planta es este mismo paso en el R-204) |
 | | 15 Concentración | Enfriar a 70 °C; vacío a 400 mbar abs y escalones de 50 mbar cada 10 min hasta 200 mbar abs; destilar a D-204 con la masa ≤ 75 °C hasta 2200 L | `destilacion-a-fondo` (escalones, espuma, presión de vapor del tolueno a 70 °C) |
 | | 16 IPC 2 | Agua por Karl Fischer ≤ 0,05 % | `destilacion-a-fondo`, `karl-fischer-a-fondo` |
 | D. Cristalización y descarga | 17 Siembra | Romper vacío con N₂; enfriar a 52 °C; sembrar 3 kg de AX-22 a 51–53 °C; madurar 30 min | `cristalizacion-a-fondo` (siembra dentro de la zona metaestable, maduración) |
 | | 18 Cristalización | Rampa programada a 3 °C en ≥ 180 min, ΔT camisa-masa ≤ 15 °C; mantener ≥ 60 min a 0–5 °C | `cristalizacion-a-fondo` (rampa mínima, incrustaciones) |
-| | 19 Descarga | Suspensión a FN-210 con P-207 y agitación; aclarado con 300 kg de tolueno frío de HT-214; aguas madres a T-208 | `filtros-a-fondo`, `reactor-a-fondo` (agitar mientras el nivel lo permita) |
+| | 19 Descarga | Suspensión con P-207 y agitación al destino que diga la hoja (por defecto la centrífuga C-215; o el filtro FN-210); aclarado con 300 kg de tolueno frío de HT-214; aguas madres a T-208 | `filtros-a-fondo`, `centrifuga-a-fondo`, `reactor-a-fondo` (agitar mientras el nivel lo permita); decisión 12.4 |
 | E. Limpieza | 20 Limpieza | Rellenar HT-211 con 260 kg de tolueno desde T-210 (bomba P-210); entrar por la bola de lavado; 60 min a 60 °C con agitación; descargar a T-209; etiqueta | `limpieza-a-fondo` (lavado con disolvente, 300 L a 60 °C, 60 min) |
 | | 21 Cierre | Incidencias y firma | `hoja-de-produccion-a-fondo` |
 
 **Por qué este alcance.** Es una etapa real de química fina completa (reacción, tratamiento, aislamiento) en un solo
-reactor, como en las plantas de API. Hace salir de forma natural los HT (cinco), la bola de decantación (S-204), los
-receptores (D-204, T-207), las aguas madres (T-208) y la camisa trabajando en todo su rango (calentar a 115 °C, enfriar
-con glicol a 3 °C). **Fuera de alcance**: filtrar, lavar y secar la torta en FN-210 (eso es el simulador del Nutsche),
-preparar la solución de bicarbonato, tratar T-207/T-208/T-209 y el ERP. FN-210 se modela solo como sumidero que
-deja pasar el filtrado a T-208 con un caudal que baja según crece la torta (3.9).
+reactor, como en las plantas de API. Hace salir de forma natural los HT (cinco), las dos bolas de decantación (S-204 en
+la cabeza, S-206 en el fondo), los receptores (D-204, T-207), las aguas madres (T-208) y la camisa trabajando en todo su
+rango (calentar a 115 °C, enfriar con glicol a 3 °C). **Fuera de alcance**: centrifugar la suspensión en C-215 y
+filtrar, lavar y secar la torta en FN-210 (eso son los simuladores de la centrífuga y del Nutsche), preparar la solución
+de bicarbonato, tratar T-207/T-208/T-209 y el ERP. C-215 y FN-210 se modelan solo como sumideros que dejan pasar las
+aguas madres a T-208 (3.9).
 
 ### 1.3 Balance de materia esperado (lote bien hecho, VE coherentes entre sí)
 
 | Corriente | kg | Comprobación |
 |---|---|---|
 | Entra: solución AX-21 + B + bicarbonato + agua + semilla + aclarado + limpieza | 2610 + 600 + 800 + 600 + 3 + 300 + 260 | |
-| Sale a T-207 (lavados y purgas de S-204) | unos 800 + 240 + 600 + 25 ≈ 1660 (agua, HX, sales) | el nivel de T-207 sube eso |
+| Sale a T-207 (lavado 1 desde el reactor, lavado 2 desde la bola S-206 y purgas de S-204) | unos 800 + 240 + 600 + 25 ≈ 1660 (agua, HX, sales) | el nivel de T-207 sube eso |
 | CO₂ al lavador | 7,6 (173 mol × 44 g/mol) | física: 1 mol de HA da 1 mol de CO₂ |
 | Destilado en D-204 | unos 950 (1090 L de tolueno) | 3290 L antes − 2200 L después ≈ 1090 L (`destilacion-a-fondo`: «el volumen recogido más el que queda tiene que parecerse al de partida») |
-| Torta (AX-22 cristalizado) | unos 560 | 600 − lo disuelto a 3 °C |
+| Torta (AX-22 cristalizado) en C-215 o FN-210 | unos 560 | 600 − lo disuelto a 3 °C |
 | Aguas madres en T-208 (con el aclarado) | unos 1700 (tolueno, AX-22 disuelto ≈ 37 kg, AX-21 48 kg, HX 9 kg, impureza) | |
 | Limpieza a T-209 | 260 | |
 
@@ -114,6 +118,8 @@ W peso, F caudal, A análisis, S velocidad, J potencia, Z posición), las siguie
 Q totaliza, A alarma, S interruptor, H/L alto/bajo). Se mantienen todas las etiquetas de hoy que ya citan las lecciones
 y la hoja (R-204, TI-204A/B, TIC-204, TIC-204J, PIC-204, PI-204D, LI-204, LI-204S, SI-204, AI-204, M-204, P-205,
 FIC-205, FQ-205, WI-205, XV-205, P-206, P-207, XV-204N, XV-204V, XV-204F, E-204, S-204, D-204, PI-N2, T-210).
+El catálogo completo, con unidades, decimales y límites, está en `src/sim/reactor/v2/planta.ts` (manda sobre estas
+tablas si no coinciden).
 
 ### 2.1 Equipos
 
@@ -133,12 +139,15 @@ FIC-205, FQ-205, WI-205, XV-205, P-206, P-207, XV-204N, XV-204V, XV-204F, E-204,
 | P-205 | Bomba dosificadora de B | 0–1200 kg/h | hoy |
 | **E-204** | Condensador principal (agua de torre) | UA 1670 W/K (unos 150 kW con 90 K) | hoy; `destilacion-a-fondo` |
 | E-204V | Condensador de venteo con glicol, antes de la bomba de vacío | Recoge lo que escapa al E-204 | `destilacion-a-fondo` (trampa fría: protege la bomba, NTP 464) |
-| **S-204** | Bola de decantación de vidrio bajo el condensador | 200 L; el agua se va al fondo y se purga; el tolueno rebosa por arriba y vuelve al reactor | `destilacion-a-fondo` («separador de fases»); 200 L es VE |
+| **S-204** | Bola de decantación de cabeza, de vidrio, bajo el condensador | 200 L; el agua se va al fondo y se purga; el tolueno rebosa por arriba y vuelve al reactor | `destilacion-a-fondo` («separador de fases»); 200 L es VE |
+| **S-206** | Bola de decantación de fondo, de vidrio borosilicato, debajo de la válvula de fondo del R-204 (decisión 12.1) | 1000 L (Ø equivalente 1,1 m, VE); entrada 1,0 m por debajo de la salida de fondo del R-204; línea de compensación de gases a la cabeza del R-204 (respira por el reactor, inertizada); salida de fondo con XV-206F y la reguladora de campo HV-206F hacia T-207 (por gravedad) o hacia P-208 (retorno al R-204) | VE; decantar en un recipiente aparte: `extraccion-a-fondo` (embudo de decantación a escala de planta) |
+| P-208 | Bomba centrífuga de retorno de S-206 al R-204 (entra por la tapa) | 100 L/min fijos | VE; `bombas-a-fondo` |
 | **D-204** | Receptor de destilado | 2500 L, nivel LI-204R | `destilacion-a-fondo` («depósito de destilado»); 2500 L VE |
 | P-206 | Bomba de vacío de anillo líquido | 180 m³/h, hasta 150 mbar abs | hoy; `bombas-a-fondo` |
 | **T-207** | Tanque de aguas de lavado (fase acuosa) | 4000 L | VE |
-| P-207 | Bomba de membrana neumática para la suspensión | 100 L/min fijos con las válvulas de ruta abiertas | VE; suspensiones a menos de 1 m/s (`fluidos-a-fondo`, NTP 225): 100 L/min en DN50 son 0,85 m/s |
-| **FN-210** | Filtro Nutsche cerrado (fuera de alcance, solo recibe) | Filtrado a T-208 a 120 L/min al principio, menos según crece la torta | VE; `filtros-a-fondo` |
+| P-207 | Bomba de membrana neumática para la suspensión | 100 L/min fijos con las válvulas de ruta abiertas; impulsa a la centrífuga C-215 (XV-210C) o al filtro FN-210 (XV-210F) | VE; suspensiones a menos de 1 m/s (`fluidos-a-fondo`, NTP 225): 100 L/min en DN50 son 0,85 m/s |
+| **C-215** | Centrífuga de cesta vertical, inertizada (fuera de alcance, solo recibe; destino por defecto de la hoja, decisión 12.4) | Acepta alimentación solo «lista para cargar» (girando a velocidad de carga, 600 rpm VE); aguas madres a T-208 a 200 L/min / (1 + m_torta / 600 kg); líquido en la cesta con alarma a 300 L | VE; `centrifuga-a-fondo` |
+| **FN-210** | Filtro Nutsche cerrado (fuera de alcance, solo recibe; destino alternativo) | Acepta alimentación solo «listo para recibir»; filtrado a T-208 a 120 L/min al principio, menos según crece la torta | VE; `filtros-a-fondo` |
 | **T-208** | Tanque de aguas madres | 4000 L | VE |
 | T-209 | Tanque de disolventes de limpieza y destilado para recuperar | 4000 L | VE |
 | P-209 | Bomba de vaciado de D-204 a T-209 | 150 L/min | VE |
@@ -168,11 +177,16 @@ FIC-205, FQ-205, WI-205, XV-205, P-206, P-207, XV-204N, XV-204V, XV-204F, E-204,
 | LI-204R | Nivel de D-204 | L y %; LAH 85 %, LAHH 95 % |
 | AI-204C | Conductividad en la línea de fondo | mS/cm; fase acuosa con sales: decenas (VE); tolueno: casi 0 (`extraccion-a-fondo`, NTP 225) |
 | SG-204F | Mirilla de línea en la salida de fondo | Aspecto de lo que pasa (acuosa, turbia, orgánica, suspensión) |
+| LI-206 / LI-206I | Nivel total de la bola de fondo S-206 / altura de la fase inferior (sonda capacitiva de interfase, VE) | L y %; LAH 85 %, LAHH 95 % (I-08) |
+| SG-206 | La propia bola S-206 (vidrio): se ven las fases, la banda y la capa intermedia | Vista de campo como las mirillas |
+| AI-206C | Conductividad en la salida de fondo de S-206 | mS/cm; AAL-206C como AAL-204C |
 | WI-211…WI-214, WI-205 | Peso de cada HT | kg |
-| WQ-211…WQ-214, WQ-212A | Totalizadores por pérdida (o ganancia) de peso, con preselección y anticipo | kg; el DCS cierra la XV al llegar |
+| WQ-211…WQ-214, WQ-212A | Totalizadores por pérdida (o ganancia) de peso, con **cantidad objetivo y preaviso** | kg; **solo avisan** (WAP «faltan N kg», WAH «alcanzado»): el operador cierra la XV (decisión 12.3) |
+| SI-215 / LI-215 | Velocidad de la centrífuga C-215 y líquido en la cesta | rpm; L, LAH a 300 L |
+| LI-210 | Líquido sobre la torta en FN-210 | L |
 | FI-211…FI-214 | Caudal calculado por el DCS a partir del peso | kg/min y L/min |
 | PI-211…PI-214 | Presión en cabeza de cada HT | bar g; PAL si cae por debajo de −0,05 |
-| FIC-205 / FQ-205 / FI-205 | Caudal y total de B | hoy |
+| FIC-205 / FQ-205 / FI-205 | Caudal y total de B | hoy; **FQ-205 sí para P-205 y cierra XV-205 al llegar a la preselección** (bomba dosificadora con totalizador, decisión 12.3) |
 | LSHH-212 | Interruptor de nivel muy alto de HT-212 (independiente de la báscula) | protege de rebose |
 | LI-207, LI-208, LI-209 | Niveles de T-207, T-208, T-209 | %; LAHH 95 % |
 | LI-204S | Barrera del cierre | hoy |
@@ -190,8 +204,8 @@ Dos tipos, como en planta:
 
 | Válvula | Tipo | Dónde | Fallo | Notas |
 |---|---|---|---|---|
-| HV-211 / XV-211 | HV reguladora / XV | Salida de HT-211 / tubuladura de carga del R-204 | — / FC | XV cierra sola por WQ-211 e interlocks |
-| XV-212A | XV | Red de agua purificada a HT-212 | FC | Cierra por WQ-212A y por LSHH-212 |
+| HV-211 / XV-211 | HV reguladora / XV | Salida de HT-211 / tubuladura de carga del R-204 | — / FC | La cierra el operador al llegar al peso (WQ-211 solo avisa); solo cierra sola por interlocks (I-03, I-04, I-10) |
+| XV-212A | XV | Red de agua purificada a HT-212 | FC | La cierra el operador (WQ-212A avisa); cierra sola por LSHH-212 (I-09) |
 | HV-212 / XV-212 | HV / XV | HT-212 al R-204 | — / FC | |
 | HV-213 / XV-213 | HV reguladora / XV | HT-213 al R-204 | — / FC | La apertura de HV-213 fija el ritmo de bicarbonato |
 | HV-214 / XV-214 | HV / XV | HT-214 al R-204 (por la bola de lavado de la tapa) | — / FC | |
@@ -207,7 +221,11 @@ Dos tipos, como en planta:
 | XV-CC | XV | Agua al condensador E-204 | FO | hoy «aguaCond» |
 | XV-204F | XV | Válvula de fondo del R-204 | FC | Permisivos en 3.12 |
 | HV-204F | HV reguladora | Después de la válvula de fondo | — | Para frenar al final de la decantación |
-| XV-207 / XV-210 / XV-209 | XV | Ruta de fondo: a T-207 / a P-207 y FN-210 / a T-209 | FC | Solo una abierta a la vez (permisivo) |
+| XV-207 / XV-210 / XV-209 / XV-206 | XV | Ruta de fondo del R-204: a T-207 / a P-207 / a T-209 / a la bola S-206 | FC | Solo una abierta a la vez (permisivo P-2) |
+| XV-210C / XV-210F | XV | Impulsión de P-207: a la centrífuga C-215 / al filtro FN-210 | FC | Solo una abierta, y solo con el destino listo (P-6) |
+| XV-206F | XV | Válvula de fondo de la bola S-206 | FC | |
+| HV-206F | HV reguladora | Después de XV-206F | — | Para frenar al ver llegar la interfase |
+| XV-206W / XV-206R | XV | Ruta de fondo de S-206: a T-207 / a P-208 y vuelta al R-204 | FC | Solo una abierta a la vez (P-7) |
 
 ---
 
@@ -263,12 +281,23 @@ lavador (el modelo de gas de hoy ya lo hace). Con PIC-204 apagado y XV-204V cerr
 (`gases-a-fondo`, ejercicio resuelto 1: cargar con el venteo cerrado) y la carga frena sola cuando
 P_R alcanza a la columna; si sigue, PAH y luego I-03.
 
-**Preselección y anticipo.** El DCS totaliza lo que pierde el HT (WQ-211 = peso inicial − peso actual). Cuando
-WQ-211 ≥ preselección − anticipo, manda cerrar XV-211. Anticipo por defecto 5 kg (VE): con la carrera de 4 s pasan
-unos 6 kg mientras cierra (3 L/s × 2 s de media × 0,87). La hoja admite 2600–2620 kg. Si el anticipo es 0, el lote
-sale unos 5 kg por encima (sigue dentro).
+**Cantidad objetivo y aviso; el corte lo hace el operador** (decisión 12.3). El DCS totaliza lo que pierde el HT
+(WQ-211 = peso inicial − peso actual) y el operador fija en el faceplate del HT la **cantidad objetivo** (2610 kg) y
+un **preaviso** (50 kg por defecto, VE). Al llegar a objetivo − preaviso salta WAP-211 (baja, «faltan 50 kg»); al
+llegar al objetivo, WAH-211 (media, «alcanzado: cierra XV-211»). **Ninguna de las dos actúa sobre la válvula**: el
+operador manda cerrar XV-211 mirando WI-211 o WQ-211 y después cierra HV-211 en campo. Cuentas: al final pasan unos
+2,9 L/s × 0,87 ≈ 2,5 kg/s, así que el preaviso da unos 20 s de margen; con la carrera de 4 s pasan unos 5 kg mientras
+cierra (2,5 kg/s × 2 s de media), de modo que quien manda cerrar al ver 2605 kg queda en unos 2610 kg. La hoja admite
+2600–2620 kg; **pasarse es posible** y es un hallazgo de la revisión (6.3), con lo que haría Calidad (desviación,
+evaluación del exceso de carga). Lo mismo vale para HT-212, HT-213, HT-214, el llenado de HT-212 desde la red
+(WQ-212A) y el relleno de HT-211 desde T-210. La pausa automática (4.3) se detiene en WAP y WAH para que dé tiempo a
+cerrar aunque se juegue a ×60. Los enclavamientos de seguridad (I-03, I-04, I-09, I-10) **sí** cierran solos.
 
-**Trasvase con bomba** (P-210 de T-210 a HT-211, P-209 de D-204 a T-209, P-207 a FN-210, red de agua a HT-212):
+La única preselección que corta sola es **FQ-205** (bomba dosificadora P-205 con su totalizador): al llegar a
+preselección − anticipo para P-205 y cierra XV-205, como hoy. Anticipo por defecto 0,5 kg (VE).
+
+**Trasvase con bomba** (P-210 de T-210 a HT-211, P-209 de D-204 a T-209, P-207 a C-215 o FN-210, P-208 de S-206 al
+R-204, red de agua a HT-212):
 caudal fijo del VE de 2.1 mientras la bomba marcha, las válvulas de su ruta están abiertas y hay líquido en el origen.
 Si el origen se vacía, la bomba se para por nivel bajo (protección de marcha en seco, `bombas-a-fondo`).
 
@@ -378,7 +407,7 @@ sigue el camino abierto:
 | Ninguna | El condensado llena el condensador: pierde superficie (UA × 0,2 tras 60 s, VE) y el vapor sigue al venteo o a la bomba | Error típico: alarma «condensado sin salida» y EMI (`calor-y-frio-a-fondo`: «condensador inundado») |
 | Más de una | Se reparte a partes iguales (VE) | Error: la hoja dice una |
 
-**S-204**: 200 L. El agua se acumula: LAH a 40 L. A 60 L llega al rebose y el agua **vuelve al reactor** con el tolueno
+**S-204** (bola de cabeza): 200 L. El agua se acumula: LAH a 40 L. A 60 L llega al rebose y el agua **vuelve al reactor** con el tolueno
 (el secado deja de avanzar). Purga: XV-204S a T-207 (MAN por defecto; en AUTO el DCS abre a 40 L y cierra a 5 L, con la
 interfase vista por la mirilla de la bola). Cada purga queda en el registro con hora y kg.
 
@@ -436,19 +465,61 @@ D-204 debe estar vacío (previas). Vaciado a T-209 con P-209 cuando lo diga la h
 - **Volumen esperado**: la hoja da la masa esperada de fase acuosa (lavado 1: 980–1060 kg con el HX que se lleva;
   lavado 2: 620–660 kg, VE coherentes con 3.3) para que el operador compare con lo que sube LI-207 (`extraccion-a-fondo`:
   «saber cuánto esperas»).
+- La ruta de fondo puede ir también a la **bola S-206** (XV-206): ver 3.8 bis.
+
+### 3.8 bis Decantación en la bola de fondo S-206 (decisión 12.1)
+
+En planta las bolas de decantación pueden ir colgadas del fondo del reactor además de bajo el condensador. Aquí se
+practica en el **lavado 2**: se decanta primero un poco en el reactor y se termina de separar en la bola, que es de
+vidrio y deja ver la interfase entera.
+
+- **Llenado**: ruta XV-204F → SG-204F → AI-204C → HV-204F → XV-206 → S-206. Caudal por gravedad
+  Q = 1,1 × a_XV-204F × a_HV-204F × a_XV-206 × √(1,0 + h_R) L/s (VE: la entrada de S-206 está 1,0 m por debajo de la
+  salida de fondo del R-204). Con el reactor al 60 % (h_R ≈ 1,4 m): unos 1,7 L/s (100 L/min). Sale primero lo que
+  está en el fondo del reactor (3.8). **Se puede llenar con la mezcla** (agitador en marcha o reposo corto): no hay
+  permisivo de agitador hacia S-206 (sí hacia T-207, P-1). La bola respira por la línea de compensación a la cabeza
+  del R-204, así que su gas es el del reactor (inerte) y el llenado no la presuriza.
+- **Fases en la bola**: el mismo modelo que el reactor (3.3) con su propio cronómetro de reposo, desde que deja de
+  entrar líquido: f(t) = 1 − e^(−t/τ_S), con τ_S = 3 min (VE: la altura de líquido es menor que en el reactor y las
+  gotas recorren menos camino; 15 min con la avería de emulsión si el lavado afectado es el que pasa por la bola).
+  Capa intermedia: la que traiga del reactor. LI-206 da el nivel total; LI-206I, la altura de la fase inferior; SG-206
+  (la bola) se ve entera.
+- **Vaciado de la fase inferior**: XV-206F → HV-206F → XV-206W → T-207. Caudal Q = 0,6 × a_XV-206F × a_HV-206F ×
+  a_XV-206W × √(1,5 + h_S) L/s (VE: T-207 1,5 m por debajo; h_S la altura en la bola). Con 700 L: unos 0,8 L/s
+  (50 L/min) al principio. AI-206C y la propia bola dicen cuándo llega la interfase (AAL-206C como AAL-204C, sin corte
+  automático salvo la opción «corte automático» del modo guiado, que también cierra XV-206F).
+- **Retorno de la orgánica**: con la fase inferior fuera, XV-206W cerrada y XV-206R abierta, P-208 devuelve lo que
+  queda en la bola al R-204 a 100 L/min (entra por la tapa). I-11 la para al vaciarse la bola.
+- **Qué cuesta hacerlo mal**: reposo en la bola de menos de 20 min (queda banda; si se manda a T-207 se va orgánica
+  con AX-22; si se devuelve al reactor, vuelve agua); orgánica a T-207 (kg de AX-22 perdidos, hallazgo si > 5 kg, como
+  en 3.8); dejar líquido en la bola al terminar el paso (hallazgo menor: «S-206 sin vaciar»); llenar la bola por
+  encima del 95 % (I-08 cierra XV-206).
+- **Lavado 2 con la hoja**: reposo ≥ 10 min en el reactor (queda un 13,5 % de banda); pasar a S-206 la fase inferior y
+  la banda hasta ver orgánica clara en SG-204F (unos 700 L, 7 min); reposo ≥ 20 min en S-206; fase inferior a T-207
+  (620–660 kg, unos 13 min); orgánica de vuelta con P-208 (unos 80 L, 1 min). Unos 45 min en total.
 
 ### 3.9 Descarga de la suspensión y aguas madres
 
-- Con la ruta XV-204F → XV-210 → P-207 → FN-210 y P-207 en marcha: 100 L/min de suspensión (la composición del reactor
-  en ese momento, con sus cristales). Sin agitación, los cristales se van al fondo en 2 min (VE): lo primero que sale es
+- **Destino a elegir** (decisión 12.4): la hoja de cada lote dice si la suspensión va a la **centrífuga C-215** (por
+  defecto) o al **filtro FN-210**. El operador lo elige abriendo XV-210C o XV-210F en la impulsión de P-207. Cada
+  destino tiene su permisivo (P-6: C-215 «lista para cargar», FN-210 «listo para recibir»), su caudal de aguas madres
+  y su hallazgo si se elige el que no dice la hoja (mayor: el producto acaba en un equipo que no estaba previsto para
+  ese lote).
+- Con la ruta XV-204F → HV-204F → XV-210 → P-207 → XV-210C (o XV-210F) y P-207 en marcha: 100 L/min de suspensión (la
+  composición del reactor en ese momento, con sus cristales). Sin agitación, los cristales se van al fondo en 2 min (VE): lo primero que sale es
   más espeso y lo último más claro, y al final queda una capa en el fondo que no sale (hallazgo «producto en el
   reactor»).
+- C-215 (fuera de alcance): retiene el sólido en la cesta y deja pasar las aguas madres a T-208 con
+  Q = 200 L/min / (1 + m_torta / 600 kg) (VE: la centrífuga escurre mucho más deprisa que el filtro; con 560 kg de
+  torta aún pasan unos 100 L/min, lo que manda P-207). El líquido que no ha pasado se ve en LI-215 («líquido en la
+  cesta»); por encima de 300 L, LAH-215 (riesgo de desequilibrio y vibración, `centrifuga-a-fondo`): hay que parar
+  P-207 y esperar. Con finos (3.10), m_torta cuenta el doble.
 - FN-210 (fuera de alcance): retiene el sólido y deja pasar el líquido a T-208 con un caudal
   Q_filtrado = 120 L/min / (1 + m_torta / 200 kg) (VE; ley de Darcy simplificada de `filtros-a-fondo`: más torta, más
   resistencia). Con finos (3.10), m_torta cuenta el doble. El líquido que aún no ha pasado se ve como «líquido sobre la
-  torta en FN-210».
+  torta en FN-210» (LI-210).
 - Aclarado: 300 kg de tolueno de HT-214 entran por la bola de lavado de la tapa, arrastran lo que queda en paredes y
-  fondo, salen al filtro y hacen de lavado de la torta. Con tolueno a ≤ 10 °C se redisuelve poco (S(10 °C) ≈ 34 g/L,
+  fondo, salen a la centrífuga o al filtro y hacen de lavado de la torta. Con tolueno a ≤ 10 °C se redisuelve poco (S(10 °C) ≈ 34 g/L,
   3.10); a 20 °C, el doble.
 
 ### 3.10 Cristalización
@@ -500,10 +571,10 @@ Los de hoy se conservan con la misma etiqueta y se amplían sus acciones:
 | I-05 | O₂ > 2 % | No deja abrir XV-211 ni XV-214 (disolvente) | hoy |
 | I-06 | Nivel R-204 < 500 L (volumen mínimo) con el agitador en marcha, 30 s | Para M-204 | Automático al subir el nivel; hay que volver a arrancar |
 | I-07 | Nivel muy alto en D-204 (95 %) | Cierra XV-204D y abre XV-204RF | Al bajar el nivel |
-| I-08 | Nivel muy alto en T-207, T-208 o T-209 (95 %) | Cierra la válvula que lo llena (XV-207, XV-204S / para P-207 / XV-209 y P-209) | Al bajar |
+| I-08 | Nivel muy alto en T-207, T-208, T-209 o S-206 (95 %) | Cierra la válvula que lo llena (XV-207, XV-204S, XV-206W / para P-207 / XV-209 y P-209 / XV-206) | Al bajar |
 | I-09 | LSHH-212 (HT-212 lleno) | Cierra XV-212A | Al bajar |
 | I-10 | Paro de emergencia del R-204 (seta en campo y botón en DCS) | Para B, cierra todas las entradas, calor a 0, frío al máximo; **mantiene la agitación** (`calor-y-frio-a-fondo`: «Mantienes la agitación») | Rearme manual del operador |
-| I-11 | Bomba P-207 o P-209 sin líquido en origen (10 s) | Para la bomba (marcha en seco, `bombas-a-fondo`) | Al volver a arrancar |
+| I-11 | Bomba P-207, P-208, P-209 o P-210 sin líquido en origen (10 s) | Para la bomba (marcha en seco, `bombas-a-fondo`) | Al volver a arrancar |
 | I-12 | Sin circulación en la camisa (FI-204J < 2 kg/s, 10 s) | Cierra el vapor de la TCU | Al volver la circulación |
 
 **Permisivos** (no disparan, pero no dejan hacer):
@@ -511,10 +582,15 @@ Los de hoy se conservan con la misma etiqueta y se amplían sus acciones:
 - P-1: XV-204F hacia T-207 **solo con el agitador parado** (decantar agitando mezcla las fases). Hacia FN-210, solo con el
   agitador en marcha mientras el nivel esté por encima del mínimo (los sólidos se van al fondo). Es la «válvula de fondo
   abierta con agitador» que citó Victor, en la forma en que suele resolverse en un DCS.
-- P-2: XV-207, XV-210 y XV-209: solo una abierta a la vez.
+- P-2: XV-207, XV-210, XV-209 y XV-206: solo una abierta a la vez. Hacia S-206 no hay permisivo de agitador (se puede
+  pasar la mezcla, decisión 12.1).
 - P-3: P-206 (vacío) solo con XV-204N y PV-204N cerradas (no hacer vacío y meter N₂ a la vez).
 - P-4: XV-204D solo con D-204 por debajo del 85 %.
 - P-5: vapor de la TCU solo con P-204J o P-204JB en marcha.
+- P-6: XV-210C solo con C-215 «lista para cargar»; XV-210F solo con FN-210 «listo para recibir»; nunca las dos a la vez.
+- P-7: XV-206W y XV-206R, solo una abierta; P-208 solo con XV-206R abierta.
+
+No hay permisivos ni cierres por cantidad en las cargas desde HT (decisión 12.3): solo avisos (WAP, WAH).
 
 Si un mando choca con un permisivo, `mandar` devuelve el motivo en texto («XV-204F a T-207 no abre: agitador en
 marcha (permisivo P-1)») y queda en el registro de acciones.
@@ -539,13 +615,19 @@ marcha (permisivo P-1)») y queda en el registro de acciones.
 | AIR | PI-AI | Presión baja de aire de instrumentos: válvulas automáticas a posición de fallo | alta |
 | PVH | PIC-204 | Vacío que no llega a consigna en 15 min | media |
 | ESD | I-10 | Paro de emergencia activado | alta |
+| WAP-21x | WQ-21x | Carga desde el HT: faltan N kg para la cantidad objetivo (no actúa) | baja |
+| WAH-21x | WQ-21x | Carga desde el HT: cantidad objetivo alcanzada, cerrar la válvula (no actúa) | media |
+| LAH/LAHH-206 | LI-206 | Nivel alto / muy alto en la bola de fondo S-206 | media / alta |
+| AAL-206C | AI-206C | Cambio de fase en la salida de S-206 | media |
+| LAH-215 | LI-215 | Líquido acumulado en la cesta de C-215: parar la alimentación | media |
 
 Cada alarma nueva lleva su «Qué significa y qué hago» en `ayudas.ts` (lo comprueba check:sim, como hoy).
 
 ### 3.14 Qué hace solo el sistema (resumen)
 
-Llenar y vaciar recipientes al abrir válvulas; mover niveles y pesos; totalizar; cerrar por preselección y por
-enclavamiento; regular temperatura (cascada, rampa, rango partido), presión y vacío; contar el tiempo de reposo, de
+Llenar y vaciar recipientes al abrir válvulas; mover niveles y pesos; totalizar y avisar al acercarse a la cantidad
+objetivo (sin cerrar: las cargas desde HT las corta el operador); parar la dosificadora P-205 por preselección; cerrar
+por enclavamiento; regular temperatura (cascada, rampa, rango partido), presión y vacío; contar el tiempo de reposo, de
 reflujo, de maduración y de mantenimiento desde el evento que los inicia (cronómetros del DCS, 5); avisar con alarmas y
 pausar el tiempo en los eventos (4.3); devolver el resultado del laboratorio; registrar cada acción en el registro de
 auditoría (*audit trail*) del DCS. No decide por el operador: no siembra, no corta fases, no cambia de medio de frío, no
@@ -570,7 +652,7 @@ salta pasos.
 | 10 Lavado 1 (carga 20 + agitar 15) | 35 min | hoja |
 | 11 Decantación 1 (reposo 30 + descarga 8) | 38 min | 3.3, 3.8 |
 | 12 Lavado 2 (llenar HT-212 en paralelo; carga 5 + agitar 15) | 20 min | 3.2 |
-| 13 Decantación 2 | 36 min | |
+| 13 Decantación 2 (reactor 10 + bola 35) | 45 min | 3.8 bis |
 | 14 Secado azeotrópico | 95 min | 3.7, `destilacion-a-fondo` (hora y media) |
 | 15 Enfriar a 70, vacío y concentración | 25 + 40 + 120 min | 3.7 |
 | 16 IPC 2 (KF) y romper vacío | 30 min | |
@@ -616,7 +698,7 @@ Cada tramo son 10–20 min reales. Las misiones de certificación piden lote com
 Activadas por defecto (preferencia «Pausar en eventos»). El tiempo se para y se dice por qué cuando:
 
 - salta una alarma nueva de prioridad alta o media, o dispara un interlock;
-- una válvula cierra sola por preselección o un totalizador llega a su preselección;
+- salta un aviso de carga de HT (WAP «faltan N kg», WAH «alcanzado») o FQ-205 llega a su preselección;
 - llega un resultado del laboratorio o del pH;
 - se cumple un tiempo de la hoja que corre en un cronómetro del DCS (2 h de reflujo, 30 min de reposo, 30 min de
   maduración, 60 min de mantenimiento, 15 min de agitación de un lavado);
@@ -639,29 +721,29 @@ hacer; la otra ocurre sola.
 |---|---|---|
 | 1 Previas | Lee y anota: etiqueta, XV-204F cerrada, PI-204D, LI-204S, PI-N2, pesos de HT-211/213/214/205 y sus etiquetas, D-204 vacío (LI-204R 0 %), espacio libre en T-207/T-208, P-204J en marcha y FI-204J, XV-CC abierta. Firma | Muestra lecturas |
 | 2 Inertización | Arranca P-206 y abre PV-204P (o PIC-204 en vacío con consigna 200 mbar abs); para; abre XV-204N; cierra a 1000 mbar abs; ×3; PIC-204 en presión a 0,05 bar g | Presión sube y baja; cuenta ciclos; O₂ |
-| 3 Carga | Pone preselección WQ-211 = 2610 kg; abre HV-211 al 50 % (campo); abre XV-211; cuando LI-204 pasa de 300 L, abre HV-211 al 100 % (campo); vigila los dos pesos; tras el cierre, cierra HV-211 en campo; anota | Caudal por gravedad; LI-204 sube, WI-211 baja; I-05 si O₂; XV-211 cierra sola a 2605 kg; cola de unos 5 kg |
+| 3 Carga | Pone cantidad objetivo WQ-211 = 2610 kg y preaviso 50 kg; abre HV-211 al 50 % (campo); abre XV-211; cuando LI-204 pasa de 300 L, abre HV-211 al 100 % (campo); vigila los dos pesos; con WAP-211 («faltan 50 kg») se prepara; **manda cerrar XV-211** al ver unos 2605 kg; cierra HV-211 en campo; anota | Caudal por gravedad; LI-204 sube, WI-211 baja; I-05 si O₂; avisos WAP-211 y WAH-211 (no cierran nada); cola de unos 5 kg mientras cierra |
 | 4 Agitación | Arranca M-204 a 90 rpm (con el nivel por encima de 500 L) | rpm, kW |
 | 5 Calentamiento | TIC-204 AUTO 70 °C; TIC-204J en CAS | Cascada; ΔT ≤ 50 |
 | 6 Adición | Comprueba HT-205; preselección FQ-205 600; FIC-205 600 kg/h; abre XV-205; arranca P-205; vigila 68–75 °C | Dosifica; para sola a 600 kg; I-01/I-02 |
 | 7 Reflujo | Abre XV-CC (si no), XV-204RF; consigna 120 °C | Hierve a ~115 °C; cronómetro de reflujo |
 | 8 IPC 1 | Toma muestra (campo, con agitación) | Resultado a los 30 min; pausa |
 | 9 Enfriamiento | Selector frío → glicol; TIC-204 a 55 °C | Cambio de medio 3 min; enfría |
-| 10 Lavado 1 | Comprueba PIC-204 en presión (ventea); preselección WQ-213 = 800; abre HV-213 al 25 % (campo) y XV-213; vigila presión y espuma; agitador a 80 rpm; al cerrar, agita 15 min | CO₂, presión controlada; XV-213 cierra sola; cronómetro de agitación |
+| 10 Lavado 1 | Comprueba PIC-204 en presión (ventea); objetivo WQ-213 = 800; abre HV-213 al 25 % (campo) y XV-213; vigila presión y espuma; agitador a 80 rpm; con WAH-213 (o con HT-213 vacío) cierra XV-213 y HV-213; agita 15 min | CO₂, presión controlada; avisos de WQ-213; cronómetro de agitación |
 | 11 Decantación 1 | Para el agitador (anota hora); espera ≥ 30 min; muestra de acuosa para pH (campo); abre XV-207 y luego XV-204F; HV-204F al 100 %; al acercarse a lo esperado, HV-204F al 30 %; cierra XV-204F al ver la orgánica en SG-204F o con AAL-204C; cierra XV-207; anota interfase, pH, kg | Cronómetro de reposo; fases; caudal; conductividad; LI-207 sube |
-| 12 Lavado 2 | (Mientras reposaba el lavado 1) preselección WQ-212A = 600, abre XV-212A; luego preselección WQ-212 = 600, abre HV-212 y XV-212; agita 15 min | Llena HT-212 y cierra solo (o por LSHH-212); carga por gravedad |
-| 13 Decantación 2 | Como 11, sin pH | |
+| 12 Lavado 2 | (Mientras reposaba el lavado 1) objetivo WQ-212A = 600, abre XV-212A y la cierra al aviso; luego objetivo WQ-212 = 600, abre HV-212 y XV-212 y las cierra al aviso; agita 15 min | Llena HT-212 (I-09 cierra XV-212A solo si salta LSHH-212); carga por gravedad; avisos |
+| 13 Decantación 2 (en la bola S-206) | Para el agitador; reposo ≥ 10 min; abre XV-206 y luego XV-204F y HV-204F; pasa la fase inferior y la banda hasta ver orgánica clara en SG-204F; cierra XV-204F y XV-206; espera ≥ 20 min mirando la bola (SG-206); abre XV-206W y XV-206F (HV-206F al 100 %, al 30 % cerca de la interfase); cierra XV-206F al ver la orgánica en la bola o con AAL-206C; cierra XV-206W; abre XV-206R y XV-206F y arranca P-208 hasta vaciar la bola; para y cierra; anota | Cronómetros de reposo del reactor y de la bola; fases en los dos; caudales; LI-206, LI-206I, AI-206C; LI-207 sube; I-11 para P-208 al vaciarse |
 | 14 Secado | Abre XV-204SP, cierra XV-204RF; consigna 120 °C; purga S-204 (XV-204S) cuando LI-204I llega a 40 L; anota hora en que TI-204V pasa de 109 °C | Azeótropo; S-204 se llena de agua; TI-204V sube |
 | 15 Concentración | TIC-204 a 70 °C; al llegar, cierra XV-204SP y abre XV-204D; PIC-204 a vacío 400 mbar abs y baja 50 mbar cada 10 min hasta 200; vigila SG-204 (espuma), LI-204, LI-204R; al llegar a 2200 L, calor a 0 (TIC-204 a 60 °C) y cierra XV-204D | Ebullición, destilado, nivel; I-07 si D-204 se llena |
 | 16 IPC 2 | Muestra KF (campo); PIC-204 a presión (N₂) | Resultado 30 min |
 | 17 Siembra | TIC-204 a 52 °C; al llegar y estable, siembra 3 kg por SH-204 (campo); anota lote de semilla y temperatura; espera 30 min | Crecimiento; aspecto de la suspensión en SG-204 |
 | 18 Cristalización | TIC-204: límite ΔT 15 °C, rampa a 3 °C a 16 °C/h; selector frío → glicol; espera; al llegar, 60 min | Rampa; cristaliza; cronómetro de mantenimiento |
-| 19 Descarga | Comprueba FN-210 listo (estado del filtro, «recibe»); abre XV-210, XV-204F; arranca P-207 con agitación; al llegar al volumen mínimo, I-06 para el agitador; al vaciarse, preselección WQ-214 = 300 y abre HV-214/XV-214 (aclarado por la bola de lavado); al terminar, para P-207 y cierra; vacía D-204 a T-209 (XV-204R y P-209) | Caudales, niveles, filtrado a T-208; I-06; I-11 para P-207 al vaciarse |
-| 20 Limpieza | Rellena HT-211 desde T-210 (preselección, P-210); carga 260 kg al R-204 por la bola; agita; TIC-204 60 °C 60 min; descarga a T-209; etiqueta «Sucio» (pendiente de limpieza completa según SOP) | Lo mismo que en las cargas |
+| 19 Descarga | Lee en la hoja el destino (C-215 por defecto, o FN-210) y comprueba que está listo (C-215 «lista para cargar» / FN-210 «listo para recibir»); abre XV-210C (o XV-210F), XV-210, XV-204F; arranca P-207 con agitación; vigila LI-215 (o LI-210); al llegar al volumen mínimo, I-06 para el agitador; al vaciarse, objetivo WQ-214 = 300 y abre HV-214/XV-214 (aclarado por la bola de lavado), las cierra al aviso; al terminar, para P-207 y cierra; vacía D-204 a T-209 (XV-204R y P-209) | Caudales, niveles, aguas madres a T-208 desde el destino elegido; I-06; I-11 para P-207 al vaciarse |
+| 20 Limpieza | Rellena HT-211 desde T-210 (P-210, cortando al aviso de WQ-211); carga 260 kg al R-204 por la bola de lavado, cortando a mano; agita; TIC-204 60 °C 60 min; descarga a T-209; etiqueta «Sucio» (pendiente de limpieza completa según SOP) | Lo mismo que en las cargas |
 | 21 Cierre | Incidencias, parte de relevo, firma | Revisión de Calidad |
 
 **Cronómetros del DCS** (aparecen solos en el panel «Tiempos de la hoja»): reflujo (desde que hierve con
 XV-204RF), agitación de lavado (desde que arranca el agitador tras cerrar la XV del HT), reposo (desde que para el
-agitador con dos fases), maduración (desde la siembra), mantenimiento (desde que la masa entra en 0–5 °C). Si se rompe
+agitador con dos fases; y en la bola, desde que deja de entrar líquido), maduración (desde la siembra), mantenimiento (desde que la masa entra en 0–5 °C). Si se rompe
 la condición, el cronómetro se reinicia y lo dice (p. ej. «reposo reiniciado: agitador en marcha a las 15:42»).
 
 ---
@@ -681,7 +763,7 @@ de v1 que se lean en `misiones.ts`, ver 9). `real` y `cuando` como hoy (exactitu
 | | d204 | 0 % | LI-204R |
 | | tcu | P-204J en marcha, FI-204J ≥ 6 kg/s | faceplate TCU |
 | inertizacion | ciclo1–3, o2 (hoy) | ≤ 200 mbar abs; < 2,0 % | hoy |
-| carga | cargado | 2600–2620 kg | WQ-211 |
+| carga | cargado | 2600–2620 kg (lo corta el operador; pasarse es hallazgo) | WQ-211 |
 | | caudalIni | ≤ 120 L/min hasta 300 L | FI-211 (el DCS guarda el máximo hasta 300 L) |
 | | nivelCarga (hoy) | unos 50 % | LI-204 |
 | agitacion | rpm (hoy) | 85–95 | SI-204 |
@@ -700,7 +782,11 @@ de v1 que se lean en `misiones.ts`, ver 9). `real` y `cuando` como hoy (exactitu
 | | kgAcuosa1 | 980–1060 kg | subida de LI-207 (el faceplate de T-207 la da en kg) |
 | lavado2 | kgAgua | 595–605 kg | WQ-212 |
 | | paroAg2 | hora | reloj |
-| decantacion2 | interfase2, iniDec2, finDec2, kgAcuosa2 | 620–660 kg | como el 1 |
+| decantacion2 | reposoR2 | ≥ 10 min de reposo en el reactor antes de pasar a la bola | reloj |
+| | interfase2 | select, como interfase1, mirando la bola | SG-206 (la bola) |
+| | iniBola, finBola | hora en que deja de entrar líquido en S-206 / hora de empezar a vaciarla: ≥ 20 min | reloj, cronómetro de la bola |
+| | kgAcuosa2 | 620–660 kg | subida de LI-207 |
+| | bolaVacia | select: Vacía / Con líquido; spec Vacía | LI-206 |
 | secado | iniSec | hora en que empieza a hervir | E-204 |
 | | purgas | kg de agua purgada de S-204 (suma) | registro de S-204 |
 | | horaTv | hora en que TI-204V ≥ 109 °C | E-204 |
@@ -717,10 +803,11 @@ de v1 que se lean en `misiones.ts`, ver 9). `real` y `cuando` como hoy (exactitu
 | | tFinal | 0–5 °C | TI-204 |
 | | finMant | ≥ 60 min a 0–5 °C | cronómetro |
 | | maxDTcrist | ≤ 15 °C | TDI-204 (máximo del paso) |
-| descarga | iniDesc, finDesc | | reloj |
+| descarga | destino | select: Centrífuga C-215 / Filtro FN-210; spec la que diga la hoja del lote (por defecto C-215) | hoja y faceplate de P-207 |
+| | iniDesc, finDesc | | reloj |
 | | kgAclarado | 295–305 kg | WQ-214 |
 | | l208 | lo que marca T-208 al final (L) | LI-208 |
-| | kgDesc (hoy) | masa descargada a FN-210 | faceplate P-207 |
+| | kgDesc (hoy) | masa descargada al destino | faceplate P-207 |
 | | volD204 | volumen vaciado a T-209 | LI-204R antes y después |
 | limpieza | kgLimp | 255–265 kg | WQ-211 |
 | | tLimp, minLimp | 55–65 °C; ≥ 60 min | TI-204, cronómetro |
@@ -730,9 +817,9 @@ de v1 que se lean en `misiones.ts`, ver 9). `real` y `cuando` como hoy (exactitu
 ### 6.2 Instrucciones de cada paso (texto para `PASOS`)
 
 Las de hoy de los pasos 1–8 se mantienen con estos cambios: paso 3, «Cargar 2610 kg de solución de AX-21 en tolueno
-desde HT-211 por gravedad. Preselección WQ-211 = 2610 kg. Los primeros 300 L con HV-211 al 50 % (tubo buzo sin
-sumergir, ≤ 120 L/min); después, HV-211 abierta del todo. El interlock I-05 no deja abrir XV-211 con oxígeno por encima
-del 2 %.» Los pasos 9–21 llevan las instrucciones de las columnas «Qué se hace» de 1.2 y «Operador» de 5, con sus
+desde HT-211 por gravedad. Cantidad objetivo WQ-211 = 2610 kg con preaviso de 50 kg: el DCS avisa, pero cierras tú
+XV-211 al llegar (WI-211). Los primeros 300 L con HV-211 al 50 % (tubo buzo sin sumergir, ≤ 120 L/min); después, HV-211
+abierta del todo. El interlock I-05 no deja abrir XV-211 con oxígeno por encima del 2 %.» Los pasos 9–21 llevan las instrucciones de las columnas «Qué se hace» de 1.2 y «Operador» de 5, con sus
 especificaciones. Cada instrucción con número lleva entre paréntesis dónde se lee.
 
 ### 6.3 Qué revisa Calidad (ampliación de `revisar`)
@@ -744,12 +831,14 @@ qué importa» y «Repasa»:
 | Hallazgo | Gravedad | Lección |
 |---|---|---|
 | Carga a más de 120 L/min con el tubo buzo sin cubrir | mayor | `fluidos-a-fondo`, `atex-a-fondo` |
+| Carga desde un HT por encima de la especificación (p. ej. WQ-211 > 2620 kg): el operador no cortó a tiempo. Qué haría Calidad: desviación, evaluar el exceso (estequiometría, nivel) y decidir si el lote sigue | mayor | `hoja-de-produccion-a-fondo`, `estequiometria-a-fondo` |
 | Cualquier carga desde HT con O₂ > 2 % | crítica | `inertizacion-a-fondo` |
 | Bicarbonato en menos de 20 min o presión > 0,30 bar g en el lavado | mayor (crítica si dispara I-03) | `extraccion-a-fondo` |
 | pH de la fase acuosa < 7,5 y se siguió | mayor | `acidos-bases-a-fondo` |
 | Reposo de menos de 30 min | mayor | `extraccion-a-fondo` |
 | Más de 5 kg de AX-22 enviados a T-207 (orgánica por la válvula de fondo) | mayor | `extraccion-a-fondo` |
 | Capa intermedia dejada en el reactor (la hoja la manda con la acuosa) | menor | `extraccion-a-fondo` |
+| Reposo en la bola S-206 de menos de 20 min, o bola sin vaciar al terminar el paso | mayor / menor | `extraccion-a-fondo` |
 | Agua en S-204 que llegó al rebose (volvió al reactor) | menor | `destilacion-a-fondo` |
 | Secado terminado con TI-204V < 109 °C | mayor | `destilacion-a-fondo` |
 | Espuma con arrastre de producto a D-204 | mayor | `destilacion-a-fondo` |
@@ -762,8 +851,10 @@ qué importa» y «Repasa»:
 | ΔT camisa-masa > 15 °C más de 10 min en la cristalización (costra) | mayor | `cristalizacion-a-fondo`, `calor-y-frio-a-fondo` |
 | Mantenimiento de menos de 60 min, o descarga por encima de 5 °C | mayor | `cristalizacion-a-fondo` |
 | Descarga sin agitación al principio (producto en el fondo) | mayor | `reactor-a-fondo` |
+| Suspensión descargada a un destino distinto del que dice la hoja (centrífuga frente a filtro) | mayor | `centrifuga-a-fondo`, `filtros-a-fondo` |
+| Cesta de C-215 con más de 300 L de líquido (se siguió alimentando) | menor | `centrifuga-a-fondo` |
 | Aclarado con tolueno a más de 10 °C | menor | `cristalizacion-a-fondo` |
-| Balance de materia que no cuadra en más de 2 % (entradas frente a T-207 + D-204 + FN-210/T-208 + T-209 + venteo) | mayor | `balance-a-fondo` |
+| Balance de materia que no cuadra en más de 2 % (entradas frente a T-207 + D-204 + C-215 o FN-210 + T-208 + T-209 + venteo) | mayor | `balance-a-fondo` |
 | Rendimiento estimado < 90 % (AX-22 en la torta frente al teórico) | mayor (informativo con causa) | `cristalizacion-a-fondo` |
 | Cambio de medio de frío con ΔT > 50 °C o vapor sin circulación | mayor | `calor-y-frio-a-fondo` |
 | Interlocks disparados (cualquiera) | según cuál, como hoy | `alarmas-y-seguridad-a-fondo` |
@@ -795,7 +886,7 @@ lecciones (formato de `guia.ts`).
 | corte | Corte de corriente 3 min | reflujo | hoy; además las XV quedan donde estaban (tienen aire) y las bombas paradas | reiniciar en orden |
 | barrera | Pierde líquido de barrera | reflujo | hoy | avisar, rellenar |
 | nitrogeno | Sin presión de N₂ en la red | al romper el vacío tras la concentración (antes: al enfriar) | PI-N2 baja, N2L; el vacío no se rompe | **no** romper con aire; mantener vacío y avisar |
-| htValvula | XV-211 no cierra al llegar a la preselección | carga | ZA-211, WQ-211 pasa de 2610 y sigue subiendo a un 20 % del caudal | cerrar HV-211 en campo, avisar, anotar los kg reales |
+| htValvula | XV-211 no cierra cuando el operador la manda cerrar | carga | ZA-211, WQ-211 pasa de 2610 y sigue subiendo a un 20 % del caudal | cerrar HV-211 en campo, avisar, anotar los kg reales |
 | htN2 | El regulador de N₂ de HT-211 no abre | carga | El caudal cae sin tocar nada, PI-211 en vacío, PAL-HT | cerrar XV-211, avisar; no abrir el HT a la atmósfera |
 | emulsion | Emulsión en el lavado 1 | decantación 1 | A los 30 min la interfase sigue turbia (SG-204), capa intermedia gruesa, conductividad que baja despacio | esperar (hasta 60 min, hoja) y avisar; no forzar; capa intermedia con la acuosa |
 | conductimetro | AI-204C se queda alto | decantación 1 o 2 | La conductividad no baja aunque SG-204F ya muestra orgánica | cortar por mirilla y por kg esperados; avisar a instrumentación |
@@ -865,7 +956,10 @@ horizontal: el SVG se escala (`viewBox`) y las etiquetas de cada área se recolo
                      ■ XV-204F cerrada
                      SG-204F [mirilla]  AI-204C 0,0 mS/cm  HV-204F [campo] 100 %
                        ├─ ■ XV-207 ─▶ T-207 aguas de lavado  LI-207 0 %
-                       ├─ ■ XV-210 ─▶ P-207 ─▶ FN-210 filtro ─▶ T-208 aguas madres LI-208 0 %
+                       ├─ ■ XV-206 ─▶ S-206 bola de fondo LI-206 0 L ── ■ XV-206F ─ HV-206F ─┬─ ■ XV-206W ─▶ T-207
+                       │                                                                       └─ ■ XV-206R ─ P-208 ─▶ R-204
+                       ├─ ■ XV-210 ─▶ P-207 ─┬─ ■ XV-210C ─▶ C-215 centrífuga ─┐
+                       │                     └─ ■ XV-210F ─▶ FN-210 filtro ────┴─▶ T-208 aguas madres LI-208 0 %
                        └─ ■ XV-209 ─▶ T-209 limpieza         LI-209 0 %
 ```
 
@@ -894,7 +988,8 @@ volante y la palabra «campo». Sin verde (CLAUDE.md, `docs/diseno.md`). El esta
     permisivos que la bloquean ahora (texto), última acción del registro.
   - HV: «Ir a campo y dejar en …» con 0/25/50/75/100 % y campo numérico; dice que tarda 1 min de planta en el modo
     realista.
-  - HT: peso, nivel, presión, preselección y anticipo (editables), totalizador, caudal, estado del regulador de N₂,
+  - HT: peso, nivel, presión, cantidad objetivo y preaviso (editables; solo avisan, el operador cierra), totalizador,
+    caudal, estado del regulador de N₂,
     etiqueta del contenido (material, lote ficticio, estado «Aprobado»).
   - Motor: marcha/paro, estado (en marcha, parado, disparado), rearme, consumo; bombas con su ruta.
   - Lazos: modo, consigna, salida, PV, rampa (destino y °C/h, con hora prevista de llegada), límite ΔT; PIC-204 con
@@ -987,153 +1082,98 @@ adaptadas al nuevo `reactorLote`.
 
 ### 10.1 Archivos
 
+El motor nuevo vive en `src/sim/reactor/v2/` mientras se construye, para no romper el simulador de hoy
+(`src/sim/reactor/*.ts`, su pantalla y `check:sim` siguen igual). Cuando el tramo A sea jugable (fase 1) la pantalla
+nueva pasa a usarlo; en la fase 5 la v1 se congela en `src/sim/reactor/v1/` (solo para misiones) y v2 queda como el
+motor del simulador.
+
 ```
-src/sim/reactor/
-  tipos.ts        ← interfaz acordada (10.2): State, Inputs, Comando, ids. La escribe el agente de motor el día 0
-  planta.ts       ← catálogo: equipos, instrumentos (tag, descripción, unidad, área, decimales, límites), válvulas
-                    (tipo, fallo, ruta), motores, líneas (de dónde a dónde, fluido). Lo usan motor y pantalla
+src/sim/reactor/v2/
+  tipos.ts        ← interfaz acordada (10.2). HECHO en la fase 0
+  planta.ts       ← catálogo: áreas, recipientes (capacidad, diámetro, altura de salida, Cv, manta de N₂), equipos,
+                    instrumentos (tag, descripción, unidad, decimales, área, rango, límites), válvulas (tipo, fallo,
+                    de, a, línea), reguladoras de los lazos, motores, lazos, totalizadores (si cortan o solo avisan),
+                    líneas (de dónde a dónde, fluido, unidad), alarmas, interlocks, permisivos, pasos y destinos.
+                    HECHO en la fase 0. Lo usan motor y pantalla
   model.ts        ← newState, step, mandar, lecturas, flujos, eventosPausa, avisar, pedirPista, ackAlarm, fmt…
+                    Fase 0: firmas, mandos con permisivos sencillos, válvulas con carrera, acciones de campo, turnos
+  fixtures.ts     ← estados de ejemplo para la pantalla (fase 0: inicio, carga a medias, decantación en la bola de
+                    fondo, concentración con D-204 llenándose; uno por paso de la hoja al terminar)
   fisica/         ← gases.ts (de hoy), camisa.ts, trasvases.ts, fases.ts, destilacion.ts, cristal.ts, reaccion.ts
-  control.ts      ← lazos, rampas, preselecciones, cronómetros
-  seguridad.ts    ← ALARMS, INTERLOCKS, permisivos
+  control.ts      ← lazos, rampas, avisos de carga y preselección de FQ-205, cronómetros
+  seguridad.ts    ← lógica de interlocks y permisivos (los textos están en planta.ts)
   averias.ts      ← FAULTS, disparo, evaluarRespuestas
   hoja.ts, pasos.ts, guia.ts, ayudas.ts  ← ampliados
   tramos.ts       ← puntos de partida de los tramos B–E (se generan con el operador automático)
-  fixtures.ts     ← estados de ejemplo para la pantalla (uno por paso de la hoja)
-  v1/             ← copia congelada de model.ts, hoja.ts y guia.ts de hoy, solo para misiones
+src/sim/reactor/v1/ ← copia congelada de model.ts, hoja.ts y guia.ts de hoy, solo para misiones (fase 5)
 src/components/sim/reactor/
   ReactorSim.tsx (bucle, guardado, inicio), Sinoptico/*.tsx (una por área + general), Faceplates/*.tsx,
   Mirilla.tsx, Tiempos.tsx, Registro.tsx; GuiaPanel, HojaPanel, AlarmList, Trends de hoy adaptados
 ```
 
-### 10.2 Interfaz acordada (`src/sim/reactor/tipos.ts`)
+### 10.2 Interfaz acordada (`src/sim/reactor/v2/tipos.ts`)
 
-La pantalla **solo** lee `State` a través de `lecturas`, `flujos` y unos pocos campos estructurales, y **solo** cambia
-el estado con `mandar`. Así los dos agentes trabajan en paralelo desde el día 1 con `fixtures.ts`.
+La pantalla **solo** lee `State` a través de `lecturas`, `flujos` y unos pocos campos estructurales (`recipientes` y
+`fases` para dibujar niveles y fases, `valvulas`, `valvulasLazo`, `motores`, `inputs.lazos`, `inputs.presel`,
+`totales`, `cronometros`, `campo`, `alarms`, `samples`, `hist`, `receptores`, `destinoHoja`), y **solo** cambia el
+estado con `mandar`. Así los dos agentes trabajan en paralelo con `fixtures.ts`. **El código manda**: el texto
+completo y comentado está en `src/sim/reactor/v2/tipos.ts` (historial de cambios en su cabecera). Resumen:
 
-```ts
-export type Componente = "tol" | "ax21" | "b" | "ax22" | "ax22s" | "imp" | "hx" | "ha" | "agua" | "sal" | "semilla";
-export type Masa = Record<Componente, number>; // kg
+- **Ids**: `RecipienteId` (los 5 HT, R-204, las dos bolas S-204 y S-206, D-204, T-207…T-210, y los sumideros C-215 y
+  FN-210), `XvId` y `HvId` (juntos, `ValvulaId`), `ValvulaLazoId` (PV-204N/V/P, TV-204H/W/G), `MotorId` (con P-208),
+  `LazoId`, `TotalizadorId`, `LineaId` (42 líneas), `PasoId` (21 pasos), `InterlockId` (I-01…I-12), `PermisivoId`
+  (P-1…P-7), `AlarmId` (las 25 de hoy y las nuevas, con plantillas por equipo: `ZA-XV-211`, `WAP-211`, `WAH-211`,
+  `PAL-211`…), `Fault` (13 de hoy + 8 nuevas), `Mirilla` (SG-204, SG-204F, SG-204S, SG-206), `AreaId`,
+  `DestinoDescarga` (`"C-215" | "FN-210"`).
+- **Materia**: `Componente` (los de 3.3 más `bic`, el bicarbonato que sobra), `Masa`, `Recipiente` `{ m, T, pGas }` y
+  `Fases` `{ reposoDesde, f, capaIntermedia, condInicial }` para el R-204 y la bola S-206.
+- **Elementos**: `Valvula` `{ cmd, pos, estado, tCmd, bloqueo }`, `Motor`, `Lazo` (modo, consigna, salida, rampa,
+  límite ΔT, modo de presión), `Preseleccion` `{ kg, preaviso, anticipo }`: en los WQ de los HT **solo avisa** (WAP y
+  WAH); en FQ-205 corta la dosificadora (decisión 12.3).
+- **Inputs** (lo que pide el operador): válvulas, motores, consigna del agitador, lazos, medio de frío, sonda, cantidades
+  objetivo, purga de S-204, corte automático (modo guiado), etiqueta.
+- **Comando**: `valvula` (XV 0/100; HV 0–100 como acción de campo), `motor`, `agitador`, `lazo`, `frio`, `sonda`,
+  `preseleccion` (kg, preaviso, anticipo), `totalizadorACero`, `purgaS204`, `corteAuto`, `campo` (`sembrar`,
+  `muestra` ipc/ph/kf, `rellenarBarrera`, `mirar` una mirilla), `ackAlarma`, `rearme`, `paroEmergencia`, `etiqueta`.
+  No hay mando de «destino»: se elige abriendo XV-210C (C-215) o XV-210F (FN-210).
+- **Salidas**: `Lectura` `{ valor, unidad, estado }` por etiqueta (las variantes en otra unidad llevan sufijo:
+  `PI-204.abs`, `LI-204.pct`, `LI-207.kg`); `Flujo` `{ activo, texto, fluido }` por línea; `EventoPausa`.
+- **State**: `version: 2`, tiempo, tramo, modo, `destinoHoja`, `recipientes`, `fases`, `r` (gas de cabeza con CO₂,
+  camisa y TCU, agitador, ebullición, TI-204V, cristal, sin corriente, sin aire, paro de emergencia), `receptores`
+  (C-215 y FN-210: listo, torta, líquido), `valvulas`, `valvulasLazo`, `motores`, `totales`, `caudales` (por línea, en
+  la unidad de `LINEAS`), `bIndicado`, `bAlimentado`, `mDescargado` (nombres de hoy), `cronometros`, `campo` (cola de
+  acciones de campo), `trips`, `alarms`, `faults`, `hist`, `samples` (ipc, ph, kf), `registros` (lo que necesitan la
+  hoja y la revisión), `pausas`, `eventos`, `auditoria`, `inputs`.
 
-export type RecipienteId =
-  | "HT-211" | "HT-212" | "HT-213" | "HT-214" | "HT-205"
-  | "R-204" | "S-204" | "D-204" | "T-207" | "T-208" | "T-209" | "FN-210" | "T-210";
-
-export type ValvulaId =
-  | "HV-211" | "XV-211" | "XV-212A" | "HV-212" | "XV-212" | "HV-213" | "XV-213" | "HV-214" | "XV-214"
-  | "HV-205" | "XV-205" | "HV-210" | "XV-210A"
-  | "XV-204N" | "XV-204V" | "XV-204RF" | "XV-204SP" | "XV-204D" | "XV-204S" | "XV-204R" | "XV-CC"
-  | "XV-204F" | "HV-204F" | "XV-207" | "XV-210" | "XV-209";
-export type MotorId = "M-204" | "P-205" | "P-206" | "P-207" | "P-209" | "P-210" | "P-204J" | "P-204JB";
-export type LazoId = "TIC-204" | "TIC-204J" | "PIC-204" | "FIC-205";
-export type TotalizadorId = "WQ-211" | "WQ-212A" | "WQ-212" | "WQ-213" | "WQ-214" | "FQ-205";
-export type Tag = string; // cualquier etiqueta de planta.ts INSTRUMENTOS
-export type LoopMode = "MAN" | "AUTO" | "CAS";
-export type TramoId = "A" | "B" | "C" | "D" | "E";
-export type Fault = /* 13 de hoy */ "agua" | "agitador" | "sensor" | "vacio" | "condensador" | "disco" | "nitrogeno"
-  | "barrera" | "valvulaB" | "caudalimetro" | "camisaSucia" | "tcuAtascada" | "corte"
-  /* nuevas */ | "htValvula" | "htN2" | "emulsion" | "conductimetro" | "receptor" | "bombaCamisa" | "vacioBomba" | "aire";
-
-export type EstadoValvula = "abierta" | "cerrada" | "abriendo" | "cerrando" | "discrepancia";
-export type Valvula = { cmd: number; pos: number; estado: EstadoValvula; bloqueo: string | null };
-export type Motor = { marcha: boolean; funciona: boolean; disparado: boolean };
-export type Lazo = {
-  modo: LoopMode; sp: number; out: number; on: boolean;
-  rampa: { destino: number; porHora: number } | null;
-  limiteDT?: number;          // solo TIC-204
-  pModo?: "presion" | "vacio"; // solo PIC-204
-};
-
-export type Inputs = {
-  valvulas: Record<ValvulaId, number>;     // lo que pide el operador, 0–100 (XV: 0 o 100)
-  motores: Record<MotorId, boolean>;
-  agitSp: number;
-  lazos: Record<LazoId, Lazo>;
-  frio: "agua" | "glicol";
-  sondaControl: "A" | "B";
-  presel: Record<TotalizadorId, number>;
-  anticipo: Record<TotalizadorId, number>;
-  purgaS204: "MAN" | "AUTO";
-  corteAuto: boolean;                       // solo modo guiado
-  etiqueta: "Limpio" | "En uso" | "Sucio";
-};
-
-export type Comando =
-  | { tipo: "valvula"; id: ValvulaId; valor: number }
-  | { tipo: "motor"; id: MotorId; marcha: boolean }
-  | { tipo: "agitador"; sp: number }
-  | { tipo: "lazo"; id: LazoId; cambios: Partial<Lazo> }
-  | { tipo: "frio"; valor: "agua" | "glicol" }
-  | { tipo: "sonda"; valor: "A" | "B" }
-  | { tipo: "preseleccion"; id: TotalizadorId; kg: number; anticipo?: number }
-  | { tipo: "totalizadorACero"; id: TotalizadorId }
-  | { tipo: "purgaS204"; valor: "MAN" | "AUTO" }
-  | { tipo: "campo"; accion: "sembrar"; kg: number }
-  | { tipo: "campo"; accion: "muestra"; que: "ipc" | "ph" | "kf" }
-  | { tipo: "campo"; accion: "rellenarBarrera" }
-  | { tipo: "rearme"; id: "M-204" | "I-10" | MotorId }
-  | { tipo: "paroEmergencia" }
-  | { tipo: "etiqueta"; valor: "Limpio" | "En uso" | "Sucio" };
-
-export type Lectura = { valor: number | string; unidad: string; estado: "normal" | "alarma" | "fuera" | "fallo" };
-export type Flujo = { activo: boolean; texto: string; fluido: "organica" | "acuosa" | "suspension" | "vapor" | "agua"
-  | "glicol" | "n2" | "vacio" | "co2" | "aceite" };
-export type EventoPausa = { t: number; tipo: "alarma" | "interlock" | "preseleccion" | "laboratorio" | "cronometro"
-  | "fase" | "consigna" | "ebullicion" | "turno" | "nivel"; texto: string };
-
-export type State = {
-  version: 2;
-  t: number; tramo: TramoId; modo: "realista" | "aprendizaje";
-  recipientes: Record<RecipienteId, { m: Masa; T: number; pGas: number }>; // pGas en bar a
-  r: {                         // lo propio del reactor (gas, camisa, agitador, fases, cristal)
-    nN2: number; nO2: number; nCO2: number; tj: number; tjIn: number; tjOut: number; circ: number;
-    pDisco: number; discoRoto: boolean; psvAbierta: boolean; rpm: number; agitDisparado: boolean; barrera: number;
-    reposoDesde: number | null; decantado: number; ragL: number; espuma: boolean;
-    cristal: { sembrado: number | null; nucleacion: "no" | "siembra" | "espontanea"; finos: number; costra: number };
-    tcu: { medio: "agua" | "glicol"; cambiandoHasta: number | null; u: number; iMasa: number; iJacket: number; jSpCalc: number };
-    tmSensorCongelado: number | null; sinCorriente: boolean; sinAire: boolean;
-  };
-  valvulas: Record<ValvulaId, Valvula>;
-  motores: Record<MotorId, Motor>;
-  totales: Record<TotalizadorId, number>;
-  bIndicado: number; bAlimentado: number; mDescargado: number;   // nombres de hoy
-  cronometros: { id: string; desde: number; cumpleEn: number; activo: boolean; cumplido: number | null }[];
-  trips: string[]; alarms: Alarm[]; faults: FaultState[];        // tipos de hoy
-  hist: Hist[]; samples: Sample[];                               // Hist ampliado; Sample con `que`
-  registros: Registros;        // máximos, mínimos, horas, purgas, ciclos… lo que lee la hoja y la revisión
-  eventos: { t: number; texto: string }[];
-  auditoria: { t: number; quien: "operador" | "DCS"; que: string; antes: string; despues: string }[];
-  inputs: Inputs;
-};
-```
-
-Funciones que exporta `model.ts` (firmas fijas desde el día 0, aunque el cuerpo llegue después):
+Funciones que exporta `model.ts` (firmas fijas desde la fase 0):
 
 ```ts
-newState(o?: { averias?: Fault[]; tramo?: TramoId; modo?: "realista" | "aprendizaje" }): State
-step(s: State, dt?: number): void
+newState(o?: { averias?: Fault[]; tramo?: TramoId; modo?: ModoJuego; destinoHoja?: DestinoDescarga }): State
+step(s: State, dt?: number): void                     // dt en s, en pasos de 1 s
 mandar(s: State, c: Comando): string | null           // null = hecho; texto = motivo del rechazo
 lecturas(s: State): Record<Tag, Lectura>
-flujos(s: State): Record<string, Flujo>               // clave = id de línea de planta.ts
+flujos(s: State): Record<LineaId, Flujo>
 eventosPausa(s: State, desde: number): EventoPausa[]
 avisar(s: State, texto: string): void
 pedirPista(s: State): { id: Fault; n: number } | null
+proximaReparacion(s: State): number | null
 ackAlarm(s: State, id?: string): void
-fmt, fmtHora                                            // de hoy
+spEfectiva(s: State, id: LazoId): number              // consigna de camisa calculada en CAS
+fmt, fmtHora                                          // de hoy
 ```
 
 ### 10.3 Fases y reparto
 
 | Fase | Motor (`src/sim/reactor`) | Pantalla (`src/components/sim/reactor`) | Termina cuando |
 |---|---|---|---|
-| 0 (1 día) | `tipos.ts`, `planta.ts` completos; `model.ts` con firmas y un `step` que solo mueve válvulas; `fixtures.ts` con 3 estados | Lee el documento y `planta.ts`; esqueleto de áreas | Los dos aprueban `tipos.ts` |
-| 1 | Recipientes y composición; válvulas con carrera; trasvases por gravedad y por bomba; preselección; reactor de hoy portado (gases, camisa monofluido, reacción, reflujo); interlocks I-01…I-06, I-12; tramo A completo | Sinóptico general y áreas HT y reactor/camisa; faceplates de XV, HV, HT, motor, lazos y TCU; barra de tiempo con «Hasta el próximo evento» y pausas | Tramo A jugable de principio a fin; check:sim 9–11 en verde |
-| 2 | Fases, CO₂, pH, conductividad, decantación, T-207; lavados; cronómetros | Área fondo, mirillas, «Tiempos de la hoja» | Tramo B jugable |
+| 0 (1 día) | **Hecha (5/12/2026)** en `src/sim/reactor/v2/`: `tipos.ts`, `planta.ts` completos; `model.ts` con firmas y un `step` que solo mueve válvulas (carrera, finales de carrera, discrepancia, posición de fallo), motores y acciones de campo; `fixtures.ts` con 4 estados | Lee el documento y `planta.ts`; esqueleto de áreas | Los dos aprueban `tipos.ts` |
+| 1 | Recipientes y composición; trasvases por gravedad y por bomba; avisos de carga (WAP/WAH) y preselección de FQ-205; reactor de hoy portado (gases, camisa monofluido, reacción, reflujo); interlocks I-01…I-06, I-12; tramo A completo | Sinóptico general y áreas HT y reactor/camisa; faceplates de XV, HV, HT, motor, lazos y TCU; barra de tiempo con «Hasta el próximo evento» y pausas | Tramo A jugable de principio a fin; check:sim 9–11 en verde |
+| 2 | Fases, CO₂, pH, conductividad, decantación en el reactor y en la bola S-206 (P-208), T-207; lavados; cronómetros | Área fondo con S-206, mirillas, «Tiempos de la hoja» | Tramo B jugable |
 | 3 | S-204, D-204, secado azeotrópico, vacío del PIC, espuma, concentración | Área cabeza, faceplates S-204/D-204, PIC en vacío | Tramo C |
-| 4 | Cristalización, descarga, FN-210, T-208, limpieza, T-209, T-210 | Tendencias nuevas, vista de cristales | Tramos D y E |
+| 4 | Cristalización, descarga a C-215 o FN-210, T-208, limpieza, T-209, T-210 | Tendencias nuevas, vista de cristales | Tramos D y E |
 | 5 | Hoja (6), revisión (6.3), averías nuevas (7) y `evaluarRespuestas`, `tramos.ts`, misiones v2 y v1 congelada, guardado v2 | `HojaPanel`, `Review`, `GuiaPanel` con 21 pasos, pantalla de inicio (tramo, modo), registro de acciones, aviso de partida v1 | check:sim completo; lote completo por la interfaz |
 | 6 | `docs/simulador-reactor.md`, lecciones de 9.4, `practica.ts`, `backup.ts`, CLAUDE.md | Accesibilidad (axe-core claro y oscuro), móvil a 360 px, Playwright: lote completo sin averías y con dos averías | lint, tsc, check:sim, check:certs, check, build y build:operador en verde |
-| 7 (opcional) | Camisa de vapor/agua directos con purga, si Victor lo pide | Faceplate de purga | — |
+| 7 | Descartada (decisión 12.2: camisa monofluido con TCU) | — | — |
 
 Coordinación: el agente de motor es dueño de `tipos.ts` y `planta.ts`; cualquier cambio se anuncia y se versiona en
 el propio archivo (comentario «cambio n.º y fecha»). La pantalla no importa nada de `fisica/` ni de `control.ts`.
@@ -1148,8 +1188,9 @@ Coherencia física (con tolerancias):
 
 1. Inertización: O₂ por ciclo 4,2 / 0,84 / 0,17 % (± hoy).
 2. Carga por gravedad de 2610 kg en 14–20 min; caudal máximo con HV al 100 % entre 190 y 215 L/min; con HV al 50 %
-   ≤ 120 L/min; el caudal al final es un 10–20 % menor que al principio; XV-211 cierra sola y WQ-211 queda en
-   2600–2620; con anticipo 0, entre 2610 y 2620.
+   ≤ 120 L/min; el caudal al final es un 10–20 % menor que al principio; WAP-211 salta a 2560 kg y WAH-211 a 2610 kg
+   **sin mover XV-211**; si el operador manda cerrar a 2605 kg, WQ-211 queda en 2600–2620; si no cierra, la carga sigue
+   hasta vaciar el HT (o hasta I-04) y la revisión lo señala. FQ-205 sí para P-205 a 600 kg.
 3. Con la avería htN2 el caudal cae por debajo del 30 % antes de 1000 L y PI-211 < −0,05 bar g.
 4. Calentar 20 → 70 °C en 60–85 min; adición a 600 kg/h entre 68 y 75 °C; a 55 °C acumula B > 200 kg; a 1200 kg/h
    supera 75 °C (hoy). Máximo teórico 11–13,5 kg/min con agua (hoy).
@@ -1160,7 +1201,9 @@ Coherencia física (con tolerancias):
    > 0,5 bar g. Sin agitar y luego agitando: pico de CO₂ mayor que con agitación desde el principio.
 9. Decantación: con 30 min de reposo y corte por AAL-204C, a T-207 van 980–1060 kg y < 2 kg de AX-22; cortando a los
    10 min, quedan en el reactor > 50 L de acuosa; dejando correr 100 L de más, a T-207 van > 5 kg de AX-22 y la revisión
-   lo señala. HX final en la orgánica 6–12 kg.
+   lo señala. HX final en la orgánica 6–12 kg. Bola S-206 (lavado 2 con la hoja): a T-207 van 620–660 kg y < 2 kg de
+   AX-22; la bola queda vacía; P-208 devuelve la orgánica; con 5 min de reposo en la bola y vaciado hasta ver orgánica,
+   pasa banda y la revisión lo señala.
 10. Secado: TI-204V empieza en 84–92 °C y pasa de 109 °C en 30–70 min de ebullición; S-204 recoge 22–30 kg de agua con
     purga a 40 L; sin purgar, llega al rebose y el secado no termina en 120 min.
 11. Concentración con la hoja: sin espuma; la masa entre 62 y 68 °C; D-204 recoge 1000–1180 L; LI-204 final 2150–2250 L;
@@ -1170,7 +1213,8 @@ Coherencia física (con tolerancias):
     46 y 50 °C; con rampa de 60 min, índice de finos > 0 y hallazgo; la masa llega a ≤ 5 °C como mucho 20 min después
     de la consigna; ΔT camisa-masa ≤ 15 °C con el límite puesto; rendimiento 90–95 %.
 13. Descarga: 2200 L en 20–30 min; agitador parado por I-06 al bajar de 500 L; producto en el fondo < 5 kg; T-208 recibe
-    el filtrado y el aclarado; masa total cuadra ± 2 % (balance de 1.3).
+    las aguas madres y el aclarado, tanto por C-215 como por FN-210; LI-215 no pasa de 300 L con la hoja; masa total
+    cuadra ± 2 % (balance de 1.3). Con destino distinto del de la hoja, hallazgo mayor; XV-210C no abre con C-215 parada.
 14. Duración total en planta del lote bien hecho: 19–22 h.
 15. Rendimiento del motor: un lote completo en Node en menos de 10 s (paso de 1 s), para que ×300 y «Hasta el próximo
     evento» vayan fluidos en el navegador.
@@ -1182,8 +1226,8 @@ Hoja, guía y ayudas:
 17. Cada `PASOS` tiene su `GUIA_PASOS` con `hacer` y `mirar` sin errores en cada fixture; cada alarma de `ALARMS` tiene
     `AYUDA_ALARMA`; cada interlock, `AYUDA_INTERLOCK`; cada instrumento de `planta.ts` sale en `lecturas`; cada línea,
     en `flujos`; cada `Comando` rechazado devuelve texto.
-18. Errores típicos (uno por caso, la revisión lo señala con su lección): carga a chorro, bicarbonato rápido, reposo
-    corto, corte tarde, secado corto, vacío sin escalones, sobreconcentrar, siembra a 58 °C, rampa de 60 min, descarga
+18. Errores típicos (uno por caso, la revisión lo señala con su lección): carga a chorro, pasarse de carga desde un HT,
+    bicarbonato rápido, reposo corto, corte tarde, reposo corto en la bola, bola sin vaciar, destino de descarga equivocado, secado corto, vacío sin escalones, sobreconcentrar, siembra a 58 °C, rampa de 60 min, descarga
     sin agitar, romper vacío sin N₂ (forzando la avería nitrogeno y abriendo XV-204V), datos inventados, firma que falta.
 19. Ciclos de inertización encadenados sin pausa cuentan tres (hoy).
 
@@ -1202,6 +1246,8 @@ Compatibilidad:
 ---
 
 ## 11. Dudas para decidir con Victor (y riesgos)
+
+Las dudas 1, 2, 3 y 5 ya están contestadas: ver el apartado 12, que manda y ya está aplicado en los apartados 0–10.
 
 Preguntas sobre **cómo se hace en general** en una planta como la suya, sin datos, documentos ni nombres de su empresa
 (CLAUDE.md, confidencialidad):
@@ -1255,3 +1301,9 @@ Riesgos:
 4. **Descarga de la suspensión a centrífuga o a filtro**, según el producto: el operador elige el destino al empezar la
    descarga (la hoja del lote dice cuál; la del lote por defecto, centrífuga C-2xx). Las aguas madres llegan a T-208
    desde cualquiera de los dos. Los dos caminos tienen su permisivo, su caudal y su hallazgo si se elige el equivocado.
+
+**Dónde quedan aplicadas** (5/12/2026): la 1 en 2.1 (S-206, P-208), 2.2, 2.3, 3.8 bis, 5 (paso 13), 6.1 (decantacion2) y
+6.3; la 2 en 3.4 (fase 7 descartada); la 3 en 0, 2.2, 2.3, 3.2 («Cantidad objetivo y aviso»), 3.12, 3.13 (WAP, WAH),
+3.14, 4.3, 5 (pasos 3, 10, 12, 19 y 20), 6.1, 6.2, 6.3, 7 (htValvula) y 10.4; la 4 en 1.2, 2.1 (C-215), 2.3 (XV-210C,
+XV-210F), 3.9, 3.12 (P-6), 5 (paso 19), 6.1 (destino) y 6.3. La centrífuga se llama C-215 (código inventado). En el
+código: `src/sim/reactor/v2/tipos.ts` y `planta.ts`.
