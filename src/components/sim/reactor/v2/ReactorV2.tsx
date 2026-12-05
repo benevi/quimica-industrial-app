@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { AREAS } from "@/sim/reactor/v2/planta";
-import { newState } from "@/sim/reactor/v2/model";
+import { lecturas, newState } from "@/sim/reactor/v2/model";
 import { FIXTURES } from "@/sim/reactor/v2/fixtures";
 import type { AreaId } from "@/sim/reactor/v2/tipos";
 import { Disclosure } from "@/components/ui";
@@ -16,15 +16,15 @@ import { Alarmas, Laboratorio, LineasActivas, Registro, ResumenAreas, Tiempos } 
 import { Tendencias } from "./Tendencias";
 import { GuiaPanel, HojaPanel, Revision } from "./Hoja";
 import { Inicio } from "./Inicio";
-import { type Hoja, newHoja } from "./hojaV2";
-import type { NuevoLote, State } from "@/sim/reactor/v2/tipos";
+import { type Hoja, newHoja, valorParaAnotar } from "@/sim/reactor/v2/hoja";
+import { CLAVE_PREFS, guardarPartida, leerPartida } from "@/sim/reactor/v2/guardado";
+import { puntoDePartida } from "@/sim/reactor/v2/tramos";
+import type { NuevoLote, State, TramoId } from "@/sim/reactor/v2/tipos";
 
-/** Partida v2 guardada en este navegador (provisional hasta que el motor publique su guardado). */
-const KEY = "quimica-app:reactor-r204-v2";
-const KEY_GUIA = "quimica-app:reactor-r204-v2-guia";
 /** Partida del simulador anterior (v1), solo para avisar de que sigue guardada. */
 const KEY_V1 = "quimica-app:reactor-r204";
-type Guardado = { version: 2; s: State; hoja: Hoja; empezado: boolean };
+/** Preferencias de este navegador (clave del motor, guardado.ts). */
+type Prefs = { guia?: boolean; pausaAuto?: boolean };
 
 /*
  * Pantalla del reactor R-204 v2 (docs/plan/reactor-v2.md, 8). Fases 1 y 2 de la pantalla: sinóptico general y por
@@ -165,42 +165,64 @@ export function ReactorV2() {
   const [hoja, setHojaState] = useState<Hoja>(newHoja());
   const [verGuia, setVerGuia] = useState(true);
   const [hayV1, setHayV1] = useState(false);
+  const [preparando, setPreparando] = useState<TramoId | null>(null);
+  const [escenario, setEscenario] = useState("ninguna");
+  const [tramoUrl, setTramoUrl] = useState<TramoId | null>(null);
+  const [hayEnCurso, setHayEnCurso] = useState(false);
   const cargado = useRef(false);
 
-  // Recupera la partida v2 y la preferencia de la guía; mira si hay una partida v1
-  useEffect(() => {
+  const leerPrefs = (): Prefs => {
     try {
-      const raw = localStorage.getItem(KEY);
-      if (raw) {
-        const d = JSON.parse(raw) as Guardado;
-        if (d?.version === 2 && d.s?.version === 2) {
-          cargar(d.s);
-          setHojaState(d.hoja ?? newHoja());
-          setEmpezado(!!d.empezado);
-        }
-      }
-      if (localStorage.getItem(KEY_GUIA) === "0") setVerGuia(false);
+      return JSON.parse(localStorage.getItem(CLAVE_PREFS) ?? "{}") as Prefs;
+    } catch {
+      return {};
+    }
+  };
+  const guardarPrefs = (p: Prefs) => {
+    try {
+      localStorage.setItem(CLAVE_PREFS, JSON.stringify({ ...leerPrefs(), ...p }));
+    } catch {
+      /* no se guarda la preferencia */
+    }
+  };
+
+  // Recupera la partida v2 (guardado del motor) y las preferencias; mira si hay una partida v1
+  useEffect(() => {
+    const d = leerPartida();
+    // «Practicar» desde una lección llega con ?tramo=B…: se abre el inicio con ese tramo elegido
+    const q = new URLSearchParams(window.location.search).get("tramo");
+    const t = q && /^[A-E]$/.test(q) ? (q as TramoId) : null;
+    setTramoUrl(t);
+    if (d) {
+      cargar(d.s);
+      setHojaState(d.hoja);
+      setEmpezado(d.started && !t);
+      setHayEnCurso(d.started);
+      setEscenario(d.scenario);
+    }
+    // Sin partida en curso que pisar, el tramo del enlace se abre directamente; si la hay, se pregunta en el inicio
+    if (t && !d?.started) empezarRef.current({ tramo: t }, "ninguna");
+    const pr = leerPrefs();
+    if (pr.guia === false) setVerGuia(false);
+    if (pr.pausaAuto === false) motor.setPausaAuto(false);
+    try {
       setHayV1(!!localStorage.getItem(KEY_V1));
     } catch {
-      /* sin almacenamiento: se empieza de cero */
+      /* sin almacenamiento */
     }
     cargado.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const guardar = useCallback(
-    (h: Hoja = hoja, e: boolean = empezado) => {
+    (h: Hoja = hoja, e: boolean = empezado, st: State = s) => {
       if (!cargado.current) return;
-      try {
-        localStorage.setItem(KEY, JSON.stringify({ version: 2, s, hoja: h, empezado: e } satisfies Guardado));
-      } catch {
-        /* almacenamiento lleno o bloqueado */
-      }
+      guardarPartida({ version: 2, s: st, hoja: h, started: e, scenario: escenario, tramo: st.tramo, modo: st.modo });
     },
-    [hoja, empezado, s],
+    [hoja, empezado, s, escenario],
   );
 
-  // Guarda cada 5 s de pantalla mientras corre el tiempo y al cambiar de hoja
+  // Guarda cada 5 s de pantalla y al anotar o firmar
   useEffect(() => {
     const id = setInterval(() => guardar(), 5000);
     return () => clearInterval(id);
@@ -213,27 +235,29 @@ export function ReactorV2() {
     guardar(h);
   };
 
-  const empezar = (o: NuevoLote) => {
-    const nuevo = newState(o);
-    cargar(nuevo);
-    const h = newHoja();
-    setHojaState(h);
-    setEmpezado(true);
-    setSel(null);
-    try {
-      localStorage.setItem(KEY, JSON.stringify({ version: 2, s: nuevo, hoja: h, empezado: true } satisfies Guardado));
-    } catch {
-      /* sin almacenamiento */
-    }
+  const empezar = (o: NuevoLote, esc: string) => {
+    const tramo = o.tramo ?? "A";
+    setPreparando(tramo);
+    // Deja pintar el aviso: generar el punto de partida de los tramos D y E tarda unos segundos
+    setTimeout(() => {
+      const lote = puntoDePartida(tramo, { averias: o.averias, destinoHoja: o.destinoHoja, modo: o.modo });
+      cargar(lote.s);
+      setHojaState(lote.h);
+      setEmpezado(true);
+      setHayEnCurso(true);
+      setEscenario(esc);
+      setSel(null);
+      setPreparando(null);
+      guardarPartida({ version: 2, s: lote.s, hoja: lote.h, started: true, scenario: esc, tramo, modo: lote.s.modo });
+    }, 60);
   };
+
+  const empezarRef = useRef(empezar);
+  empezarRef.current = empezar;
 
   const ocultarGuia = (v: boolean) => {
     setVerGuia(v);
-    try {
-      localStorage.setItem(KEY_GUIA, v ? "1" : "0");
-    } catch {
-      /* no se guarda */
-    }
+    guardarPrefs({ guia: v });
   };
   const [anuncio, setAnuncio] = useState("");
   const [fixture, setFixture] = useState("nuevo");
@@ -258,7 +282,13 @@ export function ReactorV2() {
     requestAnimationFrame(() => document.getElementById(`area-tab-${a}`)?.focus());
   }, []);
 
-  const ctx = useMemo(() => ({ s, lec, flu, sel, elegir, mandar, irArea }), [s, lec, flu, sel, elegir, mandar, irArea]);
+  const refrescar = motor.refrescar;
+  // Solo en desarrollo: deja leer el estado a las pruebas de Playwright (los mandos van siempre por la interfaz)
+  useEffect(() => {
+    if (!DEV) return;
+    (window as unknown as { __simV2?: unknown }).__simV2 = { s: () => motor.s, anotar: (id: string) => valorParaAnotar(motor.s, id), lee: (tag: string) => lecturas(motor.s)[tag]?.valor };
+  });
+  const ctx = useMemo(() => ({ s, lec, flu, sel, elegir, mandar, irArea, refrescar }), [s, lec, flu, sel, elegir, mandar, irArea, refrescar]);
 
   const irAlarmas = () => {
     const el = document.getElementById("alarmas-v2");
@@ -315,7 +345,9 @@ export function ReactorV2() {
                 setFixture(v);
                 setSel(null);
                 const f = FIXTURES.find((x) => x.id === v);
-                cargar(f ? f.crear() : newState({ modo: v === "aprendizaje" ? "aprendizaje" : "realista" }));
+                const st = f ? f.crear() : newState({ modo: v === "aprendizaje" ? "aprendizaje" : "realista" });
+                cargar(st);
+                setHojaState(newHoja());
                 setEmpezado(true);
               }}
               className="rounded-[var(--radius)] border border-line-strong bg-surface px-2 py-1 text-ink"
@@ -332,7 +364,7 @@ export function ReactorV2() {
         )}
 
         {!empezado ? (
-          <Inicio onEmpezar={empezar} hayV1={hayV1} tramosListos={["A"]} />
+          <Inicio onEmpezar={empezar} hayV1={hayV1} preparando={preparando} tramoInicial={tramoUrl ?? "A"} onSeguir={hayEnCurso ? () => setEmpezado(true) : undefined} />
         ) : (
         <>
         {verGuia ? (
@@ -347,7 +379,10 @@ export function ReactorV2() {
           vel={motor.vel}
           hastaEvento={motor.hastaEvento}
           pausaAuto={motor.pausaAuto}
-          setPausaAuto={motor.setPausaAuto}
+          setPausaAuto={(v) => {
+            motor.setPausaAuto(v);
+            guardarPrefs({ pausaAuto: v });
+          }}
           pausa={motor.pausa}
           cerrarPausa={motor.cerrarPausa}
           cambiarVel={motor.cambiarVel}

@@ -372,11 +372,11 @@ export function LazoCaja({ id, x, y, w = 150 }: { id: LazoId; x: number; y: numb
 /* ───────────────────────────── Mirillas ───────────────────────────── */
 
 export function MirillaSim({ id, x, y, lado = "r", rotulo }: { id: Mirilla; x: number; y: number; lado?: keyof typeof LADO; rotulo?: string }) {
-  const { lec } = useSim();
-  const l = lec[id];
+  const { s } = useSim();
+  const o = s.observaciones?.[id] ?? null;
   const [dx, dy, anchor] = LADO[lado];
   return (
-    <Pulsable sel={{ k: "mirilla", id }} label={`${rotulo ?? id}, mirilla de campo: ${l ? String(l.valor) : ""}`} caja={lado === "r" ? [x - 10, y - 12, 74, 26] : lado === "l" ? [x - 74, y - 12, 84, 26] : [x - 32, y - 12, 64, 46]}>
+    <Pulsable sel={{ k: "mirilla", id }} label={`${rotulo ?? id}, mirilla de campo; ${o ? `la última vez que la miraste: ${o.texto}` : "aún no la has mirado"}`} caja={lado === "r" ? [x - 10, y - 12, 74, 26] : lado === "l" ? [x - 74, y - 12, 84, 26] : [x - 32, y - 12, 64, 46]}>
       <circle cx={x} cy={y} r={7} fill="var(--vidrio)" stroke="var(--equipo)" strokeWidth={1.4} />
       <circle cx={x} cy={y} r={2.5} fill="var(--equipo)" />
       <T x={x + dx - (lado === "r" ? 2 : 0)} y={y + dy - 2} size={10} anchor={anchor} mono bold>

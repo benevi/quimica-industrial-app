@@ -1,5 +1,6 @@
 "use client";
 
+import { AYUDA_ALARMA_V2, AYUDA_INTERLOCK_V2 } from "@/sim/reactor/v2/ayudas";
 import { INSTRUMENTOS, INTERLOCKS, LAZOS, LINEAS, MOTORES, RECIPIENTES, VALVULAS } from "@/sim/reactor/v2/planta";
 import { fmt, fmtHora, kgTotal, litros } from "@/sim/reactor/v2/model";
 import type { AlarmPriority, AreaId, LazoId, LineaId, MotorId, RecipienteId, ValvulaId } from "@/sim/reactor/v2/tipos";
@@ -52,6 +53,7 @@ export function Alarmas() {
             <li key={t} className="rounded-[var(--radius)] border border-bad bg-bad-soft px-3 py-1.5 text-sm text-bad">
               <span className="font-medium">Interlock disparado </span>
               <span className="font-mono font-medium">{t}</span>: {INTERLOCKS[t].causa}. <span className="text-ink">{INTERLOCKS[t].accion}. Rearme: {INTERLOCKS[t].rearme.toLowerCase()}.</span>
+              {AYUDA_INTERLOCK_V2[t] && <span className="mt-0.5 block text-ink">Qué hacer: {AYUDA_INTERLOCK_V2[t]}</span>}
             </li>
           ))}
         </ul>
@@ -59,9 +61,10 @@ export function Alarmas() {
       {lista.length === 0 ? (
         <p className="text-sm text-muted">Sin alarmas. Cuando salte una, saldrá aquí con su prioridad (alta, media o baja) y podrás ir al equipo.</p>
       ) : (
-        <ul className="space-y-1.5">
+        <ul className="max-h-[36rem] space-y-1.5 overflow-y-auto pr-1" tabIndex={0} aria-label={`Lista de alarmas: ${lista.length}`}>
           {lista.map((a) => {
             const destino = selDeTag(a.tag);
+            const ayuda = AYUDA_ALARMA_V2[a.id];
             return (
               <li key={a.id} className={`rounded-[var(--radius)] border px-3 py-1.5 text-sm ${PRIO[a.prio].cls}`}>
                 <div className="flex flex-wrap items-center gap-x-2 text-xs">
@@ -71,6 +74,16 @@ export function Alarmas() {
                   <span>· {a.active ? (a.acked ? "reconocida" : "activa sin reconocer") : "normalizada sin reconocer"}</span>
                 </div>
                 <p className={`mt-0.5 ${a.acked ? "" : "font-medium"}`}>{a.text}</p>
+                {ayuda && (
+                  <details className="mt-1 text-ink">
+                    <summary className="cursor-pointer text-xs underline">Qué significa y qué hago</summary>
+                    <p className="mt-1 text-xs leading-relaxed">{ayuda.significa}</p>
+                    <p className="mt-1 text-xs leading-relaxed">
+                      <span className="font-medium">Qué hacer: </span>
+                      {ayuda.hacer}
+                    </p>
+                  </details>
+                )}
                 <div className="mt-1 flex flex-wrap gap-2">
                   {!a.acked && (
                     <button type="button" className="rounded-[8px] border border-current px-2 py-0.5 text-xs font-medium" onClick={() => mandar({ tipo: "ackAlarma", id: a.id })}>

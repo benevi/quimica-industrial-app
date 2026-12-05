@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FAULTS_V2 } from "@/sim/reactor/v2/model";
+import { AVERIAS_POR_TRAMO, sortearTurno } from "@/sim/reactor/v2/tramos";
 import type { DestinoDescarga, Fault, ModoJuego, NuevoLote, TramoId } from "@/sim/reactor/v2/tipos";
 
 /*
@@ -20,16 +21,28 @@ const TRAMOS: { id: TramoId; titulo: string; texto: string }[] = [
 
 type ModoAverias = "ninguna" | "sorpresa" | "turno" | "elegir";
 
-export function Inicio({ onEmpezar, hayV1, tramosListos }: { onEmpezar: (o: NuevoLote) => void; hayV1: boolean; tramosListos: TramoId[] }) {
-  const [tramo, setTramo] = useState<TramoId>("A");
+const ORDEN: TramoId[] = ["A", "B", "C", "D", "E"];
+
+export function Inicio({ onEmpezar, hayV1, preparando, tramoInicial = "A", onSeguir }: {
+  onEmpezar: (o: NuevoLote, escenario: string) => void; hayV1: boolean; preparando: TramoId | null; tramoInicial?: TramoId; onSeguir?: () => void;
+}) {
+  const [tramo, setTramo] = useState<TramoId>(tramoInicial);
+  useEffect(() => setTramo(tramoInicial), [tramoInicial]);
   const [modo, setModo] = useState<ModoJuego>("realista");
   const [destino, setDestino] = useState<DestinoDescarga>("C-215");
   const [averias, setAverias] = useState<ModoAverias>("ninguna");
   const [elegidas, setElegidas] = useState<Fault[]>([]);
   const empezar = () => {
-    const pick = (n: number) => [...FAULTS_V2].sort(() => Math.random() - 0.5).slice(0, n).map((f) => f.id);
-    const lista = averias === "sorpresa" ? pick(1) : averias === "turno" ? pick(2 + Math.round(Math.random())) : averias === "elegir" ? elegidas : [];
-    onEmpezar({ tramo, modo, destinoHoja: destino, averias: lista });
+    // Solo las averías que pueden salir desde el tramo elegido en adelante
+    const i = ORDEN.indexOf(tramo);
+    const posibles = AVERIAS_POR_TRAMO.slice(i).flat();
+    const sorpresa = () => [posibles[Math.floor(Math.random() * posibles.length)]];
+    const turno = () => {
+      const t = sortearTurno().filter((f) => posibles.includes(f));
+      return t.length ? t : sorpresa();
+    };
+    const lista = averias === "sorpresa" ? sorpresa() : averias === "turno" ? turno() : averias === "elegir" ? elegidas : [];
+    onEmpezar({ tramo, modo, destinoHoja: destino, averias: lista }, averias);
   };
   const radio = "mt-1 h-4 w-4 shrink-0 accent-[var(--accent)]";
   return (
@@ -42,25 +55,31 @@ export function Inicio({ onEmpezar, hayV1, tramosListos }: { onEmpezar: (o: Nuev
           Reactor vitrificado <span className="font-mono">R-204</span> de <span className="font-mono">6000 L</span> con camisa y TCU, cinco tanques de cabeza, bola de cabeza <span className="font-mono">S-204</span>, bola de fondo <span className="font-mono">S-206</span>, receptor <span className="font-mono">D-204</span> y destinos <span className="font-mono">C-215</span> o <span className="font-mono">FN-210</span>. Producto ficticio <span className="font-mono">AX-22</span>.
         </p>
       </div>
+      {onSeguir && (
+        <p className="flex flex-wrap items-center gap-2 rounded-[var(--radius)] border border-line bg-soft px-3 py-2 text-sm text-ink">
+          Tienes un lote en curso. Si empiezas otro, se pierde.
+          <button type="button" onClick={onSeguir} className="rounded-[8px] border border-line-strong bg-surface px-2.5 py-1 font-medium hover:border-accent hover:text-accent">
+            Seguir con el lote en curso
+          </button>
+        </p>
+      )}
       {hayV1 && (
         <p className="rounded-[var(--radius)] border border-[var(--color-signal)] bg-signal-soft px-3 py-2 text-sm text-ink">
           Tienes una partida del simulador anterior del reactor guardada en este navegador. No se pierde: sigue en{" "}
-          <Link className="underline" href="/simulador/reactor">
-            el reactor de siempre
+          <Link className="underline" href="/simulador/reactor-v1">
+            la versión anterior del reactor
           </Link>
-          . Esta versión empieza aparte.
+          , donde puedes terminarla. Esta versión empieza aparte.
         </p>
       )}
       <fieldset className="space-y-2">
         <legend className="t-card text-ink">Dónde empiezas</legend>
         {TRAMOS.map((t) => {
-          const listo = tramosListos.includes(t.id);
           return (
-            <label key={t.id} className={`flex gap-2 text-sm ${listo ? "text-ink" : "text-muted"}`}>
-              <input type="radio" name="tramo" className={radio} checked={tramo === t.id} disabled={!listo} onChange={() => setTramo(t.id)} />
+            <label key={t.id} className="flex gap-2 text-sm text-ink">
+              <input type="radio" name="tramo" className={radio} checked={tramo === t.id} onChange={() => setTramo(t.id)} />
               <span>
                 <span className="font-medium">{t.titulo}</span>
-                {!listo && " (aún no disponible)"}
                 <span className="block text-muted">{t.texto}</span>
               </span>
             </label>
@@ -129,7 +148,12 @@ export function Inicio({ onEmpezar, hayV1, tramosListos }: { onEmpezar: (o: Nuev
           </ul>
         )}
       </fieldset>
-      <button type="button" onClick={empezar} disabled={averias === "elegir" && elegidas.length === 0} className="inline-flex items-center justify-center rounded-[9px] bg-accent px-4 py-2.5 font-medium text-[var(--on-accent)] hover:bg-accent-ink disabled:opacity-50">
+      {preparando && (
+        <p role="status" className="text-sm text-ink">
+          Preparando el tramo {preparando}: el operador automático hace el lote hasta ese punto. Tarda unos segundos…
+        </p>
+      )}
+      <button type="button" onClick={empezar} disabled={preparando !== null || (averias === "elegir" && elegidas.length === 0)} className="inline-flex items-center justify-center rounded-[9px] bg-accent px-4 py-2.5 font-medium text-[var(--on-accent)] hover:bg-accent-ink disabled:opacity-50">
         Empezar el lote
       </button>
     </section>

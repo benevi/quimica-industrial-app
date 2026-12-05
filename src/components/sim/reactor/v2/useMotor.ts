@@ -38,7 +38,8 @@ export function useMotor(crear: () => State) {
         const t0 = s.t;
         step(s, 1);
         acc -= 1;
-        const ev = eventosPausa(s, t0);
+        // Cada evento dice desde qué velocidad pausa (4.3); «hasta el próximo evento» para en cualquiera
+        const ev = eventosPausa(s, t0).filter((p) => hastaEvento || velocidad >= (p.velocidadMin ?? 0));
         if (ev.length && (pausaAutoRef.current || hastaEvento)) {
           parar = ev;
           break;

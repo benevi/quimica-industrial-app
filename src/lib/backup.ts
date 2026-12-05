@@ -22,6 +22,9 @@ export const KEY_LABELS: Record<string, string> = {
   "quimica-app:erp:v1": "Simulador ERP",
   "quimica-app:nutsche:v1": "Lote en curso del filtro-secador Nutsche",
   "quimica-app:auditoria:v1": "Auditoría de hojas de producción",
+  "quimica-app:reactor-r204": "Lote en curso del reactor R-204 (versión anterior)",
+  "quimica-app:reactor-r204:v2": "Lote en curso del reactor R-204",
+  "quimica-app:reactor-r204-prefs": "Preferencias del simulador del reactor (guía, pausas)",
 };
 
 export function collectBackup(): Backup {

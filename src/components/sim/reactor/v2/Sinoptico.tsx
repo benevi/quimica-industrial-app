@@ -69,6 +69,24 @@ const HT_COL: { id: HtId; cx: number; linea: LineaId; hv: ValvulaId; xv: Valvula
 const Y_COLECTOR = 334;
 const X_ENTRADA = 322; // tubuladura de carga del R-204
 
+/** Lazo en dos líneas (columnas estrechas): etiqueta y modo, consigna y medida. Abre su faceplate. */
+function LazoLinea({ id, x, y }: { id: "FIC-205"; x: number; y: number }) {
+  const { s, lec } = useSim();
+  const lz = s.inputs.lazos[id];
+  const pv = lec["FI-205"];
+  const modo = lz.on ? lz.modo : "fuera";
+  return (
+    <Pulsable sel={{ k: "lazo", id }} label={`${id}, ${lz.on ? lz.modo : "fuera de servicio"}, consigna ${fmt(lz.sp, 0)} kg/h, medida ${pv ? pv.valor : "—"} kg/h`} caja={[x - 3, y - 11, 70, 28]}>
+      <T x={x} y={y} size={9.5} mono suave>
+        {`${id} ${modo}`}
+      </T>
+      <T x={x} y={y + 12} size={10.5} mono>
+        {`${pv ? fmt(Number(pv.valor), 0) : "—"}/${fmt(lz.sp, 0)} kg/h`}
+      </T>
+    </Pulsable>
+  );
+}
+
 /** Totalizador en tres líneas: etiqueta, total y objetivo. Abre su faceplate. */
 function TotLinea({ id, x, y }: { id: TotalizadorId; x: number; y: number }) {
   const { s } = useSim();
@@ -125,13 +143,14 @@ function RegionHT({ parte }: { parte?: Parte }) {
       {ver(parte, "b") && (
         <>
       {/* HT-205 y la dosificación de B */}
-      <Linea id="HT205-R204" d={`M390 144 V${Y_COLECTOR} H${X_ENTRADA} V510`} texto={[404, 266]} />
+      <Linea id="HT205-R204" d={`M390 144 V${Y_COLECTOR} H${X_ENTRADA} V510`} />
+      <LazoLinea id="FIC-205" x={404} y={266} />
       <Recipiente id="HT-205" x={360} y={70} w={60} h={74} />
       <LectLinea tag="WI-205" x={404} y={160} />
       <Valv id="HV-205" x={390} y={190} vertical />
       <Bomba id="P-205" x={390} y={218} />
-      <Valv id="XV-205" x={390} y={246} vertical />
-      <TotLinea id="FQ-205" x={404} y={286} />
+      <Valv id="XV-205" x={390} y={242} vertical />
+      <TotLinea id="FQ-205" x={404} y={298} />
         </>
       )}
     </g>

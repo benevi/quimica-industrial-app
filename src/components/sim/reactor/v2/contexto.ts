@@ -27,6 +27,8 @@ export type Sim = {
   /** Manda un comando al motor. Devuelve null si se hizo o el motivo del rechazo. */
   mandar: (c: Comando) => string | null;
   irArea: (a: AreaId) => void;
+  /** Vuelve a pintar tras cambiar el estado con una función del motor que no es `mandar` (avisar, pedirPista). */
+  refrescar: () => void;
 };
 
 export const SimCtx = createContext<Sim | null>(null);

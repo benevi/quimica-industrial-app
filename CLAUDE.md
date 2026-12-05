@@ -82,6 +82,7 @@ npm run check:repaso   # tarjetas de repaso y fichas FDS
 npm run check:media    # imágenes y vídeos: archivo existe y tiene créditos
 npm run check:cloud    # lógica de sincronización con la nube (src/lib/cloud.ts)
 npm run check:sim      # simulador de planta: lote completo, informe de QA y Nutsche (src/sim)
+npm run check:sim-v2   # reactor R-204 v2: lote completo, errores, averías y misiones (src/sim/reactor/v2)
 npm run check:problemas # banco de problemas: cada generador da cuentas coherentes (src/problemas)
 npm run check:operador # edición de operador: índice, ajustes, textos, licencias y que no cargue simuladores ni SAP
 
@@ -122,9 +123,15 @@ Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido c
   - `media.ts`: imágenes (`public/media`), señales ISO 7010, vídeos por lección (`lessonMedia`).
 - `src/sim/`: motor del simulador. `engine.ts` (lote FX-101, incidentes en `INCIDENTS` + `raise()`), `nutsche.ts`
   (filtro-secador FD-401, modo relevo de turno), `audit.ts` (hojas con errores para auditar, `AUDIT_CASES`), `review.ts`.
-  `reactor/model.ts` y `reactor/hoja.ts`: reactor R-204 con modelo físico segundo a segundo (camisa Q = U·A·ΔT, cascada de
-  temperatura, reacción con acumulación, presión con N₂, vacío y vapor, interlocks, alarmas por prioridad, averías) y
-  hoja con revisión de calidad. Parámetros y coherencia con las lecciones en `docs/simulador-reactor.md`.
+  `reactor/v2/`: reactor R-204 v2 (diciembre de 2026, rediseño pedido por Victor para que se parezca a la planta real;
+  especificación en `docs/plan/reactor-v2.md`, parámetros y coherencia con las lecciones en `docs/simulador-reactor.md`):
+  tanques de cabeza HT que cargan por gravedad al abrir su válvula (la carga la corta el operador; solo avisa), camisa
+  monofluido con TCU y cascada, reacción con acumulación, lavados con decantación en el reactor o en la bola de fondo
+  S-206, secado azeotrópico con la bola de cabeza S-204, concentración a vacío a D-204, cristalización con siembra,
+  descarga a centrífuga C-215 o filtro FN-210 con aguas madres a T-208 y limpieza; válvulas con carrera, enclavamientos,
+  permisivos, 21 averías, hoja de 21 pasos, tiempos reales (unas 25 h de planta) con aceleración y pausas, tramos A–E
+  (`?tramo=`). Guardado en `quimica-app:reactor-r204:v2`; pruebas en `npm run check:sim-v2`. El reactor anterior
+  (`reactor/model.ts`, `hoja.ts`) queda en `/simulador/reactor-v1` solo para partidas antiguas.
 - `src/components/sim/`: vista de planta, paneles SCADA de equipos (`Equipment.tsx`), pestañas entre modos (`SimModes.tsx`),
   pantalla del reactor en `reactor/`.
 - `src/certs/`: certificaciones. `misiones-planta.ts` (misiones de los simuladores, ids estables), `prep.ts` (temario oficial), `bancos/*` y `casos.ts` (**añadir solo al final**: el índice

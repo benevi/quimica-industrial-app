@@ -78,7 +78,7 @@ function Lecturas({ tags }: { tags: string[] }) {
   );
 }
 
-const tagsDe = (equipo: string) => INSTRUMENTOS_LISTA.filter((i) => i.equipo === equipo).map((i) => i.tag);
+const tagsDe = (equipo: string) => INSTRUMENTOS_LISTA.filter((i) => i.equipo === equipo && !i.tag.startsWith("SG-")).map((i) => i.tag);
 
 /** Botón que abre el faceplate de otro elemento relacionado. */
 function Ir({ sel, children }: { sel: Sel; children: ReactNode }) {
@@ -107,7 +107,7 @@ function useMando() {
   return { enviar, Mensaje };
 }
 
-function Numero({ id, label, value, onChange, unidad, min, max, step = "any" }: {
+function Numero({ id, label, value, onChange, unidad, min, max }: {
   id: string; label: string; value: string; onChange: (v: string) => void; unidad?: string; min?: number; max?: number; step?: number | "any";
 }) {
   return (
@@ -115,16 +115,20 @@ function Numero({ id, label, value, onChange, unidad, min, max, step = "any" }: 
       <span className="min-w-24 text-muted">{label}</span>
       <input
         id={id}
-        type="number"
+        type="text"
         inputMode="decimal"
+        autoComplete="off"
         value={value}
-        min={min}
-        max={max}
-        step={step}
+        aria-describedby={min !== undefined || max !== undefined ? `${id}-rango` : undefined}
         onChange={(e) => onChange(e.target.value)}
         className="w-28 rounded-[var(--radius)] border border-line-strong bg-surface px-2 py-1.5 font-mono text-sm tabular-nums text-ink"
       />
       {unidad && <span className="text-muted">{unidad}</span>}
+      {(min !== undefined || max !== undefined) && (
+        <span id={`${id}-rango`} className="sr-only">
+          {`de ${min ?? "—"} a ${max ?? "—"}`}
+        </span>
+      )}
     </label>
   );
 }
@@ -576,6 +580,7 @@ function FaceRecipiente({ id }: { id: RecipienteId }) {
   const fases = id === "R-204" || id === "S-206" ? s.fases[id] : null;
   const n2Linea = esHT && id !== "HT-205" ? flu[`N2-${id.replace("-", "")}` as "N2-HT211"] : null;
   const [paro, setParo] = useState(false);
+  const [semilla, setSemilla] = useState("3");
   return (
     <div className="space-y-4">
       <dl>
@@ -642,6 +647,21 @@ function FaceRecipiente({ id }: { id: RecipienteId }) {
             <Ir sel={{ k: "tcu" }}>Camisa (TCU)</Ir>
             <Ir sel={{ k: "mirilla", id: "SG-204" }}>Mirilla SG-204</Ir>
           </p>
+          <Seccion titulo="Siembra por la tolva SH-204 (campo)">
+            <form
+              className="flex flex-wrap items-center gap-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                enviar({ tipo: "campo", accion: "sembrar", kg: num(semilla) }, s.modo === "realista" ? `Vas a campo a sembrar ${semilla} kg (1 min de planta).` : `Sembrados ${semilla} kg.`);
+              }}
+            >
+              <Numero id="kg-semilla" label="Semilla" value={semilla} onChange={setSemilla} unidad="kg" min={0} max={5} step={0.1} />
+              <button type="submit" className={boton()}>
+                Sembrar
+              </button>
+            </form>
+            <p className="text-sm text-muted">Lote de semilla AX22-SM-0101 (ficticio), en la etiqueta del saco. Hasta 5 kg por la esclusa con barrido de N₂.</p>
+          </Seccion>
           <Seccion titulo="Paro de emergencia (I-10)">
             {s.r.paroEmergencia ? (
               <button type="button" className={boton()} onClick={() => enviar({ tipo: "rearme", id: "I-10" }, "Paro de emergencia rearmado.")}>

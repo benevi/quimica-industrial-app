@@ -3,21 +3,25 @@
 import Link from "next/link";
 import { useState } from "react";
 import { INSTRUMENTOS, LAZOS, MOTORES, RECIPIENTES, TOTALIZADORES, VALVULAS } from "@/sim/reactor/v2/planta";
-import { fmtHora } from "@/sim/reactor/v2/model";
+import { avisar, fmt, fmtHora, pedirPista, proximaReparacion } from "@/sim/reactor/v2/model";
+import { type Hoja, CAMPOS, PASOS, anotar, fueraDeSpec, revisar } from "@/sim/reactor/v2/hoja";
+import { GUIA_PASOS, pasoActual } from "@/sim/reactor/v2/pasos";
+import { GUIA_V2 } from "@/sim/reactor/v2/guia";
+import { misionesReactorV2 } from "@/sim/reactor/v2/misiones";
+import { MisionesAviso } from "@/components/certs/MisionesAviso";
 import type { AreaId, PasoId } from "@/sim/reactor/v2/tipos";
 import { type Sel, useSim } from "./contexto";
 import { selDeTag } from "./Paneles";
-import { type Hoja, CAMPOS, PASOS, anotar, fueraDeSpec, revisar } from "./hojaV2";
 
 /*
- * Hoja de producción, revisión de Calidad y «Qué hacer ahora» del R-204 v2 (6 y 8.4). Trabajan con la hoja
- * provisional de `hojaV2.ts` (misma forma que la de la v1) hasta que el motor publique la suya.
+ * Hoja de producción, revisión de Calidad y «Qué hacer ahora» del R-204 v2 (6 y 8.4), con la hoja, la revisión, la
+ * guía de pasos y la de averías del motor (src/sim/reactor/v2).
  */
 
 const boton =
   "inline-flex min-h-9 items-center justify-center rounded-[9px] border border-line-strong bg-surface px-3 py-1.5 text-sm font-medium text-ink hover:border-accent hover:text-accent disabled:opacity-45";
 
-export const pasoActual = (hoja: Hoja): PasoId => PASOS.find((p) => hoja.firmas[p.id] === undefined)?.id ?? "cierre";
+export { pasoActual };
 
 /* ───────────────────────────── Hoja ───────────────────────────── */
 
@@ -136,7 +140,9 @@ export function Revision({ hoja }: { hoja: Hoja }) {
   const r = revisar(s, hoja);
   return (
     <div className="space-y-3">
+      <MisionesAviso ids={misionesReactorV2(s, hoja)} />
       <p className="text-lg font-semibold text-ink">{r.veredicto}</p>
+      <p className="text-sm text-muted">Crítica: pone en riesgo a las personas o la calidad del producto. Mayor: incumple la hoja y Calidad debe evaluarlo. Menor: fallo de documentación.</p>
       <ul className="list-disc space-y-0.5 pl-5 text-sm text-ink">
         {r.resumen.map((x) => (
           <li key={x}>{x}</li>
@@ -163,8 +169,59 @@ export function Revision({ hoja }: { hoja: Hoja }) {
           ))}
         </ul>
       )}
-      <p className="text-xs text-muted">Revisión provisional de la pantalla: la completa de Calidad (apartado 6.3) la publicará el motor.</p>
+      <Averias />
     </div>
+  );
+}
+
+function Averias() {
+  const { s } = useSim();
+  if (s.faults.length === 0) return null;
+  const min = (a: number, b: number) => fmt((a - b) / 60, 0);
+  return (
+    <section className="space-y-2">
+      <h3 className="t-h3 text-ink">Averías del lote y cómo se resuelven</h3>
+      {s.faults.map((f) => {
+        const g = GUIA_V2[f.id];
+        return (
+          <article key={f.id} className="rounded-[var(--radius)] border border-line p-3 text-sm">
+            <h4 className="font-medium text-ink">{g.titulo}</h4>
+            {f.desde === null ? (
+              <p className="text-muted">No llegó a aparecer en este lote.</p>
+            ) : (
+              <ul className="mt-1 space-y-0.5 text-ink">
+                <li>Empezó a las {fmtHora(f.desde)}.</li>
+                <li>{f.aviso !== null ? `Avisaste a las ${fmtHora(f.aviso)}, ${min(f.aviso, f.desde)} min después.` : "No avisaste."}</li>
+                <li className={f.respuesta === null ? "text-bad" : undefined}>
+                  {f.respuesta !== null ? `Hiciste lo que pedía (${g.clave}) a las ${fmtHora(f.respuesta)}, ${min(f.respuesta, f.desde)} min después.` : `No llegaste a ${g.clave}.`}
+                </li>
+                <li>{f.pistas > 0 ? `Pediste ${f.pistas} ${f.pistas === 1 ? "pista" : "pistas"}.` : "Sin pistas."}</li>
+              </ul>
+            )}
+            <details className="mt-2" open={f.desde !== null && f.respuesta === null}>
+              <summary className="cursor-pointer text-accent">Qué tenías que ver y qué había que hacer</summary>
+              <div className="mt-2 space-y-2 text-ink">
+                <p className="font-medium">Síntomas</p>
+                <ul className="list-disc pl-5 text-muted">{g.sintomas.map((t) => <li key={t}>{t}</li>)}</ul>
+                <p className="font-medium">Qué hacer</p>
+                <ol className="list-decimal pl-5 text-muted">{g.pasos.map((t) => <li key={t}>{t}</li>)}</ol>
+                <p><span className="font-medium">Por qué. </span><span className="text-muted">{g.porque}</span></p>
+                <p><span className="font-medium">En planta. </span><span className="text-muted">{g.enPlanta}</span></p>
+                <p className="text-muted">
+                  Repasa:{" "}
+                  {g.lecciones.map((l, k) => (
+                    <span key={l.slug}>
+                      {k > 0 && " · "}
+                      <Link className="underline" href={`/leccion/${l.slug}`}>{l.titulo}</Link>
+                    </span>
+                  ))}
+                </p>
+              </div>
+            </details>
+          </article>
+        );
+      })}
+    </section>
   );
 }
 
@@ -230,30 +287,120 @@ function ConEnlaces({ texto }: { texto: string }) {
   );
 }
 
+/** Aviso al jefe de turno y a mantenimiento, y pistas (solo si el lote tiene averías). */
+function AvisoYPistas() {
+  const { s, refrescar } = useSim();
+  const [texto, setTexto] = useState("");
+  const [pista, setPista] = useState<string | null>(null);
+  const [hecho, setHecho] = useState<string | null>(null);
+  if (s.faults.length === 0) return null;
+  const rep = proximaReparacion(s);
+  return (
+    <div className="mt-3 space-y-2 border-t border-line pt-3">
+      <form
+        className="flex flex-wrap items-end gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!texto.trim()) return;
+          avisar(s, texto.trim());
+          setHecho(`Aviso enviado a las ${fmtHora(s.t)}.`);
+          setTexto("");
+          refrescar();
+        }}
+      >
+        <label className="min-w-0 flex-1 text-sm text-ink">
+          Avisar al jefe de turno y a mantenimiento
+          <input value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Qué ves y qué has hecho" className="mt-1 block w-full rounded-[var(--radius)] border border-line-strong bg-surface px-2 py-1.5 text-ink" />
+        </label>
+        <button type="submit" className={boton}>
+          Avisar
+        </button>
+        <button
+          type="button"
+          className={boton}
+          onClick={() => {
+            const p = pedirPista(s);
+            setPista(p ? `Pista ${p.n + 1}: ${GUIA_V2[p.id].pistas[p.n]}` : "Ahora no hay nada raro que necesite pista.");
+            refrescar();
+          }}
+        >
+          Pedir pista
+        </button>
+      </form>
+      <p role="status" className="text-sm text-ink">
+        {hecho}
+        {rep !== null ? ` Mantenimiento llega a las ${fmtHora(rep)}.` : ""}
+      </p>
+      {pista && <p className="text-sm text-ink">{pista}</p>}
+      <p className="text-xs text-muted">Las pistas pedidas constan en la revisión.</p>
+    </div>
+  );
+}
+
 export function GuiaPanel({ hoja, onOcultar }: { hoja: Hoja; onOcultar: () => void }) {
+  const { s } = useSim();
   const actual = pasoActual(hoja);
   const p = PASOS.find((x) => x.id === actual)!;
+  const g = GUIA_PASOS[actual];
+  const mirar = g.mirar(s);
   return (
     <section aria-labelledby="guia-v2" className="next-step rounded-[var(--radius-lg)] border border-line bg-surface p-4 shadow-[var(--shadow)]">
       <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
-        <div>
+        <div className="min-w-0">
           <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">Qué hacer ahora</span>
           <h2 id="guia-v2" className="t-h3 mt-1 text-ink">
             {p.title}
           </h2>
+          <p className="mt-0.5 max-w-[68ch] text-sm text-ink">
+            <ConEnlaces texto={g.objetivo} />
+          </p>
         </div>
         <button type="button" className="rounded-[8px] px-2 py-1 text-sm font-medium text-accent hover:bg-accent-soft" onClick={onOcultar}>
           Ocultar la guía
         </button>
       </div>
-      <ol className="list-decimal space-y-1 pl-5 text-sm leading-relaxed text-ink">
-        {p.instr.map((t) => (
-          <li key={t}>
-            <ConEnlaces texto={t} />
-          </li>
-        ))}
-      </ol>
-      <p className="mt-2 text-xs text-muted">Pulsa una etiqueta para abrir su panel. Cuando termines, anota los datos y firma el paso en la hoja: la guía pasa al siguiente.</p>
+      <div className="grid gap-3 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <ol className="list-decimal space-y-1 pl-5 text-sm leading-relaxed text-ink">
+          {g.hacer.map((t) => (
+            <li key={t}>
+              <ConEnlaces texto={t} />
+            </li>
+          ))}
+        </ol>
+        {mirar.length > 0 && (
+          <div>
+            <p className="text-sm font-medium text-ink">Qué vigilar</p>
+            <ul className="mt-1 space-y-0.5 text-sm">
+              {mirar.map((m) => (
+                <li key={m.tag} className="flex flex-wrap justify-between gap-x-2">
+                  <span className="font-mono text-ink">
+                    <ConEnlaces texto={m.tag} />
+                  </span>
+                  <span className={`font-mono tabular-nums ${m.ok === false ? "text-bad" : "text-ink"}`}>
+                    {m.texto}
+                    {m.ok === true ? " · bien" : m.ok === false ? " · todavía no" : ""}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+      <details className="mt-2 text-sm">
+        <summary className="cursor-pointer text-accent">Por qué se hace así</summary>
+        <p className="mt-1 max-w-[68ch] text-ink">{g.porque}</p>
+        {g.tiempo && <p className="mt-1 text-muted">Velocidad: {g.tiempo}</p>}
+        {g.leccion && (
+          <p className="mt-1">
+            Repasa:{" "}
+            <Link className="underline" href={`/leccion/${g.leccion.slug}`}>
+              {g.leccion.titulo}
+            </Link>
+          </p>
+        )}
+      </details>
+      <p className="mt-2 text-xs text-muted">Pulsa una etiqueta para abrir su panel. Al terminar, anota los datos y firma el paso en la hoja: la guía pasa al siguiente.</p>
+      <AvisoYPistas />
     </section>
   );
 }
