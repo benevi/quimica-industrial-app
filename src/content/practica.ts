@@ -3,7 +3,13 @@
 
 export type Practica = { href: string; label: string; detalle: string };
 
-const REACTOR: Practica = { href: "/simulador/reactor", label: "Practicar en el reactor R-204", detalle: "Modelo físico con camisa, cascada de temperatura, interlocks y averías." };
+const REACTOR: Practica = { href: "/simulador/reactor", label: "Practicar en el reactor R-204", detalle: "Tanques de cabeza, camisa, lavados con decantación, destilación y cristalización, con interlocks y averías." };
+/** El reactor R-204 empezando en un tramo del lote (puntos de partida guardados, docs/plan/reactor-v2.md 4.2). */
+const TRAMO = (t: "A" | "B" | "C" | "D" | "E", label: string, detalle: string): Practica => ({ href: `/simulador/reactor?tramo=${t}`, label, detalle });
+const LAVADOS = TRAMO("B", "Practicar los lavados en el R-204", "Tramo B: bicarbonato con CO₂, decantación en el reactor y en la bola de fondo S-206.");
+const DESTILAR = TRAMO("C", "Practicar el secado y la concentración en el R-204", "Tramo C: secado azeotrópico con la bola S-204 y concentración a vacío con escalones.");
+const CRISTALIZAR = TRAMO("D", "Practicar la cristalización en el R-204", "Tramo D: siembra, rampa de enfriamiento y descarga a la centrífuga o al filtro.");
+const LIMPIAR = TRAMO("E", "Practicar la limpieza del R-204", "Tramo E: lavado con disolvente desde el tanque de cabeza y etiqueta de estado.");
 const LOTE = (incidencia?: string, detalle = "El lote completo FX-101, de la pesada al envasado."): Practica => ({
   href: incidencia ? `/simulador?incidencia=${incidencia}` : "/simulador",
   label: incidencia ? "Practicar esta incidencia en el lote completo" : "Practicar en el lote completo",
@@ -18,9 +24,12 @@ export const practicas: Record<string, Practica[]> = {
   "reactor-y-servicios": [REACTOR, LOTE()],
   "reactor-a-fondo": [REACTOR, LOTE("agitador", "El agitador se para en plena adición.")],
   "agitacion-a-fondo": [REACTOR, LOTE("agitador", "El agitador se para en plena adición.")],
-  "destilacion-a-fondo": [REACTOR],
-  "cristalizacion-a-fondo": [LOTE()],
-  "limpieza-a-fondo": [LOTE(undefined, "Termina el lote: equipos sucios identificados y limpieza pedida."), NUTSCHE],
+  "destilacion-a-fondo": [DESTILAR],
+  destilacion: [DESTILAR],
+  "extraccion-a-fondo": [LAVADOS],
+  "extraccion-liquido-liquido": [LAVADOS],
+  "cristalizacion-a-fondo": [CRISTALIZAR, LOTE()],
+  "limpieza-a-fondo": [LIMPIAR, LOTE(undefined, "Termina el lote: equipos sucios identificados y limpieza pedida."), NUTSCHE],
   "calor-de-reaccion": [REACTOR, LOTE("frio", "Falla el frío de la camisa en plena adición.")],
   "termoquimica-a-fondo": [REACTOR],
   "cinetica-a-fondo": [REACTOR],
@@ -35,10 +44,10 @@ export const practicas: Record<string, Practica[]> = {
   "solidos-a-fondo": [LOTE("tierra", "La pinza de puesta a tierra no da continuidad.")],
   "balanzas-y-pesada": [LOTE("bascula", "La báscula no pasa la verificación diaria.")],
   filtros: [LOTE("filtro", "El cartucho del filtro se colmata."), LOTE("junta", "Gotea una junta del filtro en plena transferencia."), NUTSCHE],
-  "filtros-a-fondo": [NUTSCHE],
-  cristalizacion: [LOTE()],
+  "filtros-a-fondo": [NUTSCHE, CRISTALIZAR],
+  cristalizacion: [CRISTALIZAR, LOTE()],
   centrifuga: [LOTE("vibracion", "La centrífuga se para por vibración alta.")],
-  "centrifuga-a-fondo": [LOTE("vibracion", "La centrífuga se para por vibración alta.")],
+  "centrifuga-a-fondo": [LOTE("vibracion", "La centrífuga se para por vibración alta."), CRISTALIZAR],
   secaderos: [LOTE("vacio", "Se pierde el vacío del secadero."), LOTE("lod", "La pérdida por secado no baja: la torta tiene grumos."), NUTSCHE],
   "secado-a-fondo": [LOTE("vacio", "Se pierde el vacío del secadero."), LOTE("lod", "La pérdida por secado no baja: la torta tiene grumos."), NUTSCHE],
   "buenas-practicas-documentacion": [AUDITORIA, LOTE()],

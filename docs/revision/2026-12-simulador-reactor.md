@@ -59,3 +59,5 @@ Capturas en `/tmp/claude-0/agente-reactor/shots/` (no se guardan en el repo).
 - **Tendencia con cursor** (leer el valor en un instante) y una escala propia para cada curva.
 - La tendencia de 8 h no cubre el lote entero (unas 11 h); valorar una ventana de 12 h.
 - Volver de un mando a la guía con un enlace «Volver a la guía» en móvil, donde el panel queda lejos.
+
+Sustituido por la v2 (docs/plan/reactor-v2.md y docs/simulador-reactor.md).

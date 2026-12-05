@@ -44,7 +44,7 @@ Sesión de verificación: 20 de noviembre de 2026. Desde esta sesión solo se po
 | Rescate: no precipitarse; entrar en la atmósfera peligrosa solo con equipo de respiración autónomo | INSST, NTP 340, «Actuación en caso de accidente» | Leído en el PDF |
 | Riesgo en salas mal ventiladas y puntos de descarga de gas inerte | INSST, NTP 340, «Situaciones donde pueden producirse atmósferas suboxigenadas» | Leído en el PDF |
 | La inertización obliga a prever el riesgo de asfixia de los trabajadores | Guía técnica del INSST, nota 35, pág. 58 | Leído en el PDF |
-| Ejemplo de planta (R-204, AO-204, KV-17, 150 mbar abs: 3,15 %, 0,47 %, 0,07 %; 3,8 % medido es unas cincuenta veces lo esperado) | Ficticio; cifras por cálculo | Recalculado (3,15; 0,4725; 0,0709; 3,8/0,0709 = 53,6) |
+| Ejemplo de planta (R-204, AO-204, KV-17, 200 mbar abs como la hoja del simulador del R-204: 4,2 %, 0,84 %, 0,17 %; 3,8 % medido es unas veinte veces lo esperado) | Ficticio; cifras por cálculo; igualado a los 200 mbar abs del simulador en diciembre de 2026 para no confundir (`docs/plan/reactor-v2.md`, 9.4) | Recalculado (4,2; 0,84; 0,168; 3,8/0,168 = 22,6) |
 | Preguntas numéricas: 2,5 bar a; 0,21 %; 1,34 %; 2 ciclos; 2,55 %; 2,2 % | Cálculo | Recalculado (2,5; 0,21; 1,344; 5,25 y 1,3125; 2,55; 2,2) |
 
 ## Lo que se quería incluir y se dejó fuera por no poder verificarlo

@@ -192,15 +192,15 @@ Si el resultado no cumple, no se sigue «por si acaso»: se hace lo que diga la 
 Los números de esta lección sirven para entender lo que ves. En planta manda siempre el procedimiento vigente (SOP): presiones, temperaturas, volúmenes y límites son los de tu hoja.
 `,
   plant: `
-Turno de tarde en el R-204. La masa del intermedio ficticio AX-22 está en tolueno, con algo de agua. La hoja dice: *«Secar azeotrópicamente a presión atmosférica con el separador S-204, purgando la fase acuosa, hasta temperatura de vapor ≥ 109 °C. Enfriar la masa a 70 °C. Hacer vacío hasta 200 mbar abs en escalones de 100 mbar cada 10 min. Concentrar con la masa ≤ 75 °C desde 3000 L hasta 1000 L. IPC: agua por Karl Fischer ≤ 0,05 %.»* (Los límites son valores de ejemplo.)
+Turno de tarde en el R-204. La masa del intermedio ficticio AX-22 está en tolueno, con algo de agua de los lavados. La hoja dice: *«Secar azeotrópicamente a presión atmosférica con la bola de decantación S-204, purgando la fase acuosa, hasta temperatura de vapor ≥ 109 °C. Enfriar la masa a 70 °C. Hacer vacío a 400 mbar abs y bajar en escalones de 50 mbar cada 10 min hasta 200 mbar abs. Concentrar al receptor D-204 con la masa ≤ 75 °C hasta 2200 L. IPC: agua por Karl Fischer ≤ 0,05 %.»* (Los límites son valores de ejemplo.)
 
-Pasas la válvula del condensador E-204 a destilación y compruebas su agua: entra a 15 °C.
+Abres la válvula del condensado a la bola S-204, cierras la del reflujo directo y compruebas el agua del condensador E-204: entra a 15 °C.
 
-El vapor sale a unos 85 °C. En el S-204 crece la capa de agua; la purgas dos veces y lo anotas. Hora y media después el vapor sube en pocos minutos a 110 °C: no queda agua.
+El vapor sale a unos 86 °C. En la S-204 crece la capa de agua; al terminar la purgas a T-207 y lo anotas: unos 24 kg. Hora y media después el vapor sube en pocos minutos por encima de 109 °C: no queda agua.
 
-Enfrías a 70 °C y empiezas a bajar la presión. Hasta unos 300 mbar abs no hierve: a 70 °C el tolueno tiene una presión de vapor de unos 272 mbar. En el escalón siguiente, al cruzar esa presión, la masa empieza a hervir de golpe y por la mirilla ves espuma que sube por el cuello. Paras el escalón, mantienes la presión y bajas la consigna de la camisa. La espuma baja en un par de minutos. Avisas al jefe de turno, que autoriza seguir con escalones de 25 mbar, y anotas la incidencia y la autorización.
+Enfrías hacia 70 °C, pero la camisa aún va caliente y la masa está a 74 °C cuando empiezas a bajar la presión. Hasta unos 300 mbar abs no hierve: a 70 °C el tolueno tiene una presión de vapor de unos 272 mbar. En el escalón de 300 a 250 mbar, con la masa más caliente de lo previsto, hierve de golpe y por la mirilla ves espuma que sube por el cuello. Paras el escalón, mantienes la presión y bajas la consigna de la camisa. La espuma baja en un par de minutos. Avisas al jefe de turno, que autoriza seguir con escalones de 25 mbar, y anotas la incidencia y la autorización.
 
-A 200 mbar abs la masa hierve a unos 63 °C: al hervir se ha enfriado sola, porque el vapor se lleva su calor latente. El D-204 se va llenando. Con 1990 L recogidos, el nivel del reactor marca 1010 L: cuadra. Paras el calor, tomas la muestra y el laboratorio da 0,03 % de agua: cumple. Enfrías y rompes el vacío con nitrógeno, despacio.
+A 200 mbar abs la masa hierve a unos 64 °C: al hervir se ha enfriado sola, porque el vapor se lleva su calor latente. El D-204 se va llenando. Empezaste con unos 3100 L; con unos 900 L recogidos, el nivel del reactor marca 2200 L: cuadra. Paras el calor, tomas la muestra y el laboratorio da 0,01 % de agua: cumple. Rompes el vacío con nitrógeno, despacio.
 `,
   batchRecord: `
 - Posición del condensador (reflujo o destilación) comprobada antes de calentar, con hora y firma.

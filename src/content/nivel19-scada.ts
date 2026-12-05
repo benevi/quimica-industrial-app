@@ -104,7 +104,7 @@ Para ALCOA+ (los principios de integridad de datos: atribuible, legible, contemp
 ### Leer una tendencia para diagnosticar
 En la lección del sistema de control viste las escalas, la rampa, el escalón y la lectura congelada. Tres hábitos más:
 
-**Elige la ventana de tiempo.** En el simulador del R-204 puedes ver 30 min, 2 h u 8 h. La corta enseña el detalle (una oscilación); la larga, la forma del lote (una rampa lenta). El simulador guarda un punto cada 10 s: lo que dure menos no lo verás.
+**Elige la ventana de tiempo.** En el simulador del R-204 puedes ver 30 min, 2 h, 8 h o 24 h (el lote entero, que dura un día). La corta enseña el detalle (una oscilación); la larga, la forma del lote (una rampa lenta). El simulador guarda un punto cada 10 s en las dos últimas horas y uno por minuto antes: lo que dure menos no lo verás, y lo antiguo se ve con menos detalle.
 
 **Mira PV, SP y OUT juntas.** Kuphaldt explica que un registro con las tres es muy útil para diagnosticar. Una salida que se mueve mucho mientras la PV sigue a la consigna **no es un problema**: el controlador está compensando perturbaciones. Lo sospechoso es otra cosa: la PV se separa de la consigna y la salida está ya al 100 %. El controlador pide todo lo que puede y no basta: falta capacidad (camisa sucia, poco caudal del fluido térmico, una válvula que no abre del todo).
 

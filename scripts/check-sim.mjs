@@ -544,7 +544,8 @@ function reactorLote(opts = {}) {
     for (const p of ps) {
       const [path, q] = p.href.split("?");
       expect(rutas.includes(path), `15: «${slug}» enlaza a una ruta del simulador (${p.href})`);
-      if (q) expect(E.EVENTS.some((e) => `incidencia=${e.id}` === q), `15: la incidencia de «${slug}» existe (${q})`);
+      if (q && path === "/simulador/reactor") expect(/^tramo=[A-E]$/.test(q), `15: el tramo del reactor de «${slug}» existe (${q})`);
+      else if (q) expect(E.EVENTS.some((e) => `incidencia=${e.id}` === q), `15: la incidencia de «${slug}» existe (${q})`);
     }
   }
   for (const sl of Object.values(G.GUIADO).flatMap((x) => x.lecciones.map((l) => l.slug))) expect(!!C.getLesson(sl), `15: la lección «${sl}» del modo guiado existe`);

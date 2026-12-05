@@ -194,7 +194,7 @@ La hoja dice: *«Cargar 2610 kg de tolueno. Agitar a 90 rpm. Calentar a 70 °C c
 
 Antes de cargar miras el manómetro que hay entre el disco de ruptura y la válvula de seguridad: marca cero. El depósito del líquido de barrera tiene el nivel entre las dos marcas. La válvula del condensador está en posición de reflujo.
 
-Cargas el tolueno. Son 3000 L, la mitad del reactor, muy por encima del volumen mínimo de agitación de la ficha del equipo. Arrancas el agitador y la pantalla confirma 90 rpm.
+Cargas la solución en tolueno: baja por gravedad desde el tanque de cabeza HT-211, despacio hasta cubrir el tubo buzo y luego con la válvula abierta del todo, y cierras tú al llegar al peso. Son 3000 L, la mitad del reactor, muy por encima del volumen mínimo de agitación de la ficha del equipo. Arrancas el agitador y la pantalla confirma 90 rpm.
 
 Empiezas a calentar. Con la masa a 20 °C, la camisa no puede pasar de 70 °C. Según sube la masa, el sistema sube la camisa. Los últimos grados van lentos, como esperabas.
 

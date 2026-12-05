@@ -48,8 +48,8 @@ URL de cada documento:
 | Reloj del sistema operativo sincronizado con el de los sistemas conectados; acceso a todos los relojes restringido a personal autorizado; usuarios normales sin acceso a relojes | PIC/S PI 041-1, 9.5 | Leído |
 | Marcas de tiempo con referencia horaria clara y explicada en la documentación del sistema | FDA 2003, nota 5 | Leído |
 | Contemporáneo y coherente (orden cronológico) como atributos ALCOA+ | PIC/S 7.5 a través de la lección `alcoa-a-fondo` | Leído en la lección del repo |
-| Ventanas de tendencia del simulador: 30 min, 2 h, 8 h | `Panels.tsx` (botones 30, 120, 480 min) | Leído en el código |
-| El simulador guarda un punto de tendencia cada 10 s | `model.ts` (`if (s.t % 10 < dt) s.hist.push`) | Leído en el código |
+| Ventanas de tendencia del simulador: 30 min, 2 h, 8 h y 24 h | Simulador del R-204 v2: `docs/plan/reactor-v2.md` 8.3 (la de 24 h cubre el lote de unas 25 h) | Leído en la especificación (diciembre de 2026); la pantalla la implementa |
+| El simulador guarda un punto de tendencia cada 10 s en las dos últimas horas y uno por minuto antes | `src/sim/reactor/v2/model.ts` (`registrarHist`) y `docs/plan/reactor-v2.md` 9.1 | Leído en el código |
 | Registrar PV, SP y salida es muy útil para diagnosticar; una salida errática con la PV en consigna no es un problema del control | Kuphaldt, indicadores y registradores | Leído |
 | PV separándose con la salida al 100 % indica falta de capacidad | Razonamiento didáctico a partir del funcionamiento del lazo | No es cita; deducción explicada en el texto |
 | Curva dorada (*golden batch*): perfil de referencia a partir de lotes buenos para comparar | Fragmentos de buscador (artículo de Frontiers 2024, prensa sectorial, fabricantes) | Fragmento de buscador; se usa solo como nombre del concepto, sin cifras |

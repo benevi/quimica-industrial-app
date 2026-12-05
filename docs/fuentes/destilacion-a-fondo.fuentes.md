@@ -53,9 +53,9 @@ Documentos leídos de verdad: el capítulo «Elementary thermodynamics» del lib
 | ICH Q7 8.30: procedimientos para seguir los pasos que causan variabilidad; IPC con criterios de aceptación | ICH Q7 | Leído |
 | ICH Q7 8.33: IPC por producción y ajustes dentro de límites aprobados por calidad, todo documentado en la hoja | ICH Q7 | Leído |
 | IPC: Karl Fischer para agua, cromatografía de gases para disolvente residual | Lecciones «El agua en la muestra a fondo» y «Cromatografía de gases a fondo» (app) | App |
-| Límites del ejemplo de planta (KF ≤ 0,05 %, T vapor ≥ 109 °C, 200 mbar, ≤ 75 °C, 3000 a 1000 L) y resultado 0,03 % | Valores de ejemplo declarados | Declarado en el texto |
+| Límites del ejemplo de planta (KF ≤ 0,05 %, T vapor ≥ 109 °C, vacío a 400 mbar y escalones de 50 mbar hasta 200, ≤ 75 °C, hasta 2200 L) y resultados (vapor a unos 86 °C, 24 kg de agua, 64 °C a 200 mbar, 0,01 %) | Valores de ejemplo declarados; coinciden con el simulador del R-204 v2 (`docs/simulador-reactor.md`, `npm run check:sim-v2`) | Declarado en el texto; resultados comprobados en el simulador (diciembre de 2026) |
 | Equipos E-204, S-204, D-205; intermedio AX-22 | Ficticios (R-204 y AX-22 son los del simulador) | — |
-| 1990 + 1010 = 3000 L | Cálculo | Recalculado |
+| Unos 900 L recogidos + 2200 L que quedan ≈ 3100 L de partida | Cálculo (el simulador da 903 L y 2196 L desde 3102 L) | Recalculado |
 
 ## Lo que quería incluir y dejé fuera
 
