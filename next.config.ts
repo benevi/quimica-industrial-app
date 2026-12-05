@@ -32,8 +32,11 @@ export function cabeceras(): { key: string; value: string }[] {
   ];
 }
 
+// Con BASE_PATH (p. ej. /quimica-industrial-app para GitHub Pages) la web va en una subcarpeta (ver src/lib/ruta.ts).
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || undefined;
+
 const nextConfig: NextConfig = exportar
-  ? { output: "export", images: { unoptimized: true } }
+  ? { output: "export", images: { unoptimized: true }, basePath, trailingSlash: !!basePath }
   : {
       async headers() {
         return [{ source: "/:path*", headers: cabeceras() }];

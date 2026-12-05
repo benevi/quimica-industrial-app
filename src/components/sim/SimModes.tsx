@@ -19,7 +19,7 @@ export function SimModes() {
     <nav aria-label="Modos del simulador" className="overflow-x-auto border-b border-line">
       <ul className="flex gap-1">
         {MODES.map((m) => {
-          const on = path === m.href;
+          const on = path.replace(/(.)\/$/, "$1") === m.href;
           return (
             <li key={m.href}>
               <Link

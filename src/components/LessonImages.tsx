@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { commonsUrl, images, licenses, signs, type ImageId, type LessonMedia as Media, type LicenseKey } from "@/content/media";
 import { pictograms, type GhsCode } from "@/content/fds";
 import { GhsPictogram } from "./GhsPictogram";
+import { pub } from "@/lib/ruta";
 
 const ghsCodes = Object.keys(pictograms) as GhsCode[];
 
@@ -31,7 +32,7 @@ export function LessonImages({ media }: { media: Pick<Media, "images" | "ghs" | 
                 >
                   {/* Miniatura optimizada: se descarga a su tamaño, no la foto completa */}
                   <Image
-                    src={`/media/${im.file}`}
+                    src={pub(`/media/${im.file}`)}
                     alt={im.alt}
                     fill
                     sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
@@ -81,7 +82,7 @@ export function LessonImages({ media }: { media: Pick<Media, "images" | "ghs" | 
               return (
                 <li key={id} className="flex flex-col items-center gap-1.5 rounded-[var(--radius)] border border-line bg-white p-3 text-center text-neutral-900">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/media/senales/${s.file}`} alt={s.label} width={72} height={72} loading="lazy" className="h-[72px] w-[72px] object-contain" />
+                  <img src={pub(`/media/senales/${s.file}`)} alt={s.label} width={72} height={72} loading="lazy" className="h-[72px] w-[72px] object-contain" />
                   <span className="text-xs font-medium leading-tight">{s.label}</span>
                   <a href={commonsUrl(s.commons)} target="_blank" rel="noreferrer" className="text-[10px] text-neutral-500 hover:underline">
                     {s.code}
@@ -142,7 +143,7 @@ function Lightbox({ id, onClose }: { id: ImageId; onClose: () => void }) {
     >
       <div className="relative">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/media/${im.file}`} alt={im.alt} className="max-h-[80vh] w-full bg-white object-contain" />
+        <img src={pub(`/media/${im.file}`)} alt={im.alt} className="max-h-[80vh] w-full bg-white object-contain" />
         <button
           type="button"
           onClick={onClose}

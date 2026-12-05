@@ -9,6 +9,7 @@ import { Icon, type IconName } from "@/components/icons";
 import { Bar, Card, SectionTitle, btn } from "@/components/ui";
 import { useProgress } from "@/lib/progress";
 import { useLastLesson } from "@/components/course/lastLesson";
+import { pub } from "@/lib/ruta";
 
 const practice: { href: string; icon: IconName; title: string; text: string }[] = [
   { href: "/tarjetas", icon: "cards", title: "Repasa 5 minutos", text: "Tarjetas de vocabulario y seguridad antes del turno." },
@@ -76,7 +77,7 @@ export default function Home() {
           <div className="next-step mt-6 grid overflow-hidden sm:grid-cols-[minmax(0,15rem)_1fr]">
             <div aria-hidden className="relative hidden min-h-52 bg-soft sm:block">
               <Image
-                src={`/media/${stage ? "planta-reactores.jpg" : (fotoBloque[blockOfLevel(next.level).id] ?? "planta-reactores.jpg")}`}
+                src={pub(`/media/${stage ? "planta-reactores.jpg" : (fotoBloque[blockOfLevel(next.level).id] ?? "planta-reactores.jpg")}`)}
                 alt=""
                 fill
                 sizes="240px"
@@ -198,7 +199,7 @@ function Welcome() {
 
         <div className="next-step grid overflow-hidden sm:grid-cols-[minmax(0,15rem)_1fr]">
           <div aria-hidden className="relative hidden min-h-56 bg-soft sm:block">
-            <Image src="/media/planta-reactores.jpg" alt="" fill sizes="240px" className="object-cover" priority />
+            <Image src={pub("/media/planta-reactores.jpg")} alt="" fill sizes="240px" className="object-cover" priority />
           </div>
           <div className="p-6 sm:p-7">
             <p className="inline-flex rounded-full bg-accent-soft px-2.5 py-0.5 text-[0.8rem] font-medium text-accent">
@@ -289,7 +290,7 @@ function PathCard({ href, photo, title, en, text, cta }: { href: string; photo: 
       className="card-link group flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)]"
     >
       <span aria-hidden className="relative block h-32 bg-soft">
-        <Image src={`/media/${photo}`} alt="" fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover" />
+        <Image src={pub(`/media/${photo}`)} alt="" fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover" />
       </span>
       <span className="flex flex-1 flex-col p-5">
         <span className="t-card block group-hover:text-accent">{title}</span>
@@ -314,7 +315,7 @@ function SimulatorCard() {
       className="card-link group grid overflow-hidden rounded-[var(--radius-lg)] border border-line bg-surface shadow-[var(--shadow)] sm:grid-cols-[12rem_1fr]"
     >
       <span aria-hidden className="relative hidden min-h-36 bg-soft sm:block">
-        <Image src="/media/reactores-encamisados.jpg" alt="" fill sizes="192px" className="object-cover" />
+        <Image src={pub("/media/reactores-encamisados.jpg")} alt="" fill sizes="192px" className="object-cover" />
       </span>
       <span className="flex gap-3.5 p-5">
         <span aria-hidden className="bubble h-10 w-10 shrink-0">
