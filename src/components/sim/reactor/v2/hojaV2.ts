@@ -255,7 +255,7 @@ export function revisar(s: State, hj: Hoja): { hallazgos: Hallazgo[]; veredicto:
   const resumen = [
     `Cargado desde HT-211: ${fmt(s.totales["WQ-211"], 0)} kg (objetivo ${fmt(TOTALIZADORES["WQ-211"].objetivoHoja, 0)}).`,
     `B dosificado: ${fmt(s.bIndicado, 1)} kg.`,
-    `Agua purgada de S-204: ${fmt(r.kgAguaPurgada ?? 0, 1)} kg; destilado: ${fmt(r.volDestilado ?? 0, 0)} L.`,
+    `Agua purgada de S-204: ${fmt((r as { kgAguaPurgada?: number }).kgAguaPurgada ?? 0, 1)} kg; destilado: ${fmt((r as { volDestilado?: number }).volDestilado ?? 0, 0)} L.`,
   ];
   return { hallazgos: out, veredicto, resumen };
 }

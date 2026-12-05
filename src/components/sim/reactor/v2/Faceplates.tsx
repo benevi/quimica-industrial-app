@@ -674,7 +674,7 @@ function FaceRecipiente({ id }: { id: RecipienteId }) {
       )}
       {id === "S-204" && (
         <dl>
-          <Fila k="Agua purgada en el lote">{`${fmt(s.registros.kgAguaPurgada ?? 0, 1)} kg`}</Fila>
+          <Fila k="Agua purgada en el lote">{`${fmt((s.registros as { kgAguaPurgada?: number }).kgAguaPurgada ?? 0, 1)} kg`}</Fila>
           <Fila k="Agua llegó al rebose">{s.registros.reboseS204 ? "sí (volvió al reactor)" : "no"}</Fila>
         </dl>
       )}
@@ -688,7 +688,7 @@ function FaceRecipiente({ id }: { id: RecipienteId }) {
       {id === "D-204" && (
         <>
           <dl>
-            <Fila k="Destilado recogido en el lote">{`${fmt(s.registros.volDestilado ?? 0, 0)} L`}</Fila>
+            <Fila k="Destilado recogido en el lote">{`${fmt((s.registros as { volDestilado?: number }).volDestilado ?? 0, 0)} L`}</Fila>
             <Fila k="Arrastre de producto por espuma">{`${fmt(s.registros.arrastreEspuma, 1)} kg AX-22`}</Fila>
           </dl>
           <p className="text-sm text-muted">Por encima del 85 % no deja abrir XV-204D (P-4); al 95 % el condensado pasa solo a reflujo (I-07).</p>
