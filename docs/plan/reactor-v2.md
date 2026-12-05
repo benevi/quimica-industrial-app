@@ -1,10 +1,12 @@
 # Reactor R-204 v2: especificación del rediseño
 
 Estado: **en construcción** (5/12/2026). Fase 0 hecha: interfaz, catálogo de planta, firmas del motor y estados de
-ejemplo en `src/sim/reactor/v2/` (carpeta aparte para no romper el simulador de hoy mientras se construye). Lo
-implementan dos agentes en paralelo: uno el motor (`src/sim/reactor/v2/`) y otro la pantalla
-(`src/components/sim/reactor/`), con la interfaz de tipos del apartado 10. Las decisiones de Victor del apartado 12 ya
-están aplicadas en los apartados 0–10 (bola de fondo S-206, carga de HT cortada a mano, descarga a centrífuga o filtro).
+ejemplo en `src/sim/reactor/v2/` (carpeta aparte para no romper el simulador de hoy mientras se construye). **Fases 1 y 2
+del motor hechas** (5/12/2026): tramos A y B completos en el motor, con sus pruebas en `npm run check:sim-v2`
+(`scripts/check-sim-reactor-v2.mjs`); notas y decisiones en 10.5. Lo implementan dos agentes en paralelo: uno el motor
+(`src/sim/reactor/v2/`) y otro la pantalla (`src/components/sim/reactor/`), con la interfaz de tipos del apartado 10.
+Las decisiones de Victor del apartado 12 ya están aplicadas en los apartados 0–10 (bola de fondo S-206, carga de HT
+cortada a mano, descarga a centrífuga o filtro).
 
 Origen del encargo (Victor, operador en una planta de API): «Añadir los disolventes se tendría que hacer que cuando abres
 la válvula vaya llenando el reactor automáticamente, no dándole a un botón. También hay que tener en cuenta que el
@@ -1167,8 +1169,8 @@ fmt, fmtHora                                          // de hoy
 | Fase | Motor (`src/sim/reactor`) | Pantalla (`src/components/sim/reactor`) | Termina cuando |
 |---|---|---|---|
 | 0 (1 día) | **Hecha (5/12/2026)** en `src/sim/reactor/v2/`: `tipos.ts`, `planta.ts` completos; `model.ts` con firmas y un `step` que solo mueve válvulas (carrera, finales de carrera, discrepancia, posición de fallo), motores y acciones de campo; `fixtures.ts` con 4 estados | Lee el documento y `planta.ts`; esqueleto de áreas | Los dos aprueban `tipos.ts` |
-| 1 | Recipientes y composición; trasvases por gravedad y por bomba; avisos de carga (WAP/WAH) y preselección de FQ-205; reactor de hoy portado (gases, camisa monofluido, reacción, reflujo); interlocks I-01…I-06, I-12; tramo A completo | Sinóptico general y áreas HT y reactor/camisa; faceplates de XV, HV, HT, motor, lazos y TCU; barra de tiempo con «Hasta el próximo evento» y pausas | Tramo A jugable de principio a fin; check:sim 9–11 en verde |
-| 2 | Fases, CO₂, pH, conductividad, decantación en el reactor y en la bola S-206 (P-208), T-207; lavados; cronómetros | Área fondo con S-206, mirillas, «Tiempos de la hoja» | Tramo B jugable |
+| 1 | **Motor hecho (5/12/2026).** Recipientes y composición; trasvases por gravedad y por bomba; avisos de carga (WAP/WAH) y preselección de FQ-205; reactor de hoy portado (gases, camisa monofluido, reacción, reflujo); interlocks I-01…I-06, I-12 (y I-07…I-11, I-10); tramo A completo | Sinóptico general y áreas HT y reactor/camisa; faceplates de XV, HV, HT, motor, lazos y TCU; barra de tiempo con «Hasta el próximo evento» y pausas | Tramo A jugable de principio a fin; check:sim 9–11 en verde |
+| 2 | **Motor hecho (5/12/2026).** Fases, CO₂, pH, conductividad, decantación en el reactor y en la bola S-206 (P-208), T-207; lavados; cronómetros | Área fondo con S-206, mirillas, «Tiempos de la hoja» | Tramo B jugable |
 | 3 | S-204, D-204, secado azeotrópico, vacío del PIC, espuma, concentración | Área cabeza, faceplates S-204/D-204, PIC en vacío | Tramo C |
 | 4 | Cristalización, descarga a C-215 o FN-210, T-208, limpieza, T-209, T-210 | Tendencias nuevas, vista de cristales | Tramos D y E |
 | 5 | Hoja (6), revisión (6.3), averías nuevas (7) y `evaluarRespuestas`, `tramos.ts`, misiones v2 y v1 congelada, guardado v2 | `HojaPanel`, `Review`, `GuiaPanel` con 21 pasos, pantalla de inicio (tramo, modo), registro de acciones, aviso de partida v1 | check:sim completo; lote completo por la interfaz |
@@ -1244,6 +1246,64 @@ Compatibilidad:
     `misionesGuardadas` no falla con las dos claves presentes ni con una partida corrupta.
 
 ---
+
+### 10.5 Fases 1 y 2 del motor: qué hay y qué se decidió (5/12/2026)
+
+**Archivos** (`src/sim/reactor/v2/`): `nucleo.ts` (parámetros, masa y volumen, fases y capas del fondo, gases, alarmas y
+eventos), `fisica.ts` (trasvases desde los HT, red de agua, P-205, fondo del R-204 y bola S-206 con P-208, reposo,
+neutralización, reacción, camisa, masa y ebullición, gas de cabeza), `control.ts` (cascada con rampa y límite ΔT, rango
+partido y cambio de medio, PIC-204 en presión o vacío, WAP/WAH, FQ-205, cronómetros, registros, ciclos de inertización,
+pausas de laboratorio y de consigna), `seguridad.ts` (interlocks I-01…I-12, permisivos P-1…P-7, alarmas de v1 y de
+3.13), `averias.ts` (aparición y efecto físico de las averías de los tramos A y B; la respuesta y la revisión, fase 5) y
+`model.ts` (paso de tiempo, mandos, lecturas y flujos; sigue exportando todo lo de la fase 0). `tipos.ts`: cambio n.º 2,
+solo añade (`State.interno`, `Registros.disparos`, `Registros.co2Max`).
+
+**Pruebas** (`npm run check:sim-v2`, también en el CI): un operador automático lleva los tramos A y B usando solo
+`mandar` y `step`. Grupos de 10.4 cubiertos: 1–9, 15, 17 (lecturas, flujos, mandos rechazados con su motivo, estados de
+ejemplo), 19, 22, interlocks I-01, I-04, I-06, I-08 e I-10, pausas de 4.3 y los errores típicos de estos tramos (carga a
+chorro, pasarse de carga, bicarbonato rápido o sin agitar, reposo corto, corte tarde, reposo corto en la bola, bola sin
+vaciar, válvula de fondo con agitador). Resultados del lote bien hecho: O₂ 4,18 / 0,83 / 0,17 %; carga de 2610 kg en
+unos 18 min de caudal (192 L/min al principio con HV-211 al 100 %, 99 L/min con el tubo buzo sin cubrir, 164 L/min al
+final), WAP-211 a 2561 kg, WQ-211 final 2610 kg; calentar a 70 °C en 72 min; adición entre 71,0 y 73,7 °C; reflujo a
+115,5 °C; IPC 0 % de B y 0,16 % de impureza; enfriar a 55 °C con glicol en 84 min; bicarbonato en 23 min con 0,21 bar g
+como máximo y 173 mol de CO₂; pH 8,2; 998 kg a T-207 en la decantación 1 (0,6 kg de AX-22, unos 34 mS/cm); 636 kg desde
+la bola S-206 (0,2 kg de AX-22); 9,5 kg de HX en la orgánica al final. Rendimiento: unos 30–50 µs por paso de 1 s (el
+objetivo era ≤ 150 µs); los tramos A y B (10,5 h de planta) se simulan en 1,6 s.
+
+**Decisiones y diferencias con lo escrito arriba** (el código manda; revisar al hacer la hoja y la revisión, fase 5):
+
+1. *Presión en la carga por gravedad*. Con la fórmula de 3.2 completa, el reactor a 0,05 bar g y el HT a 0,03 restan
+   0,23 m de columna: con HV-211 al 100 % pasan unos 192 L/min, no 204 (sigue dentro de 190–215).
+2. *Bicarbonato con HV-213 al 100 %*. El CO₂ presuriza el reactor y, por la misma fórmula de 3.2, la columna del HT deja
+   de empujar: la carga se frena sola hacia 0,45 bar g (pasa de la especificación de 0,30, pero no llega a PAH). PAH,
+   espuma y, en su caso, I-03 salen con el otro error: echar el bicarbonato sin agitar y arrancar después el agitador
+   (el CO₂ acumulado sale de golpe). La prueba 8 comprueba las dos cosas así.
+3. *Decantar antes de tiempo*. Mientras se descarga (unos 7 min en el reactor, 12 min en la bola), la fase sigue
+   decantando, así que el error cuesta menos de lo que decía 10.4: a los 10 min de reposo quedan unos 30 L de acuosa
+   (no más de 50), y con 5 min de reposo en la bola se pierde poco más producto que con 20. La revisión (fase 5) lo
+   señalará por el reposo registrado en `registros.decantaciones`, que ya se guarda.
+4. *Agua en la orgánica tras los lavados*. El modelo deja solo la disuelta (0,05 % del tolueno, unos 1,5 kg); 3.7 cuenta
+   con unos 25 kg «disuelta y en gotas finas». Para el secado azeotrópico (fase 3) hay que añadir las gotas finas que no
+   decantan (VE) o subir la solubilidad; queda pendiente para la fase 3.
+5. *La adición termina a 597 kg* (como v1) y FQ-205 corta a 599,5 kg (600 − 0,5 de anticipo): dura 59,7 min. La hoja de
+   la fase 5 tiene que aceptar ese redondeo frente a «≥ 60 min».
+6. *Densidades*. AX-21 y HA van a 0,87 kg/L (no 1,1) para que 2610 kg de solución ocupen 3000 L, como en v1 y en
+   `reactor-a-fondo`. *Raoult*: como en v1, solo B, AX-22 e impureza (250 g/mol) bajan la fracción de tolueno; así la masa
+   hierve a 115,5 °C a reflujo y la concentración del 3.7 sale con x ≈ 0,85.
+7. *Reparto del HX*: en equilibrio en cada momento (no «la mitad si se agita menos de 5 min»); con la hoja da lo mismo.
+8. *Venteo*: el gas que sale por PV-204V o XV-204V pasa por el condensador; con agua, el vapor de tolueno que arrastra es
+   el de unos 25 °C (VE). Sin agua en el condensador, el de la masa.
+9. *Válvulas al empezar*: además de XV-CC, quedan abiertas del lote anterior las manuales de aislamiento HV-205 y de fondo
+   HV-204F y HV-206F (VE; la hoja de previas las nombrará en la fase 5). Cambiar PIC-204 de presión a vacío exige poner a
+   la vez la consigna en su unidad (si no, se rechaza: evita confundir 0,05 bar g con 0,05 mbar abs).
+10. *Valores de ejemplo nuevos* (marcados «VE» en el código): sangrado de N₂ del PIC-204 en vacío 0,2 mol/s y banda de
+    ±10 mbar; cuello TI-204V sin ebullición a 20 + 0,3 × (Tm − 20); cp del agua 4180 y de las sales 1000 J/(kg·K);
+    conductividad de la capa intermedia 0,6 y de la banda 0,5 de la acuosa clara; banda dispersa con tanta orgánica
+    como acuosa; S-204 rebosa a 150 L (fase 3 lo afina); condensado a 30 °C; calor latente del vapor de la TCU 2086 kJ/kg
+    (solo para el caudal que se muestra); caudales mostrados de agua de torre y glicol de la TCU (25 y 20 m³/h al 100 %).
+11. *Averías*: ya aparecen y actúan las de los tramos A y B (las 13 de v1, htValvula, htN2, emulsion, conductimetro y
+    aire). receptor deja 600 L en D-204 desde el principio; receptor, bombaCamisa, vacioBomba y nitrogeno se disparan en
+    la fase 3. La respuesta del operador, las pistas y su revisión son de la fase 5.
 
 ## 11. Dudas para decidir con Victor (y riesgos)
 

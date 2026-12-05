@@ -1,49 +1,46 @@
 // Reactor R-204 v2: motor del simulador (docs/plan/reactor-v2.md).
 //
-// FASE 0: firmas definitivas de la interfaz (apartado 10.2) y un `step` que de momento SOLO mueve las válvulas con su
-// carrera, sus finales de carrera, la discrepancia y la posición de fallo sin aire, más la cola de acciones de campo,
-// los cambios de turno y el historial. La física (trasvases, gases, camisa, fases, destilación, cristalización…) llega
-// en las fases 1 a 4; hasta entonces `caudales` y el inventario solo cambian con los mandos o con los estados de
-// ejemplo de `fixtures.ts`. `lecturas` y `flujos` ya leen el estado completo, para que la pantalla trabaje con datos.
+// FASES 1 y 2 (5/12/2026): recipientes con su composición; cargas por gravedad desde los HT (caudal ∝ √altura y
+// apertura; el peso del HT baja y el nivel del reactor sube solos; el DCS solo avisa con WAP y WAH y el operador corta,
+// decisión 12.3); llenado de HT-212 desde la red; dosificación de B con FQ-205, que sí para sola; reactor de v1 portado
+// (gases con N₂, venteo, vacío y fugas; camisa monofluido con TCU, rango partido y cascada; reacción con acumulación;
+// ebullición y reflujo); interlocks I-01…I-12 y permisivos; fases líquidas con reposo, banda dispersa y capa
+// intermedia; CO₂ del bicarbonato; pH y conductividad; decantación por la válvula de fondo a T-207 y a la bola de fondo
+// S-206, con su reposo y su vuelta con P-208 (decisión 12.1); cronómetros de la hoja y pausas automáticas.
+// Llegan después: S-204 y D-204 con el secado azeotrópico y la concentración (fase 3); cristalización, descarga y
+// limpieza (fase 4); hoja, revisión, respuesta a averías y tramos guardados (fase 5).
+//
+// Organización: nucleo.ts (parámetros, masa, fases, gases), fisica.ts (trasvases, fondo, reacción, camisa, ebullición,
+// gas), control.ts (lazos, avisos, cronómetros, registros), seguridad.ts (interlocks, permisivos, alarmas) y
+// averias.ts. Este archivo junta el paso de tiempo, los mandos y lo que lee la pantalla.
 //
 // Proceso, producto y equipos son ficticios. Las cifras con «VE» son valores de ejemplo (ver el documento).
 
+import { DESTINOS, INSTRUMENTOS, INSTRUMENTOS_LISTA, LAZOS, LINEAS, TOTALIZADORES, VALVULAS } from "./planta";
 import {
-  ALARMAS, DESTINOS, INSTRUMENTOS, INSTRUMENTOS_LISTA, LAZOS, LINEAS, PERMISIVOS, RECIPIENTES, TOTALIZADORES, VALVULAS,
-} from "./planta";
+  P2, abiertaOPedida, activa, auditar, averia, evento, faseInferior, fmt, fmtHora, kgTotal, litros,
+  masa, masaVacia, nivelPct, o2, pGauge, pausar, qCamisa, redondea, reparto, setAlarm, solucionAX21, tmControl, tmReal,
+  tmSondaA, volumen,
+} from "./nucleo";
+import { activarAverias } from "./averias";
+import { avisosCarga, ciclos, controlPresion, controlTemperatura, cronometros, pausasProceso, registros, valvulasLazo } from "./control";
+import { bombas, camisa, dosificarB, feedIndicado, fondo, gas, masaYEbullicion, neutralizar, reaccion, reposo, trasvasesHT } from "./fisica";
+import { alarmas, bloqueoMotor, bloqueoValvula, forzadaCerrada, interlocks } from "./seguridad";
 import {
-  COMPONENTES,
-  type AlarmId, type Comando, type Componente, type Cronometro, type DestinoDescarga, type EventoPausa, type Fases,
-  type Fault, type FaultState, type Flujo, type Fluido, type Inputs, type LazoId, type Lectura, type LineaId, type Masa,
-  type Mirilla, type MotorId, type NuevoLote, type RecipienteId, type Registros, type State, type TotalizadorId,
-  type ValvulaId, type ValvulaLazoId, type XvId,
+  type Comando, type Cronometro, type EventoPausa, type Fases, type Fault, type FaultState, type Flujo, type Fluido, type Inputs,
+  type LazoId, type Lectura, type LineaId, type Mirilla, type MotorId, type NuevoLote, type RecipienteId, type Registros,
+  type State, type TotalizadorId, type ValvulaId, type ValvulaLazoId, type XvId,
 } from "./tipos";
 
-/* ───────────────────────────── Parámetros de la fase 0 ───────────────────────────── */
-
-export const P2 = {
-  pAtm: 1.01325, // bar a
-  R: 8.314,
-  carrera: 25, // %/s: carrera de 4 s de las XV (VE)
-  discrepancia: 10, // s sin llegar al final de carrera esperado (VE)
-  campo: 60, // s de planta por acción de campo en modo realista (VE)
-  volTotalR: 6.5, // m³ de gas + líquido del R-204
-  volFondoR: 0.47, // m³ del fondo abombado
-  areaFondoR: 2.8, // m² de camisa en el fondo
-  alturaCamisa: 1.6, // m
-  U0: 300, // W/(m²·K) a 90 rpm
-  rpmRef: 90,
-  circNominal: 8, // kg/s de la TCU
-  solubAguaTol: 0.0005, // fracción en masa de agua que se disuelve en el tolueno (VE)
-  kReparto: 0.05, // reparto del HX acuosa/orgánica (VE, 3.3)
-  turnos: [8 * 3600, 16 * 3600], // 14:00 y 22:00
-} as const;
-
-/** Densidad de cada componente, kg/L (VE salvo el tolueno, `densidad-a-fondo`). Volumen = Σ m/ρ. */
-export const RHO: Record<Componente, number> = {
-  tol: 0.87, ax21: 1.1, b: 1.1, ax22: 1.1, ax22s: 1.3, imp: 1.1, hx: 1.1, ha: 1.05, agua: 1.0, bic: 2.2, sal: 2.0,
-  semilla: 1.3,
-};
+// Lo que ya exportaba la fase 0 sigue saliendo de aquí (la pantalla y fixtures.ts lo importan de model.ts)
+export {
+  P2, RHO, CP, masaVacia, masa, kgTotal, litros, volumen, nivelPct, reparto, separarFases, conductividad, faseInferior,
+  capasFondo, alturaReactor, areaMojada, coefU, qCamisa, pGauge, o2, tmReal, tmSondaA, tmControl, activa, averia,
+  hayAveriaActiva, solucionAX21, bicarbonato, setAlarm, pausar, evento, pSatTol, pSatAgua, tEbullicion, pAbsR,
+  pVaporMasa, fmt, fmtHora,
+} from "./nucleo";
+export { bloqueoMotor, bloqueoValvula } from "./seguridad";
+export { feedReal, feedIndicado, caudalGravedadHT } from "./fisica";
 
 /** Averías que se pueden elegir, con la fase en la que aparecen (apartado 7). */
 export const FAULTS_V2: { id: Fault; title: string; when: string }[] = [
@@ -73,133 +70,17 @@ export const FAULTS_V2: { id: Fault; title: string; when: string }[] = [
 /** Las averías que no arregla mantenimiento durante el lote (apartado 7). */
 const SIN_REPARACION: Fault[] = ["camisaSucia", "corte", "receptor", "emulsion", "aire"];
 
-/* ───────────────────────────── Masa y volumen ───────────────────────────── */
-
-export function masaVacia(): Masa {
-  return Object.fromEntries(COMPONENTES.map((c) => [c, 0])) as Masa;
-}
-
-export function masa(parcial: Partial<Masa>): Masa {
-  return { ...masaVacia(), ...parcial };
-}
-
-export const kgTotal = (m: Masa) => COMPONENTES.reduce((a, c) => a + m[c], 0);
-
-/** Volumen de líquido (y sólido) en litros. */
-export const litros = (m: Masa) => COMPONENTES.reduce((a, c) => a + m[c] / RHO[c], 0);
-
-export const volumen = (s: State, id: RecipienteId) => litros(s.recipientes[id].m);
-
-export const nivelPct = (s: State, id: RecipienteId) => (volumen(s, id) / RECIPIENTES[id].capacidadL) * 100;
-
-/**
- * Reparto en dos fases (3.3): el agua por encima de su solubilidad en el tolueno, las sales y el bicarbonato van a la
- * acuosa; el HX se reparte con K = 0,05; lo demás, a la orgánica.
- */
-export function reparto(m: Masa) {
-  const aguaDisuelta = Math.min(m.agua, m.tol * P2.solubAguaTol);
-  const aguaLibre = m.agua - aguaDisuelta;
-  const orgSinHx = m.tol + m.ax21 + m.b + m.ax22 + m.imp + m.ha + aguaDisuelta;
-  const vOrg = orgSinHx / 0.87;
-  const vAq0 = aguaLibre + m.bic / RHO.bic + m.sal / RHO.sal;
-  const fracOrgHx = vAq0 > 0.5 ? 1 / (1 + vAq0 / (P2.kReparto * Math.max(vOrg, 1))) : 1;
-  const hxOrg = m.hx * fracOrgHx;
-  const hxAq = m.hx - hxOrg;
-  const acuosaKg = aguaLibre > 0.5 ? aguaLibre + m.bic + m.sal + hxAq : 0;
-  const acuosaL = aguaLibre > 0.5 ? vAq0 + hxAq / RHO.hx : 0;
-  const organicaKg = orgSinHx + hxOrg + (acuosaKg === 0 ? aguaLibre + m.bic + m.sal + hxAq : 0);
-  const organicaL = litros(m) - acuosaL - (m.ax22s + m.semilla) / RHO.ax22s;
-  return { aguaLibre, acuosaKg, acuosaL, organicaKg, organicaL: Math.max(0, organicaL), hxAq, hxOrg };
-}
-
-/** Conductividad de una fase acuosa, mS/cm (VE: lavado 1 unos 30, lavado 2 unos 3; `extraccion-a-fondo`). */
-export function conductividad(m: Masa) {
-  const r = reparto(m);
-  if (r.aguaLibre <= 0.5) return 0.02;
-  return (500 * (m.sal + m.bic)) / r.aguaLibre + (30 * r.hxAq) / r.aguaLibre;
-}
-
-/** Qué hay en el fondo de un recipiente con fases (lo que sale primero por la válvula de fondo, 3.8). */
-export function faseInferior(s: State, id: "R-204" | "S-206"): {
-  tipo: "vacio" | "acuosa" | "intermedia" | "banda" | "organica" | "suspension"; cond: number;
-} {
-  const m = s.recipientes[id].m;
-  if (litros(m) < 1) return { tipo: "vacio", cond: 0 };
-  if (m.ax22s + m.semilla > 5 && reparto(m).acuosaL < 1) return { tipo: "suspension", cond: 0.05 };
-  const r = reparto(m);
-  const fa = s.fases[id];
-  if (r.acuosaL < 1) return { tipo: "organica", cond: 0.02 };
-  const c = conductividad(m);
-  if (fa.reposoDesde === null && fa.f < 0.05) return { tipo: "banda", cond: c * 0.5 };
-  const clara = r.acuosaL * fa.f;
-  if (clara > 5) return { tipo: "acuosa", cond: c };
-  if (fa.capaIntermedia > 1) return { tipo: "intermedia", cond: c * 0.6 };
-  return { tipo: "banda", cond: c * 0.4 };
-}
-
-/** Altura de líquido en el R-204 (m), con su fondo abombado. */
-export function alturaReactor(s: State) {
-  const v = volumen(s, "R-204") / 1000;
-  const aSec = (Math.PI * 1.8 * 1.8) / 4;
-  if (v <= P2.volFondoR) return 0.35 * (v / P2.volFondoR);
-  return 0.35 + (v - P2.volFondoR) / aSec;
-}
-
-/** Superficie de camisa mojada (m²), con la fórmula de hoy. */
-export function areaMojada(s: State) {
-  const v = volumen(s, "R-204") / 1000;
-  if (v <= 0) return 0;
-  if (v <= P2.volFondoR) return P2.areaFondoR * (v / P2.volFondoR);
-  const h = (v - P2.volFondoR) / ((Math.PI * 1.8 * 1.8) / 4);
-  return P2.areaFondoR + Math.PI * 1.8 * Math.min(h, P2.alturaCamisa);
-}
-
-/** Coeficiente global de la camisa, W/(m²·K) (3.4: × 0,2 sin agitar, × 0,6 sucia, × 0,1 sin circulación). */
-export function coefU(s: State) {
-  const fAg = s.r.rpm > 1 ? Math.min(1.2, Math.max(0.3, Math.pow(s.r.rpm / P2.rpmRef, 0.6))) : 0.2;
-  const fCirc = s.r.circ < 2 ? 0.1 : 1;
-  return P2.U0 * fAg * fCirc * (activa(s, "camisaSucia") ? 0.6 : 1);
-}
-
-/** Potencia de la camisa a la masa, W (negativa si enfría). */
-export const qCamisa = (s: State) => coefU(s) * areaMojada(s) * (s.r.tj - s.recipientes["R-204"].T);
-
-export const pGauge = (s: State) => s.recipientes["R-204"].pGas - P2.pAtm;
-
-export function o2(s: State) {
-  const n = s.r.nN2 + s.r.nO2 + s.r.nCO2;
-  return n > 0 ? (s.r.nO2 / n) * 100 : 0;
-}
-
-export const tmReal = (s: State) => s.recipientes["R-204"].T;
-
-/** Lectura de TI-204A (puede quedarse congelada con la avería «sensor»). */
-export const tmSondaA = (s: State) => s.r.tmSensorCongelado ?? tmReal(s);
-
-/** La temperatura que usa el control (sonda elegida en TIC-204). */
-export const tmControl = (s: State) => (s.inputs.sondaControl === "B" ? tmReal(s) : tmSondaA(s));
-
-/* ───────────────────────────── Averías ───────────────────────────── */
-
-export const activa = (s: State, id: Fault) => s.faults.some((f) => f.id === id && f.estado === "activa");
-export const averia = (s: State, id: Fault) => s.faults.find((f) => f.id === id);
-export const hayAveriaActiva = (s: State) => s.faults.some((f) => f.estado === "activa");
-
 /* ───────────────────────────── Estado inicial ───────────────────────────── */
 
 const XVS = (Object.keys(VALVULAS) as ValvulaId[]).filter((v): v is XvId => VALVULAS[v].tipo === "XV");
+const HVS = (Object.keys(VALVULAS) as ValvulaId[]).filter((v) => VALVULAS[v].tipo === "HV");
 const TODAS_VALVULAS = Object.keys(VALVULAS) as ValvulaId[];
 const MOTORES_IDS: MotorId[] = ["M-204", "P-205", "P-206", "P-207", "P-208", "P-209", "P-210", "P-204J", "P-204JB"];
 const LINEAS_IDS = Object.keys(LINEAS) as LineaId[];
 const TOTALES_IDS = Object.keys(TOTALIZADORES) as TotalizadorId[];
 
-/** Composición de la solución de AX-21 (1.1): por kilo, 288/2610 de AX-21, 10,4/2610 de HA y el resto tolueno. */
-export function solucionAX21(kg: number): Masa {
-  return masa({ ax21: (kg * 288) / 2610, ha: (kg * 10.4) / 2610, tol: (kg * 2311.6) / 2610 });
-}
-
-/** Solución de bicarbonato sódico al 5 % (1.1). */
-export const bicarbonato = (kg: number) => masa({ bic: kg * 0.05, agua: kg * 0.95 });
+/** Válvulas que quedan abiertas del lote anterior: el agua del condensador y las manuales de aislamiento y de fondo (VE). */
+const ABIERTAS_INICIO: Partial<Record<ValvulaId, number>> = { "XV-CC": 100, "HV-205": 100, "HV-204F": 100, "HV-206F": 100 };
 
 function cronometrosIniciales(): Cronometro[] {
   const c = (id: Cronometro["id"], texto: string, min: number): Cronometro =>
@@ -226,13 +107,12 @@ function registrosIniciales(): Registros {
     pminConc: null, tmaxConc: null, arrastreEspuma: 0, cristalizoEnConc: false, aireConMasaCaliente: false,
     siembra: null, iniRampa: null, finRampa: null, maxRampa: 0, maxDTcrist: 0, mantenimientoDesde: null,
     iniDescarga: null, finDescarga: null, destinoUsado: null, maxLiquidoCesta: 0, productoEnFondo: 0,
-    tAclarado: null, relevos: [],
+    tAclarado: null, relevos: [], disparos: [], co2Max: 0,
   };
 }
 
 function inputsIniciales(): Inputs {
-  const valvulas = Object.fromEntries(TODAS_VALVULAS.map((v) => [v, 0])) as Record<ValvulaId, number>;
-  valvulas["XV-CC"] = 100; // el agua del condensador queda abierta del lote anterior (se comprueba en previas)
+  const valvulas = Object.fromEntries(TODAS_VALVULAS.map((v) => [v, ABIERTAS_INICIO[v] ?? 0])) as Record<ValvulaId, number>;
   const motores = Object.fromEntries(MOTORES_IDS.map((m) => [m, false])) as Record<MotorId, boolean>;
   motores["P-204J"] = true; // la circulación de la camisa está siempre en marcha
   const presel = Object.fromEntries(
@@ -261,22 +141,23 @@ const fasesVacias = (): Fases => ({ reposoDesde: null, f: 0, capaIntermedia: 0, 
 
 /**
  * Estado al empezar el lote (tramo A): R-204 limpio, vacío y con aire; HT-211, HT-213, HT-214 y HT-205 llenos y
- * aprobados; HT-212 vacío; receptores vacíos; P-204J en marcha; XV-CC abierta. Los tramos B–E saldrán de `tramos.ts`
- * (fase 5).
+ * aprobados; HT-212 vacío; receptores vacíos (salvo con la avería «receptor»: 600 L en D-204); P-204J en marcha; XV-CC,
+ * HV-205, HV-204F y HV-206F abiertas. Los tramos B–E saldrán de `tramos.ts` (fase 5).
  */
 export function newState(o: NuevoLote = {}): State {
   const aire = (P2.pAtm * 1e5 * P2.volTotalR) / (P2.R * 293.15); // mol de aire en el R-204 vacío
-  const rec = (m: Masa, T = 20, pGas = P2.pAtm + 0.03) => ({ m, T, pGas });
+  const rec = (m: State["recipientes"]["R-204"]["m"], T = 20, pGas = P2.pAtm + 0.03) => ({ m, T, pGas });
+  const averias = o.averias ?? [];
   const recipientes: State["recipientes"] = {
     "HT-211": rec(solucionAX21(2650)),
     "HT-212": rec(masaVacia()),
-    "HT-213": rec(bicarbonato(800)),
+    "HT-213": rec(masa({ bic: 40, agua: 760 })),
     "HT-214": rec(masa({ tol: 300 }), 6),
     "HT-205": rec(masa({ b: 650 })),
     "R-204": rec(masaVacia(), 20, P2.pAtm),
     "S-204": rec(masaVacia(), 20, P2.pAtm),
     "S-206": rec(masaVacia(), 20, P2.pAtm),
-    "D-204": rec(masaVacia(), 20, P2.pAtm),
+    "D-204": rec(averias.includes("receptor") ? masa({ tol: 522 }) : masaVacia(), 20, P2.pAtm),
     "T-207": rec(masaVacia(), 20, P2.pAtm),
     "T-208": rec(masaVacia(), 20, P2.pAtm),
     "T-209": rec(masaVacia(), 20, P2.pAtm),
@@ -286,14 +167,14 @@ export function newState(o: NuevoLote = {}): State {
   };
   const valvulas = Object.fromEntries(
     TODAS_VALVULAS.map((v) => {
-      const abierta = v === "XV-CC";
-      return [v, { cmd: abierta ? 100 : 0, pos: abierta ? 100 : 0, estado: abierta ? "abierta" : "cerrada", tCmd: 0, bloqueo: null }];
+      const pos = ABIERTAS_INICIO[v] ?? 0;
+      return [v, { cmd: pos, pos, estado: pos > 5 ? "abierta" : "cerrada", tCmd: 0, bloqueo: null }];
     }),
   ) as State["valvulas"];
   const motores = Object.fromEntries(
     MOTORES_IDS.map((m) => [m, { marcha: m === "P-204J", funciona: m === "P-204J", disparado: false }]),
   ) as State["motores"];
-  const faults: FaultState[] = (o.averias ?? []).map((id) => ({
+  const faults: FaultState[] = averias.map((id) => ({
     id, estado: "pendiente", desde: null, fin: null, aviso: null, reparacion: null, respuesta: null, pistas: 0, dato: 0,
   }));
   return {
@@ -336,47 +217,14 @@ export function newState(o: NuevoLote = {}): State {
     eventos: [],
     auditoria: [],
     inputs: inputsIniciales(),
+    interno: {
+      mezclado: { "R-204": false, "S-206": false }, cont: {}, enConsigna: false, spAnterior: 20, co2Ahora: 0,
+      agitAntes: false, bolaUsada: false, entraBola: false,
+    },
   };
 }
 
-/* ───────────────────────────── Alarmas, eventos, pausas ───────────────────────────── */
-
-export function setAlarm(s: State, id: AlarmId, on: boolean) {
-  const a = s.alarms.find((x) => x.id === id);
-  if (on) {
-    if (!a) {
-      const def = ALARMAS.find((x) => x.id === id);
-      if (def) {
-        s.alarms.unshift({ ...def, since: s.t, acked: false, active: true });
-        if (def.prio !== "baja" || id.startsWith("WAP-")) pausar(s, id.startsWith("WA") ? "preseleccion" : "alarma", `${def.tag}: ${def.text}`);
-      }
-    } else if (!a.active) {
-      a.active = true;
-      a.acked = false;
-      a.since = s.t;
-      if (a.prio !== "baja" || id.startsWith("WAP-")) pausar(s, id.startsWith("WA") ? "preseleccion" : "alarma", `${a.tag}: ${a.text}`);
-    }
-  } else if (a && a.active) {
-    a.active = false;
-    if (a.acked) s.alarms = s.alarms.filter((x) => x !== a);
-  }
-}
-
-export function pausar(s: State, tipo: EventoPausa["tipo"], texto: string) {
-  s.pausas.push({ t: s.t, tipo, texto });
-  if (s.pausas.length > 200) s.pausas.splice(0, s.pausas.length - 200);
-}
-
-/** Registra una acción o un aviso para la revisión. */
-export function evento(s: State, texto: string) {
-  s.eventos.push({ t: s.t, texto });
-}
-
-function auditar(s: State, quien: "operador" | "DCS", que: string, antes: string, despues: string) {
-  s.auditoria.push({ t: s.t, quien, que, antes, despues });
-}
-
-/* ───────────────────────────── Paso de tiempo ───────────────────────────── */
+/* ───────────────────────────── Válvulas, motores, campo ───────────────────────────── */
 
 const posFallo = (id: XvId) => (VALVULAS[id].fallo === "FO" ? 100 : 0);
 
@@ -389,13 +237,16 @@ function textoEstado(cmd: number, pos: number, discrepancia: boolean) {
 function moverValvulas(s: State) {
   for (const id of XVS) {
     const v = s.valvulas[id];
-    const pedido = s.r.sinAire ? posFallo(id) : s.inputs.valvulas[id] >= 50 ? 100 : 0;
+    const forzada = s.r.sinAire ? null : forzadaCerrada(s, id);
+    const pedido = s.r.sinAire ? posFallo(id) : forzada ? 0 : s.inputs.valvulas[id] >= 50 ? 100 : 0;
+    v.bloqueo = s.r.sinAire ? "Sin aire de instrumentos: posición de fallo" : forzada;
     if (pedido !== v.cmd) {
       v.cmd = pedido;
       v.tCmd = s.t;
     }
-    // Avería htValvula: XV-211 se queda al 20 % al mandarla cerrar (sigue pasando un 20 % del caudal)
-    const destino = id === "XV-211" && activa(s, "htValvula") && v.cmd === 0 && v.pos > 20 ? 20 : v.cmd;
+    // XV-211 (htValvula) y XV-205 (valvulaB) se quedan al 20 % al mandarlas cerrar: sigue pasando caudal
+    const atascada = v.cmd === 0 && v.pos > 20 && ((id === "XV-211" && activa(s, "htValvula")) || (id === "XV-205" && activa(s, "valvulaB")));
+    const destino = atascada ? 20 : v.cmd;
     const d = destino - v.pos;
     v.pos += Math.sign(d) * Math.min(Math.abs(d), P2.carrera);
     const llega = v.cmd >= 50 ? v.pos >= 95 : v.pos <= 5;
@@ -403,33 +254,10 @@ function moverValvulas(s: State) {
     v.estado = textoEstado(v.cmd, v.pos, disc);
     setAlarm(s, `ZA-${id}`, disc);
   }
-  for (const id of TODAS_VALVULAS) {
-    if (VALVULAS[id].tipo !== "HV") continue;
+  for (const id of HVS) {
     const v = s.valvulas[id];
     v.pos = v.cmd;
     v.estado = v.pos <= 5 ? "cerrada" : "abierta"; // una HV reguladora al 50 % está «abierta» (al 50 %)
-  }
-}
-
-/** Posición de las reguladoras de los lazos a partir de sus salidas (rango partido de la TCU y PIC-204). */
-function moverValvulasLazo(s: State) {
-  const u = s.r.tcu.u;
-  const vl = s.valvulasLazo;
-  vl["TV-204H"] = Math.max(0, u);
-  vl["TV-204W"] = s.r.tcu.medio === "agua" ? Math.max(0, -u) : 0;
-  vl["TV-204G"] = s.r.tcu.medio === "glicol" ? Math.max(0, -u) : 0;
-  const pic = s.inputs.lazos["PIC-204"];
-  const out = pic.on ? pic.out : 0;
-  vl["PV-204N"] = Math.max(0, out);
-  vl["PV-204V"] = pic.on && pic.pModo === "presion" ? Math.max(0, -out) : 0;
-  vl["PV-204P"] = pic.on && pic.pModo === "vacio" ? Math.max(0, -out) : 0;
-  if (s.r.sinAire) {
-    vl["TV-204H"] = 0;
-    vl["TV-204W"] = 100;
-    vl["TV-204G"] = 0;
-    vl["PV-204N"] = 0;
-    vl["PV-204V"] = 100;
-    vl["PV-204P"] = 0;
   }
 }
 
@@ -439,8 +267,10 @@ function moverMotores(s: State) {
     m.marcha = s.inputs.motores[id] && !m.disparado;
     m.funciona = m.marcha && !s.r.sinCorriente;
   }
-  // Fase 0: el agitador va a su consigna en cuanto funciona (la física del variador llega en la fase 1).
-  s.r.rpm = s.motores["M-204"].funciona ? s.inputs.agitSp : 0;
+  // Agitador con variador: va a su consigna con una constante de unos 8 s (v1)
+  const obj = s.motores["M-204"].funciona ? Math.min(Math.max(s.inputs.agitSp, 0), P2.rpmMax) : 0;
+  s.r.rpm += (obj - s.r.rpm) / 8;
+  if (s.r.rpm < 0.5 && obj === 0) s.r.rpm = 0;
   s.r.circ = s.motores["P-204J"].funciona || s.motores["P-204JB"].funciona ? P2.circNominal : 0;
 }
 
@@ -453,92 +283,66 @@ function procesarCampo(s: State) {
 
 function registrarHist(s: State) {
   if (s.t % 10 !== 0) return;
-  const lr = volumen(s, "D-204");
   s.hist.push({
     t: s.t, tm: tmControl(s), tj: s.r.tj, tjIn: s.r.tjIn, tjOut: s.r.tjOut, sp: s.inputs.lazos["TIC-204"].sp,
     p: pGauge(s), pAbs: s.recipientes["R-204"].pGas * 1000, feed: s.caudales["HT205-R204"], nivel: volumen(s, "R-204"),
-    rpm: s.r.rpm, tv: s.r.tv, lr, cond: faseInferior(s, "R-204").cond,
+    rpm: s.r.rpm, tv: s.r.tv, lr: volumen(s, "D-204"),
+    cond: s.caudales["R204-FONDO"] > 0.01 ? faseInferior(s, "R-204").cond : 0,
   });
   // Muestra cada 10 s en las últimas 2 h y cada 60 s del resto (9.1)
   const corte = s.t - 2 * 3600;
-  if (s.hist.length > 800 && s.hist[0].t < corte) {
+  if (s.t % 600 === 0 && s.hist.length > 800 && s.hist[0].t < corte) {
     s.hist = s.hist.filter((h) => h.t >= corte || h.t % 60 === 0);
   }
 }
 
+/* ───────────────────────────── Paso de tiempo ───────────────────────────── */
+
 /**
- * Avanza el tiempo `dt` segundos (en pasos de 1 s). FASE 0: mueve válvulas, motores y reguladoras, procesa las
- * acciones de campo, avisa de los cambios de turno y guarda el historial. Aún no hay física de procesos.
+ * Avanza el tiempo `dt` segundos, en pasos de 1 s de planta. Cada segundo: acciones de campo, averías, interlocks,
+ * motores y válvulas, lazos, trasvases y fondo, reposo, neutralización, reacción, camisa, masa y ebullición, gas,
+ * avisos de carga, registros, cronómetros, alarmas y pausas.
  */
 export function step(s: State, dt = 1) {
   const n = Math.max(1, Math.round(dt));
-  for (let i = 0; i < n; i++) {
-    s.t += 1;
-    procesarCampo(s);
-    moverMotores(s);
-    moverValvulas(s);
-    moverValvulasLazo(s);
-    if ((P2.turnos as readonly number[]).includes(s.t)) {
-      pausar(s, "turno", `Cambio de turno a las ${fmtHora(s.t)}: anota el parte de relevo en la hoja`);
-    }
-    registrarHist(s);
+  for (let k = 0; k < n; k++) paso(s);
+}
+
+function paso(s: State) {
+  s.t += 1;
+  procesarCampo(s);
+  activarAverias(s);
+  interlocks(s);
+  moverMotores(s);
+  moverValvulas(s);
+  controlTemperatura(s);
+  controlPresion(s);
+  valvulasLazo(s);
+  for (const id of LINEAS_IDS) s.caudales[id] = 0;
+  trasvasesHT(s);
+  dosificarB(s);
+  fondo(s);
+  bombas(s);
+  reposo(s);
+  neutralizar(s);
+  const qr = reaccion(s);
+  const qj = camisa(s);
+  masaYEbullicion(s, qj, qr);
+  gas(s);
+  s.caudales["CW-E204"] = activa(s, "condensador") ? 0 : 20 * (s.valvulas["XV-CC"].pos / 100);
+  avisosCarga(s);
+  registros(s);
+  ciclos(s);
+  cronometros(s);
+  alarmas(s, feedIndicado(s));
+  pausasProceso(s);
+  if ((P2.turnos as readonly number[]).includes(s.t)) {
+    pausar(s, "turno", `Cambio de turno a las ${fmtHora(s.t)}: anota el parte de relevo en la hoja`);
   }
+  registrarHist(s);
 }
 
 /* ───────────────────────────── Mandos ───────────────────────────── */
-
-const abierta = (s: State, id: ValvulaId) => s.valvulas[id].pos > 5 || s.inputs.valvulas[id] >= 50;
-
-/** Permisivos e interlocks que impiden abrir una válvula (3.12). null si se puede. */
-export function bloqueoValvula(s: State, id: ValvulaId, valor: number): string | null {
-  if (valor < 50) return null;
-  const otras = (ids: ValvulaId[], p: string) => {
-    const o = ids.find((x) => x !== id && abierta(s, x));
-    return o ? `${id} no abre: ${o} está abierta (permisivo ${p}: ${PERMISIVOS[p as "P-2"]})` : null;
-  };
-  switch (id) {
-    case "XV-211":
-    case "XV-214":
-      if (o2(s) > 2) return `${id} no abre: oxígeno en el reactor por encima del 2 % (interlock I-05)`;
-      return null;
-    case "XV-207":
-      if (abierta(s, "XV-204F") && s.r.rpm > 0) return "XV-207 no abre: agitador en marcha con la válvula de fondo abierta (permisivo P-1)";
-      return otras(["XV-207", "XV-210", "XV-209", "XV-206"], "P-2");
-    case "XV-210":
-    case "XV-209":
-    case "XV-206":
-      return otras(["XV-207", "XV-210", "XV-209", "XV-206"], "P-2");
-    case "XV-204F":
-      if (abierta(s, "XV-207") && s.r.rpm > 0) return "XV-204F a T-207 no abre: agitador en marcha (permisivo P-1)";
-      return null;
-    case "XV-204D":
-      if (nivelPct(s, "D-204") >= 85) return "XV-204D no abre: D-204 por encima del 85 % (permisivo P-4)";
-      return null;
-    case "XV-210C":
-    case "XV-210F": {
-      const destino: DestinoDescarga = id === "XV-210C" ? "C-215" : "FN-210";
-      if (!s.receptores[destino].listo) return `${id} no abre: ${DESTINOS[destino].nombre} no está ${DESTINOS[destino].listo} (permisivo P-6)`;
-      return otras(["XV-210C", "XV-210F"], "P-6");
-    }
-    case "XV-206W":
-    case "XV-206R":
-      return otras(["XV-206W", "XV-206R"], "P-7");
-    default:
-      return null;
-  }
-}
-
-/** Permisivos que impiden arrancar un motor. */
-export function bloqueoMotor(s: State, id: MotorId): string | null {
-  if (s.r.sinCorriente) return `${id} no arranca: no hay corriente`;
-  if (s.motores[id].disparado) return `${id} está disparado: rearma antes de arrancar`;
-  if (id === "P-206" && (abierta(s, "XV-204N") || s.valvulasLazo["PV-204N"] > 5)) {
-    return "P-206 no arranca: entra nitrógeno por XV-204N o PV-204N (permisivo P-3)";
-  }
-  if (id === "P-208" && !abierta(s, "XV-206R")) return "P-208 no arranca: XV-206R cerrada (permisivo P-7)";
-  if (id === "M-204" && volumen(s, "R-204") < 500) return "M-204 no arranca: menos de 500 L en el reactor (volumen mínimo)";
-  return null;
-}
 
 const MIRILLA_TEXTO: Record<Mirilla, string> = {
   "SG-204": "la mirilla del reactor SG-204",
@@ -556,6 +360,13 @@ function textoCampo(c: Comando): string {
     return `En campo: mirando ${MIRILLA_TEXTO[c.que]}`;
   }
   return "En campo";
+}
+
+/** pH de la fase acuosa (3.3): 8,2 si sobra bicarbonato, 4,5 si falta (VE). Sin acuosa, el del agua (VE). */
+function phAcuosa(m: State["recipientes"]["R-204"]["m"]) {
+  if (reparto(m).aguaLibre <= 0.5) return 7.0;
+  if (m.bic > 0.5) return 8.2;
+  return m.ha > 0.05 ? 4.5 : 6.8;
 }
 
 /** Efecto de una acción de campo al terminar (o al momento en el modo aprendizaje). */
@@ -581,10 +392,10 @@ function aplicarCampo(s: State, c: Comando) {
     if (c.que === "ipc") {
       const total = R.b + R.ax22 + R.ax22s + R.imp;
       const bRes = total > 0 ? (R.b / total) * 100 : 0;
-      const imp = R.ax22 + R.imp > 0 ? (R.imp / (R.ax22 + R.ax22s + R.imp)) * 100 : 0;
+      const imp = R.ax22 + R.ax22s + R.imp > 0 ? (R.imp / (R.ax22 + R.ax22s + R.imp)) * 100 : 0;
       s.samples.push({ que: "ipc", t: s.t, ready: s.t + 30 * 60, bResidual: redondea(bRes, 2), impureza: redondea(imp, 2), conversion: redondea(100 - bRes, 2) });
     } else if (c.que === "ph") {
-      s.samples.push({ que: "ph", t: s.t, ready: s.t + 2 * 60, ph: R.bic > 0.5 ? 8.2 : 4.5 });
+      s.samples.push({ que: "ph", t: s.t, ready: s.t + 2 * 60, ph: phAcuosa(R) });
     } else {
       const r = reparto(R);
       const agua = r.organicaKg > 0 ? ((R.agua - r.aguaLibre) / r.organicaKg) * 100 : 0;
@@ -629,9 +440,9 @@ export function mandar(s: State, c: Comando): string | null {
         return null;
       }
       if (c.valor !== 0 && c.valor !== 100) return rechazo(`${c.id} es todo/nada: abrir (100) o cerrar (0)`);
+      if (s.r.sinAire) return rechazo(`${c.id} no se mueve: no hay aire de instrumentos`);
       const b = bloqueoValvula(s, c.id, c.valor);
       if (b) return rechazo(b);
-      if (s.r.sinAire) return rechazo(`${c.id} no se mueve: no hay aire de instrumentos`);
       auditar(s, "operador", c.id, s.inputs.valvulas[c.id] >= 50 ? "abrir" : "cerrar", c.valor >= 50 ? "abrir" : "cerrar");
       s.inputs.valvulas[c.id] = c.valor;
       evento(s, `${c.valor >= 50 ? "Abrir" : "Cerrar"} ${c.id}`);
@@ -671,6 +482,9 @@ export function mandar(s: State, c: Comando): string | null {
         return rechazo("El límite camisa-masa solo está en TIC-204 y va de 5 a 50 °C");
       }
       if (ch.pModo !== undefined && c.id !== "PIC-204") return rechazo("Solo PIC-204 tiene modo presión o vacío");
+      if (ch.pModo !== undefined && ch.pModo !== lz.pModo && ch.sp === undefined) {
+        return rechazo("PIC-204: al cambiar de modo presión a vacío (o al revés) pon también la consigna en su unidad");
+      }
       if (ch.rampa && (ch.rampa.porHora <= 0 || !Number.isFinite(ch.rampa.destino))) return rechazo(`${c.id}: rampa no válida`);
       const antes = JSON.stringify(lz);
       Object.assign(lz, ch);
@@ -703,6 +517,7 @@ export function mandar(s: State, c: Comando): string | null {
     case "totalizadorACero":
       auditar(s, "operador", c.id, `${fmt(s.totales[c.id], 1)} kg`, "0 kg");
       s.totales[c.id] = 0;
+      if (c.id === "FQ-205") s.bIndicado = 0;
       evento(s, `${c.id} a cero`);
       return null;
     case "purgaS204":
@@ -718,6 +533,7 @@ export function mandar(s: State, c: Comando): string | null {
       if (c.accion === "muestra") {
         if (volumen(s, "R-204") < 100) return rechazo("No hay masa en el reactor para muestrear");
         if (c.que !== "ph" && s.r.rpm < 45) return rechazo("Con el agitador parado la muestra no es representativa: agita antes de muestrear");
+        if (c.que === "ph" && reparto(s.recipientes["R-204"].m).aguaLibre <= 0.5) return rechazo("No hay fase acuosa en el reactor para medir el pH");
         if (s.samples.some((x) => x.ready > s.t && x.que === c.que)) return rechazo("Ya hay una muestra de ese tipo pendiente; espera el resultado");
       }
       aCampo(s, c);
@@ -740,7 +556,10 @@ export function mandar(s: State, c: Comando): string | null {
       return null;
     case "paroEmergencia":
       s.r.paroEmergencia = true;
-      if (!s.trips.includes("I-10")) s.trips.push("I-10");
+      if (!s.trips.includes("I-10")) {
+        s.trips.push("I-10");
+        s.registros.disparos.push({ t: s.t, id: "I-10" });
+      }
       setAlarm(s, "ESD", true);
       auditar(s, "operador", "Paro de emergencia", "normal", "activado");
       evento(s, "Paro de emergencia del R-204");
@@ -798,8 +617,6 @@ function vistaLineaFondo(s: State, id: "R-204" | "S-206", caudal: number): strin
   }
 }
 
-const redondea = (x: number, d: number) => Math.round(x * 10 ** d) / 10 ** d;
-
 /** Valor crudo de cada instrumento (número o texto). */
 function valor(s: State, tag: string): number | string {
   const R = s.recipientes["R-204"];
@@ -833,10 +650,10 @@ function valor(s: State, tag: string): number | string {
     case "TI-204V": return s.r.tv;
     case "TI-CC": {
       const kw = (s.caudales["R204-E204"] * 360) / 3600; // kg/h × 360 kJ/kg
-      const agua = abierta(s, "XV-CC") && !activa(s, "condensador") ? 20 : 0;
+      const agua = abiertaOPedida(s, "XV-CC") && !activa(s, "condensador") ? 20 : 0;
       return agua > 0 ? 15 + kw / ((agua * 1000 * 4.18) / 3600) : 15;
     }
-    case "FI-CC": return abierta(s, "XV-CC") && !activa(s, "condensador") ? 20 * (s.valvulas["XV-CC"].pos / 100) : 0;
+    case "FI-CC": return abiertaOPedida(s, "XV-CC") && !activa(s, "condensador") ? 20 * (s.valvulas["XV-CC"].pos / 100) : 0;
     case "FI-V": return s.registros.vaporVenteo;
     case "LI-204I": return reparto(s.recipientes["S-204"].m).aguaLibre;
     case "SG-204S": {
@@ -868,7 +685,7 @@ function valor(s: State, tag: string): number | string {
     case "PI-214": return s.recipientes["HT-214"].pGas - P2.pAtm;
     case "TI-214": return s.recipientes["HT-214"].T;
     case "LSHH-212": return nivelPct(s, "HT-212") >= 95 ? "Activado (HT-212 lleno)" : "Normal";
-    case "FI-205": return s.caudales["HT205-R204"] * (activa(s, "caudalimetro") ? 0.85 : 1);
+    case "FI-205": return feedIndicado(s);
     case "AI-204C":
       if (activa(s, "conductimetro")) return Math.max(averia(s, "conductimetro")?.dato ?? 30, 25);
       return cFondo > 0.1 ? faseInferior(s, "R-204").cond : 0;
@@ -1011,15 +828,3 @@ export const instrumentosSinLectura = (s: State) =>
     const v = valor(s, t);
     return typeof v === "number" && Number.isNaN(v);
   });
-
-/* ───────────────────────────── Formato ───────────────────────────── */
-
-export const fmtHora = (t: number) => {
-  // El lote empieza a las 06:00 del turno de mañana
-  const tot = Math.floor(t / 60) + 6 * 60;
-  const h = Math.floor(tot / 60) % 24;
-  const m = tot % 60;
-  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
-};
-
-export const fmt = (n: number, d = 1) => n.toFixed(d).replace(".", ",");

@@ -11,6 +11,9 @@
 //
 // Historial de cambios de la interfaz:
 // - n.º 1 (5/12/2026): versión inicial de la fase 0.
+// - n.º 2 (5/12/2026, fases 1 y 2 del motor): solo se AÑADE. `State.interno` (contadores y marcas internas del motor;
+//   la pantalla no lo lee), `Registros.disparos` (historial de interlocks disparados, para la revisión) y
+//   `Registros.co2Max` (pico de CO₂ en mol/s del lavado 1). Nada se renombra ni se quita.
 
 /* ───────────────────────────── Materia ───────────────────────────── */
 
@@ -415,6 +418,33 @@ export type Registros = {
   tAclarado: number | null; // °C del tolueno de aclarado
   /** Partes de relevo en los cambios de turno (14:00 y 22:00). */
   relevos: { t: number; texto: string }[];
+  /** Cambio n.º 2. Cada interlock que dispara, con su hora (los activos ahora están en `State.trips`). */
+  disparos: { t: number; id: InterlockId }[];
+  /** Cambio n.º 2. Pico de CO₂ (mol/s) que ha salido de la masa (lavado 1). */
+  co2Max: number;
+};
+
+/**
+ * Cambio n.º 2. Marcas y contadores que el motor necesita de un segundo a otro (interlocks con retardo, reposo,
+ * consigna alcanzada…). La pantalla NO lo lee; puede cambiar sin aviso.
+ */
+export type Interno = {
+  /** Si en el segundo anterior el recipiente estaba mezclado (agitado o recibiendo líquido). */
+  mezclado: Record<"R-204" | "S-206", boolean>;
+  /** Segundos seguidos que dura una condición con retardo (I-06, I-11, I-12, FAL-21x, PVH, condensador inundado…). */
+  cont: Record<string, number>;
+  /** La masa ya llegó a la consigna de TIC-204 (para no repetir la pausa). */
+  enConsigna: boolean;
+  /** Consigna de TIC-204 la última vez que se comprobó. */
+  spAnterior: number;
+  /** CO₂ que sale de la masa ahora, mol/s. */
+  co2Ahora: number;
+  /** El agitador funcionaba en el segundo anterior (para anotar los paros). */
+  agitAntes: boolean;
+  /** Ya ha entrado líquido en la bola S-206 en este lote. */
+  bolaUsada: boolean;
+  /** Entra líquido en la bola S-206 en este segundo. */
+  entraBola: boolean;
 };
 
 /* ───────────────────────────── Estado completo ───────────────────────────── */
@@ -500,6 +530,8 @@ export type State = {
   /** Registro de auditoría del DCS (audit trail): cada cambio, quién, antes y después. */
   auditoria: { t: number; quien: "operador" | "DCS"; que: string; antes: string; despues: string }[];
   inputs: Inputs;
+  /** Cambio n.º 2. Solo para el motor. */
+  interno: Interno;
 };
 
 /** Opciones de `newState`. */
