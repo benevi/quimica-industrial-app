@@ -68,14 +68,14 @@ cuadra con un margen de ±0,5 % (VE). Las cifras exactas se fijan al construir e
 
 | Código | Equipo | Datos del modelo |
 |---|---|---|
-| R-501 | Reactor vitrificado con camisa, de 6300 L nominales | Volumen total, área de camisa, volumen de camisa y diámetro de una talla real de catálogo (DIN 28136, serie BE o CE) [verificar]. Diseño −1/+6 bar y unos −25/+200 °C [verificar]. Agitador de palas o hidrofoil, unos 15 kW [verificar]. Mirilla con luz, boca de carga, toma de muestras, válvula de fondo, disco de ruptura. |
-| HV-511 | Depósito de adición de vidrio borosilicato 3.3, esfera de 200 L graduada | Vacío total; sobrepresión pequeña, limitada por la presión admisible del vidrio [verificar]. Válvulas: aspiración, vacío, N₂, venteo, fondo y reguladora FV-511. |
+| R-501 | Reactor vitrificado con camisa, talla 6300 (DIN 28136, serie BE) | Datos de la ficha 3V Tech BE 6300 (leídos): volumen total 8820 L, camisa 760 L, área encamisada 18 m², d1 2000 mm, turbina de 740 mm a 107 rpm, 11 kW. Recipiente y camisa: −1/+6 bar, −25/+200 °C (también De Dietrich AE/BE/CE). Se trabaja hasta unos 6300 L. Mirilla con luz, boca de carga DN 500, toma de muestras, válvula de fondo, disco de ruptura. |
+| HV-511 | Depósito de adición de vidrio borosilicato 3.3, esfera de 200 L graduada | Vidrio 3.3: 1,2 W/(m·K), máximo 200 °C, choque térmico máximo 120 K (De Dietrich, leído). Vacío total. La presión admisible de la esfera de 200 L **no se pudo verificar** (catálogo tras formulario): el simulador usa un límite de la SOP ficticia de 0,5 bar g (VE) y lo dice. Válvulas: aspiración, vacío, N₂, venteo, fondo y reguladora FV-511. |
 | HV-512 | Igual, para agua y aclarados | Sin reguladora: fondo manual. |
-| E-521 | Condensador de serpentín de vidrio con agua de torre | Área de un tamaño de catálogo (DN 450–600, unos 6–12 m²) y U de condensación [verificar]. |
+| E-521 | Condensador de vidrio con agua de torre | Regla de DDPS (leída): área del condensador 1,5–3 veces el área de calefacción del reactor, es decir 27–54 m², por encima del mayor serpentín QVF (15 m²). Se modela un condensador de haz tubular de vidrio de 25 m² (VE dentro del rango QVF de 0,3–27 m²), U ≈ 400 W/(m²·K) (DDPS, leído: 70–100 BTU/h·ft²·°F). |
 | SG-522 / SG-523 | Tramos de tubo de vidrio | Animan el retorno (reflujo) y el destilado. Muestran gotas, chorro o nada según el caudal. |
 | D-524 | Receptor de destilado, vidrio, unos 1000 L (VE) | Nivel graduado; vaciado a disolvente recuperado. |
 | P-531 | Bomba de vacío de anillo líquido | Vacío final unos 33–50 mbar [verificar]; con el agua de servicio caliente, peor. |
-| — | Servicios a la camisa | Vapor de red a 3–4 barg (VE) con reductora PCV-501 (consigna 0,5–3 barg); agua de torre a unos 25 °C (VE); N₂ a 3 barg (VE). Purgador de condensado; drenaje y venteo de camisa. |
+| — | Servicios a la camisa | Vapor de red a 3–4 barg (VE; saturado a 3 barg 143,7 °C, NIST) con reductora PCV-501 (consigna 0,5–3 barg); agua de torre a unos 25 °C (VE); N₂ a 3 barg (VE). Purgador de condensado; drenaje y venteo de camisa. |
 | T-541 | Tanque de aguas madres | Nivel. |
 | FN-551 | Filtro-secador (Nutsche agitado) | Se reutilizan los métodos de cálculo de `src/sim/reactor/v2/aislamiento.ts`, con agua caliente en la camisa. |
 | C-552 | Centrífuga de cesta | Igual, cargas sucesivas. |
@@ -109,18 +109,22 @@ Los parámetros son todos nuevos.
   - *Con agua:* la temperatura de salida del agua se calcula con el caudal (ε-NTU sencillo, VE).
   - *Cambiar de servicio* exige cerrar, drenar y soplar. Si entra agua con vapor o con la camisa caliente, hay golpe de
     ariete: alarma, y el lote queda en observación de calidad.
-- **U global.** Entre 250 y 400 W/(m²·K) con agitación, por la capa de vidrio de unos 1,5 mm con 1,2 W/(m·K) [verificar].
+- **U global.** Con vapor, unos 400 W/(m²·K) (DDPS, leído: 70 BTU/h·ft²·°F); Pfaudler da 416–456 W/(m²·K) en un ejemplo de 55 m³ y dice que el vidrio es casi la mitad de la resistencia (leído). El modelo usa 400 con vapor y 350 con agua (VE), × 0,3 sin agitar (VE); U·A ≈ 7,2 kW/K con el reactor lleno.
   - Baja mucho sin agitar.
   - Con agua es menor que con vapor.
-- **Choque térmico (lo más didáctico).** El motor compara dos diferencias con los límites de la SOP ficticia, inspirados en
-  los diagramas de los fabricantes [verificar, ISO 28721-3]:
+- **Choque térmico (lo más didáctico).** Diagrama del vidrio De Dietrich 3009 (leído, limitado a 200 °C): con la pared a
+  20 °C el medio de la camisa puede ir de −25 a 165 °C; a 90–110 °C, de −25 a 200; a 140 °C, de 0 a 200; a 170 °C, de 30 a
+  200; a 200 °C, de 60 a 200. El simulador interpola esa tabla (las dos caras: camisa y producto que se carga) y compara:
   - la temperatura del medio de la camisa con la de la pared (lado del acero);
   - la temperatura de lo que se carga o del vapor que entra con la de la pared (lado del vidrio).
   - Al acercarse a un límite salta un preaviso. Si se pasa, salta la alarma, se anota como **incidente de choque térmico**
     y el reactor queda «pendiente de inspección del vidrio», que es un hallazgo crítico en la revisión.
   - Lo enseña la regla de subir la presión de vapor por escalones.
-- **Estática.** Una carga por vacío sin la pinza de tierra o con caudal alto en el arranque da un aviso de riesgo de
-  descarga y un hallazgo mayor (vidrio: poros por descarga, apartado 8 de las fuentes). No hay explosión simulada.
+- **Estática.** De Dietrich (leído): el vidrio se daña con más de 500 V por mil de espesor, cerca de las puntas del
+  agitador; se previene con agitación baja y cargando por tubo buzo bajo el nivel. Pfaudler (leído): riesgo al cristalizar
+  agitando, con disolventes poco conductores y al cargar polvo seco. En el simulador: carga sin pinza de tierra, sin tubo
+  buzo cubierto o con agitación alta durante la carga de sólido o la cristalización dan aviso y hallazgo mayor. No hay
+  explosión simulada.
 - **Reacción y dosificación.** Acumulación de B-32 sin reaccionar. Si la dosificación va más rápida que la reacción
   (masa fría), la temperatura se dispara después. Se reutiliza la cinética de Arrhenius del motor v2 con parámetros VE.
 - **Ebullición, reflujo y destilación.**
