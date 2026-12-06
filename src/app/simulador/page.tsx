@@ -1,54 +1,10 @@
-import Link from "next/link";
-import { Disclosure } from "@/components/ui";
-import { SimShell } from "@/components/sim/SimModes";
-import { ReactorV2 } from "@/components/sim/reactor/v2/ReactorV2";
+import { PlantaSim } from "@/components/sim/planta/PlantaSim";
 
 export const metadata = { title: "Simulador de planta · Aula de Química" };
 
-// El simulador de planta es uno solo: el lote del R-204 de principio a fin, hasta el producto seco
-// (docs/plan/reactor-v2.md, apartado 13). La auditoría de hojas es un ejercicio aparte en /simulador/auditoria.
+// El simulador de planta es la planta de vidrio en 3D (reactor vitrificado R-501, esferas de vidrio, condensador,
+// filtro-secador FN-551 y centrífuga C-552), con la hoja de producción al lado. Motor en src/sim/vidrio; pantalla en
+// src/components/sim/planta. El R-204 anterior sigue en /simulador/r204 para las partidas empezadas.
 export default function SimuladorPage() {
-  return (
-    <SimShell
-      wide
-      title="Fabrica un lote de principio a fin"
-      en="Batch production · plant simulator"
-      lead={
-        <>
-          Etapa ficticia del intermedio <span className="font-mono">AX-22</span> en el reactor vitrificado <span className="font-mono">R-204</span> de <span className="font-mono">6000 L</span>: comprobaciones previas, inertización, cargas desde los tanques de cabeza, reacción, lavados, destilación, cristalización y, en el filtro-secador <span className="font-mono">FN-210</span>, filtración, lavado de la torta, secado y descarga del producto seco. Con su hoja de producción (batch record), que calidad revisa al final.
-        </>
-      }
-      aside={
-        <>
-          Para entrenar el ojo de calidad sin fabricar:{" "}
-          <Link className="text-accent underline underline-offset-2" href="/simulador/auditoria">
-            auditoría de hojas de lote
-          </Link>
-          .
-        </>
-      }
-    >
-      <ReactorV2 />
-      <Disclosure summary={<span className="font-medium">Cómo funciona este simulador</span>}>
-        <div className="max-w-[68ch] space-y-3 text-sm leading-relaxed text-muted">
-          <ul className="list-disc space-y-1 pl-5">
-            <li>Mandas como en un sistema de control: pulsas un equipo, una válvula o un lazo en el sinóptico y se abre su panel. Nada se hace solo: cargar, decantar o destilar es abrir y cerrar válvulas, arrancar bombas y poner consignas.</li>
-            <li>Las cargas desde los tanques de cabeza van por gravedad y las cortas tú: el sistema solo avisa al acercarte a la cantidad objetivo. Pasarse es un hallazgo en la revisión.</li>
-            <li>Las válvulas manuales y las mirillas están en campo: ir a ellas tarda 1 min de planta en el modo realista. La mirilla enseña lo que viste la última vez que fuiste.</li>
-            <li>El lote siempre empieza por el principio y llega hasta el producto seco, con tiempos reales de planta. Con la barra de tiempo (×10, ×60, ×300 y «Hasta el próximo evento») se acelera, y el tiempo se para solo cuando pasa algo. El lote se guarda en este navegador: puedes dejarlo a medias y seguir otro día.</li>
-            <li>«Qué hacer ahora» te lleva paso a paso por la hoja. Anota cada dato cuando lo lees y firma el paso: al final, calidad revisa la hoja y lo que guardó el sistema.</li>
-            <li>Con averías nadie te dice qué pasa: tienes que verlo en las lecturas, las alarmas y las tendencias, avisar y actuar. Si te atascas, pide una pista.</li>
-          </ul>
-          <p>
-            ¿Tenías una partida del simulador anterior del reactor? Sigue en{" "}
-            <Link className="underline" href="/simulador/reactor-v1">
-              la versión anterior
-            </Link>
-            .
-          </p>
-          <p className="text-xs">Modelo didáctico. Proceso, producto, equipos y límites son ficticios; en planta manda el procedimiento vigente (SOP) y la hoja de cada lote.</p>
-        </div>
-      </Disclosure>
-    </SimShell>
-  );
+  return <PlantaSim />;
 }

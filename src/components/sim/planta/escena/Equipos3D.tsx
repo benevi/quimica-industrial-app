@@ -1,0 +1,478 @@
+"use client";
+
+// Resto de la planta: suelo, entreplanta, estructura, filtro-secador FN-551, centrífuga C-552, tanque de aguas madres
+// T-541, bomba de vacío P-531, IBC de IPA, contenedor de B-32 y bidones de producto. Formas sencillas y procedurales.
+
+import { useFrame } from "@react-three/fiber";
+import { useMemo, useRef } from "react";
+import * as THREE from "three";
+import { niveles, type State } from "@/sim/vidrio";
+import { ACERO, ACERO_OSCURO, BARANDILLA, NEGRO, PINTURA, REJILLA, SUELO, VIDRIO, torno } from "./comun";
+import { EQ, R, RED, Y_ENTREPLANTA } from "./disposicion";
+import type { Pulsar } from "./tipos";
+
+const CORTE_INI = (80 * Math.PI) / 180;
+const CORTE_LEN = (270 * Math.PI) / 180;
+
+const CAMISA_FN = new THREE.MeshStandardMaterial({ color: "#c08e7a", metalness: 0.4, roughness: 0.4 });
+const SOMBRA = new THREE.MeshBasicMaterial({ color: "#1d2533", transparent: true, opacity: 0.16, depthWrite: false });
+const INTERIOR = new THREE.MeshStandardMaterial({ color: "#7f8a9a", metalness: 0.5, roughness: 0.4, side: THREE.BackSide });
+const LIQUIDO = new THREE.MeshStandardMaterial({ color: "#8fbfe8", transparent: true, opacity: 0.7, roughness: 0.15 });
+const AGUAS_MADRES = new THREE.MeshStandardMaterial({ color: "#9fb6e4", transparent: true, opacity: 0.75, roughness: 0.2 });
+const TORTA = new THREE.MeshStandardMaterial({ color: "#f1ede4", roughness: 0.95 });
+const TORTA_HUMEDA = new THREE.MeshStandardMaterial({ color: "#d9dfe6", roughness: 0.8 });
+const TELA = new THREE.MeshStandardMaterial({ color: "#5b6576", roughness: 0.9 });
+const IBC_TANQUE = new THREE.MeshStandardMaterial({ color: "#f4f6f8", transparent: true, opacity: 0.45, roughness: 0.5, depthWrite: false });
+const IBC_LIQ = new THREE.MeshStandardMaterial({ color: "#9ed0f2", transparent: true, opacity: 0.8 });
+const B32_MAT = new THREE.MeshStandardMaterial({ color: "#7b88a8", metalness: 0.3, roughness: 0.5 });
+const BIDON = new THREE.MeshStandardMaterial({ color: "#dfe4ea", roughness: 0.6 });
+const TAPA_BIDON = new THREE.MeshStandardMaterial({ color: "#3a5bbf", roughness: 0.5 });
+
+function Sombra({ p, r }: { p: [number, number, number]; r: number }) {
+  return (
+    <mesh position={[p[0], p[1] + 0.005, p[2]]} rotation={[-Math.PI / 2, 0, 0]} material={SOMBRA}>
+      <circleGeometry args={[r, 28]} />
+    </mesh>
+  );
+}
+
+/** Suelo, entreplanta con su hueco para el reactor, pilares, barandillas y el soporte de las redes de servicios. */
+function Estructura() {
+  const rejilla = useMemo(() => {
+    const sh = new THREE.Shape();
+    sh.moveTo(-4.4, -2.45);
+    sh.lineTo(4.4, -2.45);
+    sh.lineTo(4.4, 2.4);
+    sh.lineTo(-4.4, 2.4);
+    sh.lineTo(-4.4, -2.45);
+    const h = new THREE.Path();
+    h.absarc(0, 0, R.rCamisa + 0.08, 0, Math.PI * 2, true);
+    sh.holes.push(h);
+    const g = new THREE.ShapeGeometry(sh, 40);
+    g.rotateX(Math.PI / 2);
+    return g;
+  }, []);
+  const borde = useMemo(() => {
+    const g = new THREE.EdgesGeometry(new THREE.BoxGeometry(8.8, 0.08, 4.85));
+    return g;
+  }, []);
+  const pilares: [number, number][] = [
+    [-4.4, -2.45],
+    [4.4, -2.45],
+    [-4.4, 2.4],
+    [4.4, 2.4],
+    [0, -2.45],
+  ];
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} material={SUELO} position={[0, 0, 0.6]}>
+        <planeGeometry args={[16, 13]} />
+      </mesh>
+      {/* Entreplanta (rejilla tramex, translúcida para ver lo de abajo) */}
+      <mesh geometry={rejilla} material={REJILLA} position={[0, Y_ENTREPLANTA, 0]} />
+      <lineSegments geometry={borde} position={[0, Y_ENTREPLANTA, -0.025]}>
+        <lineBasicMaterial color="#6b7587" />
+      </lineSegments>
+      {pilares.map(([x, z]) => (
+        <mesh key={`${x},${z}`} material={PINTURA} position={[x, Y_ENTREPLANTA / 2, z]}>
+          <boxGeometry args={[0.14, Y_ENTREPLANTA, 0.14]} />
+        </mesh>
+      ))}
+      {/* Barandillas: solo al fondo y a los lados (por delante dejan ver) */}
+      {[
+        { p: [0, Y_ENTREPLANTA + 1.05, -2.45] as const, s: [8.8, 0.04, 0.04] as const },
+        { p: [0, Y_ENTREPLANTA + 0.55, -2.45] as const, s: [8.8, 0.03, 0.03] as const },
+        { p: [-4.4, Y_ENTREPLANTA + 1.05, 0] as const, s: [0.04, 0.04, 4.85] as const },
+        { p: [4.4, Y_ENTREPLANTA + 1.05, 0] as const, s: [0.04, 0.04, 4.85] as const },
+      ].map((b, i) => (
+        <mesh key={i} material={BARANDILLA} position={[...b.p]}>
+          <boxGeometry args={[...b.s]} />
+        </mesh>
+      ))}
+      {[-4.4, -2.2, 0, 2.2, 4.4].map((x) => (
+        <mesh key={x} material={BARANDILLA} position={[x, Y_ENTREPLANTA + 0.53, -2.45]}>
+          <boxGeometry args={[0.04, 1.05, 0.04]} />
+        </mesh>
+      ))}
+      {/* Pórtico de las redes de servicios */}
+      {[RED.x0 - 0.15, 0, RED.x1 + 0.15].map((x) => (
+        <group key={x}>
+          <mesh material={PINTURA} position={[x, (Y_ENTREPLANTA + RED.n2 + 0.2) / 2, RED.z - 0.15]}>
+            <boxGeometry args={[0.12, RED.n2 + 0.2 - Y_ENTREPLANTA, 0.12]} />
+          </mesh>
+          <mesh material={PINTURA} position={[x, RED.n2 + 0.15, RED.z]}>
+            <boxGeometry args={[0.12, 0.08, 0.4]} />
+          </mesh>
+          <mesh material={PINTURA} position={[x, RED.ap - 0.12, RED.z]}>
+            <boxGeometry args={[0.12, 0.08, 0.4]} />
+          </mesh>
+        </group>
+      ))}
+      <mesh material={PINTURA} position={[0, RED.n2 + 0.15, RED.z - 0.15]}>
+        <boxGeometry args={[RED.x1 - RED.x0 + 0.4, 0.08, 0.08]} />
+      </mesh>
+      <Sombra p={[0, 0, 0]} r={1.4} />
+    </group>
+  );
+}
+
+/** Filtro-secador FN-551 (Nutsche agitado) en corte: tela, torta, líquido encima y las palas. */
+function FN551({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsar }) {
+  const n = niveles(s)["FN-551"];
+  const [x, , z] = EQ.fn551;
+  const r = 0.85;
+  const yFondo = 0.55;
+  const area = Math.PI * r * r;
+  // Torta: densidad aparente ~0,55 kg/L; se exagera un poco para que se vea.
+  const hTorta = Math.min(0.7, (n.solidoKg / 550 / area) * 1.4);
+  const liquidoL = Math.max(0, n.litros - n.solidoKg / 1.3);
+  const hLiq = Math.min(1.15 - hTorta, liquidoL / 1000 / area);
+  const seca = n.aspecto === "torta" && liquidoL < 5;
+  const geo = useMemo(
+    () => ({
+      casco: torno(
+        [
+          [0.0001, 1.95],
+          [0.35, 1.93],
+          [0.7, 1.84],
+          [r, 1.72],
+          [r, 0.5],
+          [0.0001, 0.5],
+        ],
+        CORTE_INI,
+        CORTE_LEN,
+        40,
+      ),
+      interior: torno(
+        [
+          [r - 0.03, 0.52],
+          [r - 0.03, 1.7],
+          [0.68, 1.81],
+          [0.0001, 1.91],
+        ],
+        CORTE_INI,
+        CORTE_LEN,
+        40,
+      ),
+    }),
+    [],
+  );
+  const palas = useRef<THREE.Group>(null);
+  const alturaPalas = s.fn.palasAbajo ? yFondo + Math.max(0.05, hTorta - 0.05) : yFondo + Math.max(0.35, hTorta + 0.2);
+  useFrame((_, dt) => {
+    if (!palas.current) return;
+    if (animar && s.fn.palas) palas.current.rotation.y += dt * 0.8;
+    const d = alturaPalas - palas.current.position.y;
+    palas.current.position.y += Math.abs(d) < 0.005 ? d : d * Math.min(1, dt * 2);
+  });
+  const camisaOn = s.fn.camisaOn;
+  return (
+    <group position={[x, 0, z]} {...pulsar("FN-551")}>
+      <Sombra p={[0, 0, 0]} r={1.05} />
+      {[0, 1, 2, 3].map((k) => {
+        const a = (k * Math.PI) / 2 + Math.PI / 4;
+        return (
+          <mesh key={k} material={ACERO_OSCURO} position={[0.78 * Math.cos(a), 0.26, 0.78 * Math.sin(a)]}>
+            <boxGeometry args={[0.08, 0.52, 0.08]} />
+          </mesh>
+        );
+      })}
+      <mesh geometry={geo.casco} material={camisaOn ? CAMISA_FN : ACERO} />
+      <mesh geometry={geo.interior} material={INTERIOR} />
+      {/* Tela filtrante y placa */}
+      <mesh material={TELA} position={[0, yFondo, 0]}>
+        <cylinderGeometry args={[r - 0.03, r - 0.03, 0.03, 36]} />
+      </mesh>
+      {hTorta > 0.005 && (
+        <mesh material={seca ? TORTA : TORTA_HUMEDA} position={[0, yFondo + hTorta / 2 + 0.015, 0]}>
+          <cylinderGeometry args={[r - 0.04, r - 0.04, hTorta, 36]} />
+        </mesh>
+      )}
+      {hLiq > 0.005 && (
+        <mesh material={n.aspecto === "torta" ? AGUAS_MADRES : LIQUIDO} position={[0, yFondo + hTorta + hLiq / 2 + 0.016, 0]}>
+          <cylinderGeometry args={[r - 0.045, r - 0.045, hLiq, 36]} />
+        </mesh>
+      )}
+      {/* Palas */}
+      <mesh material={ACERO} position={[0, 1.55, 0]}>
+        <cylinderGeometry args={[0.04, 0.04, 0.9, 10]} />
+      </mesh>
+      <group ref={palas} position={[0, alturaPalas, 0]}>
+        {[0, 1].map((k) => (
+          <mesh key={k} material={ACERO} rotation={[0, (k * Math.PI) / 2, 0.12]}>
+            <boxGeometry args={[1.45, 0.05, 0.09]} />
+          </mesh>
+        ))}
+      </group>
+      {/* Motor de las palas y boca lateral de descarga */}
+      <mesh material={PINTURA} position={[0, 2.2, 0]}>
+        <cylinderGeometry args={[0.18, 0.18, 0.4, 18]} />
+      </mesh>
+      <mesh material={ACERO} position={[0.86, 0.9, 0]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.1, 0.1, 0.12, 16]} />
+      </mesh>
+    </group>
+  );
+}
+
+/** Centrífuga vertical C-552: carcasa en corte, cesta que gira y torta pegada a la pared. */
+function C552({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsar }) {
+  const n = niveles(s)["C-552"];
+  const [x, , z] = EQ.c552;
+  const rc = 0.5;
+  const hc = 0.6;
+  const yc = 0.45;
+  const espesor = Math.min(0.22, (n.solidoKg / 550 / (2 * Math.PI * rc * hc)) * 1.3);
+  const liquidoL = Math.max(0, n.litros - n.solidoKg / 1.3);
+  const geo = useMemo(
+    () => ({
+      casco: torno(
+        [
+          [0.0001, 1.3],
+          [0.42, 1.3],
+          [0.66, 1.18],
+          [0.66, 0.3],
+          [0.0001, 0.3],
+        ],
+        CORTE_INI,
+        CORTE_LEN,
+        36,
+      ),
+      cesta: new THREE.CylinderGeometry(rc, rc, hc, 32, 1, true),
+    }),
+    [],
+  );
+  const cesta = useRef<THREE.Group>(null);
+  const rpm = s.cf.rpm;
+  useFrame((_, dt) => {
+    if (cesta.current && animar && rpm > 1) cesta.current.rotation.y += dt * Math.min(14, rpm / 60);
+  });
+  const rasq = s.cf.rasqueteoFin !== null;
+  return (
+    <group position={[x, 0, z]} {...pulsar("C-552")}>
+      <Sombra p={[0, 0, 0]} r={0.9} />
+      <mesh material={PINTURA} position={[0, 0.15, 0]}>
+        <boxGeometry args={[1.5, 0.3, 1.5]} />
+      </mesh>
+      <mesh geometry={geo.casco} material={ACERO} />
+      <group ref={cesta} position={[0, yc + hc / 2, 0]}>
+        <mesh geometry={geo.cesta} material={ACERO_OSCURO} />
+        {[0, 1, 2, 3, 4, 5].map((k) => (
+          <mesh key={k} material={ACERO} position={[rc * Math.cos((k * Math.PI) / 3), 0, rc * Math.sin((k * Math.PI) / 3)]}>
+            <boxGeometry args={[0.04, hc, 0.04]} />
+          </mesh>
+        ))}
+        {espesor > 0.004 && (
+          <mesh material={TORTA}>
+            <cylinderGeometry args={[rc - 0.01, rc - 0.01, hc - 0.04, 32, 1, true, 0, Math.PI * 2]} />
+          </mesh>
+        )}
+        {espesor > 0.004 && (
+          <mesh material={TORTA}>
+            <cylinderGeometry args={[rc - espesor, rc - espesor, hc - 0.04, 32, 1, true]} />
+          </mesh>
+        )}
+      </group>
+      {liquidoL > 3 && (
+        <mesh material={n.aspecto === "torta" ? AGUAS_MADRES : LIQUIDO} position={[0, yc + 0.06, 0]}>
+          <cylinderGeometry args={[rc - espesor - 0.01, rc - espesor - 0.01, Math.min(0.5, liquidoL / 1000 / 0.6) + 0.02, 28]} />
+        </mesh>
+      )}
+      {/* Rasqueta */}
+      <mesh material={NEGRO} position={[rasq ? rc - espesor - 0.05 : 0.25, yc + hc / 2, 0.1]}>
+        <boxGeometry args={[0.04, hc - 0.1, 0.12]} />
+      </mesh>
+      {/* Salida lateral de sólidos hacia el FN-551 */}
+      <mesh material={ACERO} position={[0.62, 0.9, 0.3]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.09, 0.09, 0.12, 16]} />
+      </mesh>
+    </group>
+  );
+}
+
+/** Tanque de aguas madres T-541 en corte. */
+function T541({ s, pulsar }: { s: State; pulsar: Pulsar }) {
+  const n = niveles(s)["T-541"];
+  const [x, , z] = EQ.t541;
+  const r = EQ.rT541;
+  const h = EQ.hT541;
+  const geo = useMemo(
+    () => ({
+      casco: torno(
+        [
+          [0.0001, h + 0.15],
+          [r * 0.7, h + 0.1],
+          [r, h],
+          [r, 0.25],
+          [0.0001, 0.25],
+        ],
+        CORTE_INI,
+        CORTE_LEN,
+        40,
+      ),
+      interior: torno(
+        [
+          [r - 0.02, 0.27],
+          [r - 0.02, h - 0.02],
+        ],
+        CORTE_INI,
+        CORTE_LEN,
+        40,
+      ),
+    }),
+    [r, h],
+  );
+  const hL = Math.min(h - 0.3, n.fraccion * (h - 0.3));
+  return (
+    <group position={[x, 0, z]} {...pulsar("T-541")}>
+      <Sombra p={[0, 0, 0]} r={1.0} />
+      <mesh geometry={geo.casco} material={PINTURA} />
+      <mesh geometry={geo.interior} material={INTERIOR} />
+      {hL > 0.01 && (
+        <mesh material={AGUAS_MADRES} position={[0, 0.27 + hL / 2, 0]}>
+          <cylinderGeometry args={[r - 0.025, r - 0.025, hL, 36, 1, false, CORTE_INI, CORTE_LEN]} />
+        </mesh>
+      )}
+      {[0, 1, 2].map((k) => {
+        const a = (k * 2 * Math.PI) / 3 + 0.4;
+        return (
+          <mesh key={k} material={ACERO_OSCURO} position={[(r - 0.1) * Math.sin(a), 0.125, (r - 0.1) * Math.cos(a)]}>
+            <boxGeometry args={[0.1, 0.25, 0.1]} />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+}
+
+/** Bomba de vacío P-531 (anillo líquido) con su motor y el ventilador que gira si está en marcha. */
+function P531({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsar }) {
+  const [x, y, z] = EQ.p531;
+  const vent = useRef<THREE.Mesh>(null);
+  useFrame((_, dt) => {
+    if (vent.current && animar && s.bombaVacio) vent.current.rotation.x += dt * 20;
+  });
+  return (
+    <group position={[x, y, z]} {...pulsar("P-531")}>
+      <mesh material={ACERO_OSCURO} position={[0, 0.05, 0]}>
+        <boxGeometry args={[1.1, 0.1, 0.5]} />
+      </mesh>
+      <mesh material={ACERO} position={[-0.25, 0.32, 0]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.22, 0.22, 0.35, 20]} />
+      </mesh>
+      <mesh material={PINTURA} position={[0.22, 0.3, 0]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.17, 0.17, 0.45, 20]} />
+      </mesh>
+      <mesh ref={vent} material={NEGRO} position={[0.47, 0.3, 0]}>
+        <boxGeometry args={[0.03, 0.3, 0.06]} />
+      </mesh>
+      <mesh material={ACERO} position={[0, 0.5, 0]}>
+        <cylinderGeometry args={[0.05, 0.05, 0.4, 10]} />
+      </mesh>
+    </group>
+  );
+}
+
+/** IBC de IPA con su jaula, el nivel y la lanza de aspiración. */
+function IBC({ s, pulsar }: { s: State; pulsar: Pulsar }) {
+  const [x, y, z] = EQ.ibc;
+  const f = Math.max(0, Math.min(1, s.ibcLitros / 1000));
+  const jaula = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(1.0, 1.0, 1.15, 3, 3, 3)), []);
+  return (
+    <group position={[x, y, z]} {...pulsar("IBC")}>
+      <mesh material={ACERO_OSCURO} position={[0, 0.07, 0]}>
+        <boxGeometry args={[1.05, 0.14, 1.2]} />
+      </mesh>
+      <mesh material={IBC_TANQUE} position={[0, 0.65, 0]}>
+        <boxGeometry args={[0.94, 0.98, 1.08]} />
+      </mesh>
+      {f > 0.005 && (
+        <mesh material={IBC_LIQ} position={[0, 0.17 + (0.96 * f) / 2, 0]}>
+          <boxGeometry args={[0.9, 0.96 * f, 1.04]} />
+        </mesh>
+      )}
+      <lineSegments geometry={jaula} position={[0, 0.65, 0]}>
+        <lineBasicMaterial color="#8a93a3" />
+      </lineSegments>
+      <mesh material={ACERO} position={[0, 1.2, 0]}>
+        <cylinderGeometry args={[0.1, 0.1, 0.08, 16]} />
+      </mesh>
+      {s.pinzas.ibc && (
+        <mesh material={NEGRO} position={[0.12, 1.22, 0]}>
+          <boxGeometry args={[0.08, 0.1, 0.18]} />
+        </mesh>
+      )}
+    </group>
+  );
+}
+
+/** Contenedor de la solución de B-32 (bidón). */
+function B32({ s, pulsar }: { s: State; pulsar: Pulsar }) {
+  const [x, y, z] = EQ.b32;
+  return (
+    <group position={[x, y, z]} {...pulsar("B32")}>
+      <mesh material={B32_MAT} position={[0, 0.45, 0]}>
+        <cylinderGeometry args={[0.3, 0.3, 0.9, 24]} />
+      </mesh>
+      {[0.15, 0.75].map((h) => (
+        <mesh key={h} material={ACERO_OSCURO} position={[0, h, 0]}>
+          <torusGeometry args={[0.305, 0.012, 6, 28]} />
+        </mesh>
+      ))}
+      <mesh material={ACERO} position={[0, 0.93, 0]}>
+        <cylinderGeometry args={[0.06, 0.06, 0.06, 12]} />
+      </mesh>
+      {s.pinzas.b32 && (
+        <mesh material={NEGRO} position={[0.08, 0.95, 0]}>
+          <boxGeometry args={[0.07, 0.08, 0.14]} />
+        </mesh>
+      )}
+    </group>
+  );
+}
+
+/** Bidones de producto envasado junto al FN-551 y el que se está llenando bajo la descarga. */
+function Bidones({ s }: { s: State }) {
+  const llenos = s.envasado.bidones;
+  const llenando = s.tareas.some((t) => t.tipo === "bidon");
+  return (
+    <group>
+      {llenando && (
+        <group position={[3.2, 0, 2.0]}>
+          <mesh material={BIDON} position={[0, 0.3, 0]}>
+            <cylinderGeometry args={[0.22, 0.22, 0.6, 20]} />
+          </mesh>
+        </group>
+      )}
+      {llenos.map((_, i) => (
+        <group key={i} position={[3.55 + (i % 3) * 0.5, 0, 2.9 + Math.floor(i / 3) * 0.5]}>
+          <mesh material={BIDON} position={[0, 0.3, 0]}>
+            <cylinderGeometry args={[0.22, 0.22, 0.6, 20]} />
+          </mesh>
+          <mesh material={TAPA_BIDON} position={[0, 0.62, 0]}>
+            <cylinderGeometry args={[0.22, 0.22, 0.04, 20]} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+}
+
+export function Equipos3D({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsar }) {
+  return (
+    <group>
+      <Estructura />
+      <FN551 s={s} animar={animar} pulsar={pulsar} />
+      <C552 s={s} animar={animar} pulsar={pulsar} />
+      <T541 s={s} pulsar={pulsar} />
+      <P531 s={s} animar={animar} pulsar={pulsar} />
+      <IBC s={s} pulsar={pulsar} />
+      <B32 s={s} pulsar={pulsar} />
+      <Bidones s={s} />
+      {/* Vidrio de la mirilla del FN-551 (decorativo) */}
+      <mesh material={VIDRIO} position={[EQ.fn551[0] + 0.3, 1.97, EQ.fn551[2] - 0.2]}>
+        <cylinderGeometry args={[0.07, 0.07, 0.03, 16]} />
+      </mesh>
+    </group>
+  );
+}
