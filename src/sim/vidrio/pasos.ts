@@ -66,7 +66,7 @@ export const PASOS: readonly Paso[] = [
       "Agitador a 60 rpm. Abre el venteo HV-532 (manta de N₂ con HV-501N un poco abierta) y el agua del condensador HV-521.",
       "Abre el purgador HV-505T y el vapor HV-505S con PCV-501 en automático a 1 bar g.",
       "Sube por escalones: 2 bar g con la masa por encima de 25 °C y 3 bar g (máximo) por encima de 40 °C.",
-      "A 60 °C cierra el vapor y espera a que el sólido se disuelva (mirilla clara).",
+      "Por encima de 50 °C baja el vapor a 1 bar g. A 60 °C cierra el vapor, abre el venteo de la camisa HV-505E y espera a que el sólido se disuelva (mirilla clara).",
     ],
     porQue: "Con la pared fría, el vapor muy caliente es un choque térmico para el vidrio: la gráfica del fabricante da el máximo y la SOP deja 30 K de margen. Por eso se sube la presión, y con ella la temperatura del vapor, por escalones.",
     equipos: ["M-501", "PCV-501", "HV-505S", "HV-505T", "HV-532", "HV-521"], leccion: "calor-vapor-intercambiadores",
@@ -88,6 +88,7 @@ export const PASOS: readonly Paso[] = [
       "Abre la ida y el retorno del agua (HV-505W, HV-505R) con el venteo de la camisa abierto; TV-501 en automático a 62 °C.",
       "Abre HV-511F y FV-511 en automático a 170 L/h: la adición dura 60 min o más. La masa, entre 60 y 65 °C.",
       "Si la temperatura sube de 65 °C, cierra FV-511: para la adición hasta que baje.",
+      "Cuando HV-511 se vacíe, cierra HV-511F y mantén 15 min a 60–65 °C para que reaccione lo que queda de B-32.",
     ],
     porQue: "La reacción da calor. Dosificando despacio, B-32 reacciona según entra y la camisa quita ese calor. Si la masa está fría o el agitador parado, B-32 se acumula sin reaccionar y luego reacciona de golpe.",
     equipos: ["FV-511", "HV-511F", "TV-501", "HV-505W", "HV-505R", "HV-505D", "HV-505N", "HV-505E"], leccion: "calor-de-reaccion",
@@ -116,7 +117,8 @@ export const PASOS: readonly Paso[] = [
     queHacer: [
       "Cierra HV-522 y abre HV-523: el condensado va al receptor D-524 por SG-523. Vapor a 3 bar g.",
       "Vacía D-524 a disolvente recuperado (HV-524F) antes de que llegue a 850 L.",
-      "Para cuando el reactor marque 1500 L (LI-501): cierra el vapor, pasa la camisa a agua y enfría a 65 °C.",
+      "Para cuando el reactor marque 1500 L (LI-501): cierra el vapor y abre el venteo de la camisa (el vapor que queda sigue calentando).",
+      "Vacía D-524. Pasa la camisa a agua (drenar y soplar antes) y enfría a unos 67 °C; luego vacía la camisa: la masa se queda caliente para el antidisolvente.",
     ],
     porQue: "Se quita IPA para concentrar el producto antes de cristalizar. Lo que sale por SG-523 más lo que queda en el reactor tiene que cuadrar con lo que había.",
     equipos: ["HV-523", "SG-523", "D-524", "HV-524F", "PCV-501", "TV-501"], leccion: "destilacion",
@@ -133,7 +135,7 @@ export const PASOS: readonly Paso[] = [
   {
     id: "antidisolvente", n: 12, titulo: "Antidisolvente y siembra",
     queHacer: [
-      "Con la masa a 60–65 °C, el agitador a 60 rpm y la camisa sin vapor, abre HV-512F poco (unos 5 L/min).",
+      "Con la masa a 60–65 °C, el agitador a 60 rpm y la camisa vacía, abre HV-512F poco (unos 5 L/min). El agua fría baja la masa unos grados.",
       "Mira la mirilla del reactor: al ver la primera turbidez (unos 105 L), cierra HV-512F.",
       "Siembra 1,5 kg de AX-33 por la boca de carga con barrido de N₂. Madura 30 min.",
     ],
@@ -143,8 +145,9 @@ export const PASOS: readonly Paso[] = [
   {
     id: "cristalizacion", n: 13, titulo: "Cristalización",
     queHacer: [
-      "Añade el resto del agua (recarga HV-512) despacio, en 60 min o más.",
-      "TV-501 en automático a 30 °C con rampa de 10 °C/h. El frío solo es agua de torre: al final va lento.",
+      "Recarga HV-512 y añade el resto del agua despacio, en 60 min o más.",
+      "Mientras, llena la camisa de agua de torre poco a poco (venteo HV-505E abierto, TV-501 en manual al 3 %): un llenado de golpe enfría la masa de golpe.",
+      "Con la camisa llena, TV-501 en automático a 30 °C con rampa de 8 °C/h (la hoja admite 10 como máximo). El frío solo es agua de torre: al final va lento.",
       "Mantén 1 h a 30 °C o menos.",
     ],
     porQue: "Enfriar deprisa da cristal fino. Con agua de torre a unos 25 °C la masa no baja mucho de 30 °C: cuanto menor es la diferencia, menos calor se quita (Q = U·A·ΔT).",

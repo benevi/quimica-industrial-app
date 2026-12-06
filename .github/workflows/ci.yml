@@ -44,6 +44,8 @@ jobs:
         run: npm run check:sim
       - name: Motor del reactor R-204 v2
         run: npm run check:sim-v2
+      - name: Simulador de planta vitrificada
+        run: npm run check:sim-vidrio
       - name: Banco de problemas
         run: npm run check:problemas
       - name: Edición de operador

@@ -3,7 +3,7 @@
 // situación; mantenimiento la deja resuelta un tiempo después del aviso (VE).
 
 import { P } from "./parametros";
-import { abierta, activa, ap, averia, nuevoEvento, pausar, tMasaSonda } from "./nucleo";
+import { abierta, ap, nuevoEvento, pausar } from "./nucleo";
 import { pasoActual } from "./pasos";
 import type { AveriaId, AveriaEstado, State } from "./tipos";
 
@@ -67,7 +67,7 @@ export function avisar(s: State) {
 }
 
 /** Un paso de las averías: aparecen, se detecta la respuesta y se resuelven. */
-export function averias(s: State, dt: number) {
+export function averias(s: State) {
   const paso = pasoActual(s);
   const reg = s.registros;
   for (const a of s.averias) {
@@ -180,8 +180,4 @@ export function averias(s: State, dt: number) {
       nuevoEvento(s, `${infoAveria(a.id).titulo}: resuelta.`);
     }
   }
-  void dt;
-  void activa;
-  void averia;
-  void tMasaSonda;
 }

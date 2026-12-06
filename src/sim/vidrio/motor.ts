@@ -13,7 +13,7 @@ import { pasoActual } from "./pasos";
 import { ambiente, energia, estaticaAgitacion, quimica, trasvases } from "./proceso";
 import { ENCLAVAMIENTOS, seguridad } from "./seguridad";
 import {
-  activa, ap, nuevoEvento, o2FN, o2R, pEsfera, pFN, pR, sinCorriente, tMasaSonda, vol,
+  activa, nuevoEvento, o2FN, o2R, pEsfera, pFN, pR, sinCorriente, tMasaSonda, vol,
 } from "./nucleo";
 import type {
   Accion, AlarmaEstado, AlarmaId, Gas, Masa, OpcionesLote, Prioridad, RecipienteId, ReguladoraId, Registros, Resultado,
@@ -191,8 +191,8 @@ function registrar(s: State, dt: number) {
   if (paso === "cargaIPA") g.litrosIPA = s.fq503;
   if (paso === "calentar" && g.hora60 === null && T >= 59.5) g.hora60 = s.t;
   if (s.camisa.gas === "vapor" && s.camisa.vaporKgs > 0) g.presVaporMax = Math.max(g.presVaporMax, s.camisa.p);
-  if (g.iniAdicion !== null && g.finAdicion === null && s.t - g.iniAdicion > 300) {
-    g.tMaxAdicion = Math.max(g.tMaxAdicion ?? -1e9, T);
+  // La mínima cuenta mientras entra B-32 (en frío entra sin reaccionar); con la dosificación parada no se acumula
+  if (g.iniAdicion !== null && g.finAdicion === null && s.t - g.iniAdicion > 300 && (s.caudales["HV511-R501"] ?? 0) > 1) {
     g.tMinAdicion = Math.min(g.tMinAdicion ?? 1e9, T);
   }
   if (g.iniAdicion !== null && g.finAdicion === null) g.tMaxAdicion = Math.max(g.tMaxAdicion ?? -1e9, T);
@@ -252,7 +252,7 @@ export function paso(s: State, dt = 1) {
   s.t += dt;
   tareas(s);
   resultados(s);
-  averias(s, dt);
+  averias(s);
   registrar(s, dt);
 }
 
@@ -620,4 +620,30 @@ export function alarmas(s: State): AlarmaVista[] {
     .sort((x, y) => orden[x.prio] - orden[y.prio]);
 }
 
-void ap;
+
+
+/* ───────────────────────────── API pura ───────────────────────────── */
+
+/** Copia profunda del estado (es JSON puro). */
+export const clonar = (s: State): State => structuredClone(s);
+
+/** Avanza `segundos` de planta en pasos de 1 s sobre una copia y la devuelve (no toca `s`). */
+export function avanzar(s: State, segundos: number): State {
+  const n = clonar(s);
+  avanzarEn(n, segundos);
+  return n;
+}
+
+/** Aplica una acción sobre una copia: devuelve el estado nuevo y si se pudo hacer (con el motivo si no). */
+export function actuar(s: State, a: Accion): { s: State; resultado: Resultado } {
+  const n = clonar(s);
+  const resultado = actuarEn(n, a);
+  return { s: n, resultado };
+}
+
+/** Devuelve la pausa pendiente (algo que conviene mirar) y la borra. */
+export function tomarPausa(s: State): { t: number; texto: string } | null {
+  const p = s.pausa;
+  s.pausa = null;
+  return p;
+}

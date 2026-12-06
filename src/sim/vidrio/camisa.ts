@@ -66,9 +66,10 @@ export function reguladoras(s: State, dt: number, caudalFV: number) {
   let objTV = tv.salida;
   if (tv.modo === "AUTO") {
     const e = tMasaSonda(s) - tv.consignaActiva;
-    tv.integral = Math.max(-100, Math.min(100, tv.integral + (e * 15 * dt) / 400));
+    // PI: Kp = 15 %/K y Ti = 1200 s (VE; la camisa de agua tiene mucha inercia)
+    tv.integral = Math.max(-100, Math.min(100, tv.integral + (e * 15 * dt) / 1200));
     objTV = Math.max(0, Math.min(100, 15 * e + tv.integral));
-    if ((objTV >= 100 && e > 0) || (objTV <= 0 && e < 0)) tv.integral -= (e * 15 * dt) / 400; // antisaturación
+    if ((objTV >= 100 && e > 0) || (objTV <= 0 && e < 0)) tv.integral -= (e * 15 * dt) / 1200; // antisaturación
   }
   if (corte) objTV = 100;
   if (s.disparo.choque) objTV = 0;

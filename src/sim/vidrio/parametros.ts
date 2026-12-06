@@ -46,7 +46,7 @@ export const P = {
   residuoCamisa: 40, // L que quedan en la camisa tras drenar por gravedad; solo salen soplando con N₂ (VE)
   soplado: 2, // L/s que saca el soplado de N₂ (VE)
   bolsaAire: 600, // L hasta los que se llena la camisa sin abrir su venteo (VE; DDPS: abrir el venteo antes de llenar)
-  tauPresionCamisa: 20, // s de la constante con que la camisa llega a la presión de la reductora (VE)
+  tauPresionCamisa: 5, // s de la constante con que la camisa llega a la presión de la reductora (VE: el vapor llena la camisa en segundos)
   tauMetal: 120, // s de la constante del acero de la camisa (VE)
   cMetalCamisa: 0.8e6, // J/K del acero de la camisa (VE)
   tGolpe: 105, // °C del acero por encima de los cuales el agua que entra hace golpe de ariete (VE)
@@ -109,7 +109,7 @@ export const P = {
   kRef: 1 / 300, // s⁻¹ a 62 °C (seudoprimer orden en B-32, VE)
   tRef: 62,
   ea: 80e3, // J/mol (VE)
-  dHr: 150e3, // J/mol de B-32 (exotérmica, VE)
+  dHr: 220e3, // J/mol de B-32 (exotérmica, VE: subida adiabática de unos 32 K con la carga del lote)
   kDisolAX31: 1 / 600, // s⁻¹ de la disolución del sólido a 60 °C agitando (VE)
   saco: 25, // kg por saco de AX-31 (VE)
   sacos: 12, // sacos (VE): 300 kg

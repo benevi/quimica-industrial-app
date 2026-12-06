@@ -3,13 +3,13 @@
 // condensador E-521 y reparto del condensado (SG-522 al reactor, SG-523 al receptor).
 
 import {
-  CP, RHO, capCalor, fraccionIPAVapor, hVap, kg, litros, masa, masaVacia, mezclar, sacarKg, sacarLitros,
+  CP, RHO, capCalor, fraccionIPAVapor, hVap, kg, litros, masa, mezclar, sacarKg, sacarLitros,
   sobresaturacion, ax33Soluble, tEbullicion,
 } from "./materia";
 import { P, kReaccion } from "./parametros";
 import { tAguaTorre } from "./camisa";
 import {
-  activa, alarma, ap, contar, nuevoEvento, pEsfera, pFN, pR, sinCorriente, vol,
+  alarma, ap, contar, nuevoEvento, pEsfera, pFN, pR, sinCorriente, vol, volGasR,
 } from "./nucleo";
 import type { Masa, State } from "./tipos";
 
@@ -354,11 +354,12 @@ export function energia(s: State, dt: number, qCamisa: number, qReac: number) {
   const qPerd = P.uaPerdidas * (P.tAmb - R.T);
   R.T += ((qCamisa + qReac + qAgit + qPerd) * dt) / C;
 
-  // ¿Puede hervir? Con la cabeza abierta al venteo (o la boca abierta) la presión es la atmosférica
+  // ¿Puede hervir? Con la cabeza abierta al venteo (o la boca abierta) la presión es la atmosférica: el vapor que
+  // sube empuja el N₂ de la cabeza por el condensador hacia el venteo (simplificación: hierve a la presión atmosférica)
   const abierto = s.boca || ap(s, "HV-532") > 0.05;
   let mv = 0;
   if (abierto) {
-    const tEb = tEbullicion(R.m, Math.max(P.pAtm, pR(s) - 0.02));
+    const tEb = tEbullicion(R.m, P.pAtm);
     if (R.T > tEb) {
       const fIPA = fraccionIPAVapor(R.m, tEb);
       mv = Math.min(R.m.ipa + R.m.agua, ((R.T - tEb) * C) / hVap(fIPA));
@@ -368,7 +369,7 @@ export function energia(s: State, dt: number, qCamisa: number, qReac: number) {
       R.m.agua = Math.max(0, R.m.agua - (mv - vi));
       // El vapor barre los incondensables de la cabeza por el venteo
       const nv = mv / (fIPA * P.mmIPA + (1 - fIPA) * P.mmAgua);
-      const nTot = (pR(s) * 1e5 * 1) / (P.R * (R.T + 273.15)) + nv;
+      const nTot = (pR(s) * 1e5 * volGasR(s)) / (P.R * (R.T + 273.15)) + nv;
       const f = Math.min(1, nv / Math.max(1, nTot));
       s.gasR.nN2 *= 1 - f;
       s.gasR.nO2 *= 1 - f;
@@ -423,8 +424,6 @@ export function energia(s: State, dt: number, qCamisa: number, qReac: number) {
   if (conVapor && aguaCond <= 0) reg.tiempoSinAguaCond += dt;
   alarma(s, "FAL-521", conVapor && aguaCond <= 0.01);
   alarma(s, "TAH-521", (s.interno.tCondSal ?? tIn) > P.tAguaCondAlta);
-  void masaVacia;
-  void activa;
 }
 
 /** Temperatura de la masa de dos recipientes que no tienen camisa propia: tienden al ambiente (VE). */
@@ -433,5 +432,4 @@ export function ambiente(s: State, dt: number) {
     const r = s.rec[id];
     if (kg(r.m) > 0.01) r.T += ((P.tAmb - r.T) * dt) / 7200;
   }
-  void CP;
 }

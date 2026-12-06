@@ -190,7 +190,6 @@ function centrifuga(s: State, dt: number) {
   }
   if (libre > P.cestaLiquido) {
     if (!s.interno.cestaLlena) {
-      s.registros.estatica.length; // sin efecto: la cesta llena se registra aparte
       nuevoEvento(s, `La cesta de C-552 tiene ${Math.round(libre)} L de líquido (máximo ${P.cestaLiquido}): vibra.`, "aviso");
     }
     s.interno.cestaLlena = 1;
@@ -226,8 +225,7 @@ export function llenarBidon(s: State) {
   if (k <= 0) return 0;
   const fr = k / total;
   const sale = sacarFraccion(m, fr);
-  const ret = sacarFraccion(s.fn.retenido, fr);
-  void ret;
+  sacarFraccion(s.fn.retenido, fr); // el retenido sale con el producto (ya está contado en `m`)
   const kgSale = kg(sale);
   s.envasado.bidones.push(Math.round(kgSale * 10) / 10);
   s.envasado.kg += kgSale;

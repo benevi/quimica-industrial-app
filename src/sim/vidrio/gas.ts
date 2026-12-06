@@ -2,10 +2,10 @@
 // nitrógeno, venteos, colector de vacío con P-531, boca de carga, esferas de vidrio y filtro-secador.
 // Método de v2 (`src/sim/reactor/v2/fisica.ts`): P = (n_N₂ + n_O₂)·R·T/V_gas + p_vapor(Raoult).
 
-import { fraccionIPAVapor, hVap, capCalor, kg, sacarKg } from "./materia";
+import { fraccionIPAVapor, hVap, capCalor } from "./materia";
 import { P, pSatIPA } from "./parametros";
 import {
-  activa, alarma, ap, nuevoEvento, o2R, pEsfera, pFN, pIncondR, pR, pVaporR, sinCorriente, vol, volGasEsfera,
+  activa, alarma, ap, nuevoEvento, o2R, pEsfera, pFN, pIncondR, pR, pVaporR, sinCorriente, volGasEsfera,
   volGasFN, volGasR,
 } from "./nucleo";
 import type { Gas, State, ValvulaId } from "./tipos";
@@ -122,7 +122,7 @@ export function gases(s: State, dt: number) {
         const fNc = pIncondR(s) / p;
         sacar(s.gasR, n * fNc * dt);
         arrastreVapor(s, n, dt);
-        cau["R501-VENTEO"] = (n / dt) * 0.0224 * 3600 * dt;
+        cau["R501-VENTEO"] = n * 0.0224 * 3600; // Nm³/h (n en mol/s)
       } else if (p < P.pAtm - 0.001) {
         const n = Math.min(P.kVenteo * aV * (P.pAtm - p), molesPara(P.pAtm - p, Vg, T) * 0.5 / dt);
         meter(s.gasR, n * dt, P.o2Aire);
@@ -255,6 +255,4 @@ export function gases(s: State, dt: number) {
   const bombeando = s.bombaVacio && (ap(s, "HV-531") > 0.05 || ap(s, "HV-551P") > 0.05);
   s.interno.bombeo = bombeando ? (s.interno.bombeo ?? 0) + dt : 0;
   alarma(s, "PAL-531", bombeando && s.interno.bombeo > 900 && pCol > 0.2);
-  void kg;
-  void sacarKg;
 }

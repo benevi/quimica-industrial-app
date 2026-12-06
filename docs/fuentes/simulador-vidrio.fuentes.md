@@ -132,3 +132,32 @@ Contraste: Engineering ToolBox, https://www.engineeringtoolbox.com/saturated-ste
 | U·A de un BE 6300 con camisa | ≈ 18 m² × 416 a 456 W/(m²·K) ≈ 7,5 a 8,2 kW/K | Área de 3V Tech y K del ejemplo de Pfaudler (que es de un reactor de 55 m³, no de 6,3 m³) | Recalculado; orden de magnitud |
 | Mismo con el U de De Dietrich (vapor) | ≈ 18 m² × 400 W/(m²·K) ≈ 7,2 kW/K | Área de 3V Tech y U de DDPS | Recalculado |
 | Área de un condensador de serpentín para ese reactor | 1,5 a 3 × 18 m² ≈ 27 a 54 m² (más que el máximo de 15 m² de un serpentín QVF: haría falta carcasa y tubos o varios equipos) | Factor de DDPS y catálogo QVF | Recalculado |
+
+## 6. 2-propanol (IPA)
+
+Fuente principal: NIST Chemistry WebBook, 2-propanol (C67630), fase gas, cambio de fase y fase condensada:
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C67630&Mask=4 (cambio de fase) y
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C67630&Mask=2 (fase condensada).
+
+| Afirmación | Valor | Fuente (URL) | Estado |
+|---|---|---|---|
+| Masa molar | 60,0950 g/mol | https://webbook.nist.gov/cgi/cbook.cgi?ID=C67630 | Leído en la fuente |
+| Punto de ebullición normal | 355,5 ± 0,4 K (82,4 °C) | NIST, cambio de fase (Mask=4) | Leído en la fuente |
+| Ecuación de Antoine | log10(P/bar) = 4,8610 − 1357,427/(T − 75,814), T en K, válida de 329,92 a 362,41 K (Biddiscombe y otros, 1963) | NIST, cambio de fase (Mask=4) | Leído en la fuente |
+| Antoine en el punto de ebullición | P(355,5 K) ≈ 1,01 bar | Antoine de arriba | Recalculado (cuadra con 1,01325 bar) |
+| Calor de vaporización | 39,85 kJ/mol a 355,4 K (Majer y Svoboda) | NIST, cambio de fase (Mask=4) | Leído en la fuente |
+| Calor de vaporización por kilo | 39,85 / 0,060095 ≈ 663 kJ/kg | Datos de arriba | Recalculado |
+| cp del líquido | 161,2 J/(mol·K) a 298,15 K; 180,3 J/(mol·K) de media entre 21 y 81 °C (Swietoslawski) | NIST, fase condensada (Mask=2) | Leído en la fuente |
+| cp del líquido por kilo (modelo) | 180,3 / 0,060095 ≈ 3,0 kJ/(kg·K) | Datos de arriba | Recalculado (se usa la media de 21 a 81 °C, que es el rango del lote) |
+| Densidad del líquido | 0,785 kg/L a 20 °C | https://www.engineeringtoolbox.com/liquids-densities-d_743.html | Leído en la fuente |
+
+No se pudo leer:
+
+- La tabla de propiedades de fluido de NIST (`fluid.cgi`) no incluye el 2-propanol.
+- PubChem y Wikipedia respondieron 403 desde el entorno de trabajo, así que no se usaron.
+- El azeótropo IPA–agua no se verificó en una fuente leída. El modelo usa Raoult ideal, sin azeótropo (ver
+  `docs/simulador-vidrio.md`).
+
+La tabla de vapor saturado del apartado 4 se amplió en el modelo con los puntos intermedios de NIST cada 0,5 bar g, de 0 a
+6 bar g (misma consulta, `PInc=0.5`): 0,5 bar g 111,61 °C; 1,5 bar g 127,59; 2,5 bar g 138,99; 3,5 bar g 148,01;
+4,5 bar g 155,55; 5,5 bar g 162,06. Estado: leído en la fuente.

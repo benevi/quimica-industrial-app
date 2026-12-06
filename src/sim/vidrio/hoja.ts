@@ -6,7 +6,7 @@ import { fmt, fmtHora, kg } from "./materia";
 import { P } from "./parametros";
 import { infoAveria } from "./averias";
 import { PASOS } from "./pasos";
-import { o2FN, o2R, pR, vol } from "./nucleo";
+import { o2FN, o2R, vol } from "./nucleo";
 import type { PasoId, State } from "./tipos";
 
 export type Campo = {
@@ -43,7 +43,7 @@ const r = (s: State) => s.registros;
 export const CAMPOS: readonly Campo[] = [
   // 1
   { id: "previas.limpio", paso: "previas", label: "Reactor con etiqueta «Limpio»", tipo: "opcion", opciones: SI_NO, conforme: "Sí", real: (s) => (s.etiqueta === "Limpio" ? "Sí" : "No"), donde: "Etiqueta del reactor" },
-  { id: "previas.vidrio", paso: "previas", label: "Vidrio sin daños visibles (mirilla)", tipo: "opcion", opciones: SI_NO, conforme: "Sí", real: (s) => (s.interno.inspeccionInicial ? (s.vidrioPendiente ? "No" : "Sí") : null), cuando: (s) => s.interno.inspeccionInicial ?? null, donde: "Inspección por la mirilla" },
+  { id: "previas.vidrio", paso: "previas", label: "Vidrio sin daños visibles (mirilla)", tipo: "opcion", opciones: SI_NO, conforme: "Sí", real: (s) => (s.interno.inspeccionInicial !== undefined ? (s.vidrioPendiente ? "No" : "Sí") : null), cuando: (s) => s.interno.inspeccionInicial ?? null, donde: "Inspección por la mirilla" },
   { id: "previas.fondo", paso: "previas", label: "Válvula de fondo HV-506 cerrada", tipo: "opcion", opciones: SI_NO, conforme: "Sí", real: (s) => (s.valvulas["HV-506"].pos < 1 ? "Sí" : "No"), donde: "HV-506" },
   { id: "previas.d524", paso: "previas", label: "Nivel de D-524", unidad: "L", tipo: "numero", max: 20, spec: "≤ 20 L", real: (s) => vol(s, "D-524"), tol: 5, donde: "LI-524" },
   { id: "previas.t541", paso: "previas", label: "Nivel de T-541", unidad: "L", tipo: "numero", max: 2000, spec: "≤ 2000 L", real: (s) => vol(s, "T-541"), tol: 20, donde: "LI-541" },
@@ -81,7 +81,7 @@ export const CAMPOS: readonly Campo[] = [
   { id: "ipc.hora", paso: "ipc", label: "Hora de la muestra", tipo: "hora", real: (s) => s.muestras.find((m) => m.que === "ipc")?.t ?? null, cuando: (s) => s.muestras.find((m) => m.que === "ipc")?.t ?? null, tol: 300 },
   { id: "ipc.b32", paso: "ipc", label: "B-32 (HPLC, % de área)", unidad: "%", tipo: "numero", max: 0.5, spec: "≤ 0,5", real: (s) => muestra(s, "ipc")?.valor ?? null, cuando: (s) => muestra(s, "ipc")?.listo ?? null, tol: 0.02, donde: "Resultado del laboratorio" },
   // 10
-  { id: "dest.litros", paso: "destilacion", label: "Destilado total (D-524 y vaciados)", unidad: "L", tipo: "numero", min: 1200, max: 1400, spec: "1200–1400", real: (s) => r(s).destilado, tol: 20, donde: "LI-524" },
+  { id: "dest.litros", paso: "destilacion", label: "Destilado total (D-524 y vaciados)", unidad: "L", tipo: "numero", min: 1100, max: 1300, spec: "1100–1300", real: (s) => r(s).destilado, tol: 20, donde: "LI-524" },
   { id: "dest.nivel", paso: "destilacion", label: "Nivel final del reactor", unidad: "L", tipo: "numero", min: 1480, max: 1520, spec: "1480–1520", real: (s) => r(s).volFinalDest, tol: 10, donde: "LI-501" },
   // 11
   { id: "hv512.litros", paso: "prepararHV512", label: "Graduación de HV-512", unidad: "L", tipo: "numero", min: 185, max: 195, spec: "185–195", real: (s) => vol(s, "HV-512"), tol: 3, donde: "LI-512" },
@@ -94,7 +94,7 @@ export const CAMPOS: readonly Campo[] = [
   { id: "crist.ini", paso: "cristalizacion", label: "Hora de inicio del enfriamiento", tipo: "hora", real: (s) => r(s).iniEnfriamiento, cuando: (s) => r(s).iniEnfriamiento, tol: 300 },
   { id: "crist.rampa", paso: "cristalizacion", label: "Rampa máxima (tramos de 15 min)", unidad: "°C/h", tipo: "numero", max: 10, spec: "≤ 10", real: (s) => r(s).rampaMax, tol: 0.5 },
   { id: "crist.hora30", paso: "cristalizacion", label: "Hora a 30 °C", tipo: "hora", real: (s) => r(s).hora30, cuando: (s) => r(s).hora30, tol: 300 },
-  { id: "crist.tfin", paso: "cristalizacion", label: "Temperatura al terminar el mantenimiento", unidad: "°C", tipo: "numero", min: 28, max: 31, spec: "28–31", real: (s) => s.rec["R-501"].T, tol: 0.5, donde: "TI-501" },
+  { id: "crist.tfin", paso: "cristalizacion", label: "Temperatura al terminar el mantenimiento", unidad: "°C", tipo: "numero", min: 25, max: 30.5, spec: "25–30,5", real: (s) => s.rec["R-501"].T, tol: 0.5, donde: "TI-501" },
   // 14
   { id: "ais.destino", paso: "prepararAislamiento", label: "Destino de la suspensión", tipo: "opcion", opciones: ["FN-551", "C-552"], real: (s) => s.destinoHoja },
   { id: "ais.o2", paso: "prepararAislamiento", label: "O₂ en el FN-551", unidad: "%", tipo: "numero", max: P.o2Max, spec: "< 2,0", real: (s) => o2FN(s), tol: 0.3, donde: "AI-551" },
@@ -321,6 +321,5 @@ export function revisar(s: State): { hallazgos: Hallazgo[]; veredicto: string; r
     `Balance de materia: entran ${fmt(entradas(s), 1)} kg y se encuentran ${fmt(encontrado(s), 1)} kg (${fmt(cierreBalance(s), 2)} %).`,
     `Duración del lote: ${fmt(s.t / 3600, 1)} h.`,
   ];
-  void pR;
   return { hallazgos: out, veredicto, resumen };
 }
