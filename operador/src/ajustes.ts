@@ -40,7 +40,7 @@ Casi todas las lecciones son **cortas**, de 10 a 20 minutos. Dos son más largas
     },
     {
       buscar: `- **Simulador de planta**: un lote entero, de principio a fin, en un reactor con su sistema de control, su hoja de producción y el filtro-secador; aparte, hojas con errores para revisar como lo haría calidad.
-- **Simulador ERP y certificaciones**: para más adelante. El primero lleva un lote por un sistema de gestión tipo SAP; el segundo prepara los certificados oficiales con simulacros.`,
+- **Certificaciones**: para más adelante. Prepara los certificados oficiales con simulacros.`,
       poner:
         "- **Fichas de seguridad**: fichas de práctica de productos habituales en planta, con ejercicios para aprender a leerlas. Son de práctica: en planta vale la ficha del proveedor.",
     },

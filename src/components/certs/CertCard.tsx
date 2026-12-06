@@ -101,16 +101,10 @@ export function CertCard({ cert, pct, modules }: { cert: Certification; pct: num
               </p>
               {m.gap && <p className="mt-2 max-w-[68ch] rounded-[8px] bg-warn-soft px-2.5 py-1.5 text-xs leading-relaxed">{m.gap}</p>}
               <div className="-ml-2 mt-1.5 flex flex-wrap gap-x-1 gap-y-0.5">
-                {m.id === "sap-flujo" ? (
-                  <Link href="/sap" className={btn.quiet}>
-                    Abrir el simulador ERP
+                {m.questions > 0 && (
+                  <Link href={`/examen/${m.id}`} className={btn.quiet}>
+                    Hacer el simulacro <span className="font-normal text-muted">({m.questions} preguntas en el banco)</span>
                   </Link>
-                ) : (
-                  m.questions > 0 && (
-                    <Link href={`/examen/${m.id}`} className={btn.quiet}>
-                      Hacer el simulacro <span className="font-normal text-muted">({m.questions} preguntas en el banco)</span>
-                    </Link>
-                  )
                 )}
                 {m.uc && (
                   <Link href={`/autoevaluacion/${m.uc}`} className={btn.quiet}>

@@ -15,8 +15,9 @@ Tiene tres partes:
    R-204 con su sistema de control, desde las comprobaciones previas hasta el producto seco en el filtro-secador FN-210,
    siguiendo la hoja de producción (*batch record*) y registrando datos según GMP y ALCOA+, con alarmas, averías y
    revisión de calidad. Aparte, como ejercicio, la auditoría de hojas.
-3. **Certificaciones y SAP**: preparación de certificaciones oficiales (exámenes, simulacros, autoevaluación de
-   unidades de competencia, supuestos prácticos) y un simulador de ERP tipo SAP.
+3. **Certificaciones**: preparación de certificaciones oficiales (exámenes, simulacros, autoevaluación de
+   unidades de competencia, supuestos prácticos). El simulador de ERP tipo SAP se retiró el 6/12/2026 por petición de Victor (no se parecía al
+   SAP real): de SAP solo queda la preparación teórica de C_TS422 y las rutas oficiales de SAP Learning.
 
 ## Para quién es (el usuario)
 
@@ -83,7 +84,7 @@ npm run check:certs    # bancos de preguntas, simulacros y supuestos de certific
 npm run check:repaso   # tarjetas de repaso y fichas FDS
 npm run check:media    # imágenes y vídeos: archivo existe y tiene créditos
 npm run check:cloud    # lógica de sincronización con la nube (src/lib/cloud.ts)
-npm run check:sim      # auditoría de hojas, reactor anterior (v1), botones «Practicar», lote FX-101 del ERP y misiones de planta
+npm run check:sim      # auditoría de hojas, reactor anterior (v1), botones «Practicar» y misiones de planta
 npm run check:sim-v2   # simulador de planta (reactor R-204 v2): lote completo, errores, averías y misiones (src/sim/reactor/v2)
 npm run check:problemas # banco de problemas: cada generador da cuentas coherentes (src/problemas)
 npm run check:operador # edición de operador: índice, ajustes, textos, licencias y que no cargue simuladores ni SAP
@@ -109,7 +110,7 @@ Sin ellas la app funciona igual y guarda el progreso en el navegador.
 Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido como datos TS, sin backend propio.
 
 - `src/app/`: páginas. Rutas principales: `/` (Hoy), `/operador`, `/temario`, `/nivel/[n]`, `/leccion/[slug]`, `/mapa`,
-  `/glosario`, `/simulador` (el lote del R-204; + `/simulador/auditoria`, `/simulador/reactor-v1` solo para partidas antiguas; `/simulador/reactor` y `/simulador/nutsche` solo redirigen a `/simulador`), `/sap` (+ `/sap/examen`), `/calculadoras`, `/tarjetas`,
+  `/glosario`, `/simulador` (el lote del R-204; + `/simulador/auditoria`, `/simulador/reactor-v1` solo para partidas antiguas; `/simulador/reactor` y `/simulador/nutsche` solo redirigen a `/simulador`), `/sap` y `/sap/examen` (solo redirigen a Certificaciones), `/calculadoras`, `/tarjetas`,
   `/repaso`, `/problemas`, `/fds` (+ `/fds/[id]`), `/certificaciones` (+ `/certificaciones/[id]`), `/examen/[modulo]`, `/simulacro/[mock]`,
   `/supuesto/[caso]`, `/autoevaluacion/[uc]`, `/progreso`, `/creditos`.
 - `src/content/`: lecciones, en `nivelN.ts` (más `nivel12-separacion.ts` y `nivel20-alcoa.ts`, que son lecciones cortas en archivo
@@ -144,8 +145,6 @@ Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido c
   es el id del repaso), `data.ts`, `autoevaluacion.ts`, `useCertState.ts` (Leitner compartido con las tarjetas).
 - `src/problemas/`: banco de problemas (`/problemas`). Cada tipo es un generador con semilla que da enunciado, respuesta y
   solución paso a paso; todos los datos van en el enunciado. Ids estables (se guardan en `quimica-app:problemas:v1`).
-- `src/sap/`: simulador ERP (`engine.ts`) y su examen (`exam.ts`). La misión 10 registra el lote FX-101 que llega de
-  planta (`FX_LOTE_PLANTA`, datos fijos del propio ERP): ya no depende de ningún simulador de planta.
 - `src/lib/`: `progress.ts` (progreso en localStorage), `backup.ts` (exportar/importar), `cloud.ts` (Supabase).
 - `src/components/shell/`: barra lateral y navegación. Una sección nueva se añade en `nav.ts` (también la encuentra el buscador).
 - `src/components/ui/index.tsx`: piezas comunes (PageHeader, Card, btn.*, Bar, Status, Disclosure).
@@ -187,8 +186,8 @@ Los planes son de noviembre de 2026; parte ya está construida. Compara siempre 
 
 - Hecho: Aula con 252 lecciones (todos los niveles tienen lecciones «a fondo» con su tabla de fuentes, y cada lección corta tiene ya su versión «a fondo»; `reactivo-limitante` se trata a fondo dentro de `estequiometria-a-fondo`; temas nuevos sin lección corta: materiales y corrosión, hidrogenación, turno y factor humano), ruta del operador,
   simulador de planta (un solo lote del reactor R-204 de principio a fin, que se está ampliando hasta el producto seco
-  en el FN-210) y auditoría de hojas, certificaciones y
-  simulador ERP, tarjetas y FDS, imágenes y vídeos con licencia, rediseño de la interfaz, progreso en la nube con Supabase,
+  en el FN-210) y auditoría de hojas, certificaciones,
+  tarjetas y FDS, imágenes y vídeos con licencia, rediseño de la interfaz, progreso en la nube con Supabase,
   accesibilidad AA y páginas ligeras. Auditoría de noviembre de 2026: fases 1 a 8 hechas (la 7, de contenido, se puede
   seguir ampliando).
 - Simulador de planta (5/12/2026): el «Lote completo» FX-101, el Nutsche FD-401 y las pestañas de modos se retiraron; el

@@ -7,7 +7,6 @@ import { lessonsForLevels, prepSummary, questionCountForModule } from "@/certs/s
 import { readiness } from "@/certs/readiness";
 import { PASS, useCertState } from "@/certs/useCertState";
 import { useProgress } from "@/lib/progress";
-import { missions } from "@/sap/engine";
 import { preps } from "@/certs/prep";
 import { Icon } from "@/components/icons";
 import { Bar, Card, Disclosure, PageHeader, SectionTitle, btn } from "@/components/ui";
@@ -25,14 +24,9 @@ export default function CertificacionesPage() {
   const { progress, loaded } = useProgress();
   const { state, loaded: cLoaded, toggleStep } = useCertState();
   const ready = loaded && cLoaded;
-  const missionsDone = missions.filter((m) => state.missions[m.id]).length;
 
   /** Preparación de un módulo: media entre lecciones hechas y resultado del simulacro */
   function moduleStatus(m: CertModule) {
-    if (m.id === "sap-flujo") {
-      const pct = Math.round((missionsDone / missions.length) * 100);
-      return { pct, lessonsText: `${missionsDone}/${missions.length} misiones`, exam: undefined as undefined | { score: number; total: number } };
-    }
     const ls = lessonsForLevels(m.levels);
     const done = ls.filter((l) => progress[l.slug]?.done).length;
     const exam = state.exams[m.id]?.best;

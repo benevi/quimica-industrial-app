@@ -31,7 +31,7 @@ function SummaryList({ s }: { s: Summary }) {
         <dd className="font-medium">{s.simulator ? "Sí" : "No"}</dd>
       </div>
       <div className="flex justify-between gap-3 border-b border-line py-1.5">
-        <dt className="text-muted">Datos del simulador ERP</dt>
+        <dt className="text-muted">Datos del antiguo simulador ERP</dt>
         <dd className="font-medium">{s.erp ? "Sí" : "No"}</dd>
       </div>
     </dl>

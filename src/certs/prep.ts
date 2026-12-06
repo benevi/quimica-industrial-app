@@ -210,7 +210,7 @@ export const preps: ExamPrep[] = [
       { label: "Validez", value: "12 meses; se renueva con Stay Certified (requiere Learning Hub)" },
     ],
     formatNote:
-      "El examen real se hace en SAP. La app te prepara con teoría en inglés y un examen práctico cronometrado en el simulador ERP con el mismo aprobado (64 %). El customizing (configuración del sistema) no se puede practicar aquí: para eso está el sistema de práctica que incluye la compra del examen.",
+      "El examen real se hace dentro de un sistema SAP. La app solo prepara la teoría (conceptos y transacciones, en inglés y español): la parte práctica, incluido el customizing (configuración del sistema), se practica en el sistema que incluye la compra del examen y en las rutas gratuitas de SAP Learning.",
     sources: [
       { label: "Ficha oficial C_TS422 (SAP Learning)", url: "https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-production-planning-and-manufacturing" },
       { label: "Exámenes prácticos: FAQ (SAP Learning)", url: "https://learning.sap.com/helpcenter/certification-support/system-based-assessments-faq" },
@@ -224,7 +224,7 @@ export const preps: ExamPrep[] = [
     mocks: [
       { id: "sap-teoria", title: "Teoría SAP PP-PI / MM / QM (en inglés y español)", units: ["sap-md", "sap-plan", "sap-exec", "sap-gmp"], questions: 25, minutes: 30, pass: 0.64, scale: "%", weights: { "sap-md": 0.16, "sap-plan": 0.08, "sap-exec": 0.6, "sap-gmp": 0.16 }, note: "25 preguntas de conceptos y transacciones." },
     ],
-    practice: [{ label: "Examen práctico cronometrado en el simulador ERP", href: "/sap/examen" }],
+    practice: [{ label: "Rutas de aprendizaje gratuitas en SAP Learning", href: "https://learning.sap.com" }],
   },
 ];
 

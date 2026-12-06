@@ -66,7 +66,7 @@ Fuera de las lecciones tienes:
 - **Tarjetas de repaso** (*flashcards*): pregunta y respuesta, en mazos. Cuando completas lecciones aparece un mazo con su vocabulario.
 - **Calculadoras**: unidades, temperatura, densidad, moles, diluciones y rendimiento. Son para practicar. En planta valen los cálculos de la hoja, verificados por otra persona.
 - **Simulador de planta**: un lote entero, de principio a fin, en un reactor con su sistema de control, su hoja de producción y el filtro-secador; aparte, hojas con errores para revisar como lo haría calidad.
-- **Simulador ERP y certificaciones**: para más adelante. El primero lleva un lote por un sistema de gestión tipo SAP; el segundo prepara los certificados oficiales con simulacros.
+- **Certificaciones**: para más adelante. Prepara los certificados oficiales con simulacros.
 
 ### Cómo leer lo que verás escrito
 En química se escribe con símbolos. Estos son los primeros que encontrarás:

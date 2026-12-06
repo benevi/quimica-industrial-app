@@ -16,7 +16,6 @@ const AVERIA = (averia: string, paso: string): Practica => ({
 
 const AUDITORIA: Practica = { href: "/simulador/auditoria", label: "Auditar hojas de producción", detalle: "Encuentra los errores de documentación como lo haría calidad." };
 const FDS: Practica = { href: "/fds", label: "Practicar con fichas de seguridad", detalle: "Lee fichas de práctica y responde qué EPI, qué hacer ante un vertido y qué no mezclar." };
-const SAP: Practica = { href: "/sap", label: "Practicar en el simulador de ERP", detalle: "Órdenes, movimientos de material, lotes de inspección y decisión de empleo." };
 
 const REACCION = LOTE("Pasos de comprobaciones previas a reflujo: inertizar, cargar desde el tanque de cabeza, calentar con la camisa y dosificar B con la masa a 70 °C.");
 const LAVADOS = LOTE("Pasos de lavado 1 con bicarbonato (sale CO₂), decantación en el reactor, lavado 2 con agua y decantación en la bola de fondo S-206.");
@@ -67,6 +66,4 @@ export const practicas: Record<string, Practica[]> = {
   "turno-y-factor-humano-a-fondo": [LOTE("El lote dura muchas horas de planta: se guarda solo y se sigue otro día, como un relevo. Con «Turno real» salen averías sin avisar.")],
   "pictogramas-y-fds": [FDS],
   "pictogramas-y-fds-a-fondo": [FDS],
-  "sap-en-planta": [SAP],
-  "erp-y-sap-a-fondo": [SAP],
 };

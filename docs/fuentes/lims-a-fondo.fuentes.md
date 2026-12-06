@@ -10,7 +10,7 @@ Documentos descargados con curl el 21 de noviembre de 2026 y convertidos con `pd
 - **FDA, Investigating OOS Test Results for Pharmaceutical Production, revisión 1** (mayo de 2022), copia descargada de www.fda.gov para `especificaciones-a-fondo` (`src_lims/fdaoos.txt`). Leído el apartado de promedios (averaging), usos apropiados e inapropiados.
 - **FDA, ORA Laboratory Manual vol. III, sección 4** (MAN-000048 rev. 03, 7 de octubre de 2022), https://www.fda.gov/media/73535/download, copia de `especificaciones-a-fondo` (`src_lims/ora.txt`). Leídos 3.1 y 7.2.
 - **OMS, informe técnico 1052, anexo 4** (2024), «WHO good practices for pharmaceutical quality control laboratories», copia descargada para `custodia-a-fondo` (`src_lims/trs1052a4.txt`). Leídos 3.25, 3.30 a 3.36, 5.26, 5.36, 5.40, 5.55, 6.13, 6.33, 6.51 a 6.56.
-- **Simulador SAP de la app**: `src/sap/engine.ts` (tipo de inspección 04, stock «calidad», QE51N, QA11, A/R) y `src/content/nivel19.ts` («SAP en la planta»).
+- **Lecciones SAP de la app**: `src/content/nivel19.ts` («SAP en la planta»: QE51N, QA11, A/R) y `src/content/nivel19-erp.ts` con su tabla de fuentes (`docs/fuentes/erp-y-sap-a-fondo.fuentes.md`: tipo de inspección 04 y stock en control de calidad leídos en la SAP Library, SAP-CHEM y SAP-GRINSP). El simulador de ERP de la app se retiró en diciembre de 2026.
 - Lecciones de la app leídas para no repetir: `nivel19.ts`, `nivel10-liberacion.ts`, `nivel5-custodia.ts`, `nivel18.ts`, `nivel18-mapa.ts`, `nivel18-maestros.ts` (apartados de interfaces), `nivel20.ts` (audit trail, usuarios), cabeceras de `nivel13-sistema.ts`, `nivel7-cromatografia.ts` y `nivel7-hplc.ts` (CDS, integración), `nivel10-especificaciones.ts` (fórmula anhidra).
 
 ## Afirmaciones normativas
@@ -51,7 +51,7 @@ Documentos descargados con curl el 21 de noviembre de 2026 y convertidos con `pd
 | Descripción de sistemas críticos con flujos de datos e interfaces | Anexo 11, 4.3 | Leído |
 | Migración o transferencia: el dato no cambia de valor ni de significado | Anexo 11, 4.8 | Leído |
 | Liberar o rechazar APIs: responsabilidad no delegable de la unidad de calidad | ICH Q7, 2.22 punto 1 | Leído |
-| Movimiento 101, tipo de inspección 04, lote de inspección, stock en control de calidad, QE51N, QA11 A/R | `src/sap/engine.ts` y `nivel19.ts` de la app | Leído en el código de la app (nombres del simulador) |
+| Movimiento 101, tipo de inspección 04, lote de inspección, stock en control de calidad, QE51N, QA11 A/R | `nivel19.ts` y `nivel19-erp.ts` de la app y su tabla de fuentes | 101, tipo 04 y stock en calidad leídos en la SAP Library (ver `erp-y-sap-a-fondo.fuentes.md`); QE51N, QA11 y A/R son los nombres de la lección corta, no verificados uno a uno en help.sap.com |
 
 ## Cálculos (valores de ejemplo declarados en el texto)
 

@@ -1,7 +1,7 @@
 // Comprobaciones del simulador de planta sin navegador. Uso: npm run check:sim
 // El simulador de planta es uno solo desde el 5/12/2026: el lote del R-204 de principio a fin (su motor se prueba en
 // check:sim-v2). Aquí: la auditoría de hojas, el reactor anterior (/simulador/reactor-v1, para partidas viejas), los
-// botones «Practicar» de las lecciones, el lote FX-101 del ERP (misión 10) y las misiones de planta de certificaciones.
+// botones «Practicar» de las lecciones y las misiones de planta de certificaciones.
 import { createJiti } from "jiti";
 import { fileURLToPath } from "node:url";
 import { readFileSync } from "node:fs";
@@ -212,7 +212,7 @@ function reactorLote(opts = {}) {
 // 15. Botones «Practicar» de las lecciones: el simulador de lote es uno solo (sin tramos ni incidencias en la dirección)
 {
   const PR = await jiti.import(root + "/content/practica.ts");
-  const rutas = ["/simulador", "/simulador/auditoria", "/sap", "/fds"];
+  const rutas = ["/simulador", "/simulador/auditoria", "/fds"];
   for (const [slug, ps] of Object.entries(PR.practicas)) {
     expect(cat.has(slug), `15: la lección «${slug}» de los botones «Practicar» existe`);
     for (const p of ps) {
@@ -229,53 +229,6 @@ function reactorLote(opts = {}) {
     const m = /elige la avería «([^»]+)»/.exec(p.detalle);
     if (m) expect(titulos.has(m[1]), `15: «${slug}» nombra una avería que no existe: ${m[1]}`);
   }
-}
-
-// 16. El lote FX-101 que llega de planta se registra en el ERP de principio a fin (misión 10)
-{
-  const S = await jiti.import(root + "/sap/engine.ts");
-  const fx = S.FX_LOTE_PLANTA;
-  expect(Math.abs(fx.netKg / S.FX_TEORICO - 0.85) < 0.01, `16: el lote de planta tiene un rendimiento del 85 % (${fx.netKg} de ${S.FX_TEORICO} kg)`);
-  expect(S.initialState().fx === fx, "16: el ERP empieza con el lote de planta pendiente de registrar");
-  const viejo = { ...S.initialState() }; delete viejo.fx;
-  expect(S.migrateErp(viejo).fx === fx, "16: un ERP guardado antes del cambio recibe el lote de planta");
-  for (const [m, b] of Object.entries(fx.lotes)) {
-    const lote = S.initialState().batches.find((x) => x.id === b);
-    expect(lote && lote.material === m && lote.stock === "libre", `16: el lote ${b} de la pesada existe en el ERP y está libre`);
-  }
-  let st = S.initialState();
-  const ok = (r, msg) => { expect(r.msg.type !== "E", `16: ${msg}: ${r.msg.text}`); st = r.state; };
-  ok(S.createOrder(st, "FG-6001", S.FX_TEORICO), "crear la orden");
-  const id = st.orders.at(-1).id;
-  expect(st.orders.at(-1).components.map((c) => c.required).join("|") === "100|102.9|0.5", `16: la orden pide 100 / 102,9 / 0,5 kg (${st.orders.at(-1).components.map((c) => c.required)})`);
-  ok(S.releaseOrder(st, id), "liberar");
-  const mal = S.goodsIssue(st, id, "AF-24131", 100);
-  expect(mal.msg.type === "E", "16: el ERP no deja consumir el lote de 4-aminofenol en cuarentena");
-  ok(S.goodsIssue(st, id, "AF-24115", 100), "consumir 4-aminofenol");
-  ok(S.goodsIssue(st, id, "AA-0921", 102.9), "consumir anhídrido");
-  ok(S.goodsIssue(st, id, "SE-0098", 0.5), "consumir semilla");
-  for (const ph of ["0010", "0020", "0030"]) ok(S.confirmPhase(st, id, ph), "notificar " + ph);
-  ok(S.confirmPhase(st, id, "0040", fx.netKg), "notificar 0040");
-  expect(S.goodsReceipt(st, id, fx.netKg + 1).msg.type === "E", "16: la entrada debe coincidir con el peso neto envasado en planta");
-  ok(S.goodsReceipt(st, id, fx.netKg), "entrada");
-  const lot = st.lots.at(-1);
-  expect(lot.material === "FG-6001" && lot.lab.AF === fx.lab.AF, "16: el lote de inspección trae los resultados de planta");
-  ok(S.recordResults(st, lot.id, { AF: fx.lab.AF, LOD: fx.lab.LOD }), "resultados");
-  ok(S.usageDecision(st, lot.id, fx.qa === "Liberable" ? "A" : "R"), "decisión de empleo");
-  const m10 = S.missions.find((m) => m.id === "m10-fx101");
-  expect(m10.done(st), "16: la misión 10 queda hecha");
-  expect(!S.missions.find((m) => m.id === "m7-entrada").done(st), "16: el lote FX-101 no cuenta como misión del API-X");
-  // Con un informe de QA que no lo deja liberar (un lote pasado por el antiguo simulador), el ERP no deja aceptarlo
-  let st2 = { ...S.initialState(), fx: { ...fx, qa: "Pendiente de desviaciones" } };
-  st2 = S.createOrder(st2, "FG-6001", S.FX_TEORICO).state;
-  const id2 = st2.orders.at(-1).id;
-  st2 = S.releaseOrder(st2, id2).state;
-  for (const [b, q] of [["AF-24115", 100], ["AA-0921", 102.9], ["SE-0098", 0.5]]) st2 = S.goodsIssue(st2, id2, b, q).state;
-  for (const ph of ["0010", "0020", "0030"]) st2 = S.confirmPhase(st2, id2, ph).state;
-  st2 = S.confirmPhase(st2, id2, "0040", fx.netKg).state;
-  st2 = S.goodsReceipt(st2, id2, fx.netKg).state;
-  st2 = S.recordResults(st2, st2.lots.at(-1).id, { AF: fx.lab.AF, LOD: fx.lab.LOD }).state;
-  expect(S.usageDecision(st2, st2.lots.at(-1).id, "A").msg.type === "E", "16: no se acepta un lote que el informe de QA no deja liberar");
 }
 
 // 19. Misiones de certificaciones: cada simulador marca las suyas cuando se cumplen, y solo entonces
@@ -349,5 +302,5 @@ function reactorLote(opts = {}) {
   expect(g.includes("pl-lote-guiado") && g.includes("pl-r204-conforme"), `19: el lote guardado del simulador de planta cuenta (${g})`);
 }
 
-console.log(errors ? `${errors} errores` : "Simulador de planta: auditoría, reactor anterior, botones «Practicar», ERP y misiones OK");
+console.log(errors ? `${errors} errores` : "Simulador de planta: auditoría, reactor anterior, botones «Practicar» y misiones OK");
 process.exit(errors ? 1 : 0);

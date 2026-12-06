@@ -14,7 +14,7 @@ export type CertState = {
   exams: Record<string, { best: ExamResult; last: ExamResult }>;
   /** Autoevaluación: id de unidad → RP → valor 1–4 */
   self: Record<string, Record<string, number>>;
-  /** Misiones completadas (simulador ERP y simuladores de planta, con prefijo «pl-») → fecha */
+  /** Misiones completadas (simuladores de planta, con prefijo «pl-»; las del antiguo simulador ERP se conservan pero ya no cuentan) → fecha */
   missions: Record<string, string>;
   /** Repaso espaciado (Leitner): id de pregunta → caja 1–5 y fecha en que vuelve */
   srs: Record<string, SrsCard>;
@@ -23,6 +23,7 @@ export type CertState = {
   /** Supuestos prácticos: mejor fracción de aciertos */
   cases: Record<string, number>;
   /** Examen práctico de SAP: mejor y último */
+  /** Nota del examen práctico del antiguo simulador ERP (retirado el 6/12/2026): se conserva solo para no perder datos guardados */
   sapExam?: { best: ExamResult; last: ExamResult };
   /** Mejor lote cerrado en el antiguo simulador «Lote completo» FX-101 (ya no se escribe; se conserva para la preparación) */
   plant?: { score: number; decision: string; date: string };
@@ -169,16 +170,6 @@ export function useCertState() {
     [update],
   );
 
-  const saveSapExam = useCallback(
-    (r: ExamResult) =>
-      update((s) => {
-        const prev = s.sapExam;
-        const better = !prev || r.score / r.total > prev.best.score / prev.best.total;
-        return { ...s, sapExam: { best: better || !prev ? r : prev.best, last: r } };
-      }),
-    [update],
-  );
-
   const savePlant = useCallback(
     (p: { score: number; decision: string; date: string }) =>
       update((s) => (s.plant && s.plant.score >= p.score ? s : { ...s, plant: p })),
@@ -202,7 +193,7 @@ export function useCertState() {
     [update],
   );
 
-  return { state, loaded, answerCard, saveFds, toggleStep, saveExam, rate, completeMission, completeMissions, review, saveMock, saveCase, saveSapExam, savePlant };
+  return { state, loaded, answerCard, saveFds, toggleStep, saveExam, rate, completeMission, completeMissions, review, saveMock, saveCase, savePlant };
 }
 
 /** Nota de aprobado de los simulacros de la app (criterio propio, no oficial) */

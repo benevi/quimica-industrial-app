@@ -4,7 +4,7 @@ Descargas en `scratchpad/src_sap/dl/` (curl + pdftotext o limpieza de HTML). Cá
 
 Abreviaturas de fuente:
 
-- **SIM**: código de la app, `src/sap/engine.ts`, `src/sap/exam.ts`, `src/components/sap/Simulator.tsx`, `src/app/sap/page.tsx` (leído entero).
+- **EJ**: ejemplo ficticio de la lección (materiales MP-11, MP-12, MP-13 y PA-50; lotes IB-01 a IB-04, TO-01, NA-01 y NA-02). Hasta diciembre de 2026 la lección se apoyaba en el simulador de ERP de la app; el simulador se retiró y sus reglas propias (tolerancias, límites de rendimiento, numeración, misiones, examen, estados CNF y DLV) se quitaron del texto.
 - **SAP-MT**: SAP Library R/3 4.6C, «Copy, Change Movement Types» (MM-IM), https://help.sap.com/saphelp_46C/helpdata/EN/fc/6cec6eb435d1118b3f0060b03ca329/content.htm
 - **SAP-REV**: SAP Library 4.6C, «Reversing of Goods Movements» (PP-PI-PMA), https://help.sap.com/saphelp_46C/helpdata/EN/8a/caa5bcde1111d2b479006094b9440a/content.htm
 - **SAP-CANC**: SAP Library 4.6C, «Entering a Reversal Document with Reference to a Material Document», https://help.sap.com/saphelp_46c/helpdata/en/a5/63327d43a211d189410000e829fbbd/content.htm
@@ -27,21 +27,13 @@ Nota: help.sap.com respondió. El portal moderno (`/docs/...`) es una aplicació
 | ERP como una aplicación con módulos que comparten una base de datos (analogía de la tienda web) | Explicación didáctica, sin cifra ni norma | No es un dato verificable; es la idea general del concepto |
 | PP-PI para fabricación por lotes y recetas en industria química, farmacéutica y alimentaria, con orden de proceso; QM para inspecciones durante la producción y en la entrada desde producción; CO para costes | SAP-QMPROD | Leído en el documento (tabla de componentes) |
 | MM-IM es la gestión de inventario de MM y registra entradas de pedidos a proveedores (101 para pedido) | SAP-MT (título «Inventory Management and Physical Inventory (MM-IM)», descripción de la 101) | Leído en el documento |
-| Materiales RM-1001, RM-2001, RM-3001, FG-5001, todos en kg; nombres | SIM, engine.ts `materials` | Leído en el código |
-| Lote B1001A 300 kg libre, caduca 2027-09-30; B1001B 250 calidad; B1001C 180 libre caduca 2026-10-31; B1001D 400 libre; T2001A 2500; N3001A 90 bloqueado; N3001B 200 libre | SIM, `initialState()` | Leído en el código |
-| Receta 50000001: base 100 kg; 120/400/30 kg; fases 0010 a 0040 | SIM, `recipes` | Leído en el código |
-| Orden 1000001, documentos desde 4900000001, lote de inspección 890000000001, lote API0001 | SIM, `counters` y `goodsReceipt()`; `addLog` numera cada transacción con éxito | Leído en el código; secuencia de 12 documentos recontada a mano (COR1, COR2, 3 × 261, 4 × COR6N, 101, QE51N, QA11) |
-| Fecha del simulador 18/11/2026 | SIM, `TODAY` | Leído en el código |
-| Resultados del 1.er lote: 99,6 %, 0,21 %, 0,06 %; 2.º lote impureza 0,14 % con máximo 0,1 % | SIM, `labResults`, `characteristics` | Leído en el código |
-| Nueve misiones, de MMBE y C203 a la decisión de empleo y el rechazo OOS | SIM, `missions` | Leído en el código |
-| Rendimientos del examen entre 90 y 94 % de la orden | SIM, exam.ts `YIELDS` | Leído en el código |
-| Avisos y bloqueos del simulador: > 102 % aviso; < 98 % no deja notificar 0010; > 105 % o < 50 % rechazo del rendimiento; lote en calidad, bloqueado o caducado rechazado; cantidad mayor que el lote rechazada; tamaño máximo 500 kg | SIM, `goodsIssue()`, `confirmPhase()`, `createOrder()` | Leído en el código |
-| MMBE suma como libre el lote caducado (880 kg) | SIM, `stockOf()` suma por tipo de stock sin mirar caducidad; Simulator.tsx marca «(caducado)» | Leído en el código |
-| El simulador solo tiene 261 y 101 | SIM, Simulator.tsx, selector de MIGO | Leído en el código |
-| Transacciones COR1, COR2, COR3, COR6N, MIGO, MMBE, MSC3N, MM03, C203, QA32, QE51N, QA11 | SIM, Simulator.tsx `TXS` | Leído en el código; en la lección se presentan como los códigos del simulador, no verificados uno a uno en help.sap.com |
+| Materiales, lotes, receta (por 100 kg: 120/400/30 kg), orden de 200 kg, fecha 18/11/2026, stocks iniciales | EJ | Valores de ejemplo declarados como ficticios en el texto |
+| Que el resumen de stock sume el lote caducado como libre (880 kg) | EJ | Se plantea como supuesto («Supongamos»), no como comportamiento de SAP |
+| Transacciones: la lección a fondo ya no nombra ninguna (no verificadas una a una en help.sap.com); remite a la lección corta `sap-en-planta` | — | Retiradas del texto |
+| Rango de rendimiento y tolerancias de consumo los fija cada empresa en su procedimiento y configuración | Explicación general, sin cifra de SAP | La tolerancia de ±2 % del cálculo se declara ficticia |
+| Rutas de aprendizaje gratuitas en SAP Learning | https://learning.sap.com (la misma dirección que usa `src/certs/prep.ts`) | Enlace a la portada; no se afirma qué rutas concretas hay |
 | Estado CRTD al crear; sin liberar no se notifica, no se imprimen papeles, no se crea receta de control, no hay movimientos de mercancía; al liberar se levantan | SAP-REL | Leído en el documento |
 | Estados REL y PCNF existen en la orden de proceso | SAP-STAT (lista de estados: CRTD, REL, PCNF, TECO…) | Leído en el documento |
-| CNF y DLV | SIM, `OrderStatus` | Leído en el código; en SAP solo visto en fragmento de buscador (no se usa como dato de SAP) |
 | La clase de movimiento controla cantidades, cuentas, campos e impresión | SAP-MT | Leído en el documento |
 | 101 entrada para pedido u orden; si no está imputada, se elige tipo de stock (libre, calidad, bloqueado) | SAP-MT | Leído en el documento |
 | 122 devolución al proveedor o a producción, distinta de la anulación 102, pide motivo | SAP-MT | Leído en el documento |
@@ -57,7 +49,7 @@ Nota: help.sap.com respondió. El portal moderno (`/docs/...`) es una aplicació
 | Libre 880 kg, utilizable 700; tras consumo libre 640, utilizable 460 | cálculo | Recalculado |
 | T2001A 1700 kg; N3001B 140 kg | cálculo | Recalculado |
 | Rendimiento 184 / 200 = 92,0 %; merma 16 kg, 8,0 % (184 kg valor de ejemplo declarado) | cálculo | Recalculado |
-| Ventana 235,2 a 244,8 kg; 816 kg | cálculo | Recalculado |
+| Ventana 235,2 a 244,8 kg con tolerancia ficticia de ±2 % | cálculo | Recalculado |
 | Rendimiento teórico y esperado (definiciones) | Q7, glosario «Yield, Theoretical», «Yield, Expected» | Leído en el documento |
 | Comparar rendimiento real con esperado e investigar desviaciones en etapas críticas | Q7, 8.14 | Leído en el documento |
 | Tolueno sale con aguas madres y en el secadero | Proceso ficticio declarado como tal | Valor de ejemplo declarado (no es afirmación técnica general) |
@@ -87,22 +79,22 @@ Nota: help.sap.com respondió. El portal moderno (`/docs/...`) es una aplicació
 | Existe borrador de revisión del anexo 11 para consulta | A11D (archivo «consultation_guideline») | Leído el documento; no se ha comprobado si ya está adoptado, y el texto no lo afirma |
 | Documento de material no se cambia: se anula y se contabiliza de nuevo; cada anulación crea un documento de anulación | SAP-REV | Leído en el documento |
 | Anulación con referencia al documento original (número y año) | SAP-CANC | Leído en el documento |
-| Errores 1 a 3: cifras de stock (300/160; 900 y 1700; 60000 g; 58,8 kg) | cálculo con datos de SIM | Recalculado (calc.py) |
+| Errores 1 a 3: cifras de stock (300/160; 900 y 1700; 60000 g = 1000 × 60 kg = 300 × 200 kg; 200 − 0,06 = 199,94 kg frente a 140 kg) | cálculo con datos de EJ | Recalculado |
 | Ejemplo de planta: orden 4207713, MP-77, RX-210, SD-420, 331 kg sobre 350 kg = 94,6 % | Valor de ejemplo declarado | 331 / 350 = 0,9457, recalculado |
 | Quiz: 120 × 250 / 100 = 300; 188 / 200 = 94 %; 460 kg; 2500 − 1600 = 900 | cálculo | Recalculado |
 
 ## Visto solo en fragmentos de buscador (no usado como dato)
 
 - SAP KBA (userapps.support.sap.com/…/3633237): la decisión de empleo contabiliza el traspaso con la clase 321 y ese movimiento no aparece en los movimientos documentados de la orden. No se usa: la página gratuita leída (SAP-MT) solo dice que la 321 no se usa a mano en materiales con QM.
-- SAP KBA: estado DLV cuando la entrada lleva el indicador de entrega final. No se usa como dato de SAP; DLV se presenta como estado del simulador.
-- Transacción MB56 para la lista de utilización de lotes y MB57 para construir el fichero. No se usa: el simulador no la tiene y no se leyó en una página oficial.
+- SAP KBA: estado DLV cuando la entrada lleva el indicador de entrega final. No se usa como dato de SAP.
+- Transacción MB56 para la lista de utilización de lotes y MB57 para construir el fichero. No se usa: no se leyó en una página oficial.
 - Recomendación de anular en MIGO y no en MBST (KBA 3375879). No se usa.
 
 ## Lo que quería incluir y se dejó fuera
 
 - Densidad del tolueno para un error de litros frente a kilos: no se pudo leer la ficha FISQ en insst.es (solo copias en otros hosts); se sustituyó por el error de gramos frente a kilos.
 - Clases 344 y 350 (contrarias de 343 y 349): solo se deducirían con la regla «+1»; no se incluyeron para no dar como leído lo deducido.
-- Que en SAP solo los movimientos de mercancía generan documentos de material y las notificaciones tienen su propio registro: no verificado; el texto dice solo que el simulador numera cada operación.
+- Que en SAP solo los movimientos de mercancía generan documentos de material y las notificaciones tienen su propio registro: no verificado; el texto no numera documentos.
 - Categoría GAMP concreta de un ERP (el resumen previo de la app dice «normalmente categoría 4»): no se afirma; solo se explica la idea con las categorías de GAMP 4 reproducidas por PIC/S.
 - Transacciones y estados en SAP S/4HANA o aplicaciones Fiori: no se pudo leer el portal moderno de help.sap.com.
 - Estado de adopción del borrador del anexo 11 a noviembre de 2026: no comprobado.

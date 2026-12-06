@@ -145,7 +145,7 @@ Un LIMS puede gestionar también lo que el laboratorio usa para medir, como un i
 Con estos datos, el LIMS se puede configurar para no aceptar un ensayo hecho con un reactivo caducado o una balanza con la calibración vencida. Es como un enclavamiento en el reactor: la regla la aplica el sistema, no la memoria.
 
 ### Del LIMS al ERP: la decisión de empleo
-El LIMS sabe si un lote cumple; el ERP, dónde está y si se puede usar. Con los nombres del [simulador de ERP tipo SAP](/sap) y de [SAP en la planta: órdenes, movimientos y decisión de empleo](/leccion/sap-en-planta):
+El LIMS sabe si un lote cumple; el ERP, dónde está y si se puede usar. Con los nombres que viste en [SAP en la planta: órdenes, movimientos y decisión de empleo](/leccion/sap-en-planta):
 
 1. Producción da entrada al lote con el movimiento 101. Como el material tiene activo el tipo de inspección 04, SAP crea un **lote de inspección** y el stock queda **en control de calidad**.
 2. El laboratorio analiza en el LIMS.

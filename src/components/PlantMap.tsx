@@ -103,7 +103,6 @@ const flow: Stage[] = [
     what: "El laboratorio analiza el lote; Calidad revisa la hoja de producción y, si todo cumple, lo libera.",
     you: "Tu hoja tiene que estar completa y sin errores: si no, el lote no sale.",
     lessons: ["especificaciones-y-metodos", "hplc", "certificado-de-analisis", "buenas-practicas-documentacion"],
-    practice: { href: "/sap", label: "Simulador ERP" },
   },
 ];
 
@@ -156,7 +155,6 @@ const support: Stage[] = [
     what: "ERP para materiales, MES para la hoja electrónica, LIMS para el laboratorio. Todo con audit trail.",
     you: "Firmas con tu usuario y nunca compartes contraseña.",
     lessons: ["erp-y-trazabilidad", "mes-y-ebr", "lims", "audit-trail-y-firma-electronica"],
-    practice: { href: "/sap", label: "Simulador ERP" },
   },
 ];
 

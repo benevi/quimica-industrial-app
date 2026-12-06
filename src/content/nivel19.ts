@@ -256,8 +256,6 @@ Esto es imprescindible si hay que **retirar** un producto del mercado (*recall*)
 
 ### Cómo se conectan los sistemas
 El ERP dice qué fabricar y con qué; el MES, cómo se fabrica paso a paso; y el sistema de control de planta (DCS) mueve válvulas y lee sensores. En paralelo, el LIMS gestiona las muestras y su aprobación, que el ERP usa para cambiar el estado del lote.
-
-**Practica:** en el [simulador de ERP tipo SAP](/sap) puedes crear una orden, consumir lotes y ver cómo cambia su estado.
 `,
     plant: `
 Vas a cargar un saco de reactivo y el escáner dice "Lote en cuarentena". No se usa: calidad aún no lo ha aprobado. Avisas al supervisor para comprobar si hay otro lote liberado.
@@ -360,8 +358,6 @@ La decisión de empleo **A (aceptado)** traspasa el stock a libre utilización; 
 
 ### Por qué SAP es un sistema GMP
 Si SAP decide qué lote se puede consumir o vender, es **GMP** (está sujeto a las normas de correcta fabricación): debe estar **validado** (normalmente categoría 4 de GAMP, la guía de buenas prácticas de fabricación automatizada), con perfiles de usuario que separen funciones. Por ejemplo, quien registra resultados no debería poder tomar también la decisión de empleo. Y en SAP **nada se borra**: un error se corrige con un **documento de anulación** (102, 262…), que deja rastro, igual que un audit trail.
-
-**Practica:** haz el recorrido completo en el [simulador de ERP](/sap), con datos ficticios.
 `,
     plant: `
 Vas a cargar el reactivo ficticio **RX-3**. En la tableta escaneas el bidón: el lote 2604-RX3 sale **en control de calidad**. El MES (sistema de ejecución de fabricación) no deja continuar. El supervisor consulta en **MMBE** y ve otro lote del mismo material en **libre utilización**: se usa ese. Si se hubiera consumido por error el lote en control de calidad, la corrección sería un movimiento **262** y una desviación, nunca "borrar" el consumo.
