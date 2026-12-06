@@ -1,16 +1,46 @@
 import type { Lesson } from "./types";
 
-export const hojaDeProduccionAFondo: Lesson = {
-  slug: "hoja-de-produccion-a-fondo",
+export const buenasPracticasDocumentacion: Lesson = {
+  slug: "buenas-practicas-documentacion",
   level: 16,
-  order: 4,
-  title: "La hoja de producción a fondo: de la instrucción maestra a la revisión del lote",
-  titleEn: "The batch production record in depth: from the master production instruction to batch record review",
-  minutes: 34,
-  summary:
-    "Qué documentos hay en una planta, qué lleva la instrucción maestra, qué se anota en cada paso de la hoja del lote, cómo se verifica, cómo se calcula el rendimiento, quién revisa el lote y cuánto tiempo se guarda todo, apartado por apartado de ICH Q7.",
+  order: 2,
+  title: "Buenas prácticas de documentación",
+  titleEn: "Good Documentation Practices (GDP)",
+  minutes: 39,
+  summary: "Qué documentos hay en una planta, qué lleva la instrucción maestra, qué se anota en cada paso de la hoja del lote, cómo se verifica, cómo se calcula el rendimiento, quién revisa el lote y cuánto tiempo se guarda todo, apartado por apartado de ICH Q7.",
   body: `
-En la lección anterior aprendiste las reglas básicas para escribir en un documento de planta. Aquí vas a ver el recorrido completo de la hoja de producción: de dónde sale, qué se anota en ella, quién la revisa y cuánto tiempo se guarda.
+### Tipos de documentos
+- **Instrucciones** (qué hay que hacer): procedimientos (SOP/PNT), instrucciones de fabricación maestras (*master production record*), especificaciones, métodos analíticos.
+- **Registros** (qué se ha hecho): hoja de producción del lote (*batch production record*), cuadernos de uso de equipos (*logbooks*), registros de limpieza, resultados de análisis.
+
+Una hoja de producción es una **copia controlada** del documento maestro, emitida para un lote concreto y con su número de lote.
+
+### Reglas de oro al registrar
+1. **Tinta indeleble** (normalmente azul o negra). Nunca lápiz ni típex.
+2. **En el momento** de hacer la tarea, ni antes ni después.
+3. **Tu propia firma o iniciales**, y solo por lo que tú has hecho.
+4. **Datos reales y completos**, con sus unidades y decimales.
+5. **Sin huecos**: lo que no aplica se marca "N/A" con iniciales y fecha. Los espacios en blanco grandes se anulan con una línea.
+6. **Fecha y hora** en el formato de la empresa (p. ej. DD/MMM/AAAA) y con el reloj oficial de la planta.
+
+### Cómo corregir un error
+1. Tachar con **una sola línea** de forma que el dato original **siga legible**.
+2. Escribir al lado el valor correcto.
+3. Poner **iniciales y fecha** de la corrección.
+4. Añadir el **motivo** si el procedimiento lo pide (p. ej. "error de transcripción").
+
+### Lo que nunca se hace
+- Firmar por otra persona o "pre-firmar".
+- Copiar datos de un papel suelto (salvo que el procedimiento lo prevea).
+- Arrancar páginas, usar hojas no controladas o reescribir una hoja "para que quede limpia".
+- Registrar un valor distinto al real "porque seguro que es un error del equipo".
+
+### Registros impresos de equipos
+Los tickets de báscula o los gráficos de registradores son **datos originales**: se adjuntan, se firman y se identifican con el lote.
+
+---
+
+**A fondo.** Arriba aprendiste las reglas básicas para escribir en un documento de planta. Aquí vas a ver el recorrido completo de la hoja de producción: de dónde sale, qué se anota en ella, quién la revisa y cuánto tiempo se guarda.
 
 Casi todo sale de la sección 6, «Documentación y registros», de la guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), la norma de correcta fabricación (*Good Manufacturing Practice*, GMP) para principios activos. Un número como 6.52 es el apartado de esa guía donde está escrito. La guía usa la palabra «debería» (*should*). Su introducción aclara que son recomendaciones que se espera que se apliquen, salvo que se demuestre que no proceden o que otra solución garantiza al menos lo mismo.
 
@@ -79,28 +109,6 @@ El apartado 6.52 enumera en doce puntos lo que la hoja debe recoger al completar
 | Resultados de los análisis de liberación | El boletín de análisis final del lote |
 
 El glosario de ICH Q7 llama crítico a un paso, condición, ensayo o parámetro que tiene que mantenerse dentro de unos criterios fijados de antemano para que el principio activo cumpla su especificación.
-
-### Cómo se anota
-Según el apartado 6.14, las anotaciones se hacen:
-
-- **De forma indeleble.** En papel, con tinta que no se pueda borrar.
-- **En los espacios previstos.** En la casilla, no en el margen ni en un papel aparte.
-- **Justo después de hacer la actividad.** Ni antes, ni al final del turno.
-- **Identificando a quien anota.**
-
-Las correcciones van **fechadas y firmadas, dejando legible la anotación original**. Una bien hecha:
-
-~~18,4~~ 180,4 kg. NR, 14/01/2027, error al escribir.
-
-Se lee el dato antiguo y el nuevo, y se sabe quién lo cambió y cuándo. El motivo no lo exige el 6.14; el Capítulo 4 de las normas europeas para medicamentos lo pide «cuando proceda» (apartado 4.9). Sigue tu procedimiento.
-
-Tres correcciones mal hechas:
-
-| Lo que se hizo | Por qué está mal |
-|---|---|
-| Tapar el 18,4 con corrector o con un tachón y escribir encima | El original ya no se puede leer |
-| Convertir un 3 en un 8 repasando el número | No se lee el original y no hay fecha ni firma |
-| Tachar con una raya y escribir el valor nuevo, sin nada más | Falta la fecha y la firma de quien corrige |
 
 ### La segunda persona: qué significa firmar como verificador
 El apartado 8.12 dice que las pesadas, medidas o subdivisiones críticas de materiales deben ser **presenciadas** (*witnessed*) o tener un control equivalente. El 8.13 extiende lo mismo a otras actividades críticas. Y el 6.52 pide dos firmas en cada paso crítico: la de quien lo hace y la de quien lo supervisa directamente o lo comprueba.
@@ -172,6 +180,16 @@ Un sistema **híbrido** tiene parte en papel y parte en pantalla. El Capítulo 4
 Los números, códigos y formatos de esta lección son ejemplos para entender. En planta manda siempre el procedimiento vigente (SOP): él te dice cómo se rellena, se corrige, se verifica y se archiva la hoja en tu empresa.
 `,
   plant: `
+Al rellenar la carga de metanol escribes "245 kg" en lugar de "254 kg". Lo corriges así:
+
+~~245~~ 254 kg  — JL 18/NOV/2026 «error de transcripción»
+
+El 245 sigue legible, se ve quién lo corrigió, cuándo y por qué.
+
+---
+
+**A fondo.**
+
 Turno de mañana del 21/01/2027. Nerea, operadora, fabrica el lote L-27-005 del intermedio ficticio LM-22. Antes de empezar revisa la hoja: lleva el número de lote, la firma de emisión y todas las páginas. Empieza.
 
 La hoja pide cargar en el reactor R-301 entre 179,0 y 181,0 kg de la materia prima KS-40. Nerea lee la etiqueta del bidón: KS-40, lote MP-26-0412. Coincide con la hoja. Llama a Íker, que hoy verifica las pesadas. Íker mira la etiqueta y la pantalla de la báscula BA-12: 180,4 kg. Nerea anota el peso y la hora, firma, e Íker firma al lado. Con las prisas ha escrito «18,4». Lo tacha con una raya, escribe 180,4, pone sus iniciales y la fecha.
@@ -183,6 +201,15 @@ Un compañero le dice que ponga 205 kg, «que es casi lo mismo y así entra». N
 La investigación encuentra producto retenido en la línea de descarga de la centrífuga. Calidad revisa la hoja, la desviación y los análisis, y decide sobre el lote con todos los datos delante. Si Nerea hubiera escrito 205 kg, nadie habría buscado ese producto y la línea habría quedado sucia para el lote siguiente.
 `,
   batchRecord: `
+- Página "x de y" en cada hoja, para demostrar que no falta ninguna.
+- Número de lote en todas las páginas.
+- Tickets de báscula grapados en su paso, firmados.
+- Registro de firmas e iniciales de quien interviene en el lote.
+
+---
+
+**A fondo.**
+
 Fragmento de una hoja ficticia bien rellenada. La cabecera viene impresa al emitirla; lo demás lo escribe quien fabrica.
 
 **Producto:** LM-22 (intermedio) · **Lote:** L-27-003 · **Instrucción maestra:** IM-LM22, versión 04 · **Emitida:** 13/01/2027, firma A. Soler (calidad) · **Página** 7 de 23
@@ -208,7 +235,13 @@ Qué mirar en este fragmento:
 - El rendimiento está calculado en la propia hoja y comparado con el rango.
 - Los bidones suman lo pesado: 5 × 40,0 + 14,5 = 214,5 kg.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Tipos de documentos GMP y reglas para rellenar, corregir y firmar registros en papel." },
   terms: [
+    { es: "Buenas prácticas de documentación", en: "Good Documentation Practices (GDP)", def: "Normas para registrar y corregir datos en documentos GMP." },
+    { es: "Registro de lote", en: "Batch production record (BPR)", def: "Documento donde se registra la fabricación de un lote concreto." },
+    { es: "Instrucción maestra", en: "Master production record", def: "Documento aprobado del que se emite la hoja de cada lote." },
+    { es: "Cuaderno de equipo", en: "Logbook", def: "Registro cronológico de uso, limpieza y mantenimiento de un equipo." },
+    { es: "Copia controlada", en: "Controlled copy", def: "Documento emitido de forma oficial y trazable, con identificación única." },
     { es: "Instrucción maestra de producción", en: "Master production instruction", def: "Documento aprobado que dice cómo se fabrica un producto: materiales, cantidades, equipos, pasos, rangos, controles y rendimiento esperado. De él se copia la hoja de cada lote." },
     { es: "Hoja de producción del lote", en: "Batch production record", def: "Copia comprobada de la instrucción maestra, con número de lote único, donde se anota lo que se hizo de verdad en ese lote." },
     { es: "Especificación", en: "Specification", def: "Lista de ensayos y criterios que un material debe cumplir para ser aceptable." },
@@ -227,25 +260,36 @@ Qué mirar en este fragmento:
   quiz: [
     {
       kind: "choice",
+      q: "Una casilla de la hoja no aplica a este lote. ¿Qué haces?",
+      options: ["La dejo en blanco","Escribo N/A con iniciales y fecha","La tacho entera con rotulador","Pongo un cero"],
+      answer: 1,
+      explain: "Así queda claro que se revisó y que no aplica; un hueco en blanco es un registro incompleto.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué es un ticket de báscula grapado a la hoja?",
+      options: ["Un papel sin importancia","Un dato original que forma parte del registro","Una copia que se puede tirar","Un borrador"],
+      answer: 1,
+      explain: "Es el registro original generado por el equipo; se conserva con el lote.",
+    },
+    {
+      kind: "choice",
+      q: "La hoja se ha manchado y está fea. ¿Puedes pasarla a limpio?",
+      options: ["Sí, si copio bien los datos","No: el original se conserva; si está dañada se comunica y se gestiona según procedimiento","Sí, si firma el supervisor","Sí, si nadie lo ve"],
+      answer: 1,
+      explain: "Reescribir registros destruye el dato original. Es una falta grave de integridad de datos.",
+    },
+    {
+      kind: "choice",
       q: "Te entregan la hoja de un lote nuevo. ¿Qué debe traer ya hecho desde su emisión, según ICH Q7?",
-      options: [
-        "Número de lote único, fecha y firma de quien la emite",
-        "Los pesos de las materias primas ya escritos a mano",
-        "La firma del verificador en todos los pasos críticos",
-        "El rendimiento real del lote anterior, para comparar",
-      ],
+      options: ["Número de lote único, fecha y firma de quien la emite","Los pesos de las materias primas ya escritos a mano","La firma del verificador en todos los pasos críticos","El rendimiento real del lote anterior, para comparar"],
       answer: 0,
       explain: "El apartado 6.51 pide que la hoja se numere con un número de lote o de identificación único y se feche y firme al emitirla; antes se comprueba que es la versión correcta (6.50).",
     },
     {
       kind: "choice",
       q: "El panel del reactor R-301 marca 62,8 °C y la hoja pide mantener entre 60 y 65 °C. ¿Qué anotas en la casilla?",
-      options: [
-        "«60 a 65 °C», que es el rango que indica la hoja",
-        "«62,8 °C», la lectura real con su unidad",
-        "«Correcto», porque está dentro del rango",
-        "«63 °C», redondeado para que quede limpio",
-      ],
+      options: ["«60 a 65 °C», que es el rango que indica la hoja","«62,8 °C», la lectura real con su unidad","«Correcto», porque está dentro del rango","«63 °C», redondeado para que quede limpio"],
       answer: 1,
       explain: "El apartado 6.52 pide los resultados reales de los parámetros críticos de proceso: se anota lo que marca el instrumento, no el rango ni una valoración.",
     },
@@ -260,24 +304,14 @@ Qué mirar en este fragmento:
     {
       kind: "choice",
       q: "Un compañero pesó una carga crítica mientras tú estabas en otra sala. Al volver te pide que firmes como verificador. ¿Qué haces?",
-      options: [
-        "Firmo, porque el ticket de la báscula está grapado",
-        "Firmo, pero pongo la hora a la que he vuelto",
-        "Firmo si el peso anotado está dentro del rango",
-        "No firmo y aviso: no he presenciado la pesada",
-      ],
+      options: ["Firmo, porque el ticket de la báscula está grapado","Firmo, pero pongo la hora a la que he vuelto","Firmo si el peso anotado está dentro del rango","No firmo y aviso: no he presenciado la pesada"],
       answer: 3,
       explain: "Las pesadas críticas deben ser presenciadas o tener un control equivalente (8.12), y la firma es el registro de quien hizo la comprobación; firmar sin haberla hecho deja escrito algo que no ocurrió.",
     },
     {
       kind: "choice",
       q: "Escribiste 245 kg y el peso real era 254 kg. ¿Cuál de estas correcciones cumple el apartado 6.14 de ICH Q7?",
-      options: [
-        "Repasar el 4 y el 5 con el bolígrafo hasta que se lea 254",
-        "Tapar el 245 con corrector y escribir 254 encima, con fecha",
-        "Una raya que deje leer el 245, el 254 al lado, fecha y firma",
-        "Tachar el 245 con una raya y escribir 254, sin añadir nada",
-      ],
+      options: ["Repasar el 4 y el 5 con el bolígrafo hasta que se lea 254","Tapar el 245 con corrector y escribir 254 encima, con fecha","Una raya que deje leer el 245, el 254 al lado, fecha y firma","Tachar el 245 con una raya y escribir 254, sin añadir nada"],
       answer: 2,
       explain: "El 6.14 pide que las correcciones estén fechadas y firmadas y dejen legible la anotación original; las otras opciones ocultan el dato o no dicen quién corrigió ni cuándo.",
     },
@@ -300,36 +334,21 @@ Qué mirar en este fragmento:
     {
       kind: "choice",
       q: "El rendimiento de un paso crítico sale del 104 %, por encima del rango esperado (82 a 90 %). ¿Qué haces?",
-      options: [
-        "Anoto el valor real y aviso para que se investigue",
-        "Anoto 90 %, que es el máximo que admite la hoja",
-        "Lo celebro: cuanto más producto salga, mejor lote",
-        "Repito la pesada hasta que dé un valor del rango",
-      ],
+      options: ["Anoto el valor real y aviso para que se investigue","Anoto 90 %, que es el máximo que admite la hoja","Lo celebro: cuanto más producto salga, mejor lote","Repito la pesada hasta que dé un valor del rango"],
       answer: 0,
       explain: "El apartado 8.14 pide comparar el rendimiento real con el esperado e investigar las desviaciones en pasos críticos; un exceso puede indicar producto húmedo, impurezas o un error de pesada.",
     },
     {
       kind: "choice",
       q: "¿Quién revisa y aprueba los registros de los pasos críticos antes de liberar un lote de principio activo?",
-      options: [
-        "El operador que ha fabricado el lote, al acabar su turno",
-        "El jefe de turno de producción, sin intervención de nadie más",
-        "El almacén, en el momento de preparar el envío al cliente",
-        "La unidad de calidad, que es independiente de producción",
-      ],
+      options: ["El operador que ha fabricado el lote, al acabar su turno","El jefe de turno de producción, sin intervención de nadie más","El almacén, en el momento de preparar el envío al cliente","La unidad de calidad, que es independiente de producción"],
       answer: 3,
       explain: "El apartado 6.71 asigna a la unidad de calidad la revisión y aprobación de los registros de los pasos críticos antes de liberar el principio activo; producción, por su parte, revisa que todas las hojas estén completas y firmadas (2.3).",
     },
     {
       kind: "choice",
       q: "Durante el lote hubo una parada de agitación de 4 minutos y se abrió una desviación. ¿Qué pasa con ella en la revisión del lote?",
-      options: [
-        "Se archiva aparte y se revisa en la auditoría anual",
-        "Se revisa junto con la hoja antes de liberar el lote",
-        "Se elimina de la hoja si el análisis final es correcto",
-        "Se revisa solo si el cliente presenta una reclamación",
-      ],
+      options: ["Se archiva aparte y se revisa en la auditoría anual","Se revisa junto con la hoja antes de liberar el lote","Se elimina de la hoja si el análisis final es correcto","Se revisa solo si el cliente presenta una reclamación"],
       answer: 1,
       explain: "El apartado 6.72 dice que todos los informes de desviación, investigación y fuera de especificación se revisan como parte de la revisión del lote, antes de liberarlo.",
     },

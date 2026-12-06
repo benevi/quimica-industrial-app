@@ -61,33 +61,33 @@ Balance por kilo de B que reacciona: 1 kg de B + 0,4 kg de AX-21 → 1 kg de AX-
 así que la cinética y el calor de reacción (250 kJ/kg de B, Ea 90 kJ/mol, k = 0,1 min⁻¹ a 70 °C) no cambian.
 
 Composición de la carga (2610 kg de solución, 0,87 kg/L, 3000 L, como hoy y como «El reactor a fondo»,
-`reactor-a-fondo`): AX-21 288 kg (2400 mol × 1,2 × 100 g/mol), HA 10,4 kg, tolueno 2311,6 kg (VE).
+`reactor-y-servicios`): AX-21 288 kg (2400 mol × 1,2 × 100 g/mol), HA 10,4 kg, tolueno 2311,6 kg (VE).
 
 ### 1.2 Secuencia (21 pasos de hoja, 5 tramos)
 
 | Tramo | Paso | Qué se hace | Base en el repo |
 |---|---|---|---|
-| A. Preparación y reacción | 1 Previas | Reactor, HT, receptores, servicios, etiquetas | `reactor-a-fondo` (arranque), `fluidos-a-fondo` («la ruta completa… que cabe… por dónde respira») |
-| | 2 Inertización | 3 ciclos de vacío a ≤ 200 mbar abs y N₂ hasta 1000 mbar abs; O₂ < 2 % | `inertizacion-a-fondo`, `carga-e-inertizacion` |
+| A. Preparación y reacción | 1 Previas | Reactor, HT, receptores, servicios, etiquetas | `reactor-y-servicios` (arranque), `fluidos-a-fondo` («la ruta completa… que cabe… por dónde respira») |
+| | 2 Inertización | 3 ciclos de vacío a ≤ 200 mbar abs y N₂ hasta 1000 mbar abs; O₂ < 2 % | `carga-e-inertizacion`, `carga-e-inertizacion` |
 | | 3 Carga | 2610 kg de solución de AX-21 desde HT-211 **por gravedad**, despacio hasta cubrir el tubo buzo | `fluidos-a-fondo` (gravedad, NTP 225: < 1 m/s hasta sumergir) |
 | | 4 Agitación | M-204 a 90 rpm | `agitacion-a-fondo` |
-| | 5 Calentamiento | A 70 °C en cascada, ΔT camisa-masa ≤ 50 °C | `reactor-a-fondo` |
-| | 6 Adición | 600 kg de B desde HT-205 con P-205, ≥ 60 min, 68–75 °C | `reactor-a-fondo`, `termoquimica-a-fondo` |
-| | 7 Reflujo | Consigna 120 °C, la masa hierve a unos 115 °C; 2 h | `destilacion-a-fondo`, `docs/simulador-reactor.md` |
+| | 5 Calentamiento | A 70 °C en cascada, ΔT camisa-masa ≤ 50 °C | `reactor-y-servicios` |
+| | 6 Adición | 600 kg de B desde HT-205 con P-205, ≥ 60 min, 68–75 °C | `reactor-y-servicios`, `calor-de-reaccion` |
+| | 7 Reflujo | Consigna 120 °C, la masa hierve a unos 115 °C; 2 h | `destilacion`, `docs/simulador-reactor.md` |
 | | 8 IPC 1 | B ≤ 0,5 %, impureza ≤ 0,30 % (30 min de laboratorio) | igual que hoy |
-| B. Lavados | 9 Enfriamiento | A 50–60 °C con glicol, ΔT ≤ 50 °C | `calor-y-frio-a-fondo` |
-| | 10 Lavado 1 | 800 kg de bicarbonato sódico al 5 % desde HT-213 en ≥ 20 min, con el control de presión venteando (CO₂); agitar 15 min a 80 rpm | `extraccion-a-fondo` («El bicarbonato hace gas») |
-| | 11 Decantación 1 | Reposo ≥ 30 min; pH de la fase acuosa ≥ 7,5; descargar la fase inferior (acuosa) a T-207 viendo la mirilla de línea y la conductividad; la capa intermedia va con la acuosa | `extraccion-a-fondo` (operación paso a paso, ver la interfase, capa intermedia) |
-| | 12 Lavado 2 | 600 kg de agua purificada desde HT-212 (que antes se llena desde la red; el operador corta al peso); agitar 15 min | `extraccion-a-fondo` (lavar: «dos lavados pequeños limpian más que uno grande») |
+| B. Lavados | 9 Enfriamiento | A 50–60 °C con glicol, ΔT ≤ 50 °C | `frio-y-refrigeracion` |
+| | 10 Lavado 1 | 800 kg de bicarbonato sódico al 5 % desde HT-213 en ≥ 20 min, con el control de presión venteando (CO₂); agitar 15 min a 80 rpm | `extraccion-liquido-liquido` («El bicarbonato hace gas») |
+| | 11 Decantación 1 | Reposo ≥ 30 min; pH de la fase acuosa ≥ 7,5; descargar la fase inferior (acuosa) a T-207 viendo la mirilla de línea y la conductividad; la capa intermedia va con la acuosa | `extraccion-liquido-liquido` (operación paso a paso, ver la interfase, capa intermedia) |
+| | 12 Lavado 2 | 600 kg de agua purificada desde HT-212 (que antes se llena desde la red; el operador corta al peso); agitar 15 min | `extraccion-liquido-liquido` (lavar: «dos lavados pequeños limpian más que uno grande») |
 | | 13 Decantación 2 (en la bola de fondo) | Reposo ≥ 10 min en el reactor; pasar la fase inferior con la banda a la bola S-206 (unos 700 L); reposo ≥ 20 min en S-206; fase inferior a T-207 viendo la bola; la orgánica que pasó vuelve al R-204 con P-208 | igual; decisión 12.1 (practicar las dos formas de decantar) |
-| C. Destilación | 14 Secado azeotrópico | A presión atmosférica, condensado por la bola S-204, purgando el agua, hasta TI-204V ≥ 109 °C | `destilacion-a-fondo` (su ejemplo de planta es este mismo paso en el R-204) |
-| | 15 Concentración | Enfriar a 70 °C; vacío a 400 mbar abs y escalones de 50 mbar cada 10 min hasta 200 mbar abs; destilar a D-204 con la masa ≤ 75 °C hasta 2200 L | `destilacion-a-fondo` (escalones, espuma, presión de vapor del tolueno a 70 °C) |
-| | 16 IPC 2 | Agua por Karl Fischer ≤ 0,05 % | `destilacion-a-fondo`, `karl-fischer-a-fondo` |
-| D. Cristalización y descarga | 17 Siembra | Romper vacío con N₂; enfriar a 52 °C; sembrar 3 kg de AX-22 a 51–53 °C; madurar 30 min | `cristalizacion-a-fondo` (siembra dentro de la zona metaestable, maduración) |
-| | 18 Cristalización | Rampa programada a 3 °C en ≥ 180 min, ΔT camisa-masa ≤ 15 °C; mantener ≥ 60 min a 0–5 °C | `cristalizacion-a-fondo` (rampa mínima, incrustaciones) |
-| | 19 Descarga | Suspensión con P-207 y agitación al destino que diga la hoja (por defecto la centrífuga C-215; o el filtro FN-210); aclarado con 300 kg de tolueno frío de HT-214; aguas madres a T-208 | `filtros-a-fondo`, `centrifuga-a-fondo`, `reactor-a-fondo` (agitar mientras el nivel lo permita); decisión 12.4 |
-| E. Limpieza | 20 Limpieza | Rellenar HT-211 con 260 kg de tolueno desde T-210 (bomba P-210); entrar por la bola de lavado; 60 min a 60 °C con agitación; descargar a T-209; etiqueta | `limpieza-a-fondo` (lavado con disolvente, 300 L a 60 °C, 60 min) |
-| | 21 Cierre | Incidencias y firma | `hoja-de-produccion-a-fondo` |
+| C. Destilación | 14 Secado azeotrópico | A presión atmosférica, condensado por la bola S-204, purgando el agua, hasta TI-204V ≥ 109 °C | `destilacion` (su ejemplo de planta es este mismo paso en el R-204) |
+| | 15 Concentración | Enfriar a 70 °C; vacío a 400 mbar abs y escalones de 50 mbar cada 10 min hasta 200 mbar abs; destilar a D-204 con la masa ≤ 75 °C hasta 2200 L | `destilacion` (escalones, espuma, presión de vapor del tolueno a 70 °C) |
+| | 16 IPC 2 | Agua por Karl Fischer ≤ 0,05 % | `destilacion`, `karl-fischer` |
+| D. Cristalización y descarga | 17 Siembra | Romper vacío con N₂; enfriar a 52 °C; sembrar 3 kg de AX-22 a 51–53 °C; madurar 30 min | `cristalizacion` (siembra dentro de la zona metaestable, maduración) |
+| | 18 Cristalización | Rampa programada a 3 °C en ≥ 180 min, ΔT camisa-masa ≤ 15 °C; mantener ≥ 60 min a 0–5 °C | `cristalizacion` (rampa mínima, incrustaciones) |
+| | 19 Descarga | Suspensión con P-207 y agitación al destino que diga la hoja (por defecto la centrífuga C-215; o el filtro FN-210); aclarado con 300 kg de tolueno frío de HT-214; aguas madres a T-208 | `filtros`, `centrifuga`, `reactor-y-servicios` (agitar mientras el nivel lo permita); decisión 12.4 |
+| E. Limpieza | 20 Limpieza | Rellenar HT-211 con 260 kg de tolueno desde T-210 (bomba P-210); entrar por la bola de lavado; 60 min a 60 °C con agitación; descargar a T-209; etiqueta | `limpieza-de-equipos` (lavado con disolvente, 300 L a 60 °C, 60 min) |
+| | 21 Cierre | Incidencias y firma | `buenas-practicas-documentacion` |
 
 **Por qué este alcance.** Es una etapa real de química fina completa (reacción, tratamiento, aislamiento) en un solo
 reactor, como en las plantas de API. Hace salir de forma natural los HT (cinco), las dos bolas de decantación (S-204 en
@@ -104,7 +104,7 @@ aguas madres a T-208 (3.9).
 | Entra: solución AX-21 + B + bicarbonato + agua + semilla + aclarado + limpieza | 2610 + 600 + 800 + 600 + 3 + 300 + 260 | |
 | Sale a T-207 (lavado 1 desde el reactor, lavado 2 desde la bola S-206 y purgas de S-204) | unos 800 + 240 + 600 + 25 ≈ 1660 (agua, HX, sales) | el nivel de T-207 sube eso |
 | CO₂ al lavador | 7,6 (173 mol × 44 g/mol) | física: 1 mol de HA da 1 mol de CO₂ |
-| Destilado en D-204 | unos 950 (1090 L de tolueno) | 3290 L antes − 2200 L después ≈ 1090 L (`destilacion-a-fondo`: «el volumen recogido más el que queda tiene que parecerse al de partida») |
+| Destilado en D-204 | unos 950 (1090 L de tolueno) | 3290 L antes − 2200 L después ≈ 1090 L (`destilacion`: «el volumen recogido más el que queda tiene que parecerse al de partida») |
 | Torta (AX-22 cristalizado) en C-215 o FN-210 | unos 560 | 600 − lo disuelto a 3 °C |
 | Aguas madres en T-208 (con el aclarado) | unos 1700 (tolueno, AX-22 disuelto ≈ 37 kg, AX-21 48 kg, HX 9 kg, impureza) | |
 | Limpieza a T-209 | 260 | |
@@ -115,7 +115,7 @@ El motor guarda cada componente por recipiente (1.1) y la revisión comprueba el
 
 ## 2. Equipos e instrumentos
 
-Todos ficticios. Etiquetas estilo ISA (`instrumentos-a-fondo`, `pid-y-simbologia`): primera letra la variable (T, P, L,
+Todos ficticios. Etiquetas estilo ISA (`medidas-de-proceso`, `pid-y-simbologia`): primera letra la variable (T, P, L,
 W peso, F caudal, A análisis, S velocidad, J potencia, Z posición), las siguientes la función (I indica, C controla,
 Q totaliza, A alarma, S interruptor, H/L alto/bajo). Se mantienen todas las etiquetas de hoy que ya citan las lecciones
 y la hoja (R-204, TI-204A/B, TIC-204, TIC-204J, PIC-204, PI-204D, LI-204, LI-204S, SI-204, AI-204, M-204, P-205,
@@ -127,29 +127,29 @@ tablas si no coinciden).
 
 | Equipo | Qué es | Capacidad y datos | Origen de los números |
 |---|---|---|---|
-| **R-204** | Reactor vitrificado con camisa | 6000 L nominales, 6,5 m³ de gas + líquido, Ø 1,8 m, fondo 0,47 m³, camisa 1,6 m de virola; volumen mínimo de agitación 500 L | `reactor-a-fondo`, `docs/simulador-reactor.md` (sin cambios) |
+| **R-204** | Reactor vitrificado con camisa | 6000 L nominales, 6,5 m³ de gas + líquido, Ø 1,8 m, fondo 0,47 m³, camisa 1,6 m de virola; volumen mínimo de agitación 500 L | `reactor-y-servicios`, `docs/simulador-reactor.md` (sin cambios) |
 | M-204 | Agitador de retroceso con variador | 0–120 rpm; 2,4 kW a 90 rpm con tolueno | `agitacion-a-fondo` (2,43 kW a 90 rpm, rodete de 0,9 m, Np 1,4, VE) |
 | Cierre doble | Con depósito de líquido de barrera | LI-204S 40–80 % | hoy |
-| SG-204 | Mirilla del reactor con lámpara | Muestra superficie, espuma, fases en reposo | `extraccion-a-fondo` («mirilla del reactor con la luz encendida») |
-| SH-204 | Tolva de siembra con doble válvula (esclusa) y barrido de N₂ | 5 kg | VE; evita abrir la boca de hombre (`inertizacion-a-fondo`: al abrir entra aire) |
-| **Unidad de camisa (TCU)** | Circuito cerrado monofluido (fluido térmico) con bomba P-204J y reserva P-204JB, tanque de expansión TK-204J, y tres intercambiadores: E-204H (vapor), E-204W (agua de torre), E-204G (glicol) | Circulación 8 kg/s; cp del fluido 2 kJ/(kg·K); calor máx. 60 kW; UA del agua 700 W/K; UA del glicol 2000 W/K; inercia 0,6 MJ/K | 60 kW y 700 W/K de hoy (cuadran con `reactor-a-fondo`: 74 min y 30 kW); 8 kg/s, 2 kJ/(kg·K) y 2000 W/K son VE (2000 W/K es lo que hace falta para seguir la rampa de cristalización hasta 3 °C, cuenta en 3.10); «una sola corriente» y por qué en vitrificado: `calor-y-frio-a-fondo` |
+| SG-204 | Mirilla del reactor con lámpara | Muestra superficie, espuma, fases en reposo | `extraccion-liquido-liquido` («mirilla del reactor con la luz encendida») |
+| SH-204 | Tolva de siembra con doble válvula (esclusa) y barrido de N₂ | 5 kg | VE; evita abrir la boca de hombre (`carga-e-inertizacion`: al abrir entra aire) |
+| **Unidad de camisa (TCU)** | Circuito cerrado monofluido (fluido térmico) con bomba P-204J y reserva P-204JB, tanque de expansión TK-204J, y tres intercambiadores: E-204H (vapor), E-204W (agua de torre), E-204G (glicol) | Circulación 8 kg/s; cp del fluido 2 kJ/(kg·K); calor máx. 60 kW; UA del agua 700 W/K; UA del glicol 2000 W/K; inercia 0,6 MJ/K | 60 kW y 700 W/K de hoy (cuadran con `reactor-y-servicios`: 74 min y 30 kW); 8 kg/s, 2 kJ/(kg·K) y 2000 W/K son VE (2000 W/K es lo que hace falta para seguir la rampa de cristalización hasta 3 °C, cuenta en 3.10); «una sola corriente» y por qué en vitrificado: `frio-y-refrigeracion` |
 | **HT-211** | Tanque de cabeza de la solución de AX-21 | 4000 L, Ø 1,6 m, inox; salida 4,0 m por encima de la tubuladura de carga del R-204; sobre células de carga; manta de N₂ a 0,03 bar g; llega lleno con 2650 kg (preparado y pesado por el turno anterior) | VE; caudal y tiempos en 3.2 |
 | **HT-212** | Tanque de cabeza de agua purificada | 1000 L, Ø 1,1 m; llega vacío; se llena desde la red de agua purificada (`agua-farmaceutica`) a 80 L/min | VE |
-| **HT-213** | Tanque de cabeza de solución de bicarbonato sódico al 5 % | 1000 L, Ø 1,1 m; llega con 800 kg (1,03 kg/L, VE), preparada y aprobada | VE; bicarbonato: `extraccion-a-fondo` |
-| **HT-214** | Tanque de cabeza de tolueno de aclarado, con camisa de glicol | 500 L; 300 kg a ≤ 10 °C | VE; tolueno frío para no redisolver producto: `cristalizacion-a-fondo` |
+| **HT-213** | Tanque de cabeza de solución de bicarbonato sódico al 5 % | 1000 L, Ø 1,1 m; llega con 800 kg (1,03 kg/L, VE), preparada y aprobada | VE; bicarbonato: `extraccion-liquido-liquido` |
+| **HT-214** | Tanque de cabeza de tolueno de aclarado, con camisa de glicol | 500 L; 300 kg a ≤ 10 °C | VE; tolueno frío para no redisolver producto: `cristalizacion` |
 | **HT-205** | Tanque de cabeza de B (antes «depósito D-205») | 800 L; 650 kg de B (1,1 kg/L) | hoy |
 | P-205 | Bomba dosificadora de B | 0–1200 kg/h | hoy |
-| **E-204** | Condensador principal (agua de torre) | UA 1670 W/K (unos 150 kW con 90 K) | hoy; `destilacion-a-fondo` |
-| E-204V | Condensador de venteo con glicol, antes de la bomba de vacío | Recoge lo que escapa al E-204 | `destilacion-a-fondo` (trampa fría: protege la bomba, NTP 464) |
-| **S-204** | Bola de decantación de cabeza, de vidrio, bajo el condensador | 200 L; el agua se va al fondo y se purga; el tolueno rebosa por arriba y vuelve al reactor | `destilacion-a-fondo` («separador de fases»); 200 L es VE |
-| **S-206** | Bola de decantación de fondo, de vidrio borosilicato, debajo de la válvula de fondo del R-204 (decisión 12.1) | 1000 L (Ø equivalente 1,1 m, VE); entrada 1,0 m por debajo de la salida de fondo del R-204; línea de compensación de gases a la cabeza del R-204 (respira por el reactor, inertizada); salida de fondo con XV-206F y la reguladora de campo HV-206F hacia T-207 (por gravedad) o hacia P-208 (retorno al R-204) | VE; decantar en un recipiente aparte: `extraccion-a-fondo` (embudo de decantación a escala de planta) |
-| P-208 | Bomba centrífuga de retorno de S-206 al R-204 (entra por la tapa) | 100 L/min fijos | VE; `bombas-a-fondo` |
-| **D-204** | Receptor de destilado | 2500 L, nivel LI-204R | `destilacion-a-fondo` («depósito de destilado»); 2500 L VE |
-| P-206 | Bomba de vacío de anillo líquido | 180 m³/h, hasta 150 mbar abs | hoy; `bombas-a-fondo` |
+| **E-204** | Condensador principal (agua de torre) | UA 1670 W/K (unos 150 kW con 90 K) | hoy; `destilacion` |
+| E-204V | Condensador de venteo con glicol, antes de la bomba de vacío | Recoge lo que escapa al E-204 | `destilacion` (trampa fría: protege la bomba, NTP 464) |
+| **S-204** | Bola de decantación de cabeza, de vidrio, bajo el condensador | 200 L; el agua se va al fondo y se purga; el tolueno rebosa por arriba y vuelve al reactor | `destilacion` («separador de fases»); 200 L es VE |
+| **S-206** | Bola de decantación de fondo, de vidrio borosilicato, debajo de la válvula de fondo del R-204 (decisión 12.1) | 1000 L (Ø equivalente 1,1 m, VE); entrada 1,0 m por debajo de la salida de fondo del R-204; línea de compensación de gases a la cabeza del R-204 (respira por el reactor, inertizada); salida de fondo con XV-206F y la reguladora de campo HV-206F hacia T-207 (por gravedad) o hacia P-208 (retorno al R-204) | VE; decantar en un recipiente aparte: `extraccion-liquido-liquido` (embudo de decantación a escala de planta) |
+| P-208 | Bomba centrífuga de retorno de S-206 al R-204 (entra por la tapa) | 100 L/min fijos | VE; `bombas` |
+| **D-204** | Receptor de destilado | 2500 L, nivel LI-204R | `destilacion` («depósito de destilado»); 2500 L VE |
+| P-206 | Bomba de vacío de anillo líquido | 180 m³/h, hasta 150 mbar abs | hoy; `bombas` |
 | **T-207** | Tanque de aguas de lavado (fase acuosa) | 4000 L | VE |
 | P-207 | Bomba de membrana neumática para la suspensión | 100 L/min fijos con las válvulas de ruta abiertas; impulsa a la centrífuga C-215 (XV-210C) o al filtro FN-210 (XV-210F) | VE; suspensiones a menos de 1 m/s (`fluidos-a-fondo`, NTP 225): 100 L/min en DN50 son 0,85 m/s |
-| **C-215** | Centrífuga de cesta vertical, inertizada (fuera de alcance, solo recibe; destino por defecto de la hoja, decisión 12.4) | Acepta alimentación solo «lista para cargar» (girando a velocidad de carga, 600 rpm VE); aguas madres a T-208 a 200 L/min / (1 + m_torta / 600 kg); líquido en la cesta con alarma a 300 L | VE; `centrifuga-a-fondo` |
-| **FN-210** | Filtro Nutsche cerrado (fuera de alcance, solo recibe; destino alternativo) | Acepta alimentación solo «listo para recibir»; filtrado a T-208 a 120 L/min al principio, menos según crece la torta | VE; `filtros-a-fondo` |
+| **C-215** | Centrífuga de cesta vertical, inertizada (fuera de alcance, solo recibe; destino por defecto de la hoja, decisión 12.4) | Acepta alimentación solo «lista para cargar» (girando a velocidad de carga, 600 rpm VE); aguas madres a T-208 a 200 L/min / (1 + m_torta / 600 kg); líquido en la cesta con alarma a 300 L | VE; `centrifuga` |
+| **FN-210** | Filtro Nutsche cerrado (fuera de alcance, solo recibe; destino alternativo) | Acepta alimentación solo «listo para recibir»; filtrado a T-208 a 120 L/min al principio, menos según crece la torta | VE; `filtros` |
 | **T-208** | Tanque de aguas madres | 4000 L | VE |
 | T-209 | Tanque de disolventes de limpieza y destilado para recuperar | 4000 L | VE |
 | P-209 | Bomba de vaciado de D-204 a T-209 | 150 L/min | VE |
@@ -173,11 +173,11 @@ tablas si no coinciden).
 | LI-204 | Nivel del reactor (radar) | L y %; con espuma lee alto (VE) |
 | SI-204 / JI-204 | Velocidad y potencia del agitador | rpm y kW (la potencia baja si el rodete queda al aire: `agitacion-a-fondo`) |
 | AI-204 | Oxígeno en cabeza | % |
-| TI-204V | Temperatura de vapor en el cuello | dice qué destila (`destilacion-a-fondo`) |
+| TI-204V | Temperatura de vapor en el cuello | dice qué destila (`destilacion`) |
 | TI-CC / FI-CC | Agua del condensador: salida y caudal | hoy |
 | LI-204I | Interfase en S-204 (agua acumulada) | L; LAH a 40 L, rebose a 60 L |
 | LI-204R | Nivel de D-204 | L y %; LAH 85 %, LAHH 95 % |
-| AI-204C | Conductividad en la línea de fondo | mS/cm; fase acuosa con sales: decenas (VE); tolueno: casi 0 (`extraccion-a-fondo`, NTP 225) |
+| AI-204C | Conductividad en la línea de fondo | mS/cm; fase acuosa con sales: decenas (VE); tolueno: casi 0 (`extraccion-liquido-liquido`, NTP 225) |
 | SG-204F | Mirilla de línea en la salida de fondo | Aspecto de lo que pasa (acuosa, turbia, orgánica, suspensión) |
 | LI-206 / LI-206I | Nivel total de la bola de fondo S-206 / altura de la fase inferior (sonda capacitiva de interfase, VE) | L y %; LAH 85 %, LAHH 95 % (I-08) |
 | SG-206 | La propia bola S-206 (vidrio): se ven las fases, la banda y la capa intermedia | Vista de campo como las mirillas |
@@ -301,13 +301,13 @@ preselección − anticipo para P-205 y cierra XV-205, como hoy. Anticipo por de
 **Trasvase con bomba** (P-210 de T-210 a HT-211, P-209 de D-204 a T-209, P-207 a C-215 o FN-210, P-208 de S-206 al
 R-204, red de agua a HT-212):
 caudal fijo del VE de 2.1 mientras la bomba marcha, las válvulas de su ruta están abiertas y hay líquido en el origen.
-Si el origen se vacía, la bomba se para por nivel bajo (protección de marcha en seco, `bombas-a-fondo`).
+Si el origen se vacía, la bomba se para por nivel bajo (protección de marcha en seco, `bombas`).
 
 ### 3.3 Reactor: nivel, composición y fases
 
 - Componentes por recipiente: `tol, ax21, b, ax22 (disuelto), ax22s (cristal), imp, hx, ha, agua, sal, semilla`.
-- Densidades (VE salvo tolueno): fase orgánica 0,87 kg/L (tolueno, `densidad-a-fondo`) con los sólidos y disueltos a
-  1,1 kg/L como B hoy; fase acuosa 1,03 kg/L con bicarbonato y 1,0 sin él (agua 0,998 a 20 °C, `extraccion-a-fondo`).
+- Densidades (VE salvo tolueno): fase orgánica 0,87 kg/L (tolueno, `densidad`) con los sólidos y disueltos a
+  1,1 kg/L como B hoy; fase acuosa 1,03 kg/L con bicarbonato y 1,0 sin él (agua 0,998 a 20 °C, `extraccion-liquido-liquido`).
 - Nivel LI-204 = volumen total / 6000 L (como hoy). Superficie mojada de camisa con la fórmula de hoy (fondo + virola).
 - **Dos fases** cuando hay agua libre por encima de su solubilidad en el tolueno (0,05 % en masa, VE). Con agitación
   ≥ 60 rpm, mezcla completa (las fases dispersas). Al parar el agitador empieza el **reposo**:
@@ -319,13 +319,13 @@ Si el origen se vacía, la bomba se para por nivel bajo (protección de marcha e
   - Con 30 min de reposo y τ = 5 min queda un 0,25 % sin decantar (e^−6): la hoja pide ≥ 30 min. A los 10 min queda un
     13,5 %. Si se vuelve a agitar, f vuelve a 0.
 - **Reparto del HX** entre fases (lección: fracción que queda = 1 / (1 + V_acuosa / (K × V_orgánica)),
-  `extraccion-a-fondo`, ejemplo 3) con K = 0,05 (VE). Lavado 1 (unos 780 L de acuosa frente a 3300 L de orgánica):
+  `extraccion-liquido-liquido`, ejemplo 3) con K = 0,05 (VE). Lavado 1 (unos 780 L de acuosa frente a 3300 L de orgánica):
   queda el 17 %; lavado 2 (600 L): queda el 22 % de eso. Del 240 kg de HX quedan unos 9 kg. Se aplica al final de cada
   agitación de 15 min (el equilibrio se alcanza en ese tiempo, VE; si se agita menos de 5 min, solo la mitad del
   reparto, VE).
 - **Neutralización y CO₂**: con agitación, cada mol de bicarbonato que entra neutraliza al momento un mol de HA mientras
-  quede HA, y libera un mol de CO₂ al gas de cabeza (reacción ácido-base rápida; `acidos-bases-a-fondo` y
-  `extraccion-a-fondo`). Sin agitación la reacción va al 5 % de esa velocidad (VE) y el HA se **acumula** con el
+  quede HA, y libera un mol de CO₂ al gas de cabeza (reacción ácido-base rápida; `acidos-bases-ph` y
+  `extraccion-liquido-liquido`). Sin agitación la reacción va al 5 % de esa velocidad (VE) y el HA se **acumula** con el
   bicarbonato debajo: al arrancar el agitador sale todo el CO₂ de golpe. Datos: 10,4 kg de HA = 173 mol; 800 kg al 5 %
   son 40 kg de bicarbonato = 476 mol (exceso de 2,7). CO₂: 173 mol, unos 4,2 m³ a 20 °C (RT/P = 0,0240 m³/mol). Con la
   hoja (≥ 20 min) se generan como mucho 0,4 mol/s, por debajo de los 0,6 mol/s del venteo (hoy `ventMax`). Echando el
@@ -333,7 +333,7 @@ Si el origen se vacía, la bomba se para por nivel bajo (protección de marcha e
   2,5 m³ de cabeza: PAH y, si no se frena, I-03 (cuenta: 108 mol × 8,314 × 328 K / 2,47 m³ ≈ 1,2 bar). El CO₂ cuenta
   como inerte en la cabeza (el O₂ % se calcula sobre N₂ + O₂ + CO₂).
 - **pH de la fase acuosa** (muestra de campo, resultado en 2 min): 8,2 si sobra bicarbonato (VE; el ejemplo de planta de
-  `extraccion-a-fondo` mide 8,1), 4,5 si falta (VE). La hoja pide ≥ 7,5.
+  `extraccion-liquido-liquido` mide 8,1), 4,5 si falta (VE). La hoja pide ≥ 7,5.
 - **Espuma** en el lavado 1: si el CO₂ sale a más de 0,5 mol/s, SG-204 muestra espuma y LI-204 lee hasta un 5 % alto
   (VE).
 
@@ -342,9 +342,9 @@ Si el origen se vacía, la bomba se para por nivel bajo (protección de marcha e
 **Decisión**: unidad de termorregulación monofluido (*single-fluid system*), no vapor y agua directos.
 Por qué, con las lecciones: «una sola corriente… la temperatura cambia de forma suave» y, con vapor y agua alternos,
 el cambio exige cerrar, despresurizar, purgar y meter el agua poco a poco por el golpe de ariete y el choque térmico
-del vitrificado (`calor-y-frio-a-fondo`); el vitrificado tiene límite de diferencia de temperatura (`reactor-a-fondo`);
+del vitrificado (`frio-y-refrigeracion`); el vitrificado tiene límite de diferencia de temperatura (`reactor-y-servicios`);
 el aceite térmico «calienta y enfría con un solo fluido» (`reactor-y-servicios`). Además conserva la cascada TIC-204 →
-TIC-204J que ya enseñan `lazos-a-fondo` y `sistema-de-control-a-fondo` (que cita el R-204). La alternativa (vapor/agua
+TIC-204J que ya enseñan `lazos-de-control` y `dcs-scada-recetas` (que cita el R-204). La alternativa (vapor/agua
 con purga) queda descrita al final de este apartado como posible fase posterior, según lo que diga Victor (11).
 
 Modelo (dos nudos, ampliación del de hoy):
@@ -363,11 +363,11 @@ Modelo (dos nudos, ampliación del de hoy):
 5. **Medio de frío**: selector del operador «agua de torre / glicol» (como hoy). Cambiar de medio **tarda 3 min**
    (VE: maniobra de válvulas del grupo y mezcla en el circuito), con el frío al 30 % mientras dura; en pantalla
    «cambiando a glicol 1:40». Se mantiene manual porque en la adición la hoja pide agua (la cuenta de 30 kW y 12 kg/min de
-   `reactor-a-fondo` es con agua de torre) y porque la respuesta a la avería «agua» es pasar a glicol.
+   `reactor-y-servicios` es con agua de torre) y porque la respuesta a la avería «agua» es pasar a glicol.
 6. **Límites del lazo maestro**: consigna de camisa entre Tm − ΔTmax y Tm + ΔTmax, con ΔTmax = 50 °C por defecto
    (vitrificado, hoy) y editable en TIC-204 (la hoja pide 15 °C en la cristalización: 3.10).
 7. **Rampa en TIC-204**: el operador programa destino y velocidad (°C/h); el DCS mueve la consigna sola. Es el «perfil…
-   lo ejecuta el sistema de control en modo automático; tú lo vigilas» de `cristalizacion-a-fondo`.
+   lo ejecuta el sistema de control en modo automático; tú lo vigilas» de `cristalizacion`.
 8. **I-12**: con FI-204J por debajo de 2 kg/s durante 10 s se cierra el vapor (protege el fluido térmico, VE).
 
 Comprobaciones que tienen que salir (las de hoy se conservan): calentar 20 → 70 °C en 69–76 min; adición a 600 kg/h
@@ -384,12 +384,12 @@ v2 para no duplicar trabajo; se deja como fase 7 opcional.
 
 - El modelo de gas de hoy se conserva (moles de N₂ y O₂ + presión de vapor por Raoult con Antoine, venteo, vacío con
   anillo líquido, rompevacío, fugas, disco y válvula de seguridad). Se añaden el CO₂ (3.3) y el agua (presión de vapor
-  del agua con Antoine: A 8,07131, B 1730,63, C 233,426, `destilacion-a-fondo`).
+  del agua con Antoine: A 8,07131, B 1730,63, C 233,426, `destilacion`).
 - **PIC-204 en modo vacío**: consigna en mbar abs; abre PV-204P hacia E-204V y P-206 cuando la presión está por encima,
   y sangra N₂ por PV-204N cuando está por debajo. El operador baja la consigna a escalones (lo pide la hoja) o programa
   una rampa de presión (mbar/min). Para romper el vacío se pasa PIC-204 a modo presión: entra N₂ hasta la consigna en
   bar g. Romper con aire: no hay mando para eso; si entra aire por el rompevacío o por una fuga, la revisión lo ve
-  (`destilacion-a-fondo`: «el vacío se rompe con nitrógeno, nunca con aire»).
+  (`destilacion`: «el vacío se rompe con nitrógeno, nunca con aire»).
 
 ### 3.6 Reacción y reflujo
 
@@ -406,7 +406,7 @@ sigue el camino abierto:
 | XV-204RF | Vuelve todo al reactor | Reflujo (paso 7) |
 | XV-204SP | Cae a S-204: el agua al fondo (sube LI-204I), el tolueno rebosa y vuelve al reactor | Secado azeotrópico (paso 14) |
 | XV-204D | Va a D-204 (sube LI-204R) y no vuelve | Concentración (paso 15) |
-| Ninguna | El condensado llena el condensador: pierde superficie (UA × 0,2 tras 60 s, VE) y el vapor sigue al venteo o a la bomba | Error típico: alarma «condensado sin salida» y EMI (`calor-y-frio-a-fondo`: «condensador inundado») |
+| Ninguna | El condensado llena el condensador: pierde superficie (UA × 0,2 tras 60 s, VE) y el vapor sigue al venteo o a la bomba | Error típico: alarma «condensado sin salida» y EMI (`frio-y-refrigeracion`: «condensador inundado») |
 | Más de una | Se reparte a partes iguales (VE) | Error: la hoja dice una |
 
 **S-204** (bola de cabeza): 200 L. El agua se acumula: LAH a 40 L. A 60 L llega al rebose y el agua **vuelve al reactor** con el tolueno
@@ -417,16 +417,16 @@ interfase vista por la mirilla de la bola). Cada purga queda en el registro con 
 - Agua en la orgánica tras dos buenos lavados: unos 25 kg (disuelta y en gotas finas, VE). Con decantaciones cortas,
   más (lo que dejó la banda sin decantar).
 - Temperatura de vapor: TI-204V = T_tol − (T_tol − T_az) × w / (w + 5 kg), con w los kg de agua en el reactor,
-  T_az = 84,4 °C a 1013 mbar (`destilacion-a-fondo`) y T_tol la ebullición del tolueno a esa presión (110,6 °C a 1013
-  mbar; 112,3 °C a 1063 mbar). La masa hierve 3 °C por encima de TI-204V (producto disuelto, `disoluciones-a-fondo`).
+  T_az = 84,4 °C a 1013 mbar (`destilacion`) y T_tol la ebullición del tolueno a esa presión (110,6 °C a 1013
+  mbar; 112,3 °C a 1063 mbar). La masa hierve 3 °C por encima de TI-204V (producto disuelto, `disoluciones`).
 - Fracción de agua en el vapor: 0,20 × w / (w + 5) (la lección da cerca de un 20 % en masa en el azeótropo).
   Calor latente de la mezcla: proporcional (tolueno 360 kJ/kg; agua unos 2256 kJ/kg, el dato de Kuphaldt que cita
-  `destilacion-a-fondo`: 539,1 cal/g).
+  `destilacion`: 539,1 cal/g).
 - Resultado con 50–55 kW: 25 kg de agua → TI-204V ≥ 109 °C (queda menos de 1 kg) en unos 45–50 min de ebullición,
-  más unos 50 min para calentar de 55 a 88 °C. Hora y media en total, como el ejemplo de planta de `destilacion-a-fondo`.
+  más unos 50 min para calentar de 55 a 88 °C. Hora y media en total, como el ejemplo de planta de `destilacion`.
 
 **Concentración a vacío**:
-- Enfriar a 70 °C; PIC-204 a vacío. A 70 °C el tolueno tiene unos 272 mbar (`destilacion-a-fondo`) y con el producto
+- Enfriar a 70 °C; PIC-204 a vacío. A 70 °C el tolueno tiene unos 272 mbar (`destilacion`) y con el producto
   disuelto la masa empieza a hervir hacia 230 mbar (Raoult, fracción molar de tolueno ≈ 0,85).
 - **Ebullición de golpe y espuma**: si al bajar la consigna la masa queda más de 6 °C por encima de su temperatura de
   ebullición (VE), sale de golpe m × cp × ΔT / h_vap de vapor en 30 s. Si eso supera la capacidad del condensador o del
@@ -434,13 +434,13 @@ interfase vista por la mirilla de la bola). Cada purga queda en el registro con 
   destilado (AX-22 en D-204: hallazgo) y LI-204 lee alto. Con escalones de 50 mbar cada 10 min no ocurre (comprobado en
   check:sim, 10).
 - Destilado: con la masa hirviendo a 63–66 °C, la camisa a su límite y unos 50–55 kW, salen unos 500 kg/h
-  (`destilacion-a-fondo`: «a 50 kW salen unos 500 kg por hora, unos 575 litros»). Capacidad del condensador a 200 mbar:
-  1670 × (62 − 15) ≈ 78 kW (por encima de lo que da la camisa; `destilacion-a-fondo` hace la misma cuenta).
+  (`destilacion`: «a 50 kW salen unos 500 kg por hora, unos 575 litros»). Capacidad del condensador a 200 mbar:
+  1670 × (62 − 15) ≈ 78 kW (por encima de lo que da la camisa; `destilacion` hace la misma cuenta).
 - 3290 L → 2200 L: unos 1090 L (950 kg) en D-204, unas **2 h** a 200 mbar.
 - Agua: el vacío arrastra la que quedara (más volátil); con 1 kg al empezar, el KF final sale ~0,01 %.
 - **Pasarse del volumen**: la masa sigue concentrándose; si la concentración de AX-22 supera la solubilidad a la
   temperatura de la masa (3.10), cristaliza **durante la concentración**, sobre la pared (costra: U × 0,8 y hallazgo).
-  `destilacion-a-fondo`: «si te pasas, el producto puede empezar a cristalizar antes de tiempo, pegarse a la pared».
+  `destilacion`: «si te pasas, el producto puede empezar a cristalizar antes de tiempo, pegarse a la pared».
 
 **D-204**: LAH 85 %, LAHH 95 % → I-09 cierra XV-204D y abre XV-204RF (el condensado vuelve al reactor). Antes del lote
 D-204 debe estar vacío (previas). Vaciado a T-209 con P-209 cuando lo diga la hoja (aquí, al final del tramo C).
@@ -454,7 +454,7 @@ D-204 debe estar vacío (previas). Vaciado a T-209 con P-209 cuando lo diga la h
 - **Qué sale primero**: lo que está en el fondo. Orden: agua clara → capa intermedia → banda dispersa (mezcla) →
   orgánica. Lo que pasa se ve en SG-204F («acuosa transparente», «turbia, con nata», «mezcla», «orgánica amarilla», VE)
   y en AI-204C: acuosa 1 unos 30 mS/cm, acuosa 2 unos 3 mS/cm, orgánica casi 0, banda en proporción (VE; el orden de
-  magnitud y la caída brusca son los de `extraccion-a-fondo`).
+  magnitud y la caída brusca son los de `extraccion-liquido-liquido`).
 - **Alarma de cambio de fase** AAL-204C cuando AI-204C cae por debajo del 20 % de su valor de partida (VE). **No cierra
   sola** (decisión: la lección dice que qué hace el sistema con esa señal lo fija el procedimiento del equipo; aquí el
   procedimiento es alarma y cierre por el operador viendo la mirilla). En el modo guiado hay una opción «corte
@@ -465,7 +465,7 @@ D-204 debe estar vacío (previas). Vaciado a T-209 con P-209 cuando lo diga la h
   - Cerrar pronto o decantar antes de 30 min: queda agua y banda en el reactor → más agua en el secado (más tiempo,
     más purgas) y más HX en la orgánica.
 - **Volumen esperado**: la hoja da la masa esperada de fase acuosa (lavado 1: 980–1060 kg con el HX que se lleva;
-  lavado 2: 620–660 kg, VE coherentes con 3.3) para que el operador compare con lo que sube LI-207 (`extraccion-a-fondo`:
+  lavado 2: 620–660 kg, VE coherentes con 3.3) para que el operador compare con lo que sube LI-207 (`extraccion-liquido-liquido`:
   «saber cuánto esperas»).
 - La ruta de fondo puede ir también a la **bola S-206** (XV-206): ver 3.8 bis.
 
@@ -514,10 +514,10 @@ vidrio y deja ver la interfase entera.
 - C-215 (fuera de alcance): retiene el sólido en la cesta y deja pasar las aguas madres a T-208 con
   Q = 200 L/min / (1 + m_torta / 600 kg) (VE: la centrífuga escurre mucho más deprisa que el filtro; con 560 kg de
   torta aún pasan unos 100 L/min, lo que manda P-207). El líquido que no ha pasado se ve en LI-215 («líquido en la
-  cesta»); por encima de 300 L, LAH-215 (riesgo de desequilibrio y vibración, `centrifuga-a-fondo`): hay que parar
+  cesta»); por encima de 300 L, LAH-215 (riesgo de desequilibrio y vibración, `centrifuga`): hay que parar
   P-207 y esperar. Con finos (3.10), m_torta cuenta el doble.
 - FN-210 (fuera de alcance): retiene el sólido y deja pasar el líquido a T-208 con un caudal
-  Q_filtrado = 120 L/min / (1 + m_torta / 200 kg) (VE; ley de Darcy simplificada de `filtros-a-fondo`: más torta, más
+  Q_filtrado = 120 L/min / (1 + m_torta / 200 kg) (VE; ley de Darcy simplificada de `filtros`: más torta, más
   resistencia). Con finos (3.10), m_torta cuenta el doble. El líquido que aún no ha pasado se ve como «líquido sobre la
   torta en FN-210» (LI-210).
 - Aclarado: 300 kg de tolueno de HT-214 entran por la bola de lavado de la tapa, arrastran lo que queda en paredes y
@@ -526,7 +526,7 @@ vidrio y deja ver la interfase entera.
 
 ### 3.10 Cristalización
 
-- Solubilidad ficticia del AX-22 en tolueno (VE, forma tomada de la curva de `cristalizacion-a-fondo`: casi plana en
+- Solubilidad ficticia del AX-22 en tolueno (VE, forma tomada de la curva de `cristalizacion`: casi plana en
   frío, muy empinada en caliente): **S(T) = 20 × e^(T/19) g por litro de tolueno**. Valores: 0 °C 20; 3 °C 23; 10 °C
   34; 20 °C 57; 40 °C 164; 50 °C 278; 56 °C 381; 60 °C 470; 70 °C 796.
 - Tras la concentración: 600 kg de AX-22 en unos 1570 L de tolueno: 383 g/L → **saturación a unos 56 °C**. La masa
@@ -537,20 +537,20 @@ vidrio y deja ver la interfase entera.
   - Por encima de la saturación: la semilla se disuelve (hallazgo).
   - 51–53 °C: crece. Por debajo de 48 °C sin haber sembrado: **nucleación espontánea**: en 2 min cristaliza el 40 % de
     lo sobresaturado, los cristales son finos (índice de finos = 1) y sale calor de cristalización de golpe.
-- Crecimiento: dm/dt = k × A × (c − S) × V_tol, con A ∝ (m_cristal)^(2/3) (VE, `cristalizacion-a-fondo`: «la
+- Crecimiento: dm/dt = k × A × (c − S) × V_tol, con A ∝ (m_cristal)^(2/3) (VE, `cristalizacion`: «la
   sobresaturación se gasta en hacer crecer la semilla»). k elegido para que con la rampa de la hoja la sobresaturación
   no pase del 15 % (VE).
 - Calor de cristalización: 120 kJ/kg (VE), unos 6 kW de media en la rampa.
 - **Rampa** de la hoja: de 52 a 3 °C en ≥ 180 min (≤ 16 °C/h). Más rápida que 0,5 °C/min (30 °C/h) o con
-  sobresaturación > 30 %: índice de finos sube (hallazgo y filtración lenta). `cristalizacion-a-fondo`: «enfriar deprisa
+  sobresaturación > 30 %: índice de finos sube (hallazgo y filtración lenta). `cristalizacion`: «enfriar deprisa
   da finos».
-- **ΔT camisa-masa ≤ 15 °C** en la cristalización (VE; `cristalizacion-a-fondo`: con mucha diferencia el producto
+- **ΔT camisa-masa ≤ 15 °C** en la cristalización (VE; `cristalizacion`: con mucha diferencia el producto
   cristaliza sobre la pared). Si se supera durante más de 10 min, costra: U × 0,8 y hallazgo.
 - Capacidad de frío: con 2200 L (A ≈ 6,6 m², UA de pared ≈ 2,0 kW/K) y glicol a −10 °C con UA 2000 W/K, a 10 °C de masa
   la camisa queda hacia 0 °C y pasan unos 20 kW; a 3 °C, unos 13 kW (cuenta: 2000 × (Tj + 10) = 1990 × (Tm − Tj)). La
   rampa necesita unos 21 kW de media (2000 kg × 1,7 × 49 K + 67 MJ de cristalización en 184 min), así que **los
   últimos grados se retrasan** 10–15 min respecto a la consigna. Es real y la guía lo explica («los últimos grados
-  siempre tardan más», `reactor-a-fondo`).
+  siempre tardan más», `reactor-y-servicios`).
 - Rendimiento: AX-22 en aguas madres a 3 °C ≈ 23 g/L × 1570 L ≈ 37 kg (6 %); con el aclarado frío, unos 3 kg más.
 
 ### 3.11 Acciones de campo
@@ -575,8 +575,8 @@ Los de hoy se conservan con la misma etiqueta y se amplían sus acciones:
 | I-07 | Nivel muy alto en D-204 (95 %) | Cierra XV-204D y abre XV-204RF | Al bajar el nivel |
 | I-08 | Nivel muy alto en T-207, T-208, T-209 o S-206 (95 %) | Cierra la válvula que lo llena (XV-207, XV-204S, XV-206W / para P-207 / XV-209 y P-209 / XV-206) | Al bajar |
 | I-09 | LSHH-212 (HT-212 lleno) | Cierra XV-212A | Al bajar |
-| I-10 | Paro de emergencia del R-204 (seta en campo y botón en DCS) | Para B, cierra todas las entradas, calor a 0, frío al máximo; **mantiene la agitación** (`calor-y-frio-a-fondo`: «Mantienes la agitación») | Rearme manual del operador |
-| I-11 | Bomba P-207, P-208, P-209 o P-210 sin líquido en origen (10 s) | Para la bomba (marcha en seco, `bombas-a-fondo`) | Al volver a arrancar |
+| I-10 | Paro de emergencia del R-204 (seta en campo y botón en DCS) | Para B, cierra todas las entradas, calor a 0, frío al máximo; **mantiene la agitación** (`frio-y-refrigeracion`: «Mantienes la agitación») | Rearme manual del operador |
+| I-11 | Bomba P-207, P-208, P-209 o P-210 sin líquido en origen (10 s) | Para la bomba (marcha en seco, `bombas`) | Al volver a arrancar |
 | I-12 | Sin circulación en la camisa (FI-204J < 2 kg/s, 10 s) | Cierra el vapor de la TCU | Al volver la circulación |
 
 **Permisivos** (no disparan, pero no dejan hacer):
@@ -646,7 +646,7 @@ salta pasos.
 | 1 Previas | 10 min | VE (acciones de campo de 1 min) |
 | 2 Inertización | 25 min (8 min por ciclo) | hoy |
 | 3 Carga por gravedad | 17 min | 3.2 |
-| 4–5 Agitar y calentar a 70 °C | 72 min | hoy, `reactor-a-fondo` (74) |
+| 4–5 Agitar y calentar a 70 °C | 72 min | hoy, `reactor-y-servicios` (74) |
 | 6 Adición | 60 min | hoja |
 | 7 Calentar a reflujo + 2 h de reflujo | 70 + 120 min | hoy |
 | 8 IPC 1 (se enfría mientras) | 30 min | hoy |
@@ -655,13 +655,13 @@ salta pasos.
 | 11 Decantación 1 (reposo 30 + descarga 8) | 38 min | 3.3, 3.8 |
 | 12 Lavado 2 (llenar HT-212 en paralelo; carga 5 + agitar 15) | 20 min | 3.2 |
 | 13 Decantación 2 (reactor 10 + bola 35) | 45 min | 3.8 bis |
-| 14 Secado azeotrópico | 95 min | 3.7, `destilacion-a-fondo` (hora y media) |
+| 14 Secado azeotrópico | 95 min | 3.7, `destilacion` (hora y media) |
 | 15 Enfriar a 70, vacío y concentración | 25 + 40 + 120 min | 3.7 |
 | 16 IPC 2 (KF) y romper vacío | 30 min | |
-| 17 Enfriar a 52 °C, siembra y maduración | 15 + 30 min | `cristalizacion-a-fondo` |
+| 17 Enfriar a 52 °C, siembra y maduración | 15 + 30 min | `cristalizacion` |
 | 18 Rampa y mantenimiento | 195 + 60 min | 3.10 |
 | 19 Descarga y aclarado | 25 + 10 min | 3.9 |
-| 20 Limpieza | 75 min | `limpieza-a-fondo` |
+| 20 Limpieza | 75 min | `limpieza-de-equipos` |
 | **Total** | **unas 20–21 h de planta** | |
 
 El lote empieza a las 06:00 (como hoy) y termina hacia las 03:00 del día siguiente: tres turnos. El simulador avisa en
@@ -832,34 +832,34 @@ qué importa» y «Repasa»:
 
 | Hallazgo | Gravedad | Lección |
 |---|---|---|
-| Carga a más de 120 L/min con el tubo buzo sin cubrir | mayor | `fluidos-a-fondo`, `atex-a-fondo` |
-| Carga desde un HT por encima de la especificación (p. ej. WQ-211 > 2620 kg): el operador no cortó a tiempo. Qué haría Calidad: desviación, evaluar el exceso (estequiometría, nivel) y decidir si el lote sigue | mayor | `hoja-de-produccion-a-fondo`, `estequiometria-a-fondo` |
-| Cualquier carga desde HT con O₂ > 2 % | crítica | `inertizacion-a-fondo` |
-| Bicarbonato en menos de 20 min o presión > 0,30 bar g en el lavado | mayor (crítica si dispara I-03) | `extraccion-a-fondo` |
-| pH de la fase acuosa < 7,5 y se siguió | mayor | `acidos-bases-a-fondo` |
-| Reposo de menos de 30 min | mayor | `extraccion-a-fondo` |
-| Más de 5 kg de AX-22 enviados a T-207 (orgánica por la válvula de fondo) | mayor | `extraccion-a-fondo` |
-| Capa intermedia dejada en el reactor (la hoja la manda con la acuosa) | menor | `extraccion-a-fondo` |
-| Reposo en la bola S-206 de menos de 20 min, o bola sin vaciar al terminar el paso | mayor / menor | `extraccion-a-fondo` |
-| Agua en S-204 que llegó al rebose (volvió al reactor) | menor | `destilacion-a-fondo` |
-| Secado terminado con TI-204V < 109 °C | mayor | `destilacion-a-fondo` |
-| Espuma con arrastre de producto a D-204 | mayor | `destilacion-a-fondo` |
-| Masa por encima de 75 °C en la concentración | mayor | `destilacion-a-fondo` |
-| Volumen final fuera de 2150–2250 L, o cristalización durante la concentración | mayor | `destilacion-a-fondo`, `cristalizacion-a-fondo` |
-| KF > 0,05 % y se siguió | crítica | `karl-fischer-a-fondo` |
-| Vacío roto con aire (O₂ > 5 % en cabeza con la masa caliente) | crítica | `destilacion-a-fondo`, `inertizacion-a-fondo` |
-| Siembra fuera de 51–53 °C; semilla disuelta; nucleación espontánea | mayor | `cristalizacion-a-fondo` |
-| Rampa de menos de 180 min o tramos a más de 30 °C/h | mayor | `cristalizacion-a-fondo` |
-| ΔT camisa-masa > 15 °C más de 10 min en la cristalización (costra) | mayor | `cristalizacion-a-fondo`, `calor-y-frio-a-fondo` |
-| Mantenimiento de menos de 60 min, o descarga por encima de 5 °C | mayor | `cristalizacion-a-fondo` |
-| Descarga sin agitación al principio (producto en el fondo) | mayor | `reactor-a-fondo` |
-| Suspensión descargada a un destino distinto del que dice la hoja (centrífuga frente a filtro) | mayor | `centrifuga-a-fondo`, `filtros-a-fondo` |
-| Cesta de C-215 con más de 300 L de líquido (se siguió alimentando) | menor | `centrifuga-a-fondo` |
-| Aclarado con tolueno a más de 10 °C | menor | `cristalizacion-a-fondo` |
-| Balance de materia que no cuadra en más de 2 % (entradas frente a T-207 + D-204 + C-215 o FN-210 + T-208 + T-209 + venteo) | mayor | `balance-a-fondo` |
-| Rendimiento estimado < 90 % (AX-22 en la torta frente al teórico) | mayor (informativo con causa) | `cristalizacion-a-fondo` |
-| Cambio de medio de frío con ΔT > 50 °C o vapor sin circulación | mayor | `calor-y-frio-a-fondo` |
-| Interlocks disparados (cualquiera) | según cuál, como hoy | `alarmas-y-seguridad-a-fondo` |
+| Carga a más de 120 L/min con el tubo buzo sin cubrir | mayor | `fluidos-a-fondo`, `incendio-y-atex` |
+| Carga desde un HT por encima de la especificación (p. ej. WQ-211 > 2620 kg): el operador no cortó a tiempo. Qué haría Calidad: desviación, evaluar el exceso (estequiometría, nivel) y decidir si el lote sigue | mayor | `buenas-practicas-documentacion`, `ecuaciones-y-estequiometria` |
+| Cualquier carga desde HT con O₂ > 2 % | crítica | `carga-e-inertizacion` |
+| Bicarbonato en menos de 20 min o presión > 0,30 bar g en el lavado | mayor (crítica si dispara I-03) | `extraccion-liquido-liquido` |
+| pH de la fase acuosa < 7,5 y se siguió | mayor | `acidos-bases-ph` |
+| Reposo de menos de 30 min | mayor | `extraccion-liquido-liquido` |
+| Más de 5 kg de AX-22 enviados a T-207 (orgánica por la válvula de fondo) | mayor | `extraccion-liquido-liquido` |
+| Capa intermedia dejada en el reactor (la hoja la manda con la acuosa) | menor | `extraccion-liquido-liquido` |
+| Reposo en la bola S-206 de menos de 20 min, o bola sin vaciar al terminar el paso | mayor / menor | `extraccion-liquido-liquido` |
+| Agua en S-204 que llegó al rebose (volvió al reactor) | menor | `destilacion` |
+| Secado terminado con TI-204V < 109 °C | mayor | `destilacion` |
+| Espuma con arrastre de producto a D-204 | mayor | `destilacion` |
+| Masa por encima de 75 °C en la concentración | mayor | `destilacion` |
+| Volumen final fuera de 2150–2250 L, o cristalización durante la concentración | mayor | `destilacion`, `cristalizacion` |
+| KF > 0,05 % y se siguió | crítica | `karl-fischer` |
+| Vacío roto con aire (O₂ > 5 % en cabeza con la masa caliente) | crítica | `destilacion`, `carga-e-inertizacion` |
+| Siembra fuera de 51–53 °C; semilla disuelta; nucleación espontánea | mayor | `cristalizacion` |
+| Rampa de menos de 180 min o tramos a más de 30 °C/h | mayor | `cristalizacion` |
+| ΔT camisa-masa > 15 °C más de 10 min en la cristalización (costra) | mayor | `cristalizacion`, `frio-y-refrigeracion` |
+| Mantenimiento de menos de 60 min, o descarga por encima de 5 °C | mayor | `cristalizacion` |
+| Descarga sin agitación al principio (producto en el fondo) | mayor | `reactor-y-servicios` |
+| Suspensión descargada a un destino distinto del que dice la hoja (centrífuga frente a filtro) | mayor | `centrifuga`, `filtros` |
+| Cesta de C-215 con más de 300 L de líquido (se siguió alimentando) | menor | `centrifuga` |
+| Aclarado con tolueno a más de 10 °C | menor | `cristalizacion` |
+| Balance de materia que no cuadra en más de 2 % (entradas frente a T-207 + D-204 + C-215 o FN-210 + T-208 + T-209 + venteo) | mayor | `rendimiento-y-balance` |
+| Rendimiento estimado < 90 % (AX-22 en la torta frente al teórico) | mayor (informativo con causa) | `cristalizacion` |
+| Cambio de medio de frío con ΔT > 50 °C o vapor sin circulación | mayor | `frio-y-refrigeracion` |
+| Interlocks disparados (cualquiera) | según cuál, como hoy | `alarmas-y-enclavamientos` |
 | Sin parte de relevo en un cambio de turno | menor | `turno-y-factor-humano-a-fondo` |
 
 El veredicto y el resumen de hoy se mantienen; el resumen añade: kg a T-207, agua purgada, volumen destilado, KF, kg de
@@ -1066,13 +1066,13 @@ adaptadas al nuevo `reactorLote`.
 |---|---|
 | `docs/simulador-reactor.md` | Reescribir: proceso completo, equipos, modelo de camisa monofluido, trasvases, fases, destilación, cristalización, tablas de coherencia y de parámetros con origen (este documento es la base). Mantener «Lo que el modelo simplifica» con lo nuevo (fases como exponencial, secado azeotrópico interpolado, filtro como sumidero) |
 | `docs/revision/2026-12-simulador-reactor.md` | Nada (es histórico); añadir una línea al final: «Sustituido por la v2 (docs/plan/reactor-v2.md)» |
-| `destilacion-a-fondo` (plant) | Hoy: «Concentrar con la masa ≤ 75 °C desde 3000 L hasta 1000 L… escalones de 100 mbar cada 10 min… Con 1990 L recogidos, el nivel marca 1010 L». Pasar a 3290 → 2200 L, unos 1090 L recogidos, vacío a 400 mbar y escalones de 50 mbar; mantener la anécdota de la espuma. Y su tabla de fuentes en `docs/fuentes/destilacion-a-fondo.fuentes.md` |
-| `destilacion-a-fondo` (body) | «En el simulador del R-204 esta avería aparece durante el reflujo»: sigue siendo cierto |
-| `inertizacion-a-fondo` (plant) | Su hoja dice 150 mbar abs; el simulador, 200. No es incoherente (otra hoja), pero conviene igualarlo a 200 para no confundir, o decir «en este lote» |
-| `reactor-a-fondo` (plant) | «Cargas el tolueno»: añadir que baja desde el tanque de cabeza por gravedad; lo demás vale |
+| `destilacion` (plant) | Hoy: «Concentrar con la masa ≤ 75 °C desde 3000 L hasta 1000 L… escalones de 100 mbar cada 10 min… Con 1990 L recogidos, el nivel marca 1010 L». Pasar a 3290 → 2200 L, unos 1090 L recogidos, vacío a 400 mbar y escalones de 50 mbar; mantener la anécdota de la espuma. Y su tabla de fuentes en `docs/fuentes/destilacion.fuentes.md` |
+| `destilacion` (body) | «En el simulador del R-204 esta avería aparece durante el reflujo»: sigue siendo cierto |
+| `carga-e-inertizacion` (plant) | Su hoja dice 150 mbar abs; el simulador, 200. No es incoherente (otra hoja), pero conviene igualarlo a 200 para no confundir, o decir «en este lote» |
+| `reactor-y-servicios` (plant) | «Cargas el tolueno»: añadir que baja desde el tanque de cabeza por gravedad; lo demás vale |
 | `agitacion-a-fondo` | Vale (P-205, 90 rpm, U con y sin agitación) |
-| `sistema-de-control-a-fondo` (`nivel19-scada`) | Ventanas de tendencia: añadir 24 h; la cascada sigue igual |
-| `cristalizacion-a-fondo`, `extraccion-a-fondo`, `filtros-a-fondo` | Opcional: una línea «Lo practicas en el simulador del R-204» y en `src/content/practica.ts` los botones «Practicar» para `extraccion-a-fondo`, `extraccion-liquido-liquido`, `destilacion-a-fondo`, `cristalizacion-a-fondo` |
+| `dcs-scada-recetas` (`nivel19-scada`) | Ventanas de tendencia: añadir 24 h; la cascada sigue igual |
+| `cristalizacion`, `extraccion-liquido-liquido`, `filtros` | Opcional: una línea «Lo practicas en el simulador del R-204» y en `src/content/practica.ts` los botones «Practicar» para `extraccion-liquido-liquido`, `extraccion-liquido-liquido`, `destilacion`, `cristalizacion` |
 | `src/content/practica.ts` | Texto de REACTOR: «Tanques de cabeza, camisa, lavados con decantación, destilación y cristalización, con interlocks y averías» |
 | `nivel12-centrifuga` | Usa «el cristalizador R-204» con otro producto (VX-…): no choca, se deja |
 | `CLAUDE.md` | Línea del simulador del reactor en «Dónde está cada cosa» y en «Estado y pendientes» |
@@ -1288,7 +1288,7 @@ objetivo era ≤ 150 µs); los tramos A y B (10,5 h de planta) se simulan en 1,6
 5. *La adición termina a 597 kg* (como v1) y FQ-205 corta a 599,5 kg (600 − 0,5 de anticipo): dura 59,7 min. La hoja de
    la fase 5 tiene que aceptar ese redondeo frente a «≥ 60 min».
 6. *Densidades*. AX-21 y HA van a 0,87 kg/L (no 1,1) para que 2610 kg de solución ocupen 3000 L, como en v1 y en
-   `reactor-a-fondo`. *Raoult*: como en v1, solo B, AX-22 e impureza (250 g/mol) bajan la fracción de tolueno; así la masa
+   `reactor-y-servicios`. *Raoult*: como en v1, solo B, AX-22 e impureza (250 g/mol) bajan la fracción de tolueno; así la masa
    hierve a 115,5 °C a reflujo y la concentración del 3.7 sale con x ≈ 0,85.
 7. *Reparto del HX*: en equilibrio en cada momento (no «la mitad si se agita menos de 5 min»); con la hoja da lo mismo.
 8. *Venteo*: el gas que sale por PV-204V o XV-204V pasa por el condensador; con agua, el vapor de tolueno que arrastra es
@@ -1415,7 +1415,7 @@ Riesgos:
   enlazan con lecciones (tiempos de calentamiento, 150 kJ/kg, 12 kg/min, azeótropo a 84,4 °C, 272 mbar del tolueno a
   70 °C, 500 kg/h a 50 kW, fórmulas de reparto y de ciclos) se comprueban en check:sim.
 - **Rendimiento en el navegador**: más física por paso. Presupuesto: ≤ 0,15 ms por paso (prueba 15).
-- **Lecciones**: el ejemplo de planta de `destilacion-a-fondo` cambia de números (9.4); revisar su tabla de fuentes.
+- **Lecciones**: el ejemplo de planta de `destilacion` cambia de números (9.4); revisar su tabla de fuentes.
 - **Partidas v1**: se pierden como partida jugable (no se pueden continuar), aunque cuentan para misiones.
 
 ## 12. Decisiones de Victor (5/12/2026) — mandan sobre lo anterior
@@ -1468,8 +1468,8 @@ no por secciones». Respuestas a las preguntas de ese día:
 ## 14. Aislamiento y secado: filtro-secador FN-210 y centrífuga C-215
 
 Desarrollo de la decisión 13.2 (5/12/2026, motor en `src/sim/reactor/v2/aislamiento.ts`). Todo es ficticio y las cifras
-marcadas «VE» son valores de ejemplo elegidos para que el modelo cuadre con las lecciones `filtros-a-fondo`,
-`secado-a-fondo` y `centrifuga-a-fondo` (nivel 12); no son datos de ningún fabricante ni de ninguna planta. En planta
+marcadas «VE» son valores de ejemplo elegidos para que el modelo cuadre con las lecciones `filtros`,
+`secaderos` y `centrifuga` (nivel 12); no son datos de ningún fabricante ni de ninguna planta. En planta
 manda el SOP vigente.
 
 ### 14.1 Dos caminos de la hoja
@@ -1499,7 +1499,7 @@ XV-210B (relleno de HT-214 desde T-210 con P-210). La entrada de suspensión sig
 **Física (cada segundo, sin que el operador haga nada más que abrir, arrancar y poner consignas).**
 
 - *Gas.* La presión va hacia 1,0 bar g con N₂ (τ 20 s), hacia la atmosférica con el venteo y hacia 30 mbar abs con
-  P-211 (τ 120 s). El N₂ que entra diluye el oxígeno en la proporción de presiones (como `inertizacion-a-fondo`): dos
+  P-211 (τ 120 s). El N₂ que entra diluye el oxígeno en la proporción de presiones (como `carga-e-inertizacion`): dos
   ciclos de 1000 a 190 mbar abs dejan el O₂ por debajo del 1 %. Cada bajada de 200 mbar y subida a 950 mbar abs
   queda en `registros.ciclosFN`.
 - *Torta.* El cristal es la torta; el líquido se reparte entre el retenido en los poros (`fn.retenido`, hasta 0,40 kg
@@ -1508,7 +1508,7 @@ XV-210B (relleno de HT-214 desde T-210 con P-210). La entrada de suspensión sig
   columna de líquido; solo con XV-210S abierta. Con unos 2400 L y 1 bar g tarda unos 50 min, más despacio a medida que
   crece la torta. Termina cuando el líquido llega a la torta (LI-210F ≤ 10 L).
 - *Lavado por desplazamiento.* Cada kg de lavado que atraviesa la torta empuja 0,9 kg de aguas madres retenidas (VE);
-  con la torta agrietada solo 0,3 (`filtros-a-fondo`: el lavado se va por las grietas). La torta se agrieta si el gas
+  con la torta agrietada solo 0,3 (`filtros`: el lavado se va por las grietas). La torta se agrieta si el gas
   la atraviesa descubierta más de 2 min antes de terminar los dos lavados (VE).
 - *Soplado.* Con la torta descubierta y N₂ empujando, el retenido baja hacia 0,12 kg/kg con una constante de 900 s a
   1 bar (VE): tras 30 min la torta queda con un 12–14 % de LOD.
@@ -1516,7 +1516,7 @@ XV-210B (relleno de HT-214 desde T-210 con P-210). La entrada de suspensión sig
   girando (VE). A vacío el tolueno hierve a unos 20 °C (Antoine, el mismo `tEbullicion` del reactor). Por debajo de la
   humedad crítica (0,20 kg/kg, VE: la torta soplada ya está debajo) la evaporación es la fracción
   f = (X − Xeq)/(Xc − Xeq) de la máxima y el producto se calienta hacia Tj − f·(Tj − Tb): el periodo decreciente de
-  `secado-a-fondo`. Lo evaporado va a D-210 por E-210; sin vacío, a 50 °C el tolueno no hierve y la torta no seca. Si
+  `secaderos`. Lo evaporado va a D-210 por E-210; sin vacío, a 50 °C el tolueno no hierve y la torta no seca. Si
   se agita la torta aún pastosa (LOD > 15 %, VE) se forman bolas y el periodo decreciente va al 60 % (VE).
 - *LOD.* Pérdida por secado en base húmeda de la torta: volátiles retenidos / (cristal + retenido). El operador solo la
   conoce por la muestra (resultado a los 20 min, VE); las tendencias guardan la del modelo (`Hist.lodfn`).
@@ -1540,7 +1540,7 @@ Báscula WI-210E bajo XV-210D, que se verifica con una pesa patrón de 20 kg ant
 50 kg netos (WAH-210E avisa a 50 kg; no cierra nada) o big-bag. Al cerrar cada envase queda su etiqueta con el peso que
 marca la báscula y el peso real (`envasado.cerrados`). Muestra para Calidad del primer bidón (`muestrasSecado`,
 `que: "qc"`). Nota de exactitud: la LOD no distingue disolventes; para un disolvente de clase 2 de ICH Q3C como el
-tolueno, en planta el disolvente residual se mide por cromatografía de gases (`secado-a-fondo`). El simulador solo
+tolueno, en planta el disolvente residual se mide por cromatografía de gases (`secaderos`). El simulador solo
 modela la LOD.
 
 ### 14.5 Enclavamientos, permisivos y alarmas

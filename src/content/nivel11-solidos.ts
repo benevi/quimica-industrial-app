@@ -1,16 +1,35 @@
 import type { Lesson } from "./types";
 
-export const solidosAFondo: Lesson = {
-  slug: "solidos-a-fondo",
+export const solidosYBalances: Lesson = {
+  slug: "solidos-y-balances",
   level: 11,
-  order: 10,
-  title: "Manejo de sólidos a fondo: pesar, cargar, trasvasar y contener polvos",
-  titleEn: "Solids handling in depth: weighing, charging, transferring and containing powders",
-  minutes: 40,
-  summary:
-    "Por qué un polvo es más difícil de mover que un líquido; densidad aparente y cuentas de volumen; sacos, bidones y big bags de tipo A, B, C y D; la pesada según ICH Q7; las formas de cargar un reactor, de la más abierta a la más cerrada; polvo sobre disolvente inflamable, explosiones de polvo, contención, contaminación cruzada y balance de materia.",
+  order: 7,
+  title: "Manejo de sólidos y balance de materia",
+  titleEn: "Solids handling and mass balance",
+  minutes: 45,
+  summary: "Por qué un polvo es más difícil de mover que un líquido; densidad aparente y cuentas de volumen; sacos, bidones y big bags de tipo A, B, C y D; la pesada según ICH Q7; las formas de cargar un reactor, de la más abierta a la más cerrada; polvo sobre disolvente inflamable, explosiones de polvo, contención, contaminación cruzada y balance de materia.",
   body: `
-En la lección «Manejo de sólidos y balance de materia» viste en una página cómo se mueven los sólidos. Aquí vas a entender por qué dan tanta guerra, cómo se hacen las cuentas y qué te toca vigilar. Los límites de exposición y las zonas con riesgo de explosión tienen sus lecciones «a fondo» en el nivel 15: aquí solo se usa lo necesario.
+### Formas de manipular sólidos
+- **Sacos y bidones** (*bags, drums*): carga manual por la boca de hombre (*manway*) o una estación de vaciado de sacos.
+- **Big bags / FIBC** (*Flexible Intermediate Bulk Container*): sacos grandes (500–1500 kg) con estación de descarga.
+- **Contenedores IBC** (*Intermediate Bulk Container*, contenedor intermedio para graneles) de acero o **contenedores con válvula de cierre** (*split butterfly valve*): carga **contenida**, sin exponer al operador.
+- **Transporte neumático o por vacío** (*pneumatic / vacuum conveying*): el polvo viaja por una tubería arrastrado por gas.
+- **Tornillos sinfín** (*screw feeders*) y carga por **gravedad**.
+
+### Riesgos
+- **Electricidad estática**: el polvo cargando en un reactor con disolvente puede dar una chispa e incendiar los vapores. Por eso se **inertiza** antes y se usan sacos y equipos **antiestáticos** con puesta a tierra.
+- **Exposición** a polvo activo: contención, extracción localizada y equipos de protección individual (EPI).
+- **Ergonomía**: sacos de 25 kg, posturas. Ayudas mecánicas.
+
+### Balance de energía
+Igual que con la materia: el calor que entra (camisa, reacción) = el que sale (camisa, condensador) + el que se acumula (sube la temperatura). Es la base del diseño seguro de las reacciones exotérmicas.
+
+### Conciliación (*reconciliation*)
+Las buenas prácticas de fabricación (GMP, *Good Manufacturing Practice*) piden **conciliar** materiales: comprobar que lo usado + lo devuelto + lo desechado = lo recibido para el lote. Se aplica sobre todo a etiquetas y material de acondicionamiento, y también a materias primas.
+
+---
+
+**A fondo.** Arriba viste en una página cómo se mueven los sólidos. Aquí vas a entender por qué dan tanta guerra, cómo se hacen las cuentas y qué te toca vigilar. Los límites de exposición y las zonas con riesgo de explosión tienen sus lecciones en el nivel 15: aquí solo se usa lo necesario.
 
 ### Por qué un sólido es más difícil que un líquido
 Abres una válvula y el agua sale sola. La harina no: se pega al paquete, cae a golpes y levanta una nube. Un polvo es un montón de granos con aire entre ellos, y cada grano roza con sus vecinos. De ahí salen cinco problemas:
@@ -136,7 +155,7 @@ Hacen falta varias cosas a la vez. Según la guía del INSST y la NTP 29:
 Por eso **limpiar es una medida de seguridad.** Cualquier depósito de polvo que se vea a simple vista debe eliminarse. Y sin levantarlo: barrer y soplar son malas prácticas que crean la nube. Se aspira y se limpia en húmedo.
 
 ### Contención y exposición
-Un líquido en una tubería no lo respiras; un polvo fino flota y va al aire que rodea tu cara. Por eso la NTP 1105 del INSST centra sus medidas en el polvo: confinar las operaciones que lo generan o poner **extracción localizada** (*local exhaust ventilation*) en el foco, y, para los productos más potentes, transferir sólidos solo con sistemas de contención (caja de guantes, cabina de pesada, aisladores flexibles, transporte neumático cerrado, válvula de mariposa partida). En las áreas donde se manipula principio activo en polvo pide un mínimo de 7 a 12 renovaciones de aire por hora, según la categoría. La guía de atmósferas explosivas pide situar la aspiración lo más cerca posible del foco. Las categorías y los límites están en «Exposición a productos químicos a fondo».
+Un líquido en una tubería no lo respiras; un polvo fino flota y va al aire que rodea tu cara. Por eso la NTP 1105 del INSST centra sus medidas en el polvo: confinar las operaciones que lo generan o poner **extracción localizada** (*local exhaust ventilation*) en el foco, y, para los productos más potentes, transferir sólidos solo con sistemas de contención (caja de guantes, cabina de pesada, aisladores flexibles, transporte neumático cerrado, válvula de mariposa partida). En las áreas donde se manipula principio activo en polvo pide un mínimo de 7 a 12 renovaciones de aire por hora, según la categoría. La guía de atmósferas explosivas pide situar la aspiración lo más cerca posible del foco. Las categorías y los límites están en «Exposición a productos y contención».
 
 ### Contaminación cruzada
 El polvo que se escapa se posa en otro equipo o viaja en tu ropa. Si llega a otro producto, un paciente tomará algo que no debía. ICH Q7 pide:
@@ -179,6 +198,12 @@ La NTP 1105 pide hacerlas con mecanismos que reduzcan las emisiones. Equipos, ma
 Los números de esta lección sirven para entender. En planta manda siempre el procedimiento vigente (SOP): envases, tipo de saca, forma de carga, velocidad y límites son los de tu planta.
 `,
   plant: `
+Se cargan 120 kg de materia prima, 400 kg de disolvente y 30 kg de reactivo (550 kg). Al final se miden 410 kg de filtrado y 125 kg de torta húmeda. Faltan 15 kg, coherentes con el disolvente evaporado al venteo durante la reacción. Si faltaran 100 kg, habría que investigar.
+
+---
+
+**A fondo.**
+
 Turno de mañana. Hay que cargar 120 kg del intermedio ficticio KV-31 al reactor R-205, que ya tiene 600 L de tolueno y está inertizado.
 
 En la sala de pesadas SP-02, Itziar ya dejó ayer los seis bidones con bolsa interior, pesados en la báscula BS-14. Compruebas con ella cada etiqueta contra la hoja: nombre, código, lote y peso neto. La suma da 120,0 kg.
@@ -194,6 +219,14 @@ Al terminar cuentas los seis bidones vacíos. Aspiras el polvo de la tolva y del
 Anotas pesos, horas, la lectura de oxígeno y el puente, y avisas a Unai, el jefe de turno.
 `,
   batchRecord: `
+- Pesos de cada carga con la identificación de la báscula y el lote del material.
+- Pesos o volúmenes de salidas: producto, aguas madres, residuos.
+- Rendimiento y, si aplica, conciliación con sus límites.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) verás dos bloques.
 
 **Pesada o dispensación**
@@ -214,7 +247,15 @@ En la hoja de producción (*batch record*) verás dos bloques.
 
 Al final de la etapa, el **rendimiento**: peso obtenido, rendimiento calculado y rango esperado. Se anota lo que marca la báscula, nunca el valor que «debería» salir.
 `,
+  esencial: { minutes: 15, quiz: 2, summary: "Cómo se cargan y se mueven los sólidos, y cómo se comprueba que no se 'pierde' material." },
   terms: [
+    { es: "Big bag", en: "Flexible Intermediate Bulk Container (FIBC)", def: "Saco grande de 500–1500 kg para sólidos." },
+    { es: "Boca de hombre", en: "Manway", def: "Abertura grande en la parte superior del reactor." },
+    { es: "Transporte neumático", en: "Pneumatic conveying", def: "Transporte de polvo por tubería con aire o nitrógeno." },
+    { es: "Electricidad estática", en: "Static electricity", def: "Carga eléctrica acumulada que puede producir chispas." },
+    { es: "Balance de materia", en: "Mass balance", def: "Comparación entre lo que entra y lo que sale de un proceso." },
+    { es: "Conciliación", en: "Reconciliation", def: "Comprobación de que cuadran las cantidades recibidas, usadas y desechadas." },
+    { es: "Rendimiento", en: "Yield", def: "Cantidad de producto obtenida respecto a la esperada." },
     { es: "Densidad aparente", en: "Bulk density", def: "Masa de un polvo dividida entre el volumen que ocupa tal como cae, contando el aire entre granos." },
     { es: "Densidad compactada", en: "Tapped density", def: "Densidad del polvo después de asentarlo a golpes. Siempre es mayor que la aparente." },
     { es: "Fluidez", en: "Flowability", def: "Facilidad con la que un polvo cae y se mueve. De flujo libre si cae solo; cohesivo si se pega." },
@@ -225,12 +266,24 @@ Al final de la etapa, el **rendimiento**: peso obtenido, rendimiento calculado y
     { es: "Tara", en: "Tare", def: "Peso del envase vacío, que se descuenta del peso bruto para obtener el neto." },
     { es: "Sala de pesadas", en: "Dispensing room / weighing room", def: "Sala donde se pesan y fraccionan los materiales de un lote, con control del polvo." },
     { es: "Válvula de doble mariposa", en: "Split butterfly valve (SBV)", def: "Válvula en dos mitades, una en el contenedor y otra en el equipo, que solo abre cuando están unidas." },
-    { es: "Transporte neumático", en: "Pneumatic conveying", def: "Mover polvo por una tubería arrastrado por gas: en fase diluida (mucho gas, rápido) o en fase densa (poco gas, lento)." },
     { es: "Explosión secundaria", en: "Secondary dust explosion", def: "Explosión del polvo depositado que una primera explosión ha levantado y puesto en nube." },
     { es: "Contaminación cruzada", en: "Cross-contamination", def: "Llegada de un material o producto a otro distinto, por el aire, los equipos, la ropa o las personas." },
-    { es: "Rendimiento", en: "Yield", def: "Cantidad de producto obtenida, comparada con la teórica o con la esperada." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "¿Por qué se inertiza el reactor antes de cargar polvo sobre un disolvente?",
+      options: ["Para que pese menos","Porque la electricidad estática del polvo puede encender los vapores","Para enfriar","No hace falta"],
+      answer: 1,
+      explain: "Sin oxígeno no hay incendio aunque salte una chispa.",
+    },
+    {
+      kind: "choice",
+      q: "En el balance de un lote faltan muchos kilos sin explicación. ¿Qué indica?",
+      options: ["Nada","Un posible error de carga, fuga o transferencia equivocada que hay que investigar","Que el lote es mejor","Que la báscula está bien"],
+      answer: 1,
+      explain: "El balance de materia sirve justamente para detectar estas anomalías.",
+    },
     {
       kind: "number",
       q: "Vas a cargar 90 kg de un polvo cuya densidad aparente es 0,45 kg/L. ¿Qué volumen ocupa?",
@@ -242,12 +295,7 @@ Al final de la etapa, el **rendimiento**: peso obtenido, rendimiento calculado y
     {
       kind: "choice",
       q: "Vas a vaciar una saca (big bag) de polvo sobre un reactor con tolueno, en zona con vapores inflamables. Según el documento del INSST, ¿cuál sirve?",
-      options: [
-        "Una de tipo A, porque el reactor ya está puesto a tierra",
-        "Una de tipo B, porque es antiestática y no pide tierra",
-        "Una de tipo C, pero sin la pinza, para ir más deprisa",
-        "Una de tipo C, con su toma de tierra bien conectada",
-      ],
+      options: ["Una de tipo A, porque el reactor ya está puesto a tierra","Una de tipo B, porque es antiestática y no pide tierra","Una de tipo C, pero sin la pinza, para ir más deprisa","Una de tipo C, con su toma de tierra bien conectada"],
       answer: 3,
       explain: "Los tipos A y B no son aptos con sustancias inflamables en el ambiente. El tipo C sí, pero tiene que estar puesto a tierra al llenar y al vaciar; sin conectar es un conductor aislado.",
     },
@@ -262,12 +310,7 @@ Al final de la etapa, el **rendimiento**: peso obtenido, rendimiento calculado y
     {
       kind: "choice",
       q: "Acabas de vaciar un bidón con bolsa de plástico en la boca de un reactor con disolvente. En la bolsa quedan restos pegados. ¿Qué haces?",
-      options: [
-        "Dejo la bolsa dentro del bidón y sigo el procedimiento",
-        "Saco la bolsa y la sacudo bien sobre la boca del reactor",
-        "Soplo la bolsa con aire comprimido para aprovecharlo",
-        "Golpeo la bolsa contra el borde metálico de la boca",
-      ],
+      options: ["Dejo la bolsa dentro del bidón y sigo el procedimiento","Saco la bolsa y la sacudo bien sobre la boca del reactor","Soplo la bolsa con aire comprimido para aprovecharlo","Golpeo la bolsa contra el borde metálico de la boca"],
       answer: 0,
       explain: "Sacudir una bolsa de plástico recién vaciada en la boca de un reactor es uno de los ejemplos de descarga electrostática de la NTP 827. La NTP 828 pide no sacar el recubrimiento del recipiente para sacudirlo.",
     },
@@ -282,12 +325,7 @@ Al final de la etapa, el **rendimiento**: peso obtenido, rendimiento calculado y
     {
       kind: "choice",
       q: "Estás descargando una tolva y deja de salir producto, aunque sabes que queda dentro. ¿Qué haces?",
-      options: [
-        "Meto el brazo por la boca de salida para deshacer el tapón",
-        "Golpeo la pared de la tolva con una llave de acero grande",
-        "Uso el vibrador o el medio previsto y, si no basta, aviso",
-        "Me asomo por arriba para ver dónde se ha quedado el polvo",
-      ],
+      options: ["Meto el brazo por la boca de salida para deshacer el tapón","Golpeo la pared de la tolva con una llave de acero grande","Uso el vibrador o el medio previsto y, si no basta, aviso","Me asomo por arriba para ver dónde se ha quedado el polvo"],
       answer: 2,
       explain: "Es un puente. Se rompe con los medios previstos en el equipo y en el procedimiento. Ni manos dentro, ni golpes de acero (fuente de chispas), ni asomarse a un equipo que puede tener nitrógeno.",
     },
@@ -302,12 +340,7 @@ Al final de la etapa, el **rendimiento**: peso obtenido, rendimiento calculado y
     {
       kind: "choice",
       q: "Tras descargar el secadero queda una capa de polvo combustible bien visible sobre el equipo y el suelo. ¿Qué haces?",
-      options: [
-        "La dejo para el final de la campaña, que es poca cosa",
-        "La aspiro y paso un paño húmedo, sin levantar nube",
-        "La barro con un cepillo seco hacia el desagüe de la sala",
-        "La soplo con aire comprimido para que no se vea nada",
-      ],
+      options: ["La dejo para el final de la campaña, que es poca cosa","La aspiro y paso un paño húmedo, sin levantar nube","La barro con un cepillo seco hacia el desagüe de la sala","La soplo con aire comprimido para que no se vea nada"],
       answer: 1,
       explain: "La guía del INSST pide eliminar cualquier depósito de polvo apreciable a simple vista y señala el barrido y el soplado como malas prácticas: levantan la nube. El polvo depositado es el combustible de una explosión secundaria.",
     },
@@ -322,12 +355,7 @@ Al final de la etapa, el **rendimiento**: peso obtenido, rendimiento calculado y
     {
       kind: "choice",
       q: "Tienes que pesar una materia prima en una pesada marcada como crítica. Según ICH Q7 (apartado 8.12), ¿qué hace falta?",
-      options: [
-        "Que la pese yo solo dos veces y anote la media de ambas",
-        "Que el almacén la mande ya pesada y yo copie su etiqueta",
-        "Que haya un testigo o un control equivalente de la pesada",
-        "Que anote el peso al acabar el turno, con todo ya cargado",
-      ],
+      options: ["Que la pese yo solo dos veces y anote la media de ambas","Que el almacén la mande ya pesada y yo copie su etiqueta","Que haya un testigo o un control equivalente de la pesada","Que anote el peso al acabar el turno, con todo ya cargado"],
       answer: 2,
       explain: "ICH Q7 8.12: las operaciones críticas de pesada, medida o fraccionamiento deben hacerse ante un testigo o someterse a un control equivalente, y antes de usar un material se verifica que es el que especifica la hoja.",
     },

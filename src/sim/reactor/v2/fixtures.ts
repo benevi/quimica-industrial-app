@@ -285,7 +285,7 @@ function destilacion(): State {
   motor(s, "P-206");
   valvula(s, "XV-204D");
   // Caudales
-  s.caudales["R204-E204"] = 500; // kg/h a unos 50 kW (`destilacion-a-fondo`)
+  s.caudales["R204-E204"] = 500; // kg/h a unos 50 kW (`destilacion`)
   s.caudales["E204-D204"] = 500;
   s.caudales["CW-E204"] = 20;
   s.caudales["E204-E204V"] = 0.01;

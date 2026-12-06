@@ -1,16 +1,48 @@
 import type { Lesson } from "./types";
 
-export const calorYFrioAFondo: Lesson = {
-  slug: "calor-y-frio-a-fondo",
+export const frioYRefrigeracion: Lesson = {
+  slug: "frio-y-refrigeracion",
   level: 11,
-  order: 8,
-  title: "Intercambio de calor y frío a fondo: cómo se calienta y se enfría un proceso",
-  titleEn: "Heat transfer and cooling in depth: how a process is heated and cooled",
-  minutes: 40,
-  summary:
-    "Qué es el calor y cómo se cuenta, el balance entre dos corrientes, los intercambiadores y su diferencia de temperatura media logarítmica, el ensuciamiento, los condensadores, de dónde sale el frío de la planta y qué hacer cuando falla.",
+  order: 6,
+  title: "Intercambio de calor y frío",
+  titleEn: "Heat exchange and cooling",
+  minutes: 44,
+  summary: "Qué es el calor y cómo se cuenta, el balance entre dos corrientes, los intercambiadores y su diferencia de temperatura media logarítmica, el ensuciamiento, los condensadores, de dónde sale el frío de la planta y qué hacer cuando falla.",
   body: `
-En las dos lecciones anteriores viste los servicios de calor y de frío por encima. Aquí aprendes a hacer las cuentas y a entender qué pasa dentro de un intercambiador y de una máquina de frío. La idea central: **el calor no se crea ni desaparece, solo cambia de sitio**. Enfriar algo es llevarse su calor a otra parte.
+### Para qué hace falta frío
+- Quitar el calor de reacciones **exotérmicas** (*exothermic*).
+- **Cristalizar** a baja temperatura.
+- **Condensar** vapores en destilaciones y en los venteos.
+- Conservar materiales sensibles.
+
+### Servicios de frío (de menos a más frío)
+| Servicio | En inglés | Temperatura típica |
+|---|---|---|
+| Agua de torre | *Cooling tower water* | Depende del tiempo: algo por encima del bulbo húmedo del aire, más caliente en verano |
+| Agua fría | *Chilled water* | 5–10 °C |
+| Agua glicolada / salmuera | *Glycol / brine* | por debajo de 0 °C (−10 a −20 °C) |
+| Fluido térmico con unidad de frío | *Thermal fluid* | hasta −30 °C o menos |
+| Nitrógeno líquido | *Liquid nitrogen* | −196 °C (se usa en intercambiadores especiales) |
+
+Las temperaturas exactas dependen de la planta.
+
+### Reacciones exotérmicas y fuga térmica
+Si una reacción desprende calor más rápido de lo que la camisa puede quitar, la temperatura sube, la reacción se acelera y desprende aún más calor. Es la **reacción descontrolada** o **fuga térmica** (*thermal runaway*): puede acabar en sobrepresión, rotura del reactor o incendio.
+
+Medidas de control:
+- **Adición dosificada** (*semi-batch*): el reactivo se añade poco a poco. Si falla el frío, **se para la adición**: la reacción deja de recibir reactivo nuevo.
+- **Sin acumulación** (*accumulation*): parar la adición solo frena la reacción si el reactivo se ha ido gastando según entraba. Si se ha añadido reactivo que **no ha reaccionado todavía** (porque la masa estaba demasiado fría, el agitador parado o la reacción no había arrancado), ese reactivo sigue ahí y puede reaccionar de golpe aunque la adición esté parada. Por eso no se dosifica con la temperatura por debajo de la que marca la hoja ni sin agitación.
+- Límites de temperatura con **alarmas** y **enclavamientos** que cortan la adición.
+- Estudios de seguridad (calorimetría diferencial de barrido, DSC, *Differential Scanning Calorimetry*, y calorimetría de reacción) que fijan la temperatura máxima segura.
+
+### Qué hace el operador
+- Comprobar antes de empezar que el servicio de frío está disponible y a la temperatura correcta.
+- Vigilar la temperatura durante adiciones exotérmicas.
+- Si la temperatura sube fuera de control: **parar la adición**, aplicar el máximo frío y avisar, según el procedimiento de emergencia.
+
+---
+
+**A fondo.** En las dos lecciones anteriores viste los servicios de calor y de frío por encima. Aquí aprendes a hacer las cuentas y a entender qué pasa dentro de un intercambiador y de una máquina de frío. La idea central: **el calor no se crea ni desaparece, solo cambia de sitio**. Enfriar algo es llevarse su calor a otra parte.
 
 ### Calor y temperatura no son lo mismo
 La **temperatura** (*temperature*) dice lo caliente que está algo. El **calor** (*heat*) es energía que pasa de un cuerpo caliente a otro más frío. Una chispa de soldadura está a muchísima temperatura, pero lleva tan poco calor que no calienta nada. Una bañera de agua templada está a poca temperatura y guarda muchísimo calor. Piensa en dos depósitos de agua: la temperatura es la altura del nivel y el calor es la cantidad de agua.
@@ -113,7 +145,7 @@ Qué se vigila:
 Si falla el frío del condensador, el disolvente sigue hirviendo pero ya no vuelve como líquido: los vapores salen por el venteo, el reactor pierde disolvente, puede subir la presión y hay vapores inflamables donde no deben estar. Se corta la calefacción y se avisa.
 
 ### Los servicios de frío y hasta dónde llega cada uno
-Las temperaturas típicas las tienes en la lección anterior. Lo que limita a cada uno es esto:
+Las temperaturas típicas las tienes al principio de la lección. Lo que limita a cada uno es esto:
 
 | Servicio | Qué lo limita |
 |---|---|
@@ -183,6 +215,12 @@ La NTP 528 recuerda lo contrario: un refrigerante demasiado frío durante la adi
 En planta manda siempre el procedimiento vigente (SOP) y la hoja de producción de cada lote.
 `,
   plant: `
+Adición de un reactivo exotérmico: "Adicionar en ≥ 2 h manteniendo T ≤ 15 °C. Si T > 15 °C, detener la adición hasta T ≤ 10 °C". A mitad de adición se para el compresor de glicol y la temperatura sube a 16 °C. El enclavamiento cierra la válvula de adición, el operador avisa al jefe de turno y lo registra como incidencia.
+
+---
+
+**A fondo.**
+
 Turno de tarde, en pleno julio. Estás destilando disolvente en el reactor R-310 para concentrar el intermedio ficticio BN-40. Los vapores suben al condensador de carcasa y tubos E-311, que trabaja con agua de torre, y el destilado cae al depósito D-312.
 
 La hoja dice: *«Destilar a presión atmosférica hasta recoger 900 L. Agua del condensador: salida no superior a 38 °C. Si se supera, reducir la calefacción.»*
@@ -194,6 +232,14 @@ No esperas. Bajas la consigna de la camisa para que hierva menos disolvente, com
 Subes otra vez la calefacción poco a poco y terminas la destilación. Anotas las temperaturas de entrada y de salida con su hora, el tiempo con la calefacción reducida y la incidencia. La jefa de turno abre una desviación para valorar si se perdió disolvente por el venteo.
 `,
   batchRecord: `
+- Temperaturas durante la adición y velocidad de adición.
+- Paradas de adición con hora y motivo.
+- Disponibilidad de servicios comprobada antes de empezar.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) las instrucciones de calor y frío traen siempre un servicio, un objetivo y un límite. Verás y anotarás:
 
 - **Servicios comprobados antes de empezar**: agua de torre, agua fría o glicol disponibles, con la temperatura de suministro leída y la hora.
@@ -207,7 +253,14 @@ En la hoja de producción (*batch record*) las instrucciones de calor y frío tr
 
 Nunca se anota la temperatura que «debería» haber: se anota la que marca el instrumento, con su unidad.
 `,
+  esencial: { minutes: 12, quiz: 3, summary: "Los servicios de frío de la planta y por qué un fallo de refrigeración es una emergencia." },
   terms: [
+    { es: "Exotérmica", en: "Exothermic", def: "Reacción que desprende calor." },
+    { es: "Fuga térmica / reacción descontrolada", en: "Thermal runaway", def: "Aumento de temperatura que se autoacelera y deja de controlarse." },
+    { es: "Agua glicolada", en: "Glycol water", def: "Mezcla de agua y glicol que no se congela por debajo de 0 °C." },
+    { es: "Agua de torre", en: "Cooling tower water", def: "Agua enfriada por evaporación en una torre." },
+    { es: "Adición dosificada", en: "Semi-batch / dosing-controlled addition", def: "Añadir un reactivo poco a poco para controlar el calor." },
+    { es: "Calorimetría de reacción", en: "Reaction calorimetry", def: "Medida del calor que desprende una reacción para diseñarla con seguridad." },
     { es: "Calor", en: "Heat", def: "Energía que pasa de un cuerpo caliente a otro más frío. Se mide en julios (J) o kilojulios (kJ)." },
     { es: "Potencia térmica", en: "Heat duty / thermal power", def: "Calor que pasa por segundo. Se mide en kilovatios: 1 kW es 1 kJ cada segundo." },
     { es: "Conducción", en: "Conduction", def: "Paso del calor a través de un material sin que este se mueva, como en la pared de un tubo." },
@@ -225,6 +278,27 @@ Nunca se anota la temperatura que «debería» haber: se anota la que marca el i
   ],
   quiz: [
     {
+      kind: "choice",
+      q: "Durante una adición exotérmica falla la refrigeración. ¿Qué es lo primero?",
+      options: ["Añadir más rápido para terminar antes","Parar la adición y avisar según el procedimiento","Abrir el reactor","Seguir igual"],
+      answer: 1,
+      explain: "Al parar la adición la reacción deja de recibir reactivo nuevo: es lo primero y lo más rápido. Ojo: el reactivo que ya esté dentro sin reaccionar (acumulado) sigue desprendiendo calor, así que hay que seguir vigilando la temperatura y avisar.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué servicio consigue temperaturas por debajo de 0 °C?",
+      options: ["Agua de torre","Agua glicolada o salmuera","Vapor","Aire comprimido"],
+      answer: 1,
+      explain: "El glicol o la salmuera no se congelan a 0 °C y permiten enfriar por debajo.",
+    },
+    {
+      kind: "choice",
+      q: "¿Por qué una adición dosificada (semi-batch) es más segura que cargar todo el reactivo de golpe?",
+      options: ["Porque es más rápida","Porque si falla el frío se para la adición y la reacción deja de recibir reactivo; con todo cargado no se puede frenar","Porque usa menos reactivo","Porque no necesita agitación"],
+      answer: 1,
+      explain: "Con la adición controlada, el calor generado depende de lo que se añade: al parar la bomba solo puede reaccionar lo que ya está dentro. Funciona si el reactivo se va gastando según entra; si se ha acumulado sin reaccionar, esa ventaja se pierde.",
+    },
+    {
       kind: "number",
       q: "¿Cuánto calor hace falta para calentar 800 kg de un disolvente con cp = 2,0 kJ/(kg·K) de 25 a 65 °C?",
       answer: 64000,
@@ -235,12 +309,7 @@ Nunca se anota la temperatura que «debería» haber: se anota la que marca el i
     {
       kind: "choice",
       q: "Una chispa de soldadura está mucho más caliente que el agua de una bañera, pero no calienta la sala. ¿Por qué?",
-      options: [
-        "Porque la chispa solo da calor por conducción directa",
-        "Porque el agua tiene siempre más temperatura que el metal",
-        "Porque tiene mucha temperatura pero muy poco calor",
-        "Porque la temperatura y el calor se miden en kilovatios",
-      ],
+      options: ["Porque la chispa solo da calor por conducción directa","Porque el agua tiene siempre más temperatura que el metal","Porque tiene mucha temperatura pero muy poco calor","Porque la temperatura y el calor se miden en kilovatios"],
       answer: 2,
       explain: "La temperatura dice lo caliente que está algo; el calor es la cantidad de energía. La chispa es diminuta: tiene mucha temperatura y casi nada de energía que ceder.",
     },
@@ -271,12 +340,7 @@ Nunca se anota la temperatura que «debería» haber: se anota la que marca el i
     {
       kind: "choice",
       q: "Un enfriador debe bajar un disolvente de 80 a 50 °C con agua que entra a 20 °C. ¿Qué gana conectándolo en contracorriente?",
-      options: [
-        "Reparte mejor la diferencia de temperatura y pide menos superficie",
-        "Hace que el agua de servicio no se caliente al pasar por el equipo",
-        "Evita que la pared se ensucie y que suba la caída de presión",
-        "Permite retirar más calor del que cede el disolvente caliente",
-      ],
+      options: ["Reparte mejor la diferencia de temperatura y pide menos superficie","Hace que el agua de servicio no se caliente al pasar por el equipo","Evita que la pared se ensucie y que suba la caída de presión","Permite retirar más calor del que cede el disolvente caliente"],
       answer: 0,
       explain: "En contracorriente la diferencia de temperatura se reparte por todo el equipo y la media logarítmica es mayor, así que la misma superficie pasa más calor. El balance no cambia: el agua gana justo lo que pierde el disolvente.",
     },
@@ -299,24 +363,14 @@ Nunca se anota la temperatura que «debería» haber: se anota la que marca el i
     {
       kind: "choice",
       q: "Durante una adición exotérmica se para la bomba de glicol y la temperatura de la masa empieza a subir. ¿Qué haces?",
-      options: [
-        "Paro el agitador para que la masa genere menos calor",
-        "Acelero la adición para terminar antes de que suba más",
-        "Abro la boca de hombre para que la masa se enfríe sola",
-        "Paro la adición, mantengo la agitación y doy el aviso",
-      ],
+      options: ["Paro el agitador para que la masa genere menos calor","Acelero la adición para terminar antes de que suba más","Abro la boca de hombre para que la masa se enfríe sola","Paro la adición, mantengo la agitación y doy el aviso"],
       answer: 3,
       explain: "Parar la adición corta la entrada de reactivo, que es lo que alimenta el calor. La agitación se mantiene porque sin ella el frío que quede no llega a la masa. Después se avisa y se sigue el procedimiento de emergencia.",
     },
     {
       kind: "choice",
       q: "Lote tras lote, el mismo enfriamiento tarda más y la válvula de agua trabaja cada vez más abierta. ¿Qué es lo más probable?",
-      options: [
-        "Que el calor específico del producto haya ido subiendo",
-        "Que el intercambiador se esté ensuciando y pase peor el calor",
-        "Que el agua de torre esté llegando cada vez más fría",
-        "Que el equipo se haya conectado en contracorriente",
-      ],
+      options: ["Que el calor específico del producto haya ido subiendo","Que el intercambiador se esté ensuciando y pase peor el calor","Que el agua de torre esté llegando cada vez más fría","Que el equipo se haya conectado en contracorriente"],
       answer: 1,
       explain: "La capa de suciedad frena el paso del calor (baja U): para el mismo trabajo hace falta más caudal o agua más fría, y los tiempos se alargan. Se avisa para que se revise y se limpie.",
     },

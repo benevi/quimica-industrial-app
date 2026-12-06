@@ -1,16 +1,38 @@
 import type { Lesson } from "./types";
 
-export const karlFischerAFondo: Lesson = {
-  slug: "karl-fischer-a-fondo",
+export const karlFischer: Lesson = {
+  slug: "karl-fischer",
   level: 6,
-  order: 8,
-  title: "El agua en la muestra a fondo: Karl Fischer y pérdida por secado",
-  titleEn: "Water in the sample in depth: Karl Fischer and loss on drying",
-  minutes: 38,
-  summary:
-    "Por qué importa el agua en un principio activo y en un disolvente, qué mide la pérdida por secado y qué mide el Karl Fischer, la reacción del yodo con el agua, el título del reactivo, la cuenta del culombimétrico con la constante de Faraday, la deriva, el manejo de la muestra y qué hace el operador cuando el resultado sale alto.",
+  order: 4,
+  title: "Valoración Karl Fischer: medir el agua",
+  titleEn: "Karl Fischer titration",
+  minutes: 41,
+  summary: "Por qué importa el agua en un principio activo y en un disolvente, qué mide la pérdida por secado y qué mide el Karl Fischer, la reacción del yodo con el agua, el título del reactivo, la cuenta del culombimétrico con la constante de Faraday, la deriva, el manejo de la muestra y qué hace el operador cuando el resultado sale alto.",
   body: `
-En la lección anterior viste qué es el Karl Fischer y sus dos versiones. Aquí vas a entender por qué el laboratorio se preocupa tanto por el agua, qué diferencia hay entre los dos análisis que la miden, de dónde salen las cuentas y por qué tu forma de tomar la muestra puede estropear el resultado.
+El **Karl Fischer** (KF) mide **solo el agua** de una muestra. Se basa en una reacción en la que el **yodo** reacciona con el agua. Cuando ya no queda agua, aparece yodo libre y un electrodo lo detecta: es el punto final.
+
+### Dos tipos
+| | Volumétrico | Culombimétrico |
+|---|---|---|
+| Cómo se añade el yodo | Con una bureta, desde un reactivo valorado | Se genera eléctricamente dentro de la celda |
+| Para qué contenidos | Medios y altos (de ~0,1 % hacia arriba) | Trazas (ppm hasta ~1 %) |
+| Calibración | Se determina el **título** del reactivo (mg de agua por mL) | No necesita título (es un método absoluto) |
+
+### Título del reactivo (volumétrico)
+Se valora una cantidad conocida de agua (o un patrón como el **tartrato sódico dihidratado**, que contiene un 15,66 % de agua):
+
+> título (mg/mL) = mg de agua del patrón / mL gastados
+
+### Cálculo
+> agua (%) = mL gastados × título (mg/mL) / masa de muestra (mg) × 100
+
+### Cuidados
+- El KF es muy sensible a la **humedad ambiente**: celda cerrada, muestras herméticas, trabajar deprisa.
+- Algunas sustancias interfieren (aldehídos, cetonas, oxidantes): hay reactivos especiales o se usa un **horno** para evaporar el agua de la muestra.
+
+---
+
+**A fondo.** Arriba viste qué es el Karl Fischer y sus dos versiones. Aquí vas a entender por qué el laboratorio se preocupa tanto por el agua, qué diferencia hay entre los dos análisis que la miden, de dónde salen las cuentas y por qué tu forma de tomar la muestra puede estropear el resultado.
 
 ### Por qué importa el agua
 El agua es la sustancia más corriente del mundo y está en todas partes: en el aire, en las manos, en la superficie del vidrio. Por eso casi todo lo que sale de un proceso lleva algo de agua. A veces es un problema, a veces es parte del producto y siempre hay que saber cuánta hay.
@@ -165,12 +187,20 @@ Lo que sale de la celda es un residuo peligroso: disolvente orgánico con yodo, 
 ### Por qué el operador debe saberlo
 - **El secado se libera con un resultado.** La guía ICH Q7 dice que cuando se seca hasta una especificación, el final no lo marca el reloj sino el muestreo y el análisis en proceso. Tu secadero no ha terminado hasta que el LOD o el KF cumplen.
 - **El análisis lleva su tiempo.** El KF da el resultado en minutos una vez la muestra está en el laboratorio; el LOD en estufa puede tardar bastante más, según el método. Súmale el transporte y la cola. Tenlo en cuenta al planificar la descarga.
-- **Si sale alto,** sigue lo que diga la hoja: normalmente, seguir secando con los mismos parámetros y volver a muestrear. Lo explica la lección de secado a fondo. Que un control intermedio diga «todavía húmedo» no es un fallo, es el proceso hablando.
+- **Si sale alto,** sigue lo que diga la hoja: normalmente, seguir secando con los mismos parámetros y volver a muestrear. Lo explica la lección «Secaderos». Que un control intermedio diga «todavía húmedo» no es un fallo, es el proceso hablando.
 - **Lo que no se hace:** repetir el análisis de la misma muestra hasta que salga bien, mezclar con producto más seco o anotar otro valor. La guía de la FDA (agencia de medicamentos de Estados Unidos, *Food and Drug Administration*) sobre resultados fuera de especificación (*out-of-specification*, OOS) llama a eso «analizar hasta cumplir» (*testing into compliance*) y lo considera inaceptable. Un resultado final que no cumple se comunica y se investiga.
 
 Los números de esta lección son para entender. En planta y en el laboratorio manda siempre el procedimiento vigente (SOP): el método, el tipo de recipiente, el límite y lo que se hace con cada resultado son los de tu hoja.
 `,
   plant: `
+IPC (control en proceso, *in-process control*) de agua de un disolvente recuperado antes de reutilizarlo: límite ≤ 0,10 %. Se usa KF culombimétrico. Resultado 0,04 %: cumple.
+
+Otro ejemplo, volumétrico: título 5,02 mg/mL, gasto 1,25 mL, muestra 500,0 mg: 1,25 × 5,02 / 500,0 × 100 = **1,255 %** de agua.
+
+---
+
+**A fondo.**
+
 Turno de tarde. En el secadero de paletas a vacío SV-610 se seca el intermedio ficticio LT-58, lavado al final con un disolvente orgánico. La hoja dice: *«Secar a vacío con camisa a 55 °C. Control en proceso (IPC): LOD ≤ 0,5 % y KF ≤ 0,3 %. La etapa siguiente usa el reactivo RX-9, que se destruye con el agua.»*
 
 A las seis horas tomas la primera muestra: rompes el vacío con nitrógeno, llenas el frasco de vidrio con cierre hermético casi hasta arriba, lo cierras enseguida y lo etiquetas. No lo dejas abierto aunque esté caliente.
@@ -184,6 +214,12 @@ En la etapa siguiente la hoja pide 60,0 kg de LT-58 seco. Con un 0,25 % de agua 
 Al descargar, compruebas que los bidones quedan bien cerrados: el LT-58 es higroscópico y no puede coger humedad del almacén.
 `,
   batchRecord: `
+KF como IPC (agua en disolventes, en el producto antes de una reacción sensible al agua, al final del secado) y en el análisis final del API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*).
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) del secado y de la carga siguiente verás:
 
 - **Instrucción de muestreo**: cuándo se toma la muestra (tiempo o temperatura de producto), cómo (romper el vacío con nitrógeno, punto de muestreo) y en qué recipiente (cierre hermético).
@@ -195,14 +231,18 @@ En la hoja de producción (*batch record*) del secado y de la carga siguiente ve
 
 Nunca se anota «cumple» sin el número, ni un valor distinto del que da el laboratorio.
 `,
+  esencial: { minutes: 15, quiz: 1, summary: "El método de referencia para medir solo el agua, en sus dos versiones: volumétrica y culombimétrica." },
   terms: [
+    { es: "Karl Fischer volumétrico", en: "Volumetric Karl Fischer", def: "KF en el que el reactivo se añade con bureta; para contenidos medios y altos." },
+    { es: "Karl Fischer culombimétrico", en: "Coulometric Karl Fischer", def: "KF en el que el yodo se genera eléctricamente; para trazas de agua." },
+    { es: "Título", en: "Titer", def: "Mg de agua que reaccionan con 1 mL de reactivo KF." },
+    { es: "Horno KF", en: "KF oven", def: "Accesorio que calienta la muestra y lleva el agua evaporada a la celda." },
     { es: "Pérdida por secado", en: "Loss on drying (LOD)", def: "Porcentaje de masa que pierde una muestra al calentarla: agua y disolventes juntos, sin distinguirlos." },
     { es: "Contenido en agua", en: "Water content", def: "Porcentaje de agua de una muestra medido con un método específico para el agua, como el Karl Fischer." },
     { es: "Higroscópico", en: "Hygroscopic", def: "Que absorbe humedad del aire. Una muestra higroscópica cambia su contenido en agua si se deja abierta." },
     { es: "Reactivo valorante", en: "Titrant", def: "Reactivo que la bureta añade a la celda en el Karl Fischer volumétrico; contiene el yodo." },
     { es: "Título o equivalente en agua", en: "Titer / water equivalent", def: "Miligramos de agua que reaccionan con 1 mL de reactivo valorante. Se determina con agua o con un patrón." },
     { es: "Tartrato de sodio dihidratado", en: "Sodium tartrate dihydrate", def: "Patrón sólido con dos moléculas de agua en su cristal; su contenido teórico de agua es del 15,66 %." },
-    { es: "Karl Fischer culombimétrico", en: "Coulometric Karl Fischer", def: "Variante en la que el yodo se genera con corriente eléctrica; el agua se calcula a partir de la carga. Para trazas." },
     { es: "Constante de Faraday", en: "Faraday constant", def: "Carga de un mol de electrones: unos 96485 C/mol. Sale de multiplicar la carga del electrón por la constante de Avogadro." },
     { es: "Culombio", en: "Coulomb (C)", def: "Unidad de carga eléctrica: la que pasa con una corriente de un amperio durante un segundo." },
     { es: "Punto final bipotenciométrico", en: "Bipotentiometric end point", def: "Detección del final con un electrodo doble de platino: el voltaje cae de golpe cuando aparece yodo libre." },
@@ -211,6 +251,13 @@ Nunca se anota «cumple» sin el número, ni un valor distinto del que da el lab
     { es: "Interferencia", en: "Interference", def: "Sustancia de la muestra que reacciona con el reactivo o forma agua y falsea el resultado." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "Para medir 50 ppm de agua en un disolvente, ¿qué KF usarías?",
+      options: ["Volumétrico","Culombimétrico","Cualquiera","Ninguno, se usa LOD (pérdida por secado)"],
+      answer: 1,
+      explain: "El culombimétrico es el adecuado para trazas.",
+    },
     {
       kind: "number",
       q: "Pesafiltro vacío 30,1250 g; con la muestra 32,1250 g; después de secar 32,0890 g. ¿Cuál es la pérdida por secado?",
@@ -270,36 +317,21 @@ Nunca se anota «cumple» sin el número, ni un valor distinto del que da el lab
     {
       kind: "choice",
       q: "Vas a tomar una muestra de producto seco y caliente para el Karl Fischer. ¿Qué haces?",
-      options: [
-        "Lo dejo enfriar en el frasco abierto para no empañar el vidrio",
-        "Lo pongo en una bolsa abierta y la cierro al llegar al laboratorio",
-        "Lleno bien el frasco hermético, lo cierro enseguida y lo etiqueto",
-        "Tomo poca muestra en un frasco grande para que se enfríe antes",
-      ],
+      options: ["Lo dejo enfriar en el frasco abierto para no empañar el vidrio","Lo pongo en una bolsa abierta y la cierro al llegar al laboratorio","Lleno bien el frasco hermético, lo cierro enseguida y lo etiqueto","Tomo poca muestra en un frasco grande para que se enfríe antes"],
       answer: 2,
       explain: "El producto seco puede coger humedad del aire enseguida. Frasco hermético, bien lleno para que quede poco aire y cerrado enseguida, según el procedimiento.",
     },
     {
       kind: "choice",
       q: "El control en proceso del secado da KF 0,8 % con un límite de 0,3 %. ¿Qué haces?",
-      options: [
-        "Sigo la hoja: seguir secando, nueva muestra y anoto ambos resultados",
-        "Pido que repitan la misma muestra hasta que salga por debajo del límite",
-        "Mezclo el lote con producto más seco de otro bidón para que cumpla",
-        "Anoto 0,3 % porque la próxima muestra seguro que ya estará bien",
-      ],
+      options: ["Sigo la hoja: seguir secando, nueva muestra y anoto ambos resultados","Pido que repitan la misma muestra hasta que salga por debajo del límite","Mezclo el lote con producto más seco de otro bidón para que cumpla","Anoto 0,3 % porque la próxima muestra seguro que ya estará bien"],
       answer: 0,
       explain: "Un control intermedio alto significa que el secado no ha terminado: se sigue secando y se vuelve a muestrear. Repetir hasta cumplir es lo que la FDA llama «testing into compliance» y es inaceptable.",
     },
     {
       kind: "choice",
       q: "El laboratorio debe medir el agua de un sólido que no se disuelve en el reactivo de Karl Fischer. ¿Qué solución es la habitual?",
-      options: [
-        "Usar la pérdida por secado y llamar agua a todo lo que se pierda",
-        "Moler el sólido al aire durante un rato para que se disuelva mejor",
-        "Echar más reactivo valorante hasta que el sólido acabe disuelto",
-        "Un horno de KF que evapora el agua y la lleva a la celda con gas seco",
-      ],
+      options: ["Usar la pérdida por secado y llamar agua a todo lo que se pierda","Moler el sólido al aire durante un rato para que se disuelva mejor","Echar más reactivo valorante hasta que el sólido acabe disuelto","Un horno de KF que evapora el agua y la lleva a la celda con gas seco"],
       answer: 3,
       explain: "El horno calienta la muestra en un vial y un gas seco arrastra solo el agua a la celda. La pérdida por secado no distingue agua de disolvente y moler al aire mete humedad.",
     },

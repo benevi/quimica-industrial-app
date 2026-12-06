@@ -52,7 +52,7 @@ Tiene tres partes:
   prioridades, enclavamientos, tendencias), secuencia completa de una operación (comprobaciones previas,
   inertización con sus ciclos, cargas, adición dosificada, reflujo o destilación, muestreo, descarga, limpieza),
   hoja de producción completa y averías realistas. Los números del modelo tienen que cuadrar entre sí y con las
-  lecciones «a fondo» del nivel 12. Proceso, producto y equipos siguen siendo ficticios.
+  partes «a fondo» de las lecciones del nivel 12. Proceso, producto y equipos siguen siendo ficticios.
 - **Exactitud**: Victor **no puede revisar el contenido técnico**, así que cada dato, norma y cálculo se verifica con
   fuentes fiables (ICH, EudraLex, Farmacopea, CLP/REACH, BOE para títulos de FP, fabricantes) antes de escribirlo.
   Si algo no se puede verificar, no se inventa: se dice.
@@ -113,8 +113,12 @@ Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido c
   `/glosario`, `/simulador` (el lote del R-204; + `/simulador/auditoria`, `/simulador/reactor-v1` solo para partidas antiguas; `/simulador/reactor` y `/simulador/nutsche` solo redirigen a `/simulador`), `/sap` y `/sap/examen` (solo redirigen a Certificaciones), `/calculadoras`, `/tarjetas`,
   `/repaso`, `/problemas`, `/fds` (+ `/fds/[id]`), `/certificaciones` (+ `/certificaciones/[id]`), `/examen/[modulo]`, `/simulacro/[mock]`,
   `/supuesto/[caso]`, `/autoevaluacion/[uc]`, `/progreso`, `/creditos`.
-- `src/content/`: lecciones, en `nivelN.ts` (más `nivel12-separacion.ts` y `nivel20-alcoa.ts`, que son lecciones cortas en archivo
-  aparte); las lecciones largas «a fondo» van cada una en `nivelN-tema.ts`; 252 lecciones en 22 niveles, 0–21), tipos en `types.ts`,
+- `src/content/`: lecciones, en `nivelN.ts`; las largas van cada una en `nivelN-tema.ts`; 123 lecciones en 22 niveles, 0–21,
+  unas 75 horas. Desde el 6/12/2026 (`docs/revision/auditoria-contenido-2026-12.md`) cada tema es una sola lección con lo
+  esencial arriba y, tras la marca «**A fondo.**», el tema con calma; el campo `esencial` dice cuánto dura lo esencial, su
+  resumen y cuántas preguntas del test son suyas (la edición de operador solo muestra esa parte). Las lecciones retiradas
+  están en `retiradas.ts` (slug viejo, lección que lo recoge o null): `/leccion/<viejo>` redirige y `src/lib/progress.ts`
+  pasa su progreso; no se borran entradas ni se reutiliza un slug retirado. Tipos en `types.ts`,
   bloques de la ruta en `blocks.ts`, índice en `index.ts`. Las páginas del navegador no importan `@/content` (pesa más de
   1 MB): usan `catalog.ts` (título, nivel, minutos, resumen) y `terms.ts`, generados en `*.generated.json` por
   `scripts/gen-catalog.mjs`. Las certificaciones usan `certs/summary.ts` para contar preguntas sin cargarlas. El contenido de `src/content` manda sobre `docs/temario.md`
@@ -156,8 +160,9 @@ Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido c
   ajuste, `check:operador` lo dice.
 - `supabase/migrations/`: SQL de la tabla `aula_progreso` (con RLS).
 - `scripts/`: los `check-*.mjs`.
-- `docs/fuentes/`: tabla de fuentes de cada lección «a fondo», afirmación por afirmación, con lo que se leyó en la
-  página oficial, lo que solo se vio en el buscador y lo que se recalculó. Toda lección nueva lleva la suya.
+- `docs/fuentes/`: tabla de fuentes de cada lección con parte «a fondo», afirmación por afirmación, con lo que se leyó en la
+  página oficial, lo que solo se vio en el buscador y lo que se recalculó. Toda lección nueva lleva la suya. Las tablas
+  de las lecciones retiradas el 6/12/2026 están en `docs/fuentes/archivo/`.
 
 Convenciones:
 
@@ -184,7 +189,9 @@ Los planes son de noviembre de 2026; parte ya está construida. Compara siempre 
 
 ## Estado y pendientes (noviembre de 2026)
 
-- Hecho: Aula con 252 lecciones (todos los niveles tienen lecciones «a fondo» con su tabla de fuentes, y cada lección corta tiene ya su versión «a fondo»; `reactivo-limitante` se trata a fondo dentro de `estequiometria-a-fondo`; temas nuevos sin lección corta: materiales y corrosión, hidrogenación, turno y factor humano), ruta del operador,
+- Hecho: Aula con 123 lecciones y unas 75 horas (6/12/2026: se aplicó `docs/revision/auditoria-contenido-2026-12.md`, que
+  unió cada lección corta con su «a fondo» y recortó o retiró lo que no servía a un operador; antes había 252 lecciones y
+  unas 114 horas; temas que solo tienen parte larga: materiales y corrosión, hidrogenación, agitación, turno y factor humano, entre otros), ruta del operador,
   simulador de planta (un solo lote del reactor R-204 de principio a fin, que se está ampliando hasta el producto seco
   en el FN-210) y auditoría de hojas, certificaciones,
   tarjetas y FDS, imágenes y vídeos con licencia, rediseño de la interfaz, progreso en la nube con Supabase,
@@ -197,7 +204,7 @@ Los planes son de noviembre de 2026; parte ya está construida. Compara siempre 
   FX-101 y la del Nutsche conservan su id y se cumplen con el lote del R-204 (`misionesLoteR204`); `pl-nutsche-relevo`
   quedó retirada. La preparación de certificaciones cuenta como práctica en planta un lote sin hallazgos críticos ni
   mayores (misiones `pl-r204-conforme` o `pl-lote-liberable`).
-- Edición de operador: hecha la primera versión (12 etapas, 54 lecciones básicas y 5 de ampliación, glosario, tarjetas,
+- Edición de operador: hecha la primera versión (12 etapas, 53 lecciones básicas (desde el 6/12/2026 solo con su parte esencial y sin lecciones de ampliación), glosario, tarjetas,
   fichas de seguridad y calculadoras). Ya no se publica (ver `docs/edicion-operador.md`); su dirección antigua redirige
   a la edición completa.
 - Edición completa también en GitHub Pages (https://benevi.github.io/quimica-industrial-app/, 5/12/2026, ok de Victor,
@@ -209,5 +216,4 @@ Los planes son de noviembre de 2026; parte ya está construida. Compara siempre 
   aunque su licencia es no comercial. Revisión técnica de diciembre de 2026 en `docs/revision/`. Victor descartó la lección «Un lote de principio a fin».
 - Pendiente además: biotecnología (módulos FP 1390/1393) queda fuera del
   temario; vigilar cuándo se publiquen como definitivos los borradores 2025 del Anexo 11, Capítulo 4 y Anexo 22 de EU GMP
-  (a 21/11/2026 siguen siendo borradores) y actualizar entonces `part-11-y-anexo-11`, `normas-integridad-a-fondo`,
-  `sistemas-en-operacion` y `sistemas-en-operacion-a-fondo`.
+  (a 21/11/2026 siguen siendo borradores) y actualizar entonces `part-11-y-anexo-11`.

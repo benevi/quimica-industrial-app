@@ -1,16 +1,41 @@
 import type { Lesson } from "./types";
 
-export const destilacionAFondo: Lesson = {
-  slug: "destilacion-a-fondo",
+export const destilacion: Lesson = {
+  slug: "destilacion",
   level: 12,
-  order: 6.5,
-  title: "Destilación a fondo: reflujo, vacío y cambio de disolvente en el reactor",
-  titleEn: "Distillation in depth",
-  minutes: 38,
-  summary:
-    "La ecuación de Antoine con cuentas para el tolueno y el agua, reflujo total frente a destilación, el montaje del reactor con su condensador, separador, bomba de vacío y trampa fría, por qué se destila a vacío, cuánto tarda, el cambio de disolvente en números, el azeótropo tolueno-agua, la espuma y la ebullición violenta, qué vigila el operador, qué hacer si falla el condensador y los IPC.",
+  order: 6,
+  title: "Destilación y concentración",
+  titleEn: "Distillation and concentration",
+  minutes: 42,
+  summary: "La ecuación de Antoine con cuentas para el tolueno y el agua, reflujo total frente a destilación, el montaje del reactor con su condensador, separador, bomba de vacío y trampa fría, por qué se destila a vacío, cuánto tarda, el cambio de disolvente en números, el azeótropo tolueno-agua, la espuma y la ebullición violenta, qué vigila el operador, qué hacer si falla el condensador y los IPC.",
   body: `
-En «Destilación y concentración» viste para qué sirve destilar y qué es un azeótropo. En «El reactor a fondo» viste que el condensador permite dos operaciones: reflujo, cuando el líquido vuelve al reactor, y destilación, cuando se desvía a un depósito. Y en «La materia a fondo» aprendiste que un líquido hierve cuando su presión de vapor iguala a la presión que tiene encima. Aquí vas a poner números a todo eso con el tolueno del reactor R-204, a montar el equipo pieza a pieza y a ver qué puede salir mal.
+### Qué es
+Calentar una mezcla para **evaporar** el componente más volátil y **condensarlo** en otro sitio. En una planta de principios activos farmacéuticos (API, *Active Pharmaceutical Ingredients*) se usa sobre todo para:
+- **Concentrar** (*concentrate*): quitar disolvente para que el producto quede más concentrado o cristalice.
+- **Cambio de disolvente** (*solvent swap*): destilar el disolvente A y añadir el B.
+- **Recuperar disolventes** para reutilizarlos.
+- **Secar azeotrópicamente**: quitar agua destilándola junto con un disolvente.
+
+### Equipo
+El vapor sale del reactor (calderín), sube por la **columna** o tubería de vapores, se enfría en el **condensador** (*condenser*, con agua o salmuera) y cae al **depósito de destilado** (*receiver*). Con **bomba de vacío** si se destila a presión reducida.
+
+### Vacío y temperatura
+A menor presión, menor punto de ebullición. El agua hierve a 100 °C a 1 atm y a unos 46 °C a 100 mbar. Destilar a vacío protege el producto del calor.
+
+### Azeótropos (*azeotropes*)
+Mezclas que hierven a temperatura fija y destilan con composición constante, así que no se separan por destilación simple. Ejemplos:
+- Etanol–agua: el destilado no pasa de ~95,6 % de etanol en peso.
+- Tolueno–agua: hierve a ~85 °C (por debajo de los dos puros). Se aprovecha para **arrastrar el agua** de una mezcla.
+
+### Qué vigila el operador
+- Temperatura de producto y camisa, **vacío**, caudal y temperatura del **agua del condensador** (si falla, los vapores escapan).
+- **Volumen** de destilado y nivel del reactor: la hoja marca hasta qué volumen se concentra.
+- **Espuma** (*foaming*) y arrastre de producto al condensador.
+- Nunca concentrar **a sequedad** si la hoja no lo dice: puede haber descomposiciones peligrosas.
+
+---
+
+**A fondo.** Arriba viste para qué sirve destilar y qué es un azeótropo. En «El reactor y sus servicios» viste que el condensador permite dos operaciones: reflujo, cuando el líquido vuelve al reactor, y destilación, cuando se desvía a un depósito. Y en «La materia y sus estados» aprendiste que un líquido hierve cuando su presión de vapor iguala a la presión que tiene encima. Aquí vas a poner números a todo eso con el tolueno del reactor R-204, a montar el equipo pieza a pieza y a ver qué puede salir mal.
 
 ### Lo que pasa mientras hierve: la temperatura se queda quieta
 El libro de instrumentación de Tony Kuphaldt lo explica con un vaso de papel lleno de agua puesto al fuego. El vaso no arde: el agua sube hasta que hierve y ahí se queda, por mucho que apriete la llama. Todo el calor que entra se gasta en convertir líquido en vapor, no en calentar. Solo se quema el borde, por encima del agua.
@@ -53,7 +78,7 @@ A 760 mmHg, la atmósfera normal, la misma cuenta da 110,6 °C, el punto de ebul
 
 Cada fila coincide, en una décima de grado, con una ecuación de referencia más precisa. Fíjate en algo curioso: a presión atmosférica el agua hierve 10 °C antes que el tolueno, y a 100 mbar casi a la vez. Cada líquido tiene su curva, y las curvas se cruzan. No extrapoles «el agua siempre sale antes».
 
-Y un dato para el R-204: si el control de presión lo mantiene a 0,05 bar g, es decir, a 1063 mbar abs, el tolueno puro hierve a 112,3 °C. Con el producto disuelto hierve algo más arriba («Disoluciones y solubilidad a fondo»): en el simulador, la masa a reflujo se queda en unos 115 °C.
+Y un dato para el R-204: si el control de presión lo mantiene a 0,05 bar g, es decir, a 1063 mbar abs, el tolueno puro hierve a 112,3 °C. Con el producto disuelto hierve algo más arriba («Disoluciones y concentración»): en el simulador, la masa a reflujo se queda en unos 115 °C.
 
 ### Reflujo total o destilación: adónde va el líquido
 En los dos casos la masa hierve, el vapor sube y el condensador lo vuelve líquido. La diferencia está en una válvula, debajo del condensador:
@@ -81,7 +106,7 @@ Una válvula de tres vías en mala posición convierte un reflujo en una destila
 
 Kuphaldt describe las columnas de las grandes plantas: torres altas con bandejas donde el vapor que sube se cruza con el líquido que baja. En un reactor de farmacia suele haber algo mucho más simple, un cuello o una columna corta, y la separación es menos fina.
 
-La nota técnica NTP 464 del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST), escrita para el laboratorio, da la razón de la trampa: evitar que los vapores eliminados estropeen la bomba de vacío. En planta es igual. La bomba de anillo líquido la tienes en «Bombas a fondo», y el vacío como servicio en «Nitrógeno, aire comprimido y vacío a fondo».
+La nota técnica NTP 464 del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST), escrita para el laboratorio, da la razón de la trampa: evitar que los vapores eliminados estropeen la bomba de vacío. En planta es igual. La bomba de anillo líquido la tienes en «Bombas», y el vacío como servicio en «Aire comprimido, nitrógeno y vacío».
 
 ### A presión atmosférica o a vacío
 Muchos principios activos e intermedios se estropean con el calor. Si el tolueno hierve a 110,6 °C, destilar a presión atmosférica es tener el producto a más de 110 °C durante horas. A 200 mbar abs lo tienes a unos 62 °C. Esa es la razón principal para destilar a vacío en farmacia: **proteger el producto del calor**.
@@ -90,12 +115,12 @@ El vacío tiene precio, y es bueno conocerlo:
 
 - **El vapor ocupa mucho más.** Con la ley de los gases, un kilo de vapor de tolueno ocupa 0,34 m³ a 1013 mbar y 110,6 °C, y 2,87 m³ a 100 mbar y 45,3 °C: más de ocho veces más volumen. Por la misma tubería pasa mucho más gas, que arrastra con más facilidad gotas o espuma.
 - **El condensador rinde menos.** El vapor condensa a su temperatura de ebullición. Con la del R-204 del simulador (un valor de ejemplo de 1670 W/K) y agua a 15 °C, el condensador puede quitar unos 160 kW con el vapor a 110,6 °C, pero solo 50,6 kW con el vapor a 45,3 °C. Es una cuenta simplificada, pero la idea es real: a vacío, el condensador puede quedarse corto con la misma calefacción.
-- **Las fugas van hacia dentro.** Entra aire, que es oxígeno junto a vapores inflamables. Lo tienes en «Inertización a fondo».
+- **Las fugas van hacia dentro.** Entra aire, que es oxígeno junto a vapores inflamables. Lo tienes en «Carga de materiales e inertización».
 
 ### Cuánto tarda: Q = m × L
 Para destilar hay que pagar el calor latente de cada kilo que sale. El calor de vaporización del tolueno que usa el simulador es 360 kJ/kg.
 
-**Ejemplo.** Destilar 1000 L de tolueno (870 kg, con densidad 0,87 kg/L): 870 × 360 = 313200 kJ. Si la camisa entrega de media 50 kW (valor de ejemplo, como en «El reactor a fondo»): 313200 / 50 = 6264 s, unos **104 minutos**. Dicho de otro modo, a 50 kW salen unos 500 kg por hora, unos 575 litros.
+**Ejemplo.** Destilar 1000 L de tolueno (870 kg, con densidad 0,87 kg/L): 870 × 360 = 313200 kJ. Si la camisa entrega de media 50 kW (valor de ejemplo, como en «El reactor y sus servicios»): 313200 / 50 = 6264 s, unos **104 minutos**. Dicho de otro modo, a 50 kW salen unos 500 kg por hora, unos 575 litros.
 
 Por eso una concentración larga son horas, no minutos. Si de pronto el destilado sale el doble de rápido sin tocar nada, algo ha cambiado: puede que se haya perdido presión o que un servicio esté fallando.
 
@@ -121,7 +146,7 @@ La cuenta se parece a la de los ciclos de inertización. Supón (valores de ejem
 
 En la realidad sale mejor, porque el vapor va más cargado del disolvente que hierve antes. Pero la cuenta te da una idea del orden de magnitud y de una regla útil: **cuanto más se concentra en cada tanda, menos B se gasta.**
 
-Hay otra manera, la **destilación a volumen constante** (*constant-volume distillation*): se añade B a la vez que sale destilado, con el nivel quieto. Igual que el barrido en «Inertización a fondo», en el caso peor cada volumen de reactor añadido multiplica A por 0,37. Con 400 L en el reactor y 1200 L de B añadidos, en el caso peor quedaría un 5,0 %; por tandas, con los mismos 1200 L (dos tandas de 600 L), un 16 %.
+Hay otra manera, la **destilación a volumen constante** (*constant-volume distillation*): se añade B a la vez que sale destilado, con el nivel quieto. Igual que el barrido en «Carga de materiales e inertización», en el caso peor cada volumen de reactor añadido multiplica A por 0,37. Con 400 L en el reactor y 1200 L de B añadidos, en el caso peor quedaría un 5,0 %; por tandas, con los mismos 1200 L (dos tandas de 600 L), un 16 %.
 
 Ninguna cuenta sustituye al análisis. Igual que el medidor de oxígeno manda sobre la cuenta de los ciclos, **la cromatografía de gases manda sobre la cuenta del cambio de disolvente**. Si dos disolventes forman un azeótropo, la cuenta deja de valer: el procedimiento ya lo tiene en cuenta.
 
@@ -134,9 +159,9 @@ Con las constantes de Antoine de arriba y suponiendo que no se mezclan nada, la 
 - El vapor lleva cerca de un 20 % de agua en masa.
 - A 200 mbar hierven juntos a unos 45,6 °C.
 
-Es un cálculo simplificado; la lección corta da unos 85 °C. El valor medido de tablas no lo hemos podido leer en una fuente gratuita.
+Es un cálculo simplificado; arriba se dan unos 85 °C. El valor medido de tablas no lo hemos podido leer en una fuente gratuita.
 
-Así se quita agua de una masa en tolueno, el **secado azeotrópico** (*azeotropic drying*). El vapor sube, condensa, y en el separador de fases el condensado se parte en dos capas: el agua cae al fondo y se purga; el tolueno rebosa y vuelve al reactor. Mientras queda agua, la **temperatura de vapor** se queda cerca del azeótropo. Cuando el agua se acaba, sube hacia la del tolueno puro. Esa subida es tu señal; la confirmación es el análisis de agua por Karl Fischer («El agua en la muestra a fondo: Karl Fischer y pérdida por secado»).
+Así se quita agua de una masa en tolueno, el **secado azeotrópico** (*azeotropic drying*). El vapor sube, condensa, y en el separador de fases el condensado se parte en dos capas: el agua cae al fondo y se purga; el tolueno rebosa y vuelve al reactor. Mientras queda agua, la **temperatura de vapor** se queda cerca del azeótropo. Cuando el agua se acaba, sube hacia la del tolueno puro. Esa subida es tu señal; la confirmación es el análisis de agua por Karl Fischer («Valoración Karl Fischer: medir el agua»).
 
 ### Ebullición violenta y espuma
 La **ebullición violenta** (*bumping*) es un líquido recalentado que de golpe suelta una gran burbuja de vapor. La **espuma** (*foaming*) es una capa de burbujas que sube por el cuello. Las dos pueden mandar líquido con producto al condensador y al destilado, ensuciar el sistema y perder producto. La NTP 464 cita, entre los riesgos de destilar, el paro de la refrigeración con emisión de vapores y la ebullición irregular con proyecciones.
@@ -164,7 +189,7 @@ Cómo se previenen en el reactor:
 Una prueba sencilla de coherencia: el volumen recogido más el que queda en el reactor tiene que parecerse al de partida. Si falta mucho, se ha ido por algún sitio, al venteo o a la trampa.
 
 ### Si falla el agua del condensador
-Lo tienes en «Intercambio de calor y frío a fondo» y en «El reactor a fondo»: el disolvente sigue hirviendo, pero ya no vuelve como líquido. A presión atmosférica, los vapores salen por el venteo y, si no pueden salir, sube la presión. A vacío, el vapor sigue camino hacia la trampa y la bomba: la presión sube, la trampa se llena y la bomba se carga de disolvente.
+Lo tienes en «Intercambio de calor y frío» y en «El reactor y sus servicios»: el disolvente sigue hirviendo, pero ya no vuelve como líquido. A presión atmosférica, los vapores salen por el venteo y, si no pueden salir, sube la presión. A vacío, el vapor sigue camino hacia la trampa y la bomba: la presión sube, la trampa se llena y la bomba se carga de disolvente.
 
 Qué haces:
 
@@ -185,13 +210,19 @@ La guía ICH Q7 (del Consejo Internacional de Armonización, *International Coun
 |---|---|
 | Volumen destilado o volumen final | Que se ha concentrado lo que pide la hoja |
 | Agua por Karl Fischer | Que el secado azeotrópico ha terminado |
-| Disolvente residual por cromatografía de gases | Que el cambio de disolvente ha terminado («Cromatografía de gases a fondo») |
+| Disolvente residual por cromatografía de gases | Que el cambio de disolvente ha terminado («Cromatografía de gases (GC)») |
 
 Si el resultado no cumple, no se sigue «por si acaso»: se hace lo que diga la hoja, normalmente otra tanda o seguir destilando, y se repite el análisis.
 
 Los números de esta lección sirven para entender lo que ves. En planta manda siempre el procedimiento vigente (SOP): presiones, temperaturas, volúmenes y límites son los de tu hoja.
 `,
   plant: `
+"Concentrar a vacío (T producto ≤ 50 °C) desde 1000 L hasta 400 L. Añadir 600 L de isopropanol y volver a concentrar a 400 L. IPC: metanol residual ≤ 1,0 % por GC" (IPC es el control en proceso, *in-process control*; GC, la cromatografía de gases, *gas chromatography*). Es un cambio de disolvente de metanol a isopropanol en dos ciclos.
+
+---
+
+**A fondo.**
+
 Turno de tarde en el R-204. La masa del intermedio ficticio AX-22 está en tolueno, con algo de agua de los lavados. La hoja dice: *«Secar azeotrópicamente a presión atmosférica con la bola de decantación S-204, purgando la fase acuosa, hasta temperatura de vapor ≥ 109 °C. Enfriar la masa a 70 °C. Hacer vacío a 400 mbar abs y bajar en escalones de 50 mbar cada 10 min hasta 200 mbar abs. Concentrar al receptor D-204 con la masa ≤ 75 °C hasta 2200 L. IPC: agua por Karl Fischer ≤ 0,05 %.»* (Los límites son valores de ejemplo.)
 
 Abres la válvula del condensado a la bola S-204, cierras la del reflujo directo y compruebas el agua del condensador E-204: entra a 15 °C.
@@ -203,6 +234,14 @@ Enfrías hacia 70 °C, pero la camisa aún va caliente y la masa está a 74 °C 
 A 200 mbar abs la masa hierve a unos 64 °C: al hervir se ha enfriado sola, porque el vapor se lleva su calor latente. El D-204 se va llenando. Empezaste con unos 3100 L; con unos 900 L recogidos, el nivel del reactor marca 2200 L: cuadra. Paras el calor, tomas la muestra y el laboratorio da 0,01 % de agua: cumple. Rompes el vacío con nitrógeno, despacio.
 `,
   batchRecord: `
+- Vacío, T producto y T camisa al inicio y durante la destilación.
+- Volumen final (lectura de nivel o de varilla) y volumen de destilado recogido.
+- IPC de disolvente residual tras el cambio de disolvente.
+
+---
+
+**A fondo.**
+
 - Posición del condensador (reflujo o destilación) comprobada antes de calentar, con hora y firma.
 - Servicios: temperatura de entrada del agua o glicol del condensador; trampa fría vacía y en servicio; bomba de vacío disponible.
 - Inicio del secado azeotrópico: hora, temperatura de masa y de vapor. Cada purga del separador, con hora y volumen de agua.
@@ -214,12 +253,19 @@ A 200 mbar abs la masa hierve a unos 64 °C: al hervir se ha enfriado sola, porq
 - Rotura del vacío: gas usado (nitrógeno), hora y temperatura de masa en ese momento.
 - Cualquier espuma, arrastre, subida de presión, fallo del condensador o resultado fuera de límite: en el momento, con hora, aviso y lo que se hizo.
 `,
+  esencial: { minutes: 15, quiz: 2, summary: "Separar líquidos por su punto de ebullición, concentrar soluciones y cambiar de disolvente." },
   terms: [
+    { es: "Destilación", en: "Distillation", def: "Separación de líquidos por evaporación y condensación." },
+    { es: "Condensador", en: "Condenser", def: "Intercambiador que enfría los vapores y los vuelve líquido." },
+    { es: "Destilado", en: "Distillate", def: "Líquido recogido tras condensar los vapores." },
+    { es: "Cambio de disolvente", en: "Solvent swap", def: "Sustituir un disolvente por otro mediante destilación." },
+    { es: "Azeótropo", en: "Azeotrope", def: "Mezcla que destila sin cambiar de composición." },
+    { es: "Destilación a vacío", en: "Vacuum distillation", def: "Destilación a presión reducida para bajar el punto de ebullición." },
+    { es: "Espuma", en: "Foaming", def: "Formación de burbujas estables que pueden arrastrar producto." },
     { es: "Presión de vapor", en: "Vapour pressure", def: "Presión del vapor de un líquido en equilibrio con él. Sube con la temperatura; el líquido hierve cuando iguala la presión de encima." },
     { es: "Calor latente de vaporización", en: "Latent heat of vaporization", def: "Calor que hace falta para convertir en vapor un kilo de líquido sin cambiar su temperatura. El vapor lo devuelve al condensar." },
     { es: "Ecuación de Antoine", en: "Antoine equation", def: "Fórmula de ajuste, log P = A − B / (C + T), que da la presión de vapor de una sustancia a cada temperatura." },
     { es: "Reflujo total", en: "Total reflux", def: "Operación en la que todo el vapor condensado vuelve al reactor y el volumen no cambia." },
-    { es: "Condensador", en: "Condenser", def: "Intercambiador que enfría el vapor con agua o glicol y lo vuelve líquido." },
     { es: "Separador de fases", en: "Phase separator", def: "Recipiente donde dos líquidos que no se mezclan se separan en capas para purgar una y devolver la otra." },
     { es: "Depósito de destilado", en: "Receiver", def: "Recipiente que recoge el líquido destilado que no vuelve al reactor." },
     { es: "Trampa fría", en: "Cold trap", def: "Recipiente refrigerado antes de la bomba de vacío que condensa los vapores que se escapan." },
@@ -231,6 +277,20 @@ A 200 mbar abs la masa hierve a unos 64 °C: al hervir se ha enfriado sola, porq
   ],
   quiz: [
     {
+      kind: "choice",
+      q: "¿Por qué se destila a vacío?",
+      options: ["Para que el disolvente hierva a menor temperatura y proteger el producto","Para que destile más lento","Para enfriar el condensador","Para aumentar la presión"],
+      answer: 0,
+      explain: "A menor presión, menor punto de ebullición.",
+    },
+    {
+      kind: "choice",
+      q: "Falla el agua del condensador durante una destilación. ¿Qué riesgo hay?",
+      options: ["Ninguno","Los vapores de disolvente no condensan y escapan o sobrepresionan","El producto se enfría","Mejora la destilación"],
+      answer: 1,
+      explain: "Sin refrigeración los vapores no condensan: riesgo de emisión e incendio. Se para el calentamiento y se avisa.",
+    },
+    {
       kind: "number",
       q: "Con la ecuación de Antoine del tolueno, T = B / (A − log P) − C, con A = 6,95464, B = 1344,8, C = 219,482, P en mmHg y T en °C, ¿a qué temperatura hierve el tolueno a 150 mmHg? (log 150 = 2,1761)",
       answer: 61.9,
@@ -241,12 +301,7 @@ A 200 mbar abs la masa hierve a unos 64 °C: al hervir se ha enfriado sola, porq
     {
       kind: "choice",
       q: "Secas azeotrópicamente una masa en tolueno a presión atmosférica. La temperatura de vapor lleva una hora en unos 85 °C y, en pocos minutos, sube a 110 °C. ¿Qué significa?",
-      options: [
-        "Que el condensador se ha quedado sin agua y hay que parar",
-        "Que se ha perdido el vacío y el tolueno hierve más arriba",
-        "Que ya no queda agua y destila tolueno casi puro",
-        "Que la sonda de vapor está averiada y marca de más",
-      ],
+      options: ["Que el condensador se ha quedado sin agua y hay que parar","Que se ha perdido el vacío y el tolueno hierve más arriba","Que ya no queda agua y destila tolueno casi puro","Que la sonda de vapor está averiada y marca de más"],
       answer: 2,
       explain: "Mientras hay agua, tolueno y agua hierven juntos por debajo de los dos. Cuando el agua se acaba, el vapor sube hacia los 110,6 °C del tolueno. Se confirma con Karl Fischer.",
     },
@@ -277,36 +332,21 @@ A 200 mbar abs la masa hierve a unos 64 °C: al hervir se ha enfriado sola, porq
     {
       kind: "choice",
       q: "Destilas a 200 mbar abs. Salta la alarma de falta de agua en el condensador y la presión empieza a subir. ¿Qué haces primero?",
-      options: [
-        "Quitar el calor de la camisa para que no se forme más vapor",
-        "Cerrar el venteo y la bomba para no perder más tolueno",
-        "Abrir más la bomba de vacío para recuperar los 200 mbar",
-        "Seguir destilando y anotar la subida al final del turno",
-      ],
+      options: ["Quitar el calor de la camisa para que no se forme más vapor","Cerrar el venteo y la bomba para no perder más tolueno","Abrir más la bomba de vacío para recuperar los 200 mbar","Seguir destilando y anotar la subida al final del turno"],
       answer: 0,
       explain: "Sin frío el vapor no condensa y se va hacia la trampa y la bomba. Lo primero es dejar de producir vapor, después avisar y anotar.",
     },
     {
       kind: "choice",
       q: "Con la masa en tolueno a 70 °C bajas la presión por escalones. Al pasar de 300 a 250 mbar abs la masa empieza a hervir y ves por la mirilla espuma que sube por el cuello. ¿Qué es lo correcto?",
-      options: [
-        "Bajar de golpe a 200 mbar abs para terminar antes",
-        "Subir la camisa para que la espuma se rompa con el calor",
-        "Parar el agitador para que la superficie se calme",
-        "Parar el escalón, mantener la presión y reducir el calor",
-      ],
+      options: ["Bajar de golpe a 200 mbar abs para terminar antes","Subir la camisa para que la espuma se rompa con el calor","Parar el agitador para que la superficie se calme","Parar el escalón, mantener la presión y reducir el calor"],
       answer: 3,
       explain: "La espuma sale de hervir de golpe. Se detiene la bajada, se quita calor y se sigue con escalones más suaves. El agitador ayuda a hervir de forma regular.",
     },
     {
       kind: "choice",
       q: "Has terminado una concentración a vacío con la masa a 63 °C. ¿Cómo se devuelve el reactor a presión ambiente?",
-      options: [
-        "Abriendo una entrada de aire, que es lo más rápido",
-        "Enfriando primero y rompiendo el vacío despacio con nitrógeno",
-        "Parando la bomba y dejando que entre lo que haga falta",
-        "Rompiendo el vacío en caliente para descargar antes",
-      ],
+      options: ["Abriendo una entrada de aire, que es lo más rápido","Enfriando primero y rompiendo el vacío despacio con nitrógeno","Parando la bomba y dejando que entre lo que haga falta","Rompiendo el vacío en caliente para descargar antes"],
       answer: 1,
       explain: "La NTP 464 pide enfriar antes de romper el vacío y hacerlo despacio. En planta se rompe con nitrógeno para no meter oxígeno junto a vapores inflamables.",
     },
@@ -321,12 +361,7 @@ A 200 mbar abs la masa hierve a unos 64 °C: al hervir se ha enfriado sola, porq
     {
       kind: "choice",
       q: "Tras dos tandas de cambio de disolvente, la cromatografía de gases da más disolvente viejo del que permite la hoja. Tu cuenta decía que ya cumplía. ¿Qué haces?",
-      options: [
-        "Lo das por bueno, porque la cuenta dice que cumple",
-        "Repites el análisis hasta que salga un valor que cumpla",
-        "Haces lo que diga la hoja, otra tanda, y repites el análisis",
-        "Pasas a la etapa siguiente y lo anotas como comentario",
-      ],
+      options: ["Lo das por bueno, porque la cuenta dice que cumple","Repites el análisis hasta que salga un valor que cumpla","Haces lo que diga la hoja, otra tanda, y repites el análisis","Pasas a la etapa siguiente y lo anotas como comentario"],
       answer: 2,
       explain: "La cuenta es una previsión y el análisis es la prueba. Se sigue el procedimiento, normalmente otra tanda, y se repite el control en proceso.",
     },

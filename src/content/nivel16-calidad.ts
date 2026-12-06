@@ -1,16 +1,57 @@
 import type { Lesson } from "./types";
 
-export const sistemaDeCalidadAFondo: Lesson = {
-  slug: "sistema-de-calidad-a-fondo",
+export const gmpEIchQ7: Lesson = {
+  slug: "gmp-e-ich-q7",
   level: 16,
-  order: 2,
-  title: "El sistema de calidad a fondo: quién decide qué en una planta de API",
-  titleEn: "The quality system in depth: who decides what in an API plant",
-  minutes: 34,
-  summary:
-    "Qué es un sistema de calidad farmacéutico, qué decide la unidad de calidad y qué decide producción según ICH Q7, cómo se libera un lote, para qué sirven las auditorías internas y la revisión anual, y cuál es tu papel en todo ello.",
+  order: 1,
+  title: "Qué son las GMP y la guía ICH Q7",
+  titleEn: "GMP and ICH Q7",
+  minutes: 42,
+  summary: "Qué es un sistema de calidad farmacéutico, qué decide la unidad de calidad y qué decide producción según ICH Q7, cómo se libera un lote, para qué sirven las auditorías internas y la revisión anual, y cuál es tu papel en todo ello.",
   body: `
-Ya sabes qué son las GMP (normas de correcta fabricación, *Good Manufacturing Practice*) y cómo está organizada la guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*). Aquí vas a ver cómo se reparten las decisiones en la planta: quién aprueba, quién fabrica, quién revisa y quién dice la última palabra sobre un lote. Todo sale de dos guías: ICH Q7 (capítulos 2 y 3, y apartado 6.7) e ICH Q10.
+### ¿Por qué existen las GMP?
+Un paciente no puede analizar el medicamento que toma. Tiene que **confiar** en que contiene lo que dice, sin impurezas peligrosas ni contaminación. Las **Normas de Correcta Fabricación** (NCF), en inglés *Good Manufacturing Practice* (**GMP**), son las reglas que garantizan esa calidad **en cada lote**.
+
+La idea clave: **la calidad no se analiza al final, se construye durante todo el proceso**. Un análisis solo revisa una muestra; si el proceso no está controlado, el resto del lote puede ser distinto.
+
+### ICH Q7: las GMP de los principios activos
+La **ICH** (*International Council for Harmonisation*) reúne a las autoridades de Europa, EE. UU., Japón y otros países. Su guía **Q7** es la norma GMP para fabricar **API** (principios activos farmacéuticos, *Active Pharmaceutical Ingredients*). En Europa es la **Parte II** de las GMP de la UE (EudraLex, volumen 4).
+
+Capítulos principales de ICH Q7:
+
+| Capítulo | Tema |
+|---|---|
+| 2 | Gestión de la calidad (unidad de calidad independiente) |
+| 3 | Personal: formación, higiene, consultores |
+| 4 | Edificios e instalaciones |
+| 5 | Equipos de proceso: limpieza, calibración, sistemas informatizados |
+| 6 | Documentación y registros |
+| 7 | Gestión de materiales: recepción, cuarentena, muestreo |
+| 8 | Producción y controles en proceso |
+| 9 | Envasado y etiquetado |
+| 10 | Almacenamiento y distribución |
+| 11 | Controles de laboratorio |
+| 12 | Validación |
+| 13 | Control de cambios |
+| 14 | Rechazo y reutilización de materiales (reprocesado y retrabajo) |
+| 15 | Reclamaciones y retiradas |
+| 16–17 | Fabricantes contratados y agentes |
+| 18 | API por cultivo celular o fermentación |
+| 19 | API para ensayos clínicos |
+
+### GMP crecientes
+Las GMP se aplican desde que entra en el proceso el **material de partida del API** (*API starting material*). Y su exigencia **aumenta** a medida que el proceso se acerca al producto final: las últimas etapas (purificación, secado, envasado) son las más controladas.
+
+### Responsabilidades del operador
+- Seguir los procedimientos tal y como están escritos.
+- Registrar todo en el momento.
+- Trabajar solo en lo que tienes formación documentada.
+- Comunicar **inmediatamente** cualquier anomalía.
+- Mantener la higiene y el orden del área.
+
+---
+
+**A fondo.** Ya sabes qué son las GMP (normas de correcta fabricación, *Good Manufacturing Practice*) y cómo está organizada la guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*). Aquí vas a ver cómo se reparten las decisiones en la planta: quién aprueba, quién fabrica, quién revisa y quién dice la última palabra sobre un lote. Todo sale de dos guías: ICH Q7 (capítulos 2 y 3, y apartado 6.7) e ICH Q10.
 
 ### Qué es un sistema de calidad
 Piensa en la cocina de un restaurante. Que un plato salga bien un día puede ser suerte. Que salga igual todos los días, lo cocine quien lo cocine, no lo es: hay recetas escritas, alguien que revisa y una forma de actuar cuando algo falla. Ese conjunto es un sistema.
@@ -174,6 +215,12 @@ Nadie quiso hacer daño: fue un atajo de cinco minutos. El sistema de calidad ex
 Esta lección explica el marco general de las guías ICH. En tu planta manda siempre el procedimiento vigente (SOP).
 `,
   plant: `
+Un compañero te dice: "este paso siempre lo hacemos un poco distinto, va más rápido". Aunque funcione, hacerlo distinto al procedimiento aprobado es una **desviación**. Si de verdad es mejor, se propone un **cambio** y se aprueba antes de aplicarlo.
+
+---
+
+**A fondo.**
+
 Planta ficticia. Lucía, operadora del turno de noche, seca el lote 24-0117 del intermedio ficticio FX-210 en el secadero de vacío SV-303. La hoja de producción pide mantener el vacío por debajo de 80 mbar durante el secado y lo marca como parámetro crítico.
 
 A las 03:10 salta la alarma: el vacío ha subido a 140 mbar. Lucía anota la hora y el valor real, avisa a Andrés, el jefe de turno, y entre los dos encuentran una junta de la tapa mal asentada. La recolocan y a las 03:50 el vacío vuelve a 60 mbar. Lucía escribe en la hoja lo ocurrido, con las dos horas y los dos valores, y firma. Andrés abre el informe de desviación.
@@ -185,6 +232,14 @@ Con la investigación cerrada y documentada, la persona autorizada de la unidad 
 Si Lucía hubiera callado, el análisis habría salido igual de bien. Pero la junta seguiría desgastada, y el fallo siguiente podría haber sido peor.
 `,
   batchRecord: `
+- Versión y fecha de aprobación de la hoja (solo se usa la vigente).
+- Firmas de quien ejecuta y quien verifica.
+- Referencias a procedimientos (SOP/PNT) para operaciones generales: limpieza, pesada, muestreo.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) el sistema de calidad se ve en detalles muy concretos:
 
 - **Cabecera**: código y versión de la hoja, con las firmas de aprobación. La unidad de calidad aprueba las instrucciones maestras de producción (ICH Q7, 2.22).
@@ -199,9 +254,14 @@ En la hoja de producción (*batch record*) el sistema de calidad se ve en detall
 
 Tú rellenas y firmas tu parte. La decisión de liberar o rechazar no la anotas tú: es de la unidad de calidad.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Por qué existen las normas de correcta fabricación y cómo está organizada la guía que rige la fabricación de API." },
   terms: [
+    { es: "Normas de Correcta Fabricación", en: "Good Manufacturing Practice (GMP)", def: "Conjunto de normas que garantizan que los medicamentos se fabrican con calidad constante." },
+    { es: "ICH Q7", en: "ICH Q7", def: "Guía internacional de GMP para principios activos (Parte II de las GMP europeas)." },
+    { es: "Unidad de calidad", en: "Quality unit", def: "Departamento independiente de producción responsable de la calidad (QA y QC)." },
+    { es: "Procedimiento normalizado de trabajo", en: "Standard Operating Procedure (SOP)", def: "Instrucción escrita y aprobada que describe cómo hacer una tarea." },
+    { es: "Material de partida del API", en: "API starting material", def: "Material a partir del cual empiezan a aplicarse las GMP del API." },
     { es: "Sistema de calidad farmacéutico", en: "Pharmaceutical quality system (PQS)", def: "Sistema de gestión con el que se dirige y controla una empresa farmacéutica en lo que toca a la calidad (ICH Q10)." },
-    { es: "Unidad de calidad", en: "Quality unit", def: "Unidad de la organización independiente de producción que cumple las funciones de garantía de calidad y de control de calidad (ICH Q7)." },
     { es: "Garantía de calidad", en: "Quality assurance (QA)", def: "Conjunto de medidas organizadas para asegurar que todos los API tienen la calidad requerida para su uso y que los sistemas de calidad se mantienen." },
     { es: "Control de calidad", en: "Quality control (QC)", def: "Comprobar o ensayar que se cumplen las especificaciones. En la práctica, el laboratorio." },
     { es: "Liberación", en: "Release", def: "Decisión de la unidad de calidad de que un material o un lote se puede usar o distribuir. Lo contrario es el rechazo." },
@@ -218,121 +278,92 @@ Tú rellenas y firmas tu parte. La decisión de liberar o rechazar no la anotas 
   quiz: [
     {
       kind: "choice",
+      q: "¿Cuál es la idea central de las GMP?",
+      options: ["Analizar mucho el producto final","Construir la calidad en todo el proceso, no solo comprobarla al final","Fabricar lo más rápido posible","Que QA haga el trabajo de producción"],
+      answer: 1,
+      explain: "El análisis final solo ve una muestra; la calidad depende de controlar cada paso.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué guía GMP se aplica a la fabricación de principios activos?",
+      options: ["ISO 9001","ICH Q7","ICH Q1A","La norma de seguridad alimentaria"],
+      answer: 1,
+      explain: "ICH Q7 es la guía de GMP para API (en Europa, Parte II de las GMP).",
+    },
+    {
+      kind: "choice",
+      q: "¿En qué etapas del proceso son más estrictas las GMP?",
+      options: ["En las primeras","En las finales, cerca del API puro","Igual en todas","Solo en el laboratorio"],
+      answer: 1,
+      explain: "La exigencia aumenta conforme el proceso se acerca al API final.",
+    },
+    {
+      kind: "choice",
       q: "El jefe de turno tiene un camión esperando y te dice que cargues ya el API, que el análisis ha salido bien. La etiqueta del lote sigue en cuarentena. ¿Qué haces?",
-      options: [
-        "Lo cargo, porque el análisis correcto ya equivale a la liberación",
-        "Lo cargo si el jefe de turno me lo deja firmado en la hoja",
-        "No lo cargo: falta la liberación de la unidad de calidad",
-        "Lo cargo y aviso a calidad después para que regularice",
-      ],
+      options: ["Lo cargo, porque el análisis correcto ya equivale a la liberación","Lo cargo si el jefe de turno me lo deja firmado en la hoja","No lo cargo: falta la liberación de la unidad de calidad","Lo cargo y aviso a calidad después para que regularice"],
       answer: 2,
       explain: "Un API solo sale hacia terceros cuando lo ha liberado la unidad de calidad (ICH Q7 2.22 y 10.20). Un análisis correcto no es la liberación: falta revisar los registros y las desviaciones.",
     },
     {
       kind: "choice",
       q: "Durante la reacción, la temperatura (parámetro crítico) sube 4 °C por encima del máximo durante diez minutos y luego vuelve sola a su sitio. ¿Qué haces?",
-      options: [
-        "Anoto los valores y las horas reales y aviso a mi responsable",
-        "Anoto el valor del rango, porque al final volvió a su sitio",
-        "Espero al análisis final y, si sale bien, no hace falta decirlo",
-        "Lo comento con el relevo de palabra, sin escribirlo en la hoja",
-      ],
+      options: ["Anoto los valores y las horas reales y aviso a mi responsable","Anoto el valor del rango, porque al final volvió a su sitio","Espero al análisis final y, si sale bien, no hace falta decirlo","Lo comento con el relevo de palabra, sin escribirlo en la hoja"],
       answer: 0,
       explain: "Toda desviación se documenta y se explica, y las críticas se investigan (ICH Q7 2.16 y 8.15). Tú la anotas con el valor real y avisas; clasificarla no te toca a ti.",
     },
     {
       kind: "choice",
       q: "En una auditoría interna te preguntan cuánto tiempo hay que dejar escurrir la torta en la centrífuga y no lo recuerdas. ¿Qué respondes?",
-      options: [
-        "Un tiempo aproximado que me suene razonable, para no quedar mal",
-        "Que esa pregunta se la tiene que hacer a mi jefe de turno, no a mí",
-        "Que siempre lo hago a ojo, según vea que sale el líquido madre",
-        "Que no lo recuerdo y se lo enseño en la hoja o el procedimiento",
-      ],
+      options: ["Un tiempo aproximado que me suene razonable, para no quedar mal","Que esa pregunta se la tiene que hacer a mi jefe de turno, no a mí","Que siempre lo hago a ojo, según vea que sale el líquido madre","Que no lo recuerdo y se lo enseño en la hoja o el procedimiento"],
       answer: 3,
       explain: "La auditoría interna verifica que se cumplen las GMP (ICH Q7 2.40). Inventar un dato es peor que no recordarlo: lo correcto es decir la verdad y acudir al documento aprobado.",
     },
     {
       kind: "choice",
       q: "Has descubierto que el filtro descarga mejor si cambias el orden de dos pasos de la hoja. ¿Qué haces con la idea?",
-      options: [
-        "La aplico desde hoy y la anoto al margen de la hoja de producción",
-        "La propongo para que se evalúe y se apruebe antes de aplicarla",
-        "La aplico solo en mi turno, para probar si de verdad es mejor",
-        "La explico a los compañeros para que la usemos todos igual",
-      ],
+      options: ["La aplico desde hoy y la anoto al margen de la hoja de producción","La propongo para que se evalúe y se apruebe antes de aplicarla","La aplico solo en mi turno, para probar si de verdad es mejor","La explico a los compañeros para que la usemos todos igual"],
       answer: 1,
       explain: "Los cambios que pueden afectar a la calidad los evalúa producción y los aprueba la unidad de calidad antes de aplicarse (ICH Q7 2.3 y 2.22). Hasta entonces se sigue la instrucción aprobada.",
     },
     {
       kind: "choice",
       q: "Te piden que descargues solo el secadero SV-303 porque falta gente, pero aún no has recibido la formación de ese equipo. ¿Qué haces?",
-      options: [
-        "Lo descargo fijándome en cómo lo hizo ayer un compañero",
-        "Digo que no tengo esa formación registrada y pido que me la den",
-        "Lo descargo y firmo la formación después, cuando haya tiempo",
-        "Lo descargo, porque todos los secaderos funcionan parecido",
-      ],
+      options: ["Lo descargo fijándome en cómo lo hizo ayer un compañero","Digo que no tengo esa formación registrada y pido que me la den","Lo descargo y firmo la formación después, cuando haya tiempo","Lo descargo, porque todos los secaderos funcionan parecido"],
       answer: 1,
       explain: "La formación debe cubrir las operaciones concretas que hace cada empleado y quedar registrada (ICH Q7 3.12). Sin esa formación no hay prueba de que estés cualificado para la tarea.",
     },
     {
       kind: "choice",
       q: "Llegas al turno con un corte abierto en el antebrazo y hoy te toca descargar producto del filtro a mano. ¿Qué haces?",
-      options: [
-        "Me pongo una tirita y trabajo normal, porque el corte es pequeño",
-        "Me bajo bien la manga para que no se vea y no lo comento",
-        "Trabajo sin guantes en ese brazo para que la herida respire",
-        "Se lo digo a mi responsable antes de empezar la tarea",
-      ],
+      options: ["Me pongo una tirita y trabajo normal, porque el corte es pequeño","Me bajo bien la manga para que no se vea y no lo comento","Trabajo sin guantes en ese brazo para que la herida respire","Se lo digo a mi responsable antes de empezar la tarea"],
       answer: 3,
       explain: "Quien tenga heridas abiertas en zonas del cuerpo al descubierto no debe hacer tareas que puedan comprometer la calidad del API (ICH Q7 3.24). La decisión la toman tu responsable o el personal médico, pero tienen que saberlo.",
     },
     {
       kind: "choice",
       q: "Al terminar el turno ves que te has dejado sin firmar un paso que hiciste a las 10:00. Un compañero se ofrece a firmarlo por ti para acabar antes. ¿Qué haces?",
-      options: [
-        "No acepto: lo completo yo según el procedimiento y aviso",
-        "Acepto, porque lo importante es que la casilla no quede vacía",
-        "Lo dejo en blanco y que lo resuelva quien revise la hoja",
-        "Firmo yo y pongo las 10:00 como si lo hubiera firmado entonces",
-      ],
+      options: ["No acepto: lo completo yo según el procedimiento y aviso","Acepto, porque lo importante es que la casilla no quede vacía","Lo dejo en blanco y que lo resuelva quien revise la hoja","Firmo yo y pongo las 10:00 como si lo hubiera firmado entonces"],
       answer: 0,
       explain: "El registro debe identificar a quien hizo la anotación y hacerse justo después de la actividad (ICH Q7 6.14). Producción revisa que la hoja esté completa y firmada (2.3); un hueco se resuelve a la vista, nunca con la firma de otro ni con una hora falsa.",
     },
     {
       kind: "choice",
       q: "El secado de tu lote ha tardado 9 horas y lo habitual son 6. La hoja no fija un tiempo máximo. Un compañero te dice que pongas 6 para no llamar la atención. ¿Qué anotas?",
-      options: [
-        "Seis horas, porque la hoja no pone límite y da igual",
-        "Nada, porque la hoja no obliga a cumplir un tiempo máximo",
-        "Nueve horas: el dato real sirve para ver tendencias del proceso",
-        "Siete horas y media, que queda entre lo normal y lo real",
-      ],
+      options: ["Seis horas, porque la hoja no pone límite y da igual","Nada, porque la hoja no obliga a cumplir un tiempo máximo","Nueve horas: el dato real sirve para ver tendencias del proceso","Siete horas y media, que queda entre lo normal y lo real"],
       answer: 2,
       explain: "La revisión de la calidad del producto verifica la consistencia del proceso con los datos de todos los lotes (ICH Q7 2.50). Si el dato no es el real, la tendencia no se ve y el problema sigue creciendo.",
     },
     {
       kind: "choice",
       q: "Vas a cargar un bidón de disolvente al reactor R-301 y ves que no lleva la etiqueta de aprobado; almacén dice que el análisis «está al caer». ¿Qué haces?",
-      options: [
-        "Lo cargo, porque ese proveedor nunca ha dado problemas",
-        "Lo cargo y dejo anotado en la hoja que faltaba la etiqueta",
-        "Cargo la mitad y espero al resultado para cargar el resto",
-        "No lo cargo y aviso: falta la evaluación de la unidad de calidad",
-      ],
+      options: ["Lo cargo, porque ese proveedor nunca ha dado problemas","Lo cargo y dejo anotado en la hoja que faltaba la etiqueta","Cargo la mitad y espero al resultado para cargar el resto","No lo cargo y aviso: falta la evaluación de la unidad de calidad"],
       answer: 3,
       explain: "Ningún material se usa antes de que la unidad de calidad termine su evaluación, salvo que haya un sistema aprobado que lo permita (ICH Q7 2.17). Esa excepción la decide el procedimiento de la planta, no el operador ni el almacén.",
     },
     {
       kind: "choice",
       q: "Un compañero nuevo dice que la calidad es cosa del laboratorio y que a él solo le toca producir. ¿Qué le contestas?",
-      options: [
-        "Que la calidad es responsabilidad de todos los que fabrican",
-        "Que tiene razón, para eso existe la unidad de calidad",
-        "Que solo es cosa suya cuando hay una auditoría en la zona",
-        "Que es cosa del jefe de turno, que es quien firma al final",
-      ],
+      options: ["Que la calidad es responsabilidad de todos los que fabrican","Que tiene razón, para eso existe la unidad de calidad","Que solo es cosa suya cuando hay una auditoría en la zona","Que es cosa del jefe de turno, que es quien firma al final"],
       answer: 0,
       explain: "ICH Q7 2.10 dice que la calidad es responsabilidad de todas las personas que participan en la fabricación. El laboratorio comprueba una muestra; la calidad del lote entero se hace en planta.",
     },

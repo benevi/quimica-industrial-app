@@ -1,16 +1,42 @@
 import type { Lesson } from "./types";
 
-export const permisosAFondo: Lesson = {
-  slug: "permisos-a-fondo",
+export const permisosYConsignacion: Lesson = {
+  slug: "permisos-y-consignacion",
   level: 15,
-  order: 9,
-  title: "Permisos de trabajo, consignación y espacios confinados a fondo",
-  titleEn: "Permits to work, lockout/tagout and confined spaces in depth",
-  minutes: 38,
-  summary:
-    "Cómo se entrega un equipo a mantenimiento sin que nadie salga herido: quién firma qué en un permiso, cómo se dejan sin energía un reactor o una centrífuga, y por qué no se entra nunca en un reactor sin medir, ventilar y tener a alguien fuera.",
+  order: 5,
+  title: "Permisos de trabajo y consignación",
+  titleEn: "Permits to work and lockout/tagout (LOTO)",
+  minutes: 44,
+  summary: "Cómo se entrega un equipo a mantenimiento sin que nadie salga herido: quién firma qué en un permiso, cómo se dejan sin energía un reactor o una centrífuga, y por qué no se entra nunca en un reactor sin medir, ventilar y tener a alguien fuera.",
   body: `
-En la lección anterior viste qué son un permiso, un candado y un espacio confinado. Aquí vas a ver cómo funcionan por dentro y qué te toca a ti, con las guías del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) en la mano.
+### Permiso de trabajo (*permit to work*)
+Documento que **autoriza** un trabajo no rutinario o peligroso, define los riesgos, las medidas y quién es responsable. Tipos habituales:
+- **Trabajo en caliente** (*hot work*).
+- **Entrada en espacio confinado** (*confined space entry*).
+- **Apertura de líneas o equipos** (*line break*).
+- **Trabajos en altura**, **eléctricos**, excavaciones.
+
+El permiso lo emite el responsable del área, lo acepta quien hace el trabajo y se **cierra** al terminar (el área vuelve a quedar en condiciones).
+
+### Consignación (*lockout/tagout, LOTO*)
+Dejar el equipo **sin ninguna energía peligrosa** y asegurar que nadie la pueda volver a conectar:
+1. **Identificar** todas las energías: eléctrica, presión (gases, vapor), producto, temperatura, energía mecánica (muelles, piezas en altura), químicos.
+2. **Aislar**: abrir el interruptor, cerrar válvulas, colocar **bridas ciegas** o desconectar tramos.
+3. **Bloquear con candado personal** (*lockout*) y **etiquetar** (*tagout*): cada persona que trabaja pone su candado; solo él lo quita.
+4. **Liberar energías residuales**: despresurizar, drenar, purgar, enfriar.
+5. **Verificar** la ausencia de energía (intentar arrancar, comprobar presión cero, medir tensión).
+
+En trabajos eléctricos, el RD 614/2001 (anexo II) fija cinco etapas, conocidas como las **cinco reglas de oro**: desconectar, prevenir cualquier realimentación (bloqueo), verificar la ausencia de tensión, poner a tierra y en cortocircuito y, por último, proteger frente a elementos próximos en tensión, si los hay, y señalizar la zona de trabajo.
+
+### Apertura de líneas
+Antes de abrir una brida: vaciar, **despresurizar**, lavar o purgar con N₂, y usar EPI (equipo de protección individual) por si queda producto. Abrir aflojando primero los tornillos **más alejados** de ti para que, si sale algo, salga hacia el otro lado.
+
+### Espacios confinados
+Reactores, tanques, fosos. Riesgos: **falta de O₂**, gases tóxicos o inflamables, atrapamiento. Requisitos: permiso, aislamiento total, ventilación, **medición de O₂, inflamables y tóxicos** antes y durante, **vigilante** en el exterior, plan de rescate.
+
+---
+
+**A fondo.** Arriba viste qué son un permiso, un candado y un espacio confinado. Aquí vas a ver cómo funcionan por dentro y qué te toca a ti, con las guías del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) en la mano.
 
 Esas guías se llaman Notas Técnicas de Prevención (NTP). Son buenas prácticas: ellas mismas dicen que no son obligatorias salvo que una norma las recoja. La obligación legal está en los reales decretos y la forma concreta de trabajar la fija tu planta.
 
@@ -188,6 +214,12 @@ Dentro de un recinto, la NTP 223 pide extracción localizada para los humos de s
 En planta manda siempre el procedimiento vigente (SOP) y el permiso de trabajo. Esta lección te ayuda a entenderlos; no los sustituye.
 `,
   plant: `
+Mantenimiento va a cambiar el cierre mecánico de la bomba P-104. El operador cierra las válvulas de aspiración e impulsión, coloca candado y etiqueta en ellas y en el interruptor del motor, drena la bomba a un recipiente, comprueba presión cero e intenta arrancar desde el pulsador local: no arranca. Firma el permiso y entrega el equipo.
+
+---
+
+**A fondo.**
+
 Hay que revisar por dentro el agitador del reactor R-101 después de una campaña con disolvente. El jueves, Lucía, jefa de turno, abre un permiso de entrada en espacio confinado.
 
 Marta, la operadora, prepara el equipo. Vacía el reactor, lo lava según el procedimiento y lo deja enfriar hasta temperatura ambiente. Lo lleva a presión atmosférica. Cierra el nitrógeno y mantenimiento desconecta la línea y coloca bridas ciegas en las entradas de producto, de nitrógeno y de vapor. El electricista abre el seccionador del agitador y Marta, Andrés (el mecánico) y el electricista ponen cada uno su candado con su etiqueta. Marta pulsa marcha en el panel local: no arranca.
@@ -199,6 +231,12 @@ Andrés entra con arnés y cable. Iván se queda en la boca, sin otra tarea, con
 Al acabar, cada uno retira su candado. Marta recibe el equipo, comprueba que no quedan herramientas dentro y lo anota como pendiente de limpieza.
 `,
   batchRecord: `
+- Los permisos no van en la hoja del lote, pero el equipo no puede usarse en producción mientras tenga un permiso abierto o candados puestos.
+
+---
+
+**A fondo.**
+
 Lo que sigue describe una práctica habitual. Los impresos y los nombres exactos los fija tu planta.
 
 - **En el permiso de trabajo**: equipo y lugar, tipo de trabajo, validez desde y hasta (fecha y hora), lista de comprobación con sí, no o no procede, resultados de las mediciones con su hora, equipos de protección, nombre del vigilante, firmas del responsable de la unidad, del responsable de ejecución y de quien hace el trabajo, y día y hora de terminación. Rellénalo en el momento, con tinta, sin casillas en blanco.
@@ -206,13 +244,18 @@ Lo que sigue describe una práctica habitual. Los impresos y los nombres exactos
 - **En la hoja de producción** (*batch record*): el permiso no forma parte de la hoja del lote. Lo que sí verás es la comprobación previa del equipo: identificado, limpio y liberado para usar. Un equipo con permiso abierto o candados puestos no se usa para producir.
 - **Al recibir el equipo de vuelta**: permiso cerrado, candados retirados por sus dueños, bridas ciegas quitadas y conexiones repuestas según el procedimiento, sin herramientas ni trapos dentro, y limpieza antes de volver a producción.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Cómo se deja un equipo seguro antes de que alguien trabaje en él." },
   terms: [
-    { es: "Permiso de trabajo", en: "Permit to work", def: "Documento firmado por quien responde de la instalación y por quien hace el trabajo, que fija las condiciones para un trabajo especial. La NTP 562 lo llama autorización de trabajo." },
+    { es: "Permiso de trabajo", en: "Permit to work", def: "Autorización escrita para un trabajo con riesgos, con las medidas definidas." },
+    { es: "Consignación", en: "Lockout/tagout (LOTO)", def: "Aislamiento y bloqueo de las energías de un equipo antes de intervenir." },
+    { es: "Candado personal", en: "Personal lock", def: "Candado de cada trabajador; solo él lo retira." },
+    { es: "Apertura de línea", en: "Line break", def: "Apertura de una tubería o equipo que ha contenido producto." },
+    { es: "Energía residual", en: "Stored / residual energy", def: "Energía que queda tras desconectar: presión, calor, muelles." },
+    { es: "Vigilante", en: "Attendant / standby person", def: "Persona fuera del espacio confinado que vigila y avisa." },
     { es: "Trabajo en caliente", en: "Hot work", def: "Operación que genera calor, chispas, llamas o altas temperaturas cerca de productos inflamables: soldar, cortar, esmerilar, taladrar." },
     { es: "Trabajo en frío", en: "Cold work", def: "Trabajo sin generación de calor en instalaciones por las que circulan o se almacenan fluidos peligrosos." },
     { es: "Responsable de la unidad funcional", en: "Area owner / issuing authority", def: "Mando del área donde se trabaja. Deja la instalación sin riesgos o informa de los que quedan, y firma el permiso." },
     { es: "Responsable de ejecución", en: "Performing authority", def: "Mando de quien hace el trabajo. Inspecciona el lugar, instruye a su gente y firma que puede trabajarse con garantías." },
-    { es: "Consignación", en: "Lockout/tagout (LOTO)", def: "Separar el equipo de sus energías, bloquear los dispositivos de separación, disipar o retener la energía acumulada y verificar el resultado." },
     { es: "Dispositivo de separación", en: "Isolating device", def: "Elemento que corta una fuente de energía: seccionador eléctrico, válvula de corte. Debe poder bloquearse." },
     { es: "Energía acumulada o residual", en: "Stored / residual energy", def: "La que queda tras desconectar: presión en tuberías, inercia de piezas que giran, muelles, condensadores, calor." },
     { es: "Puesta en marcha intempestiva", en: "Unexpected start-up", def: "Arranque no deseado de un equipo por un fallo, una acción humana inoportuna o el retorno de la energía." },
@@ -225,121 +268,92 @@ Lo que sigue describe una práctica habitual. Los impresos y los nombres exactos
   quiz: [
     {
       kind: "choice",
+      q: "¿Quién puede quitar tu candado de consignación?",
+      options: ["Cualquiera","Solo tú","El primer compañero que llegue","El de limpieza"],
+      answer: 1,
+      explain: "El candado personal garantiza que nadie reconecte el equipo mientras trabajas.",
+    },
+    {
+      kind: "choice",
+      q: "¿Cuál es el último paso de la consignación antes de empezar el trabajo?",
+      options: ["Poner el candado","Verificar que no queda energía (intentar arrancar, presión cero, ausencia de tensión)","Firmar el permiso sin mirar","Abrir la brida"],
+      answer: 1,
+      explain: "Verificar confirma que el aislamiento funciona de verdad.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué se mide antes de entrar en un espacio confinado?",
+      options: ["Solo la temperatura","Oxígeno, gases inflamables y tóxicos","Nada","El pH"],
+      answer: 1,
+      explain: "Falta de oxígeno, inflamables y tóxicos son los riesgos principales.",
+    },
+    {
+      kind: "choice",
       q: "Mantenimiento va a cambiar una junta en la línea de carga del reactor R-101. El mecánico llega con prisa y dice que el permiso ya lo firmará luego su encargado. ¿Qué haces?",
-      options: [
-        "Le dejas empezar si la línea está vacía y tú te quedas mirando",
-        "Le dejas empezar y avisas después a tu jefa de turno por teléfono",
-        "No entregas la línea hasta que el permiso tenga las firmas de las dos partes",
-        "Firmas tú en nombre de su encargado para no retrasar el trabajo",
-      ],
+      options: ["Le dejas empezar si la línea está vacía y tú te quedas mirando","Le dejas empezar y avisas después a tu jefa de turno por teléfono","No entregas la línea hasta que el permiso tenga las firmas de las dos partes","Firmas tú en nombre de su encargado para no retrasar el trabajo"],
       answer: 2,
       explain: "Según la NTP 562, el responsable de ejecución no debe ordenar el inicio sin la autorización correctamente extendida, y lo esencial del sistema es la firma de las dos partes.",
     },
     {
       kind: "choice",
       q: "Un permiso para reparar una bomba se extendió por la mañana. Son las 14:10, ha entrado el turno de tarde y el trabajo sigue. ¿Qué dice la NTP 562?",
-      options: [
-        "El permiso no supera el turno: hay que renovarlo antes de continuar",
-        "El permiso vale hasta que se acabe el trabajo, tarde lo que tarde",
-        "Basta con que el mecánico avise de palabra al operador entrante",
-        "El permiso vale una semana si no cambia el tipo de trabajo",
-      ],
+      options: ["El permiso no supera el turno: hay que renovarlo antes de continuar","El permiso vale hasta que se acabe el trabajo, tarde lo que tarde","Basta con que el mecánico avise de palabra al operador entrante","El permiso vale una semana si no cambia el tipo de trabajo"],
       answer: 0,
       explain: "La NTP 562 dice que la autorización no superará en ningún caso el turno de trabajo y que se renueva si la duración supera lo previsto o cambian las condiciones.",
     },
     {
       kind: "choice",
       q: "Revisas un permiso antes de entregar el equipo. Tiene lugar, descripción, riesgos, protecciones y firmas. ¿Qué dato de los que pide la NTP 562 falta?",
-      options: [
-        "El número de lote del último producto fabricado",
-        "El nombre del fabricante del equipo y su año",
-        "La marca de las herramientas que se van a usar",
-        "La fecha, el periodo y el turno de validez",
-      ],
+      options: ["El número de lote del último producto fabricado","El nombre del fabricante del equipo y su año","La marca de las herramientas que se van a usar","La fecha, el periodo y el turno de validez"],
       answer: 3,
       explain: "La validez (fecha, periodo y turno) es el primer apartado que la NTP 562 pide en la autorización. Sin ella nadie sabe cuándo deja de valer.",
     },
     {
       kind: "choice",
       q: "Para entregar la centrífuga CF-201, el electricista ha colgado una etiqueta de «no conectar» en el seccionador, sin candado. ¿Está consignada?",
-      options: [
-        "Sí, porque la etiqueta ya avisa a todo el mundo",
-        "No: etiquetar sin bloquear no equivale a consignar",
-        "Sí, si además se avisa por megafonía a la planta",
-        "No, pero solo porque falta la firma en la etiqueta",
-      ],
+      options: ["Sí, porque la etiqueta ya avisa a todo el mundo","No: etiquetar sin bloquear no equivale a consignar","Sí, si además se avisa por megafonía a la planta","No, pero solo porque falta la firma en la etiqueta"],
       answer: 1,
       explain: "La NTP 1117 dice expresamente que el simple etiquetado del dispositivo de corte, sin su bloqueo, no equivale a la consignación de la máquina.",
     },
     {
       kind: "choice",
       q: "¿En qué orden van las cuatro acciones de la consignación según la NTP 1117?",
-      options: [
-        "Separar, bloquear, disipar o retener la energía acumulada, verificar",
-        "Bloquear, verificar, separar, disipar o retener la energía acumulada",
-        "Verificar, separar, disipar o retener la energía acumulada, bloquear",
-        "Disipar o retener la energía acumulada, separar, verificar, bloquear",
-      ],
+      options: ["Separar, bloquear, disipar o retener la energía acumulada, verificar","Bloquear, verificar, separar, disipar o retener la energía acumulada","Verificar, separar, disipar o retener la energía acumulada, bloquear","Disipar o retener la energía acumulada, separar, verificar, bloquear"],
       answer: 0,
       explain: "Primero se separa de las fuentes de energía, luego se bloquean los dispositivos de separación, después se disipa o retiene la energía acumulada y por último se verifica.",
     },
     {
       kind: "choice",
       q: "El seccionador de la centrífuga está abierto y con candado. Al acercarte oyes que la cesta todavía gira. El mecánico quiere abrir la tapa ya. ¿Qué haces?",
-      options: [
-        "Le dejas abrir, porque sin corriente ya no hay peligro",
-        "Le dejas abrir si se pone guantes y gafas de seguridad",
-        "No se abre: queda energía por inercia hasta la parada total",
-        "Quitas el candado un momento para frenar con el motor",
-      ],
+      options: ["Le dejas abrir, porque sin corriente ya no hay peligro","Le dejas abrir si se pone guantes y gafas de seguridad","No se abre: queda energía por inercia hasta la parada total","Quitas el candado un momento para frenar con el motor"],
       answer: 2,
       explain: "La NTP 1117 cita los elementos que siguen moviéndose por inercia como energía acumulada. Hay que disiparla (frenos, parada total) y verificar antes de dar el equipo por consignado.",
     },
     {
       kind: "choice",
       q: "Dos mecánicos y un electricista van a trabajar en el mismo agitador. Solo hay un candado, el del electricista. ¿Qué es lo correcto?",
-      options: [
-        "Con un candado basta si los tres están en la misma zona",
-        "El electricista deja su llave colgada junto al cuadro",
-        "Se quita el candado y se deja solo la etiqueta de aviso",
-        "Cada uno pone el suyo, con un adaptador de varios candados",
-      ],
+      options: ["Con un candado basta si los tres están en la misma zona","El electricista deja su llave colgada junto al cuadro","Se quita el candado y se deja solo la etiqueta de aviso","Cada uno pone el suyo, con un adaptador de varios candados"],
       answer: 3,
       explain: "La NTP 52 explicaba que el dispositivo debe admitir el candado de cada operario y que no puede accionarse hasta retirar el último; la NTP 1117 mantiene los dispositivos de uno o varios candados.",
     },
     {
       kind: "choice",
       q: "Antes de entrar en el reactor, el medidor marca 19 % de oxígeno con la ventilación en marcha. ¿Qué haces según la NTP 223?",
-      options: [
-        "Se entra, porque 19 % está muy cerca del 21 % del aire",
-        "No se entra así: el oxígeno no debe ser inferior al 20,5 %",
-        "Se entra un momento con una mascarilla contra el polvo",
-        "Se entra si la persona aguanta bien la respiración",
-      ],
+      options: ["Se entra, porque 19 % está muy cerca del 21 % del aire","No se entra así: el oxígeno no debe ser inferior al 20,5 %","Se entra un momento con una mascarilla contra el polvo","Se entra si la persona aguanta bien la respiración"],
       answer: 1,
       explain: "La NTP 223 fija que el oxígeno no debe ser inferior al 20,5 %; si no se consigue con aire fresco, el trabajo se hace con equipos respiratorios semiautónomos o autónomos.",
     },
     {
       kind: "choice",
       q: "Eres el vigilante en la boca del reactor. Tu compañero deja de contestar y lo ves caído en el fondo. No tienes equipo de respiración autónomo. ¿Qué haces?",
-      options: [
-        "Bajas rápido a por él aguantando la respiración",
-        "Te asomas dentro para ver mejor qué le ha pasado",
-        "Das la alarma y tiras del cable desde fuera, sin entrar",
-        "Vas tú mismo a buscar ayuda a la sala de control",
-      ],
+      options: ["Bajas rápido a por él aguantando la respiración","Te asomas dentro para ver mejor qué le ha pasado","Das la alarma y tiras del cable desde fuera, sin entrar","Vas tú mismo a buscar ayuda a la sala de control"],
       answer: 2,
       explain: "La NTP 340 indica que solo se penetra en la atmósfera peligrosa con equipo de respiración autónomo; si la víctima lleva arnés y cable, se la saca desde fuera cuanto antes y se pide ayuda.",
     },
     {
       kind: "choice",
       q: "Un reactor ha estado inertizado con nitrógeno y hay que entrar a inspeccionarlo. ¿Qué secuencia pide la NTP 340?",
-      options: [
-        "Cortar o desconectar el nitrógeno, ventilar con aire, medir en varios puntos",
-        "Abrir la boca de hombre, esperar diez minutos y entrar sin más medidas",
-        "Ventilar con oxígeno puro para recuperar antes el aire respirable",
-        "Medir una vez en la boca de hombre y entrar si no huele a nada",
-      ],
+      options: ["Cortar o desconectar el nitrógeno, ventilar con aire, medir en varios puntos","Abrir la boca de hombre, esperar diez minutos y entrar sin más medidas","Ventilar con oxígeno puro para recuperar antes el aire respirable","Medir una vez en la boca de hombre y entrar si no huele a nada"],
       answer: 0,
       explain: "La NTP 340 pide bloquear o desconectar las fuentes de gas inerte, ventilar con aire (nunca con oxígeno) y analizar la atmósfera en distintos puntos, repitiendo si hace falta. El nitrógeno no huele.",
     },

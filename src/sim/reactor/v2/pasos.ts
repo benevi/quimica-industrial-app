@@ -20,23 +20,23 @@ export type PasoGuia = {
 };
 
 const L = {
-  reactor: { slug: "reactor-a-fondo", titulo: "El reactor a fondo" },
-  inert: { slug: "inertizacion-a-fondo", titulo: "Inertización a fondo" },
+  reactor: { slug: "reactor-y-servicios", titulo: "El reactor y sus servicios" },
+  inert: { slug: "carga-e-inertizacion", titulo: "Carga de materiales e inertización" },
   fluidos: { slug: "fluidos-a-fondo", titulo: "Fluidos a fondo" },
   agit: { slug: "agitacion-a-fondo", titulo: "Agitación a fondo" },
-  lazos: { slug: "lazos-a-fondo", titulo: "Lazos de control a fondo" },
-  termo: { slug: "termoquimica-a-fondo", titulo: "Calor de reacción a fondo" },
-  dest: { slug: "destilacion-a-fondo", titulo: "Destilación a fondo" },
-  calor: { slug: "calor-y-frio-a-fondo", titulo: "Intercambio de calor y frío a fondo" },
-  extr: { slug: "extraccion-a-fondo", titulo: "Extracción líquido-líquido a fondo" },
-  kf: { slug: "karl-fischer-a-fondo", titulo: "El agua en la muestra a fondo" },
-  crist: { slug: "cristalizacion-a-fondo", titulo: "Cristalización a fondo" },
-  centr: { slug: "centrifuga-a-fondo", titulo: "La centrífuga a fondo" },
-  limp: { slug: "limpieza-a-fondo", titulo: "Limpieza de equipos a fondo" },
-  hoja: { slug: "hoja-de-produccion-a-fondo", titulo: "La hoja de producción a fondo" },
-  filtros: { slug: "filtros-a-fondo", titulo: "Filtros a fondo" },
-  secado: { slug: "secado-a-fondo", titulo: "Secado a fondo" },
-  envasado: { slug: "envasado-a-fondo", titulo: "Envasado a fondo" },
+  lazos: { slug: "lazos-de-control", titulo: "Lazos de control y controladores PID" },
+  termo: { slug: "calor-de-reaccion", titulo: "Calor de reacción y reacciones descontroladas" },
+  dest: { slug: "destilacion", titulo: "Destilación y concentración" },
+  calor: { slug: "frio-y-refrigeracion", titulo: "Intercambio de calor y frío" },
+  extr: { slug: "extraccion-liquido-liquido", titulo: "Extracción líquido-líquido y separación de fases" },
+  kf: { slug: "karl-fischer", titulo: "Valoración Karl Fischer: medir el agua" },
+  crist: { slug: "cristalizacion", titulo: "Cristalización" },
+  centr: { slug: "centrifuga", titulo: "La centrífuga" },
+  limp: { slug: "limpieza-de-equipos", titulo: "Limpieza de equipos y validación de limpieza" },
+  hoja: { slug: "buenas-practicas-documentacion", titulo: "Buenas prácticas de documentación" },
+  filtros: { slug: "filtros", titulo: "Filtros: Nutsche y filtro-secador" },
+  secado: { slug: "secaderos", titulo: "Secaderos" },
+  envasado: { slug: "envasado-y-etiquetado", titulo: "Envasado y etiquetado del API" },
 };
 
 /** Lectura de un instrumento con su unidad y si cumple (`ok` null si no aplica). */

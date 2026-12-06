@@ -1,16 +1,41 @@
 import type { Lesson } from "./types";
 
-export const metrologiaAFondo: Lesson = {
-  slug: "metrologia-a-fondo",
+export const metrologiaCalibracion: Lesson = {
+  slug: "metrologia-calibracion",
   level: 4,
-  order: 8,
-  title: "Metrología a fondo: error, incertidumbre, trazabilidad y calibración",
-  titleEn: "Metrology in depth: error, uncertainty, traceability and calibration",
-  minutes: 40,
-  summary:
-    "Qué es medir según el vocabulario internacional de metrología, los tipos de error, la estadística básica de unas lecturas repetidas, la incertidumbre con un presupuesto completo, cómo se compara un resultado con su especificación, la cadena de trazabilidad hasta el kilogramo y qué pasa con los lotes si un instrumento aparece fuera de tolerancia.",
+  order: 4,
+  title: "Metrología: calibración, exactitud y precisión",
+  titleEn: "Metrology and calibration",
+  minutes: 39,
+  summary: "Qué es medir según el vocabulario internacional de metrología, los tipos de error, la estadística básica de unas lecturas repetidas, la incertidumbre con un presupuesto completo, cómo se compara un resultado con su especificación, la cadena de trazabilidad hasta el kilogramo y qué pasa con los lotes si un instrumento aparece fuera de tolerancia.",
   body: `
-En la lección anterior viste las ideas básicas. Aquí, con definiciones oficiales y números, la pregunta de fondo: ¿cuánto te puedes fiar de un número?
+### Exactitud y precisión
+- **Exactitud** (*accuracy*): cuánto se acerca la medida al **valor verdadero**.
+- **Precisión** (*precision*): cuánto se parecen **entre sí** varias medidas repetidas.
+
+Piensa en una diana: dardos muy juntos pero lejos del centro = precisos pero no exactos. Dardos repartidos alrededor del centro = buena media (veracidad) pero poco precisos.
+
+### Errores
+- **Sistemático** (*systematic error*): siempre en el mismo sentido (balanza que marca 0,5 g de más). Afecta a la exactitud. La calibración lo **descubre y lo mide**; después se corrige **ajustando** el instrumento o aplicando la corrección que indica el certificado.
+- **Aleatorio** (*random error*): varía al azar. Afecta a la precisión y se reduce repitiendo medidas.
+
+### Calibración y verificación
+- **Calibración** (*calibration*): comparar el instrumento con un **patrón** de valor conocido y documentar la diferencia. Calibrar no cambia nada en el instrumento: solo dice cuánto se equivoca.
+- **Ajuste** (*adjustment*): actuar sobre el instrumento para que marque bien. Es una operación distinta; después de ajustar se vuelve a calibrar. Por eso los certificados dan el resultado «tal como se encontró» (*as found*) y «tal como se deja» (*as left*).
+- **Verificación** (*check*): comprobación rápida, a menudo diaria, de que sigue dentro de tolerancia.
+- **Trazabilidad metrológica**: el patrón se calibró con otro mejor, y así hasta los patrones nacionales e internacionales.
+
+Cada instrumento GMP (balanzas, termómetros, sondas de presión, pH-metros, cromatógrafos) tiene un **plan de calibración** con frecuencia y tolerancias. La etiqueta indica la fecha de la próxima calibración.
+
+### Incertidumbre (*uncertainty*)
+Ninguna medida es perfecta. La incertidumbre es el **margen** dentro del que está el valor verdadero con una probabilidad conocida: 25,37 ± 0,02 kg.
+
+### Instrumento fuera de calibración
+Si una calibración sale fuera de tolerancia, se investiga el **impacto** en todos los datos medidos con ese instrumento desde la última calibración correcta.
+
+---
+
+**A fondo.** Arriba viste las ideas básicas. Aquí, con definiciones oficiales y números, la pregunta de fondo: ¿cuánto te puedes fiar de un número?
 
 ### Medir es comparar
 El vocabulario internacional de metrología (VIM, documento JCGM 200 del Comité Conjunto de Guías en Metrología) es el diccionario oficial de esta materia. Sus definiciones, en lenguaje llano:
@@ -98,37 +123,6 @@ Cuatro escalones:
 
 ¿Por qué en cuadratura? Porque es muy improbable que todas las fuentes empujen a la vez y al máximo en el mismo sentido: sumarlas tal cual exageraría la duda.
 
-### Tipo A y tipo B
-El VIM distingue dos maneras de **evaluar** cada contribución:
-
-- **Tipo A** (*Type A evaluation*): por estadística de lecturas repetidas. Es la desviación típica que acabas de calcular: u = s para una sola lectura, o s / √n si usas la media de n lecturas.
-- **Tipo B** (*Type B evaluation*): por cualquier otra información. El VIM cita un certificado de calibración, un material de referencia certificado, la deriva, la clase de exactitud de un instrumento y límites deducidos de la experiencia.
-
-Las tres fórmulas tipo B más usadas:
-
-- **Certificado de calibración.** Da U y k. Se deshace la multiplicación: u = U / k. Si dice U = 0,010 kg con k = 2, u = 0,005 kg.
-- **Tolerancia o límite «± a»** sin más información. Cualquier valor entre −a y +a se toma como igual de probable: es la **distribución rectangular** (*rectangular distribution*). Su incertidumbre típica es **u = a / √3**. El manual de análisis elemental de la FDA pone el ejemplo de una pipeta con ±1 %: 1 / √3 = 0,58 %.
-- **Resolución** (*resolution*) de una pantalla digital. Si la última cifra salta de d en d, el valor real puede estar hasta media unidad de esa cifra por encima o por debajo: es una rectangular con a = d / 2, así que u = d / (2√3). Esta fórmula es de libro de texto: la GUM (JCGM 100:2008), que la recoge, no se pudo leer para esta lección.
-
-### Un presupuesto de incertidumbre completo
-Un **presupuesto de incertidumbre** (*uncertainty budget*) es, según el VIM, la lista de las contribuciones, su cálculo y su combinación. Valores de ejemplo para **una pesada de 25,00 kg** en la báscula WS-205:
-
-| Fuente | Tipo | Dato de partida | Cálculo | u (g) | u² (g²) |
-|---|---|---|---|---|---|
-| Repetibilidad | A | s = 6,7 g (las diez lecturas) | u = s, una sola lectura | 6,7 | 44,4 |
-| Calibración | B | Certificado: U = 10 g, k = 2 | 10 / 2 | 5,0 | 25,0 |
-| Resolución | B | d = 10 g | 10 / (2 × √3) | 2,9 | 8,3 |
-| Deriva entre calibraciones | B | Límite admitido ±20 g | 20 / √3 | 11,5 | 133,3 |
-| **Suma de cuadrados** | | | | | **211,1** |
-
-- Combinada: u_c = √211,1 = **14,5 g**.
-- Expandida: U = 2 × 14,5 = **29 g**, unos **0,03 kg**.
-- Resultado: **25,00 kg ± 0,03 kg** (k = 2, aproximadamente el 95 %).
-
-Fíjate en qué manda: la deriva aporta 133 de los 211 g². Para pesar mejor, más decimales en pantalla casi no ayudan; ayuda vigilar la deriva. Para eso sirve el presupuesto: dice dónde está la duda.
-
-En relativo: 29 g son el 0,12 % de 25 kg, pero el 1,5 % de 2 kg.
-
 ### Cómo se escribe un resultado
 Un resultado completo lleva: valor, incertidumbre, unidad, el factor k y la probabilidad. «25,00 kg ± 0,03 kg (k = 2, aproximadamente 95 %)».
 
@@ -200,6 +194,12 @@ Por eso:
 En planta manda siempre el procedimiento vigente (SOP): fija básculas, verificaciones, intervalos y reglas de decisión.
 `,
   plant: `
+La sonda de temperatura del reactor R-101 se calibra cada 6 meses. En la calibración marca 1,8 °C más de lo real y la tolerancia es ±1,0 °C. Se abre una desviación para evaluar los lotes fabricados desde la calibración anterior.
+
+---
+
+**A fondo.**
+
 Valores y códigos de ejemplo. Raúl carga 25,00 kg del intermedio ficticio IX-40 en el reactor R-301 usando la báscula WS-205. Antes de pesar mira la etiqueta: calibrada en marzo, próxima calibración en marzo del año siguiente. Hace la verificación diaria con la pesa patrón de 20,000 kg: marca 20,01 kg, dentro del criterio de ±0,02 kg del procedimiento. Lo anota y pesa.
 
 Días después, el producto seco del secadero SD-303 da en el laboratorio una riqueza de 98,3 % frente a una especificación de 98,0 a 102,0 %. Un compañero dice: «Está justo, pidamos que lo repitan». La supervisora explica que el método tiene una incertidumbre de unos 0,6 %, que los límites ya cuentan con esa variación y que la regla de decisión del laboratorio es comparar el resultado con el límite. Cumple. Repetir sin motivo para «asegurar» no está permitido.
@@ -207,6 +207,13 @@ Días después, el producto seco del secadero SD-303 da en el laboratorio una ri
 Meses más tarde, la calibración anual de la WS-205 encuentra un error de +0,08 kg con 50 kg, fuera del error máximo permitido de ±0,05 kg. Se retira la báscula, se abre una desviación y calidad saca la lista de lotes pesados con ella desde la última calibración correcta. Las verificaciones diarias muestran que empezó a fallar hace tres semanas: los dos lotes de ese periodo se evalúan con más detalle. Calidad mira en el certificado el error en el punto más cercano a cada carga y lo compara con la tolerancia de la receta antes de decidir.
 `,
   batchRecord: `
+- Instrumentos con número de identificación y calibración en vigor.
+- Verificaciones diarias registradas en sus cuadernos.
+
+---
+
+**A fondo.**
+
 - **Código de la báscula o del instrumento** usado en cada pesada o medida (WS-205, por ejemplo), para que se pueda rastrear si luego aparece fuera de tolerancia.
 - **Estado de calibración comprobado**: casilla o firma que confirma que la etiqueta estaba en vigor.
 - **Verificación diaria**: valor de la pesa patrón, lectura obtenida, criterio y resultado (cumple o no cumple), con fecha y firma.
@@ -214,7 +221,14 @@ Meses más tarde, la calibración anual de la WS-205 encuentra un error de +0,08
 - **Resultados del laboratorio** recibidos (riqueza, humedad) con su especificación y el «cumple» o «no cumple» del certificado de análisis, sin reinterpretarlos.
 - **Incidencias**: báscula con etiqueta vencida, verificación fallida o lectura inestable, anotadas y comunicadas en el momento.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Por qué los instrumentos se calibran y cómo distinguir un dato exacto de uno preciso." },
   terms: [
+    { es: "Exactitud", en: "Accuracy", def: "Proximidad de una medida al valor verdadero." },
+    { es: "Precisión", en: "Precision", def: "Proximidad entre medidas repetidas." },
+    { es: "Calibración", en: "Calibration", def: "Comparación documentada de un instrumento con un patrón." },
+    { es: "Patrón", en: "Standard / reference", def: "Objeto o material de valor conocido usado como referencia." },
+    { es: "Incertidumbre de medida", en: "Measurement uncertainty", def: "Margen que acompaña a una medida e indica su fiabilidad." },
+    { es: "Trazabilidad metrológica", en: "Metrological traceability", def: "Cadena ininterrumpida de calibraciones hasta un patrón nacional o internacional." },
     { es: "Mensurando", en: "Measurand", def: "Magnitud que se quiere medir, definida con el detalle necesario." },
     { es: "Valor verdadero", en: "True quantity value", def: "Valor que corresponde a la definición de la magnitud. En la práctica no se puede conocer." },
     { es: "Error de medida", en: "Measurement error", def: "Valor medido menos un valor de referencia." },
@@ -224,13 +238,32 @@ Meses más tarde, la calibración anual de la WS-205 encuentra un error de +0,08
     { es: "Reproducibilidad", en: "Reproducibility", def: "Precisión entre lugares, operadores y equipos distintos." },
     { es: "Desviación típica", en: "Standard deviation", def: "Medida de cuánto se separan las lecturas de su media; raíz de la suma de cuadrados de las desviaciones entre n − 1." },
     { es: "Coeficiente de variación", en: "Coefficient of variation (RSD)", def: "Desviación típica dividida entre la media, en porcentaje." },
-    { es: "Incertidumbre de medida", en: "Measurement uncertainty", def: "Parámetro que caracteriza la dispersión de los valores que se pueden atribuir razonablemente al mensurando." },
     { es: "Incertidumbre expandida", en: "Expanded uncertainty", def: "Incertidumbre combinada multiplicada por el factor de cobertura k; con k = 2, aproximadamente el 95 %." },
-    { es: "Presupuesto de incertidumbre", en: "Uncertainty budget", def: "Lista de las contribuciones a la incertidumbre, con su cálculo y su combinación." },
     { es: "Regla de decisión", en: "Decision rule", def: "Criterio, fijado de antemano, para declarar si un resultado cumple una especificación." },
     { es: "Acreditación", en: "Accreditation", def: "Reconocimiento formal de la competencia técnica de un laboratorio; en España la otorga ENAC." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "Cinco pesadas dan 10,52 · 10,51 · 10,52 · 10,53 · 10,52 g y el valor real es 10,00 g. La balanza es…",
+      options: ["Exacta y precisa","Precisa pero no exacta","Exacta pero no precisa","Ni exacta ni precisa"],
+      answer: 1,
+      explain: "Los valores están muy juntos (precisa) pero lejos del valor real (no exacta): error sistemático.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué tipo de error descubre y mide la calibración?",
+      options: ["El aleatorio","El sistemático","Ninguno","El de redondeo"],
+      answer: 1,
+      explain: "El error sistemático va siempre en el mismo sentido, así que al comparar con un patrón se ve y se mide. Corregirlo es el paso siguiente: ajustar el instrumento o aplicar la corrección del certificado.",
+    },
+    {
+      kind: "choice",
+      q: "Una sonda sale fuera de tolerancia en su calibración. Además de ajustarla, ¿qué hay que hacer?",
+      options: ["Nada más","Evaluar el impacto en los datos y lotes medidos desde la última calibración correcta","Cambiar la fecha de la etiqueta","Seguir usándola hasta la próxima"],
+      answer: 1,
+      explain: "Si la sonda medía mal, los lotes fabricados con ella pueden estar afectados: se abre una desviación.",
+    },
     {
       kind: "number",
       q: "Un pH-metro da cinco lecturas de la misma disolución tampón: 7,02 · 7,05 · 7,03 · 7,04 · 7,06. ¿Cuál es la media?",
@@ -257,14 +290,6 @@ Meses más tarde, la calibración anual de la WS-205 encuentra un error de +0,08
     },
     {
       kind: "number",
-      q: "Una medida de volumen tiene dos contribuciones independientes de incertidumbre típica: 0,03 mL y 0,04 mL. ¿Cuál es la incertidumbre típica combinada?",
-      answer: 0.05,
-      tolerance: 0.01,
-      unit: "mL",
-      explain: "En cuadratura: raíz de (0,03² + 0,04²) = raíz de (0,0009 + 0,0016) = raíz de 0,0025 = 0,05 mL. Sumarlas sin más (0,07) exageraría la duda.",
-    },
-    {
-      kind: "number",
       q: "La incertidumbre típica combinada de una pesada es 0,012 kg. ¿Cuál es la incertidumbre expandida con k = 2?",
       answer: 0.024,
       tolerance: 0.01,
@@ -272,58 +297,30 @@ Meses más tarde, la calibración anual de la WS-205 encuentra un error de +0,08
       explain: "U = k × u_c = 2 × 0,012 = 0,024 kg, que cubre aproximadamente el 95 % de los valores razonables.",
     },
     {
-      kind: "number",
-      q: "Una sonda tiene un error máximo permitido de ±0,5 °C y no se sabe nada más, así que se trata como una distribución rectangular. ¿Cuál es su incertidumbre típica, con dos decimales?",
-      answer: 0.29,
-      tolerance: 0.02,
-      unit: "°C",
-      explain: "Rectangular: u = a / raíz de 3 = 0,5 / 1,732 = 0,289, es decir, 0,29 °C.",
-    },
-    {
       kind: "choice",
       q: "Diez lecturas de una pesa patrón de 20,000 kg salen todas entre 20,04 y 20,05 kg. ¿Cómo describirías la báscula según el VIM?",
-      options: [
-        "Es precisa y de buena veracidad, porque las lecturas están juntas",
-        "Es precisa pero de veracidad pobre: tiene un sesgo de unos 0,04 kg",
-        "Es poco precisa, porque las lecturas no coinciden con el patrón",
-        "Es exacta, porque el error es pequeño comparado con 20 kg",
-      ],
+      options: ["Es precisa y de buena veracidad, porque las lecturas están juntas","Es precisa pero de veracidad pobre: tiene un sesgo de unos 0,04 kg","Es poco precisa, porque las lecturas no coinciden con el patrón","Es exacta, porque el error es pequeño comparado con 20 kg"],
       answer: 1,
       explain: "Lecturas muy juntas indican buena precisión (poco error aleatorio). Su media está desplazada respecto al patrón: eso es un error sistemático, un sesgo, que empeora la veracidad.",
     },
     {
       kind: "choice",
       q: "La especificación de riqueza es de 98,0 a 102,0 % y el laboratorio informa 98,3 %, con una incertidumbre expandida del método de 0,6 %. Un compañero quiere pedir que lo repitan. ¿Qué es lo correcto?",
-      options: [
-        "Pedir dos repeticiones y quedarse con la media de las tres",
-        "Considerar el lote fuera de especificación por estar cerca del límite",
-        "Restar la incertidumbre al resultado y declarar que no cumple",
-        "Aceptar el resultado: cumple según la regla de decisión del laboratorio",
-      ],
+      options: ["Pedir dos repeticiones y quedarse con la media de las tres","Considerar el lote fuera de especificación por estar cerca del límite","Restar la incertidumbre al resultado y declarar que no cumple","Aceptar el resultado: cumple según la regla de decisión del laboratorio"],
       answer: 3,
       explain: "En farmacia los límites ya tienen en cuenta la variación analítica normal y la regla de decisión, fijada de antemano, compara el resultado con el límite. 98,3 % cumple. Repetir sin motivo para buscar otro número no se permite.",
     },
     {
       kind: "choice",
       q: "La calibración anual de una báscula crítica la encuentra fuera de su error máximo permitido. Según ICH Q7 5.35, ¿qué hay que investigar?",
-      options: [
-        "El impacto en lo fabricado con ella desde la última calibración correcta",
-        "Solo el lote que se estaba pesando el día de la calibración",
-        "Nada: basta con ajustarla y volver a calibrarla antes de usarla",
-        "Solo los lotes de la última semana, si las pesadas parecían normales",
-      ],
+      options: ["El impacto en lo fabricado con ella desde la última calibración correcta","Solo el lote que se estaba pesando el día de la calibración","Nada: basta con ajustarla y volver a calibrarla antes de usarla","Solo los lotes de la última semana, si las pesadas parecían normales"],
       answer: 0,
       explain: "ICH Q7 5.35 pide investigar si la desviación pudo afectar a la calidad de los intermedios o API (principios activos farmacéuticos, *Active Pharmaceutical Ingredient*) fabricados con ese equipo desde la última calibración correcta. Las verificaciones diarias ayudan a acotar, pero no sustituyen la investigación.",
     },
     {
       kind: "choice",
       q: "Te llega el certificado de calibración externa de unas pesas patrón. ¿Qué dato, si falta, rompe la trazabilidad metrológica?",
-      options: [
-        "El nombre del técnico de planta que recibió el certificado",
-        "El color o el material de la caja en la que vienen las pesas",
-        "La incertidumbre de cada valor calibrado, con su factor k",
-        "La fecha prevista para la próxima limpieza de la sala de pesadas",
-      ],
+      options: ["El nombre del técnico de planta que recibió el certificado","El color o el material de la caja en la que vienen las pesas","La incertidumbre de cada valor calibrado, con su factor k","La fecha prevista para la próxima limpieza de la sala de pesadas"],
       answer: 2,
       explain: "El VIM define la trazabilidad como una cadena ininterrumpida de calibraciones en la que cada una contribuye a la incertidumbre. Sin la incertidumbre de cada punto no se puede saber cuánto se fía uno del patrón.",
     },

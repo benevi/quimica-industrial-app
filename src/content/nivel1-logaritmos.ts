@@ -3,17 +3,16 @@ import type { Lesson } from "./types";
 export const logaritmosYExponenciales: Lesson = {
   slug: "logaritmos-y-exponenciales",
   level: 1,
-  order: 10.9,
+  order: 8,
   title: "Logaritmos y exponenciales: las cuentas del pH, la presión de vapor y la velocidad",
   titleEn: "Logarithms and exponentials",
   minutes: 28,
-  summary:
-    "Exponentes con decimales, raíz cuadrada, el logaritmo decimal y sus tres reglas, las escalas logarítmicas, el número e y el ln, el crecimiento y el decaimiento exponencial, y las teclas de la calculadora para el pH, la ecuación de Antoine, la vida media, Arrhenius y los ciclos de inertización.",
+  summary: "Exponentes con decimales, raíz cuadrada, el logaritmo decimal y sus tres reglas, las escalas logarítmicas, el número e y el ln, el crecimiento y el decaimiento exponencial, y las teclas de la calculadora para el pH, la ecuación de Antoine, la vida media, Arrhenius y los ciclos de inertización.",
   body: `
 A partir de aquí vas a encontrar fórmulas con «log», «ln», «e» y exponentes con decimales: el pH, la presión de vapor de un disolvente, la velocidad de una reacción o los ciclos para quitar el oxígeno de un reactor. Basta con entender qué pregunta responde cada tecla y hacer las cuentas en orden. Esta lección parte de cero y resuelve cada ejemplo con las teclas de una calculadora científica.
 
 ### 1. Repaso: potencias y exponentes
-En «Las cuentas de planta a fondo: porcentajes, proporciones, redondeos y gráficas» viste las **potencias de diez** (*powers of ten*) y la notación científica: 10³ = 1000 y 10⁻³ = 0,001. Aquí solo hacen falta cuatro reglas más sobre el **exponente** (*exponent*), el número pequeño de arriba:
+En «Matemáticas útiles para planta» viste las **potencias de diez** (*powers of ten*) y la notación científica: 10³ = 1000 y 10⁻³ = 0,001. Aquí solo hacen falta cuatro reglas más sobre el **exponente** (*exponent*), el número pequeño de arriba:
 
 | Regla | Ejemplo | En palabras |
 |---|---|---|
@@ -29,7 +28,7 @@ En «Las cuentas de planta a fondo: porcentajes, proporciones, redondeos y gráf
 2. Teclea el exponente con el signo negativo de la tecla (−), no con la tecla de restar: (−) 4,76.
 3. Pulsa «=». Sale 1,7378 × 10⁻⁵, que se redondea a **1,74 × 10⁻⁵**.
 
-Comprobación a ojo: −4,76 está entre −5 y −4, así que el resultado tiene que estar entre 0,00001 y 0,0001. Cuadra. Este número es la constante de acidez (*acid dissociation constant*, Ka) del ácido acético, que verás en «Ácidos, bases y pH a fondo: medir, ajustar y neutralizar sin riesgos».
+Comprobación a ojo: −4,76 está entre −5 y −4, así que el resultado tiene que estar entre 0,00001 y 0,0001. Cuadra. Este número es la constante de acidez (*acid dissociation constant*, Ka) del ácido acético, que verás en «Ácidos, bases y pH».
 
 ### 2. La raíz cuadrada
 La **raíz cuadrada** (*square root*, √) responde a la pregunta «¿qué número, multiplicado por sí mismo, da este?». √9 = 3 porque 3 × 3 = 9. √0,01 = 0,1 porque 0,1 × 0,1 = 0,01. Es lo mismo que elevar a ½: √x = x^0,5. Por eso √10 = 10^0,5 = 3,162.
@@ -41,7 +40,7 @@ La **raíz cuadrada** (*square root*, √) responde a la pregunta «¿qué núme
 
 En la calculadora, abre la raíz y mete toda la división dentro: √( 0,333 ÷ ( 0,333 + 4 × 1 ) ) =. Si olvidas los paréntesis, la máquina hace la raíz solo del 0,333 y el resultado es otro.
 
-**Ejemplo resuelto 3.** √(1,74 × 10⁻⁵ × 0,1) = √(1,74 × 10⁻⁶) = **1,32 × 10⁻³**. Es la concentración de H⁺ de un ácido acético 0,1 mol/L: la verás en la lección «a fondo» de ácidos y bases.
+**Ejemplo resuelto 3.** √(1,74 × 10⁻⁵ × 0,1) = √(1,74 × 10⁻⁶) = **1,32 × 10⁻³**. Es la concentración de H⁺ de un ácido acético 0,1 mol/L: la verás en la lección «Ácidos, bases y pH».
 
 ### 3. El logaritmo decimal: la pregunta al revés
 El **logaritmo decimal** (*base-10 logarithm*, log) es la operación inversa de 10ˣ. Responde a: «¿a qué potencia hay que elevar 10 para obtener este número?».
@@ -72,12 +71,12 @@ Tres cosas que se ven en la tabla:
 - Con la regla 1, a mano: log (2,5 × 10⁻³) = log 2,5 + log 10⁻³ = 0,398 + (−3) = −2,602. Cambiado de signo, **pH = 2,60**.
 - Con la calculadora: (−) «log» ( 2,5 × 10ˣ (−) 3 ) =, o bien con la tecla de notación científica. Sale 2,60.
 
-**Ejemplo resuelto 7. Una resta de logaritmos.** En la lección «a fondo» de ácidos y bases verás la ecuación de Henderson-Hasselbalch (*Henderson-Hasselbalch equation*), pH = pKa + log ([base] / [ácido]). Con pKa = 4,76 (el pKa es −log Ka: −log 1,74 × 10⁻⁵ = 4,76, el número del ejemplo 1), 0,09 mol de base y 0,11 mol de ácido: log (0,09 / 0,11) = log 0,818 = −0,087. pH = 4,76 − 0,087 = **4,67**. Con la regla 2 se llega a lo mismo: log 0,09 − log 0,11 = −1,046 − (−0,959) = −0,087.
+**Ejemplo resuelto 7. Una resta de logaritmos.** En la lección «Ácidos, bases y pH» verás la ecuación de Henderson-Hasselbalch (*Henderson-Hasselbalch equation*), pH = pKa + log ([base] / [ácido]). Con pKa = 4,76 (el pKa es −log Ka: −log 1,74 × 10⁻⁵ = 4,76, el número del ejemplo 1), 0,09 mol de base y 0,11 mol de ácido: log (0,09 / 0,11) = log 0,818 = −0,087. pH = 4,76 − 0,087 = **4,67**. Con la regla 2 se llega a lo mismo: log 0,09 − log 0,11 = −1,046 − (−0,959) = −0,087.
 
 ### 5. Escalas logarítmicas: cada paso es un factor 10
 Una **escala logarítmica** (*logarithmic scale*) es la que cuenta potencias en vez de cantidades. La del pH es la más conocida: **cada unidad de pH es un factor 10** en la concentración de H⁺. Pasar de pH 5 a pH 3 no es «un poco más ácido»: la concentración de H⁺ pasa de 10⁻⁵ a 10⁻³ mol/L, es decir, se multiplica por 10⁻³ / 10⁻⁵ = **100**.
 
-**La presión de vapor con la ecuación de Antoine.** La **presión de vapor** (*vapour pressure*) de un líquido sube muy deprisa con la temperatura, y por eso se escribe con su logaritmo. Es la **ecuación de Antoine** (*Antoine equation*), que verás en «Diagramas de fases a fondo: cuándo algo es sólido, líquido o gas» y en «Destilación a fondo: reflujo, vacío y cambio de disolvente en el reactor»:
+**La presión de vapor con la ecuación de Antoine.** La **presión de vapor** (*vapour pressure*) de un líquido sube muy deprisa con la temperatura, y por eso se escribe con su logaritmo. Es la **ecuación de Antoine** (*Antoine equation*), que verás en «Diagramas de fases a fondo: cuándo algo es sólido, líquido o gas» y en «Destilación y concentración»:
 
 > log P = A − B / (C + T)
 
@@ -118,7 +117,7 @@ Su inversa es el **logaritmo neperiano** o natural (*natural logarithm*, ln): «
 
 > fracción que queda = e^(−k × t)
 
-k es la **constante de velocidad** (*rate constant*), en min⁻¹ o en h⁻¹. Lo verás en «Velocidad de reacción a fondo: por qué unas reacciones tardan horas y otras segundos» y en «Ley de velocidad y catalizadores a fondo».
+k es la **constante de velocidad** (*rate constant*), en min⁻¹ o en h⁻¹. Lo verás en «Velocidad de reacción y catalizadores» y en «Velocidad de reacción y catalizadores».
 
 **Ejemplo resuelto 10. La vida media en el reactor R-204 del simulador.** La reacción ficticia del simulador del reactor tiene k = 0,1 min⁻¹ a 70 °C. La **vida media** (*half-life*, t½) es el tiempo en que queda la mitad: e^(−k × t) = 0,5. Tomando ln en los dos lados, −k × t = ln 0,5 = −0,693, y despejando:
 
@@ -139,7 +138,7 @@ Al cabo de 20 min queda e^(−0,1 × 20) = e^(−2). Teclas: eˣ ( (−) 0,1 × 
 
 Diez grados menos y la reacción va 2,6 veces más lenta. Por qué eso es peligroso mientras se dosifica, lo verás en las lecciones de velocidad de reacción.
 
-**La inertización: una serie que se multiplica.** En cada ciclo de vacío y nitrógeno, el oxígeno se multiplica por el mismo factor, el cociente entre la presión baja y la alta en absoluta. Tras n ciclos: O₂ = 21 % × (P baja / P alta)ⁿ. Lo verás en «Inertización a fondo: por qué, cuánto y cómo se calcula».
+**La inertización: una serie que se multiplica.** En cada ciclo de vacío y nitrógeno, el oxígeno se multiplica por el mismo factor, el cociente entre la presión baja y la alta en absoluta. Tras n ciclos: O₂ = 21 % × (P baja / P alta)ⁿ. Lo verás en «Carga de materiales e inertización».
 
 **Ejemplo resuelto 13. ¿Cuántos ciclos para bajar de 21 % a menos de 2 %, con vacío a 200 mbar abs y nitrógeno hasta 1000 mbar abs?** El factor es 0,2. Hay que resolver 21 × 0,2ⁿ = 2. Con la regla 3 del logaritmo: n = log (2 / 21) / log 0,2 = (−1,021) / (−0,699) = 1,46. Los ciclos son enteros, así que se redondea hacia arriba: **2 ciclos**. Comprobación: 21 × 0,2 × 0,2 = 0,84 %. Con la bomba a 500 mbar abs, n = −1,021 / (−0,301) = 3,39: hacen falta **4 ciclos** (1,31 %).
 
@@ -188,7 +187,7 @@ Turno de mañana en el reactor ficticio R-204, con tolueno y el intermedio ficti
     {
       kind: "choice",
       q: "¿Cuánto vale log 0,005?",
-      options: ["−3,30", "−2,30", "2,30", "−0,70"],
+      options: ["−3,30","−2,30","2,30","−0,70"],
       answer: 1,
       explain: "Con la tecla log sale −2,30. Cuadra: 0,005 está entre 0,001 (log −3) y 0,01 (log −2).",
     },
@@ -251,19 +250,14 @@ Turno de mañana en el reactor ficticio R-204, con tolueno y el intermedio ficti
     {
       kind: "choice",
       q: "El pH de un lavado baja de 5 a 3. ¿Qué le ha pasado a la concentración de H⁺?",
-      options: ["Ha bajado a la mitad", "Ha subido un 2 %", "Se ha multiplicado por 2", "Se ha multiplicado por 100"],
+      options: ["Ha bajado a la mitad","Ha subido un 2 %","Se ha multiplicado por 2","Se ha multiplicado por 100"],
       answer: 3,
       explain: "Cada unidad de pH es un factor 10: de 10⁻⁵ a 10⁻³ mol/L, la concentración se multiplica por 10 × 10 = 100.",
     },
     {
       kind: "choice",
       q: "Un compañero calcula el pH de [H⁺] = 0,001 mol/L y le sale 6,91. ¿Qué ha pasado?",
-      options: [
-        "Ha usado la tecla ln en vez de log: el pH correcto es 3",
-        "La disolución es casi neutra",
-        "Ha olvidado pasar a kelvin",
-        "Ha usado la tecla 10ˣ en vez de log",
-      ],
+      options: ["Ha usado la tecla ln en vez de log: el pH correcto es 3","La disolución es casi neutra","Ha olvidado pasar a kelvin","Ha usado la tecla 10ˣ en vez de log"],
       answer: 0,
       explain: "−ln 0,001 = 6,91, porque ln x = 2,303 × log x. El pH se calcula con log: −log 0,001 = 3.",
     },

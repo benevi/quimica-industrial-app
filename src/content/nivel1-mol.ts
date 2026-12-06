@@ -1,16 +1,42 @@
 import type { Lesson } from "./types";
 
-export const molAFondo: Lesson = {
-  slug: "mol-a-fondo",
+export const elMol: Lesson = {
+  slug: "el-mol",
   level: 1,
-  order: 8,
-  title: "El mol a fondo: contar moléculas pesando, paso a paso",
-  titleEn: "The mole in depth: counting molecules by weighing, step by step",
-  minutes: 38,
-  summary:
-    "Por qué se cuentan las moléculas por paquetes, la definición oficial del mol, la masa molar con siete sustancias de planta, gramos, moles, moléculas y kilomoles, la composición en masa, la fórmula empírica, de litros a moles, los moles de un gas con P·V = n·R·T, todas las formas de dar una concentración y los errores típicos.",
+  order: 5,
+  title: "El mol: contar moléculas pesando",
+  titleEn: "The mole",
+  minutes: 37,
+  summary: "Por qué se cuentan las moléculas por paquetes, la definición oficial del mol, la masa molar con siete sustancias de planta, gramos, moles, moléculas y kilomoles, la composición en masa, la fórmula empírica, de litros a moles, los moles de un gas con P·V = n·R·T, todas las formas de dar una concentración y los errores típicos.",
   body: `
-En la lección «El mol: contar moléculas pesando» viste la idea y la fórmula n = m / M. Esta lección es de práctica: muchos ejemplos resueltos, paso a paso, con números de planta. Hazlos tú antes de leer la solución.
+### ¿Por qué el mol?
+Los átomos reaccionan **uno a uno** (o dos a uno…), pero no podemos contarlos. El **mol** (*mole*) es un "paquete" fijo de partículas: 6,022 × 10²³. Como una docena, pero enorme.
+
+### Masa molar (*molar mass*, M)
+Lo que pesa un mol, en **g/mol**. Se calcula sumando las masas atómicas:
+
+> Agua, H₂O: 2 × 1,008 + 16,00 = **18,02 g/mol**
+> Hidróxido de sodio, NaOH: 22,99 + 16,00 + 1,008 = **40,00 g/mol**
+
+### La fórmula clave
+> **moles = masa / masa molar**  (n = m / M)
+> **masa = moles × masa molar**
+
+Con kg en lugar de g obtienes **kmol** (mil moles). Las cuentas son iguales.
+
+### Equivalentes (*equivalents*, eq)
+Las hojas de producción expresan los reactivos en **equivalentes** respecto al material de partida:
+- "1,0 eq" = mismos moles que el material de partida.
+- "1,2 eq" = 20 % más moles (un exceso para asegurar que la reacción se completa).
+
+Pasos para calcular una carga:
+1. Moles del material de partida = masa / M.
+2. Moles del reactivo = moles de partida × eq.
+3. Masa del reactivo = moles × M del reactivo.
+
+---
+
+**A fondo.** Arriba viste la idea y la fórmula n = m / M. Esta lección es de práctica: muchos ejemplos resueltos, paso a paso, con números de planta. Hazlos tú antes de leer la solución.
 
 ### Por qué hace falta el mol
 En la tienda no se cuentan los huevos uno a uno: se piden por docenas. En la papelería el papel se vende por resmas de 500 hojas. Cuando las cosas son pequeñas y muchas, se cuentan por paquetes.
@@ -105,7 +131,7 @@ En un reactor se cargan kilos. Si divides **kilos** entre la masa molar, el resu
 
 Y al revés: si la hoja te da kilomoles, multiplicas por la masa molar y te salen kilos. 6,25 kmol de NaOH son 6,25 × 40 = 250 kg.
 
-Con kilomoles se calculan los equivalentes de las cargas («El mol: contar moléculas pesando») y lo que reacciona y se forma («Ecuaciones químicas y estequiometría», en el nivel 2). Aquí solo practicas el paso a moles.
+Con kilomoles se calculan los equivalentes de las cargas y lo que reacciona y se forma («Ecuaciones químicas y estequiometría», en el nivel 2). Aquí solo practicas el paso a moles.
 
 ### Composición en masa: cuánto pesa cada elemento
 La **composición en masa** (*mass percent composition*) dice qué parte del peso de un compuesto es de cada elemento:
@@ -168,7 +194,7 @@ Despejando: **n = P · V / (R · T)**. «Ideal» quiere decir que se toma el gas
 
 > P₂ = P₁ × T₂ / T₁ = 1,2 × 353,15 / 293,15 = **1,45 bar a**, o sea, 0,45 bar g.
 
-Si hubieras usado grados Celsius, 1,2 × 80 / 20 = 4,8 bar a: cuatro veces la presión de partida y más de tres veces el resultado correcto (1,45 bar a). Falso. Es la misma ecuación que la ley de Boyle, que verás en «Nitrógeno, aire comprimido y vacío a fondo», solo que allí se deja fija la temperatura y aquí el volumen. Un aviso: esta cuenta es solo para el gas. Si dentro hay disolvente, al calentar también se evapora y la presión sube mucho más; eso se ve en «El reactor a fondo».
+Si hubieras usado grados Celsius, 1,2 × 80 / 20 = 4,8 bar a: cuatro veces la presión de partida y más de tres veces el resultado correcto (1,45 bar a). Falso. Es la misma ecuación que la ley de Boyle, que verás en «Aire comprimido, nitrógeno y vacío», solo que allí se deja fija la temperatura y aquí el volumen. Un aviso: esta cuenta es solo para el gas. Si dentro hay disolvente, al calentar también se evapora y la presión sube mucho más; eso se ve en «El reactor y sus servicios».
 
 ### Concentraciones: todas las formas
 La **concentración** (*concentration*) dice cuánto soluto hay en una cantidad de disolución. La lección «Disoluciones y concentración» explica las diluciones y la riqueza de los productos comerciales; aquí tienes todas las formas con un ejemplo de cada una.
@@ -211,6 +237,18 @@ Muchos reactivos vienen en % m/m, pero a veces te piden mol/L. Hace falta la den
 Los números de esta lección son para aprender a hacer las cuentas. En planta manda siempre el procedimiento vigente (SOP): las masas molares, densidades, riquezas y concentraciones que valen son las de tu hoja de producción y los certificados de tus materiales.
 `,
   plant: `
+Partes de **50,0 kg** de un compuesto A (M = 151,2 g/mol) y hay que añadir **1,1 eq** de NaOH (M = 40,00 g/mol).
+
+1. kmol de A = 50,0 / 151,2 = 0,3307 kmol
+2. kmol de NaOH = 0,3307 × 1,1 = 0,3638 kmol
+3. Masa de NaOH = 0,3638 × 40,00 = **14,55 kg**
+
+El paracetamol tiene precisamente M = 151,2 g/mol: es un buen ejemplo para practicar.
+
+---
+
+**A fondo.**
+
 Turno de mañana en el reactor ficticio R-212. La etapa del intermedio ficticio KT-7 empieza así en la hoja: *«Cargar 600 L de metanol por FT-212. Cargar 250 kg de tolueno por báscula. Densidad de cálculo del metanol: 0,79 kg/L.»*
 
 Antes de empezar haces las cuentas para saber qué esperar. Metanol: 600 × 0,79 = 474 kg, que son 474 / 32 = 14,8 kmol. Tolueno: 250 / 92 = 2,72 kmol. Anotas en tu hoja los kilos de metanol que corresponden a los litros, para que la verificadora los compare.
@@ -222,6 +260,14 @@ Después la hoja pide una disolución de sosa al 50 % del depósito D-230 y da l
 Al terminar, el reactor queda cerrado con nitrógeno a 0,3 bar g y 22 °C, y la hoja avisa: *«No superar 1,0 bar g al calentar a reflujo.»* Tu compañero dice que, como pasarás de 22 a 64 °C, la presión se triplicará. Le enseñas la cuenta con kelvin: 1,3 × 337,15 / 295,15 = 1,48 bar a, unos 0,5 bar g solo por el gas. Lo que de verdad hará subir la presión es el vapor del metanol, y para eso está la consigna de la hoja y la alarma del sistema de control.
 `,
   batchRecord: `
+- Columna "eq" en la lista de materiales.
+- Pesos teóricos calculados a partir del peso real del material de partida.
+- Si el material de partida pesa algo distinto a lo previsto, las cargas se **recalculan** (y se verifican).
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) los moles aparecen sobre todo en la lista de materiales y en las cargas. Verás:
 
 - **Lista de materiales** con columnas de masa molar (g/mol), cantidad teórica (kg), kilomoles (kmol) y equivalentes.
@@ -234,11 +280,15 @@ En la hoja de producción (*batch record*) los moles aparecen sobre todo en la l
 
 Si una masa molar, una densidad o una riqueza de la hoja no coincide con la del certificado o la etiqueta, no se corrige por tu cuenta: se para y se avisa.
 `,
+  esencial: { minutes: 18, quiz: 2, summary: "El concepto más importante para entender una hoja de producción: moles, masa molar y equivalentes." },
   terms: [
-    { es: "Mol", en: "Mole (mol)", def: "Unidad de cantidad de sustancia: exactamente 6,022 140 76 × 10²³ entidades elementales, según el Real Decreto 2032/2009." },
+    { es: "Mol", en: "Mole (mol)", def: "Cantidad de sustancia con 6,022 × 10²³ partículas." },
+    { es: "Masa molar", en: "Molar mass (MW, M)", def: "Masa de un mol de sustancia, en g/mol." },
+    { es: "Equivalente", en: "Equivalent (eq, equiv.)", def: "Moles de un reactivo por cada mol de material de partida." },
+    { es: "Material de partida", en: "Starting material", def: "Sustancia principal de la que parte una etapa de síntesis." },
+    { es: "Exceso", en: "Excess", def: "Cantidad de reactivo por encima de la estrictamente necesaria." },
     { es: "Constante de Avogadro", en: "Avogadro constant (N_A)", def: "Número de entidades por mol: 6,022 140 76 × 10²³ mol⁻¹, un valor fijado por definición." },
     { es: "Entidad elemental", en: "Elementary entity", def: "Lo que se cuenta en un mol: un átomo, una molécula, un ion, un electrón u otra partícula especificada." },
-    { es: "Masa molar", en: "Molar mass (M)", def: "Masa de un mol de una sustancia, en g/mol; se calcula sumando las masas atómicas de su fórmula." },
     { es: "Kilomol", en: "Kilomole (kmol)", def: "Mil moles. Kilos divididos entre la masa molar dan kilomoles." },
     { es: "Composición en masa", en: "Mass percent composition", def: "Porcentaje del peso de un compuesto que corresponde a cada elemento." },
     { es: "Fórmula empírica", en: "Empirical formula", def: "Proporción más sencilla de átomos de un compuesto, obtenida del análisis elemental." },
@@ -251,6 +301,22 @@ Si una masa molar, una densidad o una riqueza de la hoja no coincide con la del 
     { es: "Riqueza", en: "Assay / purity", def: "Porcentaje en masa de la sustancia pura en un producto comercial, como la sosa al 50 %." },
   ],
   quiz: [
+    {
+      kind: "number",
+      q: "¿Cuántos moles hay en 80,0 g de NaOH (M = 40,00 g/mol)?",
+      answer: 2,
+      tolerance: 0.01,
+      unit: "mol",
+      explain: "80,0 / 40,00 = 2,00 mol.",
+    },
+    {
+      kind: "number",
+      q: "Tienes 0,500 kmol de material de partida y la hoja pide 1,5 eq de HCl (M = 36,46). ¿Cuántos kg de HCl puro?",
+      answer: 27.35,
+      tolerance: 0.01,
+      unit: "kg",
+      explain: "0,500 × 1,5 = 0,750 kmol; 0,750 × 36,46 = 27,35 kg.",
+    },
     {
       kind: "number",
       q: "Calcula la masa molar del ácido acetilsalicílico, C₉H₈O₄, con C = 12, H = 1 y O = 16.",
@@ -318,24 +384,14 @@ Si una masa molar, una densidad o una riqueza de la hoja no coincide con la del 
     {
       kind: "choice",
       q: "Un compañero dice que 100 kg de NaOH (M = 40) y 100 kg de paracetamol (M = 151) contienen las mismas moléculas, porque pesan lo mismo. ¿Qué le contestas?",
-      options: [
-        "Tiene razón: a igual peso, igual número de moléculas siempre",
-        "Tiene razón solo si los dos están a la misma temperatura",
-        "Hay más de paracetamol, porque su molécula es más grande",
-        "Hay más de NaOH: 2,5 kmol frente a 0,66 kmol de paracetamol",
-      ],
+      options: ["Tiene razón: a igual peso, igual número de moléculas siempre","Tiene razón solo si los dos están a la misma temperatura","Hay más de paracetamol, porque su molécula es más grande","Hay más de NaOH: 2,5 kmol frente a 0,66 kmol de paracetamol"],
       answer: 3,
       explain: "Los moles son masa entre masa molar: 100 / 40 = 2,5 kmol de NaOH y 100 / 151 = 0,66 kmol de paracetamol. Cada molécula de paracetamol pesa más, así que en el mismo peso caben menos.",
     },
     {
       kind: "choice",
       q: "Para calcular los moles de nitrógeno de un reactor con P · V = n · R · T, el manómetro marca 0,5 bar g. ¿Qué presión pones en la fórmula?",
-      options: [
-        "0,5 bar, que es lo que marca el manómetro de la tapa",
-        "La absoluta: 0,5 + 1 = 1,5 bar a, pasada a 150000 Pa",
-        "La absoluta, 1,5 bar a, escrita tal cual en bar en la fórmula",
-        "Da igual cuál, porque luego la temperatura va en grados Celsius",
-      ],
+      options: ["0,5 bar, que es lo que marca el manómetro de la tapa","La absoluta: 0,5 + 1 = 1,5 bar a, pasada a 150000 Pa","La absoluta, 1,5 bar a, escrita tal cual en bar en la fórmula","Da igual cuál, porque luego la temperatura va en grados Celsius"],
       answer: 1,
       explain: "La ecuación pide presión absoluta y, con R = 8,314, en pascales: 1,5 bar a = 150000 Pa. Con la manométrica salen un tercio de los moles, y la temperatura va en kelvin, no en grados Celsius.",
     },

@@ -22,12 +22,12 @@ export type PasoGuia = {
 };
 
 const L = {
-  reactor: { slug: "reactor-a-fondo", titulo: "El reactor a fondo" },
-  inert: { slug: "inertizacion-a-fondo", titulo: "Inertización a fondo" },
-  calor: { slug: "calor-y-frio-a-fondo", titulo: "Intercambio de calor y frío a fondo" },
-  termo: { slug: "termoquimica-a-fondo", titulo: "Calor de reacción a fondo" },
-  lazos: { slug: "lazos-a-fondo", titulo: "Lazos de control a fondo" },
-  instr: { slug: "instrumentos-a-fondo", titulo: "Instrumentos de medida a fondo" },
+  reactor: { slug: "reactor-y-servicios", titulo: "El reactor y sus servicios" },
+  inert: { slug: "carga-e-inertizacion", titulo: "Carga de materiales e inertización" },
+  calor: { slug: "frio-y-refrigeracion", titulo: "Intercambio de calor y frío" },
+  termo: { slug: "calor-de-reaccion", titulo: "Calor de reacción y reacciones descontroladas" },
+  lazos: { slug: "lazos-de-control", titulo: "Lazos de control y controladores PID" },
+  instr: { slug: "medidas-de-proceso", titulo: "Medidas de proceso: temperatura, presión, nivel y caudal" },
 };
 
 const between = (v: number, lo: number, hi: number) => v >= lo && v <= hi;
@@ -174,7 +174,7 @@ export const GUIA_PASOS: Record<PasoId, PasoGuia> = {
         { tag: "Impureza", texto: `${fmt(m.impureza, 2)} % (0,30 como máximo)`, ok: m.impureza <= 0.3 },
       ];
     },
-    leccion: { slug: "reactor-a-fondo", titulo: "El reactor a fondo" },
+    leccion: { slug: "reactor-y-servicios", titulo: "El reactor y sus servicios" },
   },
   enfriamiento: {
     objetivo: "Bajar la masa a 25 °C (entre 20 y 30) sin pasar de 50 °C de diferencia con la camisa.",
@@ -218,7 +218,7 @@ export const GUIA_PASOS: Record<PasoId, PasoGuia> = {
     porque:
       "Lo que no está escrito no ha pasado (ALCOA+). Calidad decide si el lote se libera con lo que hay en la hoja: una desviación explicada se evalúa; una escondida es un problema mucho mayor.",
     mirar: (s) => [{ tag: "Alarmas", texto: `${s.alarms.filter((a) => !a.acked).length} sin reconocer`, ok: s.alarms.every((a) => a.acked) }],
-    leccion: { slug: "desviaciones-y-capa-a-fondo", titulo: "Desviaciones y CAPA a fondo" },
+    leccion: { slug: "desviaciones", titulo: "Desviaciones, investigaciones y CAPA" },
   },
 };
 

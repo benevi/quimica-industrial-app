@@ -12,21 +12,46 @@ import { LessonMedia } from "@/components/LessonMedia";
 import { practicas } from "@/content/practica";
 import { GENERADORES } from "@/problemas/generadores";
 import { mediaFor } from "@/content/media";
+import { retiradas } from "@/content/retiradas";
+import { Redirige } from "@/components/sim/Redirige";
 
 export function generateStaticParams() {
-  return lessons.map((l) => ({ slug: l.slug }));
+  // También las lecciones retiradas el 6/12/2026, para que sus enlaces viejos lleven a la lección que las recoge
+  return [...lessons.map((l) => ({ slug: l.slug })), ...Object.keys(retiradas).map((slug) => ({ slug }))];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const l = getLesson(slug);
-  return { title: l ? `${l.title} · Aula de Química` : "Lección" };
+  const r = retiradas[slug];
+  return { title: l ? `${l.title} · Aula de Química` : r ? `${r.titulo} · Aula de Química` : "Lección" };
 }
 
 export default async function LessonPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const lesson = getLesson(slug);
-  if (!lesson) notFound();
+  if (!lesson) {
+    const r = retiradas[slug];
+    if (!r) notFound();
+    const destino = r.a ? getLesson(r.a) : undefined;
+    return destino ? (
+      <Redirige
+        href={`/leccion/${destino.slug}`}
+        texto={`La lección «${r.titulo}» se ha unido a «${destino.title}», que recoge su contenido.`}
+        seccion="Temario"
+        enlace={`Ir a «${destino.title}»`}
+        icon="book"
+      />
+    ) : (
+      <Redirige
+        href={`/nivel/${r.nivel}`}
+        texto={`La lección «${r.titulo}» se ha retirado del temario: lo que necesitas de ella está en las demás lecciones del nivel ${r.nivel}.`}
+        seccion="Temario"
+        enlace={`Ir al nivel ${r.nivel}`}
+        icon="book"
+      />
+    );
+  }
   const level = levelInfo(lesson.level);
   const siblings = lessonsOfLevel(lesson.level);
   const pos = siblings.findIndex((l) => l.slug === slug) + 1;

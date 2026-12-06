@@ -28,7 +28,7 @@ export const P2 = {
   alturaCamisa: 1.6, // m
   diametroR: 1.8, // m
   volMin: 500, // L de volumen mínimo de agitación
-  // Calor (v1, `reactor-a-fondo`)
+  // Calor (v1, `reactor-y-servicios`)
   U0: 300, // W/(m²·K) a 90 rpm
   rpmRef: 90,
   rpmMax: 120,
@@ -52,7 +52,7 @@ export const P2 = {
   mmTol: 0.09214, // kg/mol
   mmSoluto: 0.25, // kg/mol de B, AX-22 e impureza para Raoult (v1)
   antTol: { A: 6.95464, B: 1344.8, C: 219.482 }, // mmHg, °C (v1): 110,6 °C a 760 mmHg
-  antAgua: { A: 8.07131, B: 1730.63, C: 233.426 }, // mmHg, °C (`destilacion-a-fondo`)
+  antAgua: { A: 8.07131, B: 1730.63, C: 233.426 }, // mmHg, °C (`destilacion`)
   solubAguaTol: 0.0005, // fracción en masa de agua que se disuelve en el tolueno (VE)
   gotasOrg: 0.01, // kg de agua en gotas finas que no decantan por kg de tolueno (VE: con los 2311 kg de tolueno del lote,
   // unos 23 kg; más los 1,2 kg disueltos, los «unos 25 kg» que el apartado 3.7 da para el secado azeotrópico)
@@ -103,9 +103,9 @@ export const P2 = {
   aalFraccion: 0.2, // AAL-204C/206C: conductividad por debajo del 20 % de la de partida (VE)
   turnos: [8 * 3600, 16 * 3600], // 14:00 y 22:00
   // Fase 3: cabeza, secado y concentración (3.7)
-  tAz: 84.4, // °C del azeótropo tolueno-agua a 1013 mbar (`destilacion-a-fondo`)
-  hVapAgua: 2256e3, // J/kg (`destilacion-a-fondo`, Kuphaldt: 539,1 cal/g)
-  aguaEnVapor: 0.2, // fracción en masa de agua en el vapor del azeótropo (`destilacion-a-fondo`)
+  tAz: 84.4, // °C del azeótropo tolueno-agua a 1013 mbar (`destilacion`)
+  hVapAgua: 2256e3, // J/kg (`destilacion`, Kuphaldt: 539,1 cal/g)
+  aguaEnVapor: 0.2, // fracción en masa de agua en el vapor del azeótropo (`destilacion`)
   wRef: 5, // kg: escala de w/(w + 5) del secado (3.7)
   volS204: 160, // L de líquido en S-204 a partir de los que rebosa al reactor (VE; bola de 200 L)
   reboseAguaS204: 60, // L de agua en S-204 con los que el agua llega al rebose (3.7)
@@ -127,7 +127,7 @@ export const P2 = {
   kDisol: 0.01, // s⁻¹ de la disolución de cristales por debajo de la saturación (VE)
   nucleacionSeg: 120, // s en que cristaliza el 40 % de lo sobresaturado en la nucleación espontánea (3.10)
   hCrist: 120e3, // J/kg (VE)
-  costraDT: 15, // °C camisa-masa en la cristalización (VE, `cristalizacion-a-fondo`)
+  costraDT: 15, // °C camisa-masa en la cristalización (VE, `cristalizacion`)
   costraKg: 10, // kg pegados a la pared por la costra (VE)
   qP207: 100 / 60, // L/s (VE)
   sedimentaSeg: 120, // s en que se van al fondo los cristales sin agitar (VE, 3.9)
@@ -148,14 +148,14 @@ export const P2 = {
   retSoplado: 0.12, // kg/kg a los que tiende el soplado con N₂ (base húmeda 11 %) (VE)
   tauSoplado: 900, // s de la constante del escurrido con 1 bar de N₂ (VE)
   lavadoEf: 0.9, // fracción de las aguas madres retenidas que desplaza un volumen de lavado igual al retenido (VE)
-  lavadoEfGrietas: 0.3, // la misma con la torta agrietada: el lavado se va por las grietas (VE, `filtros-a-fondo`)
+  lavadoEfGrietas: 0.3, // la misma con la torta agrietada: el lavado se va por las grietas (VE, `filtros`)
   grietasSeg: 120, // s soplando con la torta descubierta antes de lavar a partir de los que se agrieta (VE)
   fnAreaCamisa: 6, // m² de camisa en pared y fondo del FN-210 (VE)
   fnUQuieta: 15, // W/(m²·K) de la torta sin agitar (VE)
   fnUAgitada: 35, // W/(m²·K) con las palas dentro girando (VE)
   fnCAcero: 2500 * 500, // J/K de las partes de acero que se calientan con el producto (2500 kg × 500 J/(kg·K)) (VE)
   fnTauCamisa: 600, // s de la constante de la camisa del FN-210 (VE)
-  xCritica: 0.2, // kg/kg: humedad crítica; la torta soplada ya está por debajo: todo el secado es periodo decreciente (VE, `secado-a-fondo`)
+  xCritica: 0.2, // kg/kg: humedad crítica; la torta soplada ya está por debajo: todo el secado es periodo decreciente (VE, `secaderos`)
   xEquilibrio: 0.0005, // kg/kg: humedad de equilibrio (VE)
   pastosa: 15, // % de LOD por encima del cual agitar hace bolas (VE)
   aglomeradosF: 0.6, // factor del periodo decreciente con bolas (VE)
@@ -184,8 +184,8 @@ export const solubilidad = (T: number) => P2.solA * Math.exp(T / P2.solB);
 export const tSaturacion = (gL: number) => P2.solB * Math.log(Math.max(gL, 1e-6) / P2.solA);
 
 /**
- * Densidad de cada componente, kg/L. Tolueno 0,87 (`densidad-a-fondo`). AX-21 y HA van a 0,87 para que la solución de
- * la lección (2610 kg) ocupe 3000 L, como en v1 y en `reactor-a-fondo`; B, AX-22, impureza y HX a 1,1 como B en v1;
+ * Densidad de cada componente, kg/L. Tolueno 0,87 (`densidad`). AX-21 y HA van a 0,87 para que la solución de
+ * la lección (2610 kg) ocupe 3000 L, como en v1 y en `reactor-y-servicios`; B, AX-22, impureza y HX a 1,1 como B en v1;
  * el resto VE. Volumen = Σ m/ρ.
  */
 export const RHO: Record<Componente, number> = {
@@ -193,7 +193,7 @@ export const RHO: Record<Componente, number> = {
   semilla: 1.3,
 };
 
-/** Calor específico, J/(kg·K): solución 1700 y B 2000 (v1, `reactor-a-fondo`); agua 4180; sales 1000 (VE). */
+/** Calor específico, J/(kg·K): solución 1700 y B 2000 (v1, `reactor-y-servicios`); agua 4180; sales 1000 (VE). */
 export const CP: Record<Componente, number> = {
   tol: 1700, ax21: 1700, ha: 1700, b: 2000, ax22: 2000, ax22s: 2000, imp: 2000, hx: 2000, agua: 4180, bic: 1000,
   sal: 1000, semilla: 2000,
@@ -278,7 +278,7 @@ export const aguaLibre = (m: Masa, gotas = true) => m.agua - aguaRetenida(m, got
 /**
  * Reparto en dos fases (3.3): el agua por encima de su solubilidad en el tolueno, las sales y el bicarbonato van a la
  * acuosa; el HX se reparte con K = 0,05 (fracción que queda en la orgánica = 1 / (1 + V_acuosa / (K × V_orgánica)),
- * `extraccion-a-fondo`); lo demás, a la orgánica.
+ * `extraccion-liquido-liquido`); lo demás, a la orgánica.
  */
 export function reparto(m: Masa, gotas = true) {
   const aguaDisuelta = aguaRetenida(m, gotas);
@@ -306,7 +306,7 @@ export function separarFases(m: Masa, gotas = true): { aq: Masa | null; org: Mas
   return { aq, org };
 }
 
-/** Conductividad de una fase acuosa, mS/cm (VE: lavado 1 unos 30, lavado 2 unos 3; `extraccion-a-fondo`). */
+/** Conductividad de una fase acuosa, mS/cm (VE: lavado 1 unos 30, lavado 2 unos 3; `extraccion-liquido-liquido`). */
 export function conductividad(m: Masa) {
   const r = reparto(m);
   if (r.aguaLibre <= 0.5) return 0.02;
@@ -315,7 +315,7 @@ export function conductividad(m: Masa) {
 
 export type TipoFondo = "vacio" | "acuosa" | "intermedia" | "banda" | "organica" | "suspension";
 
-/** Conductividad de cada capa respecto a la de la acuosa clara (VE: la caída brusca de `extraccion-a-fondo`). */
+/** Conductividad de cada capa respecto a la de la acuosa clara (VE: la caída brusca de `extraccion-liquido-liquido`). */
 const COND_CAPA: Record<TipoFondo, number> = { vacio: 0, acuosa: 1, intermedia: 0.6, banda: 0.5, organica: 0, suspension: 0 };
 
 /**
@@ -467,7 +467,7 @@ export function pSatTol(t: number) {
   return (Math.pow(10, a.A - a.B / (t + a.C)) / 760) * P2.pAtm;
 }
 
-/** Presión de vapor del agua pura, bar a (Antoine de `destilacion-a-fondo`). */
+/** Presión de vapor del agua pura, bar a (Antoine de `destilacion`). */
 export function pSatAgua(t: number) {
   const a = P2.antAgua;
   return (Math.pow(10, a.A - a.B / (t + a.C)) / 760) * P2.pAtm;

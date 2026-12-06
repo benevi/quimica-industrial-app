@@ -1,16 +1,42 @@
 import type { Lesson } from "./types";
 
-export const especificacionesAFondo: Lesson = {
-  slug: "especificaciones-a-fondo",
+export const especificacionesYMetodos: Lesson = {
+  slug: "especificaciones-y-metodos",
   level: 10,
-  order: 2,
-  title: "Especificaciones a fondo: qué tiene que cumplir un lote",
-  titleEn: "Specifications in depth",
-  minutes: 40,
-  summary:
-    "Qué es una especificación según ICH Q6A y quién la aprueba, los ensayos universales y específicos de un principio activo con su porqué en planta, de dónde sale cada límite (seguridad, ICH Q3A y Q3C, capacidad del proceso, lotes clínicos y estabilidad) con el árbol de decisión de Q6A resuelto, especificación de liberación frente a la de vida útil, controles en proceso, cómo se redondea y se compara un resultado con el límite, especificaciones de materias primas, intermedios y disolventes recuperados, y cómo se cambia una especificación.",
+  order: 1,
+  title: "Especificaciones y métodos analíticos",
+  titleEn: "Specifications and analytical procedures",
+  minutes: 44,
+  summary: "Qué es una especificación según ICH Q6A y quién la aprueba, los ensayos universales y específicos de un principio activo con su porqué en planta, de dónde sale cada límite (seguridad, ICH Q3A y Q3C, capacidad del proceso, lotes clínicos y estabilidad) con el árbol de decisión de Q6A resuelto, especificación de liberación frente a la de vida útil, controles en proceso, cómo se redondea y se compara un resultado con el límite, especificaciones de materias primas, intermedios y disolventes recuperados, y cómo se cambia una especificación.",
   body: `
-En «Especificaciones y métodos analíticos» viste la idea en una página. Aquí verás de dónde sale cada línea, quién la decide y cómo decide el laboratorio si tu lote cumple. Los umbrales de impurezas y disolventes están en «Impurezas a fondo: de dónde vienen, cuánto se permite y cómo las evita el operador» y «Disolventes a fondo: elegir, usar, recuperar y no dejar restos en el producto».
+### Especificación (*specification*)
+Lista de **ensayos**, **métodos** y **criterios de aceptación** que debe cumplir un material. Se aprueba y está registrada ante las autoridades. La guía de referencia es **ICH Q6A** (del Consejo Internacional de Armonización, *International Council for Harmonisation*).
+
+Ensayos típicos de un API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*):
+| Ensayo | Ejemplo de criterio |
+|---|---|
+| Aspecto | Polvo cristalino blanco |
+| Identificación (infrarrojo, IR, y cromatografía líquida, HPLC) | Conforme con el patrón |
+| Contenido (*assay*) | 98,0–102,0 % (sobre sustancia seca) |
+| Impurezas | Cada impureza conocida ≤ 0,15 %; no especificadas ≤ 0,10 %; totales ≤ 0,5 % |
+| Agua (Karl Fischer, KF) o pérdida por secado (*loss on drying*, LOD) | ≤ 0,5 % |
+| Disolventes residuales | Según ICH Q3C |
+| Cenizas sulfatadas | ≤ 0,1 % |
+| Impurezas elementales | Según ICH Q3D |
+| Tamaño de partícula | d90 (el 90 % de las partículas es menor) ≤ 100 µm |
+| Microbiología | Recuento de aerobios (TAMC) ≤ 10³ UFC/g (unidades formadoras de colonias, *colony-forming units*) |
+
+Los límites de impurezas siguen los **umbrales** de ICH Q3A, que dependen de la dosis diaria del fármaco.
+
+### Método analítico (*analytical procedure*)
+Documento que explica **cómo** hacer cada ensayo: equipo, reactivos, preparación, condiciones, idoneidad del sistema, cálculo. Puede ser de **farmacopea** (monografía) o **propio** de la empresa (y entonces debe validarse).
+
+### Especificaciones de proceso
+Además del producto final, hay especificaciones para **materias primas**, **intermedios** y **controles en proceso** (IPC). Los IPC de la hoja de producción son límites de proceso, no del producto final.
+
+---
+
+**A fondo.** Arriba viste la idea en una página. Aquí verás de dónde sale cada línea, quién la decide y cómo decide el laboratorio si tu lote cumple. Los umbrales de impurezas y disolventes están en «Impurezas en el API» y «Disolventes orgánicos y disolventes residuales».
 
 ### Qué es una especificación, con las palabras de la guía
 La guía **ICH Q6A** (del Consejo Internacional de Armonización, *International Council for Harmonisation*), sobre especificaciones de principios activos y medicamentos nuevos de síntesis química (versión de octubre de 1999), define la **especificación** (*specification*) como **una lista de ensayos, referencias a procedimientos analíticos y criterios de aceptación adecuados**, que son límites numéricos, intervalos u otros criterios para los ensayos descritos. Tiene tres piezas:
@@ -56,7 +82,7 @@ Q6A (3.3.1) añade **ensayos específicos** (*specific tests*), que se incluyen 
 | **Impurezas inorgánicas** | Según el proceso, por ejemplo restos de catalizador; las cenizas sulfatadas siguen la farmacopea | Filtración del catalizador y lavados |
 | **Límites microbianos** | Aerobios, hongos y levaduras y ausencia de bacterias como *Escherichia coli*, según producto, proceso y uso; endotoxinas si va a un inyectable | Higiene de la descarga y del envasado |
 
-Cada uno tiene su lección «a fondo» entre los niveles 3 y 9.
+Cada uno tiene su lección entre los niveles 3 y 9.
 
 ### De dónde sale cada límite
 Q6A (3.1.2) pide justificar **cada** ensayo y **cada** criterio con datos de desarrollo, farmacopea, lotes de toxicología y clínicos y estabilidad, contando con una variabilidad razonable del análisis y la fabricación. Las cinco fuentes de un límite:
@@ -192,6 +218,12 @@ Cada temperatura, tiempo, lavado y secado de tu hoja protege una línea de esta 
 Los números de esta lección son de ejemplo. En planta manda siempre el procedimiento vigente (SOP) y la especificación aprobada de tu producto.
 `,
   plant: `
+El CoA (certificado de análisis, *Certificate of Analysis*) de un intermedio dice "Impureza B: 0,12 %; límite ≤ 0,15 %". Cumple. Si hubiera salido 0,18 % sería OOS (resultado fuera de especificación, *out of specification*) y el intermedio no podría usarse sin una evaluación aprobada por calidad (QA).
+
+---
+
+**A fondo.**
+
 Turno de tarde. Descargas del secadero SD-430 el lote VR-260-0318 del principio activo ficticio VR-260. La hoja pide un IPC antes de descargar: **pérdida por secado ≤ 0,40 %** (valor de ejemplo). El primer resultado es 0,52 %. No es un OOS: es un control para decidir si el secado ha terminado. Sigues secando dos horas más, como dice la hoja, y el segundo da 0,31 %. Anotas los dos resultados con su hora, no solo el bueno.
 
 Una semana después, calidad te pide ayuda con el lote. El certificado interno dice: riqueza 98,6 % tal cual con agua 0,3 %, que sobre sustancia anhidra da 98,9 %; impureza VR-B 0,13 % (límite ≤ 0,14 %); metanol 2100 ppm (límite ≤ 3000 ppm). Todo cumple, pero VR-B suele salir en 0,07 %. Calidad lo trata como resultado fuera de tendencia y revisa la hoja contigo.
@@ -199,6 +231,12 @@ Una semana después, calidad te pide ayuda con el lote. El certificado interno d
 En tus anotaciones aparece la causa probable: el secado se alargó dos horas, y en la etapa anterior la torta esperó 9 horas en la centrífuga C-420 antes de pasar al secadero, cuando lo habitual son 3. VR-B es un producto de degradación y crece hasta la fecha de reanálisis: con 0,13 % el lote tiene muy poco margen. Calidad decide liberar con un seguimiento de estabilidad del lote y abre una acción para revisar el tiempo máximo de espera de la torta. Sin tus horas anotadas, nadie habría encontrado esa relación.
 `,
   batchRecord: `
+IPC con su límite en cada paso; el CoA final con la especificación del API.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) la especificación aparece de forma indirecta en muchas casillas:
 
 - **Materias primas**: código, lote, número de recepción y estado **aprobado** (cumplió su especificación de entrada); si un disolvente es recuperado, su número de lote de recuperación y su aprobación.
@@ -210,9 +248,13 @@ En la hoja de producción (*batch record*) la especificación aparece de forma i
 
 Se anota el valor real con sus decimales, nunca «cumple».
 `,
+  esencial: { minutes: 12, quiz: 3, summary: "Qué ensayos tiene un API, de dónde salen sus límites y cómo se relacionan con los métodos." },
   terms: [
-    { es: "Especificación", en: "Specification", def: "Lista de ensayos, referencias a procedimientos analíticos y criterios de aceptación que debe cumplir un material (ICH Q6A)." },
-    { es: "Criterio de aceptación", en: "Acceptance criterion", def: "Límite numérico, intervalo u otra medida para aceptar el resultado de un ensayo." },
+    { es: "Especificación", en: "Specification", def: "Lista de ensayos, métodos y límites que debe cumplir un material." },
+    { es: "Criterio de aceptación", en: "Acceptance criterion", def: "Límite numérico o descripción que debe cumplir un resultado." },
+    { es: "Monografía", en: "Monograph", def: "Texto de la farmacopea con la especificación de una sustancia." },
+    { es: "Método analítico", en: "Analytical procedure / method", def: "Instrucciones detalladas para realizar un ensayo." },
+    { es: "Sustancia seca", en: "Dried / anhydrous basis", def: "Resultado corregido por el agua o los volátiles de la muestra." },
     { es: "Ensayo universal", en: "Universal test", def: "Ensayo aplicable a todo principio activo: descripción, identificación, riqueza e impurezas." },
     { es: "Ensayo específico", en: "Specific test", def: "Ensayo que se incluye según el producto, como tamaño de partícula, forma polimórfica o agua." },
     { es: "Método indicador de estabilidad", en: "Stability-indicating procedure", def: "Método que distingue el producto de sus productos de degradación." },
@@ -227,6 +269,27 @@ Se anota el valor real con sus decimales, nunca «cumple».
     { es: "Redondeo", en: "Rounding", def: "Quitar cifras del final según la regla del 5, una sola vez y antes de comparar con el límite." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "¿Qué guía ICH trata de las especificaciones de sustancias activas?",
+      options: ["ICH Q6A","ICH Q7","ICH Q9","ICH Q3C"],
+      answer: 0,
+      explain: "ICH Q6A: especificaciones y criterios de aceptación.",
+    },
+    {
+      kind: "choice",
+      q: "Una impureza da 0,18 % y su límite es ≤ 0,15 %. El resultado es…",
+      options: ["Conforme","OOS (fuera de especificación)","OOT (resultado fuera de tendencia, *out of trend*)","No aplica"],
+      answer: 1,
+      explain: "Supera el criterio de aceptación.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué diferencia hay entre un límite de IPC y la especificación del API?",
+      options: ["Ninguna","El IPC es un límite de proceso para decidir si se continúa; la especificación es lo que debe cumplir el producto para liberarse","El IPC lo fija el cliente","La especificación solo existe para materias primas"],
+      answer: 1,
+      explain: "Los IPC controlan el proceso paso a paso; la especificación final decide la liberación del lote.",
+    },
     {
       kind: "number",
       q: "Una impureza da en cinco lotes de desarrollo una media de 0,05 % con una desviación típica de 0,007 %. No es un producto de degradación y su nivel cualificado es 0,15 %. Según el árbol de decisión 1 de ICH Q6A (media + 3 desviaciones típicas), ¿qué límite sale, en % con dos decimales?",
@@ -270,60 +333,35 @@ Se anota el valor real con sus decimales, nunca «cumple».
     {
       kind: "choice",
       q: "Límite de riqueza 98,0–102,0 %. El cálculo da 97,96 %. ¿Qué dice el laboratorio?",
-      options: [
-        "No cumple, porque 97,96 es menor que 98,0",
-        "Repite el análisis hasta que salga por encima de 98,0",
-        "Cumple: se informa 98,0 % y el extremo está incluido",
-        "Cumple solo si el siguiente lote sale mejor que este",
-      ],
+      options: ["No cumple, porque 97,96 es menor que 98,0","Repite el análisis hasta que salga por encima de 98,0","Cumple: se informa 98,0 % y el extremo está incluido","Cumple solo si el siguiente lote sale mejor que este"],
       answer: 2,
       explain: "Se redondea a los decimales del límite antes de comparar: 97,96 da 98,0, y los límites incluyen sus extremos, como explica el manual de laboratorio de la FDA.",
     },
     {
       kind: "choice",
       q: "¿Quién aprueba dentro de la empresa la especificación de un principio activo, según ICH Q7?",
-      options: [
-        "La unidad de calidad, que no puede delegar esa tarea",
-        "El jefe de turno de producción que fabrica el lote",
-        "El analista que hace el ensayo en el laboratorio",
-        "El cliente que compra el lote, en su pedido",
-      ],
+      options: ["La unidad de calidad, que no puede delegar esa tarea","El jefe de turno de producción que fabrica el lote","El analista que hace el ensayo en el laboratorio","El cliente que compra el lote, en su pedido"],
       answer: 0,
       explain: "ICH Q7 (2.22 y 11.12): aprobar todas las especificaciones es responsabilidad de la unidad de calidad, y no se delega.",
     },
     {
       kind: "choice",
       q: "El IPC de pérdida por secado da 0,52 % y la hoja pide ≤ 0,40 % antes de descargar. ¿Qué haces?",
-      options: [
-        "Abro una investigación OOS y paro el secadero ya",
-        "Descargo igual, porque el análisis final lo corregirá",
-        "Repito la muestra hasta que dé 0,40 % y anoto esa",
-        "Sigo secando como dice la hoja y repito el control",
-      ],
+      options: ["Abro una investigación OOS y paro el secadero ya","Descargo igual, porque el análisis final lo corregirá","Repito la muestra hasta que dé 0,40 % y anoto esa","Sigo secando como dice la hoja y repito el control"],
       answer: 3,
       explain: "Es un control para ajustar el proceso: ICH Q7 (8.36) dice que normalmente no hace falta investigación OOS. Se actúa como diga la hoja y se anotan todos los resultados.",
     },
     {
       kind: "choice",
       q: "Un lote sale con una impureza al 0,16 % y su límite es ≤ 0,15 %. Alguien propone subir el límite a 0,20 % para liberarlo. ¿Qué es lo correcto?",
-      options: [
-        "Subirlo, porque 0,20 % sigue siendo muy poco producto",
-        "Investigar el OOS; un cambio de límite va por control de cambios",
-        "Mezclar el lote con otro bueno para bajar el resultado",
-        "Cambiar el límite solo en la hoja de este lote concreto",
-      ],
+      options: ["Subirlo, porque 0,20 % sigue siendo muy poco producto","Investigar el OOS; un cambio de límite va por control de cambios","Mezclar el lote con otro bueno para bajar el resultado","Cambiar el límite solo en la hoja de este lote concreto"],
       answer: 1,
       explain: "ICH Q7 (13.11) somete los cambios de especificación al control de cambios y (8.41) prohíbe mezclar lotes fuera de especificación para que cumplan; el OOS se investiga.",
     },
     {
       kind: "choice",
       q: "Te traen metanol recuperado para la cristalización final. ¿Qué tiene que tener para poder cargarlo, según ICH Q7?",
-      options: [
-        "Solo una etiqueta escrita a mano que ponga «metanol»",
-        "Que huela igual que el metanol nuevo del bidón",
-        "Recuperación controlada, especificación cumplida y uso autorizado",
-        "Que lo haya destilado el turno anterior esta misma semana",
-      ],
+      options: ["Solo una etiqueta escrita a mano que ponga «metanol»","Que huela igual que el metanol nuevo del bidón","Recuperación controlada, especificación cumplida y uso autorizado","Que lo haya destilado el turno anterior esta misma semana"],
       answer: 2,
       explain: "ICH Q7 (14.41 y 14.43) permite reutilizar disolventes si la recuperación está controlada y cumplen su especificación antes de usarse, y su uso se documenta.",
     },

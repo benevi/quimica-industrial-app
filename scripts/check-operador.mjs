@@ -170,7 +170,7 @@ for (const [dep, v] of Object.entries(suyo)) if (raiz[dep] !== v) err(`operador/
 const conf = ["operador/next.config.ts"].map((f) => readFileSync(join(repo, f), "utf8")).join("\n");
 if (/youtube|phet/i.test(conf)) err("la CSP de la edición de operador (operador/next.config.ts) permite YouTube o PhET");
 
-const minutos = (ls) => ls.reduce((m, s) => m + (bySlug[s]?.minutes ?? 0), 0);
+const minutos = (ls) => ls.reduce((m, s) => m + (L.getLeccion(s)?.minutes ?? 0), 0);
 console.log(
   `Edición de operador: ${E.etapas.length} etapas, ${E.recorrido.length} lecciones básicas (${Math.round(minutos(E.recorrido) / 6) / 10} h) y ` +
     `${edicion.size - E.recorrido.length} de ampliación (${Math.round(minutos([...edicion].filter((s) => !E.recorrido.includes(s))) / 6) / 10} h); ` +

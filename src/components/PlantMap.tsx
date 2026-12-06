@@ -114,7 +114,7 @@ const support: Stage[] = [
     icon: "doc",
     what: "Cada paso queda registrado en la hoja de producción siguiendo ALCOA+. Si algo se sale de lo previsto, se abre una desviación.",
     you: "Escribes lo que haces cuando lo haces, firmas y no corriges con típex.",
-    lessons: ["gmp-e-ich-q7", "alcoa-plus", "buenas-practicas-documentacion", "desviaciones", "capa-y-control-de-cambios"],
+    lessons: ["gmp-e-ich-q7", "alcoa-plus", "buenas-practicas-documentacion", "desviaciones", "gestion-de-riesgos"],
   },
   {
     id: "lab",
@@ -122,7 +122,7 @@ const support: Stage[] = [
     icon: "flask",
     what: "Analiza materias primas, controles en proceso y producto final.",
     you: "Tomas las muestras con la etiqueta correcta y las entregas a tiempo.",
-    lessons: ["plan-de-muestreo", "toma-de-muestras", "hplc", "oos-y-oot"],
+    lessons: ["toma-de-muestras", "hplc", "oos-y-oot"],
   },
   {
     id: "control",
@@ -154,7 +154,7 @@ const support: Stage[] = [
     icon: "screen",
     what: "ERP para materiales, MES para la hoja electrónica, LIMS para el laboratorio. Todo con audit trail.",
     you: "Firmas con tu usuario y nunca compartes contraseña.",
-    lessons: ["erp-y-trazabilidad", "mes-y-ebr", "lims", "audit-trail-y-firma-electronica"],
+    lessons: ["sap-en-planta", "mes-y-ebr", "lims", "audit-trail-y-firma-electronica"],
   },
 ];
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { migrarProgreso } from "@/content/retiradas";
 
 const KEY = "quimica-app:progreso:v1";
 /** Aviso interno de que el progreso ha cambiado en esta pestaña (no es una clave de almacenamiento). */
@@ -12,7 +13,8 @@ export type Progress = Record<string, LessonProgress>;
 function read(): Progress {
   try {
     const raw = window.localStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as Progress) : {};
+    // Las lecciones retiradas el 6/12/2026 pasan su progreso a la lección que las recoge (src/content/retiradas.ts)
+    return raw ? migrarProgreso(JSON.parse(raw) as Progress) : {};
   } catch {
     return {};
   }

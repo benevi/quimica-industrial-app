@@ -3,14 +3,13 @@ import type { Lesson } from "./types";
 export const agitacionAFondo: Lesson = {
   slug: "agitacion-a-fondo",
   level: 12,
-  order: 2.5,
+  order: 2,
   title: "Agitación a fondo: rodetes, potencia y mezcla en el reactor",
   titleEn: "Agitation and mixing in depth",
   minutes: 38,
-  summary:
-    "Para qué se agita, cómo es un agitador por dentro, qué hace cada tipo de rodete, qué dicen el número de Reynolds y la potencia, por qué doblar las rpm multiplica el consumo por ocho y qué hace el operador si el agitador se para en mitad de una adición.",
+  summary: "Para qué se agita, cómo es un agitador por dentro, qué hace cada tipo de rodete, qué dicen el número de Reynolds y la potencia, por qué doblar las rpm multiplica el consumo por ocho y qué hace el operador si el agitador se para en mitad de una adición.",
   body: `
-En «El reactor a fondo» viste las piezas del reactor. Aquí nos quedamos solo con el agitador: por qué gira a la velocidad que gira, qué significan las rpm y los amperios de la pantalla y qué hacer cuando algo cambia. De él dependen la mezcla, la temperatura y, en una reacción que desprende calor, la seguridad.
+En «El reactor y sus servicios» viste las piezas del reactor. Aquí nos quedamos solo con el agitador: por qué gira a la velocidad que gira, qué significan las rpm y los amperios de la pantalla y qué hacer cuando algo cambia. De él dependen la mezcla, la temperatura y, en una reacción que desprende calor, la seguridad.
 
 ### Para qué se agita
 
@@ -39,7 +38,7 @@ El libro de texto de Tony Kuphaldt *Lessons in Industrial Instrumentation* lo re
 
 **El reductor.** Si el motor da 1450 rpm (valor de ejemplo) y el rodete debe girar a 90 rpm, el reductor divide la velocidad entre 1450 / 90 = **16,1**. Es como los piñones de una bicicleta: según Kuphaldt, en una pareja de engranajes el pequeño tiene más velocidad y menos par, y el grande más par y menos velocidad. El par (*torque*) es la fuerza de giro que hace falta para mover un líquido espeso.
 
-**El cierre mecánico doble.** Ya lo viste en «El reactor a fondo»: dos parejas de anillos y, entre ellas, un **líquido de barrera** (*barrier fluid*) a más presión que el reactor. Si una cara falla, lo que escapa es líquido de barrera y no vapores del reactor. Para ti son dos lecturas: **nivel** y **presión** del depósito de barrera, dentro de marcas antes de arrancar y durante todo el lote.
+**El cierre mecánico doble.** Ya lo viste en «El reactor y sus servicios»: dos parejas de anillos y, entre ellas, un **líquido de barrera** (*barrier fluid*) a más presión que el reactor. Si una cara falla, lo que escapa es líquido de barrera y no vapores del reactor. Para ti son dos lecturas: **nivel** y **presión** del depósito de barrera, dentro de marcas antes de arrancar y durante todo el lote.
 
 ### Los rodetes: cómo empuja cada uno
 
@@ -98,7 +97,7 @@ Compruébalo con las unidades: kg/m³ × 1/s³ × m⁵ = kg·m²/s³, que es jus
 
 En régimen turbulento y con deflectores, Np se mantiene casi constante, y entonces la fórmula dice dos cosas muy prácticas.
 
-**La velocidad va al cubo.** Si doblas las rpm, la potencia se multiplica por 2 × 2 × 2 = **8**. En «La centrífuga a fondo» verás que la fuerza G va con el cuadrado de las rpm; aquí es todavía más fuerte, con el cubo.
+**La velocidad va al cubo.** Si doblas las rpm, la potencia se multiplica por 2 × 2 × 2 = **8**. En «La centrífuga» verás que la fuerza G va con el cuadrado de las rpm; aquí es todavía más fuerte, con el cubo.
 
 **El diámetro va a la quinta.** Un rodete un poco más grande consume mucho más. Pasar de 0,9 a 1,0 m (un 11 % más) multiplica la potencia por (1,0 / 0,9)⁵ = **1,69**.
 
@@ -141,7 +140,7 @@ El rodete solo mueve el líquido que lo cubre. Con el rodete al aire o a medio c
 
 ### Agitación y calor: cómo se enlaza todo
 
-En «El reactor a fondo» viste que el calor que pasa por la camisa es Q = U × A × ΔT, y que U baja si no hay agitación. La NTP 528 lo concreta: la velocidad de transferencia de calor depende de la velocidad y el tipo de agitación, del tipo de superficie, del fluido y de la geometría del recipiente.
+En «El reactor y sus servicios» viste que el calor que pasa por la camisa es Q = U × A × ΔT, y que U baja si no hay agitación. La NTP 528 lo concreta: la velocidad de transferencia de calor depende de la velocidad y el tipo de agitación, del tipo de superficie, del fluido y de la geometría del recipiente.
 
 Una forma sencilla de imaginarlo: pegada a la pared hay una capa de líquido casi quieto que el calor cruza despacio. Agitar renueva esa capa; sin agitación, el líquido junto a la pared apenas cambia y U cae.
 
@@ -152,9 +151,9 @@ Una forma sencilla de imaginarlo: pegada a la pared hay una capa de líquido cas
 
 La camisa sigue fría, pero el frío ya no llega a la masa.
 
-**Y la acumulación.** En «Calor de reacción a fondo» y en «El reactor a fondo» viste que un reactivo que entra y no reacciona se acumula. Sin agitación el reactivo se queda en una zona, sin mezclarse. La NTP 527 del INSST lo dice así: la pérdida de agitación tiene dos efectos inmediatos, una mezcla pobre de los reactivos y una mala transferencia de calor. Una mezcla pobre lleva a acumular reactivos y, si hay más de una fase, a capas separadas que reaccionarán rápida y peligrosamente, **sobre todo si se restablece la agitación**.
+**Y la acumulación.** En «Calor de reacción y reacciones descontroladas» y en «El reactor y sus servicios» viste que un reactivo que entra y no reacciona se acumula. Sin agitación el reactivo se queda en una zona, sin mezclarse. La NTP 527 del INSST lo dice así: la pérdida de agitación tiene dos efectos inmediatos, una mezcla pobre de los reactivos y una mala transferencia de calor. Una mezcla pobre lleva a acumular reactivos y, si hay más de una fase, a capas separadas que reaccionarán rápida y peligrosamente, **sobre todo si se restablece la agitación**.
 
-**Ejemplo didáctico de por qué no se rearranca a la ligera.** Con los números de «El reactor a fondo» (cada kilo de reactivo desprende 150 kJ y la camisa retira como mucho unos 30 kW), imagina que el agitador se para y entran 100 kg de reactivo sin mezclarse antes de cortar la adición. Ahí hay 100 × 150 = 15000 kJ esperando. Si al rearrancar el agitador reacciona todo en 2 minutos, se liberan 15000 / 120 = **125 kW**, más de cuatro veces lo que puede retirar la camisa. Y cuanto más sube la temperatura, más rápido reacciona.
+**Ejemplo didáctico de por qué no se rearranca a la ligera.** Con los números de «El reactor y sus servicios» (cada kilo de reactivo desprende 150 kJ y la camisa retira como mucho unos 30 kW), imagina que el agitador se para y entran 100 kg de reactivo sin mezclarse antes de cortar la adición. Ahí hay 100 × 150 = 15000 kJ esperando. Si al rearrancar el agitador reacciona todo en 2 minutos, se liberan 15000 / 120 = **125 kW**, más de cuatro veces lo que puede retirar la camisa. Y cuanto más sube la temperatura, más rápido reacciona.
 
 ### Qué vigila el operador
 
@@ -240,12 +239,7 @@ El jefe de turno y el responsable de proceso revisan los datos y deciden. Manten
     {
       kind: "choice",
       q: "Durante una adición de reactivo, el agitador dispara y el enclavamiento para la bomba. El motor se deja rearmar. ¿Qué haces?",
-      options: [
-        "Rearmo el motor enseguida para que el frío vuelva a llegar a la masa",
-        "Reanudo la adición a la mitad de caudal hasta que vuelva la agitación",
-        "Confirmo la adición parada, no rearranco, aviso al responsable y anoto",
-        "Subo la consigna de rpm para compensar el tiempo que ha estado parado",
-      ],
+      options: ["Rearmo el motor enseguida para que el frío vuelva a llegar a la masa","Reanudo la adición a la mitad de caudal hasta que vuelva la agitación","Confirmo la adición parada, no rearranco, aviso al responsable y anoto","Subo la consigna de rpm para compensar el tiempo que ha estado parado"],
       answer: 2,
       explain: "Sin agitación el reactivo se acumula sin reaccionar. Según la NTP 527, al restablecer la agitación puede reaccionar rápida y peligrosamente, así que el rearranque lo decide el responsable.",
     },
@@ -260,12 +254,7 @@ El jefe de turno y el responsable de proceso revisan los datos y deciden. Manten
     {
       kind: "choice",
       q: "La pantalla marca las 90 rpm de la hoja, pero el consumo del motor ha bajado mucho respecto a lo habitual. ¿Qué puede indicar?",
-      options: [
-        "Que el rodete no está empujando líquido: nivel bajo, rodete al aire o suelto",
-        "Que la masa se ha vuelto más espesa y el agitador trabaja mejor",
-        "Que el líquido de barrera está a más presión de la necesaria",
-        "Que la camisa está retirando más calor del previsto",
-      ],
+      options: ["Que el rodete no está empujando líquido: nivel bajo, rodete al aire o suelto","Que la masa se ha vuelto más espesa y el agitador trabaja mejor","Que el líquido de barrera está a más presión de la necesaria","Que la camisa está retirando más calor del previsto"],
       answer: 0,
       explain: "Las rpm se miden en el motor o en el eje y pueden ser normales aunque el rodete no empuje nada. Un consumo que baja indica que el motor no mueve líquido. Por eso se miran las dos lecturas.",
     },
@@ -280,12 +269,7 @@ El jefe de turno y el responsable de proceso revisan los datos y deciden. Manten
     {
       kind: "choice",
       q: "En una suspensión de cristales, ¿qué tipo de flujo levanta mejor los sólidos del fondo?",
-      options: [
-        "El flujo radial, porque lanza el líquido contra la pared con fuerza",
-        "El flujo axial, porque el chorro barre el fondo y sube por la pared",
-        "El vórtice, porque concentra el giro del líquido en el centro",
-        "El flujo laminar, porque mueve el líquido en capas ordenadas",
-      ],
+      options: ["El flujo radial, porque lanza el líquido contra la pared con fuerza","El flujo axial, porque el chorro barre el fondo y sube por la pared","El vórtice, porque concentra el giro del líquido en el centro","El flujo laminar, porque mueve el líquido en capas ordenadas"],
       answer: 1,
       explain: "El rodete de palas inclinadas empuja el líquido a lo largo del eje: barre el fondo y arrastra los cristales hacia arriba. El vórtice y el flujo laminar mezclan mal.",
     },
@@ -300,12 +284,7 @@ El jefe de turno y el responsable de proceso revisan los datos y deciden. Manten
     {
       kind: "choice",
       q: "En la ronda ves que el nivel del depósito de líquido de barrera del cierre ha bajado desde el turno anterior. ¿Qué significa y qué haces?",
-      options: [
-        "Es normal: el líquido se gasta con el giro y se repone al final del lote",
-        "Indica que el reactor está a menos presión y conviene subirla",
-        "Indica que el agitador gira más deprisa y hay que bajar la consigna",
-        "El cierre está perdiendo líquido; aviso a mi responsable y lo anoto",
-      ],
+      options: ["Es normal: el líquido se gasta con el giro y se repone al final del lote","Indica que el reactor está a menos presión y conviene subirla","Indica que el agitador gira más deprisa y hay que bajar la consigna","El cierre está perdiendo líquido; aviso a mi responsable y lo anoto"],
       answer: 3,
       explain: "El nivel de barrera solo baja si el cierre pierde líquido, hacia fuera o hacia el reactor. Se avisa y se anota, porque el cierre deja de proteger.",
     },
@@ -320,12 +299,7 @@ El jefe de turno y el responsable de proceso revisan los datos y deciden. Manten
     {
       kind: "choice",
       q: "Has empezado a cargar el disolvente y el nivel todavía no cubre el rodete. Un compañero te dice que arranques ya el agitador para ganar tiempo. ¿Qué haces?",
-      options: [
-        "Lo arranco a la máxima velocidad para que salpique y moje las paredes",
-        "Espero a superar el volumen mínimo de agitación que fija la ficha del equipo",
-        "Lo arranco a poca velocidad, porque así el rodete no se daña",
-        "Lo arranco y enciendo la camisa para adelantar el calentamiento",
-      ],
+      options: ["Lo arranco a la máxima velocidad para que salpique y moje las paredes","Espero a superar el volumen mínimo de agitación que fija la ficha del equipo","Lo arranco a poca velocidad, porque así el rodete no se daña","Lo arranco y enciendo la camisa para adelantar el calentamiento"],
       answer: 1,
       explain: "Con el rodete al aire no se mezcla, las palas golpean al entrar y salir del líquido y la sonda puede medir el gas. Se arranca al superar el volumen mínimo.",
     },

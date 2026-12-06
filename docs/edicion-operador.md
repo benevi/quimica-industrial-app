@@ -107,7 +107,7 @@ disponible, retirada el 2/12/2026.
 - Qué son las GMP y la guía ICH Q7 (`gmp-e-ich-q7`, 15 min)
 - ALCOA+: datos en los que se puede confiar (`alcoa-plus`, 15 min)
 - Buenas prácticas de documentación (`buenas-practicas-documentacion`, 15 min)
-- La hoja de producción a fondo: de la instrucción maestra a la revisión del lote (`hoja-de-produccion-a-fondo`, 34 min)
+- La hoja de producción a fondo: de la instrucción maestra a la revisión del lote (`buenas-practicas-documentacion`, 34 min)
 - Desviaciones e investigaciones (`desviaciones`, 15 min)
 - El turno y el factor humano a fondo: relevo, comunicación y cómo se evitan los errores (`turno-y-factor-humano-a-fondo`, 38 min)
 
@@ -140,25 +140,25 @@ disponible, retirada el 2/12/2026.
 - Extracción líquido-líquido y separación de fases (`extraccion-liquido-liquido`, 15 min)
 - Destilación y concentración (`destilacion`, 15 min)
 - Cristalización (`cristalizacion`, 18 min)
-- Ampliación: El reactor a fondo: agitación, intercambio de calor y protecciones (`reactor-a-fondo`, 38 min)
-- Ampliación: Inertización a fondo: por qué, cuánto y cómo se calcula (`inertizacion-a-fondo`, 30 min)
+- Ampliación: El reactor a fondo: agitación, intercambio de calor y protecciones (`reactor-y-servicios`, 38 min)
+- Ampliación: Inertización a fondo: por qué, cuánto y cómo se calcula (`carga-e-inertizacion`, 30 min)
 
 ### 7. Filtros (1 lecciones, 12 min)
 
 - Filtros: Nutsche y filtro-secador (`filtros`, 12 min)
-- Ampliación: Filtros a fondo: el filtro Nutsche y el filtro-secador agitado, paso a paso (`filtros-a-fondo`, 32 min)
+- Ampliación: Filtros a fondo: el filtro Nutsche y el filtro-secador agitado, paso a paso (`filtros`, 32 min)
 
 ### 8. Centrífugas (1 lecciones, 15 min)
 
 - La centrífuga (`centrifuga`, 15 min)
-- Ampliación: La centrífuga a fondo: fuerza G, ciclo completo y qué hacer cuando vibra (`centrifuga-a-fondo`, 30 min)
+- Ampliación: La centrífuga a fondo: fuerza G, ciclo completo y qué hacer cuando vibra (`centrifuga`, 30 min)
 
 ### 9. Secaderos y salida del producto (3 lecciones, 42 min)
 
 - Secaderos (`secaderos`, 15 min)
 - Molienda, micronización y tamizado (`molienda-y-tamizado`, 12 min)
 - Envasado y etiquetado del API (`envasado-y-etiquetado`, 15 min)
-- Ampliación: El secado a fondo: la curva de secado y cuándo está seco (`secado-a-fondo`, 30 min)
+- Ampliación: El secado a fondo: la curva de secado y cuándo está seco (`secaderos`, 30 min)
 
 ### 10. Servicios de planta (5 lecciones, 69 min)
 

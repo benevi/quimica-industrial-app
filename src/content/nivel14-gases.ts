@@ -1,16 +1,37 @@
 import type { Lesson } from "./types";
 
-export const gasesDePlantaAFondo: Lesson = {
-  slug: "gases-de-planta-a-fondo",
+export const aireYNitrogeno: Lesson = {
+  slug: "aire-y-nitrogeno",
   level: 14,
-  order: 4,
-  title: "Nitrógeno, aire comprimido y vacío a fondo: los gases que mueven la planta",
-  titleEn: "Nitrogen, compressed air and vacuum in depth: the gases that run the plant",
-  minutes: 40,
-  summary:
-    "Qué gases hay en una planta de API y para qué sirve cada uno, la ley de Boyle con cuentas de botellas y de reactores, de dónde sale el nitrógeno, el nitrógeno líquido, la red y sus usos uno a uno, el aire comprimido y su agua, el vacío como servicio, las botellas, el aire con poco oxígeno y lo que piden ICH Q7 y el anexo 1.",
+  order: 2,
+  title: "Aire comprimido, nitrógeno y vacío",
+  titleEn: "Compressed air, nitrogen and vacuum",
+  minutes: 44,
+  summary: "Qué gases hay en una planta de API y para qué sirve cada uno, la ley de Boyle con cuentas de botellas y de reactores, de dónde sale el nitrógeno, el nitrógeno líquido, la red y sus usos uno a uno, el aire comprimido y su agua, el vacío como servicio, las botellas, el aire con poco oxígeno y lo que piden ICH Q7 y el anexo 1.",
   body: `
-En la lección anterior viste los gases de servicio en una página. En la de inertización calculaste los ciclos. Aquí vas a ver de dónde sale cada gas, cómo llega hasta tu reactor y qué vigilas tú cuando lo usas.
+### Aire comprimido (*compressed air*)
+- **Aire de instrumentos** (*instrument air*): mueve las válvulas neumáticas. Debe estar **seco** y **sin aceite**: si llega húmedo o sucio, las válvulas fallan.
+- **Aire de servicio** (*plant air*): herramientas, bombas de membrana.
+- **Aire respirable** (*breathing air*): para equipos de respiración con línea de aire; tiene requisitos propios.
+- La calidad se especifica según **ISO 8573-1** (partículas, agua y aceite).
+
+### Nitrógeno (*nitrogen*, N₂)
+Uso principal: **inertizar** (quitar el oxígeno para evitar incendios y explosiones), presurizar transferencias, secar, proteger productos sensibles al oxígeno.
+- Origen: **tanque de nitrógeno líquido** con evaporador o **generador PSA** (*Pressure Swing Adsorption*).
+- Si el N₂ toca el producto, se trata como un material: **pureza** controlada y **filtración** (por ejemplo 0,2 µm) en el punto de uso.
+
+### ⚠️ Asfixia por nitrógeno
+El aire tiene un **20,9 %** de oxígeno. El nitrógeno **no huele, no se ve y no avisa**: desplaza el oxígeno y una persona puede perder el conocimiento en segundos sin notar nada. Es una causa conocida de muertes en la industria.
+- Nunca asomar la cabeza por la boca de hombre de un reactor inertizado.
+- **Espacios confinados**: solo con permiso, medición de O₂ y vigilancia.
+- Respeta los **detectores de O₂** y las señales de zonas con riesgo de atmósfera pobre en oxígeno.
+
+### Vacío (*vacuum*)
+Para destilar, secar y transferir. Lo generan **bombas de vacío** (de anillo líquido, secas de tornillo…). Los vapores que salen se condensan antes de la bomba para recuperar disolvente y no contaminar.
+
+---
+
+**A fondo.** Arriba viste los gases de servicio en una página. En la de inertización calculaste los ciclos. Aquí vas a ver de dónde sale cada gas, cómo llega hasta tu reactor y qué vigilas tú cuando lo usas.
 
 ### Los gases de una planta de principios activos (API)
 
@@ -172,6 +193,12 @@ Para ti: un filtro de punto de uso tiene código, fecha de cambio y, si aplica, 
 Los números de esta lección sirven para entender. En planta manda siempre el procedimiento vigente (SOP): las presiones, los caudales, la pureza del gas y los límites son los de tu hoja y los de tu planta.
 `,
   plant: `
+Un compañero quiere mirar dentro de un reactor vacío pero inertizado para ver si quedan restos. Le paras: el reactor contiene nitrógeno. Tampoco vale asomarse "solo un momento" con una linterna: junto a la boca de hombre abierta ya falta oxígeno. Si hay que mirar dentro sin entrar, se hace por la mirilla o con una cámara, con iluminación apta para zona ATEX (con atmósfera explosiva) y sin acercar la cara a la boca. Si hay que acercarse o entrar, primero se ventila, se mide el O₂ y se sigue el procedimiento de espacio confinado con su permiso.
+
+---
+
+**A fondo.**
+
 Turno de tarde. Vas a trasvasar 3000 litros de disolución del intermedio ficticio LM-52 del reactor R-310 al filtro-secador FS-420, empujando con nitrógeno. La hoja dice: *«Presurizar R-310 con nitrógeno hasta 1,5 bar g. No superar 2,0 bar g. Venteo de FS-420 abierto al lavador.»*
 
 Antes miras el manómetro de la red de nitrógeno en el cuadro de la sala: 6,1 bar g (valor de ejemplo), lo normal. Compruebas el filtro de punto de uso FN-310: etiqueta con código y fecha de cambio en vigor. Lo anotas.
@@ -187,6 +214,13 @@ Compruebas que R-310 sigue con presión positiva: no ha entrado aire. Reanudas e
 Anotas la alarma, las horas de parada y de reanudación, y las presiones.
 `,
   batchRecord: `
+- Comprobación de inertización: "O₂ ≤ x % (lectura del analizador)".
+- Calidad del N₂ si toca el producto (filtro, integridad).
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) los gases aparecen en muchos pasos. Verás instrucciones con una presión y su unidad (bar g, bar a o mbar abs) y casillas como estas:
 
 - **Presión de nitrógeno aplicada** en un trasvase, con el valor real leído (1,5 bar g, no «conforme») y el máximo permitido.
@@ -202,7 +236,14 @@ Fuera de la hoja de lote, los servicios tienen sus propios registros: rondas de 
 
 Se anota lo que marca el instrumento, con su unidad completa. «200 mbar» sin «abs» es un dato que puede leerse de dos maneras.
 `,
+  esencial: { minutes: 12, quiz: 3, summary: "Los gases de servicio de la planta y el peligro invisible del nitrógeno." },
   terms: [
+    { es: "Aire de instrumentos", en: "Instrument air", def: "Aire seco y limpio que acciona válvulas e instrumentos." },
+    { es: "Nitrógeno", en: "Nitrogen (N₂)", def: "Gas inerte usado para eliminar el oxígeno de los equipos." },
+    { es: "Asfixia", en: "Asphyxiation", def: "Falta de oxígeno que puede causar pérdida de conocimiento y muerte." },
+    { es: "Espacio confinado", en: "Confined space", def: "Espacio cerrado con riesgo de atmósfera peligrosa; requiere permiso." },
+    { es: "Generador PSA", en: "Pressure Swing Adsorption generator", def: "Equipo que separa nitrógeno del aire." },
+    { es: "Bomba de vacío", en: "Vacuum pump", def: "Equipo que extrae gas para bajar la presión." },
     { es: "Ley de Boyle", en: "Boyle's law", def: "A temperatura constante, la presión absoluta de un gas por su volumen da siempre el mismo resultado: P1 × V1 = P2 × V2." },
     { es: "Metro cúbico normal", en: "Normal cubic metre (Nm³)", def: "Cantidad de gas que ocupa un metro cúbico en unas condiciones de referencia acordadas de presión y temperatura." },
     { es: "Tanque criogénico", en: "Cryogenic tank", def: "Depósito aislado que guarda un gas en forma de líquido muy frío, como el nitrógeno líquido." },
@@ -221,6 +262,28 @@ Se anota lo que marca el instrumento, con su unidad completa. «200 mbar» sin �
   quiz: [
     {
       kind: "number",
+      q: "¿Qué porcentaje de oxígeno tiene el aire normal?",
+      answer: 20.9,
+      tolerance: 0.01,
+      unit: "%",
+      explain: "El aire tiene un 20,9 % de oxígeno; el resto es casi todo nitrógeno.",
+    },
+    {
+      kind: "choice",
+      q: "¿Por qué es tan peligroso el nitrógeno?",
+      options: ["Porque es explosivo","Porque desplaza el oxígeno sin dar ningún aviso","Porque huele muy fuerte","Porque es corrosivo"],
+      answer: 1,
+      explain: "No se huele ni se ve: la asfixia puede llegar sin aviso.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué pasa si el aire de instrumentos llega húmedo y con aceite?",
+      options: ["Nada","Las válvulas neumáticas pueden fallar","Mejora el control","Se enfría el reactor"],
+      answer: 1,
+      explain: "El agua y el aceite dañan los actuadores y posicionadores.",
+    },
+    {
+      kind: "number",
       q: "Una botella de 50 litros contiene nitrógeno a 150 bar a. Con la ley de Boyle (cálculo ideal), ¿cuántos litros ocuparía todo ese gas a 1 bar a?",
       answer: 7500,
       tolerance: 0.01,
@@ -230,12 +293,7 @@ Se anota lo que marca el instrumento, con su unidad completa. «200 mbar» sin �
     {
       kind: "choice",
       q: "La manguera de tu equipo de línea de aire no encaja en la toma más cercana de la sala. Un compañero te ofrece un adaptador para que encaje. ¿Qué haces?",
-      options: [
-        "No lo uso: busco una toma de aire respirable identificada",
-        "Lo uso, porque todas las tomas de la sala llevan aire a presión",
-        "Lo uso solo si el manómetro de esa toma marca presión normal",
-        "Lo uso un momento y lo retiro en cuanto termine la tarea",
-      ],
+      options: ["No lo uso: busco una toma de aire respirable identificada","Lo uso, porque todas las tomas de la sala llevan aire a presión","Lo uso solo si el manómetro de esa toma marca presión normal","Lo uso un momento y lo retiro en cuanto termine la tarea"],
       answer: 0,
       explain: "Las conexiones son distintas a propósito para que no se confunda un gas con otro. Si no encaja, esa toma no es de aire respirable y puede ser de nitrógeno; un adaptador anula la protección.",
     },
@@ -258,12 +316,7 @@ Se anota lo que marca el instrumento, con su unidad completa. «200 mbar» sin �
     {
       kind: "choice",
       q: "En el panel aparece la alarma de baja presión de aire de instrumentos y la presión sigue cayendo. ¿Qué cabe esperar y qué haces?",
-      options: [
-        "Nada cambia: las válvulas se quedan donde estaban; sigo con la carga",
-        "Las válvulas neumáticas irán a su posición de fallo; aviso en el acto",
-        "Las válvulas se abrirán todas a la vez; cierro a mano el nitrógeno",
-        "Solo fallan los manómetros de la sala; lo anoto al final del turno",
-      ],
+      options: ["Nada cambia: las válvulas se quedan donde estaban; sigo con la carga","Las válvulas neumáticas irán a su posición de fallo; aviso en el acto","Las válvulas se abrirán todas a la vez; cierro a mano el nitrógeno","Solo fallan los manómetros de la sala; lo anoto al final del turno"],
       answer: 1,
       explain: "Sin aire, el muelle lleva cada válvula neumática a su posición de fallo, unas cerradas y otras abiertas. Es un fallo de servicio que se avisa de inmediato y se actúa según el procedimiento.",
     },
@@ -286,12 +339,7 @@ Se anota lo que marca el instrumento, con su unidad completa. «200 mbar» sin �
     {
       kind: "choice",
       q: "Tu detector personal de oxígeno empieza a pitar junto al tanque de nitrógeno líquido y ves una niebla blanca a ras de suelo. ¿Qué haces?",
-      options: [
-        "Me agacho para ver de qué punto de la tubería sale la niebla",
-        "Entro en la niebla a cerrar la válvula antes de que vaya a más",
-        "Salgo hacia aire limpio, aviso y no entro en la niebla",
-        "Apago el detector, que con el frío suele dar falsas alarmas",
-      ],
+      options: ["Me agacho para ver de qué punto de la tubería sale la niebla","Entro en la niebla a cerrar la válvula antes de que vaya a más","Salgo hacia aire limpio, aviso y no entro en la niebla","Apago el detector, que con el frío suele dar falsas alarmas"],
       answer: 2,
       explain: "La niebla suele ser la primera señal de una fuga de gas licuado: está muy fría, no deja ver y puede no tener oxígeno. La NTP 383 pide no entrar nunca en ella; se sale, se avisa y actúa personal con equipo adecuado.",
     },
@@ -306,12 +354,7 @@ Se anota lo que marca el instrumento, con su unidad completa. «200 mbar» sin �
     {
       kind: "choice",
       q: "Has conectado el regulador a una botella de nitrógeno nueva y quieres comprobar que la conexión no fuga. Además, la válvula va muy dura. ¿Qué es lo correcto?",
-      options: [
-        "Acercar un mechero a la conexión y abrir la válvula con una llave",
-        "Poner un poco de grasa en la rosca y apretar con más fuerza",
-        "Escuchar si silba y dar unos golpes a la válvula para soltarla",
-        "Agua jabonosa en la conexión; no forzar la válvula y devolverla",
-      ],
+      options: ["Acercar un mechero a la conexión y abrir la válvula con una llave","Poner un poco de grasa en la rosca y apretar con más fuerza","Escuchar si silba y dar unos golpes a la válvula para soltarla","Agua jabonosa en la conexión; no forzar la válvula y devolverla"],
       answer: 3,
       explain: "La NTP 397 indica comprobar la estanqueidad con agua jabonosa y prohíbe usar llama. Si la válvula presenta dificultad, la botella se devuelve al suministrador sin forzarla ni usar herramientas, y no se engrasa.",
     },

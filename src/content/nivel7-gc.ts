@@ -1,16 +1,33 @@
 import type { Lesson } from "./types";
 
-export const gcAFondo: Lesson = {
-  slug: "gc-a-fondo",
+export const cromatografiaDeGases: Lesson = {
+  slug: "cromatografia-de-gases",
   level: 7,
-  order: 10,
-  title: "Cromatografía de gases a fondo: medir los disolventes que quedan en el producto",
-  titleEn: "Gas chromatography in depth: measuring the solvents left in the product",
-  minutes: 38,
-  summary:
-    "Qué se puede medir con gases y qué no, el cromatógrafo pieza a pieza (gas portador, inyector, columna capilar, horno y detector de llama), el espacio de cabeza desde cero, el análisis de disolventes residuales de un lote con dos cuentas completas por patrón externo, los fallos típicos, la seguridad con hidrógeno y botellas, y por qué tu muestra de fin de secado decide el resultado.",
+  order: 4,
+  title: "Cromatografía de gases (GC)",
+  titleEn: "Gas chromatography",
+  minutes: 42,
+  summary: "Qué se puede medir con gases y qué no, el cromatógrafo pieza a pieza (gas portador, inyector, columna capilar, horno y detector de llama), el espacio de cabeza desde cero, el análisis de disolventes residuales de un lote con dos cuentas completas por patrón externo, los fallos típicos, la seguridad con hidrógeno y botellas, y por qué tu muestra de fin de secado decide el resultado.",
   body: `
-En «Cromatografía de gases (GC)» viste el esquema. Aquí vas a abrir el equipo y seguir una muestra de tu secadero hasta el número que vuelve a planta. La teoría de la separación está en «Cromatografía a fondo», y las clases y límites de la guía ICH Q3C (del Consejo Internacional de Armonización, *International Council for Harmonisation*), en «Disolventes a fondo». Aquí no se repiten.
+### Cómo funciona
+- **Gas portador** (*carrier gas*): helio, hidrógeno o nitrógeno; es la fase móvil.
+- **Inyector** caliente: vaporiza la muestra.
+- **Columna capilar** muy larga (decenas de metros) dentro de un **horno** cuya temperatura sube durante el análisis (*temperature programme*).
+- **Detector**: el más común es el **FID** (*Flame Ionization Detector*), que quema lo que sale y detecta los compuestos orgánicos. También **MS**.
+
+### Espacio de cabeza (*headspace*)
+Para **disolventes residuales** no se inyecta el API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*). La muestra se disuelve en un vial cerrado que se **calienta**; los disolventes pasan al gas de encima (el espacio de cabeza) y se inyecta solo ese gas. Así el API no ensucia el equipo.
+
+### Disolventes residuales (ICH Q3C)
+| Clase | Significado | Ejemplos |
+|---|---|---|
+| 1 | Evitar (tóxicos graves o dañinos para el medio ambiente) | Benceno, tetracloruro de carbono |
+| 2 | Limitar (límites en ppm) | Metanol (3000 ppm), tolueno (890 ppm), diclorometano (600 ppm), acetonitrilo (410 ppm), THF (720 ppm) |
+| 3 | Baja toxicidad (en general ≤ 5000 ppm) | Etanol, acetona, isopropanol, acetato de etilo, heptano |
+
+---
+
+**A fondo.** Arriba viste el esquema. Aquí vas a abrir el equipo y seguir una muestra de tu secadero hasta el número que vuelve a planta. La teoría de la separación está en «Cromatografía: cómo se separan las mezclas», y las clases y límites de la guía ICH Q3C (del Consejo Internacional de Armonización, *International Council for Harmonisation*), en «Disolventes orgánicos y disolventes residuales». Aquí no se repiten.
 
 ### Por qué con gases, y qué no se puede medir así
 En la **cromatografía de gases** (*gas chromatography*, GC) las sustancias viajan dentro de un tubo arrastradas por un gas. Para eso, primero tienen que convertirse en gas: el manual de análisis de la FDA (*Pesticide Analytical Manual*, capítulo 5) dice que la técnica solo sirve para sustancias que **se pueden evaporar sin descomponerse**. Si algo se rompe con el calor antes de evaporarse, se mide por cromatografía de líquidos (HPLC).
@@ -84,13 +101,13 @@ La solución es el **espacio de cabeza** (*headspace*, HS):
 4. Los disolventes del producto pasan en parte al gas que hay encima del líquido. El API se queda abajo.
 5. Una aguja pincha el tapón, toma un volumen del gas y lo inyecta en el cromatógrafo.
 
-¿Por qué funciona? Por la **presión de vapor** (*vapour pressure*), las «ganas de escapar» de un líquido que viste en «La materia a fondo». Al calentar, esas ganas crecen y pasa más disolvente al gas. Como el vial está cerrado, al cabo de un rato se llega a un reparto estable entre líquido y gas: el **equilibrio** (*equilibrium*). Es como una botella de refresco cerrada: el gas de arriba y el líquido de abajo se ponen de acuerdo, y mientras no la abras, ese reparto no cambia.
+¿Por qué funciona? Por la **presión de vapor** (*vapour pressure*), las «ganas de escapar» de un líquido que viste en «La materia y sus estados». Al calentar, esas ganas crecen y pasa más disolvente al gas. Como el vial está cerrado, al cabo de un rato se llega a un reparto estable entre líquido y gas: el **equilibrio** (*equilibrium*). Es como una botella de refresco cerrada: el gas de arriba y el líquido de abajo se ponen de acuerdo, y mientras no la abras, ese reparto no cambia.
 
 Dos parámetros lo gobiernan: la **temperatura del vial** y el **tiempo de equilibrio**. Un ejemplo real, del boletín LIB 4674 de la FDA (benceno por espacio de cabeza): vial de 20 mL, unos 0,5 g de muestra en 5,000 mL de líquido, 90 °C durante 1200 segundos (20 minutos), agitando.
 
 Muestra y patrón se tratan igual: mismo vial, mismo volumen de líquido, misma temperatura y mismo tiempo. Es el método habitual para disolventes residuales: mide lo volátil y deja fuera lo que ensucia.
 
-Ojo con el nombre: en «Conservación, custodia y trazabilidad de muestras a fondo», «espacio de cabeza» es el aire que queda en tu frasco de muestra. Misma física: lo que escapa del producto va a ese aire.
+Ojo con el nombre: en «Conservación, transporte y cadena de custodia», «espacio de cabeza» es el aire que queda en tu frasco de muestra. Misma física: lo que escapa del producto va a ese aire.
 
 ### El análisis de un lote, paso a paso
 **1. Qué disolventes.** Los del proceso: según ICH Q3C (apartado 3.5), el del último paso y los de pasos anteriores que el proceso no elimina siempre. Si tu lote usó metanol y tolueno, el método busca esos dos.
@@ -128,27 +145,7 @@ Un microgramo por gramo es una parte por millón, porque un gramo tiene un mill�
 - µg en la muestra: 435 × 26 900 / 31 800 = 368,0 µg.
 - Resultado: 368,0 / 0,5012 = **734 ppm**.
 
-**7. Comparar con la especificación.** El laboratorio compara cada resultado con el límite de la especificación de tu producto, que sale de ICH Q3C y se explica en «Disolventes a fondo». Si se pasa, ICH Q7 (apartado 11.15) pide investigar y documentar el resultado fuera de especificación.
-
-### Orden de salida
-¿Quién sale antes? Dos cosas mandan, de forma cualitativa:
-
-- **El punto de ebullición.** Lo que hierve más bajo pasa al gas con más facilidad y sale antes. Funciona muy bien dentro de una misma familia: el heptano (98 °C) antes que el tolueno (111 °C), el metanol (65 °C) antes que el etanol (78 °C).
-- **La polaridad.** Cuanto más se parece una sustancia a la fase estacionaria, más se entretiene en ella. Por eso dos sustancias con la misma ebullición pueden salir separadas, y el orden cambia de una columna a otra.
-
-En el cromatograma del patrón del boletín LIB 4670 los alcoholes salen en el orden metanol, etanol, isopropanol, el mismo que su ebullición (65, 78 y 82 °C), y después el acetonitrilo, que hierve como el isopropanol. Un **cromatograma** (*chromatogram*) de ejemplo:
-
-| Disolvente | Ebullición (°C) | Tiempo de retención (valor de ejemplo, min) |
-|---|---|---|
-| Metanol | 65 | 3,4 |
-| Etanol | 78 | 4,6 |
-| Acetona | 56 | 5,1 |
-| Isopropanol | 82 | 5,6 |
-| Acetato de etilo | 77 | 9,3 |
-| Heptano | 98 | 10,8 |
-| Tolueno | 111 | 14,2 |
-
-Los tiempos son inventados; la acetona muestra que la ebullición sola no basta. El orden real lo da el patrón en la columna del método.
+**7. Comparar con la especificación.** El laboratorio compara cada resultado con el límite de la especificación de tu producto, que sale de ICH Q3C y se explica en «Disolventes orgánicos y disolventes residuales». Si se pasa, ICH Q7 (apartado 11.15) pide investigar y documentar el resultado fuera de especificación.
 
 ### Problemas típicos
 | Lo que se ve | Qué ha pasado | Efecto |
@@ -171,13 +168,19 @@ Contra el arrastre y la contaminación se inyectan blancos de forma rutinaria, c
 ### Por qué te importa a ti
 **El secado se libera con este número.** El secadero no se para cuando «parece seco»: se para cuando los disolventes residuales cumplen. ICH Q7 (apartado 14.21) aclara que seguir con un paso después de que un control en proceso dice que no ha terminado es parte del proceso normal, no un reprocesado. Si el análisis da alto, se sigue secando según la hoja.
 
-**Tu muestra decide el resultado.** Todo lo de los viales empieza en tu frasco. Un frasco medio vacío, mal cerrado o caliente pierde disolvente antes de llegar al laboratorio, y el resultado sale bajo. ICH Q7 (apartado 8.35) pide que la integridad de la muestra se mantenga después de tomarla. Lleno, cerrado al momento, frío y sin esperas: los detalles están en «Muestreo en planta a fondo» y en «Conservación, custodia y trazabilidad de muestras a fondo».
+**Tu muestra decide el resultado.** Todo lo de los viales empieza en tu frasco. Un frasco medio vacío, mal cerrado o caliente pierde disolvente antes de llegar al laboratorio, y el resultado sale bajo. ICH Q7 (apartado 8.35) pide que la integridad de la muestra se mantenga después de tomarla. Lleno, cerrado al momento, frío y sin esperas: los detalles están en «Toma de muestras de sólidos y líquidos» y en «Conservación, transporte y cadena de custodia».
 
 **Por qué tarda.** Hay que preparar patrones, equilibrar cada vial (20 minutos en el ejemplo de la FDA), pasar blancos e idoneidad, y cada inyección dura lo que el programa del horno.
 
 Los métodos, gases, temperaturas y límites de esta lección sirven para entender. En planta y en el laboratorio manda siempre el procedimiento vigente (SOP).
 `,
   plant: `
+Antes de envasar el API se analizan los disolventes residuales por GC (cromatografía de gases, *gas chromatography*) headspace. Si el tolueno sale por encima de 890 ppm, el lote no cumple: puede volver a secarse si el procedimiento lo prevé (reprocesado autorizado).
+
+---
+
+**A fondo.**
+
 Turno de noche. El intermedio ficticio KX-40 lleva diez horas en el secadero de vacío SV-512. La hoja pide un control en proceso de disolventes residuales: metanol y tolueno, con límites de 3000 y 890 ppm en la especificación del producto.
 
 Abres la válvula tomamuestras del SV-512 y llenas el frasco de vidrio casi hasta arriba. Lo cierras al momento, lo etiquetas con lote, punto, fecha y hora real (03:10) y lo llevas al laboratorio sin paradas.
@@ -189,6 +192,12 @@ En la segunda muestra un compañero te ofrece un frasco que dejó destapado en l
 El nuevo resultado: metanol 180 ppm, tolueno 610 ppm. Cumplen los dos. Lo anotas, firmas y sigues la hoja hacia la descarga del secadero. Has visto en directo que el número del laboratorio depende de cómo tomas la muestra.
 `,
   batchRecord: `
+Disolventes residuales en el análisis final; a veces como IPC (control en proceso, *in-process control*) de fin de secado.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*), en la fase de secado, verás un control en proceso de disolventes residuales con estos datos:
 
 - **Instrucción de muestreo**: punto de toma (p. ej. válvula tomamuestras del SV-512), tipo de envase, cantidad, llenado y cierre inmediato, y si debe ir refrigerada.
@@ -202,15 +211,17 @@ En la hoja de producción (*batch record*), en la fase de secado, verás un cont
 
 La hoja no recoge áreas ni cromatogramas: esos datos quedan en el sistema del laboratorio, enlazados con el código de tu muestra.
 `,
+  esencial: { minutes: 12, quiz: 3, summary: "La técnica para medir disolventes residuales y otras sustancias volátiles." },
   terms: [
-    { es: "Cromatografía de gases", en: "Gas chromatography (GC)", def: "Técnica que separa sustancias que se pueden evaporar sin descomponerse, arrastradas por un gas a lo largo de una columna." },
-    { es: "Gas portador", en: "Carrier gas", def: "Gas que hace de fase móvil y arrastra la muestra por la columna; normalmente helio, hidrógeno o nitrógeno." },
+    { es: "Cromatografía de gases", en: "Gas chromatography (GC)", def: "Cromatografía con un gas como fase móvil." },
+    { es: "Gas portador", en: "Carrier gas", def: "Gas que arrastra la muestra por la columna." },
+    { es: "Detector de ionización de llama", en: "Flame Ionization Detector (FID)", def: "Detector de GC muy usado para compuestos orgánicos." },
+    { es: "Espacio de cabeza", en: "Headspace", def: "Técnica que analiza el gas que hay sobre una muestra calentada en un vial cerrado." },
+    { es: "Disolventes residuales", en: "Residual solvents (ICH Q3C)", def: "Disolventes que quedan en el producto; tienen límites por su toxicidad." },
     { es: "Inyector", en: "Inlet / injector", def: "Cámara caliente por donde entra la muestra al cromatógrafo y se convierte en gas; se cierra con un septum." },
     { es: "Modo dividido y sin división", en: "Split and splitless injection", def: "Dos formas de inyectar: en la dividida solo una fracción de la muestra entra en la columna; en la sin división entra casi toda, para trazas." },
     { es: "Columna capilar", en: "Capillary column", def: "Tubo de sílice fundida de decenas de metros y menos de un milímetro de diámetro, con la fase estacionaria como película en la pared interior." },
     { es: "Programa de temperatura", en: "Temperature programme", def: "Secuencia de temperaturas del horno: inicial, rampa de subida a un ritmo fijo y mantenimiento final." },
-    { es: "Detector de ionización de llama", en: "Flame ionization detector (FID)", def: "Detector que quema lo que sale de la columna en una llama de hidrógeno y aire y mide la corriente de los iones que se forman." },
-    { es: "Espacio de cabeza", en: "Headspace (HS)", def: "Técnica que calienta la muestra en un vial cerrado y analiza solo el gas de encima, donde han pasado los disolventes." },
     { es: "Tiempo de equilibrio", en: "Equilibration time", def: "Tiempo que el vial se mantiene caliente para que el reparto del disolvente entre líquido y gas se estabilice." },
     { es: "Tiempo de retención", en: "Retention time", def: "Tiempo que tarda una sustancia en salir de la columna con un método dado; sirve para identificarla." },
     { es: "Patrón externo", en: "External standard", def: "Método de cálculo que compara el área del pico de la muestra con la de un patrón de cantidad conocida inyectado aparte." },
@@ -220,13 +231,29 @@ La hoja no recoge áreas ni cromatogramas: esos datos quedan en el sistema del l
   quiz: [
     {
       kind: "choice",
+      q: "¿Qué técnica se usa para medir disolventes residuales en un API?",
+      options: ["HPLC","GC con espacio de cabeza","Karl Fischer","IR"],
+      answer: 1,
+      explain: "Los disolventes son volátiles: GC headspace es el método habitual.",
+    },
+    {
+      kind: "choice",
+      q: "¿A qué clase ICH Q3C pertenece el etanol?",
+      options: ["Clase 1","Clase 2","Clase 3","No está clasificado"],
+      answer: 2,
+      explain: "El etanol es de baja toxicidad: clase 3.",
+    },
+    {
+      kind: "choice",
+      q: "¿Por qué en los disolventes residuales se usa espacio de cabeza en vez de inyectar la muestra disuelta?",
+      options: ["Porque es más barato","Porque solo se inyecta el vapor con los disolventes y el API no ensucia el inyector ni la columna","Porque el API es un gas","No se usa espacio de cabeza"],
+      answer: 1,
+      explain: "Los disolventes pasan al gas del vial caliente; el API sólido y poco volátil se queda en el vial.",
+    },
+    {
+      kind: "choice",
       q: "El laboratorio quiere medir por GC tres cosas. ¿Cuál de ellas no se puede medir directamente así?",
-      options: [
-        "El metanol que queda en el producto seco del secadero",
-        "La pureza del tolueno recuperado en el depósito",
-        "Un API sólido que se descompone antes de evaporarse",
-        "Los restos de acetona en un disolvente que llega",
-      ],
+      options: ["El metanol que queda en el producto seco del secadero","La pureza del tolueno recuperado en el depósito","Un API sólido que se descompone antes de evaporarse","Los restos de acetona en un disolvente que llega"],
       answer: 2,
       explain: "La GC solo sirve para lo que se evapora sin descomponerse. Un API que se rompe con el calor se mide por cromatografía de líquidos; los disolventes sí se miden por GC.",
     },
@@ -273,12 +300,7 @@ La hoja no recoge áreas ni cromatogramas: esos datos quedan en el sistema del l
     {
       kind: "choice",
       q: "Un producto tiene en realidad 800 ppm de tolueno, pero el vial de muestra estaba mal sellado. ¿Qué esperas del resultado?",
-      options: [
-        "Que salga más bajo de lo real, porque el tolueno escapa por la junta",
-        "Que salga más alto de lo real, porque entra aire del laboratorio",
-        "Que salga igual, porque el detector compensa el vial mal cerrado",
-        "Que no salga ningún pico, porque el vial abierto no se puede pinchar",
-      ],
+      options: ["Que salga más bajo de lo real, porque el tolueno escapa por la junta","Que salga más alto de lo real, porque entra aire del laboratorio","Que salga igual, porque el detector compensa el vial mal cerrado","Que no salga ningún pico, porque el vial abierto no se puede pinchar"],
       answer: 0,
       explain: "El disolvente volátil se escapa durante la espera y el calentamiento, el pico sale más pequeño y la cuenta da menos ppm: un lote que no cumple podría parecer que cumple.",
     },
@@ -293,24 +315,14 @@ La hoja no recoge áreas ni cromatogramas: esos datos quedan en el sistema del l
     {
       kind: "choice",
       q: "En el blanco que se inyecta justo después de una muestra muy cargada aparece un pico de tolueno. ¿Qué es lo más probable?",
-      options: [
-        "Que el diluyente del blanco lleve tolueno de fábrica",
-        "Que el detector de llama se haya apagado durante el blanco",
-        "Que el tolueno se forme en la columna al calentar el horno",
-        "Arrastre de la inyección anterior que queda en el sistema",
-      ],
+      options: ["Que el diluyente del blanco lleve tolueno de fábrica","Que el detector de llama se haya apagado durante el blanco","Que el tolueno se forme en la columna al calentar el horno","Arrastre de la inyección anterior que queda en el sistema"],
       answer: 3,
       explain: "Un pico en el blanco tras una muestra cargada es el arrastre típico. Por eso se intercalan blancos en la secuencia y se comprueban antes de dar resultados.",
     },
     {
       kind: "choice",
       q: "Una fuga en la línea de hidrógeno del cromatógrafo ha vaciado media botella en un laboratorio pequeño. Según la NTP 399, ¿qué se hace?",
-      options: [
-        "Buscar la fuga con un mechero encendido para localizarla",
-        "Suprimir focos de ignición, cortar la luz desde fuera y ventilar",
-        "Ponerse una mascarilla para no asfixiarse y seguir trabajando",
-        "Encender el FID para quemar el hidrógeno que queda en el aire",
-      ],
+      options: ["Buscar la fuga con un mechero encendido para localizarla","Suprimir focos de ignición, cortar la luz desde fuera y ventilar","Ponerse una mascarilla para no asfixiarse y seguir trabajando","Encender el FID para quemar el hidrógeno que queda en el aire"],
       answer: 1,
       explain: "En el ejemplo de la NTP 399 la fuga supera el 4 %, el límite inferior de inflamabilidad del hidrógeno: se suprimen los focos de ignición, se corta la electricidad desde un interruptor exterior y se ventila.",
     },

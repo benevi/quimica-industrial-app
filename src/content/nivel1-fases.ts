@@ -3,14 +3,13 @@ import type { Lesson } from "./types";
 export const diagramasDeFasesAFondo: Lesson = {
   slug: "diagramas-de-fases-a-fondo",
   level: 2,
-  order: 11.3,
+  order: 7,
   title: "Diagramas de fases a fondo: cuándo algo es sólido, líquido o gas",
   titleEn: "Phase diagrams in depth",
-  minutes: 40,
-  summary:
-    "El mapa presión-temperatura del agua y del CO₂ con su punto triple y su punto crítico, la regla de las fases, la sublimación y la liofilización, la ecuación de Antoine con las constantes del NIST, la ley de Raoult y los diagramas de dos líquidos, los azeótropos, el eutéctico y la pureza por punto de fusión, y la crioscopia, la ebulloscopia y la ósmosis con cuentas.",
+  minutes: 34,
+  summary: "El mapa presión-temperatura del agua con su punto triple y su punto crítico, la sublimación y la liofilización, la ecuación de Antoine con las constantes del NIST, la ley de Raoult y los diagramas de dos líquidos, los azeótropos, el eutéctico y la pureza por punto de fusión, y la crioscopia y la ebulloscopia con cuentas.",
   body: `
-En «La materia a fondo: estados, cambios de estado y mezclas» viste que un líquido hierve cuando su presión de vapor iguala a la presión de encima, y en «Los gases a fondo» apareció la temperatura crítica. Aquí juntas todo en una sola herramienta, y verás la ecuación de Antoine, que volverá con el tolueno del R-204 en «Destilación a fondo»: el **diagrama de fases** (*phase diagram*), un mapa que dice en qué estado está una sustancia, o una mezcla, para cada presión y temperatura.
+En «La materia y sus estados» viste que un líquido hierve cuando su presión de vapor iguala a la presión de encima, y en «Los gases a fondo» apareció la temperatura crítica. Aquí juntas todo en una sola herramienta, y verás la ecuación de Antoine, que volverá con el tolueno del R-204 en «Destilación y concentración»: el **diagrama de fases** (*phase diagram*), un mapa que dice en qué estado está una sustancia, o una mezcla, para cada presión y temperatura.
 
 Los datos de sustancias son del NIST Chemistry WebBook, la base de datos del instituto de metrología de Estados Unidos. Lo marcado como «valor de ejemplo» es inventado.
 
@@ -31,34 +30,6 @@ El libro de instrumentación de Tony Kuphaldt (*Lessons in Industrial Instrument
 - **La línea de fusión** del agua está casi vertical y se inclina un poco hacia la izquierda: al apretar, el hielo funde a algo menos temperatura. Kuphaldt explica por qué: el agua es rara y **se dilata al congelarse**. La mayoría de las sustancias, como el CO₂, se contraen al solidificar y su línea se inclina hacia la derecha.
 
 Si estás a 1 bar y calientas, recorres una línea horizontal: cruzas la fusión a 0 °C y la ebullición a 100 °C. Si estás a 50 °C y bajas la presión, recorres una línea vertical hacia abajo: cuando cruzas la curva de ebullición, el agua hierve. Eso es secar o destilar a vacío.
-
-### La regla de las fases: cuántas cosas puedes cambiar
-Kuphaldt da la **regla de las fases de Gibbs** (*Gibbs phase rule*):
-
-> grados de libertad + fases = componentes + 2
-
-Los **grados de libertad** (*degrees of freedom*) son cuántas variables (presión, temperatura) puedes cambiar sin que desaparezca una fase. Con una sola sustancia (un componente) suman 3:
-
-| Situación | Fases | Grados de libertad | Qué significa |
-|---|---|---|---|
-| Agua líquida en un depósito | 1 | 2 | Puedes cambiar P y T por separado |
-| Agua hirviendo | 2 | 1 | Si fijas P, la T queda fijada |
-| Agua en el punto triple | 3 | 0 | P y T fijas mientras duren las tres fases |
-
-Por eso en una caldera la presión del vapor dice su temperatura, y por eso un reactor a reflujo con un disolvente puro tiene la masa a la temperatura que marca la presión, por mucho que suba la camisa.
-
-### El diagrama del CO₂, el hielo seco y el punto crítico
-| Punto | Temperatura | Presión |
-|---|---|---|
-| Punto triple | −56,57 °C (216,58 K) | 5,185 bar |
-| Punto crítico | 31,03 °C (304,18 K) | 73,80 bar |
-| Sublimación a 1 atm | −78,5 °C | 1,013 bar |
-
-Datos del NIST; la sublimación es de la ficha internacional de seguridad química ICSC 0021, y las constantes de Antoine del sólido que da el NIST llevan a −78,4 °C.
-
-La diferencia con el agua: el punto triple del CO₂ está **por encima** de la presión atmosférica. A 1 atm el CO₂ nunca puede ser líquido: el sólido pasa directamente a gas. Es el **hielo seco** (*dry ice*), y Kuphaldt lo explica justo así: no se licúa al calentarlo, sublima.
-
-La botella de CO₂ de «Los gases a fondo», a 20 °C, tiene líquido porque está por debajo de 31 °C. Por encima ya no habría líquido ni superficie: un solo fluido, el **fluido supercrítico** (*supercritical fluid*).
 
 ### Sublimación y liofilización
 Si la presión está por debajo de la del punto triple (6,1 mbar en el agua), el mapa no tiene zona de líquido: el hielo que se calienta pasa a vapor sin fundir. Es la base de la **liofilización** (*freeze-drying, lyophilization*).
@@ -83,7 +54,7 @@ La línea líquido-vapor del diagrama es la **curva de presión de vapor** (*vap
 | Etanol | 5,37229 | 1670,409 | −40,191 | 273 a 351,70 |
 | Agua | 5,20389 | 1733,926 | −39,485 | 304 a 333 |
 
-«Destilación a fondo» usa para el tolueno la otra forma, con milímetros de mercurio y grados Celsius (A = 6,95464, B = 1344,8, C = 219,482). Las dos cuadran: pasar de bar a mmHg suma log 750,06 = 2,8751 a la A (sale 6,9534) y pasar de kelvin a °C suma 273,15 a la C (sale 219,377). Las dos dan 110,6 °C a la presión atmosférica normal y la misma presión de vapor en todos los puntos comprobados entre 20 y 110 °C.
+«Destilación y concentración» usa para el tolueno la otra forma, con milímetros de mercurio y grados Celsius (A = 6,95464, B = 1344,8, C = 219,482). Las dos cuadran: pasar de bar a mmHg suma log 750,06 = 2,8751 a la A (sale 6,9534) y pasar de kelvin a °C suma 273,15 a la C (sale 219,377). Las dos dan 110,6 °C a la presión atmosférica normal y la misma presión de vapor en todos los puntos comprobados entre 20 y 110 °C.
 
 **Ejercicio resuelto 1. Presión de vapor del tolueno a 70 °C.**
 
@@ -93,9 +64,9 @@ La línea líquido-vapor del diagrama es la **curva de presión de vapor** (*vap
 4. log P = 4,07827 − 4,6443 = −0,5660.
 5. P = 10 elevado a −0,5660 = **0,2716 bar**, unos 272 mbar.
 
-Es el dato de planta que verás en «Destilación a fondo»: con la masa a 70 °C, el tolueno no hierve hasta bajar de unos 272 mbar.
+Es el dato de planta que verás en «Destilación y concentración»: con la masa a 70 °C, el tolueno no hierve hasta bajar de unos 272 mbar.
 
-**Ejercicio resuelto 2. ¿A qué temperatura se seca etanol a 100 mbar?** Cada juego de constantes vale solo en su intervalo. Despejando, T = B / (A − log P) − C. Con P = 0,1 bar, log P = −1: T = 1670,409 / 6,37229 + 40,191 = 302,33 K, es decir, **29,2 °C**. A presión atmosférica el etanol hierve a 78,3 °C. Es la razón de lo que verás en «El secado a fondo»: en el tramo constante, la torta se queda cerca de esa temperatura aunque la camisa esté más caliente.
+**Ejercicio resuelto 2. ¿A qué temperatura se seca etanol a 100 mbar?** Cada juego de constantes vale solo en su intervalo. Despejando, T = B / (A − log P) − C. Con P = 0,1 bar, log P = −1: T = 1670,409 / 6,37229 + 40,191 = 302,33 K, es decir, **29,2 °C**. A presión atmosférica el etanol hierve a 78,3 °C. Es la razón de lo que verás en «Secaderos»: en el tramo constante, la torta se queda cerca de esa temperatura aunque la camisa esté más caliente.
 
 ### Mezclas de dos líquidos: la ley de Raoult
 En una mezcla de dos líquidos parecidos, cada uno «escapa» en proporción a lo que hay de él en el líquido. Es la **ley de Raoult** (*Raoult's law*):
@@ -123,7 +94,7 @@ Cuando las moléculas de los dos líquidos se atraen mucho menos o mucho más qu
 
 - **De mínimo punto de ebullición**: la mezcla hierve por debajo de los dos puros. Es el caso de etanol y agua, que verás en «Destilación y concentración».
 - **De máximo punto de ebullición**: hierve por encima de los dos.
-- **Heterogéneo**: dos líquidos que casi no se mezclan, como tolueno y agua, hierven juntos por debajo de los dos. La cuenta, que verás en «Destilación a fondo», da 84,4 °C a 1013 mbar y es la base del secado azeotrópico.
+- **Heterogéneo**: dos líquidos que casi no se mezclan, como tolueno y agua, hierven juntos por debajo de los dos. La cuenta, que verás en «Destilación y concentración», da 84,4 °C a 1013 mbar y es la base del secado azeotrópico.
 
 En planta se nota porque la temperatura de vapor se queda quieta y la cromatografía de gases da siempre la misma proporción por mucho que destiles. Los datos medidos de azeótropos homogéneos no los hemos podido leer en una fuente gratuita, así que aquí no damos cifras: el procedimiento ya los tiene en cuenta.
 
@@ -136,7 +107,7 @@ Mezcla dos sólidos que fundidos se disuelven entre sí pero que cristalizan por
 
 **Ejercicio resuelto 4** (valores de ejemplo). El producto A funde a 150 °C con un calor de fusión de 30 kJ/mol y la impureza B a 120 °C con 25 kJ/mol. Con la ecuación de una mezcla ideal, el eutéctico sale a **100,8 °C**, con un 32,5 % en moles de A. Y el producto con solo un 1 % en moles de B termina de fundir a 149,5 °C: medio grado menos, y empieza a fundir mucho antes, en el eutéctico.
 
-Esa es la explicación con mapa de lo que el laboratorio mide en «Punto de fusión y análisis térmico a fondo»: la impureza hace que el inicio baje mucho, el final baje poco y el intervalo se ensanche.
+Esa es la explicación con mapa de lo que el laboratorio mide en «Punto de fusión y DSC»: la impureza hace que el inicio baje mucho, el final baje poco y el intervalo se ensanche.
 
 **La cuenta de pureza.** Para poca impureza, el descenso del final de la fusión es aproximadamente:
 
@@ -164,17 +135,6 @@ Kf y Kb son las **constantes crioscópica y ebulloscópica** del disolvente. Sal
 **Ejercicio resuelto 6. Sal en agua.** 29,22 g de cloruro de sodio (0,50 mol, con 58,44 g/mol) en 1 kg de agua: m = 0,50 y i = 2. Congela 2 × 1,86 × 0,50 = **1,86 °C** más abajo y hierve 2 × 0,513 × 0,50 = **0,51 °C** más arriba. 
 
 **Ejercicio resuelto 7. Masa molar por crioscopia.** Se disuelven 5,00 g de una sustancia ficticia que no se disocia en 100 g de agua y la congelación baja 0,62 °C. m = 0,62 / 1,86 = 0,333 mol/kg; en 0,100 kg hay 0,0333 mol; M = 5,00 / 0,0333 = **150 g/mol**.
-
-### Ósmosis y presión osmótica
-Separa agua pura y agua salada con una membrana que deja pasar el agua pero no la sal: el agua pasa hacia el lado salado. Es la **ósmosis** (*osmosis*). La presión que habría que aplicar al lado salado para frenarla es la **presión osmótica** (*osmotic pressure*, π):
-
-> π = i × c × R × T
-
-con c en mol/L, R = 0,083145 L·bar/(mol·K) y T en kelvin.
-
-**Ejercicio resuelto 8. Suero al 0,9 %** (9 g/L de cloruro de sodio) a 37 °C: c = 9 / 58,44 = 0,154 mol/L; π = 2 × 0,154 × 0,083145 × 310,15 = **7,9 bar**, en la cuenta ideal.
-
-**Ejercicio resuelto 9. La ósmosis inversa del agua de planta.** Un agua de alimentación con 1000 mg/L de sal, a 25 °C: π = 2 × (1 / 58,44) × 0,083145 × 298,15 = **0,85 bar**. La bomba de la ósmosis inversa («Agua farmacéutica a fondo», nivel 14) tiene que empujar por encima de eso para que el agua vaya al revés, del lado salado al limpio, y el rechazo, más concentrado, pide cada vez más.
 
 ### Qué te llevas al turno
 | Lo que ves | El mapa que hay detrás |
@@ -212,7 +172,6 @@ Al final del lote, el laboratorio llama por el producto seco del lote anterior: 
     { es: "Fase", en: "Phase", def: "Parte de la materia con el mismo aspecto y propiedades en todos sus puntos, como el hielo o el agua líquida." },
     { es: "Punto triple", en: "Triple point", def: "Única presión y temperatura en que conviven sólido, líquido y vapor. En el agua, 0,01 °C y 6,1 mbar." },
     { es: "Punto crítico", en: "Critical point", def: "Final de la curva líquido-vapor. Por encima de su temperatura ninguna presión mantiene el líquido." },
-    { es: "Regla de las fases", en: "Gibbs phase rule", def: "Grados de libertad más fases igual a componentes más dos. Con una sustancia hirviendo, fijar la presión fija la temperatura." },
     { es: "Liofilización", en: "Freeze-drying / lyophilization", def: "Secado de un producto congelado a vacío, en el que el hielo pasa a vapor sin fundir." },
     { es: "Ley de Raoult", en: "Raoult's law", def: "En una mezcla ideal, la presión parcial de cada líquido es su fracción molar por su presión de vapor puro." },
     { es: "Volatilidad relativa", en: "Relative volatility", def: "Cociente entre las presiones de vapor de dos líquidos; cuanto más cerca de 1, más difícil separarlos destilando." },
@@ -258,14 +217,6 @@ Al final del lote, el laboratorio llama por el producto seco del lote anterior: 
     },
     {
       kind: "number",
-      q: "Un agua de alimentación de una ósmosis inversa lleva 2000 mg/L de cloruro de sodio (58,44 g/mol, i = 2) a 25 °C (298,15 K). Con π = i × c × R × T y R = 0,083145 L·bar/(mol·K), ¿qué presión osmótica tiene, en bar?",
-      answer: 1.7,
-      tolerance: 0.02,
-      unit: "bar",
-      explain: "c = 2 / 58,44 = 0,0342 mol/L. π = 2 × 0,0342 × 0,083145 × 298,15 = 1,697 bar, unos 1,7 bar. La bomba tiene que empujar por encima de eso.",
-    },
-    {
-      kind: "number",
       q: "El ácido benzoico funde a 395,52 K con un calor de fusión de 18006 J/mol. Con ΔT = R × T² × x / ΔH y R = 8,314 J/(mol·K), ¿cuántos kelvin baja el final de su fusión con un 0,5 % en moles de impureza (x = 0,005)?",
       answer: 0.36,
       tolerance: 0.03,
@@ -275,48 +226,21 @@ Al final del lote, el laboratorio llama por el producto seco del lote anterior: 
     {
       kind: "choice",
       q: "Un reactor con tolueno puro está a reflujo con el control de presión fijo. Un compañero sube la camisa diez grados para que la masa se caliente más. ¿Qué pasará con la temperatura de masa?",
-      options: [
-        "Subirá diez grados, porque la camisa está más caliente",
-        "Se quedará igual: con dos fases y presión fija, la T está fijada",
-        "Bajará, porque el vapor se lleva más calor latente",
-        "Oscilará hasta que el agitador reparta el calor",
-      ],
+      options: ["Subirá diez grados, porque la camisa está más caliente","Se quedará igual: con dos fases y presión fija, la T está fijada","Bajará, porque el vapor se lleva más calor latente","Oscilará hasta que el agitador reparta el calor"],
       answer: 1,
       explain: "Con un componente y dos fases solo hay un grado de libertad. Si la presión no cambia, la temperatura de ebullición tampoco: sale más vapor, pero la masa no se calienta más.",
     },
     {
       kind: "choice",
-      q: "En el almacén se usa hielo seco para enviar muestras frías. ¿Por qué no deja charcos al calentarse a presión atmosférica?",
-      options: [
-        "Porque el CO₂ líquido se evapora en cuanto toca el aire de la sala",
-        "Porque el hielo seco se disuelve en el aire húmedo del almacén",
-        "Porque su punto crítico, 31 °C, está por encima de la temperatura ambiente",
-        "Porque el punto triple del CO₂ está a 5,185 bar, por encima de 1 atm",
-      ],
-      answer: 3,
-      explain: "Por debajo de la presión del punto triple no existe el líquido: a 1 atm el CO₂ sólido sublima directamente a gas, a unos −78,5 °C.",
-    },
-    {
-      kind: "choice",
       q: "Durante el secado primario de un liofilizador ves que la temperatura de producto sube por encima del punto eutéctico indicado en la hoja. ¿Qué es lo correcto?",
-      options: [
-        "Anotarlo con hora y valores y avisar: puede haber colapso por fusión",
-        "Subir el vacío al máximo para recuperar la temperatura sin decir nada",
-        "Seguir: en el secado primario el producto debe fundir para secar",
-        "Abrir la cámara para comprobar a simple vista si el producto está bien",
-      ],
+      options: ["Anotarlo con hora y valores y avisar: puede haber colapso por fusión","Subir el vacío al máximo para recuperar la temperatura sin decir nada","Seguir: en el secado primario el producto debe fundir para secar","Abrir la cámara para comprobar a simple vista si el producto está bien"],
       answer: 0,
       explain: "La guía de la FDA pide mantener el producto al menos 4 o 5 grados por debajo del eutéctico. Por encima, parte del hielo funde en vez de sublimar (meltback). Se registra y decide quien corresponde.",
     },
     {
       kind: "choice",
       q: "En un cambio de disolvente, la temperatura de vapor lleva una hora quieta y la cromatografía de gases del destilado da siempre la misma proporción de los dos disolventes. ¿Qué es lo más probable?",
-      options: [
-        "Que el condensador se haya quedado sin agua de refrigeración",
-        "Que la sonda de temperatura de vapor esté congelada",
-        "Que la mezcla esté destilando como azeótropo y no se separe más así",
-        "Que el producto se haya descompuesto y desprenda un gas",
-      ],
+      options: ["Que el condensador se haya quedado sin agua de refrigeración","Que la sonda de temperatura de vapor esté congelada","Que la mezcla esté destilando como azeótropo y no se separe más así","Que el producto se haya descompuesto y desprenda un gas"],
       answer: 2,
       explain: "Un azeótropo hierve a temperatura fija y da un vapor con la misma composición que el líquido: destilando no se pasa de él. Se sigue lo que diga la hoja y se avisa.",
     },

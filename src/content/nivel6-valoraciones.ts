@@ -1,16 +1,40 @@
 import type { Lesson } from "./types";
 
-export const valoracionesAFondo: Lesson = {
-  slug: "valoraciones-a-fondo",
+export const volumetriasAcidoBase: Lesson = {
+  slug: "volumetrias-acido-base",
   level: 6,
-  order: 2,
-  title: "Valoraciones ácido-base a fondo: curvas, indicadores y cálculo de la riqueza",
-  titleEn: "Acid-base titrations in depth: curves, indicators and assay calculation",
-  minutes: 38,
-  summary:
-    "Cómo cambia el pH mientras se valora, por qué hay un salto, cómo se elige el indicador, cómo encuentra el punto final un valorador automático, las valoraciones por retroceso y en medio no acuoso, y el cálculo completo de una riqueza con blanco, factor y base seca.",
+  order: 1,
+  title: "Volumetrías ácido-base",
+  titleEn: "Acid-base titrations",
+  minutes: 36,
+  summary: "Cómo cambia el pH mientras se valora, por qué hay un salto, cómo se elige el indicador, cómo encuentra el punto final un valorador automático, las valoraciones por retroceso y en medio no acuoso, y el cálculo completo de una riqueza con blanco, factor y base seca.",
   body: `
-En «Volumetrías ácido-base» viste la idea y una cuenta sencilla. Aquí verás qué pasa en el vaso mientras cae el valorante, cuándo parar y cómo sale, número a número, el 99,2 % del certificado de tu lote.
+### La idea
+Una **volumetría** o **valoración** (*titration*) mide la cantidad de una sustancia añadiendo poco a poco otra de **concentración conocida** (el **valorante**, *titrant*) hasta que reaccionan por completo.
+
+### Material y pasos
+1. Pesar la muestra con exactitud y disolverla.
+2. Llenar la **bureta** con el valorante (por ejemplo NaOH 0,1 M valorada).
+3. Añadir valorante agitando hasta el **punto final** (*end point*).
+4. Anotar el **volumen gastado**.
+
+### ¿Cómo se ve el punto final?
+- **Indicador** de color (*indicator*): por ejemplo, la **fenolftaleína** pasa de incolora a **rosa** hacia pH 8–10.
+- **Potenciométrico**: un electrodo de pH registra la curva y el valorador automático detecta el salto. Es lo habitual en laboratorios GMP (buenas prácticas de fabricación, *Good Manufacturing Practice*): más objetivo y queda registro.
+
+El **punto de equivalencia** es donde la reacción es exactamente completa; el **punto final** es donde lo detectamos. Un buen método hace que coincidan.
+
+### Cálculo
+> moles de valorante = volumen (L) × concentración (M) × factor
+> moles de muestra = moles de valorante × proporción de la reacción
+> % riqueza = (moles de muestra × masa molar) / masa pesada × 100
+
+### Blanco (*blank*)
+Se repite la valoración **sin muestra** para corregir lo que consumen el disolvente y el indicador. Ese volumen se resta.
+
+---
+
+**A fondo.** Arriba viste la idea y una cuenta sencilla. Aquí verás qué pasa en el vaso mientras cae el valorante, cuándo parar y cómo sale, número a número, el 99,2 % del certificado de tu lote.
 
 ### Valorar, desde cero
 Imagina un saco de tornillos sin contar y cajitas con un número conocido de tuercas. Enroscas una tuerca en cada tornillo hasta que no queda ninguno libre: por las cajitas gastadas sabes cuántos tornillos había.
@@ -52,7 +76,7 @@ Durante 24 mL el pH apenas sube de 1 a 2,7. Entre 24,90 y 25,10 mL, dos décimas
 
 El **punto de equivalencia** (*equivalence point*) es el volumen en el que los moles de base añadidos igualan a los de ácido: aquí, 25,00 mL. En un ácido fuerte con una base fuerte cae en pH 7,00.
 
-**Caso 2: ácido débil con base fuerte.** Mismo volumen y concentración, pero de ácido acético, con el valor de libro de texto pKa = 4,76 (el mismo de «Ácidos, bases y pH a fondo»). Calculado con python:
+**Caso 2: ácido débil con base fuerte.** Mismo volumen y concentración, pero de ácido acético, con el valor de libro de texto pKa = 4,76 (el mismo de «Ácidos, bases y pH»). Calculado con python:
 
 | NaOH añadido (mL) | pH |
 |---|---|
@@ -114,34 +138,6 @@ Datos de ejemplo (calculados con python para un ácido débil de pKa 4,76, con e
 | 20,20 | 10,69 | 0,16 | 20,15 | 1,6 |
 
 La cuenta de una fila: entre 19,80 y 19,90 mL el pH sube 9,76 − 7,28 = 2,48; dividido por 0,10 mL da 24,8 por mL. El máximo está en el punto medio 19,85 mL: ese es el punto final, a 0,01 mL de la equivalencia real. Cómo dosifica e interpola un equipo real lo fija el método.
-
-### Valoración por retroceso
-Si la sustancia se disuelve mal, reacciona despacio o no da un punto final claro, se hace una **valoración por retroceso** (*back titration*):
-
-1. Se añade a la muestra un **exceso conocido** de un reactivo valorado.
-2. Se deja reaccionar. Parte del reactivo se gasta con la muestra; el resto sobra.
-3. Se valora **lo que sobra** con un segundo valorante.
-4. Lo gastado por la muestra = lo añadido − lo sobrante.
-
-Es como pagar con un billete de 50 euros y deducir el precio a partir del cambio.
-
-**Ejemplo completo (valores de ejemplo).** La base ficticia BX-9 (M = 246,30 g/mol) se disuelve mal en agua y reacciona con 2 HCl por molécula. Se pesan 0,1500 g, se añaden 25,00 mL de HCl 0,1 mol/L con factor 1,0012 y se valora el ácido sobrante con NaOH 0,1 mol/L con factor 0,9985. Gasto: 12,99 mL.
-
-- HCl añadido: 25,00 × 0,1 × 1,0012 = 2,5030 mmol.
-- HCl sobrante (1:1 con NaOH): 12,99 × 0,1 × 0,9985 = 1,2971 mmol.
-- HCl gastado por la muestra: 2,5030 − 1,2971 = 1,2059 mmol.
-- BX-9 (2 HCl por molécula): 1,2059 / 2 = 0,6030 mmol.
-- Masa: 0,6030 × 246,30 = 148,5 mg.
-- Riqueza: 148,5 / 150,0 × 100 = **99,0 %**.
-
-El manual de la FDA advierte que el retroceso con una segunda disolución valorada aumenta la posibilidad de error: dos valorantes, dos factores. Por eso se reserva para cuando la directa no es posible.
-
-### Valoraciones en medio no acuoso
-Muchos principios activos son aminas tan débiles que en agua apenas captan protones: el agua, también base débil, compite con ellas por el protón del valorante. La curva casi no tiene salto y no hay punto final que detectar.
-
-La solución es cambiar de disolvente. En ácido acético anhidro (sin agua) el agua ya no compite, el **ácido perclórico** (*perchloric acid*) actúa como un ácido muy fuerte y aparece un salto que el electrodo detecta. Es la **valoración no acuosa** (*non-aqueous titration*) que el manual de la FDA incluye en la formación de sus analistas.
-
-Ojo con la seguridad. La nota técnica NTP 479 del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST), en su tabla de incompatibilidades, lista el ácido perclórico como incompatible con el anhídrido acético, el alcohol, el papel, la madera, las grasas y los aceites, y el ácido acético como incompatible con el ácido perclórico. Este valorante junta justo esas sustancias: se prepara y se usa solo según su procedimiento escrito, por personal formado y con los medios que marque su ficha de seguridad.
 
 ### El cálculo de la riqueza, paso a paso
 La cadena de siempre:
@@ -206,6 +202,18 @@ El 99,2 % no lo «da la máquina»: es la cadena de la cuenta 4. Si tu muestra e
 En planta y en el laboratorio manda siempre el procedimiento vigente (SOP): método, indicador, réplicas, blanco y cálculo son los que fije él.
 `,
   plant: `
+Riqueza de ácido benzoico (M = 122,12 g/mol), reacción 1:1 con NaOH:
+- Masa pesada: 0,2500 g
+- NaOH 0,1 M, factor 1,005, gasto 20,30 mL
+
+moles NaOH = 0,02030 × 0,1 × 1,005 = 0,0020402 mol
+masa = 0,0020402 × 122,12 = 0,24914 g
+riqueza = 0,24914 / 0,2500 × 100 = **99,66 %**
+
+---
+
+**A fondo.**
+
 Lunes, turno de mañana. Has descargado la centrífuga CF-302 y el producto húmedo del lote ficticio PA-88/112 está en el secadero de bandejas SB-305. La hoja pide tomar una muestra al final del secado para pérdida por desecación y riqueza.
 
 Tomas la muestra con el muestreador limpio, en el frasco etiquetado, y la llevas al laboratorio. La analista te explica que la riqueza se hace por valoración no acuosa con ácido perclórico, con un valorador automático, y que primero pasará la muestra por Karl Fischer, porque la riqueza se da en base anhidra.
@@ -217,6 +225,12 @@ Sigues lo que marca la hoja para un secado incompleto: avisas al responsable de 
 La lección para ti: una riqueza baja no siempre significa un producto impuro. A veces significa que el secadero todavía no ha terminado su trabajo.
 `,
   batchRecord: `
+En la hoja de análisis: masa pesada, volumen gastado, blanco, factor del valorante, cálculo y resultado frente a especificación.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) verás la toma de muestra para riqueza y, en la hoja de análisis del laboratorio, el cálculo completo. Lo que anota cada uno:
 
 - **Operador, en la hoja de producción**: equipo del que sale la muestra (p. ej. SB-305), fecha y hora de toma, número de muestra y de lote, cantidad, envase y firma. Si se repite la toma, se anotan las dos con su motivo.
@@ -226,23 +240,49 @@ En la hoja de producción (*batch record*) verás la toma de muestra para riquez
 
 Nunca se anota el valor esperado: se anota lo medido.
 `,
+  esencial: { minutes: 18, quiz: 3, summary: "La técnica clásica para medir cuánto ácido o base hay en una muestra, con su cálculo paso a paso." },
   terms: [
-    { es: "Valoración", en: "Titration", def: "Análisis que mide una sustancia añadiendo un reactivo de concentración conocida hasta que reacciona toda." },
+    { es: "Valoración / volumetría", en: "Titration", def: "Análisis que mide una sustancia añadiendo otra de concentración conocida." },
+    { es: "Valorante", en: "Titrant", def: "Solución de concentración conocida que se añade desde la bureta." },
+    { es: "Punto final", en: "End point", def: "Momento en que se detecta el fin de la valoración." },
+    { es: "Punto de equivalencia", en: "Equivalence point", def: "Momento en que la reacción es estequiométricamente completa." },
+    { es: "Indicador", en: "Indicator", def: "Sustancia que cambia de color al llegar al punto final." },
+    { es: "Valorador automático", en: "Autotitrator", def: "Equipo que añade el valorante y detecta el punto final con un electrodo." },
+    { es: "Blanco", en: "Blank", def: "Ensayo sin muestra para corregir interferencias." },
     { es: "Analito", en: "Analyte", def: "Sustancia que se quiere medir en la muestra." },
     { es: "Curva de valoración", en: "Titration curve", def: "Gráfica del pH frente al volumen de valorante añadido." },
     { es: "Salto de pH", en: "pH jump", def: "Subida brusca del pH en pocas gotas alrededor del punto de equivalencia." },
-    { es: "Punto de equivalencia", en: "Equivalence point", def: "Volumen en el que el valorante añadido corresponde exactamente, según la reacción, al analito presente." },
-    { es: "Punto final", en: "End point", def: "Momento en que se detecta el fin de la valoración, por color o por el electrodo. Debe caer dentro del salto." },
     { es: "Punto de semiequivalencia", en: "Half-equivalence point", def: "Mitad del volumen de equivalencia; en un ácido débil, allí el pH es igual al pKa." },
     { es: "Intervalo de viraje", en: "Transition range", def: "Tramo de pH en el que un indicador cambia de color." },
     { es: "Valoración potenciométrica", en: "Potentiometric titration", def: "Valoración en la que un electrodo registra la curva y el punto final se toma donde la pendiente es máxima." },
     { es: "Primera derivada", en: "First derivative", def: "Cuánto cambia el pH por cada mililitro añadido; su máximo marca el punto final." },
-    { es: "Valoración por retroceso", en: "Back titration", def: "Se añade un exceso conocido de reactivo y se valora el sobrante." },
     { es: "Valoración no acuosa", en: "Non-aqueous titration", def: "Valoración en un disolvente distinto del agua, como el ácido acético, para bases o ácidos muy débiles." },
     { es: "Equivalente en masa por mililitro", en: "Titrimetric equivalent", def: "Masa de sustancia que corresponde a 1 mL de valorante de la concentración indicada." },
-    { es: "Blanco", en: "Blank", def: "La misma valoración sin muestra; su gasto se resta del de la muestra." },
   ],
   quiz: [
+    {
+      kind: "number",
+      q: "Gastas 15,00 mL de NaOH 0,1000 M (factor 1,000) para valorar un ácido 1:1. ¿Cuántos mmol de ácido había?",
+      answer: 1.5,
+      tolerance: 0.001,
+      unit: "mmol",
+      explain: "15,00 mL × 0,1000 mmol/mL = 1,500 mmol (proporción 1:1).",
+    },
+    {
+      kind: "choice",
+      q: "¿Para qué sirve el blanco en una valoración?",
+      options: ["Para limpiar la bureta","Para restar lo que consumen el disolvente y los reactivos sin muestra","Para calibrar la balanza","Para cambiar de indicador"],
+      answer: 1,
+      explain: "El volumen del blanco se resta del gasto de la muestra.",
+    },
+    {
+      kind: "number",
+      q: "Un ácido (M = 122,12) consume 0,002000 mol de NaOH (1:1) y la muestra pesaba 0,2450 g. ¿Riqueza en %?",
+      answer: 99.69,
+      tolerance: 0.001,
+      unit: "%",
+      explain: "0,002000 × 122,12 = 0,24424 g; 0,24424 / 0,2450 × 100 = 99,69 %.",
+    },
     {
       kind: "number",
       q: "Valoras 25,00 mL de HCl 0,1000 mol/L con NaOH 0,1000 mol/L. ¿Qué pH hay después de añadir 20,00 mL de NaOH?",
@@ -270,12 +310,7 @@ Nunca se anota el valor esperado: se anota lo medido.
     {
       kind: "choice",
       q: "Debes valorar un ácido débil con NaOH. La curva calculada salta de pH 7,2 a 10,3 en la equivalencia. ¿Qué indicador eliges?",
-      options: [
-        "Rojo de metilo, porque cambia de color con el pH ácido",
-        "Ninguno: un ácido débil no se puede valorar",
-        "Fenolftaleína, porque su viraje cae dentro del salto",
-        "Cualquiera que cambie de color, el error es mínimo",
-      ],
+      options: ["Rojo de metilo, porque cambia de color con el pH ácido","Ninguno: un ácido débil no se puede valorar","Fenolftaleína, porque su viraje cae dentro del salto","Cualquiera que cambie de color, el error es mínimo"],
       answer: 2,
       explain: "La fenolftaleína vira hacia pH 8,2 a 10,0, dentro del salto. El rojo de metilo viraría mucho antes de la equivalencia.",
     },
@@ -286,14 +321,6 @@ Nunca se anota el valor esperado: se anota lo medido.
       tolerance: 0.002,
       unit: "%",
       explain: "13,30 × 0,1 × 0,9950 = 1,3234 mmol; × 150,00 = 198,50 mg; 198,50 / 200,0 × 100 = 99,25 %.",
-    },
-    {
-      kind: "number",
-      q: "Retroceso: a 0,3600 g de una base ficticia (M = 200,0 g/mol, 1:1 con HCl) se añaden 30,00 mL de HCl 0,1000 mol/L. El sobrante gasta 12,40 mL de NaOH 0,1000 mol/L. ¿Riqueza en %?",
-      answer: 97.78,
-      tolerance: 0.002,
-      unit: "%",
-      explain: "HCl añadido 3,000 mmol; sobrante 1,240 mmol; gastado 1,760 mmol; × 200,0 = 352,0 mg; 352,0 / 360,0 × 100 = 97,78 %.",
     },
     {
       kind: "number",
@@ -314,24 +341,14 @@ Nunca se anota el valor esperado: se anota lo medido.
     {
       kind: "choice",
       q: "En una valoración potenciométrica, el valorador registra estas subidas de pH cada 0,10 mL: 0,21, 0,43, 2,48 y 0,54. ¿Dónde pone el punto final?",
-      options: [
-        "En el tramo de 2,48, donde la pendiente es máxima",
-        "En el tramo de 0,21, el primero en que el pH sube",
-        "En el último tramo, cuando la subida vuelve a bajar",
-        "En el volumen en que el pH vale exactamente 7,00",
-      ],
+      options: ["En el tramo de 2,48, donde la pendiente es máxima","En el tramo de 0,21, el primero en que el pH sube","En el último tramo, cuando la subida vuelve a bajar","En el volumen en que el pH vale exactamente 7,00"],
       answer: 0,
       explain: "El punto final se toma donde la primera derivada es máxima, en el centro del tramo de mayor subida.",
     },
     {
       kind: "choice",
       q: "El laboratorio te dice que la riqueza de tu lote sale baja en base tal cual pero bien en base anhidra, y que el agua por Karl Fischer está alta. ¿Qué es lo más probable?",
-      options: [
-        "El valorante está caducado y hay que tirar el lote",
-        "El blanco se ha restado dos veces en la cuenta",
-        "El producto tiene una impureza ácida que no se ve",
-        "El secado no ha terminado: la muestra lleva agua",
-      ],
+      options: ["El valorante está caducado y hay que tirar el lote","El blanco se ha restado dos veces en la cuenta","El producto tiene una impureza ácida que no se ve","El secado no ha terminado: la muestra lleva agua"],
       answer: 3,
       explain: "El agua pesa pero no es producto: baja la riqueza tal cual. Si en base anhidra cumple, toca revisar el secado según la hoja.",
     },

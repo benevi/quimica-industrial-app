@@ -1,19 +1,37 @@
 import type { Lesson } from "./types";
 
-export const equilibrioAFondo: Lesson = {
-  slug: "equilibrio-a-fondo",
+export const equilibrioQuimico: Lesson = {
+  slug: "equilibrio-quimico",
   level: 2,
-  order: 11,
-  title: "Equilibrio químico a fondo: empujar una reacción hacia donde interesa",
-  titleEn: "Chemical equilibrium in depth: pushing a reaction where you want it",
-  minutes: 38,
-  summary:
-    "Por qué algunas reacciones se quedan a medias, qué mide la constante de equilibrio y cómo se calcula cuánto producto sale, el cociente Q para saber hacia dónde va una mezcla, el principio de Le Châtelier con ejemplos de planta, la solubilidad de las sales poco solubles, el reparto entre dos fases en una extracción y por qué la hoja pide exceso, destilar o varias extracciones.",
+  order: 5,
+  title: "Equilibrio químico",
+  titleEn: "Chemical equilibrium",
+  minutes: 40,
+  summary: "Por qué algunas reacciones se quedan a medias, qué mide la constante de equilibrio y cómo se calcula cuánto producto sale, el cociente Q para saber hacia dónde va una mezcla, el principio de Le Châtelier con ejemplos de planta, la solubilidad de las sales poco solubles, el reparto entre dos fases en una extracción y por qué la hoja pide exceso, destilar o varias extracciones.",
   body: `
-En «Equilibrio químico» viste que hay reacciones que van en los dos sentidos y que se las empuja hacia el producto con un exceso de reactivo o quitando el agua. Aquí vas a calcular **cuánto** producto se puede sacar como máximo y a ver la misma idea en las sales poco solubles y en las extracciones. Los ácidos débiles y los tampones están en «Ácidos, bases y pH a fondo», y la solubilidad en un disolvente, en «Disoluciones y solubilidad a fondo».
+### Reacciones reversibles (*reversible reactions*)
+Algunas reacciones pueden ir en los dos sentidos: los productos vuelven a formar reactivos. Se escribe con doble flecha:
+
+> ácido + alcohol ⇌ éster + agua
+
+Llega un momento en que las dos velocidades se igualan y las cantidades ya no cambian: es el **equilibrio** (*equilibrium*). No significa que haya cantidades iguales, sino que **dejan de cambiar**.
+
+### Principio de Le Châtelier
+Si se cambian las condiciones, el equilibrio **se desplaza para compensar**. Así se empuja hacia el producto:
+- **Exceso de un reactivo** (por ejemplo, más alcohol).
+- **Retirar un producto**: destilar el agua que se forma (con un separador **Dean-Stark**) o precipitar el producto.
+- **Temperatura**: en una reacción exotérmica, enfriar favorece los productos (pero va más lenta). En una endotérmica, calentar favorece los productos.
+
+### Equilibrios que verás
+- **pH y sales**: la formación de una sal de un API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) es un equilibrio ácido-base.
+- **Solubilidad**: la cristalización es un equilibrio entre sólido y disolución.
+
+---
+
+**A fondo.** Arriba viste que hay reacciones que van en los dos sentidos y que se las empuja hacia el producto con un exceso de reactivo o quitando el agua. Aquí vas a calcular **cuánto** producto se puede sacar como máximo y a ver la misma idea en las sales poco solubles y en las extracciones. Los ácidos débiles y los tampones están en «Ácidos, bases y pH», y la solubilidad en un disolvente, en «Disoluciones y concentración».
 
 ### Reacciones que se quedan a medias
-Muchas reacciones avanzan hasta que se acaba el reactivo limitante («Reactivo limitante y exceso»). Otras se paran con reactivo y producto mezclados, por mucho que esperes. Son las **reacciones reversibles** (*reversible reactions*): mientras los reactivos forman producto, una parte del producto vuelve a deshacerse en reactivos.
+Muchas reacciones avanzan hasta que se acaba el reactivo limitante («Ecuaciones químicas y estequiometría»). Otras se paran con reactivo y producto mezclados, por mucho que esperes. Son las **reacciones reversibles** (*reversible reactions*): mientras los reactivos forman producto, una parte del producto vuelve a deshacerse en reactivos.
 
 Ejemplo de libro de texto, la **esterificación** (*esterification*): el ácido acético y el etanol forman acetato de etilo (un éster) y agua, y a la vez el agua rompe el éster y devuelve ácido y alcohol:
 
@@ -32,7 +50,7 @@ Para cada reacción, a una temperatura dada, la mezcla de equilibrio cumple siem
 
 > K = [C] · [D] / ([A] · [B])
 
-Los corchetes significan «concentración en mol/L» en el equilibrio, como en «Ácidos, bases y pH a fondo». Un mol son 6,02214076 × 10²³ partículas, según la definición legal del Sistema Internacional. Arriba van los productos, multiplicados; abajo, los reactivos. Si la ecuación lleva números delante (2 A + B ⇌ C), cada concentración se eleva a ese número: [A] al cuadrado. En esta lección todos los ejemplos son uno a uno.
+Los corchetes significan «concentración en mol/L» en el equilibrio, como en «Ácidos, bases y pH». Un mol son 6,02214076 × 10²³ partículas, según la definición legal del Sistema Internacional. Arriba van los productos, multiplicados; abajo, los reactivos. Si la ecuación lleva números delante (2 A + B ⇌ C), cada concentración se eleva a ese número: [A] al cuadrado. En esta lección todos los ejemplos son uno a uno.
 
 K es la **constante de equilibrio** (*equilibrium constant*). Qué te dice su tamaño:
 
@@ -191,7 +209,7 @@ Pasa un **84 %**, 16,8 kg, frente al 75 % de una sola vez, con el mismo disolven
 Cada extracción se lleva una fracción fija de **lo que queda**, y cada vez empiezas con disolvente limpio, como al aclarar ropa en varias veces con poca agua. Por eso la hoja pide dos o tres lavados y no uno grande, y por eso no se juntan «para ahorrar tiempo».
 
 ### Equilibrio líquido-vapor
-En «La materia a fondo» viste la presión de vapor: en una botella cerrada, las moléculas que escapan del líquido y las que vuelven acaban empatando. Es otro equilibrio dinámico, el **equilibrio líquido-vapor** (*vapour-liquid equilibrium*). Con una mezcla de dos líquidos, el vapor en equilibrio con ella sale más rico en el más volátil. Eso permite **destilar**: el vapor condensado no tiene la composición del líquido.
+En «La materia y sus estados» viste la presión de vapor: en una botella cerrada, las moléculas que escapan del líquido y las que vuelven acaban empatando. Es otro equilibrio dinámico, el **equilibrio líquido-vapor** (*vapour-liquid equilibrium*). Con una mezcla de dos líquidos, el vapor en equilibrio con ella sale más rico en el más volátil. Eso permite **destilar**: el vapor condensado no tiene la composición del líquido.
 
 ### Para qué te sirve todo esto en el turno
 Ahora entiendes por qué la hoja pide cosas que parecen caprichos:
@@ -210,6 +228,12 @@ Lo que no te dan estas cuentas es permiso para cambiar nada. Más exceso, más t
 Los números de esta lección son de ejemplo para aprender a razonar. En planta manda siempre el procedimiento vigente (SOP) y la hoja de producción de tu lote.
 `,
   plant: `
+En una esterificación la hoja dice *"Reflujo con tolueno separando agua en el Dean-Stark hasta que no se recoja más agua"*. Al quitar el agua, el equilibrio se desplaza hacia el éster. Registras el volumen de agua recogido.
+
+---
+
+**A fondo.**
+
 Turno de mañana en la planta ficticia. En el reactor **R-205** se esterifica el ácido ficticio **AC-20** con etanol, en tolueno y con un poco de ácido sulfúrico como catalizador. Todos los valores son de ejemplo.
 
 La hoja dice: *«Cargar 400 mol de AC-20 y 3 equivalentes de etanol con agua ≤ 0,1 %. Reflujo separando agua en el Dean-Stark D-206. Continuar hasta que el agua recogida no aumente en 1 h. IPC: AC-20 ≤ 2,0 %.»* (IPC: control en proceso, *in-process control*)
@@ -221,6 +245,13 @@ Empieza el reflujo. Cada hora miras la mirilla del D-206 y anotas el nivel de la
 Un compañero comenta que, para acabar antes, habría subido la temperatura de la camisa. Le explicas que la temperatura del reflujo la marca el disolvente que hierve, y que la reacción no avanza más por calentar, sino por quitar el agua. Al día siguiente la hoja pide dos lavados del tolueno con 150 L de bicarbonato cada uno, no uno de 300 L. Ya sabes por qué: dos lavados sacan más ácido residual que uno.
 `,
   batchRecord: `
+- Volumen de agua o destilado retirado.
+- Tiempo de reflujo y temperatura.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) de una reacción en equilibrio y de sus lavados verás y anotarás:
 
 - **Cargas**: kg o mol de cada reactivo con su lote, y los equivalentes del reactivo en exceso, con la pesada verificada por un segundo operador.
@@ -232,15 +263,18 @@ En la hoja de producción (*batch record*) de una reacción en equilibrio y de s
 - **Extracciones y lavados**: número de lavados, volumen de cada uno, tiempo de agitación y de decantación, fase que se conserva y destino de cada fase.
 - **Incidencias**: cualquier valor fuera de rango o una recogida de agua que no llega a lo esperado, anotados tal cual y comunicados al responsable.
 `,
+  esencial: { minutes: 12, quiz: 3, summary: "Reacciones que no llegan al final y cómo se las empuja hacia el producto." },
   terms: [
-    { es: "Reacción reversible", en: "Reversible reaction", def: "Reacción en la que los productos también vuelven a formar los reactivos, de modo que va en los dos sentidos a la vez." },
+    { es: "Reacción reversible", en: "Reversible reaction", def: "Reacción que puede ocurrir en los dos sentidos." },
+    { es: "Equilibrio químico", en: "Chemical equilibrium", def: "Estado en que las cantidades de reactivos y productos dejan de cambiar." },
+    { es: "Principio de Le Châtelier", en: "Le Chatelier's principle", def: "Un equilibrio se desplaza para compensar un cambio en las condiciones." },
+    { es: "Reflujo", en: "Reflux", def: "Hervir y condensar los vapores devolviéndolos al reactor." },
+    { es: "Separador Dean-Stark", en: "Dean-Stark trap", def: "Dispositivo que separa y retira el agua del destilado durante un reflujo." },
     { es: "Equilibrio dinámico", en: "Dynamic equilibrium", def: "Estado en que la reacción hacia delante y la de vuelta siguen ocurriendo a la misma velocidad, y las cantidades ya no cambian." },
     { es: "Constante de equilibrio", en: "Equilibrium constant (K)", def: "Cociente de las concentraciones de productos entre las de reactivos en el equilibrio; depende de la temperatura." },
     { es: "Cociente de reacción", en: "Reaction quotient (Q)", def: "La misma cuenta que K con las cantidades de un momento cualquiera; comparado con K dice hacia dónde avanza la reacción." },
     { es: "Conversión", en: "Conversion", def: "Fracción de un reactivo que se ha transformado, en tanto por ciento." },
     { es: "Esterificación", en: "Esterification", def: "Reacción de un ácido con un alcohol que forma un éster y agua; es reversible." },
-    { es: "Principio de Le Châtelier", en: "Le Chatelier's principle", def: "Si se cambia algo a un equilibrio, este se desplaza en el sentido que contrarresta el cambio." },
-    { es: "Separador Dean-Stark", en: "Dean-Stark trap", def: "Recipiente bajo el condensador que retiene el agua destilada y devuelve el disolvente al reactor." },
     { es: "Cinética", en: "Kinetics", def: "Estudio de la rapidez de una reacción; distinta de hasta dónde llega, que lo dice el equilibrio." },
     { es: "Producto de solubilidad", en: "Solubility product (Ksp)", def: "Constante de equilibrio de una sal poco soluble: el producto de las concentraciones de sus iones en la disolución saturada." },
     { es: "Efecto del ion común", en: "Common ion effect", def: "Bajada de la solubilidad de una sal cuando la disolución ya contiene uno de sus iones." },
@@ -248,6 +282,27 @@ En la hoja de producción (*batch record*) de una reacción en equilibrio y de s
     { es: "Equilibrio líquido-vapor", en: "Vapour-liquid equilibrium", def: "Estado en que las moléculas que se evaporan y las que se condensan se igualan; el vapor sale más rico en el componente más volátil." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "En una reacción que forma agua, ¿cómo se aumenta la cantidad de producto?",
+      options: ["Añadiendo agua","Retirando el agua que se forma","Parando la agitación","No se puede"],
+      answer: 1,
+      explain: "Según Le Châtelier, al retirar un producto el equilibrio se desplaza para formar más.",
+    },
+    {
+      kind: "choice",
+      q: "En el equilibrio químico…",
+      options: ["Siempre hay la misma cantidad de reactivos y productos","La reacción se ha parado del todo","Las cantidades dejan de cambiar porque las dos reacciones van a la misma velocidad","Solo quedan productos"],
+      answer: 2,
+      explain: "Es un equilibrio dinámico: las dos reacciones siguen, pero se compensan.",
+    },
+    {
+      kind: "choice",
+      q: "En una reacción exotérmica en equilibrio, ¿qué hace enfriar sobre la cantidad de producto en el equilibrio?",
+      options: ["La disminuye","La aumenta, aunque la reacción vaya más lenta","No cambia nada","Detiene la reacción para siempre"],
+      answer: 1,
+      explain: "Según Le Châtelier, quitar calor favorece el sentido que lo desprende: el de los productos.",
+    },
     {
       kind: "number",
       q: "En una reacción ficticia A + B ⇌ C + D, la mezcla de equilibrio tiene [A] = 0,40 mol/L, [B] = 0,20 mol/L, [C] = 0,80 mol/L y [D] = 0,30 mol/L. ¿Cuánto vale K = [C]·[D] / ([A]·[B])?",
@@ -299,48 +354,28 @@ En la hoja de producción (*batch record*) de una reacción en equilibrio y de s
     {
       kind: "choice",
       q: "Una esterificación ya está en equilibrio en el reactor. Por un error de trasvase entra agua. ¿Qué pasa con el éster?",
-      options: [
-        "Parte del éster se rompe: Q supera a K y la reacción va hacia atrás",
-        "Nada: una vez en equilibrio la reacción está parada del todo",
-        "Se forma más éster, porque el agua diluye el ácido y lo activa",
-        "Solo cambia la velocidad, pero el equilibrio no se mueve",
-      ],
+      options: ["Parte del éster se rompe: Q supera a K y la reacción va hacia atrás","Nada: una vez en equilibrio la reacción está parada del todo","Se forma más éster, porque el agua diluye el ácido y lo activa","Solo cambia la velocidad, pero el equilibrio no se mueve"],
       answer: 0,
       explain: "El agua es un producto: al añadirla, Q crece por encima de K y la reacción retrocede hasta volver a K. Se anota y se avisa: no se corrige por tu cuenta.",
     },
     {
       kind: "choice",
       q: "En una reacción exotérmica reversible el IPC tarda en cumplir. Un compañero propone subir 15 °C la camisa «para acabar antes». ¿Qué le dices?",
-      options: [
-        "Que sí: más temperatura siempre da más producto al final",
-        "Que no: acelera, pero mueve el equilibrio hacia los reactivos",
-        "Que sí, siempre que se añada además más catalizador",
-        "Que da igual, porque la temperatura no influye en el equilibrio",
-      ],
+      options: ["Que sí: más temperatura siempre da más producto al final","Que no: acelera, pero mueve el equilibrio hacia los reactivos","Que sí, siempre que se añada además más catalizador","Que da igual, porque la temperatura no influye en el equilibrio"],
       answer: 1,
       explain: "En una exotérmica, calentar baja K: llegas antes a un equilibrio peor, y además hay más riesgo. La temperatura la fija la hoja; si el IPC no cumple, se sigue lo que diga.",
     },
     {
       kind: "choice",
       q: "Durante un reflujo con Dean-Stark el agua recogida lleva dos horas sin aumentar, y aún no se ha llegado al volumen teórico. ¿Qué es lo correcto?",
-      options: [
-        "Añadir más catalizador por tu cuenta para que siga avanzando",
-        "Vaciar el separador y echar el agua de nuevo al reactor",
-        "Anotar los volúmenes, tomar el IPC si toca y avisar al responsable",
-        "Dar la reacción por terminada sin IPC, porque ya no sale agua",
-      ],
+      options: ["Añadir más catalizador por tu cuenta para que siga avanzando","Vaciar el separador y echar el agua de nuevo al reactor","Anotar los volúmenes, tomar el IPC si toca y avisar al responsable","Dar la reacción por terminada sin IPC, porque ya no sale agua"],
       answer: 2,
       explain: "Que no salga más agua indica que la reacción ya no avanza, pero si falta agua algo no cuadra (reactivo, temperatura, fuga). Se registra y decide quien corresponde según la hoja.",
     },
     {
       kind: "choice",
       q: "Al precipitar el clorhidrato de un producto, la hoja pide añadir un poco de disolución de cloruro de sodio al final. ¿Por qué?",
-      options: [
-        "Para que el catalizador recupere su actividad",
-        "Para subir el pH y liberar la base libre",
-        "Para que el producto se disuelva mejor y filtre más rápido",
-        "Por el ion común: más cloruro deja menos clorhidrato disuelto",
-      ],
+      options: ["Para que el catalizador recupere su actividad","Para subir el pH y liberar la base libre","Para que el producto se disuelva mejor y filtre más rápido","Por el ion común: más cloruro deja menos clorhidrato disuelto"],
       answer: 3,
       explain: "El cloruro es un ion que ya tiene la sal: al añadirlo, su solubilidad baja y precipita más producto, que no se pierde en las aguas madres.",
     },

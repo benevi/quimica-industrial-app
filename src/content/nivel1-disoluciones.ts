@@ -1,16 +1,46 @@
 import type { Lesson } from "./types";
 
-export const disolucionesAFondo: Lesson = {
-  slug: "disoluciones-a-fondo",
+export const disoluciones: Lesson = {
+  slug: "disoluciones",
   level: 1,
-  order: 10,
-  title: "Disoluciones y solubilidad a fondo: la base de la cristalización",
-  titleEn: "Solutions and solubility in depth: the basis of crystallization",
-  minutes: 38,
-  summary:
-    "Qué pasa cuando un sólido se disuelve, qué es la solubilidad y cómo se lee una curva de solubilidad, cuánto producto cristaliza y cuánto se pierde, por qué la cristalización purifica, cómo se diluye sin riesgo y qué disoluciones conducen la electricidad.",
+  order: 6,
+  title: "Disoluciones y concentración",
+  titleEn: "Solutions and concentration",
+  minutes: 41,
+  summary: "Qué pasa cuando un sólido se disuelve, qué es la solubilidad y cómo se lee una curva de solubilidad, cuánto producto cristaliza y cuánto se pierde, por qué la cristalización purifica, cómo se diluye sin riesgo y qué disoluciones conducen la electricidad.",
   body: `
-Las formas de expresar la concentración están en «Disoluciones y concentración» y en «El mol: contar moléculas pesando»; aquí no se repiten. Esta lección responde a otra pregunta: **cuánto soluto cabe** en un disolvente, de qué depende y cómo se aprovecha para purificar. Es la base de «Cristalización» (nivel 12) y del lavado de la torta.
+### Partes de una disolución (*solution*)
+- **Soluto** (*solute*): lo que se disuelve (sal, producto).
+- **Disolvente** (*solvent*): el líquido que disuelve (agua, metanol…).
+
+### Formas de expresar la concentración (*concentration*)
+| Expresión | Significado | Ejemplo |
+|---|---|---|
+| % p/p (*w/w*) | g de soluto en 100 g de disolución | NaOH 30 % p/p = 30 kg de NaOH en 100 kg de disolución |
+| % p/v (*w/v*) | g de soluto en 100 mL de disolución | NaCl 0,9 % p/v |
+| g/L | gramos por litro | 50 g/L |
+| mol/L o M (*molarity*) | moles por litro | HCl 1 M |
+| Volúmenes (*volumes, vol*) | L de disolvente por kg de material de partida | "10 vol de metanol" = 10 L por kg |
+
+### Cuidado con las soluciones comerciales
+El ácido clorhídrico se compra al ~37 % p/p y la sosa al 30–50 % p/p. Si necesitas 10 kg de HCl **puro**, cargas 10 / 0,37 = **27,0 kg** de HCl 37 %.
+
+### Diluciones (*dilutions*)
+> C₁ × V₁ = C₂ × V₂
+
+Para preparar 100 L de NaOH 2 M a partir de NaOH 10 M: V₁ = 2 × 100 / 10 = 20 L de la concentrada + agua hasta 100 L.
+
+Esta fórmula **con litros** solo vale cuando la concentración es **por volumen** (mol/L, g/L, % p/v). Si la concentración es **en peso** (% p/p, como la sosa al 50 % o el clorhídrico al 37 %), se hace la misma cuenta **con kilos**:
+
+> C₁ × m₁ = C₂ × m₂
+
+Para preparar 100 kg de sosa al 10 % p/p a partir de sosa al 50 % p/p: m₁ = 10 × 100 / 50 = 20 kg de la concentrada + 80 kg de agua. El motivo: al diluir cambia la densidad, así que los litros no se pueden sumar ni repartir en proporción, pero los kilos sí. Para pasar esos kilos a litros hace falta la densidad de cada solución.
+
+⚠️ **Siempre el ácido sobre el agua**, nunca al revés: al diluir se desprende mucho calor.
+
+---
+
+**A fondo.** Las formas de expresar la concentración están en «Disoluciones y concentración» y en «El mol: contar moléculas pesando»; aquí no se repiten. Esta lección responde a otra pregunta: **cuánto soluto cabe** en un disolvente, de qué depende y cómo se aprovecha para purificar. Es la base de «Cristalización» (nivel 12) y del lavado de la torta.
 
 ### Soluto, disolvente y disolución, desde cero
 Echa sal en un vaso de agua y remueve. Ya no la ves, pero el agua sabe salada: la sal sigue ahí, repartida. Eso es una **disolución** (*solution*): una mezcla tan íntima que se ve como una sola sustancia.
@@ -90,7 +120,7 @@ Además, un cristal crece ordenado, como un mosaico donde solo encajan las pieza
 Pero los cristales salen **mojados** de aguas madres. Supón que, tras centrifugar, la torta retiene 20 kg de líquido (valor de ejemplo). Las aguas madres pesan 400 + 10,0 + 2,0 = 412 kg y llevan 2,0 kg de impureza. En 20 kg de ellas van 20 × 2,0 / 412 = 0,097 kg, unos 0,1 kg de impureza. Si se secara así, esa impureza quedaría pegada a los 68,0 kg de producto: alrededor de un 0,14 %. Para quitarla se **lava la torta**.
 
 ### El lavado de la torta, y por qué con disolvente frío
-El lavado sustituye las aguas madres por disolvente limpio; cómo se hace lo cuentan «La centrífuga a fondo» y «Filtros a fondo». Pero el disolvente de lavado también disuelve producto.
+El lavado sustituye las aguas madres por disolvente limpio; cómo se hace lo cuentan «La centrífuga» y «Filtros: Nutsche y filtro-secador». Pero el disolvente de lavado también disuelve producto.
 
 Supón 60 kg de etanol de lavado y el peor caso, que salga saturado de PX-12 (en la realidad el contacto es corto y sale por debajo de la saturación):
 
@@ -135,7 +165,7 @@ Solubilidad de PX-12 a 20 °C en otros disolventes (valores de ejemplo):
 ### La solubilidad de los gases
 Con los gases pasa lo **contrario** que con casi todos los sólidos: al calentar se disuelven **menos**. Al calentar agua en un cazo, antes de hervir salen burbujitas pegadas al fondo: es el aire disuelto que el agua caliente ya no retiene. En planta, al calentar un disolvente también se desprende gas disuelto, que sale por el venteo.
 
-La solubilidad de un gas **sube con la presión** del gas que hay encima. Una bebida con gas se embotella a presión con dióxido de carbono; al abrirla, la presión baja y el gas sale. Un disolvente que ha estado al aire lleva oxígeno disuelto, además del que hay en el hueco del equipo. La inertización («Inertización a fondo») controla el oxígeno del gas; si un proceso es sensible al oxígeno disuelto, la hoja puede pedir además burbujear nitrógeno por el líquido.
+La solubilidad de un gas **sube con la presión** del gas que hay encima. Una bebida con gas se embotella a presión con dióxido de carbono; al abrirla, la presión baja y el gas sale. Un disolvente que ha estado al aire lleva oxígeno disuelto, además del que hay en el hueco del equipo. La inertización («Carga de materiales e inertización») controla el oxígeno del gas; si un proceso es sensible al oxígeno disuelto, la hoja puede pedir además burbujear nitrógeno por el líquido.
 
 ### Diluir y mezclar: C1·V1 = C2·V2
 Diluir es añadir disolvente: el soluto no cambia, solo se reparte en más líquido. De ahí:
@@ -157,14 +187,20 @@ C1 y V1 son la concentración y el volumen de la disolución concentrada; C2 y V
 ### Disoluciones que conducen la electricidad
 Una sal, un ácido o una base disueltos en agua se separan en **iones** (*ions*), partículas con carga eléctrica: la sal común da iones sodio y cloruro; la sosa, sodio e hidróxido. Los iones se mueven y transportan corriente: son **electrolitos** (*electrolyte*). El azúcar o el etanol se disuelven como moléculas sin carga y apenas conducen.
 
-Eso mide la **conductividad** (*conductivity*): el agua muy pura casi no conduce, y con sales disueltas conduce más. Por eso vigila en línea la pureza química del agua farmacéutica («Agua farmacéutica a fondo»).
+Eso mide la **conductividad** (*conductivity*): el agua muy pura casi no conduce, y con sales disueltas conduce más. Por eso vigila en línea la pureza química del agua farmacéutica («Agua: potable, purificada y para inyectables»).
 
 ### Presión de vapor de una disolución
-Todo líquido tiene una **presión de vapor** (*vapour pressure*), la tendencia de sus moléculas a escapar al gas, que sube con la temperatura; hierve cuando iguala la presión de encima («Bombas a fondo»). Si se disuelve algo que no se evapora, como la sal, escapan menos moléculas de agua y la presión de vapor baja: hay que calentar un poco más para que hierva. Por eso el agua con sal hierve algo por encima de 100 °C, y una disolución concentrada en un reactor hierve algo por encima del disolvente puro.
+Todo líquido tiene una **presión de vapor** (*vapour pressure*), la tendencia de sus moléculas a escapar al gas, que sube con la temperatura; hierve cuando iguala la presión de encima («Bombas»). Si se disuelve algo que no se evapora, como la sal, escapan menos moléculas de agua y la presión de vapor baja: hay que calentar un poco más para que hierva. Por eso el agua con sal hierve algo por encima de 100 °C, y una disolución concentrada en un reactor hierve algo por encima del disolvente puro.
 
 Los números de esta lección son de ejemplo para aprender a razonar. En planta manda siempre el procedimiento vigente (SOP) y la hoja de producción de tu lote.
 `,
   plant: `
+La hoja dice "Disolver en 8 vol de etanol". El material de partida pesa 25,0 kg, así que 8 × 25,0 = **200 L** de etanol (unos 158 kg, porque la densidad es 0,79).
+
+---
+
+**A fondo.**
+
 Turno de tarde en la planta ficticia. En el reactor **R-310** se cristaliza el producto ficticio **PX-12** en etanol. Todos los valores son de ejemplo.
 
 Ya están cargados 400 kg de etanol y 80,0 kg de PX-12 bruto. Calientas a 60 °C con agitación: al cabo de un rato el visor muestra un líquido transparente, sin una sola partícula. Anotas «disolución completa» y la hora. La disolución pasa por el filtro de cartucho al cristalizador **R-311**, también a 60 °C.
@@ -176,6 +212,14 @@ Empieza la rampa automática hasta 5 °C en 6 horas. A mitad de rampa salta una 
 Al final, la centrífuga **C-320** separa los cristales. Las aguas madres van al depósito **T-330** para recuperar producto. El lavado se hace con 60 kg de etanol enfriado a 5 °C; antes de lavar compruebas en el indicador que el etanol está frío.
 `,
   batchRecord: `
+- Preparación de soluciones (NaOH 2 M, HCl 1 M…) con pesos, volúmenes y verificación.
+- Riqueza (*assay*) de la materia prima según su certificado (por ejemplo HCl 36,5 %).
+- Volúmenes de disolvente calculados en "vol".
+
+---
+
+**A fondo.**
+
 - **Cargas**: kg de disolvente y de producto bruto, con lote, pesada y verificación por un segundo operador.
 - **Disolución**: temperatura alcanzada, hora y aspecto («disolución completa, transparente»).
 - **Siembra**: temperatura de siembra, cantidad y lote de la semilla, aspecto antes y después.
@@ -186,7 +230,14 @@ Al final, la centrífuga **C-320** separa los cristales. Las aguas madres van al
 - **Diluciones preparadas**: concentración de partida (riqueza del certificado), kg de concentrado y de agua, orden de adición y temperatura.
 - Cualquier valor fuera de rango se anota tal cual y se comunica.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Soluto, disolvente, % en peso, molaridad y diluciones: cómo preparar y leer soluciones." },
   terms: [
+    { es: "Soluto", en: "Solute", def: "Sustancia que se disuelve." },
+    { es: "Disolvente", en: "Solvent", def: "Líquido en el que se disuelve el soluto." },
+    { es: "Molaridad", en: "Molarity (M)", def: "Moles de soluto por litro de disolución." },
+    { es: "Volúmenes", en: "Volumes (vol)", def: "Litros de disolvente por kg de material de partida." },
+    { es: "Riqueza", en: "Assay / purity", def: "Porcentaje de sustancia pura en un material comercial." },
+    { es: "Dilución", en: "Dilution", def: "Bajar la concentración añadiendo disolvente." },
     { es: "Disolución", en: "Solution", def: "Mezcla transparente y uniforme de un soluto repartido en un disolvente." },
     { es: "Solubilidad", en: "Solubility", def: "Cantidad máxima de soluto que admite una cantidad de disolvente a una temperatura dada." },
     { es: "Disolución saturada", en: "Saturated solution", def: "La que lleva justo el máximo de soluto que admite a esa temperatura." },
@@ -202,6 +253,29 @@ Al final, la centrífuga **C-320** separa los cristales. Las aguas madres van al
     { es: "Porcentaje en volumen", en: "Volume percent (% v/v)", def: "Litros de un líquido en cada 100 L de mezcla." },
   ],
   quiz: [
+    {
+      kind: "number",
+      q: "¿Cuántos kg de NaOH puro hay en 60 kg de sosa al 50 % p/p?",
+      answer: 30,
+      tolerance: 0.01,
+      unit: "kg",
+      explain: "60 × 0,50 = 30 kg.",
+    },
+    {
+      kind: "number",
+      q: "Quieres 50 L de HCl 1 M a partir de HCl 12 M. ¿Cuántos litros de HCl 12 M necesitas?",
+      answer: 4.17,
+      tolerance: 0.01,
+      unit: "L",
+      explain: "V₁ = 1 × 50 / 12 = 4,17 L, y se completa con agua hasta 50 L (añadiendo el ácido sobre el agua).",
+    },
+    {
+      kind: "choice",
+      q: "Al diluir un ácido concentrado...",
+      options: ["Se echa el agua sobre el ácido","Se echa el ácido sobre el agua, despacio","Da igual el orden","Se calienta antes"],
+      answer: 1,
+      explain: "Así el calor se reparte en mucha agua y se evitan proyecciones.",
+    },
     {
       kind: "number",
       q: "La curva de solubilidad de un producto ficticio en etanol da 11,0 g por 100 g de etanol a 40 °C. ¿Cuántos kg de producto caben disueltos como máximo en 300 kg de etanol a 40 °C?",
@@ -253,48 +327,28 @@ Al final, la centrífuga **C-320** separa los cristales. Las aguas madres van al
     {
       kind: "choice",
       q: "Tras cristalizar un producto, las impurezas casi no aparecen en los cristales lavados. ¿Por qué se quedan en las aguas madres?",
-      options: [
-        "Porque las impurezas pesan más y se van al fondo del reactor",
-        "Porque el frío destruye las impurezas durante la rampa",
-        "Porque están en poca cantidad y no llegan a saturar la disolución",
-        "Porque la centrífuga gira más deprisa que las impurezas",
-      ],
+      options: ["Porque las impurezas pesan más y se van al fondo del reactor","Porque el frío destruye las impurezas durante la rampa","Porque están en poca cantidad y no llegan a saturar la disolución","Porque la centrífuga gira más deprisa que las impurezas"],
       answer: 2,
       explain: "La impureza cabe disuelta de sobra aunque se enfríe, así que sigue en el líquido; el producto, en gran cantidad, satura y cristaliza.",
     },
     {
       kind: "choice",
       q: "La hoja dice «sembrar a 50 °C». Por un despiste la disolución ha bajado a 42 °C sin sembrar y ya se ve turbia. ¿Qué haces?",
-      options: [
-        "Lo anotas tal cual, no sigues por tu cuenta y avisas al jefe de turno",
-        "Calientas a 50 °C sin decir nada y siembras como pone la hoja",
-        "Siembras el doble de semilla para compensar el retraso",
-        "Continúas la rampa: la semilla ya no hace ninguna falta",
-      ],
+      options: ["Lo anotas tal cual, no sigues por tu cuenta y avisas al jefe de turno","Calientas a 50 °C sin decir nada y siembras como pone la hoja","Siembras el doble de semilla para compensar el retraso","Continúas la rampa: la semilla ya no hace ninguna falta"],
       answer: 0,
       explain: "La turbidez indica nucleación espontánea fuera de lo previsto: puede cambiar el tamaño o la forma del cristal. Se registra y decide quien corresponde según el SOP.",
     },
     {
       kind: "choice",
       q: "Calientas una mezcla de reacción y ves que sale gas por el venteo antes de llegar a hervir. ¿Cuál es la explicación más sencilla?",
-      options: [
-        "El disolvente se descompone en cuanto pasa de 30 °C",
-        "Los gases disueltos se disuelven menos al calentar y se desprenden",
-        "El nitrógeno de la inertización se convierte en líquido",
-        "Al calentar, la solubilidad de los gases sube y el líquido los absorbe",
-      ],
+      options: ["El disolvente se descompone en cuanto pasa de 30 °C","Los gases disueltos se disuelven menos al calentar y se desprenden","El nitrógeno de la inertización se convierte en líquido","Al calentar, la solubilidad de los gases sube y el líquido los absorbe"],
       answer: 1,
       explain: "Al revés que casi todos los sólidos, los gases se disuelven menos en caliente: el gas que llevaba disuelto el líquido sale.",
     },
     {
       kind: "choice",
       q: "Vas a preparar ácido sulfúrico diluido en un depósito. ¿Cuál es el orden correcto?",
-      options: [
-        "Primero el ácido y luego el agua de golpe, para mezclar mejor",
-        "Primero el ácido y luego el agua poco a poco, sin agitar",
-        "Agua y ácido a la vez por la misma tubería, para ganar tiempo",
-        "Primero el agua y luego el ácido poco a poco, con agitación",
-      ],
+      options: ["Primero el ácido y luego el agua de golpe, para mezclar mejor","Primero el ácido y luego el agua poco a poco, sin agitar","Agua y ácido a la vez por la misma tubería, para ganar tiempo","Primero el agua y luego el ácido poco a poco, con agitación"],
       answer: 3,
       explain: "Diluir el ácido desprende mucho calor; echándolo sobre el agua poco a poco y agitando, toda el agua absorbe el calor y no hierve ni salpica (NTP 97 del INSST).",
     },

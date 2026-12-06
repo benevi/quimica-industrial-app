@@ -1,16 +1,59 @@
 import type { Lesson } from "./types";
 
-export const organicaAFondo: Lesson = {
-  slug: "organica-a-fondo",
+export const carbonoYFormulas: Lesson = {
+  slug: "carbono-y-formulas",
   level: 3,
-  order: 2,
-  title: "Química orgánica a fondo: leer una fórmula y entender su nombre",
-  titleEn: "Organic chemistry in depth: reading a formula and understanding its name",
-  minutes: 38,
-  summary:
-    "Las formas de escribir una molécula, cómo se lee una fórmula de esqueleto y se cuentan sus átomos, las familias de hidrocarburos, la nomenclatura paso a paso con disolventes reales de planta, el número CAS, cómo se ve un principio activo por partes, la notación de sales e hidratos y los errores típicos al leer una etiqueta.",
+  order: 1,
+  title: "El carbono y las fórmulas orgánicas",
+  titleEn: "Carbon and organic formulas",
+  minutes: 43,
+  summary: "Las formas de escribir una molécula, cómo se lee una fórmula de esqueleto y se cuentan sus átomos, las familias de hidrocarburos, la nomenclatura paso a paso con disolventes reales de planta, el número CAS, cómo se ve un principio activo por partes, la notación de sales e hidratos y los errores típicos al leer una etiqueta.",
   body: `
-En «El carbono y las fórmulas orgánicas» viste los cuatro enlaces del carbono y los prefijos para contar carbonos; en «Enlaces y fuerzas entre moléculas a fondo», el enlace simple, doble y triple. Aquí aprendes a leer la fórmula y el nombre de una etiqueta, una ficha de datos de seguridad o una hoja de producción, y a saber si es lo que pide la hoja.
+### Química orgánica (*organic chemistry*)
+Es la química de los compuestos de **carbono** (C). Casi todos los principios activos (API) son moléculas orgánicas, y también la mayoría de los disolventes que usarás en planta.
+
+### Por qué el carbono es especial
+- Forma **4 enlaces** (es *tetravalente*).
+- Se une consigo mismo formando **cadenas** largas, **ramificadas** y **anillos**.
+- Se combina sobre todo con **H, O, N**, y también con halógenos (Cl, Br, F), S y P.
+
+### Tipos de enlace carbono-carbono
+| Enlace | Símbolo | Familia de hidrocarburo | Ejemplo |
+|---|---|---|---|
+| Simple (*single*) | C–C | Alcanos (*alkanes*) | Heptano |
+| Doble (*double*) | C=C | Alquenos (*alkenes*) | Etileno |
+| Triple (*triple*) | C≡C | Alquinos (*alkynes*) | Acetileno |
+| Anillo aromático | ⬡ | Aromáticos (*aromatics*) | Tolueno, benceno |
+
+Los **hidrocarburos** (*hydrocarbons*) solo tienen C e H.
+
+### Formas de escribir una molécula
+- **Fórmula molecular** (*molecular formula*): cuántos átomos de cada tipo. Etanol: C₂H₆O.
+- **Fórmula semidesarrollada** (*condensed formula*): CH₃–CH₂–OH.
+- **Fórmula de esqueleto** (*skeletal formula*): una línea en zigzag; cada vértice es un C y los H unidos al C no se dibujan. Es la que verás en fichas técnicas y certificados.
+
+Dos moléculas pueden tener **la misma fórmula molecular** y ser distintas (isómeros, lo verás en «Isómeros y quiralidad»).
+
+### Prefijos para contar carbonos
+| Nº C | Prefijo | Alcano |
+|---|---|---|
+| 1 | met- | metano |
+| 2 | et- | etano |
+| 3 | prop- | propano |
+| 4 | but- | butano |
+| 5 | pent- | pentano |
+| 6 | hex- | hexano |
+| 7 | hept- | heptano |
+| 8 | oct- | octano |
+
+Con estos prefijos entiendes muchos nombres: **met**anol (1 C), **et**anol (2 C), **hept**ano (7 C).
+
+### Nombres en planta
+La IUPAC (Unión Internacional de Química Pura y Aplicada, *International Union of Pure and Applied Chemistry*) fija los nombres sistemáticos, pero en planta se usan mucho los **nombres comunes** (acetona = propanona) y los **números CAS** (*CAS Registry Number*), un código único para cada sustancia. El CAS es la forma segura de comprobar que un material es el correcto.
+
+---
+
+**A fondo.** Arriba viste los cuatro enlaces del carbono y los prefijos para contar carbonos; en «Enlaces, moléculas y polaridad», el enlace simple, doble y triple. Aquí aprendes a leer la fórmula y el nombre de una etiqueta, una ficha de datos de seguridad o una hoja de producción, y a saber si es lo que pide la hoja.
 
 ### Por qué hay tantos compuestos de carbono
 Piensa en una pieza de construcción con cuatro enganches: con ella sola haces filas, filas con ramas y anillos. El carbono es esa pieza:
@@ -56,7 +99,7 @@ Seis reglas:
 6. **El anillo de benceno** es un hexágono con rayas dobles alternas o con un círculo dentro.
 
 ### Contar átomos y pasar a masa molar
-Con las reglas sacas la fórmula molecular. Con ella, la masa molar, como explica «El mol a fondo» (aquí no se repite el método). Masas atómicas redondeadas, como allí: H 1, C 12, N 14, O 16, Cl 35,5.
+Con las reglas sacas la fórmula molecular. Con ella, la masa molar, como explica «El mol: contar moléculas pesando» (aquí no se repite el método). Masas atómicas redondeadas, como allí: H 1, C 12, N 14, O 16, Cl 35,5.
 
 **Ejemplo 1. Tolueno.** Hexágono con tres rayas dobles alternas y una raya corta que sale de un vértice y acaba sin letra.
 - Carbonos: 6 del anillo + 1 del extremo = 7.
@@ -192,6 +235,12 @@ La masa molar se suma: con una base ficticia de 250 g/mol (valor de ejemplo), el
 En planta manda siempre el procedimiento vigente (SOP): qué material se carga, con qué código y cómo se verifica.
 `,
   plant: `
+Al recibir un bidón, la etiqueta pone "Propan-2-ol (isopropanol), CAS 67-63-0". La hoja de producción pide "2-propanol". Son la misma sustancia: lo confirmas por el **número CAS**, no por el nombre.
+
+---
+
+**A fondo.**
+
 Turno de noche. La hoja del intermedio ficticio LZ-12 en el reactor R-117 pide: *«Cargar 300 L de propan-2-ol, código MP-2041»* (valores de ejemplo). En la zona de disolventes hay dos contenedores de 1000 L juntos. La etiqueta del primero dice «Propan-1-ol, alcohol n-propílico, CAS 71-23-8». La del segundo, «Alcohol isopropílico (propan-2-ol, isopropanol), CAS 67-63-0», con el código interno MP-2041 y la etiqueta de aprobado.
 
 Tu compañero de turno coge el primero: «Es propanol, es lo mismo». Le explicas que no: el número del nombre dice dónde va el OH, el CAS es distinto y el código interno no es el de la hoja. Cargáis el segundo. Anotas código, lote y cantidad, y tu compañero lo verifica.
@@ -199,6 +248,13 @@ Tu compañero de turno coge el primero: «Es propanol, es lo mismo». Le explica
 Más tarde la hoja pide añadir el principio activo ficticio FX en forma de «clorhidrato monohidrato, código MP-5520». El saco de la báscula lleva «FX · HCl», sin «· H₂O». No cargas: el código no coincide y la forma tampoco. Avisas al responsable de turno, que confirma que ese saco es de otra etapa y lo devuelve al almacén. Lo anotas como incidencia en la hoja.
 `,
   batchRecord: `
+- Nombre del material, **código interno** y a veces número CAS.
+- Fórmula molecular y masa molar en la ficha del producto (se usan para calcular moles y equivalentes).
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) la lectura de nombres aparece en cada carga:
 
 - **Material pedido**: nombre (común o sistemático), código interno y, a veces, el número CAS y la forma (base, clorhidrato, hidrato, anhidro).
@@ -208,11 +264,17 @@ En la hoja de producción (*batch record*) la lectura de nombres aparece en cada
 - **Datos para el cálculo**: fórmula molecular y masa molar que da la hoja o la especificación; se usan para pasar de kilos a moles, no se recalculan por tu cuenta.
 - **Incidencias**: cualquier diferencia entre la etiqueta y la hoja (nombre, código, forma o concentración), a quién se avisó y qué se decidió.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Por qué casi todos los principios activos son compuestos de carbono y cómo se leen sus fórmulas." },
   terms: [
-    { es: "Fórmula molecular", en: "Molecular formula", def: "Cuántos átomos de cada elemento tiene la molécula, como C₂H₆O. No dice cómo están unidos." },
+    { es: "Química orgánica", en: "Organic chemistry", def: "Química de los compuestos de carbono." },
+    { es: "Hidrocarburo", en: "Hydrocarbon", def: "Compuesto formado solo por carbono e hidrógeno." },
+    { es: "Alcano / alqueno / alquino", en: "Alkane / alkene / alkyne", def: "Hidrocarburos con enlaces simples, con algún doble o con algún triple." },
+    { es: "Compuesto aromático", en: "Aromatic compound", def: "Molécula con un anillo tipo benceno, muy estable." },
+    { es: "Fórmula molecular", en: "Molecular formula", def: "Indica cuántos átomos de cada elemento tiene la molécula." },
+    { es: "Fórmula de esqueleto", en: "Skeletal formula", def: "Dibujo en zigzag donde cada vértice es un carbono." },
+    { es: "Número CAS", en: "CAS Registry Number", def: "Código numérico único que identifica una sustancia química." },
     { es: "Fórmula desarrollada", en: "Structural formula", def: "Dibujo con todos los átomos y todos los enlaces, uno por uno." },
     { es: "Fórmula semidesarrollada", en: "Condensed formula", def: "Fórmula en línea que agrupa los hidrógenos de cada carbono, como CH₃CH₂OH." },
-    { es: "Fórmula de esqueleto", en: "Skeletal formula", def: "Dibujo de líneas y ángulos: cada vértice y cada extremo libre es un carbono y sus hidrógenos no se dibujan." },
     { es: "Saturado", en: "Saturated", def: "Hidrocarburo solo con enlaces simples: cada carbono lleva todos los hidrógenos que le caben." },
     { es: "Insaturado", en: "Unsaturated", def: "Con algún enlace doble o triple entre carbonos." },
     { es: "Aromático", en: "Aromatic", def: "Que contiene un anillo de benceno, de seis carbonos con los electrones de sus dobles enlaces repartidos; muy estable." },
@@ -220,11 +282,31 @@ En la hoja de producción (*batch record*) la lectura de nombres aparece en cada
     { es: "Nombre común", en: "Common name / trivial name", def: "Nombre tradicional y corto, como acetona o tolueno, que no sigue las reglas sistemáticas." },
     { es: "Localizador", en: "Locant", def: "Número que indica en qué carbono (o en qué átomo, como N) va un grupo o una rama." },
     { es: "Sinónimo", en: "Synonym", def: "Otro nombre de la misma sustancia; las fichas de seguridad suelen listarlos." },
-    { es: "Número CAS", en: "CAS Registry Number", def: "Código de tres grupos de cifras, con la última de control, que identifica una sustancia. No indica la concentración." },
     { es: "Clorhidrato", en: "Hydrochloride", def: "Sal de una base orgánica con cloruro de hidrógeno; se escribe X · HCl." },
     { es: "Hidrato", en: "Hydrate", def: "Sólido cristalino que incorpora agua en su red; X · H₂O es un monohidrato." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "¿Cuántos enlaces forma normalmente un átomo de carbono?",
+      options: ["1","2","3","4"],
+      answer: 3,
+      explain: "El carbono es tetravalente: forma 4 enlaces.",
+    },
+    {
+      kind: "choice",
+      q: "¿Cuántos carbonos tiene el heptano?",
+      options: ["5","6","7","8"],
+      answer: 2,
+      explain: "El prefijo hept- significa 7 carbonos.",
+    },
+    {
+      kind: "choice",
+      q: "¿Cuál es la forma más segura de comprobar que un bidón contiene la sustancia correcta?",
+      options: ["El color del bidón","El nombre común","El número CAS y el código interno","El olor"],
+      answer: 2,
+      explain: "Un mismo producto tiene varios nombres; el número CAS y el código interno son únicos. Nunca se huele un producto.",
+    },
     {
       kind: "number",
       q: "Fórmula de esqueleto: una línea en zigzag de tres tramos (dos extremos libres y dos vértices), con una raya del segundo carbono a «OH». ¿Cuántos hidrógenos tiene la molécula en total, contando el del OH?",
@@ -276,48 +358,28 @@ En la hoja de producción (*batch record*) la lectura de nombres aparece en cada
     {
       kind: "choice",
       q: "La hoja pide «propan-2-ol, código MP-2041». El contenedor que tienes delante dice «propan-1-ol, CAS 71-23-8». ¿Qué haces?",
-      options: [
-        "No cargo: son sustancias distintas y el código no coincide",
-        "Cargo: los dos son propanol y tienen la misma fórmula",
-        "Cargo y anoto en la hoja que he usado el nombre parecido",
-        "Cargo la mitad de cada uno para repartir la diferencia",
-      ],
+      options: ["No cargo: son sustancias distintas y el código no coincide","Cargo: los dos son propanol y tienen la misma fórmula","Cargo y anoto en la hoja que he usado el nombre parecido","Cargo la mitad de cada uno para repartir la diferencia"],
       answer: 0,
       explain: "El número dice dónde va el OH: 1-propanol y 2-propanol son isómeros distintos, con CAS distintos. Si el código y el nombre no coinciden con la hoja, no se carga y se avisa.",
     },
     {
       kind: "choice",
       q: "Dos bidones llevan el mismo número CAS, 1310-73-2 (hidróxido de sodio). ¿Qué te falta comprobar antes de usar uno?",
-      options: [
-        "Nada: mismo CAS quiere decir mismo material y misma forma",
-        "La concentración: el CAS es el mismo para el sólido y la sosa al 50 %",
-        "Solo el color del bidón, que indica la concentración",
-        "El nombre común, que siempre cambia con la concentración",
-      ],
+      options: ["Nada: mismo CAS quiere decir mismo material y misma forma","La concentración: el CAS es el mismo para el sólido y la sosa al 50 %","Solo el color del bidón, que indica la concentración","El nombre común, que siempre cambia con la concentración"],
       answer: 1,
       explain: "El CAS identifica la sustancia, no cuánta hay en la mezcla. La ficha de la sosa al 50 % lleva el mismo CAS que el sólido: hay que leer el porcentaje y el código interno.",
     },
     {
       kind: "choice",
       q: "Te piden traer ácido acetilsalicílico y en la estantería encuentras un saco de ácido salicílico. ¿Qué es correcto?",
-      options: [
-        "Es lo mismo; «acetil» es solo un nombre comercial",
-        "Es la forma hidratada del ácido acetilsalicílico",
-        "Es otra sustancia: le falta el acetilo y tiene otra fórmula",
-        "Es su sal sódica y sirve si se ajustan los kilos",
-      ],
+      options: ["Es lo mismo; «acetil» es solo un nombre comercial","Es la forma hidratada del ácido acetilsalicílico","Es otra sustancia: le falta el acetilo y tiene otra fórmula","Es su sal sódica y sirve si se ajustan los kilos"],
       answer: 2,
       explain: "El ácido salicílico es C₇H₆O₃ y el acetilsalicílico, C₉H₈O₄: el segundo lleva un acetilo más. Un nombre dentro de otro no los hace iguales.",
     },
     {
       kind: "choice",
       q: "La hoja pide «diclorometano». La etiqueta del bidón dice «cloruro de metileno (DCM)», con el código interno de la hoja. Un compañero dice que es otra cosa. ¿Quién tiene razón?",
-      options: [
-        "Él: el cloruro de metileno es el clorometano, con un cloro",
-        "Él: un sinónimo nunca puede figurar en una etiqueta válida",
-        "Nadie: hay que oler el bidón para saberlo con seguridad",
-        "Tú: es un sinónimo del diclorometano y el código coincide",
-      ],
+      options: ["Él: el cloruro de metileno es el clorometano, con un cloro","Él: un sinónimo nunca puede figurar en una etiqueta válida","Nadie: hay que oler el bidón para saberlo con seguridad","Tú: es un sinónimo del diclorometano y el código coincide"],
       answer: 3,
       explain: "Cloruro de metileno y DCM son sinónimos del diclorometano, CH₂Cl₂. El que tiene un cloro es el cloruro de metilo. Manda el código interno; un producto nunca se huele.",
     },

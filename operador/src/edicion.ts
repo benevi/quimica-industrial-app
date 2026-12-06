@@ -102,7 +102,7 @@ export const etapas: Etapa[] = [
       "La referencia de cualquier desviación abierta durante el lote.",
     ],
     images: ["planta-bidones-api", "sala-control"],
-    lecciones: ["gmp-e-ich-q7", "alcoa-plus", "buenas-practicas-documentacion", "hoja-de-produccion-a-fondo", "desviaciones", "turno-y-factor-humano-a-fondo"],
+    lecciones: ["gmp-e-ich-q7", "alcoa-plus", "buenas-practicas-documentacion", "desviaciones", "turno-y-factor-humano-a-fondo"],
   },
   {
     id: "quimica",
@@ -185,7 +185,6 @@ export const etapas: Etapa[] = [
     ],
     images: ["reactor-agitado-esquema", "reactor-vidriado-corte"],
     lecciones: ["reactor-y-servicios", "carga-e-inertizacion", "calor-de-reaccion", "extraccion-liquido-liquido", "destilacion", "cristalizacion"],
-    ampliacion: ["reactor-a-fondo", "inertizacion-a-fondo"],
   },
   {
     id: "filtros",
@@ -209,7 +208,6 @@ export const etapas: Etapa[] = [
     ],
     images: ["nutsche-encamisado", "filtro-secador-anfd-2"],
     lecciones: ["filtros"],
-    ampliacion: ["filtros-a-fondo"],
   },
   {
     id: "centrifugas",
@@ -233,7 +231,6 @@ export const etapas: Etapa[] = [
     ],
     images: ["cesta-centrifuga", "centrifugas-cesta-historicas"],
     lecciones: ["centrifuga"],
-    ampliacion: ["centrifuga-a-fondo"],
   },
   {
     id: "secaderos",
@@ -257,7 +254,6 @@ export const etapas: Etapa[] = [
     ],
     images: ["filtro-secador-anfd", "tamices"],
     lecciones: ["secaderos", "molienda-y-tamizado", "envasado-y-etiquetado"],
-    ampliacion: ["secado-a-fondo"],
   },
   {
     id: "servicios",

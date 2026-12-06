@@ -1,16 +1,48 @@
 import type { Lesson } from "./types";
 
-export const cambiosYRiesgosAFondo: Lesson = {
-  slug: "cambios-y-riesgos-a-fondo",
+export const gestionDeRiesgos: Lesson = {
+  slug: "gestion-de-riesgos",
   level: 16,
-  order: 11,
-  title: "Control de cambios y gestión de riesgos a fondo: cambiar sin romper nada",
-  titleEn: "Change control and risk management in depth: changing without breaking anything",
-  minutes: 35,
-  summary:
-    "El recorrido completo de un cambio según ICH Q7, la diferencia entre sustituir igual por igual y cambiar, el proceso de gestión de riesgos de ICH Q9(R1) con sus herramientas, y un AMFE resuelto de la carga de un sólido a un reactor.",
+  order: 6,
+  title: "Control de cambios y gestión de riesgos",
+  titleEn: "Change control and quality risk management",
+  minutes: 43,
+  summary: "El recorrido completo de un cambio según ICH Q7, la diferencia entre sustituir igual por igual y cambiar, el proceso de gestión de riesgos de ICH Q9(R1) con sus herramientas, y un AMFE resuelto de la carga de un sólido a un reactor.",
   body: `
-Ya sabes que un cambio se aprueba antes de hacerlo y que el riesgo se puntúa con gravedad, probabilidad y detección. Aquí vas a recorrer el camino entero de un cambio y vas a ver una valoración de riesgos resuelta de principio a fin.
+No todo tiene la misma importancia. La **gestión de riesgos de calidad** (guía ICH Q9 del Consejo Internacional de Armonización, revisada en 2023 como **Q9(R1)**) sirve para concentrar el esfuerzo donde más afecta al paciente. La revisión insiste en que las puntuaciones son **subjetivas**: hay que justificarlas con datos y no usar el número como excusa para no actuar.
+
+### Riesgo
+ICH Q9 define el **riesgo** (*risk*) como la combinación de dos cosas:
+- **Probabilidad** (*probability*) de que ocurra un daño: ¿cuántas veces puede pasar?
+- **Gravedad** (*severity*) de ese daño: ¿cuánto daño causaría?
+
+Algunas herramientas añaden un tercer factor para estimar el riesgo:
+- **Detectabilidad** (*detectability*): ¿lo detectaríamos antes de que llegue al paciente? No forma parte de la definición de riesgo, pero ayuda a priorizar: un fallo que se detecta siempre a tiempo preocupa menos que uno que pasa inadvertido.
+
+### FMEA / AMFE
+Una herramienta muy usada. Para cada fallo posible se puntúa gravedad (G), probabilidad (P) y detección (D), por ejemplo del 1 al 10, y se calcula el **número de prioridad de riesgo**:
+
+> **NPR = G × P × D** (en inglés *RPN, Risk Priority Number*)
+
+Cuanto mayor, antes hay que actuar. Ojo: en detección, **10 = muy difícil de detectar**. Y una **gravedad muy alta** se trata aunque el NPR salga bajo.
+
+### Dónde se usa
+Para decidir qué parámetros son críticos, qué validar, cómo clasificar una desviación, cuánto muestrear o qué cambios necesitan más pruebas.
+
+### Control de cambios (*change control*)
+Cualquier cambio que pueda afectar a la calidad se **propone, evalúa y aprueba antes** de hacerlo:
+- Cambio de proveedor de una materia prima.
+- Nuevo equipo o modificación de uno existente.
+- Cambio de un parámetro del proceso o de un procedimiento.
+- Cambio en un sistema informático.
+
+Pasos: propuesta, evaluación de impacto (calidad, validación, regulatorio, seguridad), aprobación por QA (garantía de calidad, *Quality Assurance*), ejecución y cierre con verificación.
+
+Un cambio hecho sin control de cambios es una **desviación**, aunque el cambio sea una mejora.
+
+---
+
+**A fondo.** Ya sabes que un cambio se aprueba antes de hacerlo y que el riesgo se puntúa con gravedad, probabilidad y detección. Aquí vas a recorrer el camino entero de un cambio y vas a ver una valoración de riesgos resuelta de principio a fin.
 
 ### Por qué nada se cambia sobre la marcha
 En una cocina de casa, si se acaba la mantequilla usas aceite y no pasa nada. En una planta de principios activos eso no se puede hacer, por una razón sencilla: el proceso está **validado**. Alguien demostró con lotes y con análisis que, haciendo exactamente esto, con estos materiales y estos equipos, el producto sale bien. Esa demostración solo vale para lo que se probó. Si cambias una pieza, ya nadie ha demostrado nada.
@@ -174,6 +206,14 @@ Y aceptar no es para siempre. Si un día aparece un cuerpo extraño pese a la re
 Cómo se clasifica un cambio, quién lo aprueba, qué escala se usa y qué haces tú en cada caso lo dice el procedimiento de tu empresa: en planta manda siempre el procedimiento vigente (SOP).
 `,
   plant: `
+Fallo: "carga de un disolvente equivocado". G = 9 (impurezas desconocidas), P = 2 (hay doble verificación), D = 4 (el IPC, control en proceso, lo detectaría en parte). NPR = 9 × 2 × 4 = 72.
+
+Si se añade lectura de código de barras en la carga, P baja a 1 y el NPR baja a 36.
+
+---
+
+**A fondo.**
+
 Planta ficticia, reactor R-310. El AMFE de la carga del intermedio KV-22 propuso una tolva de carga con doble válvula, la TC-310. Como es un equipo nuevo en contacto con el producto, se tramitó el control de cambios CC-041 y se clasificó como mayor.
 
 Antes de usarla pasó todo esto: Garantía de Calidad aprobó la propuesta, ingeniería cualificó la tolva, se revisaron la hoja de producción (ahora en versión 05) y el procedimiento de limpieza, y Nuria, la jefa de turno, formó a los tres turnos con registro firmado. El cambio pide vigilar los tres primeros lotes con una medida de oxígeno adicional después de la carga.
@@ -189,6 +229,13 @@ Anotas la parada, la hora, la referencia de la junta puesta y el número de la a
 Nadie ha decidido a pie de reactor si la junta «da igual».
 `,
   batchRecord: `
+- Pasos con doble verificación o lectura de código: suelen venir de un análisis de riesgos.
+- Parámetros marcados como críticos.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) un cambio deja varias huellas:
 
 - **Versión de la hoja**: número de versión y fecha de entrada en vigor en la cabecera. Antes de empezar compruebas que trabajas con la vigente y no con una copia antigua.
@@ -202,8 +249,13 @@ En la hoja de producción (*batch record*) un cambio deja varias huellas:
 
 Lo que nunca verás en una hoja bien llevada es un cambio hecho a mano por el operador: un parámetro tachado y «mejorado», un paso añadido en el margen o un equipo sustituido sin referencia.
 `,
+  esencial: { minutes: 12, quiz: 3, summary: "Cómo se decide qué es importante: probabilidad y gravedad del daño, y la detectabilidad como ayuda." },
   terms: [
-    { es: "Control de cambios", en: "Change control", def: "Sistema formal para evaluar, aprobar y documentar los cambios que pueden afectar a la producción y al control del producto antes de hacerlos (ICH Q7, sección 13)." },
+    { es: "Gestión de riesgos de calidad", en: "Quality Risk Management (QRM)", def: "Proceso para evaluar, controlar y revisar los riesgos para la calidad (ICH Q9)." },
+    { es: "Análisis modal de fallos y efectos", en: "FMEA (AMFE)", def: "Herramienta que puntúa cada fallo posible por gravedad, probabilidad y detección." },
+    { es: "Número de prioridad de riesgo", en: "Risk Priority Number (RPN)", def: "Producto G × P × D usado para priorizar acciones." },
+    { es: "Gravedad", en: "Severity", def: "Magnitud del daño que puede causar un fallo." },
+    { es: "Control de cambios", en: "Change control", def: "Sistema para evaluar y aprobar cambios antes de aplicarlos." },
     { es: "Unidad de calidad", en: "Quality unit", def: "Unidad independiente de producción que reúne garantía de calidad y control de calidad. Aprueba los cambios que pueden afectar a la calidad." },
     { es: "Cambio menor / cambio mayor", en: "Minor change / major change", def: "Ejemplo de clasificación de los cambios según su naturaleza, su alcance y su efecto en el proceso. El criterio lo define cada empresa." },
     { es: "Sustitución igual por igual", en: "Like-for-like replacement", def: "Cambiar una pieza por otra idéntica en material, medida y referencia. Práctica de empresa: qué se admite lo fija el procedimiento." },
@@ -221,6 +273,43 @@ Lo que nunca verás en una hoja bien llevada es un cambio hecho a mano por el op
   quiz: [
     {
       kind: "number",
+      q: "Un fallo tiene gravedad 8, probabilidad 3 y detección 5. ¿Cuál es su NPR?",
+      answer: 120,
+      tolerance: 0.001,
+      unit: "",
+      explain: "8 × 3 × 5 = 120.",
+    },
+    {
+      kind: "choice",
+      q: "En un AMFE, una detección de 10 significa…",
+      options: ["Que se detecta siempre","Que es muy difícil de detectar","Que no importa","Que hay 10 controles"],
+      answer: 1,
+      explain: "La escala de detección se invierte: cuanto más difícil de detectar, mayor puntuación y mayor riesgo.",
+    },
+    {
+      kind: "number",
+      q: "Un fallo tiene G = 7, P = 4 y D = 6. Se mejora el IPC y la detección baja a D = 2. ¿Cuál es el nuevo NPR?",
+      answer: 56,
+      tolerance: 0.001,
+      unit: "",
+      explain: "7 × 4 × 2 = 56 (antes era 7 × 4 × 6 = 168).",
+    },
+    {
+      kind: "choice",
+      q: "Un filtro se rompe. Se cambia por uno nuevo. Eso es…",
+      options: ["Una acción correctiva","Una corrección","Una acción preventiva","Un control de cambios"],
+      answer: 1,
+      explain: "Cambiar el filtro arregla lo inmediato. La acción correctiva atacaría por qué se rompió.",
+    },
+    {
+      kind: "choice",
+      q: "¿Cuándo se aprueba un cambio que afecta a la calidad?",
+      options: ["Después de hacerlo","Antes de hacerlo","No hace falta si es una mejora","Solo si lo pide un cliente"],
+      answer: 1,
+      explain: "El control de cambios exige evaluar y aprobar antes de ejecutar.",
+    },
+    {
+      kind: "number",
       q: "En el AMFE de la carga de sólido, el fallo «cae un cuerpo extraño» tiene G = 4, P = 3 y D = 4. ¿Cuál es su número de prioridad de riesgo?",
       answer: 48,
       tolerance: 0.001,
@@ -230,12 +319,7 @@ Lo que nunca verás en una hoja bien llevada es un cambio hecho a mano por el op
     {
       kind: "choice",
       q: "Mantenimiento no encuentra la junta original de una tapa y propone montar otra de la misma medida y de otro material. ¿Cómo se trata?",
-      options: [
-        "Como igual por igual, porque la medida de la junta es la misma",
-        "Como una corrección, porque solo arregla la fuga de la tapa",
-        "Como un cambio, porque el material nuevo toca el producto",
-        "Como nada especial, si la junta nueva no pierde al probarla",
-      ],
+      options: ["Como igual por igual, porque la medida de la junta es la misma","Como una corrección, porque solo arregla la fuga de la tapa","Como un cambio, porque el material nuevo toca el producto","Como nada especial, si la junta nueva no pierde al probarla"],
       answer: 2,
       explain: "Igual por igual exige una pieza idéntica, también en material. Otro material en contacto con el producto es un cambio y se evalúa antes; el criterio exacto lo fija el procedimiento de la empresa.",
     },
@@ -250,24 +334,14 @@ Lo que nunca verás en una hoja bien llevada es un cambio hecho a mano por el op
     {
       kind: "choice",
       q: "Empiezas el turno y ves que la válvula de fondo del reactor es de otro modelo. Nadie te ha avisado y la hoja no dice nada. ¿Qué haces?",
-      options: [
-        "Avisar al responsable de turno antes de usarla y dejarlo registrado",
-        "Usarla con cuidado y comentarlo al final del turno si da problemas",
-        "Anotar tú mismo el modelo nuevo en la hoja y seguir con el lote",
-        "Pedir a mantenimiento que vuelva a montar la válvula que había",
-      ],
+      options: ["Avisar al responsable de turno antes de usarla y dejarlo registrado","Usarla con cuidado y comentarlo al final del turno si da problemas","Anotar tú mismo el modelo nuevo en la hoja y seguir con el lote","Pedir a mantenimiento que vuelva a montar la válvula que había"],
       answer: 0,
       explain: "Un equipo distinto sin papeles puede ser un cambio no controlado. No decides tú si da igual: paras, avisas y queda registrado.",
     },
     {
       kind: "choice",
       q: "Se te ocurre que cargar el sólido en dos mitades evitaría los grumos. La hoja dice cargarlo de una vez. ¿Qué es lo correcto?",
-      options: [
-        "Probarlo en un lote y, si sale bien, contarlo después al responsable",
-        "Hacerlo siempre así, porque es una mejora y no afecta a la calidad",
-        "Olvidarlo, porque un operador no puede opinar sobre el proceso",
-        "Seguir la hoja y proponer la idea a tu responsable como cambio",
-      ],
+      options: ["Probarlo en un lote y, si sale bien, contarlo después al responsable","Hacerlo siempre así, porque es una mejora y no afecta a la calidad","Olvidarlo, porque un operador no puede opinar sobre el proceso","Seguir la hoja y proponer la idea a tu responsable como cambio"],
       answer: 3,
       explain: "Los pasos del proceso están en la lista del apartado 13.11 de ICH Q7. La idea se propone por el cauce y, hasta que se apruebe, se trabaja como dice la hoja.",
     },
@@ -282,12 +356,7 @@ Lo que nunca verás en una hoja bien llevada es un cambio hecho a mano por el op
     {
       kind: "choice",
       q: "Se ha implantado un cambio aprobado en el proceso. Según el apartado 13.15 de ICH Q7, ¿qué hay que hacer después?",
-      options: [
-        "Repetir siempre la validación completa del proceso de fabricación",
-        "Evaluar los primeros lotes producidos o analizados con el cambio",
-        "Avisar a la autoridad sanitaria antes de fabricar el siguiente lote",
-        "Volver al proceso anterior durante tres lotes para poder comparar",
-      ],
+      options: ["Repetir siempre la validación completa del proceso de fabricación","Evaluar los primeros lotes producidos o analizados con el cambio","Avisar a la autoridad sanitaria antes de fabricar el siguiente lote","Volver al proceso anterior durante tres lotes para poder comparar"],
       answer: 1,
       explain: "El 13.15 pide evaluar los primeros lotes producidos o analizados con el cambio. Por eso a veces verás lotes con controles adicionales.",
     },
@@ -302,24 +371,14 @@ Lo que nunca verás en una hoja bien llevada es un cambio hecho a mano por el op
     {
       kind: "choice",
       q: "Para evitar la entrada de aire se instala una tolva de carga. Ahora hay un equipo más que limpiar entre productos. Según ICH Q9, ¿qué corresponde?",
-      options: [
-        "Nada: el riesgo de la entrada de aire ya ha quedado reducido",
-        "Retirar la tolva, porque una medida no puede crear riesgos",
-        "Aceptar el riesgo nuevo sin estudiarlo, porque es residual",
-        "Volver a la valoración y evaluar el riesgo nuevo de la tolva",
-      ],
+      options: ["Nada: el riesgo de la entrada de aire ya ha quedado reducido","Retirar la tolva, porque una medida no puede crear riesgos","Aceptar el riesgo nuevo sin estudiarlo, porque es residual","Volver a la valoración y evaluar el riesgo nuevo de la tolva"],
       answer: 3,
       explain: "El apartado 4.4 de ICH Q9 avisa de que las medidas de reducción pueden introducir riesgos nuevos y de que puede hacer falta revisar la valoración. Además, la tolva necesita su control de cambios.",
     },
     {
       kind: "choice",
       q: "Dos turnos puntúan el mismo fallo: uno pone probabilidad 2 y el otro 4. Según ICH Q9(R1), ¿cómo se controla esa diferencia?",
-      options: [
-        "Con datos, escalas bien definidas y atención a los sesgos",
-        "Tomando siempre la puntuación más baja de las dos propuestas",
-        "Dejando que decida el turno con más antigüedad en la planta",
-        "Quitando la probabilidad del cálculo para evitar la discusión",
-      ],
+      options: ["Con datos, escalas bien definidas y atención a los sesgos","Tomando siempre la puntuación más baja de las dos propuestas","Dejando que decida el turno con más antigüedad en la planta","Quitando la probabilidad del cálculo para evitar la discusión"],
       answer: 0,
       explain: "El apartado 5.3 dice que la subjetividad no se elimina del todo, pero se controla atendiendo a sesgos y suposiciones, usando bien las herramientas y aprovechando al máximo los datos.",
     },

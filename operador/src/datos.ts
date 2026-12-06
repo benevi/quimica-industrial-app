@@ -14,7 +14,8 @@ export type EtapaBreve = Pick<Etapa, "id" | "corto" | "title" | "titleEn" | "ico
 export function breve(slug: string): LeccionBreve {
   const l = getLesson(slug);
   if (!l) throw new Error(`Edición de operador: no existe la lección «${slug}»`);
-  return { slug, title: l.title, minutes: l.minutes, summary: l.summary };
+  // de las lecciones de dos partes, esta edición solo muestra lo esencial (ver getLeccion en lecciones.ts)
+  return { slug, title: l.title, minutes: l.esencial?.minutes ?? l.minutes, summary: l.esencial?.summary ?? l.summary };
 }
 
 export function etapaBreve(e: Etapa): EtapaBreve {

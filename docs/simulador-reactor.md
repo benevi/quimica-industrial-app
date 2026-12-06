@@ -42,11 +42,11 @@ pausas automáticas en los eventos (apartado 4.3 del plan; cada pausa dice desde
   `fluidos-a-fondo`). La manta de N₂ de los HT (0,03 bar g, VE) los hace respirar; sin ella el gas se expande (Boyle) y la
   carga se para. Si el reactor se presuriza (CO₂), la columna deja de empujar y la carga se frena sola.
 - **Masa por componentes** en cada recipiente (tolueno, AX-21, B, AX-22 disuelto y cristal, impureza, HX, HA, agua,
-  bicarbonato, sal). Volumen = Σ m/ρ (tolueno y la solución 0,87 kg/L, `densidad-a-fondo`; B, AX-22, HX 1,1, como B en v1).
-- **Camisa monofluido con TCU** (`calor-y-frio-a-fondo`, `reactor-y-servicios`): un nudo de camisa con inercia 0,6 MJ/K
+  bicarbonato, sal). Volumen = Σ m/ρ (tolueno y la solución 0,87 kg/L, `densidad`; B, AX-22, HX 1,1, como B en v1).
+- **Camisa monofluido con TCU** (`frio-y-refrigeracion`, `reactor-y-servicios`): un nudo de camisa con inercia 0,6 MJ/K
   (v1); rango partido vapor 60 kW (v1), agua de torre UA 700 W/K (v1) y glicol UA 2000 W/K (VE); circulación 8 kg/s de un
   fluido de 2 kJ/(kg·K) (VE), con entrada y salida de camisa que difieren Q/16 kW/K; cambio de medio de frío en 3 min (VE);
-  sin circulación, U × 0,1 e I-12 corta el vapor. Q = U·A·ΔT con U = 300 W/(m²·K) a 90 rpm (`reactor-a-fondo`), × 0,2 sin
+  sin circulación, U × 0,1 e I-12 corta el vapor. Q = U·A·ΔT con U = 300 W/(m²·K) a 90 rpm (`reactor-y-servicios`), × 0,2 sin
   agitar, × 0,6 con la camisa sucia, × 0,8 con costra, y A la superficie mojada.
 - **Cascada** TIC-204 → TIC-204J con antisaturación (v1), rampa de consigna (unidades por hora, sin signo) y límite
   camisa-masa (50 °C del vitrificado; 15 °C en la cristalización). Con la camisa ya en el límite, la TCU no da más calor ni
@@ -63,21 +63,21 @@ pausas automáticas en los eventos (apartado 4.3 del plan; cada pausa dice desde
   va por la ruta abierta: reflujo (XV-204RF), bola S-204 (XV-204SP) o D-204 (XV-204D); sin ruta, el condensador se
   inunda. Si al bajar el vacío la masa queda por encima de su ebullición, sale vapor de golpe en unos 30 s; con más de
   5 °C (VE) y más de 200 kg/h (VE), espuma con un 2 % de arrastre de masa al destilado (VE).
-- **Fases líquidas** (`extraccion-a-fondo`): reposo f(t) = 1 − e^(−t/τ) (τ = 5 min en el reactor, 3 min en la bola,
+- **Fases líquidas** (`extraccion-liquido-liquido`): reposo f(t) = 1 − e^(−t/τ) (τ = 5 min en el reactor, 3 min en la bola,
   25 min con emulsión; VE); capa intermedia de 15 L (80 con emulsión, VE); banda dispersa con tanta orgánica como acuosa
   (VE); la salida de fondo saca primero lo de abajo. HX repartido con K = 0,05 (VE; la fórmula de la lección). La orgánica
   retiene el agua disuelta (0,05 %, VE) y gotas finas que no decantan (0,01 kg por kg de tolueno, VE: unos 24 kg tras los
   lavados, los que se quitan en el secado).
 - **Neutralización**: cada mol de bicarbonato que entra neutraliza un mol de HA y da un mol de CO₂ (173 mol en el lote);
   sin agitar, al 5 % (VE), y lo acumulado sale de golpe al agitar.
-- **Cristalización** (`cristalizacion-a-fondo`): S(T) = 20 × e^(T/19) g/L de tolueno (VE): satura hacia 56 °C tras la
+- **Cristalización** (`cristalizacion`): S(T) = 20 × e^(T/19) g/L de tolueno (VE): satura hacia 56 °C tras la
   concentración; nucleación espontánea 8 °C por debajo de la saturación (VE); crecimiento sobre la semilla
   (k = 0,015 s⁻¹·kg^(−2/3), VE); calor de cristalización 120 kJ/kg (VE); finos si se enfría a más de 30 °C/h; costra si
   la camisa va más de 15 °C por debajo de la masa más de 10 min; al concentrar de más cristaliza sobre la pared (que se
   toma 5 °C más fría que la masa, VE).
 - **Descarga** con P-207 a 100 L/min (VE): sin agitar, los cristales se van al fondo en unos 2 min y se compactan (VE); el
   aclarado por la bola de lavado los arrastra. C-215 y FN-210 retienen el sólido y dejan pasar las aguas madres a T-208 a
-  200 / (1 + m/600) L/min y 120 / (1 + m/200) L/min (VE, Darcy simplificado de `filtros-a-fondo`).
+  200 / (1 + m/600) L/min y 120 / (1 + m/200) L/min (VE, Darcy simplificado de `filtros`).
 - **Interlocks** I-01…I-12 y permisivos P-1…P-7 (apartado 3.12 del plan): actúan solos mientras dura la causa y no dejan
   reabrir; al desaparecer la causa nada se reabre solo. Las cargas desde los HT no se cortan solas (decisión de Victor):
   solo avisan (WAP, WAH); FQ-205 sí para la dosificadora.
@@ -89,24 +89,24 @@ pausas automáticas en los eventos (apartado 4.3 del plan; cada pausa dice desde
 
 | Dato | Lección | Simulador v2 |
 |---|---|---|
-| Inertización con vacío a 200 mbar abs | `inertizacion-a-fondo`: 4,2 / 0,84 / 0,17 % | 4,18 / 0,83 / 0,17 % |
-| Carga | `reactor-a-fondo`: 2610 kg, 3000 L, la mitad del reactor | 2610 kg, 50 % |
-| Calentar de 20 a 70 °C | `reactor-a-fondo`: unos 74 min | 72 min |
-| Calor neto de la adición | `termoquimica-a-fondo`: 150 kJ/kg | 250 − 2,0 × 50 = 150 kJ/kg |
-| Adición máxima con agua de torre | `reactor-a-fondo`: unos 12 kg/min | 11–13,5 kg/min |
+| Inertización con vacío a 200 mbar abs | `carga-e-inertizacion`: 4,2 / 0,84 / 0,17 % | 4,18 / 0,83 / 0,17 % |
+| Carga | `reactor-y-servicios`: 2610 kg, 3000 L, la mitad del reactor | 2610 kg, 50 % |
+| Calentar de 20 a 70 °C | `reactor-y-servicios`: unos 74 min | 72 min |
+| Calor neto de la adición | `calor-de-reaccion`: 150 kJ/kg | 250 − 2,0 × 50 = 150 kJ/kg |
+| Adición máxima con agua de torre | `reactor-y-servicios`: unos 12 kg/min | 11–13,5 kg/min |
 | Adición de la hoja | 600 kg en 60 min a 68–75 °C | 71,0–73,7 °C |
-| Reflujo | tolueno 110,6 °C a 1 atm (`destilacion-a-fondo`) | la masa a 115,5 °C a 0,05 bar g (producto disuelto) |
-| Bicarbonato | `extraccion-a-fondo`: el bicarbonato hace gas; pH de la acuosa 8,1 | 173 mol de CO₂, ≤ 0,30 bar g, pH 8,2 |
-| Reparto del HX en dos lavados | `extraccion-a-fondo`, fórmula de la fracción que queda | 17 % y 22 %: 9,5 kg al final |
-| Secado azeotrópico | `destilacion-a-fondo`: azeótropo a 84,4 °C; hora y media | TI-204V empieza en 85,7 °C; 87 min de ebullición |
-| Concentración a 200 mbar abs | `destilacion-a-fondo`: el tolueno a 70 °C tiene unos 272 mbar; unos 500 kg/h a 50 kW | la masa hierve a 64–68 °C; unos 900 L en 2 h |
-| Cristalización | `cristalizacion-a-fondo`: siembra en la zona metaestable, enfriar despacio | siembra a 52 °C; rampa de 184 min; rendimiento 94 % |
+| Reflujo | tolueno 110,6 °C a 1 atm (`destilacion`) | la masa a 115,5 °C a 0,05 bar g (producto disuelto) |
+| Bicarbonato | `extraccion-liquido-liquido`: el bicarbonato hace gas; pH de la acuosa 8,1 | 173 mol de CO₂, ≤ 0,30 bar g, pH 8,2 |
+| Reparto del HX en dos lavados | `extraccion-liquido-liquido`, fórmula de la fracción que queda | 17 % y 22 %: 9,5 kg al final |
+| Secado azeotrópico | `destilacion`: azeótropo a 84,4 °C; hora y media | TI-204V empieza en 85,7 °C; 87 min de ebullición |
+| Concentración a 200 mbar abs | `destilacion`: el tolueno a 70 °C tiene unos 272 mbar; unos 500 kg/h a 50 kW | la masa hierve a 64–68 °C; unos 900 L en 2 h |
+| Cristalización | `cristalizacion`: siembra en la zona metaestable, enfriar despacio | siembra a 52 °C; rampa de 184 min; rendimiento 94 % |
 
 ## Parámetros y de dónde salen
 
 | Parámetro | Valor | Origen |
 |---|---|---|
-| R-204: volumen, diámetro, fondo, camisa | 6000 L nominales, 6,5 m³, Ø 1,8 m, 0,47 m³, 1,6 m | v1 (`reactor-a-fondo`) |
+| R-204: volumen, diámetro, fondo, camisa | 6000 L nominales, 6,5 m³, Ø 1,8 m, 0,47 m³, 1,6 m | v1 (`reactor-y-servicios`) |
 | Volumen mínimo de agitación | 500 L | v1 (VE) |
 | HT-211: altura de salida, Cv, manta | 4,0 m; 1,45 L/(s·m^½); 0,03 bar g | VE |
 | HT-212/213/214: Cv | 1,2 / 1,2 / 0,8 | VE |
@@ -115,29 +115,29 @@ pausas automáticas en los eventos (apartado 4.3 del plan; cada pausa dice desde
 | P-205, P-207, P-208, P-209, P-210 | 1200 kg/h; 100, 100, 150, 150 L/min | v1 / VE |
 | TCU: vapor, agua, glicol | 60 kW; 700 W/K; 2000 W/K | v1; v1; VE |
 | Fluido de la camisa | 8 kg/s, 2 kJ/(kg·K) | VE |
-| U con agitación | 300 W/(m²·K) | `reactor-a-fondo` |
-| cp de la solución y de B | 1,7 y 2,0 kJ/(kg·K) | v1 (`reactor-a-fondo`) |
-| Calor de vaporización tolueno / agua | 360 / 2256 kJ/kg | libro de texto / `destilacion-a-fondo` |
-| Antoine del tolueno y del agua | 6,95464; 1344,8; 219,482 / 8,07131; 1730,63; 233,426 | v1 / `destilacion-a-fondo` |
+| U con agitación | 300 W/(m²·K) | `reactor-y-servicios` |
+| cp de la solución y de B | 1,7 y 2,0 kJ/(kg·K) | v1 (`reactor-y-servicios`) |
+| Calor de vaporización tolueno / agua | 360 / 2256 kJ/kg | libro de texto / `destilacion` |
+| Antoine del tolueno y del agua | 6,95464; 1344,8; 219,482 / 8,07131; 1730,63; 233,426 | v1 / `destilacion` |
 | Cinética y calor de reacción | 0,1 min⁻¹ a 70 °C, 90 kJ/mol, 250 kJ/kg | v1 |
 | Composición de la solución | 288 kg de AX-21, 10,4 kg de HA, 2311,6 kg de tolueno | VE (apartado 1.1 del plan) |
 | Masas molares | AX-21 100, B y AX-22 250, HX 100, HA 60 g/mol | VE; B 250 de v1 |
-| Condensador | UA 1670 W/K | v1 (`destilacion-a-fondo`) |
+| Condensador | UA 1670 W/K | v1 (`destilacion`) |
 | Vacío | 180 m³/h, 150 mbar abs | v1 |
 | Venteo | 0,6 mol/s | v1 |
 | Presiones de alarma, interlock, disco | 0,5; 1,5; 3,0 bar g | v1 (VE) |
 | Fases | τ 5 min (reactor) y 3 min (bola); capa 15 L; K 0,05; gotas finas 0,01 kg/kg | VE |
 | S-204 | 160 L hasta el rebose; agua al rebose con 60 L; purga 20 L/min | VE (LAH 40 L y 60 L del plan) |
 | Espuma | 5 °C por encima de la ebullición y 200 kg/h; 2 % de arrastre | VE |
-| Solubilidad del AX-22 | 20 × e^(T/19) g/L | VE (forma de la curva de `cristalizacion-a-fondo`) |
+| Solubilidad del AX-22 | 20 × e^(T/19) g/L | VE (forma de la curva de `cristalizacion`) |
 | Cristalización | metaestable 8 °C; k 0,015; 120 kJ/kg; costra con > 15 °C 10 min | VE |
-| FN-210: filtración | 2 L/s por bar; la mitad con 200 kg de torta; 0,1 bar de columna | VE (Darcy simplificada de `filtros-a-fondo`) |
+| FN-210: filtración | 2 L/s por bar; la mitad con 200 kg de torta; 0,1 bar de columna | VE (Darcy simplificada de `filtros`) |
 | FN-210: gas | N₂ a 1,0 bar g (τ 20 s); P-211 hasta 30 mbar abs (τ 120 s); PSV 2,0 bar g; I-13 1,5 bar g | VE |
-| Torta | retenido saturado 0,40 kg/kg; soplado hacia 0,12 kg/kg (τ 900 s a 1 bar); lavado desplaza 0,9 (0,3 con grietas); grietas con 2 min de gas sin lavar | VE (`filtros-a-fondo`) |
-| FN-210: secado | camisa 6 m², U 15 sin agitar y 35 W/(m²·K) agitando; acero 1,25 MJ/K; humedad crítica 0,20 y de equilibrio 0,0005 kg/kg; torta pastosa > 15 % de LOD; bolas 60 % | VE (periodos de `secado-a-fondo`) |
+| Torta | retenido saturado 0,40 kg/kg; soplado hacia 0,12 kg/kg (τ 900 s a 1 bar); lavado desplaza 0,9 (0,3 con grietas); grietas con 2 min de gas sin lavar | VE (`filtros`) |
+| FN-210: secado | camisa 6 m², U 15 sin agitar y 35 W/(m²·K) agitando; acero 1,25 MJ/K; humedad crítica 0,20 y de equilibrio 0,0005 kg/kg; torta pastosa > 15 % de LOD; bolas 60 % | VE (periodos de `secaderos`) |
 | FN-210: palas y descarga | 8 rpm; 1 %/s; 0,1 kg/s por XV-210D; talón 4 kg | VE |
 | LOD del laboratorio | 20 min | VE |
-| C-215 | 4,2 L/s a 1000 rpm vacía (∝ rpm²); la mitad con 300 kg; 0,10 kg/kg escurrida; 10 rpm/s; rasqueta 2 min, talón 3 kg; tela rota 5 % | VE (`centrifuga-a-fondo`) |
+| C-215 | 4,2 L/s a 1000 rpm vacía (∝ rpm²); la mitad con 300 kg; 0,10 kg/kg escurrida; 10 rpm/s; rasqueta 2 min, talón 3 kg; tela rota 5 % | VE (`centrifuga`) |
 | Envasado | bidón de 50 kg (60 de capacidad), big-bag 600 kg; pesa patrón 20 kg; báscula descalibrada −4 % | VE |
 | HT-214 | se rellena desde T-210 con P-210 (XV-210B); su camisa de glicol lo devuelve a 6 °C con τ 20 min | VE |
 | Especificaciones de la hoja | las del apartado 6.1 del plan, con los rangos ajustados al lote bien hecho (10.6–10.7) | VE |

@@ -1,16 +1,38 @@
 import type { Lesson } from "./types";
 
-export const hvacYSalasAFondo: Lesson = {
-  slug: "hvac-y-salas-a-fondo",
+export const hvacYPresiones: Lesson = {
+  slug: "hvac-y-presiones",
   level: 14,
-  order: 6,
-  title: "Aire, presiones y salas a fondo: cómo protege la ventilación al producto y a ti",
-  titleEn: "Air, pressures and rooms in depth: how ventilation protects the product and you",
-  minutes: 40,
-  summary:
-    "La unidad de tratamiento de aire pieza a pieza, los filtros y su eficiencia, las renovaciones por hora, la cascada de presiones en pascales, las esclusas, los grados A a D y qué haces tú cuando salta una alarma de presión.",
+  order: 3,
+  title: "HVAC: aire de las salas y cascada de presiones",
+  titleEn: "HVAC: room air and pressure cascades",
+  minutes: 39,
+  summary: "La unidad de tratamiento de aire pieza a pieza, los filtros y su eficiencia, las renovaciones por hora, la cascada de presiones en pascales, las esclusas y qué haces tú cuando salta una alarma de presión.",
   body: `
-Ya sabes que el aire va de la sala con más presión a la que tiene menos. Aquí abrimos la máquina, hacemos las cuentas y vemos qué te toca a ti.
+### Qué es el HVAC
+*Heating, Ventilation and Air Conditioning*: el sistema que trata el aire de las salas. En farma no es solo confort: controla
+- **Limpieza del aire** con **filtros HEPA** (*High Efficiency Particulate Air*), que retienen al menos el 99,95 % de las partículas más difíciles de atrapar (clase H13).
+- **Renovaciones de aire por hora** (*air changes per hour*): cuántas veces se sustituye el volumen de la sala.
+- **Temperatura y humedad**.
+- **Presión** de cada sala respecto a las vecinas.
+
+### Cascada de presiones (*pressure cascade*)
+El aire siempre va de **mayor a menor presión**. Se diseñan las salas para que el aire fluya en la dirección que protege:
+- **Proteger el producto**: la sala limpia está a **más presión** que el pasillo, para que no entre suciedad.
+- **Proteger a las personas y a otras zonas** (*containment*): una sala con producto potente o polvo está a **menos presión** que el entorno, para que el polvo no salga.
+- A menudo se combinan con **esclusas** (*airlocks*) de presión intermedia (o "burbuja" / "sumidero").
+
+Entre salas de distinta clasificación se suele pedir una diferencia de al menos **10 Pa** (valor orientativo del Anexo 1 de las GMP de la UE, las normas de correcta fabricación, *Good Manufacturing Practice*).
+
+### Qué hace el operador
+- Mirar los **manómetros diferenciales** (*differential pressure gauges*) de la sala al entrar, si el procedimiento lo pide.
+- **No dejar puertas abiertas**: rompen la cascada. Muchas esclusas tienen enclavamiento para que no se abran las dos puertas a la vez.
+- Avisar de alarmas de presión, temperatura o humedad.
+- No tapar rejillas de impulsión ni de retorno.
+
+---
+
+**A fondo.** Ya sabes que el aire va de la sala con más presión a la que tiene menos. Aquí abrimos la máquina, hacemos las cuentas y vemos qué te toca a ti.
 
 ### Los tres trabajos del aire tratado
 Según la guía de la Organización Mundial de la Salud (OMS) sobre HVAC (*heating, ventilation and air-conditioning*) para productos no estériles, el sistema hace tres trabajos:
@@ -132,30 +154,6 @@ Con una burbuja o un sumidero se resuelve el conflicto del principio: una sala d
 
 El anexo 1 (4.13) pide que las puertas no se abran a la vez: con **enclavamiento** (*interlock*) en los grados A y B y, como mínimo, aviso visual o sonoro en los C y D. Y, cuando hace falta, un **tiempo de espera** entre cerrar una puerta y abrir la otra. Si la luz está en rojo, esperas.
 
-### Grados A, B, C y D, y qué pinta aquí un principio activo (API)
-El anexo 1 clasifica las salas de productos estériles en cuatro grados. Esta es su tabla 1, en partículas por metro cúbico de aire:
-
-| Grado | ≥ 0,5 µm en reposo | ≥ 0,5 µm en operación | ≥ 5 µm en reposo | ≥ 5 µm en operación |
-|---|---|---|---|---|
-| A | 3520 | 3520 | No especificado | No especificado |
-| B | 3520 | 352000 | No especificado | 2930 |
-| C | 352000 | 3520000 | 2930 | 29300 |
-| D | 3520000 | No predeterminado | 29300 | No predeterminado |
-
-El **A** es la zona crítica, como el llenado aséptico; el **B**, la sala que lo rodea; el **C** y el **D**, para etapas menos críticas. En el D el límite en operación lo fija cada fabricante.
-
-Lo importante: **ese anexo es para medicamentos estériles**. Admite que sus principios se usen en productos no estériles si el fabricante lo decide y lo documenta. La norma de un principio activo es ICH Q7, que no usa esos grados:
-
-- 4.21: ventilación, filtración y extracción que controlen presión, polvo, humedad, temperatura y, si procede, microorganismos, **según la etapa de fabricación**, con especial atención donde el principio activo queda **expuesto al ambiente**.
-- 8.52: precauciones contra la contaminación cuando se maneja el producto después de la purificación.
-
-En planta eso suele traducirse en dos mundos:
-
-- **Zona de síntesis**: equipos cerrados, disolventes, zona clasificada por riesgo de atmósfera explosiva. El producto no ve el aire de la sala.
-- **Zona de acabado**: donde el producto final se descarga de la centrífuga o del filtro, se seca, se muele y se envasa. Queda expuesto y ya no hay etapa posterior que lo limpie. Es la zona de aire filtrado, presiones y esclusas. La guía de la OMS dice que sus principios pueden aplicarse a estas etapas finales.
-
-La clasificación de tu sala la decide y documenta tu empresa.
-
 ### Flujo turbulento, flujo unidireccional y cabinas
 En una sala normal el aire limpio entra, se mezcla con el de la sala y lo va diluyendo. Es el **flujo turbulento**: limpia por dilución.
 
@@ -177,7 +175,7 @@ Para que funcione no puedes estorbar al aire:
 Los límites de tu sala pueden ser más estrechos, porque los marca el producto.
 
 ### Extracción localizada y lavadores, en breve
-La OMS es clara: el polvo y los vapores se retiran en origen siempre que se pueda, y el HVAC no debe ser el mecanismo principal de control del polvo. Para eso está la **extracción localizada**, la boca que aspira junto al foco. Puede ir enclavada con la unidad de aire, porque extraer aire de una sala cambia su presión. El aire extraído se lava o se filtra antes de salir; el equipo que lo lava con un líquido es el **lavador de gases** (*scrubber*). Más en «Manejo de sólidos a fondo» y «Exposición a productos químicos a fondo».
+La OMS es clara: el polvo y los vapores se retiran en origen siempre que se pueda, y el HVAC no debe ser el mecanismo principal de control del polvo. Para eso está la **extracción localizada**, la boca que aspira junto al foco. Puede ir enclavada con la unidad de aire, porque extraer aire de una sala cambia su presión. El aire extraído se lava o se filtra antes de salir; el equipo que lo lava con un líquido es el **lavador de gases** (*scrubber*). Más en «Manejo de sólidos y balance de materia» y «Exposición a productos y contención».
 
 ### Vigilancia, cualificación y mantenimiento
 Se vigilan y registran las presiones entre salas, la temperatura, la humedad, la presión diferencial de los filtros y, en salas clasificadas, las partículas y los microorganismos (nivel 9). Cada parámetro tiene límite de **alerta** y de **acción**.
@@ -207,6 +205,12 @@ Por eso cambiar un filtro no es un recambio cualquiera: lo hace personal compete
 En planta manda siempre el procedimiento vigente (SOP): las cifras de esta lección son las de las guías; las de tu sala las fijó tu empresa.
 `,
   plant: `
+En la sala de envasado del API (con requisitos similares a un grado D; los grados A–D son del Anexo 1, pensado para estériles), el manómetro indica +15 Pa respecto al pasillo. Durante una carga, la puerta queda abierta y salta la alarma de presión. El operador la cierra, comprueba que se recupera y lo anota, porque el producto estaba expuesto en ese momento.
+
+---
+
+**A fondo.**
+
 Sala de acabado SL-02, donde se envasa el producto ficticio FX-101 que sale del secadero SD-301. La sala mide 6 m × 5 m × 3 m (90 m³) y la unidad de aire UTA-03 le impulsa 1080 m³/h: 12 renovaciones por hora. El aire llega por dos filtros HEPA terminales en el techo y sale por rejillas de retorno a ras de suelo. La sala trabaja a +15 Pa respecto al pasillo, con una esclusa de personal entre los dos. Todos los valores son de ejemplo.
 
 Estás llenando bolsas dentro de la cabina de flujo descendente. A las 10:42 suena la alarma del manómetro PDI-214: la presión ha caído a +3 Pa y no sube. No es una puerta: las dos de la esclusa están cerradas. Dejas de llenar, cierras la bolsa en curso y el contenedor, y avisas a la responsable de turno. En el panel, la presión diferencial del prefiltro de la UTA-03 lleva días subiendo y hoy ha llegado a su límite: el filtro está colmatado y pasa menos aire del que la sala necesita.
@@ -216,6 +220,13 @@ Mantenimiento cambia el prefiltro. La presión vuelve a +15 Pa a las 11:20. El p
 Si lo que hubiera caído de golpe fuese la presión diferencial de un HEPA, la sospecha sería otra: un filtro roto. Ahí no bastaría con cambiarlo; haría falta el ensayo de integridad antes de volver a trabajar.
 `,
   batchRecord: `
+- Lectura de presiones diferenciales, temperatura y humedad al inicio de operaciones con producto expuesto.
+- Alarmas de HVAC durante el lote.
+
+---
+
+**A fondo.**
+
 - **Antes de exponer producto**: presión diferencial de la sala respecto al pasillo (en Pa, con su signo), temperatura y humedad relativa, con la hora, el código del indicador y tu firma. Comprobación de que cada valor está dentro del rango de la hoja.
 - **Estado de la sala**: sala limpia y liberada, puertas cerradas, esclusa operativa.
 - **Durante la operación**: cualquier alarma del sistema de aire, con hora de inicio y de fin, el valor más bajo que se alcanzó y qué producto estaba abierto en ese momento.
@@ -223,14 +234,20 @@ Si lo que hubiera caído de golpe fuese la presión diferencial de un HEPA, la s
 - **Cabina o extracción localizada**: comprobación de que está en marcha y, si el puesto tiene indicador, su lectura.
 - Lo que no está en tu hoja pero existe: el registro continuo de presiones del sistema de vigilancia, los cambios de filtros y sus ensayos de integridad, que lleva mantenimiento.
 `,
+  esencial: { minutes: 12, quiz: 2, summary: "Cómo el aire acondicionado protege el producto y a las personas." },
   terms: [
+    { es: "HVAC", en: "Heating, Ventilation and Air Conditioning", def: "Sistema de tratamiento del aire de las salas." },
+    { es: "Filtro HEPA", en: "HEPA filter", def: "Filtro de muy alta eficacia para partículas." },
+    { es: "Renovaciones por hora", en: "Air changes per hour (ACH)", def: "Veces que se renueva el volumen de aire de una sala en una hora." },
+    { es: "Cascada de presiones", en: "Pressure cascade", def: "Diferencias de presión entre salas que fijan la dirección del aire." },
+    { es: "Esclusa", en: "Airlock", def: "Sala pequeña entre dos zonas que evita el paso directo de aire." },
+    { es: "Contención", en: "Containment", def: "Medidas para que un producto no salga de su zona." },
+    { es: "Pascal", en: "Pascal (Pa)", def: "Unidad de presión; 100 000 Pa = 1 bar." },
     { es: "Unidad de tratamiento de aire (UTA)", en: "Air handling unit (AHU)", def: "Equipo que filtra, enfría, calienta, seca o humedece el aire y lo impulsa hacia las salas." },
-    { es: "Filtro HEPA", en: "High efficiency particulate air filter", def: "Filtro de muy alta eficiencia; la clase H13 retiene el 99,95 % y la H14 el 99,995 % de las partículas del tamaño más penetrante." },
     { es: "Filtro terminal", en: "Terminal filter", def: "Filtro montado al final del conducto, ya en la sala, junto a la rejilla de impulsión." },
     { es: "Colmatación", en: "Filter clogging (loading)", def: "Llenado progresivo del filtro con polvo; se nota porque sube su presión diferencial y pasa menos aire." },
     { es: "Ensayo de integridad", en: "Filter integrity (leak) test", def: "Comprobación de que el filtro instalado no tiene poros, rasgaduras ni fugas por la junta." },
     { es: "Aire recirculado", en: "Recirculated air", def: "Aire extraído de las salas que vuelve a la unidad para tratarse de nuevo, mezclado con aire exterior." },
-    { es: "Renovaciones por hora", en: "Air changes per hour (ACH)", def: "Caudal de aire impulsado, en m³/h, dividido entre el volumen de la sala, en m³." },
     { es: "Presión diferencial", en: "Differential pressure", def: "Diferencia de presión entre dos puntos: dos salas, o las dos caras de un filtro." },
     { es: "Manómetro diferencial", en: "Differential pressure gauge", def: "Instrumento con dos tomas que marca la diferencia de presión entre ellas, normalmente en pascales." },
     { es: "Esclusa burbuja", en: "Bubble airlock", def: "Esclusa con más presión que las dos zonas que separa; su aire limpio sale hacia ambos lados." },
@@ -240,6 +257,21 @@ Si lo que hubiera caído de golpe fuese la presión diferencial de un HEPA, la s
     { es: "Ventana de paso (SAS)", en: "Pass-through hatch", def: "Armario con dos puertas para pasar objetos entre dos zonas sin abrir paso directo al aire." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "Una sala donde se manipula un API muy potente suele estar…",
+      options: ["A más presión que el pasillo","A menos presión que el entorno, para que el polvo no salga","Sin ventilación","Con las puertas abiertas"],
+      answer: 1,
+      explain: "La depresión mantiene el polvo dentro de la sala (contención).",
+    },
+    {
+      kind: "number",
+      q: "La sala A está a 45 Pa y el pasillo a 30 Pa. ¿Cuál es la diferencia de presión?",
+      answer: 15,
+      tolerance: 0.001,
+      unit: "Pa",
+      explain: "45 − 30 = 15 Pa: el aire va de la sala al pasillo.",
+    },
     {
       kind: "number",
       q: "Una sala de acabado mide 8 m de largo, 5 m de ancho y 3 m de alto. Recibe 1800 m³/h de aire. ¿Cuántas renovaciones por hora tiene?",
@@ -283,60 +315,35 @@ Si lo que hubiera caído de golpe fuese la presión diferencial de un HEPA, la s
     {
       kind: "choice",
       q: "La presión diferencial del filtro HEPA de tu sala lleva meses subiendo despacio. Hoy, de un turno a otro, ha bajado mucho. ¿Qué es lo más prudente pensar?",
-      options: [
-        "Que el filtro puede estar roto o mal asentado: avisas y no expones producto",
-        "Que el filtro se ha limpiado solo y ahora deja pasar el aire mejor que antes",
-        "Que el filtro está más colmatado que ayer y hay que subir el caudal de aire",
-        "Que es una variación normal del instrumento y no hace falta decir nada",
-      ],
+      options: ["Que el filtro puede estar roto o mal asentado: avisas y no expones producto","Que el filtro se ha limpiado solo y ahora deja pasar el aire mejor que antes","Que el filtro está más colmatado que ayer y hay que subir el caudal de aire","Que es una variación normal del instrumento y no hace falta decir nada"],
       answer: 0,
       explain: "Un filtro que se colmata sube de presión diferencial poco a poco. Una bajada brusca hace sospechar que el aire pasa sin filtrar por una rotura o una junta; se confirma con el ensayo de integridad.",
     },
     {
       kind: "choice",
       q: "En tu zona de síntesis se trabaja con disolventes inflamables. ¿Por qué ese aire normalmente no se recircula a las salas aunque pase por un filtro HEPA?",
-      options: [
-        "Porque el filtro HEPA se colmata enseguida con los vapores de disolvente",
-        "Porque un filtro de partículas no retiene vapores y volverían a las salas",
-        "Porque el aire recirculado siempre está más caliente que el aire exterior",
-        "Porque la norma prohíbe recircular aire en cualquier planta farmacéutica",
-      ],
+      options: ["Porque el filtro HEPA se colmata enseguida con los vapores de disolvente","Porque un filtro de partículas no retiene vapores y volverían a las salas","Porque el aire recirculado siempre está más caliente que el aire exterior","Porque la norma prohíbe recircular aire en cualquier planta farmacéutica"],
       answer: 1,
       explain: "El HEPA atrapa partículas, no vapores. La guía de la OMS dice que el aire que pueda llevar disolventes orgánicos normalmente no se recircula. Recircular no está prohibido en general: ICH Q7 4.22 pide controlar el riesgo.",
     },
     {
       kind: "choice",
       q: "Una sala donde se muele un principio activo muy potente debe estar en depresión para que el polvo no salga, pero tampoco debe entrarle aire sucio del pasillo. ¿Qué esclusa lo resuelve?",
-      options: [
-        "Una esclusa sin ventilación propia, con las dos puertas siempre abiertas",
-        "Una esclusa a la misma presión que el pasillo y que la sala de molienda",
-        "Una esclusa burbuja, con más presión que la sala y que el pasillo",
-        "Una esclusa en cascada con la sala a más presión que el pasillo",
-      ],
+      options: ["Una esclusa sin ventilación propia, con las dos puertas siempre abiertas","Una esclusa a la misma presión que el pasillo y que la sala de molienda","Una esclusa burbuja, con más presión que la sala y que el pasillo","Una esclusa en cascada con la sala a más presión que el pasillo"],
       answer: 2,
       explain: "En la esclusa burbuja el aire limpio sale hacia los dos lados: hacia la sala, que sigue en depresión, y hacia el pasillo. Ni entra aire sucio en la sala ni sale polvo al pasillo.",
     },
     {
       kind: "choice",
       q: "Estás envasando producto final y salta la alarma de presión diferencial de la sala. Las puertas están cerradas y la presión no se recupera. ¿Qué haces?",
-      options: [
-        "Reconozco la alarma y termino el contenedor, que solo faltan dos bolsas",
-        "Abro la puerta del pasillo para que entre aire y se iguale la presión",
-        "Sigo trabajando más deprisa para acabar antes de que venga mantenimiento",
-        "Paro, cierro los envases, aviso, anoto la hora y espero la recuperación",
-      ],
+      options: ["Reconozco la alarma y termino el contenedor, que solo faltan dos bolsas","Abro la puerta del pasillo para que entre aire y se iguale la presión","Sigo trabajando más deprisa para acabar antes de que venga mantenimiento","Paro, cierro los envases, aviso, anoto la hora y espero la recuperación"],
       answer: 3,
       explain: "Sin la presión correcta puede estar entrando aire sin control sobre producto expuesto. Se para, se cierra, se avisa y se anota; se reanuda cuando la presión vuelve y pasa el tiempo de recuperación del procedimiento.",
     },
     {
       kind: "choice",
       q: "Pesas un sólido en una cabina de flujo descendente: el aire limpio baja del techo y el polvo se aspira por la encimera perforada. ¿Cuál es la forma correcta de trabajar?",
-      options: [
-        "Inclinado sobre el envase abierto, con la cabeza justo encima del producto",
-        "Con los sacos vacíos apilados sobre la encimera para tenerlos a mano",
-        "Sin cubrir el envase con el cuerpo ni tapar las perforaciones de la encimera",
-        "Con la cabina apagada mientras se pesa, para que la balanza no oscile",
-      ],
+      options: ["Inclinado sobre el envase abierto, con la cabeza justo encima del producto","Con los sacos vacíos apilados sobre la encimera para tenerlos a mano","Sin cubrir el envase con el cuerpo ni tapar las perforaciones de la encimera","Con la cabina apagada mientras se pesa, para que la balanza no oscile"],
       answer: 2,
       explain: "Si te pones entre el aire limpio y el producto, lo que sueltes cae dentro; si tapas la aspiración, el polvo no se va. Y la cabina se diseña para no alterar la balanza: no se apaga.",
     },

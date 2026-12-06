@@ -3,12 +3,11 @@ import type { Lesson } from "./types";
 export const empiezaAqui: Lesson = {
   slug: "empieza-aqui",
   level: 0,
-  order: 0.5,
+  order: 1,
   title: "Qué es la química y cómo se estudia en esta aula",
   titleEn: "Start here: what chemistry is and how to study",
   minutes: 12,
-  summary:
-    "La química estudia la materia y sus cambios. Aquí ves para qué la necesita un operador, cómo está montada el aula, cómo leer los símbolos que vas a encontrar y un plan para estudiar.",
+  summary: "La química estudia la materia y sus cambios. Aquí ves para qué la necesita un operador, cómo está montada el aula, cómo leer los símbolos que vas a encontrar y un plan para estudiar.",
   body: `
 Esta es la primera lección. No necesitas saber nada de química para seguirla. Al final sabrás qué es la química, para qué te sirve en planta y cómo sacar partido a esta aula.
 
@@ -44,7 +43,7 @@ Tienes dos caminos para estudiar:
 - **Temario completo** (*full course*): 22 niveles, del 0 al 21, en 5 bloques. Las bases (niveles 0 a 3). El laboratorio de control (4 a 10). La planta (11 a 15). Calidad y salida del producto (16 y 17). Sistemas informáticos (18 a 21). Se sigue de arriba abajo, porque cada nivel se apoya en los anteriores.
 - **Ruta del operador** (*operator track*): un camino corto con lo imprescindible para el turno, en siete etapas. Empieza por la seguridad y sigue con registrar bien, las cuentas de la hoja, tus equipos, el panel de control, los riesgos y la calidad. Usa lecciones del temario. Lo que completes en la ruta cuenta también en el temario.
 
-Cada tema tiene una **lección corta**, de 10 a 20 minutos, y una versión **«a fondo»**, de unos 30 a 40 minutos. Hay además lecciones «a fondo» sin versión corta, que amplían un tema. Y unas pocas lecciones de apoyo, como las de energía o logaritmos, van solas, con una duración intermedia. Si una «a fondo» se te hace cuesta arriba, haz primero las cortas del nivel y vuelve después.
+Cada tema es **una sola lección** con dos partes. Arriba, lo esencial, de 10 a 20 minutos. Debajo, tras la marca **«A fondo»**, el mismo tema con calma, con cuentas resueltas y casos de planta; la lección entera lleva entre media hora y una hora. Hay además lecciones que solo tienen una parte: unas amplían un tema, como las de hidrogenación o agitación, y otras son de apoyo, como las de energía o logaritmos. Si la parte «a fondo» se te hace cuesta arriba, lee primero lo esencial de todas las lecciones del nivel y vuelve después.
 
 ### Las partes de cada lección
 Todas las lecciones tienen la misma forma:
@@ -81,7 +80,7 @@ En química se escribe con símbolos. Estos son los primeros que encontrarás:
 - Letras griegas. La **Δ** (delta) es «diferencia»: ΔT es la temperatura final menos la inicial. La **µ** (mu) es «micro», una millonésima: 1 µm es una milésima de milímetro. La **ρ** (rho) es la densidad, que verás en este mismo nivel.
 
 ### Un plan para estudiar
-- **Sesiones de 30 a 45 minutos.** Una lección corta con su test, o una parte de una «a fondo».
+- **Sesiones de 30 a 45 minutos.** Lo esencial de una lección y su test, o una parte de su «a fondo».
 - **Primero la ruta del operador**, si ya estás trabajando en planta. Después, el temario completo desde el nivel 0.
 - **El test, al final y sin mirar.** Si fallas una pregunta, vuelve a ese apartado.
 - **Cinco minutos de tarjetas antes del turno.** Lo que se repasa poco y a menudo se olvida menos que lo que se estudia de golpe.
@@ -125,60 +124,35 @@ Una línea de hoja de producción ficticia, con los símbolos de esta lección:
     {
       kind: "choice",
       q: "¿Cuál de estas operaciones es un cambio químico?",
-      options: [
-        "Fundir hielo",
-        "Evaporar el disolvente de un sólido en el secadero",
-        "Dos sustancias que reaccionan en el reactor y dan una sustancia nueva",
-        "Filtrar una suspensión para separar el sólido",
-      ],
+      options: ["Fundir hielo","Evaporar el disolvente de un sólido en el secadero","Dos sustancias que reaccionan en el reactor y dan una sustancia nueva","Filtrar una suspensión para separar el sólido"],
       answer: 2,
       explain: "Solo en la reacción aparece una sustancia nueva; fundir, evaporar y filtrar son cambios físicos.",
     },
     {
       kind: "choice",
       q: "En la ecuación «A + B → C», ¿cómo se lee el símbolo «→»?",
-      options: [
-        "«Es igual a», como en una cuenta",
-        "«Da» o «produce»: A y B reaccionan y dan C",
-        "«Es mayor que»",
-        "«Se mezcla con», sin que haya reacción",
-      ],
+      options: ["«Es igual a», como en una cuenta","«Da» o «produce»: A y B reaccionan y dan C","«Es mayor que»","«Se mezcla con», sin que haya reacción"],
       answer: 1,
       explain: "La flecha se lee «da» o «produce»: a la izquierda lo que reacciona y a la derecha lo que se obtiene.",
     },
     {
       kind: "choice",
       q: "Una lección del aula explica un paso de forma distinta a como lo dice el procedimiento vigente (SOP) de tu planta. ¿Qué haces?",
-      options: [
-        "Sigues el SOP y lo comentas con tu supervisor",
-        "Sigues la lección, porque está más explicada",
-        "Haces algo intermedio entre los dos",
-        "Eliges lo que sea más rápido",
-      ],
+      options: ["Sigues el SOP y lo comentas con tu supervisor","Sigues la lección, porque está más explicada","Haces algo intermedio entre los dos","Eliges lo que sea más rápido"],
       answer: 0,
       explain: "En planta manda siempre el procedimiento vigente; el aula sirve para entenderlo, no para cambiarlo.",
     },
     {
       kind: "choice",
       q: "La hoja dice «Temperatura: 60 ± 5 °C» y el panel marca 63 °C. ¿Qué significa?",
-      options: [
-        "Está fuera de límite, porque no son 60 °C exactos",
-        "Hay que restar 5 °C a la lectura",
-        "Solo vale si baja a 60 °C antes de anotarlo",
-        "Está dentro de límite: vale cualquier valor de 55 a 65 °C",
-      ],
+      options: ["Está fuera de límite, porque no son 60 °C exactos","Hay que restar 5 °C a la lectura","Solo vale si baja a 60 °C antes de anotarlo","Está dentro de límite: vale cualquier valor de 55 a 65 °C"],
       answer: 3,
       explain: "El signo ± se lee «más o menos»: 60 menos 5 es 55 y 60 más 5 es 65, y 63 °C queda dentro.",
     },
     {
       kind: "choice",
       q: "En un documento en inglés lees «2.5 kg». ¿Cuánto es?",
-      options: [
-        "Veinticinco kilos",
-        "Dos kilos y medio, porque en inglés el decimal se escribe con punto",
-        "Dos mil quinientos kilos",
-        "Dos gramos y medio",
-      ],
+      options: ["Veinticinco kilos","Dos kilos y medio, porque en inglés el decimal se escribe con punto","Dos mil quinientos kilos","Dos gramos y medio"],
       answer: 1,
       explain: "En inglés el decimal es un punto: 2.5 kg en inglés es lo mismo que 2,5 kg en español.",
     },

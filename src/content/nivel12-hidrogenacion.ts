@@ -3,17 +3,16 @@ import type { Lesson } from "./types";
 export const hidrogenacionAFondo: Lesson = {
   slug: "hidrogenacion-a-fondo",
   level: 12,
-  order: 2.7,
+  order: 3,
   title: "Hidrogenación a fondo: hidrógeno, catalizadores y reactores a presión",
   titleEn: "Catalytic hydrogenation in depth",
   minutes: 40,
-  summary:
-    "Qué es una hidrogenación catalítica y para qué se usa en un API, qué tiene de especial el hidrógeno, por qué el catalizador gastado arde solo, la secuencia nitrógeno, hidrógeno, nitrógeno con sus cuentas, cómo se sigue la reacción por el consumo de gas, por qué manda la agitación, qué metal puede quedar en el producto y qué haces si salta un detector de hidrógeno.",
+  summary: "Qué es una hidrogenación catalítica y para qué se usa en un API, qué tiene de especial el hidrógeno, por qué el catalizador gastado arde solo, la secuencia nitrógeno, hidrógeno, nitrógeno con sus cuentas, cómo se sigue la reacción por el consumo de gas, por qué manda la agitación, qué metal puede quedar en el producto y qué haces si salta un detector de hidrógeno.",
   body: `
-En «Reacciones en la fabricación de API a fondo» y en «Oxidación y reducción a fondo» viste la hidrogenación como tipo de reacción, su secuencia básica y sus dos riesgos grandes: el hidrógeno y el catalizador. Aquí vas a ver la operación entera desde el puesto del operador.
+En «Tipos de reacción habituales en API» y en «Oxidación y reducción» viste la hidrogenación como tipo de reacción, su secuencia básica y sus dos riesgos grandes: el hidrógeno y el catalizador. Aquí vas a ver la operación entera desde el puesto del operador.
 
 ### Qué es una hidrogenación catalítica
-Una **hidrogenación** (*hydrogenation*) añade hidrógeno a una molécula. El hidrógeno se usa como gas, H₂, y hace falta un **catalizador** (*catalyst*): un metal sobre el que el hidrógeno y la molécula se encuentran y reaccionan. Por eso se llama **hidrogenación catalítica** (*catalytic hydrogenation*). Cómo acelera un catalizador sin gastarse lo tienes en «Velocidad de reacción a fondo».
+Una **hidrogenación** (*hydrogenation*) añade hidrógeno a una molécula. El hidrógeno se usa como gas, H₂, y hace falta un **catalizador** (*catalyst*): un metal sobre el que el hidrógeno y la molécula se encuentran y reaccionan. Por eso se llama **hidrogenación catalítica** (*catalytic hydrogenation*). Cómo acelera un catalizador sin gastarse lo tienes en «Velocidad de reacción y catalizadores».
 
 En la fabricación de principios activos farmacéuticos (API, *Active Pharmaceutical Ingredients*) se usa sobre todo para tres trabajos:
 
@@ -35,7 +34,7 @@ Fíjate en el número delante del H₂: un doble enlace gasta un mol de hidróge
 
 **Prende con una chispa diminuta.** La NTP 567 da 0,019 mJ como energía mínima de ignición de las atmósferas de hidrógeno, y la NTP 1138 toma 0,016 mJ como valor inferior. La guía de atmósferas explosivas dice que muchas mezclas necesitan solo décimas de milijulio y que el hidrógeno, el acetileno y el disulfuro de carbono se inflaman incluso por debajo. Una descarga de electricidad estática que ni notarías basta.
 
-**Es el gas que más exige a los equipos eléctricos.** La misma guía lo pone como ejemplo del grupo IIC, el de los gases más fáciles de inflamar: un equipo eléctrico para esa sala lleva en su marcado IIC, o el gas entre paréntesis, como II (H2) («Atmósferas explosivas a fondo»).
+**Es el gas que más exige a los equipos eléctricos.** La misma guía lo pone como ejemplo del grupo IIC, el de los gases más fáciles de inflamar: un equipo eléctrico para esa sala lleva en su marcado IIC, o el gas entre paréntesis, como II (H2) («Incendio, explosión y zonas ATEX»).
 
 ### Los catalizadores
 | Catalizador | Cómo es | Dato de ICH Q3D |
@@ -65,7 +64,7 @@ Se hace en un **autoclave** (*autoclave*), un reactor diseñado para trabajar a 
 - Una **línea de hidrógeno** con válvula de aislamiento, regulador de presión y, a menudo, un **contador** (*flow totalizer*) o un **pulmón** (*buffer tank*): un depósito de hidrógeno cuya caída de presión dice cuánto gas ha entrado.
 - Una **línea de nitrógeno** para las purgas.
 - Un **venteo** que lleva los gases a un lugar seguro. La guía de atmósferas explosivas pide que el sitio adonde se dirigen las sustancias inflamables esté libre de riesgo, preferiblemente en el exterior y lejos de personas, fuentes de ignición y otros inflamables.
-- **Válvula de seguridad y disco de ruptura**, que no se tocan («El reactor a fondo»), y **detectores de hidrógeno** en la sala.
+- **Válvula de seguridad y disco de ruptura**, que no se tocan («El reactor y sus servicios»), y **detectores de hidrógeno** en la sala.
 
 ### Las purgas: nitrógeno, hidrógeno, nitrógeno
 Dentro del autoclave nunca deben estar a la vez oxígeno e hidrógeno: tendrías la mezcla que arde, el catalizador como posible fuente de ignición y un recipiente cerrado. La NTP 567 da para el hidrógeno una concentración límite de oxígeno del 5 % y pide quedarse de 2 a 3 puntos por debajo. Por eso la operación tiene tres fases de gas:
@@ -76,7 +75,7 @@ Dentro del autoclave nunca deben estar a la vez oxígeno e hidrógeno: tendrías
 | 2. Cargar hidrógeno | El nitrógeno, que diluiría el hidrógeno | Ciclos con hidrógeno |
 | 3. Purgar al final | El hidrógeno, antes de abrir o trasvasar | Nitrógeno |
 
-Las cuentas son las de «Inertización a fondo»: cada ciclo multiplica el gas viejo por la presión baja dividida entre la alta, siempre en **presión absoluta**. Valores de ejemplo, con ciclos de presión entre 1 bar a y 5 bar a (es decir, de 0 a 4 bar g), factor 1 / 5 = 0,2:
+Las cuentas son las de «Carga de materiales e inertización»: cada ciclo multiplica el gas viejo por la presión baja dividida entre la alta, siempre en **presión absoluta**. Valores de ejemplo, con ciclos de presión entre 1 bar a y 5 bar a (es decir, de 0 a 4 bar g), factor 1 / 5 = 0,2:
 
 - **Fase 1.** Del aire, con 21 % de oxígeno, tres ciclos de nitrógeno: 21 × 0,2 × 0,2 × 0,2 = **0,17 %** de oxígeno. Se mide con el analizador antes de seguir.
 - **Fase 2.** Tres ciclos con hidrógeno, venteando cada vez a un lugar seguro: el nitrógeno baja de 100 % a 100 × 0,008 = **0,8 %**, y el poco oxígeno que quedaba se diluye igual.
@@ -116,12 +115,12 @@ El hidrógeno se disuelve poco en los líquidos. Por eso, muchas veces lo que fr
 - **El catalizador en el fondo no trabaja.** Si se asienta, la reacción se frena.
 
 ### El calor
-Las hidrogenaciones desprenden calor. En una a presión constante, el calor que se genera va al ritmo del hidrógeno que entra: el caudal de hidrógeno es, a la vez, tu indicador de cuánto calor se está produciendo. La camisa lo retira con Q = U × A × ΔT («El reactor a fondo»).
+Las hidrogenaciones desprenden calor. En una a presión constante, el calor que se genera va al ritmo del hidrógeno que entra: el caudal de hidrógeno es, a la vez, tu indicador de cuánto calor se está produciendo. La camisa lo retira con Q = U × A × ΔT («El reactor y sus servicios»).
 
 Aquí la molécula a hidrogenar ya está dentro desde el principio; lo que se dosifica es el gas. Si la temperatura se escapa, quitar hidrógeno o bajar la agitación frena la reacción, y la hoja dice qué se hace. Y si el agitador se para y vuelve a arrancar, la reacción recupera de golpe su ritmo: no se rearranca sin seguir el procedimiento.
 
 ### Filtrar el catalizador sin que se seque
-Tras la purga final con nitrógeno, la mezcla pasa a un filtro cerrado e inertizado («Filtros a fondo»). Reglas:
+Tras la purga final con nitrógeno, la mezcla pasa a un filtro cerrado e inertizado («Filtros: Nutsche y filtro-secador»). Reglas:
 
 - La torta de catalizador **no se seca nunca**. No se sopla «hasta que salga seca» y no se deja al aire.
 - Los lavados se hacen con la torta siempre cubierta de líquido.
@@ -140,12 +139,12 @@ Un poco de metal puede atravesar el filtro y quedarse en el API. La guía **ICH 
 | Platino | 2B | 100 µg/día | 10 µg/día | 1 µg/día | 10 µg/g |
 | Níquel | 2A | 200 µg/día | 20 µg/día | 6 µg/día | 20 µg/g |
 
-La **exposición diaria permitida** (*permitted daily exposure*, PDE) es lo máximo aceptable al día. La opción 1 la pasa a concentración suponiendo 10 g de medicamento al día: 100 / 10 = 10 µg/g («Átomos y tabla periódica a fondo»).
+La **exposición diaria permitida** (*permitted daily exposure*, PDE) es lo máximo aceptable al día. La opción 1 la pasa a concentración suponiendo 10 g de medicamento al día: 100 / 10 = 10 µg/g («Átomos y tabla periódica»).
 
-**Cuánto metal puede quedarse.** Siguiendo el ejemplo de antes, cargaste 0,4 kg de paladio, es decir, 400 g. Si obtienes 300 kg de producto con un límite de 10 µg/g, en todo el lote caben como mucho 300000 × 10 = 3000000 µg, es decir, **3 g** de paladio. Eso es el 0,75 % de lo cargado. El filtro tiene que retener más del 99 % del metal. Un cartucho mal colocado o roto basta para que el lote no cumpla. El análisis se hace por espectrometría de plasma acoplado inductivamente (ICP) en el laboratorio («Otras técnicas a fondo: difracción de rayos X, RMN (resonancia magnética nuclear), espectrometría de masas e ICP»).
+**Cuánto metal puede quedarse.** Siguiendo el ejemplo de antes, cargaste 0,4 kg de paladio, es decir, 400 g. Si obtienes 300 kg de producto con un límite de 10 µg/g, en todo el lote caben como mucho 300000 × 10 = 3000000 µg, es decir, **3 g** de paladio. Eso es el 0,75 % de lo cargado. El filtro tiene que retener más del 99 % del metal. Un cartucho mal colocado o roto basta para que el lote no cumpla. El análisis se hace por espectrometría de plasma acoplado inductivamente (ICP) en el laboratorio («Otras técnicas instrumentales»).
 
 ### Detectores de hidrógeno y qué haces si salta uno
-Los detectores de gases inflamables suelen dar la lectura en **porcentaje del límite inferior de explosividad** (% del LIE). La relación entre % del LIE y % en volumen está en «Atmósferas explosivas a fondo». Un detector es una ayuda, no una garantía: puede estar mal ajustado o mal colocado.
+Los detectores de gases inflamables suelen dar la lectura en **porcentaje del límite inferior de explosividad** (% del LIE). La relación entre % del LIE y % en volumen está en «Incendio, explosión y zonas ATEX». Un detector es una ayuda, no una garantía: puede estar mal ajustado o mal colocado.
 
 Si salta una alarma de hidrógeno:
 
@@ -203,12 +202,7 @@ Durante la limpieza suena el detector de hidrógeno GD-642, situado sobre el aut
     {
       kind: "choice",
       q: "¿En qué orden se cambian los gases del autoclave en una hidrogenación?",
-      options: [
-        "Hidrógeno para desplazar el aire, después nitrógeno y al final aire",
-        "Nitrógeno para quitar el aire, después hidrógeno y al final nitrógeno",
-        "Aire durante la carga, después hidrógeno y al final otra vez aire",
-        "Nitrógeno para quitar el aire, después hidrógeno y al final aire",
-      ],
+      options: ["Hidrógeno para desplazar el aire, después nitrógeno y al final aire","Nitrógeno para quitar el aire, después hidrógeno y al final nitrógeno","Aire durante la carga, después hidrógeno y al final otra vez aire","Nitrógeno para quitar el aire, después hidrógeno y al final aire"],
       answer: 1,
       explain: "Primero nitrógeno para quitar el oxígeno, luego hidrógeno y, antes de abrir, otra vez nitrógeno para quitar el hidrógeno. Así nunca coinciden oxígeno e hidrógeno dentro del equipo.",
     },
@@ -247,60 +241,35 @@ Durante la limpieza suena el detector de hidrógeno GD-642, situado sobre el aut
     {
       kind: "choice",
       q: "A mitad de la hidrogenación el caudal de hidrógeno cae casi a cero y ves que el agitador está parado. ¿Qué explica la caída?",
-      options: [
-        "Que la reacción ha terminado y el agitador se para solo al final",
-        "Que el hidrógeno ya no puede subir porque pesa más que el líquido",
-        "Que el catalizador se ha disuelto en el disolvente al parar",
-        "Que sin agitación casi no pasa gas al líquido ni llega al catalizador",
-      ],
+      options: ["Que la reacción ha terminado y el agitador se para solo al final","Que el hidrógeno ya no puede subir porque pesa más que el líquido","Que el catalizador se ha disuelto en el disolvente al parar","Que sin agitación casi no pasa gas al líquido ni llega al catalizador"],
       answer: 3,
       explain: "El hidrógeno tiene que disolverse y llegar al catalizador; el agitador hace burbujas, renueva la superficie y mantiene el catalizador en suspensión. No se rearranca por tu cuenta: se avisa y se sigue el procedimiento.",
     },
     {
       kind: "choice",
       q: "Filtras el Pd/C gastado y la torta empieza a verse seca por arriba. Un compañero propone soplar con nitrógeno un rato más para descargarla antes. ¿Qué haces?",
-      options: [
-        "La mantengo cubierta de líquido y la descargo húmeda al bidón con agua",
-        "Soplo con nitrógeno hasta que quede seca, porque así pesa menos",
-        "Abro el filtro para que se seque al aire antes de descargarla",
-        "La descargo seca en una bolsa y la llevo a la papelera de residuos",
-      ],
+      options: ["La mantengo cubierta de líquido y la descargo húmeda al bidón con agua","Soplo con nitrógeno hasta que quede seca, porque así pesa menos","Abro el filtro para que se seque al aire antes de descargarla","La descargo seca en una bolsa y la llevo a la papelera de residuos"],
       answer: 0,
       explain: "El catalizador gastado es metal muy dividido con hidrógeno y disolvente; seco y al aire puede arder solo. Se mantiene húmedo y se guarda en un recipiente con agua, etiquetado.",
     },
     {
       kind: "choice",
       q: "¿Dónde es más lógico colocar un detector fijo de hidrógeno en la sala del autoclave?",
-      options: [
-        "A ras de suelo, porque el hidrógeno se acumula en los fosos",
-        "Junto a la puerta, porque es donde siempre circula más el aire",
-        "En alto, sobre el equipo y bajo el techo, donde se acumula",
-        "Dentro del armario eléctrico, porque allí saltan las chispas",
-      ],
+      options: ["A ras de suelo, porque el hidrógeno se acumula en los fosos","Junto a la puerta, porque es donde siempre circula más el aire","En alto, sobre el equipo y bajo el techo, donde se acumula","Dentro del armario eléctrico, porque allí saltan las chispas"],
       answer: 2,
       explain: "Según la NTP 383, su densidad relativa respecto al aire es 0,068: sube. La guía de atmósferas explosivas del INSST pide colocar los detectores según la densidad del gas y las zonas donde se acumula.",
     },
     {
       kind: "choice",
       q: "El consumo de hidrógeno se ha parado a las 3 horas, como otras veces. ¿Qué dice ICH Q7 sobre cómo se decide el final de una hidrogenación?",
-      options: [
-        "Que basta con cumplir el tiempo fijado en la hoja de producción",
-        "Que el final se decide con muestreo y ensayo en proceso",
-        "Que el operador decide el final según el ruido del agitador",
-        "Que el final se decide cuando el pulmón se queda sin presión",
-      ],
+      options: ["Que basta con cumplir el tiempo fijado en la hoja de producción","Que el final se decide con muestreo y ensayo en proceso","Que el operador decide el final según el ruido del agitador","Que el final se decide cuando el pulmón se queda sin presión"],
       answer: 1,
       explain: "ICH Q7, 8.20, pone la hidrogenación como ejemplo en que los tiempos límite pueden no ser adecuados, porque el final se determina con muestreo y ensayo en proceso.",
     },
     {
       kind: "choice",
       q: "Suena la alarma del detector de hidrógeno de la sala del autoclave mientras estás junto al cuadro de luces. ¿Qué haces?",
-      options: [
-        "Apago las luces de la sala para quitar fuentes de ignición",
-        "Busco la fuga con un mechero para encontrarla más deprisa",
-        "Silencio la alarma y sigo trabajando hasta que vuelva a sonar",
-        "No toco interruptores, salgo de la zona y aviso según el plan",
-      ],
+      options: ["Apago las luces de la sala para quitar fuentes de ignición","Busco la fuga con un mechero para encontrarla más deprisa","Silencio la alarma y sigo trabajando hasta que vuelva a sonar","No toco interruptores, salgo de la zona y aviso según el plan"],
       answer: 3,
       explain: "Accionar un interruptor puede dar la chispa, y el hidrógeno prende con 0,019 mJ según la NTP 567. Se sale, se avisa y, si el procedimiento lo prevé y es seguro, se corta el hidrógeno desde lejos.",
     },

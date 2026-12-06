@@ -1,18 +1,48 @@
 import type { Lesson } from "./types";
 
-export const estequiometriaAFondo: Lesson = {
-  slug: "estequiometria-a-fondo",
+export const ecuacionesYEstequiometria: Lesson = {
+  slug: "ecuaciones-y-estequiometria",
   level: 2,
-  order: 3,
-  title: "Estequiometría a fondo: de la ecuación a los kilos que cargas",
-  titleEn: "Stoichiometry in depth: from the equation to the kilos you charge",
-  minutes: 40,
-  summary:
-    "Qué dice de verdad una ecuación química y cómo se ajusta, el camino de cálculo de kilos a kilomoles y vuelta, los equivalentes de la hoja de producción con reactivos puros y en disolución, la corrección por riqueza y agua, qué pasa si una carga sale mal, el rendimiento teórico de una etapa y de varias, la tabla de cargas y los errores típicos.",
+  order: 1,
+  title: "Ecuaciones químicas y estequiometría",
+  titleEn: "Chemical equations and stoichiometry",
+  minutes: 41,
+  summary: "Qué dice de verdad una ecuación química y cómo se ajusta, el camino de cálculo de kilos a kilomoles y vuelta, los equivalentes de la hoja de producción con reactivos puros y en disolución, la corrección por riqueza y agua, qué pasa si una carga sale mal, el rendimiento teórico de una etapa y de varias, la tabla de cargas y los errores típicos.",
   body: `
-Ya conoces la ecuación química («Ecuaciones químicas y estequiometría»), el limitante («Reactivo limitante y exceso») y el paso de kilos a kilomoles («El mol a fondo»). Esta lección lo lleva a la hoja de producción con ejemplos resueltos de planta. Intenta cada uno antes de leer la solución.
+### La ecuación química (*chemical equation*)
+Describe una reacción: a la izquierda los **reactivos** (*reactants*), a la derecha los **productos** (*products*).
 
-Masas atómicas redondeadas como en «El mol a fondo» (H 1, C 12, N 14, O 16, Na 23, S 32, Cl 35,5); en planta, las de la hoja. En los libros la ecuación lleva una flecha; aquí se escribe «da».
+> 4-aminofenol + anhídrido acético → paracetamol + ácido acético
+> C₆H₇NO + C₄H₆O₃ → C₈H₉NO₂ + C₂H₄O₂
+
+Es una versión simplificada de una síntesis clásica del paracetamol, buena para practicar.
+
+### Reactivo limitante y exceso
+El **reactivo limitante** (*limiting reagent*) es el que se acaba primero: decide cuánto producto puede salir como máximo. El otro queda **en exceso** (*excess*) y sobra al final. Se compara en moles, nunca en kilos, y teniendo en cuenta la proporción de la ecuación. Más abajo, en la parte «a fondo», verás por qué la hoja pide excesos y qué pasa si una carga se queda corta.
+
+### Ajustar una ecuación (*balancing*)
+En una reacción **los átomos no se crean ni se destruyen**: solo se reorganizan. Debe haber los mismos átomos de cada elemento a cada lado.
+
+Comprobación en el ejemplo:
+- C: 6 + 4 = 10 · a la derecha 8 + 2 = 10 ✔
+- H: 7 + 6 = 13 · a la derecha 9 + 4 = 13 ✔
+- N: 1 · 1 ✔ · O: 1 + 3 = 4 · 2 + 2 = 4 ✔
+
+Si no cuadra, se ponen **coeficientes** delante: CH₄ + **2** O₂ → CO₂ + **2** H₂O.
+
+### Estequiometría (*stoichiometry*)
+Los coeficientes indican **en qué proporción de moles** reaccionan las sustancias. En el ejemplo, todo es 1:1:1:1: **1 mol** de aminofenol da **1 mol** de paracetamol.
+
+Pasos para calcular cuánto producto sale como máximo (**rendimiento teórico**):
+1. Pasar el reactivo principal a moles (masa / masa molar).
+2. Aplicar la proporción de la ecuación.
+3. Pasar los moles de producto a masa (moles × masa molar).
+
+---
+
+**A fondo.** Ya conoces la ecuación química, el reactivo limitante y el paso de kilos a kilomoles («El mol: contar moléculas pesando»). Lo que sigue lo lleva a la hoja de producción con ejemplos resueltos de planta. Intenta cada uno antes de leer la solución.
+
+Masas atómicas redondeadas como en «El mol: contar moléculas pesando» (H 1, C 12, N 14, O 16, Na 23, S 32, Cl 35,5); en planta, las de la hoja. En los libros la ecuación lleva una flecha; aquí se escribe «da».
 
 ### Qué dice de verdad una ecuación
 Piensa en una receta: «2 rebanadas de pan + 1 loncha de queso dan 1 bocadillo». Cuenta **piezas**, no gramos: una loncha no pesa lo que dos rebanadas.
@@ -45,7 +75,7 @@ El método más sencillo es **por tanteo** (*balancing by inspection*):
 - Sodio: el sulfato de sodio tiene 2. Pones 2 NaOH.
 - Hidrógeno: 2 del ácido más 2 de las dos sosas, 4. A la derecha hay 2 en una agua. Pones 2 H₂O.
 - Oxígeno: 4 + 2 = 6 a la izquierda; 4 + 2 = 6 a la derecha.
-- Resultado: **H₂SO₄ + 2 NaOH da Na₂SO₄ + 2 H₂O**. El ácido sulfúrico cede dos hidrógenos («Ácidos, bases y pH a fondo»): gasta dos de sosa.
+- Resultado: **H₂SO₄ + 2 NaOH da Na₂SO₄ + 2 H₂O**. El ácido sulfúrico cede dos hidrógenos («Ácidos, bases y pH»): gasta dos de sosa.
 
 **Ajuste 3. Una reacción con paréntesis.** El sulfato de aluminio, que se usa para depurar agua, con sosa da hidróxido de aluminio: Al₂(SO₄)₃ + NaOH da Al(OH)₃ + Na₂SO₄. El número detrás de un paréntesis multiplica todo lo de dentro: (SO₄)₃ son 3 S y 12 O; (OH)₃ son 3 O y 3 H.
 - Aluminio: 2 a la izquierda. Pones 2 Al(OH)₃.
@@ -60,7 +90,7 @@ El método más sencillo es **por tanteo** (*balancing by inspection*):
 - Oxígeno de la derecha: 7 × 2 + 4 × 1 = 18. Hacen falta 18 átomos, es decir, 9 moléculas de O₂.
 - Resultado: **C₇H₈ + 9 O₂ da 7 CO₂ + 4 H₂O**.
 
-Cada molécula de tolueno necesita nueve de oxígeno para arder entera. Cómo se evita que arda lo ves en «Atmósferas explosivas a fondo» e «Inertización a fondo».
+Cada molécula de tolueno necesita nueve de oxígeno para arder entera. Cómo se evita que arda lo ves en «Incendio, explosión y zonas ATEX» e «Carga de materiales e inertización».
 
 ### El camino de cálculo, siempre igual
 Con la ecuación ajustada, toda pregunta de cantidades sigue el mismo camino:
@@ -93,7 +123,7 @@ El bicarbonato, NaHCO₃, tiene M = 23 + 1 + 12 + 48 = 84. Se añaden 42 kg.
 1. 42 / 84 = 0,500 kmol de bicarbonato.
 2. Proporción 1 : 1, así que 0,500 kmol de CO₂, que son 500 mol.
 3. En masa: 0,500 × 44 = **22,0 kg de CO₂**.
-4. En volumen: en «El mol a fondo» calculaste con P · V = n · R · T que un mol de gas ocupa unos 24,1 L a 20 °C y 1 atm. Con la cuenta completa, 500 × 8,314 × 293,15 / 101325 = **12,0 m³** de gas.
+4. En volumen: en «El mol: contar moléculas pesando» calculaste con P · V = n · R · T que un mol de gas ocupa unos 24,1 L a 20 °C y 1 atm. Con la cuenta completa, 500 × 8,314 × 293,15 / 101325 = **12,0 m³** de gas.
 
 Cuarenta y dos kilos de sólido dan doce metros cúbicos de gas, más que el volumen de muchos reactores. Añadido de golpe, el gas y la espuma suben la presión o desbordan el equipo: por eso se añade poco a poco y con el venteo libre. Con carbonato de sodio cambia la proporción: Na₂CO₃ + 2 HCl da 2 NaCl + H₂O + CO₂, un mol de gas por cada dos de ácido.
 
@@ -129,7 +159,7 @@ En los cuatro ejemplos el proceso es ficticio: el intermedio ZN-1 (M = 250 kg/km
 2. Disolución: 80,3 / 0,35 = **229,4 kg**.
 3. Volumen: 229,4 / 1,17 = **196,1 L**.
 
-**Por qué se trabaja con exceso.** Como viste en «Reactivo limitante y exceso», el exceso asegura que el de referencia, normalmente el más caro, reaccione entero y cubre lo que se pierde por humedad o reacciones secundarias. Cada exceso está fijado y validado.
+**Por qué se trabaja con exceso.** El exceso asegura que el de referencia, normalmente el más caro, reaccione entero y cubre lo que se pierde por humedad o reacciones secundarias. Cada exceso está fijado y validado.
 
 ### Reactivos que no vienen puros
 La **riqueza** o **pureza** (*assay*) dice qué porcentaje en masa de un material es la sustancia que reacciona; el resto son impurezas o agua. La da el certificado de análisis del lote.
@@ -148,7 +178,7 @@ Sin corregir la riqueza del ZN-1 cargarías 2,200 kmol de anhídrido: 2,200 / 1,
 **Contenido en agua, como idea.** Muchos materiales traen agua, que el laboratorio mide por ejemplo por Karl Fischer. Pesa, no es producto y a veces reacciona: el anhídrido acético con agua da ácido acético (C₄H₆O₃ + H₂O da 2 C₂H₄O₂). Si los 500 kg de ZN-1 tuvieran un 0,5 % de agua (valor de ejemplo), serían 2,5 kg: 2,5 / 18 = 0,139 kmol, que gastarían 0,139 × 102 = 14,2 kg de anhídrido. Cómo se combinan la riqueza y el agua en cada cálculo lo fija la hoja.
 
 ### Qué pasa si me equivoco en la carga
-La teoría está en «Reactivo limitante y exceso». Aquí, dos casos de planta con el anhídrido de 1,10 eq.
+Aquí, dos casos de planta con el anhídrido de 1,10 eq.
 
 **Caso 1. Cargo un 10 % menos.** En vez de 224,4 kg entran 202,0 kg: 1,10 × 0,90 = **0,99 eq**. El anhídrido pasa a ser el limitante: queda al menos un 1 % de ZN-1 sin reaccionar, y en la práctica más, porque el exceso cubría pérdidas. El control en proceso (*in-process control*, IPC) de material de partida residual puede salir fuera de límite, y ese ZN-1 es una impureza.
 
@@ -202,6 +232,18 @@ Con la tolerancia de ± 0,5 % (valor de ejemplo), sobre 229,0 kg de anhídrido v
 Los procesos, productos y números de esta lección son ejemplos para aprender las cuentas. En planta manda siempre el procedimiento vigente (SOP): las cantidades, equivalentes, riquezas y tolerancias que valen son las de tu hoja de producción y los certificados de tus materiales.
 `,
   plant: `
+Partes de **50,0 kg** de 4-aminofenol (M = 109,13 g/mol).
+
+1. 50,0 / 109,13 = 0,4582 kmol de aminofenol.
+2. Proporción 1:1: 0,4582 kmol de paracetamol como máximo.
+3. 0,4582 × 151,16 = **69,26 kg** de paracetamol teórico.
+
+Si el proceso pide 1,1 eq de anhídrido acético (M = 102,09): 0,4582 × 1,1 × 102,09 = **51,45 kg** de anhídrido.
+
+---
+
+**A fondo.**
+
 Turno de tarde en el reactor ficticio R-305. La etapa 1 del proceso ficticio ZN empieza con la carga del intermedio ZN-1, que se pesa en la báscula de la sala de sólidos: 500,0 kg netos. El certificado del lote dice riqueza 97,5 %.
 
 La hoja de producción trae la tabla de cargas, pero el anhídrido acético de 1,10 eq queda en blanco hasta que se conocen el peso y la riqueza reales del ZN-1. Haces la cuenta: 500,0 × 0,975 / 250 = 1,950 kmol; 1,950 × 1,10 × 102 = 218,8 kg puros; con el 98,0 % de riqueza del anhídrido, 223,3 kg. Tu compañera de turno la rehace por su cuenta sin mirar la tuya y le sale lo mismo. Las dos firmáis el cálculo.
@@ -213,6 +255,14 @@ Al terminar, el IPC da material de partida residual dentro de límite. La suspen
 Al día siguiente, la etapa 2 no se calcula con los 569,4 kg teóricos, sino con los 508,6 kg reales y la riqueza que el laboratorio dé al ZN-2.
 `,
   batchRecord: `
+- Cantidad teórica de producto (para calcular el rendimiento).
+- Cargas de reactivos calculadas a partir del peso real del material de partida.
+- Columnas de masa molar, eq y kmol en la lista de materiales.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) la estequiometría aparece en la **tabla de cargas** (*charge table*) de cada etapa. Verás y anotarás:
 
 - **Reactivo de referencia**: peso real de la báscula, número de lote y riqueza del certificado, y los kmol puros que resultan.
@@ -224,15 +274,20 @@ En la hoja de producción (*batch record*) la estequiometría aparece en la **ta
 - **Rendimiento teórico** calculado con el limitante, el rendimiento real y el rango esperado.
 - En procesos de varias etapas, el **peso y la riqueza del intermedio** que entra, tomados del lote real.
 `,
+  esencial: { minutes: 18, quiz: 3, summary: "Cómo se escribe una reacción, cómo se ajusta y cómo se calculan las cantidades que reaccionan." },
   terms: [
-    { es: "Estequiometría", en: "Stoichiometry", def: "Cálculo de las cantidades de reactivos y productos a partir de la ecuación ajustada." },
+    { es: "Reactivo", en: "Reactant / reagent", def: "Sustancia que se consume en una reacción." },
+    { es: "Producto", en: "Product", def: "Sustancia que se forma en una reacción." },
+    { es: "Ajustar una ecuación", en: "Balance an equation", def: "Poner coeficientes para que haya los mismos átomos a ambos lados." },
+    { es: "Estequiometría", en: "Stoichiometry", def: "Relación entre las cantidades de reactivos y productos de una reacción." },
+    { es: "Rendimiento teórico", en: "Theoretical yield", def: "Máxima cantidad de producto que se puede obtener según la ecuación." },
+    { es: "Subproducto", en: "By-product", def: "Sustancia que se forma junto al producto deseado (aquí, el ácido acético)." },
     { es: "Coeficiente estequiométrico", en: "Stoichiometric coefficient", def: "Número delante de cada fórmula en la ecuación; indica la proporción en moles, no en masa." },
     { es: "Ajustar por tanteo", en: "Balancing by inspection", def: "Cambiar los coeficientes, nunca las fórmulas, hasta que haya los mismos átomos de cada elemento a cada lado." },
     { es: "Equivalente", en: "Equivalent (equiv, eq)", def: "En una hoja de síntesis, moles de un reactivo por cada mol del reactivo de referencia." },
     { es: "Reactivo de referencia", en: "Reference reagent", def: "Reactivo al que se refieren los equivalentes; tiene 1,00 eq y suele ser el material de partida o el limitante." },
     { es: "Riqueza", en: "Assay / purity", def: "Porcentaje en masa de la sustancia que reacciona en un material; obliga a cargar más masa." },
     { es: "Contenido en agua", en: "Water content", def: "Agua que trae un material, medida por ejemplo por Karl Fischer; pesa, no es producto y puede gastar reactivo." },
-    { es: "Rendimiento teórico", en: "Theoretical yield", def: "Producto que se obtendría sin pérdidas ni errores, calculado con el reactivo limitante." },
     { es: "Rendimiento real", en: "Actual yield", def: "Producto que se obtiene de verdad al final de la etapa." },
     { es: "Rendimiento global", en: "Overall yield", def: "Rendimiento de varias etapas seguidas: el producto de los rendimientos de cada una." },
     { es: "Intermedio", en: "Intermediate", def: "Producto de una etapa que se aísla y sirve de material de partida de la siguiente." },
@@ -241,6 +296,29 @@ En la hoja de producción (*batch record*) la estequiometría aparece en la **ta
     { es: "Saponificación", en: "Saponification", def: "Rotura de un éster con una base, como el acetato de etilo con sosa, que da una sal y un alcohol." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "¿Qué indica una ecuación química ajustada?",
+      options: ["Que la reacción es rápida","Que hay los mismos átomos de cada elemento a ambos lados","Que el producto es puro","Que la reacción desprende calor"],
+      answer: 1,
+      explain: "Los átomos se conservan: solo cambian de compañeros.",
+    },
+    {
+      kind: "number",
+      q: "En 2 H₂ + O₂ → 2 H₂O, ¿cuántos moles de agua se forman con 6 mol de H₂ y oxígeno suficiente?",
+      answer: 6,
+      tolerance: 0.001,
+      unit: "mol",
+      explain: "La proporción H₂ : H₂O es 2 : 2, es decir 1 : 1. Se forman 6 mol de agua.",
+    },
+    {
+      kind: "number",
+      q: "Con 50,0 kg de 4-aminofenol (M = 109,13) y proporción 1:1, ¿cuántos kg de paracetamol (M = 151,16) se obtienen como máximo?",
+      answer: 69.26,
+      tolerance: 0.005,
+      unit: "kg",
+      explain: "50,0 / 109,13 = 0,4582 kmol; 0,4582 × 151,16 = 69,26 kg.",
+    },
     {
       kind: "number",
       q: "Ajusta la combustión de la acetona: C₃H₆O + O₂ da CO₂ + H₂O. Si los coeficientes de la acetona, el CO₂ y el agua son 1, 3 y 3, ¿qué coeficiente lleva el O₂?",
@@ -308,26 +386,39 @@ En la hoja de producción (*batch record*) la estequiometría aparece en la **ta
     {
       kind: "choice",
       q: "Para la reacción H₂SO₄ + 2 NaOH da Na₂SO₄ + 2 H₂O, un compañero dice: «Como la proporción es 1 : 2, para 98 kg de ácido cargo 196 kg de NaOH pura». ¿Qué le contestas?",
-      options: [
-        "Tiene razón: la proporción de la ecuación vale igual para kilos que para moles",
-        "No: la proporción es en moles; 98 kg son 1 kmol y hacen falta 2 kmol, 80 kg de NaOH",
-        "No: la ecuación está mal ajustada y la proporción correcta en kilos es 1 : 1",
-        "Tiene razón solo si la sosa viene al 50 % en peso y se carga por volumen",
-      ],
+      options: ["Tiene razón: la proporción de la ecuación vale igual para kilos que para moles","No: la proporción es en moles; 98 kg son 1 kmol y hacen falta 2 kmol, 80 kg de NaOH","No: la ecuación está mal ajustada y la proporción correcta en kilos es 1 : 1","Tiene razón solo si la sosa viene al 50 % en peso y se carga por volumen"],
       answer: 1,
       explain: "Los coeficientes cuentan moles. 98 / 98 = 1 kmol de ácido, que gasta 2 kmol de NaOH: 2 × 40 = 80 kg. Con 196 kg cargaría casi 2,5 veces la sosa necesaria.",
     },
     {
       kind: "choice",
       q: "La hoja pide 229,0 kg de anhídrido acético con tolerancia de ± 0,5 % y la báscula marca 230,4 kg ya cargados en el reactor. ¿Qué haces?",
-      options: [
-        "Nada: un 0,6 % de más es despreciable y se anota como 229,0 kg",
-        "Quitas el exceso del reactor por la boca de hombre hasta 229,0 kg",
-        "Lo anotas tal cual, avisas a tu responsable y se gestiona como desviación",
-        "Reduces otra carga de la etapa para compensar el reactivo de más",
-      ],
+      options: ["Nada: un 0,6 % de más es despreciable y se anota como 229,0 kg","Quitas el exceso del reactor por la boca de hombre hasta 229,0 kg","Lo anotas tal cual, avisas a tu responsable y se gestiona como desviación","Reduces otra carga de la etapa para compensar el reactivo de más"],
       answer: 2,
       explain: "El rango válido es de 227,9 a 230,1 kg: 230,4 kg está fuera. No se corrige por cuenta propia ni se cambia el dato: se registra el valor real, se avisa y Calidad y producción deciden dentro de la desviación.",
+    },
+    {
+      kind: "choice",
+      q: "Reacción 1:1. Tienes 2,0 kmol de A y 2,5 kmol de B. ¿Cuál es el limitante?",
+      options: ["A","B","Ninguno","Los dos"],
+      answer: 0,
+      explain: "A tiene menos moles y la proporción es 1:1, así que se acaba antes.",
+    },
+    {
+      kind: "number",
+      q: "Tienes 0,800 kmol de material de partida. La hoja pide 1,25 eq de reactivo. ¿Cuántos kmol de reactivo cargas?",
+      answer: 1,
+      tolerance: 0.001,
+      unit: "kmol",
+      explain: "0,800 × 1,25 = 1,00 kmol.",
+    },
+    {
+      kind: "number",
+      q: "Reacción 1:1. Tienes 0,450 kmol de A y 0,500 kmol de B. ¿Cuántos kmol de producto se forman como máximo?",
+      answer: 0.45,
+      tolerance: 0.001,
+      unit: "kmol",
+      explain: "El limitante es A (0,450 kmol), así que se forman como máximo 0,45 kmol de producto.",
     },
   ],
 };

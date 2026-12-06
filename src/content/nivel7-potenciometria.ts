@@ -1,16 +1,34 @@
 import type { Lesson } from "./types";
 
-export const potenciometriaAFondo: Lesson = {
-  slug: "potenciometria-a-fondo",
+export const potenciometriaConductimetria: Lesson = {
+  slug: "potenciometria-conductimetria",
   level: 7,
-  order: 11.5,
-  title: "pH y conductividad a fondo: electrodos, calibración y medida en planta y en el laboratorio",
-  titleEn: "Potentiometry and conductivity in depth",
-  minutes: 38,
-  summary:
-    "Por qué un electrodo de vidrio da una tensión que depende del pH, de dónde salen los 59,16 mV por unidad, cómo se calcula la pendiente y el punto cero al calibrar, qué corrige la compensación de temperatura y qué no, cómo se cuida el electrodo, qué mide de verdad un conductímetro y cómo se mide bien en planta y en el laboratorio.",
+  order: 6,
+  title: "Potenciometría y conductimetría",
+  titleEn: "Potentiometry and conductivity",
+  minutes: 42,
+  summary: "Por qué un electrodo de vidrio da una tensión que depende del pH, de dónde salen los 59,16 mV por unidad, cómo se calcula la pendiente y el punto cero al calibrar, qué corrige la compensación de temperatura y qué no, cómo se cuida el electrodo, qué mide de verdad un conductímetro y cómo se mide bien en planta y en el laboratorio.",
   body: `
-En «Potenciometría y conductimetría» viste que el pHmetro se calibra con tampones y que la conductividad vigila el agua; qué es el pH está en «Ácidos, bases y pH a fondo». Aquí verás cómo funciona el aparato por dentro, las cuentas de una calibración y cuándo una medida no es de fiar.
+### El pH-metro
+Un **electrodo de vidrio** genera un pequeño voltaje que depende del pH.
+
+**Calibración** con al menos dos tampones (por ejemplo pH 4,01 y 7,00, o tres: 4, 7 y 10) que **abarquen** el pH a medir. El equipo calcula:
+- **Pendiente** (*slope*): debería estar cerca del 100 % (criterio habitual, por ejemplo 95–105 %).
+- **Punto cero** u *offset*.
+
+Cuidados: el electrodo se guarda en su solución de conservación (nunca seco ni en agua destilada mucho tiempo), se enjuaga entre muestras y la temperatura se compensa (sonda de temperatura).
+
+### Otros electrodos
+Electrodos **selectivos de iones** (por ejemplo de fluoruro) y electrodos de **redox**. Los valoradores automáticos usan electrodos para detectar el punto final.
+
+### Conductimetría
+La **conductividad** (*conductivity*) mide cuánto conduce la electricidad una disolución, que depende de los **iones** disueltos. Se mide en **µS/cm**.
+
+Uso principal: **calidad del agua purificada** y del agua para inyectables. El agua muy pura conduce muy poco (del orden de pocos µS/cm o menos). Las farmacopeas fijan los límites. También se usa para comprobar que el aclarado de un equipo ha eliminado el detergente.
+
+---
+
+**A fondo.** Arriba viste que el pHmetro se calibra con tampones y que la conductividad vigila el agua; qué es el pH está en «Ácidos, bases y pH». Aquí verás cómo funciona el aparato por dentro, las cuentas de una calibración y cuándo una medida no es de fiar.
 
 ### Qué es un potencial
 Dos depósitos de agua unidos por un tubo: si uno está más alto, el agua baja hacia el otro. La empuja la diferencia de altura. Con la electricidad pasa igual: las cargas se mueven si hay una diferencia de **potencial** (*electrical potential*) entre dos puntos. Esa diferencia es la **tensión** o voltaje, en voltios (V). Un milivoltio (mV) es la milésima parte.
@@ -88,7 +106,7 @@ El equipo hace estas cuentas y muestra pendiente y offset: tú los lees y los an
 ### Calibrar, ajustar y verificar
 El Vocabulario Internacional de Metrología (VIM) separa calibrar (relacionar lo que marca el equipo con los valores de unos patrones) del **ajuste** (*adjustment*), al que, avisa, a menudo se llama mal «autocalibración». Lo que hace el pHmetro al guardar la nueva recta es, en rigor, un ajuste. Luego se **verifica**, por ejemplo midiendo un tampón de control que no se usó para ajustar.
 
-Las guías de la Organización Mundial de la Salud (OMS) para laboratorios de control (TRS 957) lo piden así: el pHmetro se verifica con tampones certificados antes de usarlo. El tampón debe ser **trazable** (*traceable*): su valor se relaciona con una referencia por una cadena documentada de calibraciones (VIM 2.41). Por eso se anotan lote y caducidad. Más en «Instrumentos de medida a fondo».
+Las guías de la Organización Mundial de la Salud (OMS) para laboratorios de control (TRS 957) lo piden así: el pHmetro se verifica con tampones certificados antes de usarlo. El tampón debe ser **trazable** (*traceable*): su valor se relaciona con una referencia por una cadena documentada de calibraciones (VIM 2.41). Por eso se anotan lote y caducidad. Más en «Medidas de proceso: temperatura, presión, nivel y caudal».
 
 ### Cuándo el electrodo no vale
 Según Kuphaldt, una pendiente baja puede indicar que hay que cambiar la sonda. ¿Cuánto es «baja»? Los criterios (pendiente mínima y máxima, offset máximo) los fija tu procedimiento. Aquí usamos como valor de ejemplo 95 a 105 %.
@@ -154,12 +172,12 @@ La conductividad cambia con la temperatura. Un ejemplo de Kuphaldt: en agua pura
 
 Con α = 0,02 por °C (valor de ejemplo; el real depende del líquido y lo fija el equipo o el método): a 35 °C mides 2,6 µS/cm. A 25 °C serían 2,6 / (1 + 0,02 × 10) = 2,17 µS/cm.
 
-Para el agua farmacéutica, cómo se trata la temperatura y qué límites aplican lo dice el método de farmacopea que recoge tu procedimiento. El resto está en «Agua farmacéutica a fondo».
+Para el agua farmacéutica, cómo se trata la temperatura y qué límites aplican lo dice el método de farmacopea que recoge tu procedimiento. El resto está en «Agua: potable, purificada y para inyectables».
 
 ### pH en planta y en el laboratorio
 **Sondas en línea.** Miden de forma continua y mandan la señal al sistema de control. En un depósito abierto, como el de efluentes que muestra Kuphaldt, la sonda cuelga de un soporte y se saca con facilidad. En tuberías a presión se usan sondas de inserción: la de Kuphaldt entra por una válvula de bola; se afloja, se sube la sonda, se cierra la válvula y solo entonces se suelta. Nunca se suelta una sonda con el equipo en presión fuera de su sistema de retirada.
 
-Sacar una sonda para calibrarla deja el lazo sin medida: se hace según el procedimiento, con el lazo en manual si toca y avisando a la sala de control. Cómo funcionan manual y automático está en «Lazos de control a fondo».
+Sacar una sonda para calibrarla deja el lazo sin medida: se hace según el procedimiento, con el lazo en manual si toca y avisando a la sala de control. Cómo funcionan manual y automático está en «Lazos de control y controladores PID».
 
 **Medidas en muestra.**
 
@@ -167,12 +185,12 @@ Sacar una sonda para calibrarla deja el lazo sin medida: se hace según el proce
 - **pHmetro portátil**: lo mismo que el de laboratorio, pero en campo. Se calibra y verifica igual; lo difícil es controlar la temperatura de la muestra y la limpieza.
 - **pHmetro de laboratorio**: muestra a temperatura controlada, tampones frescos, verificación. Es el que manda cuando hay dudas.
 
-La muestra se enfría o se calienta mientras llega, y si arrastra fase orgánica no vale. Cómo tomarla está en «Muestreo en planta a fondo».
+La muestra se enfría o se calienta mientras llega, y si arrastra fase orgánica no vale. Cómo tomarla está en «Toma de muestras de sólidos y líquidos».
 
 La ICH Q7 (8.33) permite al personal de producción cualificado hacer controles en proceso y ajustar dentro de límites aprobados por calidad, documentándolo en la hoja.
 
 ### Tres casos de planta
-**Ajuste de pH en una extracción.** La hoja pide pH de la fase acuosa entre 9,0 y 9,5 (valor de ejemplo). Se para el agitador, se deja separar y se mide la fase acuosa, no la mezcla. Una gota de disolvente en el bulbo falsea la lectura. Por qué el pH decide dónde va el producto está en «Extracción líquido-líquido a fondo».
+**Ajuste de pH en una extracción.** La hoja pide pH de la fase acuosa entre 9,0 y 9,5 (valor de ejemplo). Se para el agitador, se deja separar y se mide la fase acuosa, no la mezcla. Una gota de disolvente en el bulbo falsea la lectura. Por qué el pH decide dónde va el producto está en «Extracción líquido-líquido y separación de fases».
 
 **Control del agua purificada.** El conductímetro en línea del anillo da alarma si sube. El manual de la FDA propone a sus analistas medir el pH de agua desionizada y explicar por qué la lectura es inestable y no da 7,00. Una pista, de Kuphaldt: el agua pura tiene tan pocos iones que es casi aislante. La pureza del agua se vigila con conductividad, no con pH.
 
@@ -184,7 +202,7 @@ La ICH Q7 (8.33) permite al personal de producción cualificado hacer controles 
 | De pH 3 a pH 4 | 9 mol | 360 g |
 | De pH 4 a pH 7 | 1 mol | 40 g |
 
-Y 40 g más de sosa, 1 mol de OH⁻ en 10000 L, llevan el pH a 10. Cerca de la neutralidad, una nada mueve el pH varias unidades: se añade despacio, con buena agitación y una sonda que responda bien. Un efluente real lleva otras sustancias que amortiguan: manda la sonda, no la cuenta. Más en «Almacenamiento, emergencias y residuos a fondo».
+Y 40 g más de sosa, 1 mol de OH⁻ en 10000 L, llevan el pH a 10. Cerca de la neutralidad, una nada mueve el pH varias unidades: se añade despacio, con buena agitación y una sonda que responda bien. Un efluente real lleva otras sustancias que amortiguan: manda la sonda, no la cuenta. Más en «Emergencias, vertidos y residuos».
 
 ### Errores típicos
 
@@ -201,6 +219,12 @@ Y 40 g más de sosa, 1 mol de OH⁻ en 10000 L, llevan el pH a 10. Cerca de la n
 Los números de esta lección son para entender. En planta manda siempre el procedimiento vigente (SOP): tampones, criterios de pendiente, temperaturas, límites y frecuencia de calibración son los de tu método y tu hoja.
 `,
   plant: `
+Al final de la limpieza de un reactor, la hoja dice "Aclarar con agua purificada hasta conductividad del agua de salida ≤ límite del procedimiento". Mides la conductividad del último aclarado: si cumple, la limpieza puede seguir con el muestreo de restos.
+
+---
+
+**A fondo.**
+
 Turno de tarde. En el reactor R-215 se lava una disolución del intermedio ficticio LM-30 en acetato de etilo con sosa diluida. La hoja dice: *«Ajustar pH de la fase acuosa a 9,0–9,5. Medir con pHmetro PH-07 calibrado con tampones 7 y 10. Pendiente 95–105 %.»* (valores de ejemplo).
 
 Calibras el PH-07 en el laboratorio de planta. Pendiente: 88 %. No cumple. Miras la punta: una película grasienta del lote anterior. La limpias como dice el procedimiento para grasas, enjuagas con agua desionizada y recalibras con tampones de un frasco recién abierto. Ahora: pendiente 97,8 %, offset +4 mV. Verificas con un tampón de control y da su valor. Anotas los dos intentos.
@@ -212,6 +236,12 @@ No cuadra con la sonda en línea: hay casi cuatro décimas. Lo comunicas a la je
 En la hoja quedan el valor real, la hora, la temperatura de la muestra, el equipo y las dos lecturas de la AT-215.
 `,
   batchRecord: `
+pH y conductividad con identificación del equipo y su calibración del día.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) verás instrucciones como «medir pH de la fase acuosa: 9,0–9,5 a 20–25 °C» o «conductividad del último aclarado ≤ límite». Y casillas para:
 
 - **Equipo**: código del pHmetro o conductímetro (p. ej. PH-07) o de la sonda en línea (p. ej. AT-215), con su etiqueta de calibración vigente.
@@ -224,13 +254,18 @@ En la hoja de producción (*batch record*) verás instrucciones como «medir pH 
 - **Incidencias**: lectura inestable, electrodo cambiado, diferencia entre sonda y muestra, aviso al responsable.
 - **Ajustes de pH**: reactivo, cantidad y hora de cada adición, y pH tras cada una.
 `,
+  esencial: { minutes: 12, quiz: 3, summary: "Medir con electrodos: el pH-metro bien calibrado y la conductividad del agua." },
   terms: [
+    { es: "Electrodo de vidrio", en: "Glass electrode", def: "Electrodo sensible al pH." },
+    { es: "Pendiente", en: "Slope", def: "Respuesta del electrodo respecto a la teórica, en %." },
+    { es: "Conductividad", en: "Conductivity (µS/cm)", def: "Capacidad de una disolución para conducir la electricidad." },
+    { es: "Agua purificada", en: "Purified water (PW)", def: "Agua de calidad farmacopea para uso farmacéutico." },
+    { es: "Agua para inyectables", en: "Water for injection (WFI)", def: "Agua de máxima calidad, para productos inyectables." },
     { es: "Potenciometría", en: "Potentiometry", def: "Técnica que deduce una concentración midiendo una tensión entre dos electrodos." },
     { es: "Electrodo de referencia", en: "Reference electrode", def: "Electrodo cuya tensión no cambia con el pH; cierra el circuito con la muestra a través del diafragma." },
     { es: "Electrodo combinado", en: "Combination electrode", def: "Sonda que reúne en un cuerpo el electrodo de vidrio y el de referencia, a menudo con sonda de temperatura." },
     { es: "Diafragma", en: "Junction", def: "Pieza porosa u orificio por el que el electrodo de referencia toca la muestra; si se tapa, la lectura se desplaza y se vuelve inestable." },
     { es: "Ecuación de Nernst", en: "Nernst equation", def: "Relación entre la tensión de un electrodo y la actividad de un ion; para el pH da 59,16 mV por unidad a 25 °C." },
-    { es: "Pendiente", en: "Slope", def: "mV que da el electrodo por unidad de pH; se expresa en porcentaje de la teórica." },
     { es: "Punto cero", en: "Zero point / offset", def: "Tensión del electrodo en pH 7, o pH al que su tensión vale cero; en teoría, 0 mV a pH 7." },
     { es: "Compensación de temperatura", en: "Temperature compensation (ATC)", def: "Corrección que usa la temperatura medida para aplicar la pendiente correcta; no corrige el cambio real del pH de la muestra." },
     { es: "Error alcalino", en: "Alkaline error", def: "A pH muy alto y con mucho sodio, el vidrio responde también al sodio y marca menos pH del real." },
@@ -240,6 +275,27 @@ En la hoja de producción (*batch record*) verás instrucciones como «medir pH 
     { es: "Coeficiente de temperatura", en: "Temperature coefficient", def: "Cuánto cambia la conductividad por grado; se usa para referir el resultado a 25 °C." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "Vas a medir una muestra de pH 9. ¿Con qué tampones calibras?",
+      options: ["Solo pH 4","pH 4 y 7","pH 7 y 10","Ninguno"],
+      answer: 2,
+      explain: "La calibración debe abarcar el pH que se va a medir.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué indica una conductividad baja en el agua de aclarado?",
+      options: ["Que hay muchos restos de detergente","Que quedan pocos iones disueltos: el aclarado ha sido eficaz","Que el agua está caliente","Que el pH es bajo"],
+      answer: 1,
+      explain: "Los detergentes y sales aumentan la conductividad.",
+    },
+    {
+      kind: "choice",
+      q: "Tras calibrar, la pendiente del pH-metro sale 88 % y el criterio es 95–105 %. ¿Qué haces?",
+      options: ["Mido igualmente","No lo uso: reviso y limpio el electrodo, recalibro y, si sigue sin cumplir, aviso","Cambio el criterio","Anoto 95 %"],
+      answer: 1,
+      explain: "Una pendiente baja indica un electrodo sucio o gastado: las medidas no serían fiables.",
+    },
     {
       kind: "number",
       q: "Con la ecuación de Nernst, la pendiente teórica es 2,303 × R × T / F. Con R = 8,3145 J/(mol·K), F = 96485 C/mol y una muestra a 40 °C (313,15 K), ¿cuántos mV por unidad de pH da un electrodo ideal?",
@@ -283,60 +339,35 @@ En la hoja de producción (*batch record*) verás instrucciones como «medir pH 
     {
       kind: "choice",
       q: "Calibras el pHmetro y la pendiente sale 84 %. Tu procedimiento pide entre 95 y 105 %. ¿Qué haces?",
-      options: [
-        "Lo limpio, reviso el diafragma, uso tampones frescos, recalibro y, si no cumple, lo retiro y aviso",
-        "Mido igualmente, porque el pHmetro ya ha guardado la nueva recta de calibración",
-        "Anoto 95 % en la hoja, porque la diferencia con el mínimo es pequeña",
-        "Calibro solo con el tampón 7, porque así el equipo no calcula la pendiente",
-      ],
+      options: ["Lo limpio, reviso el diafragma, uso tampones frescos, recalibro y, si no cumple, lo retiro y aviso","Mido igualmente, porque el pHmetro ya ha guardado la nueva recta de calibración","Anoto 95 % en la hoja, porque la diferencia con el mínimo es pequeña","Calibro solo con el tampón 7, porque así el equipo no calcula la pendiente"],
       answer: 0,
       explain: "Un instrumento que no cumple los criterios de calibración no se usa (ICH Q7, 5.34). Se intenta recuperar y, si no, se retira; se anotan todos los intentos.",
     },
     {
       kind: "choice",
       q: "Tu pHmetro tiene compensación de temperatura. Mides una muestra a 60 °C que el método pide medir a 25 °C. ¿Qué es cierto?",
-      options: [
-        "La compensación lo corrige todo y el resultado vale igual que a 25 °C",
-        "La compensación corrige la pendiente del electrodo, pero no el cambio real del pH de la muestra",
-        "La compensación solo funciona en conductividad, no en pH",
-        "A 60 °C el electrodo no responde y la lectura será siempre 7",
-      ],
+      options: ["La compensación lo corrige todo y el resultado vale igual que a 25 °C","La compensación corrige la pendiente del electrodo, pero no el cambio real del pH de la muestra","La compensación solo funciona en conductividad, no en pH","A 60 °C el electrodo no responde y la lectura será siempre 7"],
       answer: 1,
       explain: "La compensación aplica la pendiente de Nernst correcta. El pH de la muestra cambia de verdad con la temperatura: el agua pura, por ejemplo, tiene pH 6,51 a 60 °C.",
     },
     {
       kind: "choice",
       q: "Vas a controlar un lavado en el que el pH esperado está entre 8 y 9. ¿Con qué tampones calibras?",
-      options: [
-        "Con 4 y 7, porque son los más habituales",
-        "Solo con 7, porque es el punto cero",
-        "Con 7 y 10, porque encierran el valor a medir",
-        "Con 4 y 10, porque así se cubre todo sin hacer más",
-      ],
+      options: ["Con 4 y 7, porque son los más habituales","Solo con 7, porque es el punto cero","Con 7 y 10, porque encierran el valor a medir","Con 4 y 10, porque así se cubre todo sin hacer más"],
       answer: 2,
       explain: "Los tampones deben encerrar el pH que se va a medir; fuera del tramo calibrado la recta se alarga a ciegas.",
     },
     {
       kind: "choice",
       q: "El conductímetro de dos electrodos de un tanque marca cada semana algo menos, aunque el agua no ha cambiado. ¿Qué es lo más probable?",
-      options: [
-        "El agua se purifica sola con el tiempo y la lectura es buena",
-        "La temperatura ha bajado y eso siempre aumenta la conductividad",
-        "La constante de celda ha subido y por eso la lectura se dobla",
-        "Los electrodos se han ensuciado con depósitos y la celda lee por debajo",
-      ],
+      options: ["El agua se purifica sola con el tiempo y la lectura es buena","La temperatura ha bajado y eso siempre aumenta la conductividad","La constante de celda ha subido y por eso la lectura se dobla","Los electrodos se han ensuciado con depósitos y la celda lee por debajo"],
       answer: 3,
       explain: "Los depósitos aislantes en una celda de dos electrodos hacen que el equipo crea que el líquido conduce menos: lee bajo, hacia el lado que parece bueno.",
     },
     {
       kind: "choice",
       q: "Neutralizas un efluente ácido con sosa y estás en pH 5. ¿Por qué la hoja pide añadir despacio a partir de ahí?",
-      options: [
-        "Porque cerca de la neutralidad muy poca sosa mueve el pH varias unidades",
-        "Porque a pH 5 la sonda deja de medir y hay que usar papel indicador",
-        "Porque la sosa solo reacciona con el ácido por encima de pH 7",
-        "Porque a partir de pH 5 la neutralización ya no desprende nada de calor",
-      ],
+      options: ["Porque cerca de la neutralidad muy poca sosa mueve el pH varias unidades","Porque a pH 5 la sonda deja de medir y hay que usar papel indicador","Porque la sosa solo reacciona con el ácido por encima de pH 7","Porque a partir de pH 5 la neutralización ya no desprende nada de calor"],
       answer: 0,
       explain: "El pH es logarítmico: en 10 m³ de ácido fuerte, 40 g de sosa llevan de pH 4 a 7 y otros 40 g de 7 a 10. Hay que añadir poco a poco.",
     },

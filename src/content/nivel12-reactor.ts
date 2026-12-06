@@ -1,16 +1,46 @@
 import type { Lesson } from "./types";
 
-export const reactorAFondo: Lesson = {
-  slug: "reactor-a-fondo",
+export const reactorYServicios: Lesson = {
+  slug: "reactor-y-servicios",
   level: 12,
-  order: 2,
-  title: "El reactor a fondo: agitación, intercambio de calor y protecciones",
-  titleEn: "The reactor in depth: agitation, heat transfer and protections",
-  minutes: 38,
-  summary:
-    "Cada parte del reactor y para qué sirve, cómo mezcla el agitador, cómo entra y sale el calor por la camisa, qué cuidados pide el vitrificado y qué protege al equipo de la sobrepresión.",
+  order: 1,
+  title: "El reactor y sus servicios",
+  titleEn: "The reactor and utilities",
+  minutes: 40,
+  summary: "Cada parte del reactor y para qué sirve, cómo mezcla el agitador, cómo entra y sale el calor por la camisa, qué cuidados pide el vitrificado y qué protege al equipo de la sobrepresión.",
   body: `
-En la lección anterior viste el reactor por fuera. Ahora lo abrimos pieza a pieza. La idea central: un reactor es una **olla cerrada** que hace tres cosas a la vez. **Mezcla**, **mueve calor** y **aguanta presión**. Casi todo lo que vigila el operador sale de ahí.
+El **reactor** (*reactor, vessel*) es el corazón de la planta: un depósito cerrado donde se cargan los materiales, se mezclan y se calientan o enfrían.
+
+### Tipos según el material
+- **Acero inoxidable** (*stainless steel*, AISI 316L): resistente y fácil de limpiar. No aguanta bien ácidos con cloruros (HCl).
+- **Acero vitrificado** (*glass-lined*): acero recubierto por dentro de vidrio. Aguanta casi todos los ácidos, con excepciones importantes: el **ácido fluorhídrico** y los fluoruros lo atacan a cualquier concentración, y también el **ácido fosfórico concentrado y caliente** y las **bases fuertes calientes** (la sosa concentrada tiene un límite de temperatura que da el fabricante). Por eso las limpiezas con sosa en un reactor vitrificado tienen marcadas temperatura y concentración. Además, el vidrio puede **romperse por golpes o por choque térmico** (cambios bruscos de temperatura). Por eso hay límites de diferencia de temperatura entre camisa y masa.
+- **Hastelloy** u otras aleaciones: para condiciones muy corrosivas.
+
+### Partes
+| Parte | En inglés | Para qué sirve |
+|---|---|---|
+| Camisa | *Jacket* | Doble pared por la que circula el fluido térmico |
+| Agitador | *Agitator* | Mezcla. Se controla la velocidad (rpm) |
+| Deflector | *Baffle* | Rompe el remolino para mezclar mejor |
+| Boca de hombre | *Manway* | Abertura para cargar sólidos o inspeccionar |
+| Visor | *Sight glass* | Ventana para ver el interior |
+| Sonda de temperatura | *Temperature probe* | Mide la temperatura de masa |
+| Condensador | *Condenser* | Convierte los vapores en líquido |
+| Válvula de fondo | *Bottom outlet valve* | Descarga el contenido |
+| Disco de ruptura / válvula de seguridad | *Rupture disc / safety valve* | Protegen si sube demasiado la presión |
+
+### Servicios (*utilities*)
+- **Vapor** (*steam*): para calentar.
+- **Agua de refrigeración / torre** (*cooling water*): enfriar hasta algo por encima de la temperatura del agua, que depende del tiempo que hace: más caliente en verano que en invierno.
+- **Agua glicolada o salmuera** (*glycol, brine*): enfriar por debajo de 0 °C.
+- **Aceite térmico** (*thermal oil*): calentar y enfriar con un solo fluido.
+- **Nitrógeno** (*nitrogen*): inertizar.
+- **Vacío** (*vacuum*): destilar y secar.
+- **Aire comprimido** (*compressed air*): mover válvulas automáticas.
+
+---
+
+**A fondo.** Arriba viste el reactor por fuera. Ahora lo abrimos pieza a pieza. La idea central: un reactor es una **olla cerrada** que hace tres cosas a la vez. **Mezcla**, **mueve calor** y **aguanta presión**. Casi todo lo que vigila el operador sale de ahí.
 
 ### Las partes, una a una
 
@@ -31,29 +61,10 @@ En la lección anterior viste el reactor por fuera. Ahora lo abrimos pieza a pie
 
 La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*; apartado 5.13) pide que los reactores y las líneas fijas estén identificados. Por eso todo lleva su código.
 
-### Agitación: para qué sirve
-
-Piensa en una olla de sopa. Si no remueves, lo de abajo se quema y lo de arriba sigue frío. El agitador hace cuatro trabajos:
-
-1. **Mezclar**: que todo el líquido tenga la misma composición.
-2. **Mantener los sólidos en suspensión** (*solids suspension*): que el polvo o los cristales no se queden en el fondo.
-3. **Repartir el calor**: llevar el líquido hasta la pared de la camisa y traerlo de vuelta.
-4. **Dispersar lo que se añade**: que un reactivo que entra se reparta y reaccione, en vez de quedarse en una zona.
+### Agitación
+El agitador mezcla, mantiene los sólidos en suspensión (*solids suspension*), lleva el líquido hasta la pared de la camisa para repartir el calor y dispersa lo que se añade. Los tipos de rodete, la potencia y el tiempo de mezcla se ven en [Agitación a fondo: rodetes, potencia y mezcla en el reactor](/leccion/agitacion-a-fondo). En un reactor vitrificado el agitador y el deflector tienen formas redondeadas, porque el vidrio no soporta bien las aristas.
 
 Según la nota técnica de prevención NTP 527 del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST), perder la agitación tiene dos efectos inmediatos: una mezcla pobre de los reactivos y una mala transferencia de calor. Con mezcla pobre los reactivos se acumulan, y si hay dos líquidos que no se mezclan pueden separarse en capas que reaccionan peligrosamente al volver a agitar. Por eso recomienda vigilar la velocidad de giro o el consumo del motor, y que la válvula de adición se cierre sola si el agitador falla.
-
-### Tipos de agitador
-
-El líquido puede moverse de dos maneras. En el **flujo axial** (*axial flow*) el rodete lo empuja hacia abajo o hacia arriba, a lo largo del eje, como un ventilador. En el **flujo radial** (*radial flow*) lo lanza hacia los lados, contra la pared.
-
-| Agitador | En inglés | Cómo mueve el líquido | Cuándo se usa |
-|---|---|---|---|
-| Ancla | *Anchor* | Gira despacio, pegada a la pared | Productos viscosos y para mejorar el paso de calor en la pared |
-| Turbina de palas inclinadas | *Pitched blade turbine* | Sobre todo axial | Uso general y reparto de sólidos |
-| Hélice | *Propeller* | Axial, palas pequeñas y giro rápido | Líquidos poco viscosos |
-| Impulsor de palas curvadas hacia atrás o turbina de retroceso | *Retreat curve impeller* | Radial, tres palas curvas | El clásico del reactor vitrificado |
-
-El flujo axial es el que mejor levanta los sólidos del fondo. El impulsor de retroceso se monta muy cerca del fondo para poder trabajar con niveles muy distintos. En un reactor vitrificado el agitador y el deflector tienen formas redondeadas, porque el vidrio no soporta bien las aristas.
 
 ### Deflectores
 
@@ -188,6 +199,16 @@ La guía ICH Q7 pide que cada actividad se registre en el momento en que se hace
 En planta manda siempre el procedimiento vigente (SOP) y la hoja de producción de cada lote.
 `,
   plant: `
+Te piden calentar de 20 °C a 60 °C. En el panel ves dos temperaturas:
+- **T masa**: la del producto (lo que importa para el proceso).
+- **T camisa**: la del fluido que calienta, siempre por delante.
+
+Si el reactor es vitrificado y el procedimiento dice "ΔT máxima camisa-masa 60 °C", no puedes meter vapor a 150 °C con la masa a 20 °C: el vidrio podría agrietarse.
+
+---
+
+**A fondo.**
+
 Turno de mañana. Te toca el reactor vitrificado R-204, de 6000 L, para una etapa del intermedio ficticio AX-22.
 
 La hoja dice: *«Cargar 2610 kg de tolueno. Agitar a 90 rpm. Calentar a 70 °C con diferencia máxima camisa-masa de 50 °C. Adicionar 600 kg de reactivo B en no menos de 60 min, con la masa entre 68 y 75 °C. Calentar después a reflujo y mantener 2 h.»*
@@ -201,6 +222,14 @@ Empiezas a calentar. Con la masa a 20 °C, la camisa no puede pasar de 70 °C. S
 Durante la adición, a los 25 minutos, la temperatura de masa baja a 67 °C. Con la reacción en marcha no debería bajar: cada kilo de B desprende más calor del que cuesta calentarlo, así que o la camisa está enfriando de más o B no reacciona y se está acumulando. Paras la bomba y avisas al jefe de turno, como pide la hoja. No sigues añadiendo por debajo de 68 °C. Cuando la masa vuelve a 70 °C, reanudas con su visto bueno y anotas la parada con su hora y su motivo. El jefe de turno decide si se abre una desviación.
 `,
   batchRecord: `
+- Identificación del reactor (p. ej. R-101) y su estado de limpieza.
+- Velocidad de agitación (rpm), T masa y T camisa a intervalos.
+- Comprobación de servicios antes de empezar (N₂, vacío, refrigeración).
+
+---
+
+**A fondo.**
+
 - Código del reactor, estado de limpieza y etiqueta de estado comprobados, con hora y firma.
 - Comprobaciones previas: válvula de fondo cerrada, disco de ruptura y válvula de seguridad instalados, manómetro entre ambos sin presión, nivel y presión del líquido de barrera, servicios disponibles.
 - Cantidad cargada de cada material (teórica y real), con código y lote.
@@ -212,12 +241,17 @@ Durante la adición, a los 25 minutos, la temperatura de masa baja a 67 °C. Con
 - Hora de inicio y fin de la descarga y estado final del equipo.
 - Cualquier alarma, salto de válvula de seguridad, rotura de disco o valor fuera de límite: se anota en el momento, se avisa y se trata como desviación.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Partes de un reactor, cómo se calienta y enfría, y qué servicios necesita para funcionar." },
   terms: [
+    { es: "Reactor", en: "Reactor / vessel", def: "Depósito cerrado donde se realizan las operaciones químicas." },
+    { es: "Acero vitrificado", en: "Glass-lined steel", def: "Acero recubierto de vidrio por dentro, resistente a ácidos y frágil ante golpes y choques térmicos." },
+    { es: "Agitador", en: "Agitator / stirrer", def: "Elemento giratorio que mezcla el contenido." },
+    { es: "Boca de hombre", en: "Manway", def: "Abertura superior del reactor para cargas e inspección." },
+    { es: "Servicios", en: "Utilities", def: "Vapor, agua, salmuera, nitrógeno, vacío, aire… que necesita la planta." },
+    { es: "Choque térmico", en: "Thermal shock", def: "Daño por un cambio brusco de temperatura." },
+    { es: "Disco de ruptura", en: "Rupture disc", def: "Membrana que se rompe para liberar presión y proteger el equipo." },
     { es: "Tubuladura", en: "Nozzle", def: "Boca con brida en la tapa o el cuerpo del reactor para conectar líneas, sondas o protecciones." },
     { es: "Rodete", en: "Impeller", def: "Pieza con palas, al final del eje del agitador, que mueve el líquido." },
-    { es: "Flujo axial", en: "Axial flow", def: "Movimiento del líquido a lo largo del eje, hacia abajo o hacia arriba. Levanta bien los sólidos del fondo." },
-    { es: "Flujo radial", en: "Radial flow", def: "Movimiento del líquido desde el rodete hacia la pared del reactor." },
-    { es: "Impulsor de palas curvadas hacia atrás", en: "Retreat curve impeller", def: "Agitador de tres palas curvas y flujo radial, montado cerca del fondo. Típico del reactor vitrificado." },
     { es: "Deflector", en: "Baffle", def: "Pieza fija que rompe el giro del líquido y evita el vórtice para que la mezcla sea real." },
     { es: "Volumen mínimo de agitación", en: "Minimum stirring volume", def: "Cantidad de líquido necesaria para cubrir el rodete y la sonda. Por debajo no se agita ni se calienta." },
     { es: "Cierre mecánico", en: "Mechanical seal", def: "Dos anillos de caras planas, uno giratorio y otro fijo, que cierran el paso del eje por la tapa." },
@@ -231,13 +265,29 @@ Durante la adición, a los 25 minutos, la temperatura de masa baja a 67 °C. Con
   quiz: [
     {
       kind: "choice",
+      q: "¿Qué temperatura indica cómo está realmente el producto dentro del reactor?",
+      options: ["La de camisa","La de masa","La del condensador","La ambiente"],
+      answer: 1,
+      explain: "La temperatura de masa es la del contenido. La de camisa es la del fluido que calienta o enfría.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué riesgo especial tiene un reactor vitrificado?",
+      options: ["Se corroe con cualquier ácido","El vidrio puede romperse por golpes o cambios bruscos de temperatura","No se puede calentar","No admite agitación"],
+      answer: 1,
+      explain: "Por eso hay límites de diferencia de temperatura y se evitan golpes al cargar sólidos.",
+    },
+    {
+      kind: "choice",
+      q: "Necesitas enfriar la masa a −10 °C. ¿Qué servicio usarás?",
+      options: ["Agua de torre","Vapor","Salmuera o agua glicolada","Aire comprimido"],
+      answer: 2,
+      explain: "El agua de torre no puede bajar de la temperatura de bulbo húmedo del aire y nunca de 0 °C; para temperaturas bajo cero se usa salmuera o glicol.",
+    },
+    {
+      kind: "choice",
       q: "Según la NTP 527, ¿qué dos efectos inmediatos tiene perder la agitación?",
-      options: [
-        "Mezcla pobre de los reactivos y mala transferencia de calor",
-        "Subida de la presión y rotura del disco de ruptura",
-        "Pérdida de disolvente y bajada del nivel del reactor",
-        "Choque térmico en el vidrio y fuga por el cierre del eje",
-      ],
+      options: ["Mezcla pobre de los reactivos y mala transferencia de calor","Subida de la presión y rotura del disco de ruptura","Pérdida de disolvente y bajada del nivel del reactor","Choque térmico en el vidrio y fuga por el cierre del eje"],
       answer: 0,
       explain: "Sin agitación los reactivos no se reparten y se acumulan, y el calor no llega bien a la pared de la camisa. Al volver a agitar, lo acumulado puede reaccionar de golpe.",
     },
@@ -252,12 +302,7 @@ Durante la adición, a los 25 minutos, la temperatura de masa baja a 67 °C. Con
     {
       kind: "choice",
       q: "¿Para qué sirve el deflector de un reactor?",
-      options: [
-        "Para medir el nivel del líquido sin abrir la boca de hombre",
-        "Para romper el giro del líquido y que la mezcla sea real",
-        "Para proteger el vidrio de los golpes al cargar sólidos",
-        "Para repartir el nitrógeno durante la inertización",
-      ],
+      options: ["Para medir el nivel del líquido sin abrir la boca de hombre","Para romper el giro del líquido y que la mezcla sea real","Para proteger el vidrio de los golpes al cargar sólidos","Para repartir el nitrógeno durante la inertización"],
       answer: 1,
       explain: "Sin deflector el líquido gira entero y forma un vórtice: da vueltas pero apenas se mezcla. El deflector rompe ese giro y aumenta la turbulencia.",
     },
@@ -272,12 +317,7 @@ Durante la adición, a los 25 minutos, la temperatura de masa baja a 67 °C. Con
     {
       kind: "choice",
       q: "El manómetro situado entre el disco de ruptura y la válvula de seguridad marca presión con el reactor en marcha normal. ¿Qué significa?",
-      options: [
-        "Que la válvula de seguridad está bien tarada y lista",
-        "Que el reactor está correctamente inertizado",
-        "Que el disco tiene una fuga y hay que avisar de inmediato",
-        "Que el condensador está trabajando en reflujo",
-      ],
+      options: ["Que la válvula de seguridad está bien tarada y lista","Que el reactor está correctamente inertizado","Que el disco tiene una fuga y hay que avisar de inmediato","Que el condensador está trabajando en reflujo"],
       answer: 2,
       explain: "Ese espacio debe estar sin presión. Si la hay, el disco deja pasar gas. Como el disco rompe por diferencia de presión entre sus caras, con presión detrás rompería más tarde de lo debido.",
     },
@@ -292,12 +332,7 @@ Durante la adición, a los 25 minutos, la temperatura de masa baja a 67 °C. Con
     {
       kind: "choice",
       q: "Durante una adición exotérmica, la temperatura de masa cae por debajo del mínimo que marca la hoja. ¿Por qué hay que parar la adición?",
-      options: [
-        "Porque el disolvente puede congelarse en la camisa",
-        "Porque el agitador consume más con la masa fría",
-        "Porque el vidrio sufre choque térmico con el frío",
-        "Porque el reactivo se acumula sin reaccionar",
-      ],
+      options: ["Porque el disolvente puede congelarse en la camisa","Porque el agitador consume más con la masa fría","Porque el vidrio sufre choque térmico con el frío","Porque el reactivo se acumula sin reaccionar"],
       answer: 3,
       explain: "Con la masa demasiado fría la reacción va lenta y el reactivo que entra se queda sin reaccionar. Cuando la temperatura suba, puede reaccionar todo de golpe. Lo explican las NTP 527 y 528.",
     },
@@ -312,24 +347,14 @@ Durante la adición, a los 25 minutos, la temperatura de masa baja a 67 °C. Con
     {
       kind: "choice",
       q: "¿Qué diferencia hay entre trabajar a reflujo y destilar?",
-      options: [
-        "A reflujo el condensado vuelve al reactor; al destilar se desvía",
-        "A reflujo se trabaja con vacío; al destilar, siempre a presión",
-        "A reflujo el condensador está parado; al destilar, en marcha",
-        "A reflujo no hay agitación; al destilar, el agitador gira",
-      ],
+      options: ["A reflujo el condensado vuelve al reactor; al destilar se desvía","A reflujo se trabaja con vacío; al destilar, siempre a presión","A reflujo el condensador está parado; al destilar, en marcha","A reflujo no hay agitación; al destilar, el agitador gira"],
       answer: 0,
       explain: "En las dos operaciones el disolvente hierve y el condensador lo convierte en líquido. A reflujo ese líquido vuelve al reactor; en destilación se recoge en otro depósito.",
     },
     {
       kind: "choice",
       q: "Un reactor tiene el doble de diámetro y de altura que otro de la misma forma. ¿Qué pasa con la superficie de camisa por cada litro?",
-      options: [
-        "Se duplica, porque la pared es mucho más grande",
-        "No cambia, porque la forma del reactor es la misma",
-        "Se reduce a la mitad: el volumen crece más que la pared",
-        "Se multiplica por ocho, igual que el volumen total",
-      ],
+      options: ["Se duplica, porque la pared es mucho más grande","No cambia, porque la forma del reactor es la misma","Se reduce a la mitad: el volumen crece más que la pared","Se multiplica por ocho, igual que el volumen total"],
       answer: 2,
       explain: "Al doblar el tamaño, la superficie se multiplica por 4 y el volumen por 8. Cada litro tiene la mitad de pared para intercambiar calor, por eso los reactores grandes calientan y enfrían más despacio.",
     },

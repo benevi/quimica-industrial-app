@@ -1,16 +1,38 @@
 import type { Lesson } from "./types";
 
-export const acidosBasesAFondo: Lesson = {
-  slug: "acidos-bases-a-fondo",
+export const acidosBasesPh: Lesson = {
+  slug: "acidos-bases-ph",
   level: 1,
-  order: 12,
-  title: "Ácidos, bases y pH a fondo: medir, ajustar y neutralizar sin riesgos",
-  titleEn: "Acids, bases and pH in depth: measuring, adjusting and neutralizing safely",
-  minutes: 38,
-  summary:
-    "Qué es de verdad un ácido y una base, por qué el pH es un logaritmo y cómo se calcula, ácidos fuertes y débiles, cuánta sosa hace falta para neutralizar, cómo el pH mueve un producto entre capas o lo hace precipitar, los tampones, cómo se mide bien el pH y qué mezclas no se hacen nunca.",
+  order: 9,
+  title: "Ácidos, bases y pH",
+  titleEn: "Acids, bases and pH",
+  minutes: 48,
+  summary: "Qué es de verdad un ácido y una base, por qué el pH es un logaritmo y cómo se calcula, ácidos fuertes y débiles, cuánta sosa hace falta para neutralizar, cómo el pH mueve un producto entre capas o lo hace precipitar, los tampones, cómo se mide bien el pH y qué mezclas no se hacen nunca.",
   body: `
-En «Ácidos, bases y pH» viste la escala de 0 a 14 y que la neutralización da sal y agua. Aquí vas a entender de dónde salen esos números, a hacer las cuentas de planta y a saber por qué está cada precaución de la hoja.
+### Ácidos y bases
+- **Ácido** (*acid*): libera iones H⁺. Ejemplos: HCl, H₂SO₄, ácido acético.
+- **Base** (*base / alkali*): capta H⁺ o libera OH⁻. Ejemplos: NaOH (sosa), KOH, bicarbonato, amoníaco.
+
+### La escala de pH
+Normalmente de 0 a 14 (con ácidos o bases muy concentrados puede salirse de ese rango):
+- **< 7 ácido**, **7 neutro**, **> 7 básico**.
+- Cada unidad es un factor **10**: pH 3 es diez veces más ácido que pH 4.
+
+### Neutralización (*neutralization*)
+Ácido + base → sal + agua. Ejemplo: HCl + NaOH → NaCl + H₂O. La flecha se lee «da»: a la izquierda lo que reacciona y a la derecha lo que sale. Las ecuaciones químicas se explican en «Ecuaciones químicas y estequiometría».
+Es **exotérmica** (desprende calor): por eso se añade despacio y con refrigeración.
+
+### ¿Por qué se ajusta el pH en planta?
+- Para **precipitar** el producto: muchos API (principios activos farmacéuticos, *Active Pharmaceutical Ingredient*) son insolubles a cierto pH y solubles a otro.
+- Para que el producto pase a la fase acuosa u orgánica en una extracción.
+- Para **neutralizar** antes de enviar a residuos.
+
+### Medir el pH
+Con **pH-metro** (*pH meter*), que debe estar **calibrado** con tampones (*buffers*) de pH 4, 7 y 10, o con tiras indicadoras para controles rápidos.
+
+---
+
+**A fondo.** Arriba viste la escala de 0 a 14 y que la neutralización da sal y agua. Aquí vas a entender de dónde salen esos números, a hacer las cuentas de planta y a saber por qué está cada precaución de la hoja.
 
 ### Primero, qué es un protón
 El átomo de hidrógeno es el más pequeño: una partícula positiva, el **protón** (*proton*), y un electrón alrededor. Si le quitas el electrón solo queda el protón; por eso al ion H⁺ se le llama «un protón».
@@ -135,34 +157,81 @@ Usamos masas atómicas redondeadas (H 1, C 12, O 16, Na 23, S 32, Cl 35,5): NaOH
 **Cuenta 3. Un derrame pequeño.** Se vierte 1 L de ácido clorhídrico al 35 %. Según la ficha de datos de seguridad de ese ácido en la app, su densidad es 1,17 g/cm³ y el derrame se neutraliza con carbonato o bicarbonato sódico o con cal. Masa: 1000 mL × 1,17 = 1170 g de disolución, de los que el 35 % es HCl: 409,5 g. Moles: 409,5 / 36,5 = 11,2 mol. El bicarbonato (NaHCO₃, 84 g/mol) reacciona mol a mol: 11,2 × 84 = 942 g, casi 1 kg, y hace espuma porque suelta CO₂. Es una base débil: un exceso no deja otro charco corrosivo, como lo dejaría la sosa. Cómo se actúa ante el derrame lo marca tu plan de emergencia.
 
 ### El calor: despacio y con frío
-Neutralizar un ácido fuerte con una base fuerte desprende mucho calor. De golpe, la masa se calienta más deprisa de lo que enfría la camisa y puede hervir o salpicar: por eso la hoja dice «adición lenta, manteniendo T por debajo de...». Qué hace la camisa y por qué es peligroso acumular reactivo sin reaccionar está en «El reactor a fondo: agitación, intercambio de calor y protecciones».
+Neutralizar un ácido fuerte con una base fuerte desprende mucho calor. De golpe, la masa se calienta más deprisa de lo que enfría la camisa y puede hervir o salpicar: por eso la hoja dice «adición lenta, manteniendo T por debajo de...». Qué hace la camisa y por qué es peligroso acumular reactivo sin reaccionar está en «El reactor y sus servicios».
 
-### Por qué el pH decide dónde está tu producto
-Muchos principios activos son aminas, es decir, bases. Una amina puede estar de dos formas:
+### En planta: el pH decide la fase
+En «Extracción líquido-líquido y separación de fases» (nivel 12) verás lo que queda en el agua tras una extracción: 1 / (1 + K × V orgánico / V acuoso), con K fijo. Con ácidos y bases no lo es: solo la forma **sin carga** pasa de verdad al orgánico; la forma con carga se queda en el agua. El reparto que se ve, llamado **coeficiente de distribución** (*distribution ratio*), D, es entonces:
 
-- **Base libre** (*free base*): sin protón, sin carga. Se disuelve bien en disolventes orgánicos como el tolueno o el acetato de etilo.
-- **Sal** (*salt*): con un protón aceptado, con carga positiva. Se disuelve bien en agua.
+> D = K de la forma sin carga × fracción sin carga
 
-En **medio ácido** (mucho H⁺) la amina acepta un protón, se vuelve sal y se va a la fase acuosa. En **medio básico** lo suelta, vuelve a ser base libre y regresa a la fase orgánica. Es como un abrigo: con el protón puesto se queda en el agua; sin él, en el disolvente. Un ácido carboxílico hace lo contrario. La operación en el reactor está en «Extracción líquido-líquido y separación de fases».
+Para una amina (con pKa el de su forma con protón): fracción sin carga = 1 / (1 + 10^(pKa − pH)).
+Para un ácido: fracción sin carga = 1 / (1 + 10^(pH − pKa)).
 
-Lo mismo explica por qué el pH hace **precipitar** un producto. Con ácido clorhídrico, una amina disuelta en un disolvente donde su sal no se disuelve forma el clorhidrato sólido. Y si a la sal disuelta en agua se le añade sosa, se libera la base libre, que precipita o forma otra capa. Por qué tantos principios activos son sales está en «Polimorfismo, sales y solvatos».
+**Ejercicio resuelto 11.** La amina ficticia AM-7 tiene pKa 9,0 y K = 50 para su forma sin carga (valores de ejemplo). Se agitan volúmenes iguales de agua y acetato de etilo. Lo que queda en el agua es 1 / (1 + D):
 
-### Disoluciones reguladoras (tampones)
-Una **disolución reguladora** o **tampón** (*buffer solution*) mezcla un ácido débil y su base conjugada, como ácido acético y acetato de sodio. Resiste los cambios de pH como un amortiguador: si entra ácido, el acetato lo recoge; si entra base, el acético le da un protón.
+| pH de la fase acuosa | Amina sin carga | D | Queda en el agua |
+|---|---|---|---|
+| 2 | 0,00001 % | 0,000005 | 100 % |
+| 7 | 0,99 % | 0,495 | 66,9 % |
+| 9 (= pKa) | 50 % | 25 | 3,85 % |
+| 11 | 99,0 % | 49,5 | 1,98 % |
+| 12 | 99,9 % | 49,95 | 1,96 % |
 
-Su pH se calcula con la ecuación de **Henderson-Hasselbalch**:
+A pH 2 la amina está toda como sal y se queda en el agua, lejos de las impurezas neutras del disolvente. A pH 11 está casi toda libre y pasa al orgánico; subir a 12 apenas mejora y gasta más sosa. A pH 7 se queda a medias.
 
-> pH = pKa + log([base conjugada] / [ácido])
+Si en la misma mezcla hay una impureza ácida, con pKa 4,5 y K = 20 (valores de ejemplo), a pH 11 queda en el agua un 99,999 %. A ese pH la amina va al orgánico y el ácido al agua: una separación limpia, decidida solo por el pH.
 
-Ejemplo: 1 L con 0,10 mol de ácido acético y 0,10 mol de acetato. El cociente es 1, log 1 = 0, y el pH es el pKa: 4,76. Ahora añades 0,01 mol de HCl. El acetato atrapa esos protones: quedan 0,09 mol de acetato y 0,11 mol de acético. pH = 4,76 + log(0,09 / 0,11) = 4,67. Ha bajado menos de una décima. Si echas esos mismos 0,01 mol de HCl en 1 L de agua pura, el pH cae de 7 a 2.
+**Ejercicio resuelto 12. Cuánto ácido hace falta.** El orgánico lleva 30 kg de AM-7, de masa molar 250 g/mol (valores de ejemplo): 30000 / 250 = 120 mol. Para llevarla a 300 L de agua a pH 2, primero se da un protón a cada molécula: 120 mol de HCl. Después, para que sobren 0,01 mol/L de H₃O⁺ en 300 L, otros 3 mol. Total, unos 123 mol: 123 L de HCl 1 mol/L. Con menos, la amina se come el ácido, el pH no baja y parte sigue en el orgánico. Por eso se mide el pH de la **fase acuosa** después de agitar.
 
-Los tampones se usan para calibrar el pHmetro y en etapas que necesitan un pH estable.
+Los números de esta lección son para entender y estimar. En planta manda siempre el procedimiento vigente (SOP): reactivos, cantidades, pH, temperatura y qué fase se conserva son los de tu hoja de producción.
+
+### Tampones: cómo funcionan y cuánto aguantan
+Kuphaldt define el **tampón** (*buffer solution*) como una disolución preparada para mantener un pH estable incluso con una pequeña contaminación. Por eso con tampones se calibra el pHmetro («Potenciometría y conductimetría»).
+
+**De dónde sale Henderson-Hasselbalch.** Despeja [H₃O⁺] de Ka: [H₃O⁺] = Ka·[HA] / [A⁻]. Toma −log a los dos lados:
+
+> pH = pKa + log ([A⁻] / [HA])
+
+Es la ecuación de **Henderson-Hasselbalch**. Solo vale cuando hay cantidades apreciables de las dos formas, que es justo lo que tiene un tampón.
+
+**Ejercicio resuelto 8. Preparar un tampón de pH 5,00.** Se quiere 1 L de tampón acético-acetato con 0,10 mol en total (valores de ejemplo).
+
+1. log ([A⁻]/[HA]) = 5,00 − 4,76 = 0,24.
+2. [A⁻]/[HA] = 10⁰·²⁴ = 1,74.
+3. Si HA + A⁻ = 0,10 mol: HA = 0,10 / 2,74 = 0,0365 mol y A⁻ = 0,0635 mol.
+4. Cómo se hace en la práctica: se parte de 0,10 mol de ácido acético y se añaden 0,0635 mol de NaOH, que convierten en acetato exactamente esa parte.
+
+La guía ICH M9 pide medir la solubilidad de un principio activo al menos a pH 1,2, 4,5 y 6,8, con tampones de farmacopea, y medir el pH **después** de añadir el principio activo, ajustándolo si hace falta: el propio producto puede mover el pH del tampón.
+
+**La capacidad del tampón** (*buffer capacity*). Un tampón no es infinito: aguanta mientras le quede la forma que neutraliza lo que entra. Depende de dos cosas:
+
+- **Cuánto tampón hay.** Más concentración, más capacidad.
+- **La proporción entre las dos formas.** Aguanta más cuando están mitad y mitad, es decir, cuando pH = pKa. En la práctica, un tampón se usa entre pKa − 1 y pKa + 1.
+
+**Ejercicio resuelto 9. Concentrado frente a diluido.** Dos tampones de 1 L a pH 4,76: el A con 0,10 mol de acético y 0,10 de acetato; el B, diez veces más diluido (0,010 y 0,010). A los dos se les añaden 0,005 mol de HCl, que el acetato convierte en acético.
+
+- A: pH = 4,76 + log (0,095 / 0,105) = **4,72**.
+- B: pH = 4,76 + log (0,005 / 0,015) = **4,28**.
+
+¿Cuánto ácido aguanta cada uno antes de caer una unidad, de 4,76 a 3,76? El cociente tiene que pasar de 1 a 0,1. En el A, el acetato baja de 0,10 a 0,2 / 11 = 0,018 mol: hacen falta 0,082 mol de HCl. En el B, diez veces menos: 0,0082 mol.
+
+**Ejercicio resuelto 10. Pasarse de la capacidad.** Al tampón A se le añade cada vez más HCl. Con la cuenta completa:
+
+| HCl añadido (mol) | Acetato que queda (mol) | pH |
+|---|---|---|
+| 0 | 0,10 | 4,76 |
+| 0,05 | 0,05 | 4,28 |
+| 0,08 | 0,02 | 3,81 |
+| 0,10 | 0 | 2,73 |
+| 0,12 | 0 (sobra ácido fuerte) | 1,70 |
+
+Mientras queda acetato el pH baja despacio; cuando se acaba, cae de golpe, como en el salto de una valoración.
 
 ### Medir el pH bien
 - **Papel indicador** (*pH indicator paper*): cambia de color y se compara con una escala. Rápido y aproximado, por ejemplo para un efluente; no sirve para una especificación.
 - **pHmetro** (*pH meter*): un electrodo da una tensión que depende del pH. Da un número con decimales que queda registrado.
 
-Tres reglas del pHmetro. Primera: se calibra antes de usar con tampones que encierren el valor a medir, comprobando su lote y caducidad. Segunda: la temperatura influye por dos caminos. La tensión del electrodo por unidad de pH cambia con ella (de libro de texto, unos 59,2 mV por unidad a 25 °C y 64,1 mV a 50 °C), y eso lo corrige la compensación de temperatura del equipo. Pero el pH real de la muestra también cambia al calentarse o enfriarse, y eso no lo corrige nada: por eso la hoja dice a qué temperatura se mide. Tercera: el electrodo se limpia y no se deja secar. Cómo funciona y cómo deriva está en «Instrumentos de medida a fondo».
+Tres reglas del pHmetro. Primera: se calibra antes de usar con tampones que encierren el valor a medir, comprobando su lote y caducidad. Segunda: la temperatura influye por dos caminos. La tensión del electrodo por unidad de pH cambia con ella (de libro de texto, unos 59,2 mV por unidad a 25 °C y 64,1 mV a 50 °C), y eso lo corrige la compensación de temperatura del equipo. Pero el pH real de la muestra también cambia al calentarse o enfriarse, y eso no lo corrige nada: por eso la hoja dice a qué temperatura se mide. Tercera: el electrodo se limpia y no se deja secar. Cómo funciona y cómo deriva está en «Medidas de proceso: temperatura, presión, nivel y caudal».
 
 **Advertencia: el pH en disolventes orgánicos o mezclas no es el pH del agua.** La escala y los tampones están definidos en agua. En metanol, acetona o una mezcla con mucho disolvente, la lectura (a veces llamada pH aparente) no se puede comparar con un pH acuoso, y el disolvente daña la membrana. Solo vale lo que fije el procedimiento validado, por ejemplo diluir la muestra en agua de una forma fija.
 
@@ -190,11 +259,19 @@ Mezclas que liberan gases o calor peligrosos:
 | Sosa y aluminio, zinc o estaño | Hidrógeno, inflamable | Ficha de la sosa al 50 % |
 | Ácido fuerte y base fuerte concentrados | Reacción violenta con mucho calor | Fichas del ácido clorhídrico y de la sosa |
 
-Texto oficial: **EUH031** «En contacto con ácidos libera gases tóxicos» y **EUH032** «En contacto con ácidos libera gases muy tóxicos». Un producto con una de ellas nunca va a un tanque, desagüe o contenedor donde pueda haber ácido. Más en «Almacenamiento, emergencias y residuos a fondo».
+Texto oficial: **EUH031** «En contacto con ácidos libera gases tóxicos» y **EUH032** «En contacto con ácidos libera gases muy tóxicos». Un producto con una de ellas nunca va a un tanque, desagüe o contenedor donde pueda haber ácido. Más en «Emergencias, vertidos y residuos».
 
 Los números de esta lección son para entender y estimar. En planta manda siempre el procedimiento vigente (SOP): reactivo, concentración, velocidad de adición, rango de pH y temperatura son los de tu hoja.
 `,
   plant: `
+*"Ajustar a pH 6,5–7,0 con NaOH 2 M manteniendo T < 25 °C."*
+
+Añades la sosa poco a poco vigilando la temperatura. Cerca del objetivo el pH cambia muy rápido con poca sosa, así que se añade gota a gota. Si te pasas a pH 7,8, **no corrijas por tu cuenta**: avisa, porque puede requerir desviación.
+
+---
+
+**A fondo.**
+
 Turno de tarde. En el reactor R-112 tienes el intermedio ficticio AM-3, una amina, disuelto en 400 L de tolueno junto con impurezas neutras. La hoja dice: *«Añadir 300 L de HCl 1 M a T ≤ 25 °C en 30 min. Agitar 20 min. Comprobar pH de la fase acuosa ≤ 2. Decantar y separar la fase acuosa inferior al reactor R-114.»*
 
 Antes de empezar piensas lo que va a pasar: en medio ácido la amina se vuelve clorhidrato, que se disuelve en agua y se va abajo. Las impurezas neutras se quedan en el tolueno.
@@ -206,6 +283,15 @@ En el R-114 la hoja pide: *«Añadir 200 L de acetato de etilo. Ajustar a pH 11�
 Añades la sosa despacio. A pH 9 la adición ya ha consumido buena parte de lo previsto y el pH empieza a cambiar más deprisa con cada litro, así que bajas el caudal de la bomba. Llegas a 11,3. Al lado, un compañero va a lavar con lejía una manguera que ha traído ácido: le pides que espere, que primero se aclare con agua según el procedimiento.
 `,
   batchRecord: `
+- pH inicial y final, con hora y firma.
+- Cantidad de ácido o base añadida.
+- Identificación del pH-metro y su calibración del día.
+- Temperatura durante la adición.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) de un ajuste de pH o una neutralización verás y anotarás:
 
 - **Reactivo**: nombre, concentración (HCl 1 M, NaOH 4 M o sosa al 50 %), lote y cantidad real cargada en kg o L, con la balanza o el caudalímetro usado.
@@ -217,11 +303,18 @@ En la hoja de producción (*batch record*) de un ajuste de pH o una neutralizaci
 - **Incidencias**: si te pasas del rango de pH o de la temperatura, se anota el valor real, se para y se avisa al responsable; no se corrige por tu cuenta.
 - **Verificación**: en pasos críticos, firma de una segunda persona.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "La escala de pH, la neutralización y por qué se ajusta el pH en tantas etapas." },
   terms: [
+    { es: "Ácido", en: "Acid", def: "Sustancia que libera iones H⁺." },
+    { es: "Base / álcali", en: "Base / alkali", def: "Sustancia que capta H⁺ o libera OH⁻." },
+    { es: "Sosa cáustica", en: "Caustic soda (NaOH)", def: "Hidróxido de sodio, base fuerte y corrosiva." },
+    { es: "Neutralización", en: "Neutralization", def: "Reacción entre un ácido y una base que da sal y agua." },
+    { es: "Exotérmica", en: "Exothermic", def: "Que desprende calor." },
+    { es: "Tampón", en: "Buffer", def: "Disolución que mantiene el pH casi constante aunque se le añada un poco de ácido o de base. Las de pH certificado se usan para calibrar el pH-metro." },
+    { es: "Precipitar", en: "Precipitate", def: "Hacer que un sólido aparezca en una disolución." },
     { es: "Protón", en: "Proton (H⁺)", def: "Ion hidrógeno: un átomo de hidrógeno sin su electrón. Es lo que un ácido da y una base acepta." },
     { es: "Ion hidronio", en: "Hydronium ion (H₃O⁺)", def: "Molécula de agua con un protón pegado. Es la forma real del H⁺ en una disolución acuosa." },
     { es: "Ácido de Brønsted-Lowry", en: "Brønsted-Lowry acid", def: "Sustancia que da un protón a otra." },
-    { es: "Base de Brønsted-Lowry", en: "Brønsted-Lowry base", def: "Sustancia que acepta un protón de otra." },
     { es: "Base conjugada", en: "Conjugate base", def: "Lo que queda de un ácido después de soltar su protón, como el cloruro del HCl o el acetato del ácido acético." },
     { es: "Producto iónico del agua", en: "Ion product of water (Kw)", def: "Producto de las concentraciones de H⁺ y OH⁻ en agua; vale 1,0 × 10⁻¹⁴ a 25 °C." },
     { es: "Logaritmo en base 10", en: "Base-10 logarithm (log)", def: "Número al que hay que elevar 10 para obtener un valor: log 1000 = 3, log 0,001 = −3." },
@@ -230,10 +323,31 @@ En la hoja de producción (*batch record*) de un ajuste de pH o una neutralizaci
     { es: "Ácido fuerte", en: "Strong acid", def: "Ácido que en agua suelta prácticamente todos sus protones, como el HCl." },
     { es: "Ácido débil", en: "Weak acid", def: "Ácido que en agua solo suelta una parte de sus protones, como el ácido acético." },
     { es: "pKa", en: "pKa", def: "Menos el logaritmo de la constante de acidez. Cuanto más bajo, más fácil suelta el protón el ácido." },
-    { es: "Tampón", en: "Buffer solution", def: "Mezcla de un ácido débil y su base conjugada que resiste los cambios de pH." },
     { es: "Base libre", en: "Free base", def: "Forma sin protón de una amina, sin carga; suele disolverse en el disolvente orgánico y no en agua." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "Una disolución tiene pH 2. Es...",
+      options: ["Muy básica","Neutra","Ácida","Ligeramente básica"],
+      answer: 2,
+      explain: "Por debajo de 7 es ácida; pH 2 es bastante ácida.",
+    },
+    {
+      kind: "choice",
+      q: "Te has pasado del pH objetivo durante un ajuste. ¿Qué haces?",
+      options: ["Añado ácido hasta volver al rango y no digo nada","Anoto el valor real, paro y aviso al supervisor","Cambio el valor en la hoja","Sigo con el siguiente paso"],
+      answer: 1,
+      explain: "Se registra el dato real y se comunica: puede ser una desviación que hay que evaluar.",
+    },
+    {
+      kind: "number",
+      q: "¿Cuántas veces más ácida es una disolución de pH 3 que una de pH 5?",
+      answer: 100,
+      tolerance: 0.001,
+      unit: "veces",
+      explain: "Dos unidades de pH: 10 × 10 = 100 veces.",
+    },
     {
       kind: "number",
       q: "¿Qué pH tiene una disolución de HCl 0,01 mol/L a 25 °C? (El HCl es un ácido fuerte y suelta todos sus protones.)",
@@ -277,12 +391,7 @@ En la hoja de producción (*batch record*) de un ajuste de pH o una neutralizaci
     {
       kind: "choice",
       q: "Hay que preparar en un depósito con agua una disolución diluida a partir de ácido sulfúrico concentrado. ¿Cómo se hace?",
-      options: [
-        "Se pone el ácido en el depósito y se le echa el agua encima de golpe",
-        "Se mezclan los dos a la vez, en un cubo, y luego se vierte al depósito",
-        "Se añade el ácido sobre el agua, poco a poco, agitando y con frío",
-        "Se calienta antes el ácido para que se mezcle mejor con el agua fría",
-      ],
+      options: ["Se pone el ácido en el depósito y se le echa el agua encima de golpe","Se mezclan los dos a la vez, en un cubo, y luego se vierte al depósito","Se añade el ácido sobre el agua, poco a poco, agitando y con frío","Se calienta antes el ácido para que se mezcle mejor con el agua fría"],
       answer: 2,
       explain: "Siempre el ácido sobre el agua y despacio: el calor se reparte en mucha agua. El agua echada sobre ácido concentrado se calienta de golpe, hierve y salpica.",
     },
@@ -297,38 +406,53 @@ En la hoja de producción (*batch record*) de un ajuste de pH o una neutralizaci
     {
       kind: "choice",
       q: "El producto, una amina, está disuelto en tolueno. La hoja manda lavar con HCl 1 M y separar las fases. ¿Dónde estará el producto después del lavado?",
-      options: [
-        "En el tolueno, porque las aminas nunca pasan al agua",
-        "En la fase acuosa, como sal, porque en medio ácido acepta un protón",
-        "Repartido por igual entre las dos fases, sin que influya el pH",
-        "Precipitado en el fondo, porque el ácido destruye la amina",
-      ],
+      options: ["En el tolueno, porque las aminas nunca pasan al agua","En la fase acuosa, como sal, porque en medio ácido acepta un protón","Repartido por igual entre las dos fases, sin que influya el pH","Precipitado en el fondo, porque el ácido destruye la amina"],
       answer: 1,
       explain: "En medio ácido la amina acepta un protón, se vuelve sal con carga y se disuelve en el agua. En medio básico volvería al disolvente orgánico.",
     },
     {
       kind: "choice",
       q: "Un compañero quiere limpiar con lejía un cubeto donde ha goteado ácido clorhídrico. ¿Qué le dices?",
-      options: [
-        "Que no: ácido con hipoclorito desprende cloro, un gas tóxico",
-        "Que sí, pero con la lejía diluida y la puerta de la sala abierta",
-        "Que sí, porque la lejía es básica y neutraliza el ácido sin riesgo",
-        "Que da igual el producto mientras lleve gafas y guantes puestos",
-      ],
+      options: ["Que no: ácido con hipoclorito desprende cloro, un gas tóxico","Que sí, pero con la lejía diluida y la puerta de la sala abierta","Que sí, porque la lejía es básica y neutraliza el ácido sin riesgo","Que da igual el producto mientras lleve gafas y guantes puestos"],
       answer: 0,
       explain: "La frase EUH031 del CLP pone el hipoclorito de sodio como ejemplo de sustancia que con ácidos libera gases tóxicos. El derrame de ácido se neutraliza con bicarbonato, carbonato o cal.",
     },
     {
       kind: "choice",
       q: "Te piden medir el pH de una muestra con un 80 % de metanol con el pHmetro del agua. ¿Qué es lo correcto?",
-      options: [
-        "Medir directamente y comparar con la especificación acuosa",
-        "Calibrar con tampones y dar la lectura como pH de agua",
-        "Calentar la muestra a 50 °C para que el electrodo responda mejor",
-        "Seguir el método validado: en mezclas la lectura no es un pH acuoso",
-      ],
+      options: ["Medir directamente y comparar con la especificación acuosa","Calibrar con tampones y dar la lectura como pH de agua","Calentar la muestra a 50 °C para que el electrodo responda mejor","Seguir el método validado: en mezclas la lectura no es un pH acuoso"],
       answer: 3,
       explain: "La escala de pH y los tampones están definidos en agua. En mezclas con disolvente la lectura no es comparable y el disolvente daña la membrana: solo vale el método que fije el procedimiento.",
+    },
+    {
+      kind: "number",
+      q: "Quieres un tampón acético-acetato de pH 5,26. Con pKa 4,76 (valor de ejemplo), ¿qué cociente [acetato]/[ácido acético] necesitas?",
+      answer: 3.16,
+      tolerance: 0.02,
+      unit: "",
+      explain: "Henderson-Hasselbalch: log (cociente) = 5,26 − 4,76 = 0,50. Cociente = 10⁰·⁵ = 3,16.",
+    },
+    {
+      kind: "number",
+      q: "Una amina ficticia con pKa 9,0 (de su forma con protón) tiene K = 50 para su forma sin carga. A pH 8 la fracción sin carga es 1/(1 + 10^(9 − 8)) = 0,0909. Con volúmenes iguales de agua y disolvente, ¿qué % queda en el agua? (queda 1/(1 + D), con D = K × fracción sin carga)",
+      answer: 18,
+      tolerance: 0.02,
+      unit: "%",
+      explain: "D = 50 × 0,0909 = 4,545. Queda en el agua 1 / (1 + 4,545) = 0,180, es decir, un 18 %.",
+    },
+    {
+      kind: "choice",
+      q: "Un tampón de 1 L tiene 0,10 mol de ácido acético y 0,10 mol de acetato. Se le añaden por error 0,12 mol de HCl. ¿Qué pasa?",
+      options: ["Se supera su capacidad: se agota el acetato, sobra ácido fuerte y el pH cae de golpe","El pH apenas baja, porque los tampones resisten cualquier cantidad de ácido","El pH sube, porque el acetato reacciona con el HCl y deja OH⁻ libres","Nada: el ácido acético que ya había neutraliza el HCl añadido"],
+      answer: 0,
+      explain: "El acetato solo neutraliza 0,10 mol de HCl. Los 0,02 mol que sobran son ácido fuerte y el pH baja de 4,76 a alrededor de 1,7: el tampón tiene una capacidad limitada.",
+    },
+    {
+      kind: "choice",
+      q: "Quieres que una amina con pKa 9 pase del agua al disolvente orgánico, y que una impureza ácida de pKa 4,5 se quede en el agua. ¿A qué pH ajustas la fase acuosa?",
+      options: ["A pH 2, para que las dos especies tengan carga y vayan al agua","A pH 4,5, para que el ácido quede mitad con carga y mitad sin ella","A pH 7, porque es el pH neutro y no favorece a ninguna de las dos","A pH 11, dos unidades por encima del pKa de la amina"],
+      answer: 3,
+      explain: "A pH 11 la amina está un 99 % sin carga y pasa al orgánico, y el ácido, muy por encima de su pKa, está ionizado y se queda en el agua. A pH 7 la amina seguiría casi toda con carga.",
     },
   ],
 };

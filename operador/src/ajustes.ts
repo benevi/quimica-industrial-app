@@ -21,13 +21,13 @@ Tienes dos caminos para estudiar:
 - **Temario completo** (*full course*): 22 niveles, del 0 al 21, en 5 bloques. Las bases (niveles 0 a 3). El laboratorio de control (4 a 10). La planta (11 a 15). Calidad y salida del producto (16 y 17). Sistemas informáticos (18 a 21). Se sigue de arriba abajo, porque cada nivel se apoya en los anteriores.
 - **Ruta del operador** (*operator track*): un camino corto con lo imprescindible para el turno, en siete etapas. Empieza por la seguridad y sigue con registrar bien, las cuentas de la hoja, tus equipos, el panel de control, los riesgos y la calidad. Usa lecciones del temario. Lo que completes en la ruta cuenta también en el temario.
 
-Cada tema tiene una **lección corta**, de 10 a 20 minutos, y una versión **«a fondo»**, de unos 30 a 40 minutos. Hay además lecciones «a fondo» sin versión corta, que amplían un tema. Y unas pocas lecciones de apoyo, como las de energía o logaritmos, van solas, con una duración intermedia. Si una «a fondo» se te hace cuesta arriba, haz primero las cortas del nivel y vuelve después.`,
+Cada tema es **una sola lección** con dos partes. Arriba, lo esencial, de 10 a 20 minutos. Debajo, tras la marca **«A fondo»**, el mismo tema con calma, con cuentas resueltas y casos de planta; la lección entera lleva entre media hora y una hora. Hay además lecciones que solo tienen una parte: unas amplían un tema, como las de hidrogenación o agitación, y otras son de apoyo, como las de energía o logaritmos. Si la parte «a fondo» se te hace cuesta arriba, lee primero lo esencial de todas las lecciones del nivel y vuelve después.`,
       poner: `### Cómo está montada esta formación
 Está ordenada por **etapas** (*stages*), en el orden en que las vas a necesitar. Primero, la planta y la seguridad. Después, las normas de correcta fabricación (*GMP*) y la hoja de producción, y la química justa para entenderla. Por último, cada parte del proceso: los materiales que entran, los reactores, los filtros, las centrífugas, los secaderos, los servicios, el panel de control y la calidad en el turno.
 
 Cada etapa tiene una página que te dice dónde encaja en el proceso, qué haces tú en ella y qué registras en la hoja. Debajo están sus lecciones.
 
-Casi todas las lecciones son **cortas**, de 10 a 20 minutos. Dos son más largas, de unos 35 a 40 minutos, porque su tema lo pide: la hoja de producción y el turno. En las etapas de los equipos hay además lecciones de **ampliación** («a fondo»), de unos 30 a 40 minutos, para cuando quieras entenderlo con más detalle. No hacen falta para terminar la formación.`,
+Casi todas las lecciones son **cortas**, de 10 a 20 minutos. Una es más larga, de unos 40 minutos, porque su tema lo pide: el turno.`,
     },
     {
       buscar: "- **Imágenes y vídeos**: solo en las lecciones que los tienen.",
@@ -65,7 +65,7 @@ Casi todas las lecciones son **cortas**, de 10 a 20 minutos. Dos son más largas
   "matematicas-utiles": [{ buscar: "principios ALCOA+, que verás en el nivel 20)", poner: "principios ALCOA+, que verás en la etapa de GMP)" }],
   "dcs-scada-recetas": [{ buscar: " Lo verás a fondo en el bloque de Sistemas informáticos (niveles 18 a 21).", poner: "" }],
   "mantenimiento-gmp": [{ buscar: "(consignación, lo verás en el nivel 15)", poner: "(consignación, la viste en la etapa de seguridad)" }],
-  "hoja-de-produccion-a-fondo": [
+  "buenas-practicas-documentacion": [
     {
       buscar: " Lo verás en el nivel 20, en las lecciones sobre integridad de datos, registro de auditoría, firma electrónica y archivo.",
       poner: "",
@@ -73,15 +73,15 @@ Casi todas las lecciones son **cortas**, de 10 a 20 minutos. Dos son más largas
   ],
   "turno-y-factor-humano-a-fondo": [
     {
-      buscar: "según la NTP 562, que se explica en «Permisos de trabajo, consignación y espacios confinados a fondo», un permiso",
+      buscar: "según la NTP 562, que se explica en «Permisos de trabajo y consignación», un permiso",
       poner: "según la NTP 562, un permiso",
     },
     {
-      buscar: "(«Alarmas, enclavamientos y sistemas de seguridad a fondo»)",
+      buscar: "(«Alarmas, enclavamientos y sistemas de seguridad»)",
       poner: "(«Alarmas, enclavamientos y sistemas de seguridad», en la etapa del panel de control)",
     },
     {
-      buscar: " En la lección «Desviaciones y CAPA a fondo» tienes un caso resuelto con los cinco porqués y el diagrama de Ishikawa.",
+      buscar: " En la lección «Desviaciones, investigaciones y CAPA» tienes un caso resuelto con los cinco porqués y el diagrama de Ishikawa.",
       poner: "",
     },
   ],

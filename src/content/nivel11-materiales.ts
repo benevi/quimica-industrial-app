@@ -3,14 +3,13 @@ import type { Lesson } from "./types";
 export const materialesYCorrosionAFondo: Lesson = {
   slug: "materiales-y-corrosion-a-fondo",
   level: 11,
-  order: 2.7,
+  order: 3,
   title: "Materiales de los equipos y corrosión a fondo: acero inoxidable, reactores vitrificados y aleaciones especiales",
   titleEn: "Materials of construction and corrosion in depth",
   minutes: 38,
-  summary:
-    "Por qué el material de un equipo es una cuestión de calidad del producto, qué tipos de corrosión puede ver el operador, cómo se protege el acero inoxidable, qué destruye un reactor vitrificado y qué se hace al ver una mancha, y qué cuidar en aleaciones especiales, plásticos fluorados, vidrio y juntas.",
+  summary: "Por qué el material de un equipo es una cuestión de calidad del producto, qué tipos de corrosión puede ver el operador, cómo se protege el acero inoxidable, qué destruye un reactor vitrificado y qué se hace al ver una mancha, y qué cuidar en aleaciones especiales, plásticos fluorados, vidrio y juntas.",
   body: `
-En «Tuberías y válvulas a fondo» viste una tabla con los materiales de planta, y en «Oxidación y reducción a fondo» que la corrosión es una reacción química. Aquí vas a ver el porqué de cada material, cómo se estropea y, sobre todo, qué puedes notar tú en el turno antes de que el problema llegue al producto.
+En «Tuberías, válvulas y conexiones» viste una tabla con los materiales de planta, y en «Oxidación y reducción» que la corrosión es una reacción química. Aquí vas a ver el porqué de cada material, cómo se estropea y, sobre todo, qué puedes notar tú en el turno antes de que el problema llegue al producto.
 
 ### Por qué el material importa en una planta de principios activos (API)
 Un equipo de planta tiene dos trabajos a la vez: aguantar (presión, temperatura, golpes, productos agresivos) y no ensuciar el producto. Las normas lo dicen así:
@@ -19,12 +18,12 @@ Un equipo de planta tiene dos trabajos a la vez: aguantar (presión, temperatura
 - **ICH Q7, apartado 5.14**: lo que usa el equipo para funcionar (lubricantes, fluidos de calefacción o de frío) no debe tocar el producto de forma que altere su calidad.
 - Las normas europeas de fabricación (EudraLex, volumen 4, capítulo 3, punto 3.39) y las de Estados Unidos (21 CFR 211.65) usan tres palabras: la superficie no debe ser **reactiva** (*reactive*: no reacciona con el producto), **aditiva** (*additive*: no le suelta nada) ni **absorbente** (*absorptive*: no se queda con parte de él).
 
-¿Qué puede soltar un equipo? Metal. La guía ICH Q3D, sobre impurezas elementales, pone los **equipos de fabricación** entre las fuentes de metales en el medicamento, y dice que el cromo puede llegar por desprendimiento (*leaching*) desde los equipos. También señala que los procesos para fabricar un principio activo suelen ser bastante más agresivos con los equipos que los de fabricar el comprimido final. Es decir: tu sección es la que más castiga los materiales. Los límites de metales están en «Impurezas a fondo».
+¿Qué puede soltar un equipo? Metal. La guía ICH Q3D, sobre impurezas elementales, pone los **equipos de fabricación** entre las fuentes de metales en el medicamento, y dice que el cromo puede llegar por desprendimiento (*leaching*) desde los equipos. También señala que los procesos para fabricar un principio activo suelen ser bastante más agresivos con los equipos que los de fabricar el comprimido final. Es decir: tu sección es la que más castiga los materiales. Los límites de metales están en «Impurezas en el API».
 
 Y la seguridad: la Directiva europea de equipos a presión (2014/68/UE, anexo I) pide materiales con resistencia química suficiente al fluido (punto 4.1) y, cuando haga falta, una **tolerancia de corrosión** (*corrosion allowance*): un espesor extra de pared pensado para irse gastando (punto 2.6). Un equipo corroído es un equipo que puede perder.
 
 ### Qué es la corrosión, en dos líneas
-La **corrosión** (*corrosion*) es la oxidación del metal: el metal pierde electrones, pasa a ion y se va disolviendo o se convierte en óxido. Lo explica «Oxidación y reducción a fondo». Lo importante aquí: es lenta, casi siempre silenciosa y empieza por dentro, donde tú no ves.
+La **corrosión** (*corrosion*) es la oxidación del metal: el metal pierde electrones, pasa a ion y se va disolviendo o se convierte en óxido. Lo explica «Oxidación y reducción». Lo importante aquí: es lenta, casi siempre silenciosa y empieza por dentro, donde tú no ves.
 
 El reglamento europeo de etiquetado (CLP, anexo I, 2.16) da una idea del ritmo que se considera peligroso: una sustancia lleva la frase H290 «Puede ser corrosivo para los metales» si en el ensayo corroe acero o aluminio a más de **6,25 mm por año** a 55 °C. Seis milímetros al año es la pared entera de muchas tuberías.
 
@@ -40,7 +39,7 @@ El reglamento europeo de etiquetado (CLP, anexo I, 2.16) da una idea del ritmo q
 Dos lecciones de esta tabla:
 
 - **Las peores son las que no se ven.** Una picadura o una grieta bajo tensión pueden atravesar la pared con la superficie casi intacta. La guía de la FDA (*Food and Drug Administration*, la agencia del medicamento de Estados Unidos) sobre sistemas de agua de alta pureza cuenta el caso de un intercambiador de inoxidable: se vaciaba el agua de refrigeración cuando no se usaba, la humedad que quedaba con el aire corroyó los tubos, y aparecieron **agujeros diminutos** (*pinholes*). La recomendación fue no vaciarlos.
-- **Los huecos y lo parado son el enemigo.** Juntas mal asentadas, restos de producto pegados, líquido que se queda en un punto bajo. Por eso la limpieza no solo sirve para el siguiente producto: también protege el equipo («Limpieza de equipos a fondo»).
+- **Los huecos y lo parado son el enemigo.** Juntas mal asentadas, restos de producto pegados, líquido que se queda en un punto bajo. Por eso la limpieza no solo sirve para el siguiente producto: también protege el equipo («Limpieza de equipos y validación de limpieza»).
 
 El reglamento español de equipos a presión (Real Decreto 809/2021) obliga a inspecciones periódicas. En la de nivel B, con el equipo fuera de servicio, un organismo de control revisa las zonas con más esfuerzo y más corrosión y **mide espesores**. Tú no haces esa inspección, pero ves el equipo todos los días.
 
@@ -71,10 +70,10 @@ Y una regla del día a día: **no dejar líquidos con cloruros parados** en un e
 
 **Pasivación.** **Pasivar** (*passivation*) es tratar una superficie de inoxidable limpia, normalmente con un ácido, para que la capa pasiva quede completa. La OMS recomienda considerarlo tras la instalación de un sistema de agua y tras modificaciones importantes, con un procedimiento escrito que fije la disolución, la concentración, la temperatura y el tiempo de contacto, y guardar los registros. Lo hace el personal o la empresa que diga el procedimiento, no el operador por su cuenta.
 
-**Rouge.** En sistemas de agua purificada y de vapor limpio de inoxidable aparece a veces una película de color rojizo a pardo: es el **rouge** (en francés, «rojo»), un depósito de corrosión formado sobre todo por óxidos de hierro. La guía de la EMA sobre agua para inyectables lo nombra como ataque corrosivo del inoxidable y avisa de que limpiar a la fuerza, rascando, puede dañar la superficie y empeorarlo. Si ves una mancha rojiza en un punto de uso, en una mirilla o en un depósito de agua, se anota y se avisa. Cómo se quita (con un tratamiento químico, en inglés *derouging*, y una nueva pasivación) lo decide ingeniería con su procedimiento. Cómo se vigila un sistema de agua está en «Agua farmacéutica a fondo».
+**Rouge.** En sistemas de agua purificada y de vapor limpio de inoxidable aparece a veces una película de color rojizo a pardo: es el **rouge** (en francés, «rojo»), un depósito de corrosión formado sobre todo por óxidos de hierro. La guía de la EMA sobre agua para inyectables lo nombra como ataque corrosivo del inoxidable y avisa de que limpiar a la fuerza, rascando, puede dañar la superficie y empeorarlo. Si ves una mancha rojiza en un punto de uso, en una mirilla o en un depósito de agua, se anota y se avisa. Cómo se quita (con un tratamiento químico, en inglés *derouging*, y una nueva pasivación) lo decide ingeniería con su procedimiento. Cómo se vigila un sistema de agua está en «Agua: potable, purificada y para inyectables».
 
 ### El acero vitrificado: por qué y qué lo rompe
-El **acero vitrificado** o **esmaltado** (*glass-lined steel*) es un recipiente de acero con una capa de vidrio fundida por dentro. El acero aguanta la presión; el vidrio aguanta el producto. Cómo está hecho y por qué el vidrio queda «apretado» contra el acero lo tienes en «El reactor a fondo».
+El **acero vitrificado** o **esmaltado** (*glass-lined steel*) es un recipiente de acero con una capa de vidrio fundida por dentro. El acero aguanta la presión; el vidrio aguanta el producto. Cómo está hecho y por qué el vidrio queda «apretado» contra el acero lo tienes en «El reactor y sus servicios».
 
 **Por qué es tan común en química de API.** Muchas etapas trabajan con ácidos, cloruros y disolventes que atacarían el inoxidable. El vidrio resiste casi todos los ácidos, es liso (se limpia bien y el producto se pega poco) y no suelta metal mientras esté entero.
 
@@ -82,7 +81,7 @@ El **acero vitrificado** o **esmaltado** (*glass-lined steel*) es un recipiente 
 
 | Enemigo | Por qué le hace daño | Qué haces tú |
 |---|---|---|
-| **Choque térmico** | Un salto brusco de temperatura entre camisa y masa (o al cargar algo frío sobre la pared caliente) puede agrietar el vidrio | Respetar la diferencia máxima que da la hoja; cambiar de vapor a frío como diga el procedimiento («Intercambio de calor y frío a fondo») |
+| **Choque térmico** | Un salto brusco de temperatura entre camisa y masa (o al cargar algo frío sobre la pared caliente) puede agrietar el vidrio | Respetar la diferencia máxima que da la hoja; cambiar de vapor a frío como diga el procedimiento («Intercambio de calor y frío») |
 | **Golpes** | El vidrio es frágil: una herramienta, un trozo de metal o un sólido duro que cae desde la boca de hombre lo desconcha | No meter herramientas metálicas sin protección; cargar sólidos sin dejarlos caer de golpe; no golpear tubuladuras ni la sonda |
 | **Álcalis calientes** | Las bases fuertes, como la sosa, disuelven el vidrio, y más cuanto más calientes y concentradas | Limpiezas con sosa solo a la concentración y temperatura de la hoja |
 | **Ácido fluorhídrico y fluoruros** | Atacan el vidrio a cualquier concentración | Nunca en un vitrificado; si un proceso los genera, lo decide ingeniería |
@@ -90,7 +89,7 @@ El **acero vitrificado** o **esmaltado** (*glass-lined steel*) es un recipiente 
 
 Fíjate en un detalle: **los límites concretos** (diferencia de temperatura, temperatura máxima, concentración de sosa) **los da el fabricante de cada equipo** y los recogen la hoja y el procedimiento. En esta lección no hay cifras porque dependen del vidrio y del equipo, y no pudimos leerlas en un documento gratuito.
 
-**La prueba de chispa.** Para buscar poros y grietas, mantenimiento hace el **ensayo de chispa** o **de alto voltaje** (*spark test, high-voltage test*): con el reactor vacío, limpio y seco, pasa una escobilla con alta tensión por toda la superficie; donde el acero queda al descubierto, salta una chispa. Se hace con el equipo consignado y con permiso de trabajo («Permisos de trabajo, consignación y espacios confinados a fondo»), y el voltaje lo fija el fabricante.
+**La prueba de chispa.** Para buscar poros y grietas, mantenimiento hace el **ensayo de chispa** o **de alto voltaje** (*spark test, high-voltage test*): con el reactor vacío, limpio y seco, pasa una escobilla con alta tensión por toda la superficie; donde el acero queda al descubierto, salta una chispa. Se hace con el equipo consignado y con permiso de trabajo («Permisos de trabajo y consignación»), y el voltaje lo fija el fabricante.
 
 **Qué haces si ves una mancha o un desconchado.** Por la mirilla, con la linterna o al abrir la boca de hombre puedes ver un punto oscuro, una mancha de óxido, un borde brillante o una zona sin vidrio. Esto es lo que se hace:
 
@@ -103,7 +102,7 @@ Fíjate en un detalle: **los límites concretos** (diferencia de temperatura, te
 - **Contaminar el producto.** Donde falta vidrio, el producto toca acero. Si el medio es ácido, el acero se disuelve y el metal pasa al lote.
 - **Perforar el equipo.** El acero que hay debajo del vidrio no está pensado para tocar el producto. Un ácido puede ir comiéndolo hasta atravesar la pared y llegar a la camisa. Y entonces se mezclan producto y fluido de servicio.
 
-Lo que pase después (prueba de chispa, reparación, por ejemplo con tapones de tantalio, que es lo habitual según la información de reparación consultada, o retirada del equipo) lo decide mantenimiento con el fabricante, y calidad decide qué pasa con el lote. Y si el material o la reparación cambian, pasa por control de cambios («Mantenimiento a fondo»).
+Lo que pase después (prueba de chispa, reparación, por ejemplo con tapones de tantalio, que es lo habitual según la información de reparación consultada, o retirada del equipo) lo decide mantenimiento con el fabricante, y calidad decide qué pasa con el lote. Y si el material o la reparación cambian, pasa por control de cambios («Mantenimiento en entorno GMP»).
 
 ### Aleaciones especiales, plásticos y vidrio
 Cuando ni el inoxidable ni el vitrificado sirven, hay otros materiales. Ninguno es «el que aguanta todo»: cada uno tiene su punto débil.
@@ -115,7 +114,7 @@ Cuando ni el inoxidable ni el vitrificado sirven, hay otros materiales. Ninguno 
 | **PTFE y PFA** (plásticos fluorados; el PTFE, politetrafluoroetileno, es el teflón) | Juntas, revestimientos de tuberías, válvulas y fuelles; resisten casi todos los productos químicos | Algunos productos los atraviesan muy despacio (**permeación**, *permeation*) y un revestimiento puede despegarse o hundirse con vacío si no está diseñado para él |
 | **Vidrio de borosilicato** (*borosilicate glass*) | Mirillas, columnas y tuberías de vidrio; deja ver el proceso | Frágil: choque térmico, golpes y apriete excesivo de bridas. Le atacan los mismos que al vitrificado (fluorhídrico, álcalis calientes) |
 
-PTFE es la sigla de politetrafluoroetileno, y PFA la de perfluoroalcoxi: dos plásticos con mucho flúor. Los límites de presión, vacío y temperatura de las tuberías revestidas y del vidrio los da el fabricante («Tuberías y válvulas a fondo»).
+PTFE es la sigla de politetrafluoroetileno, y PFA la de perfluoroalcoxi: dos plásticos con mucho flúor. Los límites de presión, vacío y temperatura de las tuberías revestidas y del vidrio los da el fabricante («Tuberías, válvulas y conexiones»).
 
 ### Juntas y elastómeros
 Una **junta** (*gasket, seal*) es la pieza blanda entre dos piezas duras. Muchas son de PTFE; otras son de **elastómeros** (*elastomers*), gomas que vuelven a su forma tras aplastarlas: las juntas tóricas (*O-rings*), las membranas de las válvulas.
@@ -126,7 +125,7 @@ Lo que dicen las guías leídas:
 
 - La OMS pide que juntas y membranas de los sistemas de agua sean adecuadas en todas las condiciones de trabajo (también en la sanitización) y que se compruebe que se montan las correctas y bien apretadas.
 - La EMA pide revisar con regularidad juntas tóricas y juntas, y cambiarlas, dentro del mantenimiento preventivo.
-- La nota técnica de prevención NTP 1017 del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) pide cambiar «igual por igual»: si no queda la junta del material de la lista de repuestos, no se pone otra «parecida» («Mantenimiento a fondo»).
+- La nota técnica de prevención NTP 1017 del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) pide cambiar «igual por igual»: si no queda la junta del material de la lista de repuestos, no se pone otra «parecida» («Mantenimiento en entorno GMP»).
 
 ### Lo que vigila el operador
 | Lo que ves | Qué puede ser | Qué haces |
@@ -189,72 +188,42 @@ Se anota lo que se ve, aunque parezca pequeño.
     {
       kind: "choice",
       q: "¿Qué apartado de ICH Q7 pide que las superficies en contacto con materias, intermedios o API no alteren su calidad?",
-      options: [
-        "El apartado 5.11, en «Diseño y construcción» de los equipos",
-        "El apartado 5.14, sobre lubricantes y fluidos de servicio",
-        "El apartado 13.11, sobre control de cambios del equipo",
-        "El apartado 5.12, sobre el rango cualificado de trabajo",
-      ],
+      options: ["El apartado 5.11, en «Diseño y construcción» de los equipos","El apartado 5.14, sobre lubricantes y fluidos de servicio","El apartado 13.11, sobre control de cambios del equipo","El apartado 5.12, sobre el rango cualificado de trabajo"],
       answer: 0,
       explain: "ICH Q7 5.11 pide que las superficies que tocan materias primas, intermedios o API no alteren su calidad más allá de las especificaciones. El 5.14 trata los lubricantes y fluidos de servicio.",
     },
     {
       kind: "choice",
       q: "Al revisar por la mirilla un reactor vitrificado antes de cargar, ves un punto oscuro con borde brillante en la pared. ¿Qué haces?",
-      options: [
-        "Cargas con cuidado y lo anotas al terminar el lote",
-        "Lo frotas con un cepillo metálico para ver si es suciedad",
-        "No sigues, avisas al responsable y anotas qué y dónde lo viste",
-        "Bajas la temperatura de camisa para no dañar más el vidrio",
-      ],
+      options: ["Cargas con cuidado y lo anotas al terminar el lote","Lo frotas con un cepillo metálico para ver si es suciedad","No sigues, avisas al responsable y anotas qué y dónde lo viste","Bajas la temperatura de camisa para no dañar más el vidrio"],
       answer: 2,
       explain: "Puede ser un desconchado: el producto tocaría acero (contaminación con metal) y un ácido podría perforar la pared. Se para, se avisa y se anota; nunca se rasca con un objeto duro.",
     },
     {
       kind: "choice",
       q: "¿Qué combinación es la más peligrosa para la capa pasiva de un equipo de acero inoxidable 316L?",
-      options: [
-        "Agua purificada fría circulando de forma continua",
-        "Disolución con cloruros, ácida y caliente, que queda parada",
-        "Etanol a temperatura ambiente durante un aclarado corto",
-        "Nitrógeno seco para inertizar el equipo antes de cargar",
-      ],
+      options: ["Agua purificada fría circulando de forma continua","Disolución con cloruros, ácida y caliente, que queda parada","Etanol a temperatura ambiente durante un aclarado corto","Nitrógeno seco para inertizar el equipo antes de cargar"],
       answer: 1,
       explain: "Cloruros, calor y medio ácido atacan la capa pasiva, y juntos mucho más. Si además el líquido queda parado o se seca, los cloruros se concentran y aparecen picaduras.",
     },
     {
       kind: "choice",
       q: "Un compañero propone limpiar un reactor vitrificado con sosa concentrada muy caliente para ir más rápido. ¿Qué le dices?",
-      options: [
-        "Que vale, porque el vidrio aguanta casi todos los productos",
-        "Que vale si después se aclara con ácido caliente",
-        "Que se puede hacer si se sube la agitación al máximo",
-        "Que no: la sosa caliente disuelve el vidrio; manda la hoja",
-      ],
+      options: ["Que vale, porque el vidrio aguanta casi todos los productos","Que vale si después se aclara con ácido caliente","Que se puede hacer si se sube la agitación al máximo","Que no: la sosa caliente disuelve el vidrio; manda la hoja"],
       answer: 3,
       explain: "El vidrio resiste casi todos los ácidos, pero las bases fuertes calientes, el fluorhídrico y el fosfórico concentrado y caliente lo atacan. Los límites los da el fabricante y los recoge la hoja.",
     },
     {
       kind: "choice",
       q: "En un sistema de agua purificada de inoxidable ves una película rojiza en el interior de un punto de uso. ¿Qué es lo más probable y qué haces?",
-      options: [
-        "Es rouge, un depósito de óxidos de hierro: lo anotas y avisas",
-        "Es cal del agua: la rascas con una espátula y sigues",
-        "Es restos de producto: lo limpias con lejía caliente",
-        "Es normal en el 316L y no hace falta anotarlo",
-      ],
+      options: ["Es rouge, un depósito de óxidos de hierro: lo anotas y avisas","Es cal del agua: la rascas con una espátula y sigues","Es restos de producto: lo limpias con lejía caliente","Es normal en el 316L y no hace falta anotarlo"],
       answer: 0,
       explain: "El rouge es corrosión del inoxidable. La EMA avisa de que rascarlo puede dañar la superficie y empeorarlo; lo trata ingeniería con su procedimiento, y tú lo anotas y avisas.",
     },
     {
       kind: "choice",
       q: "Al cambiar la junta tórica de una válvula, la del material de la lista no está y hay otra del mismo tamaño de otro elastómero. ¿Qué procede?",
-      options: [
-        "Ponerla, porque para sellar solo importa el tamaño",
-        "Ponerla y vigilar si gotea en el primer lote",
-        "No ponerla: se cambia igual por igual",
-        "Ponerla doble para que aguante mejor",
-      ],
+      options: ["Ponerla, porque para sellar solo importa el tamaño","Ponerla y vigilar si gotea en el primer lote","No ponerla: se cambia igual por igual","Ponerla doble para que aguante mejor"],
       answer: 2,
       explain: "Un elastómero no compatible puede hincharse, encogerse o agrietarse. La NTP 1017 pide sustituir igual por igual; cambiar el material es un cambio.",
     },

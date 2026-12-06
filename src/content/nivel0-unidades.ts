@@ -1,16 +1,65 @@
 import type { Lesson } from "./types";
 
-export const unidadesAFondo: Lesson = {
-  slug: "unidades-a-fondo",
+export const unidadesYConversiones: Lesson = {
+  slug: "unidades-y-conversiones",
   level: 0,
-  order: 4,
-  title: "Unidades de medida a fondo: el SI, las conversiones de planta y los errores que cuestan caro",
-  titleEn: "Units of measurement in depth: the SI, plant conversions and costly mistakes",
-  minutes: 38,
-  summary:
-    "Qué es una magnitud, una unidad y una medida; las siete unidades básicas del SI y las derivadas de planta; los prefijos; las reglas de escritura del Real Decreto 2032/2009; las unidades admitidas y las que no; doce conversiones paso a paso con factores unitarios; análisis dimensional; y lo que hace el operador para no equivocarse.",
+  order: 3,
+  title: "Unidades y conversiones",
+  titleEn: "Units and conversions",
+  minutes: 51,
+  summary: "Qué es una magnitud, una unidad y una medida; las siete unidades básicas del SI y las derivadas de planta; los prefijos; las reglas de escritura del Real Decreto 2032/2009; las unidades admitidas y las que no; doce conversiones paso a paso con factores unitarios; análisis dimensional; y lo que hace el operador para no equivocarse.",
   body: `
-En «Unidades y conversiones» viste las equivalencias básicas. Aquí verás el sistema completo: de dónde salen las unidades, cómo manda escribirlas la ley española, cómo se pasa de una a otra sin equivocarse y qué errores son los más peligrosos.
+### Masa (*mass*)
+1 kg = 1000 g · 1 g = 1000 mg · 1 t (tonelada) = 1000 kg
+
+### Volumen (*volume*)
+1 L = 1000 mL · 1 m³ = 1000 L
+
+Un reactor de "4 m³" (o 4000 L) es un reactor de **4000 litros** de capacidad total. Nunca se llena al 100 %.
+
+### Temperatura (*temperature*)
+- Grados Celsius (°C): la que usarás casi siempre.
+- Kelvin (K): K = °C + 273,15. Empieza a contar en el cero absoluto (−273,15 °C), la temperatura más baja posible, así que no tiene números negativos. Aparece en fórmulas.
+
+### Presión (*pressure*)
+La **presión** es la fuerza con que algo empuja sobre cada trozo de superficie: el aire sobre nosotros, el gas sobre las paredes del reactor o el líquido dentro de una tubería.
+
+**En planta, casi todo va en bar.** Es lo normal en las hojas, en los manómetros y en el panel. Para el vacío se usa su milésima parte, el **milibar** (mbar):
+
+- 1 bar = 1000 mbar = 100 kPa.
+- 1 bar es, más o menos, la presión del aire a nivel del mar. La presión atmosférica normal es 1,013 bar; la de cada día cambia un poco con el tiempo y la altitud.
+- Otras unidades (kPa, MPa, psi, atm, mmHg) solo las verás en manuales de fabricantes o en equipos antiguos o importados. Se ven más abajo, en la parte «a fondo».
+
+**La pregunta importante no es la unidad, sino desde dónde se cuenta.** Hay dos ceros posibles:
+
+- **Presión relativa o manométrica** (*gauge pressure*): cuenta desde la presión del ambiente. Se escribe **bar g** (o barg), aunque muchas veces solo pone «bar». Un manómetro abierto al aire marca 0. Es la que usan la presión del reactor, el nitrógeno, el vapor o el aire comprimido. **Con vacío marca en negativo**: en muchas plantas el vacío se lee así, en bar de 0 a −1, por ejemplo −0,95 bar.
+- **Presión absoluta** (*absolute pressure*): cuenta desde el vacío total, donde no queda nada que empuje. Se escribe **bar abs** o **mbar abs** (o bara). Nunca es negativa. Se usa mucho para dar vacíos en mbar, sobre todo en instrucciones de secado o destilación: «secar a ≤ 50 mbar abs».
+
+Así que **el mismo vacío puede venir de dos formas**: −0,95 bar (relativa) o 50 mbar abs (absoluta). Las dos son correctas; depende del instrumento y de la costumbre de cada planta.
+
+Para pasar de una a otra, con la atmósfera redondeada a 1 bar: **absoluta ≈ relativa + 1 bar**.
+
+| Situación (valores de ejemplo) | Relativa | Absoluta |
+|---|---|---|
+| Vacío total (no se llega nunca) | −1 bar g | 0 mbar abs |
+| Buen vacío en un secadero | −0,95 bar g | 50 mbar abs |
+| Reactor abierto al ambiente | 0 bar g | unos 1000 mbar abs (1 bar abs) |
+| Reactor presurizado con nitrógeno | 0,5 bar g | 1,5 bar abs |
+| Nitrógeno de la red de planta | 4 bar g | 5 bar abs |
+
+**¿Y si la hoja o el manómetro solo pone «bar»?** Mira el encabezado de la casilla, la instrucción y el instrumento o la etiqueta del panel: a menudo ahí dice si es g o abs. Dos pistas que ayudan:
+
+- **Un número negativo siempre es relativa.** En absoluta no hay presiones por debajo de cero. Si el vacuómetro marca −0,9 bar, son unos 0,1 bar abs, es decir, 100 mbar abs.
+- **Lo habitual** es que un manómetro de aguja de planta marque relativa aunque en la esfera solo ponga «bar», y que un vacío dado en mbar sin signo sea absoluto.
+
+Si no lo tienes claro, pregunta: confundir una con otra es un error de 1 bar, que en un vacío es enorme (ver el ejemplo de planta).
+
+### Truco para no equivocarte
+Escribe siempre la unidad junto al número y comprueba que "se cancela": 3,5 m³ × 1000 L/m³ = 3500 L.
+
+---
+
+**A fondo.** Arriba viste las equivalencias básicas. Aquí verás el sistema completo: de dónde salen las unidades, cómo manda escribirlas la ley española, cómo se pasa de una a otra sin equivocarse y qué errores son los más peligrosos.
 
 La fuente es el Real Decreto 2032/2009, de unidades legales de medida, en su texto consolidado del BOE («el real decreto»). Su anexo tiene cuatro capítulos: I (unidades básicas), II (derivadas), III (escritura y prefijos) y IV (otras unidades).
 
@@ -163,7 +212,7 @@ El truco: si 1 m³ = 1000 L, la fracción (1000 L / 1 m³) vale exactamente 1. M
 ### Análisis dimensional: la fórmula se comprueba sola
 Pon cada dato con su unidad y tacha: lo que queda tiene que ser la unidad buscada. Si no, hay un dato mal metido.
 
-**Calor: Q = m × cp × ΔT.** Calentar 600 kg de agua (cp = 4,18 kJ/(kg·K): es el calor específico, la energía para subir un grado un kilo de agua, el mismo valor de «Las cuentas de planta a fondo») 15 K: kg × kJ/(kg·K) × K. Se tachan kg y K, queda kJ. Q = 600 × 4,18 × 15 = **37 620 kJ**. Con la masa en gramos, la unidad no se tacharía.
+**Calor: Q = m × cp × ΔT.** Calentar 600 kg de agua (cp = 4,18 kJ/(kg·K): es el calor específico, la energía para subir un grado un kilo de agua, el mismo valor de «Matemáticas útiles para planta») 15 K: kg × kJ/(kg·K) × K. Se tachan kg y K, queda kJ. Q = 600 × 4,18 × 15 = **37 620 kJ**. Con la masa en gramos, la unidad no se tacharía.
 
 **Presión de una columna de líquido: P = ρ × g × h.** Metanol (790 kg/m³), g = 9,81 m/s², altura 2,0 m. Unidades: kg/m³ × m/s² × m = kg/(m·s²). Es justo la expresión del pascal en la tabla 3 (m⁻¹·kg·s⁻²). P = 790 × 9,81 × 2,0 = 15 500 Pa, unos **155 mbar**.
 
@@ -206,6 +255,16 @@ Casos ficticios, inventados para esta lección.
 Los ejemplos y valores de esta lección sirven para entender. En planta manda siempre el procedimiento vigente (SOP).
 `,
   plant: `
+La hoja indica: *«Concentrar a vacío (P ≤ 150 mbar abs) con T camisa ≤ 50 °C»*.
+
+En el panel ves 0,12 bar abs. 0,12 bar = 120 mbar, así que son 120 mbar abs: **cumple** (120 ≤ 150).
+
+Ahora imagina que el panel diera la misma presión en relativa: unos −0,88 bar g (0,12 − 1). Si alguien lee «150 mbar» como «150 mbar por debajo del ambiente», buscaría unos −0,15 bar g, que son unos 850 mbar abs: casi sin vacío. El disolvente no se evaporaría a 50 °C y la concentración no avanzaría. Por eso la hoja dice «abs» y por eso se mira siempre.
+
+---
+
+**A fondo.**
+
 Turno de noche. Llega a la sala de centrífugas la nueva centrífuga CF-230, comprada a un fabricante extranjero. Su manual dice: *«Nitrogen supply: 87 psi max. Bearing temperature alarm: 120 °F.»* El manómetro local de nitrógeno de la máquina tiene la esfera en psi. La hoja de producción del intermedio ficticio TX-88, en cambio, pide «presión de nitrógeno de sellado 5,5 – 6,0 bar g» y «temperatura de rodamientos ≤ 50 °C».
 
 Te paras antes de arrancar. Haces la cuenta en un papel aparte solo para entender: 87 psi × 6,894757 kPa/psi = 599,8 kPa, unos 6,0 bar. El máximo del fabricante coincide con el máximo de la hoja. 120 °F son (120 − 32) / 1,8 = 48,9 °C: la alarma de la máquina salta antes que el límite de la hoja.
@@ -215,6 +274,15 @@ Pero en la casilla de la hoja pone «bar g» y tu instrumento marca psi. No escr
 Lees en el panel 5,8 bar g y lo anotas tal cual, con la hora. En observaciones dejas escrito que el manómetro local de la CF-230 está en psi y que la lectura registrada es la del PT-230, como indica la jefa de turno.
 `,
   batchRecord: `
+- Presión del reactor, del nitrógeno o del vapor en **bar** (relativa, a veces escrito bar g).
+- Vacío en **bar negativos** (relativa, por ejemplo −0,95 bar) o en **mbar abs** (absoluta, por ejemplo 50 mbar abs), según la planta. Si la casilla solo dice «bar», comprueba en la instrucción o en el instrumento cuál es.
+- Temperatura de masa (*batch / mass temperature*) y de camisa (*jacket temperature*), en °C.
+- Volúmenes en L y masas en kg. Fíjate en qué unidad pide cada casilla.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) las unidades aparecen en tres sitios: en la instrucción («cargar 1250 kg», «vacío ≤ 100 mbar abs»), en el encabezado de la casilla y en la escala del instrumento. Las tres deben coincidir. Lo que anotas:
 
 - **Valor y unidad**, tal como los da el instrumento: 1250 kg, 5,8 bar g, 65 °C, 9,0 m³/h.
@@ -225,7 +293,14 @@ En la hoja de producción (*batch record*) las unidades aparecen en tres sitios:
 - **Discrepancias de unidades** entre hoja, instrumento y consigna: en observaciones, con aviso al responsable de turno.
 - **Correcciones**: una raya sobre el dato erróneo, que siga legible, con el dato bueno, fecha, firma y motivo, según el procedimiento.
 `,
+  esencial: { minutes: 18, quiz: 6, summary: "Masa, volumen, temperatura y presión: qué unidades verás en planta, cómo pasar de una a otra y qué significan bar g y mbar abs." },
   terms: [
+    { es: "Bar", en: "Bar", def: "Unidad de presión que se usa en planta: 1 bar = 1000 mbar = 100 kPa, más o menos la presión del aire a nivel del mar." },
+    { es: "Presión manométrica / relativa", en: "Gauge pressure (bar g, barg)", def: "Presión medida respecto a la atmosférica: un manómetro abierto al aire marca 0 bar g." },
+    { es: "Presión absoluta", en: "Absolute pressure (bar abs, bara)", def: "Presión medida respecto al vacío total. Absoluta ≈ relativa + 1 bar." },
+    { es: "Vacío", en: "Vacuum", def: "Presión inferior a la atmosférica." },
+    { es: "Camisa", en: "Jacket", def: "Doble pared del reactor por la que circula el fluido que calienta o enfría." },
+    { es: "Temperatura de masa", en: "Batch / mass temperature", def: "Temperatura del contenido del reactor." },
     { es: "Magnitud", en: "Quantity", def: "Propiedad de un fenómeno, cuerpo o sustancia cuyo tamaño se expresa con un número y una referencia: masa, temperatura, presión." },
     { es: "Unidad de medida", en: "Measurement unit", def: "Magnitud concreta, definida y adoptada por convenio, con la que se comparan las demás de su clase. Por ejemplo, el kilogramo." },
     { es: "Valor de una magnitud", en: "Quantity value", def: "Número y unidad juntos, como 1250 kg. El número solo no es el valor." },
@@ -242,6 +317,52 @@ En la hoja de producción (*batch record*) las unidades aparecen en tres sitios:
     { es: "Consigna", en: "Setpoint", def: "Valor que se pide al sistema de control para una variable; hay que comprobar su unidad antes de introducirla." },
   ],
   quiz: [
+    {
+      kind: "number",
+      q: "¿Cuántos litros son 2,5 m³?",
+      answer: 2500,
+      tolerance: 0.001,
+      unit: "L",
+      explain: "2,5 × 1000 = 2500 L.",
+    },
+    {
+      kind: "number",
+      q: "Un manómetro de vacío marca 0,08 bar absolutos. ¿Cuántos mbar son?",
+      answer: 80,
+      tolerance: 0.001,
+      unit: "mbar",
+      explain: "0,08 × 1000 = 80 mbar.",
+    },
+    {
+      kind: "choice",
+      q: "Si el manómetro del reactor marca 0 barg, ¿qué presión hay dentro?",
+      options: ["Vacío total","La presión atmosférica, más o menos 1 bar absoluto","2 bar absolutos","No se puede saber"],
+      answer: 1,
+      explain: "0 bar g significa igual que el ambiente, que es aproximadamente 1 bar absoluto.",
+    },
+    {
+      kind: "number",
+      q: "La red de nitrógeno está a 4 bar g. Con la atmósfera redondeada a 1 bar, ¿cuántos bar absolutos son?",
+      answer: 5,
+      tolerance: 0.001,
+      unit: "bar abs",
+      explain: "Absoluta ≈ relativa + 1 bar: 4 + 1 = 5 bar abs.",
+    },
+    {
+      kind: "choice",
+      q: "La hoja pide secar «a ≤ 50 mbar abs» y el panel marca −0,95 bar g. Con la atmósfera redondeada a 1 bar, ¿cumple?",
+      options: ["No: −0,95 bar g son 950 mbar","Sí: −0,95 bar g son unos 0,05 bar abs, es decir, 50 mbar abs","No se puede saber, son unidades distintas","Sí, porque cualquier presión negativa es vacío suficiente"],
+      answer: 1,
+      explain: "Absoluta ≈ relativa + 1 bar: −0,95 + 1 = 0,05 bar abs = 50 mbar abs. Está justo en el límite. Las dos escalas miden lo mismo con un cero distinto.",
+    },
+    {
+      kind: "number",
+      q: "El vacuómetro del secadero marca −0,9 bar. Con la atmósfera redondeada a 1 bar, ¿cuántos mbar absolutos son?",
+      answer: 100,
+      tolerance: 0.001,
+      unit: "mbar abs",
+      explain: "Un valor negativo siempre es relativa. Absoluta ≈ −0,9 + 1 = 0,1 bar abs = 100 mbar abs.",
+    },
     {
       kind: "number",
       q: "Una bomba de carga da 200 L/min. ¿Cuántos m³/h son? (1 h = 60 min; 1 m³ = 1000 L)",
@@ -309,24 +430,14 @@ En la hoja de producción (*batch record*) las unidades aparecen en tres sitios:
     {
       kind: "choice",
       q: "Has pesado mil quinientos kilos de sal en la báscula. ¿Cuál es la forma correcta de anotarlo en la hoja?",
-      options: [
-        "1.500 Kg, con punto de miles y la K en mayúscula",
-        "1500kgs, todo junto y con la ese del plural",
-        "1500 kg, con espacio y k minúscula, sin punto",
-        "1,500 kg., con coma de miles y punto final",
-      ],
+      options: ["1.500 Kg, con punto de miles y la K en mayúscula","1500kgs, todo junto y con la ese del plural","1500 kg, con espacio y k minúscula, sin punto","1,500 kg., con coma de miles y punto final"],
       answer: 2,
       explain: "Según el Real Decreto 2032/2009: espacio entre número y unidad, sin punto ni plural, k minúscula (K es kelvin) y sin puntos ni comas entre grupos de cifras; con cuatro cifras lo usual es no separar.",
     },
     {
       kind: "choice",
       q: "La hoja pide «presión de nitrógeno 5,5 – 6,0 bar g» y el manómetro local del equipo tiene la esfera en psi. ¿Qué haces?",
-      options: [
-        "Convierto de cabeza a bar y anoto el resultado en la casilla",
-        "Aviso al responsable y sigo lo que diga el procedimiento",
-        "Anoto el número en psi en la casilla de bar sin decir nada",
-        "Dejo la casilla en blanco y sigo con el lote como si nada",
-      ],
+      options: ["Convierto de cabeza a bar y anoto el resultado en la casilla","Aviso al responsable y sigo lo que diga el procedimiento","Anoto el número en psi en la casilla de bar sin decir nada","Dejo la casilla en blanco y sigo con el lote como si nada"],
       answer: 1,
       explain: "Hoja e instrumento usan unidades distintas: se avisa y se sigue el procedimiento. Una conversión mental no es un dato original, y un número en psi en una casilla de bar es un error.",
     },

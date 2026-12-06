@@ -1,16 +1,51 @@
 import type { Lesson } from "./types";
 
-export const polimorfismoAFondo: Lesson = {
-  slug: "polimorfismo-a-fondo",
+export const polimorfismoYSales: Lesson = {
+  slug: "polimorfismo-y-sales",
   level: 3,
-  order: 10,
-  title: "Polimorfismo, sales y solvatos a fondo: el mismo producto en distintas formas sólidas",
-  titleEn: "Polymorphism, salts and solvates in depth: the same product in different solid forms",
-  minutes: 40,
-  summary:
-    "Qué es un cristal y un amorfo, por qué la misma molécula cristaliza de varias formas y cuál es la estable, qué mueve una forma a otra en planta, cómo se reconocen, qué son los solvatos e hidratos y cómo se calcula su agua, por qué se hace una sal y cómo se pasa de sal a base libre, y qué dice ICH Q6A del polimorfo y del tamaño de partícula.",
+  order: 7,
+  title: "Polimorfismo, sales y solvatos",
+  titleEn: "Polymorphism, salts and solvates",
+  minutes: 46,
+  summary: "Qué es un cristal y un amorfo, por qué la misma molécula cristaliza de varias formas y cuál es la estable, qué mueve una forma a otra en planta, cómo se reconocen, qué son los solvatos e hidratos y cómo se calcula su agua, por qué se hace una sal y cómo se pasa de sal a base libre, y qué dice ICH Q6A del polimorfo y del tamaño de partícula.",
   body: `
-En «Polimorfismo, sales y solvatos» viste las palabras. Aquí vas a entender qué hay detrás, qué lo mueve en planta y cómo se hacen las cuentas. La solubilidad y la siembra están en «Disoluciones y solubilidad a fondo» y el secado en «El secado a fondo».
+### Formas sólidas de un API (principio activo farmacéutico)
+El API no es solo "la molécula": también importa **cómo se ordenan** las moléculas en el sólido.
+- **Cristalino** (*crystalline*): moléculas ordenadas en una red repetida.
+- **Amorfo** (*amorphous*): sin orden. Suele disolverse más rápido, pero es menos estable.
+
+### Polimorfismo (*polymorphism*)
+Una misma molécula puede formar **varias redes cristalinas** distintas: forma I, forma II, etc. Cada polimorfo tiene distinto:
+- Punto de fusión.
+- **Solubilidad y velocidad de disolución**: afecta a cuánto fármaco llega a la sangre (*biodisponibilidad*).
+- Estabilidad, fluidez del polvo y comportamiento al comprimir.
+
+Caso real conocido: el **ritonavir** (1998). Apareció un polimorfo nuevo, más estable y mucho menos soluble, y las cápsulas dejaron de disolverse bien. Hubo que retirar el producto y reformularlo.
+
+### Qué decide el polimorfo que obtienes en planta
+- El **disolvente** de cristalización.
+- La **temperatura** y la **velocidad de enfriamiento**.
+- La **siembra** (*seeding*): añadir unos cristales de la forma correcta para que crezca esa.
+- La agitación, el secado (temperatura y tiempo) y hasta la molienda.
+
+Por eso estas condiciones son **parámetros críticos** y no se cambian sin control de cambios.
+
+### Solvatos e hidratos
+Cristales que incorporan moléculas de disolvente (**solvato**, *solvate*) o de agua (**hidrato**, *hydrate*). Un secado demasiado fuerte puede convertir un hidrato en la forma anhidra (y cambiar el producto).
+
+### Sales (*salts*)
+Muchos API son ácidos o bases. Se convierten en **sales** para mejorar la solubilidad, la estabilidad o la facilidad de cristalización:
+- Bases (aminas) con HCl dan **clorhidrato** (*hydrochloride*).
+- Ácidos con NaOH dan **sal sódica** (*sodium salt*).
+- Otras: sulfato, maleato, mesilato, tartrato…
+
+### Cómo se identifica la forma
+- **Difracción de rayos X de polvo** (*X-ray powder diffraction, XRPD*, Ph. Eur. 2.9.33): la "huella dactilar" de cada polimorfo.
+- **Calorimetría diferencial de barrido** (DSC), **infrarrojo** (IR) y **termogravimetría** (TGA, pérdida de peso al calentar, útil para solvatos).
+
+---
+
+**A fondo.** Arriba viste las palabras. Aquí vas a entender qué hay detrás, qué lo mueve en planta y cómo se hacen las cuentas. La solubilidad y la siembra están en «Disoluciones y concentración» y el secado en «Secaderos».
 
 ### Cristal y amorfo, desde cero
 Imagina una caja de piezas de lego iguales. Puedes montarlas de dos maneras:
@@ -88,7 +123,7 @@ Un ejemplo de hoja para el clorhidrato del producto ficticio **VX-30**, que se f
 ICH Q7, la guía de buenas prácticas para principios activos, pide anotar los resultados reales de los parámetros críticos (apartado 6.52), cumplir los tiempos que fije la hoja (8.20) y documentar y explicar cualquier desviación (8.15).
 
 ### Cómo se reconoce la forma
-Aquí solo la idea; las técnicas están en «Punto de fusión y DSC» (nivel 8; DSC: calorimetría diferencial de barrido, *differential scanning calorimetry*), «Infrarrojo (IR) y Raman: la huella dactilar de la molécula» y «Otras técnicas: DRX, RMN, masas, ICP» (nivel 7; RMN: resonancia magnética nuclear; ICP: plasma acoplado inductivamente, *inductively coupled plasma*).
+Aquí solo la idea; las técnicas están en «Punto de fusión y DSC» (nivel 8; DSC: calorimetría diferencial de barrido, *differential scanning calorimetry*), «La luz y el espectro: UV-Vis e infrarrojo» y «Otras técnicas: DRX, RMN, masas, ICP» (nivel 7; RMN: resonancia magnética nuclear; ICP: plasma acoplado inductivamente, *inductively coupled plasma*).
 
 - **Difracción de rayos X de polvo** (*X-ray powder diffraction*, XRPD). Los rayos X rebotan en las capas ordenadas del cristal y dan un dibujo de picos propio de cada forma, como una huella dactilar; un amorfo no da picos, solo una joroba ancha. Según la FDA, la difracción de polvo puede dar una prueba inequívoca de que dos formas son distintas.
 - **Calorimetría diferencial de barrido** (*differential scanning calorimetry*, DSC). Cada forma funde a su temperatura, y un solvato muestra la salida del disolvente.
@@ -117,7 +152,7 @@ ICH Q6A, en el apartado 3.3.1 e), pide controlar el contenido de agua cuando el 
 **Cuenta 2: lo que pierde al deshidratarlo.** Si 250 kg de PX-40 monohidrato se convirtieran en la forma anhidra, perderían 250 × 0,0450 = **11,25 kg** de agua y quedarían 238,75 kg. Esa misma pérdida, en tanto por ciento, es el escalón que vería la termogravimetría.
 
 ### Sales: por qué y cómo
-Muchos principios activos son **bases** (casi siempre aminas) o **ácidos**. En «Ácidos, bases y pH a fondo» viste que una amina puede estar como base libre o, si acepta un protón, como sal. Una **sal** (*salt*) se forma al juntar un ácido con una base:
+Muchos principios activos son **bases** (casi siempre aminas) o **ácidos**. En «Ácidos, bases y pH» viste que una amina puede estar como base libre o, si acepta un protón, como sal. Una **sal** (*salt*) se forma al juntar un ácido con una base:
 
 > base + ácido = sal
 
@@ -136,7 +171,7 @@ Datos para las tres cuentas: VX-30 base, 285,3 g/mol (valor de ejemplo). HCl: 1,
 
 **Cuenta 3: base contenida en la sal.** 120,0 kg de VX-30·HCl puro contienen 120,0 × 0,8867 = **106,4 kg** de base. Los 13,6 kg restantes son el ácido.
 
-**Cuenta 4: ácido para formar la sal de una carga.** Se cargan 150,0 kg de VX-30 base. Moles: 150 000 g / 285,3 g/mol = 525,76 mol. Mismos moles de HCl: 525,76 × 36,46 = 19 169 g, **19,17 kg** de HCl puro. Si se usa ácido clorhídrico al 35 % en peso (como la ficha ficticia CLORAC 35 de la app): 19,17 / 0,35 = **54,77 kg** de ácido. Si la hoja pide un exceso (por ejemplo 1,05 equivalentes), se multiplica por él. La cuenta de moles está en «Estequiometría a fondo: de la ecuación a los kilos que cargas».
+**Cuenta 4: ácido para formar la sal de una carga.** Se cargan 150,0 kg de VX-30 base. Moles: 150 000 g / 285,3 g/mol = 525,76 mol. Mismos moles de HCl: 525,76 × 36,46 = 19 169 g, **19,17 kg** de HCl puro. Si se usa ácido clorhídrico al 35 % en peso (como la ficha ficticia CLORAC 35 de la app): 19,17 / 0,35 = **54,77 kg** de ácido. Si la hoja pide un exceso (por ejemplo 1,05 equivalentes), se multiplica por él. La cuenta de moles está en «Ecuaciones químicas y estequiometría».
 
 **Cuenta 5: la riqueza expresada como base libre.** El certificado de un lote de VX-30·HCl da una riqueza del 99,2 % como clorhidrato. Como base libre: 99,2 × 0,8867 = **87,96 %**. Si la siguiente etapa pide 50,0 kg de VX-30 expresados como base, hay que cargar 50,0 / 0,8796 = 56,84 kg del producto. Mira siempre sobre qué va expresado el dato: sal o base, con agua o sin ella.
 
@@ -152,7 +187,7 @@ La misma forma puede dar cristales muy distintos. El **hábito cristalino** (*cr
 | Placas | Se apilan como hojas: la torta se cierra | Puede apelmazarse |
 | Agujas finas | Se enredan como un fieltro: filtra despacio y retiene aguas madres | Se rompen al agitar; polvo voluminoso que fluye mal |
 
-El manejo de polvos está en «Manejo de sólidos a fondo» y el ajuste del tamaño en «Molienda, micronización y tamizado». Sobre el tamaño, ICH Q6A (apartado 3.3.1 b) dice que en algunos principios activos para medicamentos sólidos o suspensiones puede afectar mucho a la disolución, la biodisponibilidad o la estabilidad, y que entonces hay que medirlo y fijar criterios de aceptación. Su **árbol de decisión 3** pregunta si el tamaño es crítico para la disolución, la solubilidad o la biodisponibilidad, para fabricar el medicamento, para su estabilidad, para la uniformidad de contenido o para su aspecto: con un sí a cualquiera, se fija un criterio. Si el medicamento es una disolución, no hace falta. El ensayo puede ser un control en proceso o de liberación (2.4). ICH Q7 pide que, cuando las propiedades físicas son críticas, las mezclas de lotes se validen con el tamaño de partícula y las densidades aparente y compactada (8.45).
+El manejo de polvos está en «Manejo de sólidos y balance de materia» y el ajuste del tamaño en «Molienda, micronización y tamizado». Sobre el tamaño, ICH Q6A (apartado 3.3.1 b) dice que en algunos principios activos para medicamentos sólidos o suspensiones puede afectar mucho a la disolución, la biodisponibilidad o la estabilidad, y que entonces hay que medirlo y fijar criterios de aceptación. Su **árbol de decisión 3** pregunta si el tamaño es crítico para la disolución, la solubilidad o la biodisponibilidad, para fabricar el medicamento, para su estabilidad, para la uniformidad de contenido o para su aspecto: con un sí a cualquiera, se fija un criterio. Si el medicamento es una disolución, no hace falta. El ensayo puede ser un control en proceso o de liberación (2.4). ICH Q7 pide que, cuando las propiedades físicas son críticas, las mezclas de lotes se validen con el tamaño de partícula y las densidades aparente y compactada (8.45).
 
 ### Lo que haces tú como operador
 - **Respetar exactamente** temperaturas, tiempos, velocidades de enfriamiento y de adición, y la siembra: forma, lote, cantidad y temperatura, con segundo operador si la hoja lo pide.
@@ -163,6 +198,12 @@ El manejo de polvos está en «Manejo de sólidos a fondo» y el ajuste del tama
 Los números de esta lección son de ejemplo para entender. En planta manda siempre el procedimiento vigente (SOP) y la hoja de producción de tu lote.
 `,
   plant: `
+La hoja de cristalización dice: "Enfriar de 60 a 45 °C en ≥ 1 h, sembrar con 0,5 % de forma II, mantener 2 h, enfriar a 0–5 °C en ≥ 4 h". Si se enfría de golpe, puede salir la forma I o un sólido amorfo. El lote se analiza por XRPD para confirmar la forma II.
+
+---
+
+**A fondo.**
+
 Turno de noche en la planta ficticia. En el reactor **R-520** se cristaliza el clorhidrato del producto ficticio **VX-30** en su forma B. Todos los valores son de ejemplo.
 
 La sal ya está formada y la disolución está a 50 °C. Antes de sembrar compruebas con tu compañero la etiqueta de la semilla: «VX-30·HCl, forma B», lote aprobado, 0,75 kg. Sembráis, anotáis hora y temperatura, y empieza la maduración de 2 horas.
@@ -174,6 +215,13 @@ El enfriamiento sigue a su ritmo. La muestra del IPC confirma forma B por XRPD. 
 Al pasar la torta al secadero **SD-540** observas que en un bidón hay grumos más claros que el resto. Lo anotas y lo comunicas. El secado va a 45 °C de producto como máximo: el sistema de control limita la camisa y tú vigilas la temperatura del producto y el vacío. Al final, el laboratorio confirma forma B, pérdida por secado conforme y tamaño de partícula dentro de especificación. Los grumos claros resultan ser producto apelmazado de la misma forma; tu anotación queda en la hoja.
 `,
   batchRecord: `
+- Rampas de enfriamiento con tiempos mínimos, cantidad y lote de la **semilla**.
+- Especificación del API: "Forma cristalina: conforme a la forma II por XRPD".
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) de una cristalización con forma controlada verás y anotarás:
 
 - **Disolvente**: identidad, lote y cantidad; si la hoja lo pide, contenido de agua del disolvente.
@@ -188,7 +236,15 @@ En la hoja de producción (*batch record*) de una cristalización con forma cont
 - **Observaciones**: color, hábito de los cristales, filtrabilidad, grumos; cualquier valor fuera de rango tal cual, con hora y aviso.
 - **Resultados de liberación**: forma cristalina conforme, tamaño de partícula, agua, riqueza (indicando si es como sal o como base).
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "La misma molécula puede cristalizar de formas distintas, y eso cambia cómo funciona el medicamento." },
   terms: [
+    { es: "Polimorfismo", en: "Polymorphism", def: "Capacidad de una sustancia de cristalizar en varias estructuras distintas." },
+    { es: "Amorfo", en: "Amorphous", def: "Sólido sin orden cristalino." },
+    { es: "Siembra", en: "Seeding", def: "Adición de cristales de la forma deseada para dirigir la cristalización." },
+    { es: "Biodisponibilidad", en: "Bioavailability", def: "Fracción del fármaco que llega a la sangre." },
+    { es: "Clorhidrato", en: "Hydrochloride", def: "Sal formada por una base orgánica y ácido clorhídrico." },
+    { es: "Difracción de rayos X de polvo", en: "X-ray powder diffraction (XRPD)", def: "Técnica que identifica la estructura cristalina de un sólido." },
+    { es: "Anhidro", en: "Anhydrous", def: "Sin agua en su estructura." },
     { es: "Sólido cristalino", en: "Crystalline solid", def: "Sólido con las moléculas colocadas según un patrón que se repite en las tres direcciones." },
     { es: "Sólido amorfo", en: "Amorphous solid", def: "Sólido sin orden: las moléculas no forman una red cristalina reconocible." },
     { es: "Red cristalina", en: "Crystal lattice", def: "Patrón ordenado y repetido con que se colocan las moléculas o iones en un cristal." },
@@ -205,6 +261,27 @@ En la hoja de producción (*batch record*) de una cristalización con forma cont
     { es: "Hábito cristalino", en: "Crystal habit", def: "Forma externa de los cristales (agujas, placas, prismas); afecta a la filtración, el secado y la fluidez." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "¿Por qué importa obtener siempre el mismo polimorfo?",
+      options: ["Por el color","Porque cambia la solubilidad y la disolución, y con ello cómo actúa el medicamento","No importa","Solo por el precio"],
+      answer: 1,
+      explain: "Distintos polimorfos se disuelven distinto: cambia la biodisponibilidad (caso ritonavir).",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué técnica es la 'huella dactilar' de una forma cristalina?",
+      options: ["Karl Fischer","XRPD","pH","Densidad"],
+      answer: 1,
+      explain: "La difracción de rayos X de polvo da un patrón característico de cada forma.",
+    },
+    {
+      kind: "choice",
+      q: "Para qué se siembra una cristalización",
+      options: ["Para enfriarla","Para que crezca la forma cristalina deseada de forma reproducible","Para añadir disolvente","Para medir el pH"],
+      answer: 1,
+      explain: "Los cristales semilla guían la cristalización hacia la forma correcta y controlan el tamaño.",
+    },
     {
       kind: "number",
       q: "Un producto ficticio tiene una masa molar de 245,0 g/mol sin agua y forma un monohidrato. Con H 1,008 y O 15,999, ¿qué porcentaje de agua tiene el monohidrato?",
@@ -248,60 +325,35 @@ En la hoja de producción (*batch record*) de una cristalización con forma cont
     {
       kind: "choice",
       q: "La forma A y la forma B de un producto dan el mismo resultado en el HPLC (cromatografía de líquidos de alta resolución, *high-performance liquid chromatography*). ¿Qué significa?",
-      options: [
-        "Que A y B son la misma forma cristalina y basta con un solo ensayo",
-        "Que una de las dos está contaminada y hay que repetir el análisis",
-        "Que es la misma molécula colocada de otra manera; la forma se ve por XRPD",
-        "Que el HPLC está averiado, porque dos polimorfos dan picos distintos",
-      ],
+      options: ["Que A y B son la misma forma cristalina y basta con un solo ensayo","Que una de las dos está contaminada y hay que repetir el análisis","Que es la misma molécula colocada de otra manera; la forma se ve por XRPD","Que el HPLC está averiado, porque dos polimorfos dan picos distintos"],
       answer: 2,
       explain: "Los polimorfos tienen la misma molécula y solo cambia el orden en el sólido. Un ensayo químico no los distingue; la difracción de rayos X de polvo sí.",
     },
     {
       kind: "choice",
       q: "La hoja dice enfriar a 10 °C/h como máximo tras sembrar con forma B. Va a parar el frío y te piden enfriar a 20 °C/h para terminar antes. ¿Qué haces?",
-      options: [
-        "Sigo la hoja y aviso al jefe de turno: enfriar más rápido puede dar otra forma",
-        "Enfrío a 20 °C/h y lo anoto después en observaciones, porque es temporal",
-        "Enfrío a 20 °C/h y añado más semilla para compensar el enfriamiento",
-        "Paro el agitador para que no se formen cristales mientras no hay frío",
-      ],
+      options: ["Sigo la hoja y aviso al jefe de turno: enfriar más rápido puede dar otra forma","Enfrío a 20 °C/h y lo anoto después en observaciones, porque es temporal","Enfrío a 20 °C/h y añado más semilla para compensar el enfriamiento","Paro el agitador para que no se formen cristales mientras no hay frío"],
       answer: 0,
       explain: "La velocidad de enfriamiento es un parámetro crítico de la forma. Cambiarla no lo decide el turno: se avisa y decide quien corresponda, con calidad.",
     },
     {
       kind: "choice",
       q: "El producto debe ser un monohidrato con agua entre 4,2 y 4,8 % por Karl Fischer. El lote da 2,9 %. ¿Qué es lo más probable?",
-      options: [
-        "Que el lote ha quedado húmedo y hay que secarlo más horas",
-        "Que se ha secado de más y ha perdido parte del agua de su red",
-        "Que el Karl Fischer mide también el disolvente y da de menos",
-        "Que el resultado es bueno, porque cuanta menos agua mejor",
-      ],
+      options: ["Que el lote ha quedado húmedo y hay que secarlo más horas","Que se ha secado de más y ha perdido parte del agua de su red","Que el Karl Fischer mide también el disolvente y da de menos","Que el resultado es bueno, porque cuanta menos agua mejor"],
       answer: 1,
       explain: "En un hidrato el agua es parte de la red: un valor bajo indica que el secado ha roto parte del hidrato. Secar más lo empeoraría; se comunica y se investiga.",
     },
     {
       kind: "choice",
       q: "Al centrifugar ves agujas finas que forman un fieltro y filtran muy despacio, cuando siempre salen prismas. ¿Qué haces?",
-      options: [
-        "Nada: el hábito no importa porque la molécula es la misma",
-        "Subo la velocidad de la centrífuga al máximo para acabar a tiempo",
-        "Añado más disolvente de lavado para arrastrar las agujas finas",
-        "Lo anoto con hora y aviso: puede ser otro hábito u otra forma",
-      ],
+      options: ["Nada: el hábito no importa porque la molécula es la misma","Subo la velocidad de la centrífuga al máximo para acabar a tiempo","Añado más disolvente de lavado para arrastrar las agujas finas","Lo anoto con hora y aviso: puede ser otro hábito u otra forma"],
       answer: 3,
       explain: "Un cambio de aspecto de los cristales es una pista de que algo ha cambiado en la cristalización. Se anota tal cual y se comunica para que se evalúe.",
     },
     {
       kind: "choice",
       q: "Según el árbol de decisión 3 de ICH Q6A, ¿cuándo se fija un criterio de aceptación para el tamaño de partícula del principio activo?",
-      options: [
-        "Siempre, sea cual sea el principio activo y el medicamento",
-        "Solo cuando el medicamento final es una disolución inyectable",
-        "Si es crítico para disolución, fabricación, estabilidad o aspecto",
-        "Nunca: el tamaño solo lo controla quien fabrica el comprimido",
-      ],
+      options: ["Siempre, sea cual sea el principio activo y el medicamento","Solo cuando el medicamento final es una disolución inyectable","Si es crítico para disolución, fabricación, estabilidad o aspecto","Nunca: el tamaño solo lo controla quien fabrica el comprimido"],
       answer: 2,
       explain: "El árbol pregunta si el tamaño es crítico para cinco cosas; si la respuesta es sí a cualquiera, se fija un criterio. En medicamentos en disolución no hace falta.",
     },

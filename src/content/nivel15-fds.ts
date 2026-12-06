@@ -1,16 +1,51 @@
 import type { Lesson } from "./types";
 
-export const pictogramasYFdsAFondo: Lesson = {
-  slug: "pictogramas-y-fds-a-fondo",
+export const pictogramasYFds: Lesson = {
+  slug: "pictogramas-y-fds",
   level: 15,
-  order: 1.5,
-  title: "Etiquetas, pictogramas y fichas de seguridad a fondo: leer una FDS sección a sección",
-  titleEn: "Hazard labels and safety data sheets in depth",
-  minutes: 38,
-  summary:
-    "Las piezas de una etiqueta CLP y sus reglas, los nueve pictogramas con sustancias reales de planta, cómo se leen los códigos H y P, la ficha de datos de seguridad epígrafe a epígrafe, los valores límite del INSST y por qué el recipiente que rellenas tú también lleva etiqueta.",
+  order: 1,
+  title: "Pictogramas, frases H y P y fichas de datos de seguridad",
+  titleEn: "Hazard pictograms, H and P statements and safety data sheets",
+  minutes: 43,
+  summary: "Las piezas de una etiqueta CLP y sus reglas, los nueve pictogramas con sustancias reales de planta, cómo se leen los códigos H y P, la ficha de datos de seguridad epígrafe a epígrafe, los valores límite del INSST y por qué el recipiente que rellenas tú también lleva etiqueta.",
   body: `
-En la lección «Pictogramas, frases H y P y fichas de datos de seguridad» viste qué es cada cosa. Aquí aprendes a leerlas como un profesional: qué reglas tiene la etiqueta, qué hay en cada epígrafe de la ficha y qué decides con ella antes de tocar un producto.
+### El sistema de etiquetado
+En la UE lo regula el **Reglamento CLP** (clasificación, etiquetado y envasado; en inglés *Classification, Labelling and Packaging*; CE 1272/2008), basado en el **Sistema Globalmente Armonizado** de la ONU (en inglés *GHS*; en español, SGA). Cada envase lleva:
+- **Pictogramas** (*hazard pictograms*): rombos con borde rojo.
+- **Palabra de advertencia** (*signal word*): **"Peligro"** (*Danger*, el más grave) o **"Atención"** (*Warning*).
+- **Indicaciones de peligro** o **frases H** (*hazard statements*): qué peligro tiene. Ejemplo: H225 "Líquido y vapores muy inflamables".
+- **Consejos de prudencia** o **frases P** (*precautionary statements*): qué hacer. Ejemplo: P210 "Mantener alejado del calor, de superficies calientes, de chispas, de llamas abiertas y de cualquier otra fuente de ignición. No fumar.".
+
+### Los 9 pictogramas
+| Pictograma | Código | Significa |
+|---|---|---|
+| Bomba explotando | GHS01 | Explosivo |
+| Llama | GHS02 | Inflamable |
+| Llama sobre círculo | GHS03 | Comburente / oxidante |
+| Bombona de gas | GHS04 | Gas a presión |
+| Corrosión | GHS05 | Corrosivo (piel, ojos, metales) |
+| Calavera | GHS06 | Toxicidad aguda grave |
+| Exclamación | GHS07 | Nocivo, irritante, sensibilizante |
+| Silueta con estrella en el pecho | GHS08 | Peligro grave para la salud (cancerígeno, mutágeno, tóxico para la reproducción, sensibilizante respiratorio) |
+| Medio ambiente (pez y árbol) | GHS09 | Peligroso para el medio acuático |
+
+### Ficha de datos de seguridad (FDS)
+En inglés *Safety Data Sheet* (SDS). Exigida por el reglamento **REACH** (registro, evaluación, autorización y restricción de sustancias químicas); tiene **16 secciones** siempre en el mismo orden. Las que más usarás:
+- **Sección 2**: identificación de los peligros (pictogramas, frases H y P).
+- **Sección 4**: primeros auxilios.
+- **Sección 5**: lucha contra incendios.
+- **Sección 6**: qué hacer en caso de vertido.
+- **Sección 7**: manipulación y almacenamiento (incompatibilidades).
+- **Sección 8**: controles de exposición y **EPI** (equipos de protección individual), con los límites de exposición.
+- **Sección 9**: propiedades físicas (punto de inflamación, ebullición…).
+
+Antes de manipular un producto nuevo para ti, **lee su FDS** o al menos las secciones 2, 7 y 8.
+
+> Practica con fichas completas de productos de planta (metanol, tolueno, sosa, clorhídrico, nitrógeno y un intermedio) en **[Fichas de seguridad](/fds)**.
+
+---
+
+**A fondo.** Arriba viste qué es cada cosa. Aquí aprendes a leerlas como un profesional: qué reglas tiene la etiqueta, qué hay en cada epígrafe de la ficha y qué decides con ella antes de tocar un producto.
 
 ### Dos documentos que dicen lo mismo
 Un producto peligroso llega con una **etiqueta**, que es el resumen, y una **ficha de datos de seguridad** (FDS; *safety data sheet*, SDS), que es el documento completo. Las dos salen de la misma **clasificación** (*classification*): la decisión de qué peligros tiene según el Reglamento (CE) n.º 1272/2008, el Reglamento CLP (de clasificación, etiquetado y envasado, *Classification, Labelling and Packaging*). Por eso deben coincidir. La nota técnica NTP 1198 del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) pide a la empresa comprobar esa coherencia. Si ves que no coinciden, no decides tú cuál vale: avisas.
@@ -135,9 +170,9 @@ Epígrafes del Reglamento 2020/878 y lo que buscas en planta:
 
 Tres matices que ahorran errores:
 
-- **Mezclas, sección 9.** Si no hay punto de inflamación de la mezcla, la ficha da el del componente más bajo. Las cuentas con él están en «Atmósferas explosivas a fondo».
+- **Mezclas, sección 9.** Si no hay punto de inflamación de la mezcla, la ficha da el del componente más bajo. Las cuentas con él están en «Incendio, explosión y zonas ATEX».
 - **Secciones 5 y 10.** Los productos de la combustión van en la 5; los de descomposición por calor, uso o almacenamiento, en la 10.
-- **Sección 8.** Cómo se pasa del dato de la ficha a un guante concreto está en «Los equipos de protección individual a fondo».
+- **Sección 8.** Cómo se pasa del dato de la ficha a un guante concreto está en «Equipos de protección individual».
 
 ### Los valores límite: de dónde salen y cómo se usan
 En España, los límites de la sección 8 salen del documento «Límites de exposición profesional para agentes químicos en España» del INSST, revisado cada año. La sección 8.1 debe darlos con su base legal. Edición de 2026 (VLA-ED es el valor límite ambiental de exposición diaria, para 8 horas; VLA-EC, el de exposición de corta duración, para 15 minutos):
@@ -148,7 +183,7 @@ En España, los límites de la sección 8 salen del documento «Límites de expo
 | Ácido acético | 10 ppm (25 mg/m³) | 20 ppm (50 mg/m³) | VLI |
 | Hidróxido de sodio | no tiene | 2 mg/m³ | |
 
-Qué es cada columna, cómo se pasa de ppm a mg/m³ y cómo se calcula una jornada está en «Exposición a productos químicos a fondo». Aquí, tres reglas que da el propio documento:
+Qué es cada columna, cómo se pasa de ppm a mg/m³ y cómo se calcula una jornada está en «Exposición a productos y contención». Aquí, tres reglas que da el propio documento:
 
 1. **No son una frontera** entre lo seguro y lo peligroso.
 2. **No sirven para comparar** la toxicidad de dos productos: un límite más bajo no hace, por sí solo, «más tóxico».
@@ -179,6 +214,12 @@ Con eso decides en el orden de la jerarquía de control: sistema cerrado y extra
 En planta mandan siempre el procedimiento vigente (SOP) y la ficha vigente de tu proveedor, por encima de cualquier ejemplo de esta lección.
 `,
   plant: `
+Vas a cargar hidróxido sódico al 50 %. La etiqueta lleva el pictograma de corrosión, la palabra "Peligro" y la frase H314 "Provoca quemaduras graves en la piel y lesiones oculares graves". La sección 8 de la FDS indica gafas de montura integral y, encima, pantalla facial (la pantalla sola no protege los ojos de una salpicadura), guantes resistentes a álcalis y ropa de protección.
+
+---
+
+**A fondo.**
+
 Turno de mañana en la nave B. La hoja del lote FX-330 (producto ficticio) pide ajustar el pH en el reactor R-102 con 12,5 kg de sosa al 4 %, preparada en planta.
 
 Raúl saca la ficha de la sosa al 50 % (la de práctica de la app). En la sección 2 lee: corrosión, «Peligro», H314. En la 7: añadir la sosa al agua, nunca al revés, y nada de recipientes de aluminio. En la 8: pantalla facial sobre gafas de montura integral, guantes de puño largo, delantal y botas.
@@ -190,6 +231,13 @@ Antes de moverla, la garrafa lleva su etiqueta. La de seguridad, del modelo que 
 Su compañera le pregunta si hace falta tanta etiqueta «para una garrafa que se gasta en media hora». Raúl le enseña el procedimiento: no hay excepción para ese recipiente. Si se queda en la zona y alguien la confunde con agua, el error se paga en los ojos.
 `,
   batchRecord: `
+- Algunas hojas recuerdan los peligros y EPI de cada material al lado de la instrucción de carga.
+- La FDS está disponible en planta (papel o sistema informático).
+
+---
+
+**A fondo.**
+
 - Material, código y número de control del recipiente de origen, copiados de su etiqueta, no de memoria.
 - Comprobación de que la etiqueta del producto coincide con el material que pide la hoja (identificador, concentración).
 - Preparación de diluciones: cantidades pesadas, concentración resultante y quién lo verifica.
@@ -198,7 +246,14 @@ Su compañera le pregunta si hace falta tanta etiqueta «para una garrafa que se
 - Comprobación previa de lavaojos y ducha si se manipulan corrosivos, cuando la hoja lo pida.
 - Cualquier etiqueta dañada, ilegible o que no coincide con la ficha se anota como incidencia y se avisa.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Cómo leer la etiqueta de un producto químico y dónde buscar toda la información de seguridad." },
   terms: [
+    { es: "Pictograma de peligro", en: "Hazard pictogram", def: "Símbolo en rombo rojo que indica el tipo de peligro." },
+    { es: "Palabra de advertencia", en: "Signal word", def: "'Peligro' o 'Atención' según la gravedad." },
+    { es: "Indicación de peligro (frase H)", en: "Hazard statement (H)", def: "Frase normalizada que describe el peligro." },
+    { es: "Consejo de prudencia (frase P)", en: "Precautionary statement (P)", def: "Frase normalizada con medidas de prevención o respuesta." },
+    { es: "Ficha de datos de seguridad", en: "Safety Data Sheet (SDS)", def: "Documento de 16 secciones con toda la información de seguridad de un producto." },
+    { es: "Comburente", en: "Oxidizer", def: "Sustancia que aporta oxígeno y aviva un fuego." },
     { es: "Clasificación", en: "Classification", def: "Decisión de qué clases y categorías de peligro tiene un producto según los criterios del Reglamento CLP. De ella salen la etiqueta y la ficha." },
     { es: "Identificador del producto", en: "Product identifier", def: "Nombre y número que identifican la sustancia o la mezcla. Debe ser el mismo en la etiqueta y en la ficha." },
     { es: "Clasificación armonizada", en: "Harmonised classification", def: "Clasificación fijada para toda la Unión Europea en el anexo VI del CLP. El proveedor debe usarla." },
@@ -217,13 +272,29 @@ Su compañera le pregunta si hace falta tanta etiqueta «para una garrafa que se
   quiz: [
     {
       kind: "choice",
+      q: "¿En qué sección de la FDS buscas los EPI recomendados?",
+      options: ["Sección 2","Sección 8","Sección 11","Sección 16"],
+      answer: 1,
+      explain: "La sección 8 trata los controles de exposición y la protección personal.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué palabra de advertencia indica el peligro más grave?",
+      options: ["Atención","Peligro","Cuidado","Aviso"],
+      answer: 1,
+      explain: "'Peligro' se usa para las categorías más graves; 'Atención' para las menos graves.",
+    },
+    {
+      kind: "choice",
+      q: "El pictograma de la silueta con una estrella en el pecho indica…",
+      options: ["Inflamable","Peligro grave para la salud (cancerígeno, mutágeno…)","Gas a presión","Peligro ambiental"],
+      answer: 1,
+      explain: "GHS08: efectos graves para la salud, a menudo a largo plazo.",
+    },
+    {
+      kind: "choice",
       q: "Un producto es tóxico agudo de categoría 3 y además irritante para la piel. ¿Qué pictogramas de salud lleva su etiqueta?",
-      options: [
-        "La calavera y el signo de exclamación",
-        "Solo el signo de exclamación",
-        "Solo la calavera y tibias cruzadas",
-        "El peligro para la salud y la calavera",
-      ],
+      options: ["La calavera y el signo de exclamación","Solo el signo de exclamación","Solo la calavera y tibias cruzadas","El peligro para la salud y la calavera"],
       answer: 2,
       explain: "El artículo 26 del CLP dice que si va la calavera (GHS06) no va la exclamación (GHS07). La irritación sigue en su frase H, H315.",
     },
@@ -238,24 +309,14 @@ Su compañera le pregunta si hace falta tanta etiqueta «para una garrafa que se
     {
       kind: "choice",
       q: "En la etiqueta del tolueno lees H361d. ¿Qué te dice el código?",
-      options: [
-        "Peligro para la salud: se sospecha que daña al feto",
-        "Peligro físico: líquido que desprende vapores densos",
-        "Peligro ambiental: daña a los organismos acuáticos",
-        "Peligro para la salud: se sabe que daña la fertilidad",
-      ],
+      options: ["Peligro para la salud: se sospecha que daña al feto","Peligro físico: líquido que desprende vapores densos","Peligro ambiental: daña a los organismos acuáticos","Peligro para la salud: se sabe que daña la fertilidad"],
       answer: 0,
       explain: "H3 es salud. En la toxicidad para la reproducción, la d minúscula indica sospecha de daño al desarrollo del feto; la mayúscula sería efecto seguro o supuesto.",
     },
     {
       kind: "choice",
       q: "Te salpica un producto en el brazo y buscas en la etiqueta qué hacer. ¿Qué frases P miras primero?",
-      options: [
-        "Las que empiezan por P2, de prevención",
-        "Las que empiezan por P4, de almacenamiento",
-        "Las que empiezan por P5, de eliminación",
-        "Las que empiezan por P3, de respuesta",
-      ],
+      options: ["Las que empiezan por P2, de prevención","Las que empiezan por P4, de almacenamiento","Las que empiezan por P5, de eliminación","Las que empiezan por P3, de respuesta"],
       answer: 3,
       explain: "Las P3 son de respuesta: contacto con piel u ojos, ingestión, incendio. La sección 4 de la ficha da los primeros auxilios completos.",
     },
@@ -270,12 +331,7 @@ Su compañera le pregunta si hace falta tanta etiqueta «para una garrafa que se
     {
       kind: "choice",
       q: "Según los límites del anexo VI del CLP para el hidróxido de sodio, ¿cómo se clasifica esa disolución al 4 %?",
-      options: [
-        "Irritante cutáneo: exclamación y «Atención»",
-        "Corrosivo cutáneo 1B: corrosión y «Peligro»",
-        "Corrosivo cutáneo 1A: calavera y «Peligro»",
-        "Sin clasificar: al 4 % ya no es peligrosa",
-      ],
+      options: ["Irritante cutáneo: exclamación y «Atención»","Corrosivo cutáneo 1B: corrosión y «Peligro»","Corrosivo cutáneo 1A: calavera y «Peligro»","Sin clasificar: al 4 % ya no es peligrosa"],
       answer: 1,
       explain: "Entre el 2 y el 5 % es corrosión cutánea 1B, con H314, pictograma de corrosión y «Peligro». Por debajo del 2 % pasaría a irritante.",
     },
@@ -290,36 +346,21 @@ Su compañera le pregunta si hace falta tanta etiqueta «para una garrafa que se
     {
       kind: "choice",
       q: "Para un trasvase te ofrecen un bidón de aluminio. ¿Dónde compruebas si el aluminio es un material incompatible con el producto?",
-      options: [
-        "Sección 14, información relativa al transporte",
-        "Sección 12, información ecológica",
-        "Secciones 7.2 y 10.5, almacenamiento e incompatibles",
-        "Sección 16, otra información y abreviaturas",
-      ],
+      options: ["Sección 14, información relativa al transporte","Sección 12, información ecológica","Secciones 7.2 y 10.5, almacenamiento e incompatibles","Sección 16, otra información y abreviaturas"],
       answer: 2,
       explain: "El 7.2 da las condiciones de almacenamiento, incluidos los materiales del envase, y el 10.5 los materiales incompatibles. La sosa, por ejemplo, ataca el aluminio.",
     },
     {
       kind: "choice",
       q: "Pasas metanol a una garrafa limpia para usarlo durante el turno. ¿Qué identificación lleva la garrafa?",
-      options: [
-        "Ninguna, si se va a vaciar antes de acabar el turno",
-        "Solo el nombre a rotulador, que es lo más rápido",
-        "La etiqueta original del bidón, despegada y pegada",
-        "Etiqueta de peligros y la de material, con lote y peso",
-      ],
+      options: ["Ninguna, si se va a vaciar antes de acabar el turno","Solo el nombre a rotulador, que es lo más rápido","La etiqueta original del bidón, despegada y pegada","Etiqueta de peligros y la de material, con lote y peso"],
       answer: 3,
       explain: "El RD 485/1997 y la guía del INSST piden identificar también los envases temporales, y la ICH Q7 pide nombre, número de control y cantidad en el recipiente subdividido.",
     },
     {
       kind: "choice",
       q: "Tienes dos fichas del mismo producto. ¿Cómo sabes cuál es la más reciente y qué ha cambiado?",
-      options: [
-        "Por la fecha de revisión de la primera página y la sección 16",
-        "Por el número de páginas: la más larga es la más nueva",
-        "Por el teléfono de emergencia de la sección 1",
-        "Por la cantidad de frases P que aparecen en la sección 2",
-      ],
+      options: ["Por la fecha de revisión de la primera página y la sección 16","Por el número de páginas: la más larga es la más nueva","Por el teléfono de emergencia de la sección 1","Por la cantidad de frases P que aparecen en la sección 2"],
       answer: 0,
       explain: "El anexo II de REACH pide «Revisión: (fecha)» y la versión sustituida en la primera página, y los cambios en la sección 16.",
     },

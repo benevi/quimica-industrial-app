@@ -68,7 +68,7 @@ export const preps: ExamPrep[] = [
         hours: 70,
         topics: [
           { title: "Elementos, compuestos, tabla periódica y enlace", lessons: ["la-materia", "atomos-y-tabla-periodica", "enlaces-y-polaridad"] },
-          { title: "Estequiometría: mol, ecuaciones, reactivo limitante, rendimiento", lessons: ["el-mol", "ecuaciones-y-estequiometria", "reactivo-limitante", "rendimiento-y-balance"] },
+          { title: "Estequiometría: mol, ecuaciones, reactivo limitante, rendimiento", lessons: ["el-mol", "ecuaciones-y-estequiometria", "rendimiento-y-balance"] },
           { title: "Equilibrio químico", lessons: ["equilibrio-quimico"] },
           { title: "Disoluciones, concentración, ácido-base y pH", lessons: ["disoluciones", "acidos-bases-ph"] },
           { title: "Química orgánica: carbono y grupos funcionales", lessons: ["carbono-y-formulas", "grupos-funcionales", "disolventes-organicos"] },
@@ -123,7 +123,7 @@ export const preps: ExamPrep[] = [
         name: "Toma de muestras y análisis in situ",
         hours: 50,
         topics: [
-          { title: "Plan de muestreo, técnicas, conservación y transporte", lessons: ["plan-de-muestreo", "toma-de-muestras", "conservacion-y-custodia"] },
+          { title: "Plan de muestreo, técnicas, conservación y transporte", lessons: ["toma-de-muestras", "conservacion-y-custodia"] },
           { title: "Ensayos fisicoquímicos en planta (pH, densidad, agua)", lessons: ["acidos-bases-ph", "densidad-viscosidad", "karl-fischer", "potenciometria-conductimetria"] },
           { title: "Planes de control, registro y tratamiento de resultados", lessons: ["calculo-y-expresion-de-resultados", "especificaciones-y-metodos", "alcoa-plus"] },
         ],
@@ -182,15 +182,15 @@ export const preps: ExamPrep[] = [
       { label: "EudraLex vol. 4: GMP de la UE (Comisión Europea)", url: "https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en" },
     ],
     units: [
-      { key: "gmp1", code: "Cap. 1", name: "Sistema de calidad farmacéutico", topics: [{ title: "Gestión de calidad, revisión de calidad del producto, gestión de riesgos", lessons: ["gmp-e-ich-q7", "gestion-de-riesgos", "capa-y-control-de-cambios"] }] },
+      { key: "gmp1", code: "Cap. 1", name: "Sistema de calidad farmacéutico", topics: [{ title: "Gestión de calidad, revisión de calidad del producto, gestión de riesgos", lessons: ["gmp-e-ich-q7", "gestion-de-riesgos", "desviaciones"] }] },
       { key: "gmp2", code: "Cap. 2", name: "Personal", topics: [{ title: "Responsabilidades, formación e higiene", lessons: ["gmp-e-ich-q7", "vestimenta-y-comportamiento"] }] },
       { key: "gmp3", code: "Cap. 3", name: "Locales y equipos", topics: [{ title: "Diseño, contaminación cruzada, cualificación, mantenimiento y calibración", lessons: ["salas-limpias", "hvac-y-presiones", "cualificacion-y-validacion", "mantenimiento-gmp", "limpieza-de-equipos"] }] },
       { key: "gmp4", code: "Cap. 4", name: "Documentación", topics: [{ title: "Buenas prácticas de documentación, registros de lote, integridad de datos", lessons: ["buenas-practicas-documentacion", "alcoa-plus", "audit-trail-y-firma-electronica"] }] },
       { key: "gmp5", code: "Cap. 5", name: "Producción", topics: [{ title: "Materiales, operaciones, contaminación cruzada, validación de procesos", lessons: ["recepcion-y-cuarentena", "carga-e-inertizacion", "cualificacion-y-validacion", "desviaciones"] }] },
-      { key: "gmp6", code: "Cap. 6", name: "Control de calidad", topics: [{ title: "Muestreo, ensayos, OOS, estabilidad y liberación", lessons: ["plan-de-muestreo", "especificaciones-y-metodos", "oos-y-oot", "estabilidad", "certificado-de-analisis"] }] },
+      { key: "gmp6", code: "Cap. 6", name: "Control de calidad", topics: [{ title: "Muestreo, ensayos, OOS, estabilidad y liberación", lessons: ["toma-de-muestras", "especificaciones-y-metodos", "oos-y-oot", "estabilidad", "certificado-de-analisis"] }] },
       { key: "gmp7", code: "Cap. 7", name: "Actividades subcontratadas", topics: [{ title: "Contratos y responsabilidades del contratante y el contratado", lessons: ["gmp-e-ich-q7"] }] },
       { key: "gmp8", code: "Cap. 8", name: "Reclamaciones, defectos de calidad y retiradas", topics: [{ title: "Gestión de reclamaciones y retirada de producto", lessons: ["trazabilidad-y-distribucion", "desviaciones"] }] },
-      { key: "gmp9", code: "Cap. 9", name: "Autoinspección", topics: [{ title: "Programa de autoinspecciones y CAPA", lessons: ["capa-y-control-de-cambios"] }] },
+      { key: "gmp9", code: "Cap. 9", name: "Autoinspección", topics: [{ title: "Programa de autoinspecciones y CAPA", lessons: ["desviaciones"] }] },
       { key: "gdp", code: "GDP", name: "Buenas prácticas de distribución", topics: [{ title: "Almacenamiento, transporte, temperatura y trazabilidad", lessons: ["almacenamiento", "trazabilidad-y-distribucion", "envasado-y-etiquetado"] }] },
     ],
     mocks: [
@@ -216,9 +216,9 @@ export const preps: ExamPrep[] = [
       { label: "Exámenes prácticos: FAQ (SAP Learning)", url: "https://learning.sap.com/helpcenter/certification-support/system-based-assessments-faq" },
     ],
     units: [
-      { key: "sap-md", code: "Master data", name: "Datos maestros de fabricación", topics: [{ title: "Material, lista de materiales, receta maestra, puesto de trabajo, versión de fabricación", lessons: ["erp-y-trazabilidad", "sap-en-planta"] }] },
-      { key: "sap-plan", code: "Planning", name: "Planificación: necesidades, MRP y capacidad", topics: [{ title: "Planificación de necesidades, MRP y situación de stock", lessons: ["erp-y-trazabilidad"] }] },
-      { key: "sap-exec", code: "Execution", name: "Ejecución de fabricación (60 %)", topics: [{ title: "Orden de proceso: crear, liberar, consumir, notificar, entrada y cierre", lessons: ["erp-y-trazabilidad", "sap-en-planta", "mes-y-ebr", "recepcion-y-cuarentena"] }, { title: "Lotes, stock de calidad y decisión de empleo", lessons: ["certificado-de-analisis", "recepcion-y-cuarentena"] }] },
+      { key: "sap-md", code: "Master data", name: "Datos maestros de fabricación", topics: [{ title: "Material, lista de materiales, receta maestra, puesto de trabajo, versión de fabricación", lessons: ["sap-en-planta"] }] },
+      { key: "sap-plan", code: "Planning", name: "Planificación: necesidades, MRP y capacidad", topics: [{ title: "Planificación de necesidades, MRP y situación de stock", lessons: ["sap-en-planta"] }] },
+      { key: "sap-exec", code: "Execution", name: "Ejecución de fabricación (60 %)", topics: [{ title: "Orden de proceso: crear, liberar, consumir, notificar, entrada y cierre", lessons: ["sap-en-planta", "mes-y-ebr", "recepcion-y-cuarentena"] }, { title: "Lotes, stock de calidad y decisión de empleo", lessons: ["certificado-de-analisis", "recepcion-y-cuarentena"] }] },
       { key: "sap-gmp", code: "GMP", name: "SAP en entorno GMP", topics: [{ title: "Audit trail, firma electrónica y validación", lessons: ["audit-trail-y-firma-electronica", "validacion-de-sistemas", "alcoa-plus"] }] },
     ],
     mocks: [

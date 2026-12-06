@@ -4,7 +4,7 @@
 // torta húmeda cae al FN-210) y envasado con báscula. Todo ocurre solo cada segundo: el operador solo abre válvulas,
 // arranca motores y pone consignas. Proceso, producto y equipos son ficticios; las cifras «VE» están en nucleo.ts (P2).
 //
-// Modelo de la torta (VE, `filtros-a-fondo` y `secado-a-fondo`):
+// Modelo de la torta (VE, `filtros` y `secaderos`):
 // - El contenido de cada equipo está en `recipientes[id].m`. El cristal (ax22s + semilla) es la torta; el líquido se
 //   reparte entre el retenido en los poros (`fn.retenido`, `cf.retenido`) y el libre (sobre la torta o en la cesta).
 // - Filtración: Darcy simplificada de 3.9 con la diferencia de presión: Q = Q₀ · ΔP / (1 + m_torta / m½).
@@ -253,7 +253,7 @@ function filtracionFN(s: State) {
       const k = Math.max(0, (kgTotal(F.retenido) - obj) * Math.min(1, (dP * sale) / P2.tauSoplado));
       out = filtrar(m, F.retenido, k, 0);
       soplando = dP >= 0.3 && solido > 5;
-      // Soplar la torta descubierta antes de terminar los lavados la agrieta (`filtros-a-fondo`)
+      // Soplar la torta descubierta antes de terminar los lavados la agrieta (`filtros`)
       const lavFN = r.lavadosTorta.filter((l) => l.equipo === "FN-210").length;
       if (contar(s, "fnDescubierta", soplando && r.destinoUsado === "FN-210" && lavFN < 2) >= P2.grietasSeg && !F.grietas) {
         F.grietas = true;

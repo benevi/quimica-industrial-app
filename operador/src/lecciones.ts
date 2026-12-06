@@ -1,4 +1,5 @@
 import { getLesson } from "@/content";
+import type { Lesson } from "@/content/types";
 import { lessonMedia, type LessonMedia, type Video } from "@/content/media";
 import { aplicarAjustes } from "./ajustes";
 import { etapas, todasLasLecciones } from "./edicion";
@@ -9,7 +10,36 @@ const enEdicion = new Set(todasLasLecciones);
 export function getLeccion(slug: string) {
   if (!enEdicion.has(slug)) return undefined;
   const l = getLesson(slug);
-  return l && aplicarAjustes(slug, l);
+  return l && aplicarAjustes(slug, soloLoEsencial(l));
+}
+
+/** Marca que separa lo esencial de la parte «A fondo» en las lecciones de dos partes de la edición completa. */
+const MARCA_A_FONDO = /\n+---\n+\*\*A fondo\.\*\*/;
+
+/**
+ * Esta edición se queda con lo imprescindible: de una lección de dos partes, solo lo esencial (sin la parte «A fondo»
+ * del cuerpo, del ejemplo de planta ni de la hoja), con su resumen, su duración y sus preguntas del test.
+ */
+function soloLoEsencial(l: Lesson): Lesson {
+  const e = l.esencial;
+  if (!e) return l;
+  const corta = (s: string) => {
+    const m = s.match(MARCA_A_FONDO);
+    return m ? s.slice(0, m.index) + "\n" : s;
+  };
+  const body = corta(l.body);
+  const visible = body.toLowerCase();
+  return {
+    ...l,
+    minutes: e.minutes,
+    summary: e.summary,
+    body,
+    plant: corta(l.plant),
+    batchRecord: corta(l.batchRecord),
+    // el vocabulario que solo sale en la parte «A fondo» tampoco se muestra
+    terms: l.terms.filter((t) => visible.includes(t.es.toLowerCase().split(" (")[0])),
+    quiz: l.quiz.slice(0, e.quiz),
+  };
 }
 
 /**

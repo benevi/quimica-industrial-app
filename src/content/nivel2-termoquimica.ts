@@ -1,19 +1,53 @@
 import type { Lesson } from "./types";
 
-export const termoquimicaAFondo: Lesson = {
-  slug: "termoquimica-a-fondo",
+export const calorDeReaccion: Lesson = {
+  slug: "calor-de-reaccion",
   level: 2,
-  order: 7,
-  title: "Calor de reacción a fondo: cuánto calienta una reacción y por qué puede desbocarse",
-  titleEn: "Reaction heat in depth: how much a reaction heats up and why it can run away",
-  minutes: 40,
-  summary:
-    "De dónde sale el calor de una reacción, qué significa el signo de la entalpía, cuánto calor da una carga, cuánto subiría la masa si nada lo retirara, la temperatura máxima con reactivo acumulado, la velocidad máxima de adición que aguanta la camisa, la calorimetría, las descomposiciones, el reflujo como freno, los gases y qué vigila el operador.",
+  order: 3,
+  title: "Calor de reacción y reacciones descontroladas",
+  titleEn: "Reaction heat and thermal runaway",
+  minutes: 45,
+  summary: "De dónde sale el calor de una reacción, qué significa el signo de la entalpía, cuánto calor da una carga, cuánto subiría la masa si nada lo retirara, la temperatura máxima con reactivo acumulado, la velocidad máxima de adición que aguanta la camisa, la calorimetría, las descomposiciones, el reflujo como freno, los gases y qué vigila el operador.",
   body: `
-En «Calor de reacción y reacciones descontroladas» viste las ideas: exotérmica, endotérmica, acumulación y aumento adiabático. Aquí aprendes **de dónde sale ese calor** y las **cuentas de seguridad** que hay detrás de los límites de la hoja de producción (*batch record*). Productos y códigos son ficticios; lo marcado como «valor de ejemplo» es inventado.
+### Exotérmicas y endotérmicas
+- **Exotérmica** (*exothermic*): desprende calor. La mayoría de las reacciones de planta (neutralizaciones, adiciones de reactivos activos, hidrogenaciones).
+- **Endotérmica** (*endothermic*): absorbe calor. Por ejemplo, disolver algunas sales.
+
+### El balance de calor
+En un reactor, la temperatura sube si **el calor generado** es mayor que **el calor que retira la camisa**. Hay dos formas de controlarlo:
+1. **Controlar la velocidad de adición** (*dosing rate*): si el reactivo se añade poco a poco, el calor sale poco a poco.
+2. **Refrigeración** suficiente en la camisa.
+
+### Reacción descontrolada (*thermal runaway*)
+Si la temperatura sube, la reacción se acelera, genera más calor, sube más la temperatura… Es un círculo que puede acabar en **ebullición violenta, sobrepresión, rotura del reactor o incendio**.
+
+Situaciones peligrosas:
+- Fallo de refrigeración o de agitación.
+- Añadir el reactivo demasiado rápido.
+- **Acumulación** (*accumulation*): añadir reactivo que **no está reaccionando** (por ejemplo porque la temperatura está demasiado baja) y que luego reacciona de golpe.
+
+### Aumento adiabático de temperatura
+Cuánto subiría la temperatura si **no se retirara nada de calor**:
+
+> ΔT adiabático = calor de reacción (kJ por kg de **masa total** de reacción) / calor específico (kJ/kg·K)
+
+El **calor específico** (*specific heat capacity*, cp) es la energía necesaria para subir 1 °C un kilo de sustancia: 4,18 kJ/(kg·K) el agua y unos 1,7 kJ/(kg·K) el tolueno. Cuanto más pequeño es, más se calienta la masa con el mismo calor.
+
+El calor va referido a toda la masa que hay en el reactor (reactivos y disolvente), no solo al reactivo. Si el dato viene en kJ por mol o por kg de reactivo, primero hay que repartirlo entre toda la masa.
+
+Con 250 kJ/kg y 2,0 kJ/(kg·K): ΔT = **125 °C**. Si partes de 20 °C, podrías llegar a 145 °C: por encima del punto de ebullición de muchos disolventes.
+
+### Reglas para el operador
+- **Agitación en marcha** antes de añadir reactivos (sin agitar, el reactivo se acumula).
+- Respetar la velocidad de adición y los límites de temperatura.
+- Si la temperatura sube sin control: **parar la adición**, máxima refrigeración y avisar, según el procedimiento de emergencia.
+
+---
+
+**A fondo.** Arriba viste las ideas: exotérmica, endotérmica, acumulación y aumento adiabático. Aquí aprendes **de dónde sale ese calor** y las **cuentas de seguridad** que hay detrás de los límites de la hoja de producción (*batch record*). Productos y códigos son ficticios; lo marcado como «valor de ejemplo» es inventado.
 
 ### La energía escondida en los enlaces
-Por «Enlaces y fuerzas entre moléculas a fondo» sabes que los átomos están unidos por **enlaces** (*chemical bonds*). Basta una regla:
+Por «Enlaces, moléculas y polaridad» sabes que los átomos están unidos por **enlaces** (*chemical bonds*). Basta una regla:
 
 - **Romper un enlace cuesta energía.** Es como separar dos imanes pegados: tienes que tirar.
 - **Formar un enlace libera energía.** Cuando dos imanes se juntan solos, chocan con un golpe: esa energía sale.
@@ -54,18 +88,18 @@ El calor total es el número de moles que reaccionan por el calor de cada mol:
 
 > Q = n × ΔH
 
-En planta se cargan kilos. Por «El mol a fondo» sabes que **kilos entre masa molar dan kilomoles** (kmol). El truco de unidades es este: **1 kJ/mol es lo mismo que 1000 kJ/kmol**, porque un kilomol son mil moles. Si n va en kmol, multiplica ΔH por 1000 y el calor sale en kJ.
+En planta se cargan kilos. Por «El mol: contar moléculas pesando» sabes que **kilos entre masa molar dan kilomoles** (kmol). El truco de unidades es este: **1 kJ/mol es lo mismo que 1000 kJ/kmol**, porque un kilomol son mil moles. Si n va en kmol, multiplica ΔH por 1000 y el calor sale en kJ.
 
 **Ejemplo 1: neutralizar aguas ácidas.** Un depósito contiene 2000 kg de agua con 73 kg de ácido clorhídrico (HCl, valor de ejemplo). Con H = 1 y Cl = 35,5, la masa molar es 36,5 kg/kmol: 73 / 36,5 = **2 kmol**. La neutralización de un ácido fuerte con una base fuerte libera unos **57 kJ por mol** de agua formada (valor de libro de texto, aproximado). Q = 2 × 57 000 = **114 000 kJ**.
 
 **Ejemplo 2: una reacción de síntesis.** Un reactivo C ficticio, de masa molar 100 kg/kmol, reacciona con ΔH = −150 kJ/mol (valores de ejemplo). Se cargan 500 kg: 500 / 100 = 5 kmol. Q = 5 × 150 000 = **750 000 kJ**.
 
-**Ejemplo 3: diluir un ácido.** Al mezclar ácido sulfúrico concentrado con agua se desprende mucho calor sin reacción de síntesis: es un **calor de mezcla** (*heat of mixing*). No damos cifra porque no se ha verificado en una fuente leída. La regla ya la conoces de «Ácidos, bases y pH a fondo»: el ácido sobre el agua, despacio y agitando.
+**Ejemplo 3: diluir un ácido.** Al mezclar ácido sulfúrico concentrado con agua se desprende mucho calor sin reacción de síntesis: es un **calor de mezcla** (*heat of mixing*). No damos cifra porque no se ha verificado en una fuente leída. La regla ya la conoces de «Ácidos, bases y pH»: el ácido sobre el agua, despacio y agitando.
 
 ### El aumento adiabático de temperatura, desde cero
 La pregunta clave: **¿cuánto subiría la temperatura si todo ese calor se quedara en la masa?** Sin camisa, sin pérdidas, sin que nadie actúe. Eso se llama **adiabática** (*adiabatic*): sin intercambio de calor con el exterior. La NTP 527 del INSST la señala como el caso límite que hay que estudiar cuando se analiza la seguridad en las peores condiciones posibles.
 
-Usamos la fórmula del calor, Q = m × cp × ΔT (calor = masa × calor específico × subida de temperatura), que despejaste en «Las cuentas de planta a fondo» y que vuelve en «Intercambio de calor y frío a fondo». Despejando la temperatura:
+Usamos la fórmula del calor, Q = m × cp × ΔT (calor = masa × calor específico × subida de temperatura), que despejaste en «Matemáticas útiles para planta» y que vuelve en «Intercambio de calor y frío». Despejando la temperatura:
 
 > ΔTad = Q / (m × cp)
 
@@ -77,7 +111,7 @@ La misma cerilla calienta poco un cubo de agua y mucho una cucharada: cuanta má
 
 **Ejemplo A: las aguas ácidas.** 114 000 kJ en unos 2160 kg (el agua más 160 kg de sosa al 50 %). Como es casi todo agua, tomamos cp = 4,18. ΔTad = 114 000 / (2160 × 4,18) = **12,6 °C**.
 
-**Ejemplo B: la etapa del intermedio AX-22**, que volverás a ver en «El reactor a fondo». Se añaden 600 kg de reactivo B sobre 2610 kg de tolueno, con 150 kJ por kilo de B y cp = 1,7. Calor: 600 × 150 = 90 000 kJ. Masa total: 3210 kg. ΔTad = 90 000 / (3210 × 1,7) = **16,5 °C**.
+**Ejemplo B: la etapa del intermedio AX-22**, que volverás a ver en «El reactor y sus servicios». Se añaden 600 kg de reactivo B sobre 2610 kg de tolueno, con 150 kJ por kilo de B y cp = 1,7. Calor: 600 × 150 = 90 000 kJ. Masa total: 3210 kg. ΔTad = 90 000 / (3210 × 1,7) = **16,5 °C**.
 
 **Ejemplo C: el reactivo C en el mismo reactor R-204.** 750 000 kJ sobre 2610 kg de tolueno más 500 kg de C: 3110 kg con cp = 1,7. ΔTad = 750 000 / (3110 × 1,7) = **141,9 °C**.
 
@@ -117,7 +151,7 @@ Hasta ahora contábamos **calor** (kJ). La camisa se mide en **potencia**: kJ po
 
 **Ejemplo F.** Se dosifica reactivo C a 1,2 kmol/h. Por segundo entran 1,2 / 3600 kmol, y cada kmol da 150 000 kJ: 1,2 / 3600 × 150 000 = **50 kW**.
 
-La camisa de R-204 tiene los mismos datos que en «El reactor a fondo»: U = 300 W/(m²·K) y A = 12 m². Con la masa a 70 °C y el fluido de la camisa a 45 °C, ΔT = 25 °C:
+La camisa de R-204 tiene los mismos datos que en «El reactor y sus servicios»: U = 300 W/(m²·K) y A = 12 m². Con la masa a 70 °C y el fluido de la camisa a 45 °C, ΔT = 25 °C:
 
 > Q camisa = 300 × 12 × 25 = 90 000 W = **90 kW**
 
@@ -152,13 +186,13 @@ La NTP 529 analizó accidentes de la base de datos europea de accidentes graves 
 Una masa caliente puede llegar a ellas, aunque la reacción principal haya terminado, si se queda sin agitar o sin frío. La NTP 529 describe el accidente de Seveso, en Italia: al terminar un lote se paró el agitador sin esperar a que la masa se enfriara, no se refrigeró el reactor y se desconectó el registro de temperatura cuando marcaba 158 °C. Seis horas y media después se produjo una reacción exotérmica cuya sobrepresión rompió el disco de ruptura y liberó dioxina al exterior. La NTP 527 recoge la misma idea como **tiempo de seguridad**: para cada etapa hay que saber cuánto tiempo puede estar la masa a temperatura elevada sin que algo inestable se descomponga.
 
 ### El reflujo como freno
-Una masa que hierve no sube de temperatura mientras haya disolvente: el calor se gasta en evaporarlo. Es el **calor latente** (*latent heat*) de «La materia a fondo: estados, cambios de estado y mezclas»; sus números están en «Vapor y calderas a fondo». La NTP 528 lo describe así: el calor de la reacción se elimina con la entalpía de vaporización del disolvente y la temperatura se mantiene aproximadamente constante, siempre que haya capacidad de condensación y disolvente suficientes.
+Una masa que hierve no sube de temperatura mientras haya disolvente: el calor se gasta en evaporarlo. Es el **calor latente** (*latent heat*) de «La materia y sus estados»; sus números están en «Calor, vapor e intercambiadores». La NTP 528 lo describe así: el calor de la reacción se elimina con la entalpía de vaporización del disolvente y la temperatura se mantiene aproximadamente constante, siempre que haya capacidad de condensación y disolvente suficientes.
 
 > Potencia retirada (kW) = (kg evaporados por hora / 3600) × calor latente (kJ/kg)
 
 **Ejemplo H.** Con un calor latente de 400 kJ/kg (valor de ejemplo; el real está en la ficha de cada disolvente), si hierven 900 kg/h: 900 / 3600 × 400 = **100 kW**. Para absorber 150 kW tendrían que hervir 150 × 3600 / 400 = **1350 kg/h**, y el condensador tendría que convertir todo ese vapor otra vez en líquido.
 
-La trampa: si el condensador no da abasto, el vapor sale por el venteo, el reactor pierde disolvente y sube la presión. La NTP 528 cita como fallos el bloqueo de la entrada de vapor, el condensador inundado y el condensador congelado, y la NTP 527 incluye la pérdida de disolvente entre los factores de una explosión térmica. Lo que se vigila en el condensador lo tienes en «Intercambio de calor y frío a fondo».
+La trampa: si el condensador no da abasto, el vapor sale por el venteo, el reactor pierde disolvente y sube la presión. La NTP 528 cita como fallos el bloqueo de la entrada de vapor, el condensador inundado y el condensador congelado, y la NTP 527 incluye la pérdida de disolvente entre los factores de una explosión térmica. Lo que se vigila en el condensador lo tienes en «Intercambio de calor y frío».
 
 ### Gases que se forman
 Muchas reacciones sueltan gas. Algunos ejemplos de libro de texto:
@@ -167,7 +201,7 @@ Muchas reacciones sueltan gas. Algunos ejemplos de libro de texto:
 - **Hidrógeno** (H₂) cuando ciertos metales reaccionan con ácidos.
 - **Cloruro de hidrógeno** (HCl gas) en algunas cloraciones.
 
-Un gas ocupa muchísimo más que un líquido: con P·V = n·R·T («El mol a fondo»), 2 kmol de CO₂ a 25 °C y presión atmosférica ocupan unos **48,9 m³**. La NTP 527 pide determinar la velocidad de desprendimiento de gases en condiciones normales y anormales, para asegurar que el venteo es suficiente: más gas significa más presión, y sin capacidad de alivio puede acabar en explosión. Las capas de protección están en «Alarmas, enclavamientos y sistemas de seguridad a fondo».
+Un gas ocupa muchísimo más que un líquido: con P·V = n·R·T («El mol: contar moléculas pesando»), 2 kmol de CO₂ a 25 °C y presión atmosférica ocupan unos **48,9 m³**. La NTP 527 pide determinar la velocidad de desprendimiento de gases en condiciones normales y anormales, para asegurar que el venteo es suficiente: más gas significa más presión, y sin capacidad de alivio puede acabar en explosión. Las capas de protección están en «Alarmas, enclavamientos y sistemas de seguridad».
 
 ### Qué vigila y qué hace el operador
 Durante una adición exotérmica:
@@ -178,11 +212,19 @@ Durante una adición exotérmica:
 4. **Diferencia entre masa y camisa**: si se cierra con la bomba en marcha, posible acumulación; si la camisa ya está al máximo de frío y la masa sigue subiendo, la reacción da más de lo que se puede quitar.
 5. **Agitación**: rpm y consumo del motor. Sin agitación no hay mezcla ni paso de calor.
 
-Ante una subida que no se corrige: **parar la adición**, **frío al máximo**, **mantener la agitación** y **avisar**. La secuencia completa ante un fallo del frío está en «Intercambio de calor y frío a fondo». Todo se anota con su hora.
+Ante una subida que no se corrige: **parar la adición**, **frío al máximo**, **mantener la agitación** y **avisar**. La secuencia completa ante un fallo del frío está en «Intercambio de calor y frío». Todo se anota con su hora.
 
 En planta manda siempre el procedimiento vigente (SOP) y la hoja de producción de cada lote.
 `,
   plant: `
+*"Añadir NaOH 30 % en 2 h manteniendo T ≤ 25 °C. Si T > 25 °C, detener la adición."*
+
+A los 40 minutos la T llega a 25,5 °C. Detienes la bomba, avisas al supervisor, esperas a que baje con la refrigeración y reanudas más despacio, como diga el procedimiento. Lo registras todo con el valor real (25,5 °C): haber pasado del límite de la hoja se documenta y se explica, y es Calidad quien decide si es una desviación y cómo se clasifica.
+
+---
+
+**A fondo.**
+
 Turno de noche. En el reactor vitrificado R-204 tienes 2610 kg de tolueno a 70 °C para una etapa del intermedio ficticio KT-31. La hoja dice: *«Adicionar 500 kg de reactivo C en no menos de 3,5 h con la masa entre 68 y 74 °C. Diferencia masa-camisa: anotar cada 15 min. Si la masa supera 74 °C o baja de 68 °C, detener la adición y avisar.»*
 
 Arrancas la bomba dosificadora P-205 al caudal de la hoja. A los pocos minutos la camisa baja de 60 a 48 °C mientras la masa se queda en 71 °C: el control está quitando el calor que da la reacción. Diferencia: 23 °C. Lo anotas.
@@ -192,6 +234,14 @@ A la hora y media ves algo raro. La masa sigue en 70 °C, pero la camisa ha subi
 El laboratorio analiza una muestra: hay reactivo C sin reaccionar. El lote de catalizador cargado al principio venía con menos actividad de la prevista. Con la adición parada y la masa a 70 °C, el reactivo acumulado termina de reaccionar poco a poco: la camisa vuelve a bajar y la diferencia se abre otra vez. Solo cuando la muestra confirma que no queda acumulación, la jefa de turno autoriza a reanudar más despacio. Tú anotas cada hora, cada temperatura y cada decisión, y se abre una desviación.
 `,
   batchRecord: `
+- Hora de inicio y fin de la adición y T máxima alcanzada.
+- Registros de T cada pocos minutos durante adiciones exotérmicas.
+- Comprobación de que el agitador funciona antes de la adición.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) de una adición exotérmica verás límites que salen directamente de las cuentas de esta lección:
 
 - **Tiempo mínimo o caudal máximo de adición**: hora de inicio y de fin, caudal o cantidad añadida por intervalo y total añadido (teórico y real).
@@ -205,16 +255,22 @@ En la hoja de producción (*batch record*) de una adición exotérmica verás l�
 - **Tiempo de mantenimiento** a temperatura alta, que no debe superar el que indique la hoja.
 - Cualquier valor fuera de límite: se anota en el momento, se avisa y el responsable valora la desviación.
 `,
+  esencial: { minutes: 18, quiz: 2, summary: "Por qué tantas adiciones se hacen despacio y con refrigeración: la seguridad térmica de las reacciones." },
   terms: [
+    { es: "Exotérmica", en: "Exothermic", def: "Reacción que desprende calor." },
+    { es: "Endotérmica", en: "Endothermic", def: "Reacción que absorbe calor." },
+    { es: "Reacción descontrolada", en: "Thermal runaway", def: "Aumento de temperatura que acelera la reacción y se realimenta." },
+    { es: "Acumulación", en: "Accumulation", def: "Reactivo añadido que aún no ha reaccionado y puede hacerlo de golpe." },
+    { es: "Velocidad de adición", en: "Dosing / addition rate", def: "Cantidad de reactivo añadida por unidad de tiempo." },
+    { es: "Aumento adiabático de temperatura", en: "Adiabatic temperature rise", def: "Subida de temperatura si no se retira nada de calor." },
+    { es: "Calor específico", en: "Specific heat capacity (cp)", def: "Energía necesaria para subir 1 °C un kilo de sustancia." },
     { es: "Enlace químico", en: "Chemical bond", def: "Unión entre átomos. Romperlo cuesta energía y formarlo la libera." },
     { es: "Entalpía de reacción", en: "Reaction enthalpy (ΔH)", def: "Calor que da o toma una reacción a presión constante, en kJ por mol. Negativa si libera calor." },
     { es: "Energía de activación", en: "Activation energy", def: "Empujón de energía que necesita una reacción para arrancar, como el repecho antes de una bajada." },
     { es: "Calor de neutralización", en: "Heat of neutralization", def: "Calor que se libera al reaccionar un ácido con una base. Unos 57 kJ por mol de agua para ácido y base fuertes." },
     { es: "Calor de mezcla", en: "Heat of mixing", def: "Calor que se desprende o absorbe al mezclar dos sustancias, como al diluir un ácido concentrado." },
     { es: "Adiabático", en: "Adiabatic", def: "Sin intercambio de calor con el exterior: todo el calor se queda en la masa." },
-    { es: "Aumento adiabático de temperatura", en: "Adiabatic temperature rise (ΔTad)", def: "Subida de la masa si todo el calor de reacción se quedara dentro: Q / (m × cp)." },
     { es: "Temperatura máxima de la reacción de síntesis", en: "Maximum temperature of the synthesis reaction (MTSR)", def: "Temperatura que alcanzaría la masa si reaccionara de golpe el reactivo acumulado sin ninguna refrigeración." },
-    { es: "Acumulación", en: "Accumulation", def: "Fracción del reactivo añadido que aún no ha reaccionado y puede liberar su calor de golpe." },
     { es: "Adición dosificada", en: "Dosed addition / semi-batch feed", def: "Carga de un reactivo poco a poco, a un caudal limitado, para que el calor salga al ritmo que lo quita la camisa." },
     { es: "Calorímetro de reacción", en: "Reaction calorimeter", def: "Reactor pequeño de laboratorio que reproduce la reacción y mide el calor que libera." },
     { es: "Calorimetría diferencial de barrido", en: "Differential scanning calorimetry (DSC)", def: "Ensayo que calienta una muestra pequeña y mide a qué temperatura y cuánto calor libera. Se usa para buscar descomposiciones." },
@@ -222,6 +278,20 @@ En la hoja de producción (*batch record*) de una adición exotérmica verás l�
     { es: "Tiempo de seguridad", en: "Safe holding time", def: "Tiempo máximo que una masa puede estar a una temperatura elevada sin riesgo de que algo inestable se descomponga." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "¿Por qué el agitador debe estar en marcha antes de una adición exotérmica?",
+      options: ["Para que suene menos la bomba","Para que el reactivo se mezcle y reaccione sin acumularse","Para enfriar el motor","No hace falta"],
+      answer: 1,
+      explain: "Sin agitación el reactivo se acumula y puede reaccionar de golpe al arrancar el agitador.",
+    },
+    {
+      kind: "choice",
+      q: "Durante una adición, la temperatura sube por encima del límite. ¿Qué es lo primero?",
+      options: ["Añadir más deprisa para acabar antes","Detener la adición","Apagar el agitador","Abrir la boca de hombre"],
+      answer: 1,
+      explain: "Detener la adición corta la fuente de calor. Luego refrigeración y aviso.",
+    },
     {
       kind: "number",
       q: "Cargas 300 kg de un reactivo de masa molar 120 kg/kmol que reacciona con ΔH = −80 kJ/mol. ¿Cuánto calor libera si reacciona todo?",
@@ -233,12 +303,7 @@ En la hoja de producción (*batch record*) de una adición exotérmica verás l�
     {
       kind: "choice",
       q: "La hoja indica para una reacción ΔH = −95 kJ/mol. ¿Qué significa el signo menos?",
-      options: [
-        "Que la reacción toma calor y la masa se enfría al reaccionar",
-        "Que la reacción suelta calor y la masa se calienta al reaccionar",
-        "Que la reacción solo funciona por debajo de 0 °C en el reactor",
-        "Que el valor es aproximado y hay que pedir el dato al laboratorio",
-      ],
+      options: ["Que la reacción toma calor y la masa se enfría al reaccionar","Que la reacción suelta calor y la masa se calienta al reaccionar","Que la reacción solo funciona por debajo de 0 °C en el reactor","Que el valor es aproximado y hay que pedir el dato al laboratorio"],
       answer: 1,
       explain: "El signo se mira desde la reacción: si pierde energía, ΔH es negativo y esa energía la gana la masa en forma de calor. Es una reacción exotérmica.",
     },
@@ -293,24 +358,14 @@ En la hoja de producción (*batch record*) de una adición exotérmica verás l�
     {
       kind: "choice",
       q: "Durante una adición, con la bomba en marcha y la masa estable a 70 °C, la diferencia entre masa y camisa pasa de 22 a 7 °C. ¿Qué haces?",
-      options: [
-        "Subo el caudal de la bomba, porque la camisa ya enfría de sobra",
-        "Sigo igual, porque la masa está dentro de su intervalo de la hoja",
-        "Bajo la consigna de la camisa para recuperar la diferencia de antes",
-        "Paro la adición y aviso: el reactivo puede estar acumulándose",
-      ],
+      options: ["Subo el caudal de la bomba, porque la camisa ya enfría de sobra","Sigo igual, porque la masa está dentro de su intervalo de la hoja","Bajo la consigna de la camisa para recuperar la diferencia de antes","Paro la adición y aviso: el reactivo puede estar acumulándose"],
       answer: 3,
       explain: "Si la camisa ya no tiene calor que quitar con el reactivo entrando, puede que no esté reaccionando y se acumule. Se para la adición, se avisa y se comprueba con una muestra antes de seguir.",
     },
     {
       kind: "choice",
       q: "El laboratorio informa de que una mezcla empieza a descomponerse a 160 °C y de que la temperatura máxima con reactivo acumulado sería de 175 °C. ¿Qué significa?",
-      options: [
-        "Que un fallo del frío podría llevar la masa a una descomposición",
-        "Que la reacción es endotérmica y no puede descontrolarse",
-        "Que basta con subir la agitación para trabajar con seguridad",
-        "Que el disolvente hervirá siempre antes de llegar a 160 °C",
-      ],
+      options: ["Que un fallo del frío podría llevar la masa a una descomposición","Que la reacción es endotérmica y no puede descontrolarse","Que basta con subir la agitación para trabajar con seguridad","Que el disolvente hervirá siempre antes de llegar a 160 °C"],
       answer: 0,
       explain: "Si el reactivo acumulado reacciona sin frío, la masa podría pasar de 160 °C y arrancar la descomposición, con más calor y gases. Ese proceso necesita menos acumulación, otro disolvente u otras medidas que decide desarrollo.",
     },

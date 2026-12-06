@@ -1,16 +1,41 @@
 import type { Lesson } from "./types";
 
-export const hplcAFondo: Lesson = {
-  slug: "hplc-a-fondo",
+export const hplc: Lesson = {
+  slug: "hplc",
   level: 7,
-  order: 8,
-  title: "HPLC a fondo: el equipo que da la riqueza y las impurezas de tu lote",
-  titleEn: "HPLC in depth: the instrument behind your batch's assay and impurities",
-  minutes: 40,
-  summary:
-    "El cromatógrafo de líquidos módulo a módulo y sus fallos típicos, la columna C18 desde cero, la fase móvil con su tampón y su pH, las cuentas de consumo y de tiempo de una secuencia, cómo se ordena la secuencia de un lote, los problemas más corrientes, la cualificación del equipo y por qué un control en proceso por HPLC tarda horas.",
+  order: 3,
+  title: "HPLC: cromatografía líquida",
+  titleEn: "High-Performance Liquid Chromatography",
+  minutes: 39,
+  summary: "El cromatógrafo de líquidos módulo a módulo y sus fallos típicos, la columna C18 desde cero, la fase móvil con su tampón y su pH, las cuentas de consumo y de tiempo de una secuencia, cómo se ordena la secuencia de un lote, los problemas más corrientes, la cualificación del equipo y por qué un control en proceso por HPLC tarda horas.",
   body: `
-En la lección anterior viste las partes de un HPLC (cromatografía de líquidos de alta resolución, *high-performance liquid chromatography*) y las fórmulas del contenido y de las impurezas. La teoría de la separación, los parámetros de los picos, la idoneidad del sistema y la integración van en «Cromatografía a fondo». Aquí vas a ver el equipo por dentro, la columna, la fase móvil, el trabajo de un día y por qué tu control en proceso no llega en cinco minutos.
+### Partes de un HPLC (cromatografía de líquidos de alta resolución)
+1. **Depósitos de fase móvil**: por ejemplo agua con tampón y acetonitrilo.
+2. **Bomba** (*pump*): impulsa la fase móvil a alta presión (cientos de bar).
+3. **Inyector automático** (*autosampler*): toma unos µL de cada vial.
+4. **Columna** (*column*): tubo relleno de partículas muy finas. La más común es la **C18 de fase reversa** (*reversed phase*): retiene más lo poco polar.
+5. **Horno de columna**: temperatura constante.
+6. **Detector**, casi siempre **UV** (o de diodos, DAD, *diode array detector*). A veces **masas** (MS).
+7. **Software** (sistema de datos cromatográficos, CDS, *chromatography data system*): controla el equipo y guarda los datos con audit trail.
+
+### Isocrático y gradiente
+- **Isocrático**: la fase móvil tiene siempre la misma composición.
+- **Gradiente**: la composición cambia durante el análisis (más orgánico al final) para sacar componentes muy retenidos.
+
+### Contenido (*assay*) con patrón externo
+> % = (área muestra / área patrón) × (conc. patrón / conc. muestra) × pureza del patrón
+
+### Impurezas por % área
+> % impureza = área de la impureza / suma de áreas de todos los picos × 100
+
+Cada impureza se compara con sus límites (ICH Q3A: por encima de ciertos umbrales hay que **informar**, **identificar** y **cualificar** la impureza).
+
+### Secuencia típica
+Por este orden: blanco, idoneidad del sistema (inyecciones repetidas del patrón: RSD, resolución, cola), patrones, muestras y un patrón de control al final.
+
+---
+
+**A fondo.** Arriba viste las partes de un HPLC (cromatografía de líquidos de alta resolución, *high-performance liquid chromatography*) y las fórmulas del contenido y de las impurezas. La teoría de la separación, los parámetros de los picos, la idoneidad del sistema y la integración van en «Cromatografía: cómo se separan las mezclas». Aquí vas a ver el equipo por dentro, la columna, la fase móvil, el trabajo de un día y por qué tu control en proceso no llega en cinco minutos.
 
 ### Para qué sirve, en una frase
 El HPLC separa los componentes de una muestra disuelta y mide cuánto hay de cada uno. De él sale la **riqueza** (*assay*) de tu producto, sus **impurezas** una a una y la respuesta a la pregunta de fin de reacción: cuánto material de partida queda.
@@ -36,7 +61,7 @@ Es una pequeña planta: depósitos, bomba, válvula de carga, separación, medid
 
 **La bomba y la presión.** La bomba fija el caudal, no la presión. La presión es la resistencia de la columna al paso del líquido, como soplar por una pajita llena de arena. Es el primer chivato: si sube, algo se tapa; si cae de golpe, hay una fuga o la bomba no aspira. Una pequeña **pulsación** (*pulsation*) de los pistones es normal; una oscilación grande, no.
 
-**El detector.** El más corriente es el **ultravioleta** (*UV detector*): una luz atraviesa una celda diminuta y, cuando pasa una sustancia que la absorbe, llega menos luz al otro lado (la ley de Beer-Lambert de «Espectroscopía UV-Visible»). Dos versiones:
+**El detector.** El más corriente es el **ultravioleta** (*UV detector*): una luz atraviesa una celda diminuta y, cuando pasa una sustancia que la absorbe, llega menos luz al otro lado (la ley de Beer-Lambert de «La luz y el espectro: UV-Vis e infrarrojo»). Dos versiones:
 
 - **De longitud de onda fija o variable**: mide a un solo color de luz, el del método.
 - **De diodos** (*diode array detector*, DAD o PDA): mide todo el espectro a la vez y ayuda a ver si un pico esconde otra sustancia.
@@ -48,7 +73,7 @@ La OMS cita como detectores opcionales el de **fluorescencia** (*fluorescence*),
 ### La columna a fondo
 **Qué hay dentro.** Un tubo lleno de partículas de sílice de unas pocas micras (milésimas de milímetro). En los dos métodos del INSST consultados la columna mide 150 mm de largo y 4,6 mm de diámetro interior, con relleno de 3,5 µm.
 
-**La C18, desde cero.** A la sílice se le pegan cadenas de 18 átomos de carbono, como trocitos de cera: apolares, sin carga, enemigas del agua. Recuerda de «Enlaces y fuerzas entre moléculas a fondo»: lo polar se mezcla con lo polar y lo apolar con lo apolar. La fase móvil es sobre todo agua, muy polar, y cada molécula se reparte entre el líquido que corre y las cadenas que se quedan quietas:
+**La C18, desde cero.** A la sílice se le pegan cadenas de 18 átomos de carbono, como trocitos de cera: apolares, sin carga, enemigas del agua. Recuerda de «Enlaces, moléculas y polaridad»: lo polar se mezcla con lo polar y lo apolar con lo apolar. La fase móvil es sobre todo agua, muy polar, y cada molécula se reparte entre el líquido que corre y las cadenas que se quedan quietas:
 
 - Una molécula **polar** está a gusto en el agua, viaja con ella y **sale pronto**.
 - Una molécula **apolar** se refugia en las cadenas C18, pasa mucho tiempo parada y **sale tarde**.
@@ -66,7 +91,7 @@ Se llama **fase inversa** (*reversed phase*) porque en la **fase normal** (*norm
 ### La fase móvil
 **Los ingredientes.** Agua purificada y **acetonitrilo** (*acetonitrile*) o **metanol** (*methanol*), a menudo con un **tampón** (*buffer*) en el agua. El método del INSST para formaldehído usa 45 % de acetonitrilo y 55 % de agua; el de creatinina, tampón de pH 3,2 y acetonitrilo 95:5. Los reactivos son de **calidad HPLC** (*HPLC grade*).
 
-**Por qué el pH cambia la retención.** En «Ácidos, bases y pH a fondo» viste que un ácido débil suelta o no su protón según el pH frente a su pKa. La forma **con carga** (ionizada) es muy polar y sale pronto; la forma **sin carga** se pega más a la C18 y sale tarde. Un ácido débil está sin carga a pH bajo; una base débil, a pH alto. La fracción ionizada de un ácido sale de la ecuación de Henderson-Hasselbalch:
+**Por qué el pH cambia la retención.** En «Ácidos, bases y pH» viste que un ácido débil suelta o no su protón según el pH frente a su pKa. La forma **con carga** (ionizada) es muy polar y sale pronto; la forma **sin carga** se pega más a la C18 y sale tarde. Un ácido débil está sin carga a pH bajo; una base débil, a pH alto. La fracción ionizada de un ácido sale de la ecuación de Henderson-Hasselbalch:
 
 > % ionizado = 100 / (1 + 10^(pKa − pH))
 
@@ -91,34 +116,6 @@ Por eso el tampón mantiene fijo el pH, y el método lo elige lejos del pKa de l
 | 25 | 10 | 90 | Lavado |
 | 25,1 | 90 | 10 | Vuelta al inicio |
 | 35 | 90 | 10 | Fin del reequilibrado |
-
-### Preparar 1 L de fase móvil con tampón
-Valores de ejemplo: tampón de acetato amónico 20 mmol/L y acetonitrilo en proporción 70:30.
-
-**Cuenta 1: la sal.** Acetato amónico, CH₃COONH₄ (C₂H₇NO₂), con las masas atómicas del nivel 1 (C 12,011; H 1,008; N 14,007; O 15,999):
-
-> M = 2 × 12,011 + 7 × 1,008 + 14,007 + 2 × 15,999 = 77,083 g/mol
-
-Para 1 L a 20 mmol/L hacen falta 0,020 mol:
-
-> masa = 0,020 mol × 77,083 g/mol = 1,542 g
-
-Se pesa, se disuelve en agua purificada, se enrasa a 1 L, se ajusta el pH si el método lo pide y se filtra.
-
-**Cuenta 2: la mezcla.** 1000 mL × 70 / 100 = 700 mL de tampón y 1000 × 30 / 100 = 300 mL de acetonitrilo, medidos por separado y luego mezclados: al mezclar agua y disolvente orgánico el volumen final no siempre es la suma exacta.
-
-La misma cuenta aparece en el método del INSST para creatinina: 2,16 g de 1-octanosulfonato de sodio (C₈H₁₇NaO₃S, 216,27 g/mol) en 1 L «para obtener una concentración de 10 mmol/l». En efecto, 2,16 / 216,27 = 0,00999 mol.
-
-### Cuentas de equipo
-**Volumen de fase móvil.**
-
-> volumen = caudal × tiempo de cada inyección × número de inyecciones
-
-Con el gradiente del ejemplo y 24 inyecciones: 1,0 × 35 × 24 = 840 mL. Del canal B, siguiendo el programa, salen 15,54 mL por inyección: 373 mL de acetonitrilo en toda la secuencia. Se suma la purga y el equilibrado, con margen.
-
-**Tiempo de la secuencia.** Número de inyecciones × duración: 24 × 35 = 840 min = 14 h. Por eso muchas secuencias trabajan solas por la noche.
-
-**Volumen muerto y tiempo muerto, como idea.** Entre las partículas y dentro de sus poros hay líquido: es el **volumen muerto** (*dead volume* o *void volume*). Una sustancia que no se pega nada sale cuando ha pasado ese volumen, en el **tiempo muerto** (*dead time*). Una columna de 150 × 4,6 mm tiene un volumen de π × (0,23 cm)² × 15 cm = 2,49 mL. Si un 65 % es líquido (valor de ejemplo), el volumen muerto es 1,62 mL y, a 1,0 mL/min, el tiempo muerto es de unos 1,6 min. Nada sale antes.
 
 ### La secuencia de análisis de un lote
 La guía de la FDA de 2015 *Analytical Procedures and Methods Validation for Drugs and Biologics* pide que el procedimiento describa los tiempos de equilibrado y el orden de inyección: blancos, muestras, controles, la disolución de sensibilidad en los métodos de impurezas y los patrones que mantienen válida la idoneidad del sistema durante todo el análisis. La OMS lo llama **conjunto de muestras** (*sample set*) y pide comprobar viales y orden antes de empezar.
@@ -153,7 +150,7 @@ La OMS pide investigar los picos de forma anómala. Un resultado fuera de especi
 ### Cualificación del equipo y validación del método
 Una prueba que el **equipo** funciona; la otra, que el **método** sirve para lo que se quiere medir.
 
-**Cualificación** (*qualification*). Para la OMS es la evidencia documentada de que un equipo está bien instalado, funciona y da los resultados esperados. Para cromatógrafos cita las etapas URS (requisitos del usuario), DQ (diseño), FAT y SAT (pruebas en fábrica y en planta), IQ (instalación), OQ (funcionamiento) y PQ (prestaciones), más mantenimiento y calibración por escrito y un análisis de causa e impacto si algo sale fuera de calibración. Su guía de laboratorios de control (informe técnico 957, anexo 1) añade que tras una reparación importante se recualifica, y que un equipo con resultados sospechosos se retira y se etiqueta. Es la idea de «Cualificación y validación a fondo», del nivel 16, aplicada a un instrumento.
+**Cualificación** (*qualification*). Para la OMS es la evidencia documentada de que un equipo está bien instalado, funciona y da los resultados esperados. Para cromatógrafos cita las etapas URS (requisitos del usuario), DQ (diseño), FAT y SAT (pruebas en fábrica y en planta), IQ (instalación), OQ (funcionamiento) y PQ (prestaciones), más mantenimiento y calibración por escrito y un análisis de causa e impacto si algo sale fuera de calibración. Su guía de laboratorios de control (informe técnico 957, anexo 1) añade que tras una reparación importante se recualifica, y que un equipo con resultados sospechosos se retira y se etiqueta. Es la idea de «Cualificación y validación», del nivel 16, aplicada a un instrumento.
 
 **Validación del método.** ICH Q2(R2) (del Consejo Internacional de Armonización, *International Council for Harmonisation*), adoptada el 1 de noviembre de 2023, pide demostrar **especificidad** (mide lo que debe sin interferencias), **intervalo** (*range*) con respuesta adecuada (la **linealidad**, si es una recta), **exactitud** y **precisión**. La **robustez**, aguantar pequeños cambios deliberados de los parámetros del método (por ejemplo, el caudal), se estudia en el desarrollo según ICH Q14. Para la riqueza de un producto, la tabla de ejemplos de Q2(R2) propone un intervalo del 80 % al 120 % del contenido declarado o de los límites de especificación. Más en «Validación de métodos analíticos» (nivel 10). La guía de la FDA de 1994 *Validation of Chromatographic Methods* figura como retirada desde el 25 de noviembre de 2024 en la lista de la propia FDA.
 
@@ -177,6 +174,14 @@ Del HPLC salen el **control en proceso** (*in-process control*, IPC) de fin de r
 En planta manda siempre el procedimiento vigente (SOP): los tiempos, los límites y lo que se hace mientras se espera un resultado son los de tu planta.
 `,
   plant: `
+Contenido del API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*): área patrón 1 520 300, área muestra 1 517 200, ambos a 0,1000 mg/mL, pureza del patrón 99,8 %.
+
+% = 1 517 200 / 1 520 300 × 99,8 = **99,6 %**. Especificación 98,0–102,0 %: cumple.
+
+---
+
+**A fondo.**
+
 En el reactor R-301 (equipo ficticio) termina la adición de reactivo del lote FX-24-117 del intermedio INT-7 (producto ficticio). La hoja manda mantener a 45 °C con agitación y tomar una muestra a las 2 h para el control en proceso: el material de partida debe quedar por debajo del 1,0 % en área (valor de ejemplo).
 
 Raúl toma la muestra a las 10:00 con el tomamuestras cerrado, la rotula con lote, etapa, hora y su firma, y la lleva al laboratorio. Allí la registran a las 10:15.
@@ -188,14 +193,26 @@ La secuencia corta tiene 10 inyecciones de 15 min. La idoneidad del sistema cump
 Mientras tanto, el R-301 ha seguido a 45 °C, como dice la hoja. Con el resultado conforme, el supervisor autoriza pasar a la etapa de enfriamiento.
 `,
   batchRecord: `
+IPC (control en proceso, *in-process control*) de reacción y de pureza; en el CoA final (certificado de análisis, *Certificate of Analysis*): contenido, impurezas individuales, impurezas totales.
+
+---
+
+**A fondo.**
+
 - **Toma de muestra para IPC por HPLC**: hora exacta, punto de muestreo, condiciones del reactor en ese momento (temperatura, agitación), identificación del recipiente y firma.
 - **Espera del resultado**: hora de entrega al laboratorio y condiciones de mantenimiento del reactor mientras tanto; si el tiempo de espera supera lo previsto, se anota.
 - **Resultado**: valor recibido (por ejemplo, material de partida en % de área), especificación del IPC, conforme o no conforme, referencia del análisis del laboratorio, quién lo comunica y a qué hora.
 - **Decisión**: continuar, prolongar la reacción y repetir el IPC, o parar y avisar, según la hoja. Una nueva muestra lleva su propia hora y su propio número.
 - En la liberación del lote verás los datos del HPLC en el certificado de análisis: riqueza, impurezas individuales y totales.
 `,
+  esencial: { minutes: 18, quiz: 3, summary: "Cómo funciona un HPLC, cómo se calcula el contenido de un API y el porcentaje de impurezas." },
   terms: [
-    { es: "Cromatografía líquida de alta resolución", en: "High-performance liquid chromatography (HPLC)", def: "Técnica que separa los componentes de una muestra disuelta empujándola con un líquido a presión a través de una columna rellena." },
+    { es: "Cromatografía líquida de alta resolución", en: "High-Performance Liquid Chromatography (HPLC)", def: "Cromatografía con fase móvil líquida a alta presión." },
+    { es: "Fase reversa", en: "Reversed phase", def: "Modo de HPLC con columna apolar (C18) y fase móvil polar." },
+    { es: "Gradiente", en: "Gradient elution", def: "Cambio de composición de la fase móvil durante el análisis." },
+    { es: "Patrón externo", en: "External standard", def: "Patrón inyectado por separado para calcular la concentración de la muestra." },
+    { es: "Detector de diodos", en: "Diode Array Detector (DAD/PDA)", def: "Detector UV que registra el espectro completo de cada pico." },
+    { es: "Umbral de identificación", en: "Identification threshold (ICH Q3A)", def: "Nivel por encima del cual una impureza debe identificarse." },
     { es: "Fase inversa", en: "Reversed phase", def: "Modo de HPLC con relleno apolar (como la C18) y fase móvil polar; las sustancias más apolares salen más tarde." },
     { es: "Precolumna", en: "Guard column", def: "Cartucho corto delante de la columna que retiene partículas y sustancias que la estropearían." },
     { es: "Bucle de inyección", en: "Sample loop", def: "Tubito de volumen conocido que se llena de muestra y una válvula introduce en la corriente de fase móvil." },
@@ -204,7 +221,6 @@ Mientras tanto, el R-301 ha seguido a 45 °C, como dice la hoja. Con el resultad
     { es: "Elución isocrática", en: "Isocratic elution", def: "Análisis con la composición de la fase móvil constante." },
     { es: "Elución en gradiente", en: "Gradient elution", def: "Análisis en el que la proporción de disolvente orgánico cambia según un programa." },
     { es: "Contrapresión", en: "Backpressure", def: "Presión que opone la columna al paso de la fase móvil; sube con el caudal y con partículas más finas." },
-    { es: "Volumen muerto", en: "Dead volume (void volume)", def: "Volumen de líquido dentro de la columna; una sustancia que no se retiene sale al pasar ese volumen." },
     { es: "Patrón de control intercalado", en: "Bracketing standard", def: "Inyección de patrón entre grupos de muestras para comprobar que el sistema sigue estable." },
     { es: "Arrastre", en: "Carry-over", def: "Restos de una inyección que aparecen en la siguiente." },
     { es: "Cualificación del equipo", en: "Equipment qualification", def: "Evidencia documentada de que un equipo está bien instalado, funciona y da los resultados esperados (URS, DQ, IQ, OQ, PQ)." },
@@ -213,43 +229,26 @@ Mientras tanto, el R-301 ha seguido a 45 °C, como dice la hoja. Con el resultad
   quiz: [
     {
       kind: "number",
-      q: "Un método trabaja a 1,2 mL/min, cada inyección dura 40 min y la secuencia tiene 18 inyecciones. ¿Cuánta fase móvil se gasta, sin contar purgas ni equilibrado?",
-      answer: 864,
-      tolerance: 0.01,
-      unit: "mL",
-      explain: "Volumen = caudal × tiempo × inyecciones = 1,2 × 40 × 18 = 864 mL. Hay que preparar más para la purga y el equilibrado.",
+      q: "Una impureza tiene área 2 500 y la suma de todas las áreas es 1 000 000. ¿% área?",
+      answer: 0.25,
+      tolerance: 0.001,
+      unit: "%",
+      explain: "2 500 / 1 000 000 × 100 = 0,25 %.",
     },
     {
       kind: "number",
-      q: "Una secuencia tiene 30 inyecciones de 25 min cada una. ¿Cuántas horas tarda en total?",
-      answer: 12.5,
-      tolerance: 0.01,
-      unit: "h",
-      explain: "30 × 25 = 750 min; 750 / 60 = 12,5 h. Por eso muchas secuencias trabajan solas por la noche.",
+      q: "Área muestra 980 000, área patrón 1 000 000, misma concentración, pureza del patrón 100,0 %. ¿Contenido?",
+      answer: 98,
+      tolerance: 0.001,
+      unit: "%",
+      explain: "980 000 / 1 000 000 × 100,0 = 98,0 %.",
     },
     {
-      kind: "number",
-      q: "Hay que preparar 2 L de tampón de acetato amónico 25 mmol/L. La masa molar del acetato amónico es 77,083 g/mol. ¿Cuántos gramos se pesan?",
-      answer: 3.854,
-      tolerance: 0.005,
-      unit: "g",
-      explain: "Moles = 0,025 mol/L × 2 L = 0,050 mol. Masa = 0,050 × 77,083 = 3,854 g.",
-    },
-    {
-      kind: "number",
-      q: "Un HPLC marca 150 bar a 1,0 mL/min con una columna y una fase móvil dadas. Si el caudal sube a 1,4 mL/min con lo demás igual, ¿qué presión cabe esperar?",
-      answer: 210,
-      tolerance: 0.02,
-      unit: "bar",
-      explain: "Con el mismo líquido y la misma columna la presión es proporcional al caudal: 150 × 1,4 / 1,0 = 210 bar.",
-    },
-    {
-      kind: "number",
-      q: "El volumen muerto de una columna es de 1,5 mL y el caudal es de 0,75 mL/min. ¿Cuál es el tiempo muerto aproximado?",
-      answer: 2,
-      tolerance: 0.02,
-      unit: "min",
-      explain: "Tiempo muerto = volumen muerto / caudal = 1,5 / 0,75 = 2 min. Ninguna sustancia puede salir antes.",
+      kind: "choice",
+      q: "¿Qué es la columna C18 de fase reversa?",
+      options: ["Una columna que retiene más lo poco polar","Una columna para gases","Un tipo de detector","Una bomba"],
+      answer: 0,
+      explain: "Su fase estacionaria es apolar: retiene más las moléculas poco polares.",
     },
     {
       kind: "number",
@@ -262,48 +261,28 @@ Mientras tanto, el R-301 ha seguido a 45 °C, como dice la hoja. Con el resultad
     {
       kind: "choice",
       q: "Una C18 separa dos sustancias del lote: una muy polar y otra muy apolar. Con una fase móvil rica en agua, ¿cuál sale primero?",
-      options: [
-        "La polar, porque está a gusto en el agua",
-        "La apolar, porque no le gusta la columna",
-        "Las dos a la vez, porque la C18 no separa",
-        "La que tenga la molécula más pesada",
-      ],
+      options: ["La polar, porque está a gusto en el agua","La apolar, porque no le gusta la columna","Las dos a la vez, porque la C18 no separa","La que tenga la molécula más pesada"],
       answer: 0,
       explain: "La polar pasa casi todo el tiempo en la fase móvil acuosa y sale pronto; la apolar se refugia en las cadenas C18 y sale tarde.",
     },
     {
       kind: "choice",
       q: "Tras una tanda de muestras con sólido en suspensión que no se filtraron bien, la presión del HPLC pasa de 110 a 190 bar. ¿Cuál es la causa más probable?",
-      options: [
-        "La lámpara del detector está gastada",
-        "Partículas que obstruyen precolumna o columna",
-        "La fecha del sistema de datos está mal",
-        "La fase móvil lleva demasiado acetonitrilo",
-      ],
+      options: ["La lámpara del detector está gastada","Partículas que obstruyen precolumna o columna","La fecha del sistema de datos está mal","La fase móvil lleva demasiado acetonitrilo"],
       answer: 1,
       explain: "La presión sube cuando algo se tapa. Por eso las muestras se filtran y por eso se pone una precolumna, que se cambia antes que la columna.",
     },
     {
       kind: "choice",
       q: "El laboratorio prepara una fase móvil nueva y los picos del lote salen 0,8 min antes que ayer, con el mismo equipo y columna. ¿Qué es lo primero que se revisa?",
-      options: [
-        "El rótulo de la muestra que trajo el operador",
-        "La lámpara y la celda del detector",
-        "La composición y el pH de la fase móvil nueva",
-        "El número de serie del inyector automático",
-      ],
+      options: ["El rótulo de la muestra que trajo el operador","La lámpara y la celda del detector","La composición y el pH de la fase móvil nueva","El número de serie del inyector automático"],
       answer: 2,
       explain: "Un cambio de composición o de pH de la fase móvil mueve los tiempos de retención. También influyen el horno, el caudal y el equilibrado.",
     },
     {
       kind: "choice",
       q: "Tomas a las 10:00 la muestra de IPC por HPLC y a las 11:00 preguntas por qué no hay resultado. ¿Qué respuesta es correcta?",
-      options: [
-        "Que el HPLC tarda un minuto y algo falla",
-        "Que solo se espera por la firma del supervisor",
-        "Que se puede inyectar ya sin hacer la idoneidad",
-        "Que preparar, equilibrar, inyectar y revisar lleva horas",
-      ],
+      options: ["Que el HPLC tarda un minuto y algo falla","Que solo se espera por la firma del supervisor","Que se puede inyectar ya sin hacer la idoneidad","Que preparar, equilibrar, inyectar y revisar lleva horas"],
       answer: 3,
       explain: "La muestra se prepara, la columna se equilibra, se inyectan blanco, idoneidad, patrones y muestra, y una segunda persona revisa. Saltarse la idoneidad invalida el resultado.",
     },

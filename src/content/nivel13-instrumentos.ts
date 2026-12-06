@@ -1,16 +1,48 @@
 import type { Lesson } from "./types";
 
-export const instrumentosAFondo: Lesson = {
-  slug: "instrumentos-a-fondo",
+export const medidasDeProceso: Lesson = {
+  slug: "medidas-de-proceso",
   level: 13,
-  order: 2,
-  title: "Instrumentos de medida a fondo: cómo miden los sensores de la planta y cuándo fiarse de ellos",
-  titleEn: "Process instruments in depth: how plant sensors measure and when to trust them",
-  minutes: 40,
-  summary:
-    "La cadena de medida, la señal de 4 a 20 mA con sus cuentas, qué significan rango, span y exactitud, cómo funcionan por dentro los sensores de temperatura, presión, nivel y caudal, qué es calibrar y cómo se nota que un instrumento miente.",
+  order: 1,
+  title: "Medidas de proceso: temperatura, presión, nivel y caudal",
+  titleEn: "Process measurements: temperature, pressure, level and flow",
+  minutes: 45,
+  summary: "La cadena de medida, la señal de 4 a 20 mA con sus cuentas, qué significan rango, span y exactitud, cómo funcionan por dentro los sensores de temperatura, presión, nivel y caudal, qué es calibrar y cómo se nota que un instrumento miente.",
   body: `
-En la lección anterior viste qué instrumento mide cada cosa. Aquí verás cómo mide cada uno por dentro, cómo viaja el dato hasta la pantalla y cómo darte cuenta de que un número es falso.
+### Temperatura (*temperature*)
+- **Pt100 / RTD** (*Resistance Temperature Detector*): una resistencia de platino de 100 Ω a 0 °C cuyo valor sube con la temperatura. Precisa, la más usada en reactores.
+- **Termopar** (*thermocouple*): dos metales distintos que generan un pequeño voltaje. Aguanta temperaturas muy altas.
+- Va dentro de una **vaina** (*thermowell*) para poder sacarla sin abrir el equipo.
+
+### Presión (*pressure*)
+- **Manómetro** (*pressure gauge*): indicador local de aguja.
+- **Transmisor de presión** (*pressure transmitter*): envía la señal al sistema de control.
+- **Presión relativa** (bar g, *gauge*) y **absoluta** (bar a, *absolute*): bar a = bar g + 1,013. Un vacío de 200 mbar absolutos equivale a unos −0,81 bar g.
+
+### Nivel (*level*)
+- **Radar** o **ultrasonidos** desde arriba.
+- **Presión diferencial** (*DP level*): la presión del líquido en el fondo indica la altura.
+- **Células de carga** (*load cells*): pesan el reactor entero. Muy usadas para dosificar.
+- **Mirilla** (*sight glass*) y **visor de nivel** para comprobación visual.
+
+### Caudal (*flow*)
+- **Electromagnético** (*magnetic flowmeter*): solo para líquidos conductores (agua, soluciones acuosas).
+- **Coriolis**: mide directamente la **masa**; sirve para disolventes orgánicos. Muy usado para dosificar.
+- **Vórtex**, **placa de orificio**, **rotámetro** (*rotameter*, tubo con flotador, lectura local).
+
+### Otras medidas
+**pH en línea**, **oxígeno** (para controlar la inertización), **conductividad**, **humedad**.
+
+### Señal 4–20 mA
+Muchos transmisores envían una corriente de 4 mA (cero de escala) a 20 mA (fondo de escala). Si la señal baja de 4 mA, el instrumento está **averiado o desconectado**: por eso no se usa 0 mA como cero.
+Ejemplo: transmisor de 0–10 bar que envía 12 mA: (12 − 4) / 16 × 10 = 5 bar.
+
+### Calibración (*calibration*)
+Comparar el instrumento con un **patrón trazable** (*traceable standard*) y comprobar que el error está dentro de la **tolerancia**. Los instrumentos **críticos para las GMP** (buenas prácticas de fabricación, *Good Manufacturing Practice*) (los que deciden la calidad: temperatura de reacción, báscula de carga) tienen un plan de calibración. Antes de usarlos se mira la **etiqueta de calibración**: si está caducada, no se usa y se avisa.
+
+---
+
+**A fondo.** Arriba viste qué instrumento mide cada cosa. Aquí verás cómo mide cada uno por dentro, cómo viaja el dato hasta la pantalla y cómo darte cuenta de que un número es falso.
 
 ### La cadena de medida
 Un número en la pantalla es el final de una cadena con cuatro eslabones:
@@ -100,7 +132,7 @@ Fallos típicos:
 ### Presión
 - **Manómetro de tubo Bourdon** (*Bourdon tube gauge*): dentro hay un tubo metálico curvado. La presión tiende a enderezarlo, como un matasuegras cuando soplas, y ese movimiento mueve la aguja.
 - **Sello de diafragma** (*diaphragm seal*): una membrana metálica fina separa el producto del instrumento, y un líquido de relleno transmite la presión. En farmacia se usa porque la membrana queda enrasada con la pared, sin huecos donde se quede producto, y se limpia con el equipo; además protege el instrumento de productos corrosivos. Si ves una membrana dañada, avisa: el líquido de relleno podría llegar al producto.
-- **Transmisores:** el de presión **manométrica** compara con el ambiente; el de presión **absoluta** compara con el vacío total (los dos conceptos están en la lección «Inertización a fondo»); el de presión **diferencial** (*differential pressure*) tiene dos tomas y mide la diferencia entre ellas: sirve para vigilar un filtro y para medir nivel y caudal.
+- **Transmisores:** el de presión **manométrica** compara con el ambiente; el de presión **absoluta** compara con el vacío total (los dos conceptos están en la lección «Carga de materiales e inertización»); el de presión **diferencial** (*differential pressure*) tiene dos tomas y mide la diferencia entre ellas: sirve para vigilar un filtro y para medir nivel y caudal.
 - **Vacuómetro** (*vacuum gauge*): mide presiones por debajo de la atmosférica. Mira la unidad: mbar absolutos o bar g negativos.
 
 **Si la toma se cierra o se tapona.** El instrumento se conecta al proceso por una toma estrecha, a menudo con una válvula de aislamiento. Si la válvula queda cerrada o la toma se tapona con producto, la presión de ese momento queda atrapada y el instrumento sigue marcándola, tan creíble como siempre, mientras el reactor hace otra cosa. Ninguna alarma lo avisa.
@@ -135,7 +167,7 @@ El **totalizador** (*totalizer*) es el cuentakilómetros del caudalímetro: suma
 ### Analíticos en línea
 - **pH:** un electrodo de vidrio y uno de referencia, a menudo juntos en una sola sonda, generan una tensión que depende de la acidez. Antes de medir se sumerge la sonda en disoluciones tampón (*buffer solutions*) de pH conocido, por ejemplo 4 y 7, y se ajusta. La membrana de vidrio envejece y se ensucia: responde más despacio y deriva. Por eso se limpia y se calibra con frecuencia. No debe quedarse seco, y la temperatura influye.
 - **Conductividad:** cuánto conduce la electricidad el líquido, que depende de los iones disueltos. Vigila el agua purificada (lección del agua farmacéutica).
-- **Oxígeno:** el analizador que confirma la inertización antes de cargar disolvente (lección «Inertización a fondo»).
+- **Oxígeno:** el analizador que confirma la inertización antes de cargar disolvente (lección «Carga de materiales e inertización»).
 
 ### Calibración, ajuste y verificación
 - **Calibrar** (*calibration*) es comparar lo que marca el instrumento con un patrón de valor conocido y dejar escrito cuánto se desvía. No cambia nada en el instrumento.
@@ -166,7 +198,7 @@ Con valores de ejemplo: el transmisor TT-310 tiene rango 0 a 150 °C y una toler
 Basta un punto fuera para que no cumpla. Se hacen varios puntos porque un instrumento puede acertar abajo y fallar arriba, como aquí. En porcentaje del span, el peor error es 0,9 / 150 × 100 = 0,6 %, por encima del 0,5 % permitido. No se usa: se ajusta, se vuelve a calibrar y se investiga.
 
 ### Instrumentos en zona clasificada
-Donde puede haber vapores inflamables, un instrumento eléctrico no puede ser una fuente de ignición. Un modo de protección es la **seguridad intrínseca** (*intrinsic safety*): el circuito tiene la energía limitada para que ni una chispa ni un calentamiento puedan encender la mezcla. Para ti significa no abrir cajas de instrumentos ni sustituir un aparato por otro «parecido». Lo demás está en la lección «Atmósferas explosivas a fondo».
+Donde puede haber vapores inflamables, un instrumento eléctrico no puede ser una fuente de ignición. Un modo de protección es la **seguridad intrínseca** (*intrinsic safety*): el circuito tiene la energía limitada para que ni una chispa ni un calentamiento puedan encender la mezcla. Para ti significa no abrir cajas de instrumentos ni sustituir un aparato por otro «parecido». Lo demás está en la lección «Incendio, explosión y zonas ATEX».
 
 ### Cómo saber que un instrumento miente
 Un instrumento averiado enseña su número con la misma seguridad que siempre. Tus herramientas:
@@ -187,6 +219,12 @@ Un instrumento averiado enseña su número con la misma seguridad que siempre. T
 En tu planta manda siempre el procedimiento vigente (SOP).
 `,
   plant: `
+La hoja pide "Pesar 85,0 kg ± 0,5 kg en la báscula B-05". Antes de pesar, el operador comprueba la etiqueta de calibración (válida hasta el mes próximo) y hace la **verificación diaria** con una pesa patrón de 50 kg: lee 50,02 kg, dentro de tolerancia. Lo anota y pesa.
+
+---
+
+**A fondo.**
+
 Turno de tarde. Calientas el reactor R-310 para la etapa de disolución del intermedio ficticio NB-22 en isopropanol. La hoja pide llegar a 60 °C. El transmisor de producto TT-310 (una Pt100 en vaina, rango 0 a 150 °C) marca 24,0 °C.
 
 Abres vapor a la camisa. A los veinte minutos, la temperatura de salida de la camisa, TT-312, va por 71 °C. El TT-310 sigue en 24,0 °C. Miras la tendencia: una línea completamente recta desde las 15:10.
@@ -200,6 +238,14 @@ El instrumentista mide la señal del TT-310: 6,56 mA. Hace la cuenta: (6,56 − 
 La recoloca hasta el fondo. Poco después el TT-310 sube y se queda cerca del TI-311. Se abre una desviación, porque el TT-310 es un instrumento crítico, y Calidad decide cómo sigue el lote.
 `,
   batchRecord: `
+- Identificación del instrumento (báscula, termómetro) y estado de calibración.
+- Verificaciones diarias o de uso.
+- Lecturas con unidades y cifras significativas tal como las da el instrumento.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) los instrumentos aparecen de tres maneras:
 
 - **Identificación:** cada lectura va con el código del instrumento que la dio (p. ej. TT-310, PT-310, WT-310). Si usas uno distinto del previsto, se anota cuál y por qué.
@@ -210,9 +256,17 @@ En la hoja de producción (*batch record*) los instrumentos aparecen de tres man
 - **Lecturas dudosas:** lo que marcaba el instrumento sospechoso, lo que marcaban los otros, la hora, a quién avisaste y el número de la desviación. Nunca se sustituye un dato por otro «más lógico».
 - **Límites:** la hoja trae el intervalo permitido; tú escribes el valor real y, si cae fuera, lo comunicas antes de seguir.
 `,
+  esencial: { minutes: 18, quiz: 2, summary: "Qué instrumentos miden las variables de planta y cómo saber si te puedes fiar de ellos." },
   terms: [
+    { es: "Sonda Pt100", en: "Pt100 / RTD", def: "Sensor de temperatura de resistencia de platino." },
+    { es: "Termopar", en: "Thermocouple", def: "Sensor de temperatura que genera un pequeño voltaje." },
+    { es: "Transmisor", en: "Transmitter", def: "Instrumento que envía la medida al sistema de control." },
+    { es: "Presión relativa / absoluta", en: "Gauge / absolute pressure", def: "Presión respecto a la atmósfera / respecto al vacío total." },
+    { es: "Célula de carga", en: "Load cell", def: "Sensor que mide peso." },
+    { es: "Caudalímetro Coriolis", en: "Coriolis flowmeter", def: "Caudalímetro que mide directamente la masa." },
+    { es: "Calibración", en: "Calibration", def: "Comparación con un patrón trazable para conocer el error del instrumento. Corregirlo (ajustar) es una operación aparte." },
+    { es: "Patrón trazable", en: "Traceable standard", def: "Referencia cuya exactitud está ligada a patrones nacionales o internacionales." },
     { es: "Sensor", en: "Sensor", def: "Parte del instrumento que está en contacto con el proceso y cambia con lo que se mide." },
-    { es: "Transmisor", en: "Transmitter", def: "Electrónica que convierte lo que capta el sensor en una señal normalizada y la envía al sistema de control." },
     { es: "Cero vivo", en: "Live zero", def: "Usar 4 mA, y no 0 mA, para el mínimo del rango, de modo que un cable roto (0 mA) no se confunda con una medida." },
     { es: "Rango", en: "Range", def: "Valores mínimo y máximo entre los que mide el instrumento, por ejemplo 0 a 150 °C." },
     { es: "Alcance", en: "Span", def: "Diferencia entre el máximo y el mínimo del rango. De −20 a 180 °C, el span es 200 °C." },
@@ -227,6 +281,20 @@ En la hoja de producción (*batch record*) los instrumentos aparecen de tres man
     { es: "Ajuste", en: "Adjustment", def: "Actuar sobre el instrumento para que marque lo que debe. No es lo mismo que calibrar, que solo compara con un patrón." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "La etiqueta de calibración del termómetro está caducada. ¿Qué haces?",
+      options: ["Usarlo igual","No usarlo para registros GMP y avisar a tu responsable / metrología","Quitar la etiqueta","Cambiar la fecha"],
+      answer: 1,
+      explain: "Un instrumento fuera de calibración no garantiza la medida. Manipular la etiqueta sería falsificar.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué caudalímetro mide directamente la masa y sirve para disolventes orgánicos?",
+      options: ["Electromagnético","Coriolis","Rotámetro","Manómetro"],
+      answer: 1,
+      explain: "El electromagnético necesita líquidos conductores; el Coriolis mide masa con cualquier líquido.",
+    },
     {
       kind: "number",
       q: "Un transmisor de temperatura con rango 0 a 150 °C envía 10,4 mA (señal de 4 a 20 mA). ¿Qué temperatura indica?",
@@ -246,12 +314,7 @@ En la hoja de producción (*batch record*) los instrumentos aparecen de tres man
     {
       kind: "choice",
       q: "La temperatura del reactor aparece de golpe como fallo de señal y el instrumentista mide 0 mA en el lazo. ¿Qué es lo más probable?",
-      options: [
-        "Que el producto esté justo en el mínimo del rango del transmisor",
-        "Que el producto se haya enfriado de golpe hasta los cero grados",
-        "Que haya un cable roto o suelto, o un transmisor sin alimentación",
-        "Que el transmisor necesite que el operador lo ajuste desde sala",
-      ],
+      options: ["Que el producto esté justo en el mínimo del rango del transmisor","Que el producto se haya enfriado de golpe hasta los cero grados","Que haya un cable roto o suelto, o un transmisor sin alimentación","Que el transmisor necesite que el operador lo ajuste desde sala"],
       answer: 2,
       explain: "El mínimo del rango son 4 mA, no 0 mA. Una corriente de 0 mA no es una medida: indica lazo abierto o sin alimentación. Para eso sirve el cero vivo.",
     },
@@ -274,12 +337,7 @@ En la hoja de producción (*batch record*) los instrumentos aparecen de tres man
     {
       kind: "choice",
       q: "Hay que dosificar tolueno, un disolvente orgánico que no conduce la electricidad, y la receta pide kilogramos. ¿Qué caudalímetro es el adecuado?",
-      options: [
-        "Un Coriolis, que mide directamente la masa que pasa",
-        "Un electromagnético, que mide cualquier líquido limpio",
-        "Un rotámetro, leyendo el flotador durante toda la carga",
-        "Un electromagnético, corrigiendo luego con la densidad",
-      ],
+      options: ["Un Coriolis, que mide directamente la masa que pasa","Un electromagnético, que mide cualquier líquido limpio","Un rotámetro, leyendo el flotador durante toda la carga","Un electromagnético, corrigiendo luego con la densidad"],
       answer: 0,
       explain: "El electromagnético solo funciona con líquidos conductores y el tolueno no lo es. El Coriolis mide masa con cualquier líquido y además da la densidad.",
     },
@@ -302,24 +360,14 @@ En la hoja de producción (*batch record*) los instrumentos aparecen de tres man
     {
       kind: "choice",
       q: "Calientas el reactor con vapor en la camisa. La temperatura de la camisa sube con normalidad, pero la del producto lleva veinte minutos clavada en el mismo valor, con una tendencia totalmente recta. ¿Qué haces?",
-      options: [
-        "Sigo calentando hasta que la lectura reaccione y anoto el valor final",
-        "Anoto la temperatura que calculo que debe de tener ya el producto",
-        "Doy unos golpes al cabezal de la sonda por si se ha quedado atascada",
-        "Comparo con otro instrumento, anoto lo que marca cada uno y aviso",
-      ],
+      options: ["Sigo calentando hasta que la lectura reaccione y anoto el valor final","Anoto la temperatura que calculo que debe de tener ya el producto","Doy unos golpes al cabezal de la sonda por si se ha quedado atascada","Comparo con otro instrumento, anoto lo que marca cada uno y aviso"],
       answer: 3,
       explain: "Una lectura congelada que contradice la lógica del proceso es sospechosa. Se compara, se anota lo que marca cada instrumento sin corregir nada, se deja el equipo seguro y se avisa.",
     },
     {
       kind: "choice",
       q: "El nivel de un depósito se mide por presión en el fondo y el transmisor está configurado para agua. Hoy el depósito contiene un disolvente menos denso que el agua. ¿Qué pasa con la lectura?",
-      options: [
-        "Marca el nivel correcto, porque la presión no depende del líquido",
-        "Marca menos nivel del real, porque el líquido pesa menos",
-        "Marca más nivel del real, porque el líquido ocupa más",
-        "Marca siempre cero, porque el disolvente no es conductor",
-      ],
+      options: ["Marca el nivel correcto, porque la presión no depende del líquido","Marca menos nivel del real, porque el líquido pesa menos","Marca más nivel del real, porque el líquido ocupa más","Marca siempre cero, porque el disolvente no es conductor"],
       answer: 1,
       explain: "La presión en el fondo depende de la altura y de la densidad. Con un líquido menos denso, la misma altura da menos presión y el transmisor, que supone agua, calcula menos nivel del que hay.",
     },

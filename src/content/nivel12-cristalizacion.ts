@@ -1,16 +1,46 @@
 import type { Lesson } from "./types";
 
-export const cristalizacionAFondo: Lesson = {
-  slug: "cristalizacion-a-fondo",
+export const cristalizacion: Lesson = {
+  slug: "cristalizacion",
   level: 12,
-  order: 7.5,
-  title: "Cristalización a fondo: solubilidad, sobresaturación y siembra",
-  titleEn: "Crystallization in depth",
-  minutes: 38,
-  summary:
-    "Cómo se lee la curva de solubilidad de un proceso, qué pasa dentro del cristalizador entre la siembra y el final de la rampa, por qué enfriar deprisa da finos, cuánto producto se queda en las aguas madres, qué estropea la pureza, por qué importa la forma cristalina y qué vigila y anota el operador cuando algo sale mal.",
+  order: 7,
+  title: "Cristalización",
+  titleEn: "Crystallization",
+  minutes: 44,
+  summary: "Cómo se lee la curva de solubilidad de un proceso, qué pasa dentro del cristalizador entre la siembra y el final de la rampa, por qué enfriar deprisa da finos, cuánto producto se queda en las aguas madres, qué estropea la pureza, por qué importa la forma cristalina y qué vigila y anota el operador cuando algo sale mal.",
   body: `
-En «Cristalización» viste las palabras, y en «Disoluciones y solubilidad a fondo» aprendiste qué es la solubilidad, qué es una disolución sobresaturada y cómo se hacen las cuentas de rendimiento con una curva. Aquí no se repite: vas a meterte dentro del cristalizador y seguir un lote de principio a fin, con los números del proceso ficticio FX-101, el mismo de las hojas de la auditoría de la app. La forma cristalina, los solvatos y las sales están en «Polimorfismo, sales y solvatos a fondo»; aquí solo se toca lo que depende de ti durante la cristalización.
+### Por qué es tan importante
+La cristalización es la **principal etapa de purificación** de un principio activo farmacéutico (API, *Active Pharmaceutical Ingredient*): las impurezas se quedan en el líquido (las **aguas madres**, *mother liquor*) y el producto sale como sólido puro. Además fija la **forma cristalina** (polimorfo) y el **tamaño de partícula**.
+
+### Solubilidad y sobresaturación
+- **Solubilidad** (*solubility*): máximo que se disuelve a una temperatura. Normalmente sube con la temperatura.
+- **Sobresaturación** (*supersaturation*): hay más disuelto de lo que admite la solución. Es la "fuerza" que hace cristalizar.
+
+### Cómo se genera la sobresaturación
+| Método | En inglés | Cómo |
+|---|---|---|
+| Enfriamiento | *Cooling crystallization* | Se disuelve en caliente y se enfría |
+| Antidisolvente | *Antisolvent crystallization* | Se añade un líquido en que el producto no se disuelve (por ejemplo heptano o agua) |
+| Evaporación | *Evaporative* | Se quita disolvente destilando |
+| Reacción / pH | *Reactive / pH shift* | Se forma una sal o se cambia el pH y el producto precipita |
+
+### Nucleación y crecimiento
+1. **Nucleación** (*nucleation*): aparecen los primeros cristales diminutos.
+2. **Crecimiento** (*growth*): los cristales engordan.
+Enfriar o añadir antidisolvente **despacio** da cristales grandes y puros. Hacerlo **de golpe** da muchos cristales finos, que filtran mal y atrapan impurezas (o sale otra forma, o incluso un aceite: *oiling out*).
+
+### Siembra (*seeding*)
+Añadir una pequeña cantidad de cristales de la forma correcta cuando la solución está ligeramente sobresaturada. Garantiza la forma y hace el proceso reproducible.
+
+### Rendimiento teórico
+Solubilidad 120 g/L a 60 °C y 15 g/L a 5 °C, en 500 L: como máximo cristalizan (120 − 15) × 500 = 52 500 g = **52,5 kg**. El resto queda en las aguas madres.
+
+### Después
+Maduración (*aging*) con agitación suave, **filtración o centrifugación**, **lavado de la torta** con disolvente frío y secado.
+
+---
+
+**A fondo.** Arriba viste las palabras, y en «Disoluciones y concentración» aprendiste qué es la solubilidad, qué es una disolución sobresaturada y cómo se hacen las cuentas de rendimiento con una curva. Aquí no se repite: vas a meterte dentro del cristalizador y seguir un lote de principio a fin, con los números del proceso ficticio FX-101, el mismo de las hojas de la auditoría de la app. La forma cristalina, los solvatos y las sales están en «Polimorfismo, sales y solvatos»; aquí solo se toca lo que depende de ti durante la cristalización.
 
 ### La curva de solubilidad de un proceso
 Cada producto tiene su curva, medida en el laboratorio de desarrollo. Esta es la del producto ficticio del lote FX-101 en agua. **Todos los valores son de ejemplo**, inventados para esta lección; con ellos se calcula lo que se pierde en las aguas madres (*mother liquor*).
@@ -34,7 +64,7 @@ Fíjate en la forma: abajo, en frío, la curva es casi plana; arriba sube muy de
 Por eso la hoja del FX-101 manda disolver a 80 °C, con margen, y filtrar en caliente por el cartucho F-301.
 
 ### Dos líneas y tres zonas
-En «Disoluciones y solubilidad a fondo» viste que entre la curva de solubilidad y un límite algo por encima hay una franja, la **zona metaestable** (*metastable zone*), donde la disolución está sobresaturada pero no forma cristales por sí sola, o tarda mucho. Si dibujas las dos líneas sobre el mismo gráfico salen tres zonas:
+En «Disoluciones y concentración» viste que entre la curva de solubilidad y un límite algo por encima hay una franja, la **zona metaestable** (*metastable zone*), donde la disolución está sobresaturada pero no forma cristales por sí sola, o tarda mucho. Si dibujas las dos líneas sobre el mismo gráfico salen tres zonas:
 
 | Zona | Dónde está | Qué pasa |
 |---|---|---|
@@ -76,12 +106,12 @@ La hoja del FX-101 pide enfriar hasta 0–5 °C en **120 minutos como mínimo** 
 
 Que la duración sea «como mínimo» no es casual. Al principio de la rampa hay pocos cristales y poca superficie donde depositar producto, y además es justo donde la curva es más empinada: cada grado libera mucho producto. Si se enfría deprisa en ese tramo, la sobresaturación se acumula, sale de la zona metaestable y nuclea. Por eso, en muchos procesos, la rampa no es una recta: va despacio al principio y más deprisa al final, cuando ya hay mucha superficie de cristal y la curva es casi plana. El perfil exacto lo define desarrollo y lo ejecuta el sistema de control en modo automático; tú lo vigilas.
 
-**La camisa y la pared.** El calor sale por la pared, que siempre está más fría que la masa. Junto a la pared el líquido está más frío y, por tanto, más sobresaturado que en el centro. Si la diferencia entre camisa y masa es muy grande, el producto cristaliza **sobre la pared**: son las **incrustaciones** (*encrustation*). Esa costra frena el paso del calor (el ensuciamiento de «Intercambio de calor y frío a fondo»), se suelta a trozos y ensucia el lote. Y en un reactor vitrificado como el R-102, meter glicol a −10 °C con la masa a 80 °C es un **choque térmico** que puede agrietar el vidrio («El reactor a fondo»).
+**La camisa y la pared.** El calor sale por la pared, que siempre está más fría que la masa. Junto a la pared el líquido está más frío y, por tanto, más sobresaturado que en el centro. Si la diferencia entre camisa y masa es muy grande, el producto cristaliza **sobre la pared**: son las **incrustaciones** (*encrustation*). Esa costra frena el paso del calor (el ensuciamiento de «Intercambio de calor y frío»), se suelta a trozos y ensucia el lote. Y en un reactor vitrificado como el R-102, meter glicol a −10 °C con la masa a 80 °C es un **choque térmico** que puede agrietar el vidrio («El reactor y sus servicios»).
 
 ### Enfriar deprisa: finos que filtran mal
 Un enfriamiento demasiado rápido produce finos, y los finos se pagan aguas abajo:
 
-- **Filtran despacio.** En «Filtros a fondo» verás que la finura de los cristales hace la torta menos permeable, y en «La centrífuga a fondo», que una torta de finos escurre peor.
+- **Filtran despacio.** En «Filtros: Nutsche y filtro-secador» verás que la finura de los cristales hace la torta menos permeable, y en «La centrífuga», que una torta de finos escurre peor.
 - **Retienen más aguas madres.** Una torta buena puede salir de la centrífuga C-201 con un 13 % de líquido y una de finos con un 25 % (valores de ejemplo). Con 130 kg de producto seco: 130 / (1 − 0,13) = 149,4 kg de torta húmeda, con 19,4 kg de líquido; o 130 / (1 − 0,25) = 173,3 kg, con **43,3 kg** de líquido. Más del doble de aguas madres, con sus impurezas, y más líquido que evaporar en el secadero.
 - **Se lavan peor**, porque el líquido de lavado busca los caminos fáciles y deja zonas sin lavar.
 
@@ -100,14 +130,14 @@ Con los 130,0 kg disueltos en 420 L del ejemplo (tomando el volumen como constan
 
 Terminar a 20 °C en vez de a 3 °C se lleva más del doble de producto al tanque de aguas madres.
 
-Dos matices. Primero, la tabla supone que se ha llegado al equilibrio: por eso existe el **mantenimiento** final de 60 minutos, para que la sobresaturación que queda se gaste en los cristales. Segundo, la tabla es un techo: luego se pierde algo más en el lavado, que también redisuelve producto (por eso el agua de lavado va fría, como explica «Disoluciones y solubilidad a fondo»).
+Dos matices. Primero, la tabla supone que se ha llegado al equilibrio: por eso existe el **mantenimiento** final de 60 minutos, para que la sobresaturación que queda se gaste en los cristales. Segundo, la tabla es un techo: luego se pierde algo más en el lavado, que también redisuelve producto (por eso el agua de lavado va fría, como explica «Disoluciones y concentración»).
 
 La guía de buenas prácticas para principios activos, ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), pide comparar el rendimiento real con el esperado en las etapas fijadas e investigar las desviaciones de rendimiento en pasos críticos (apartado 8.14). Y permite recuperar producto de las aguas madres solo con procedimientos aprobados y si lo recuperado cumple especificaciones (apartado 14.40).
 
 ### Impurezas: por qué purifica y qué lo estropea
 La guía ICH Q11, sobre desarrollo y fabricación de principios activos, cita la cristalización como una de las operaciones que eliminan impurezas, y dice que las propiedades físicas del principio activo se deciden en la última cristalización y en las operaciones posteriores, como la molienda.
 
-La cristalización purifica porque la impureza no llega a saturar y sigue disuelta, y porque en una red ordenada encajan mal las moléculas distintas (lo viste en «Disoluciones y solubilidad a fondo»). Lo que lo estropea:
+La cristalización purifica porque la impureza no llega a saturar y sigue disuelta, y porque en una red ordenada encajan mal las moléculas distintas (lo viste en «Disoluciones y concentración»). Lo que lo estropea:
 
 | Problema | Qué pasa | De dónde viene |
 |---|---|---|
@@ -119,7 +149,7 @@ La cristalización purifica porque la impureza no llega a saturar y sigue disuel
 La clave de las dos primeras: **lo que está dentro del cristal o del aglomerado no se quita lavando**. El lavado solo limpia la superficie. Por eso un lote cristalizado deprisa puede dar impurezas altas aunque el lavado haya sido perfecto.
 
 ### La forma cristalina: por qué importa aquí
-La misma molécula puede cristalizar en distintas formas, los **polimorfos** (*polymorphs*). Las técnicas para distinguirlas y qué es un solvato están en «Polimorfismo, sales y solvatos a fondo». Aquí, lo que toca a la cristalización.
+La misma molécula puede cristalizar en distintas formas, los **polimorfos** (*polymorphs*). Las técnicas para distinguirlas y qué es un solvato están en «Polimorfismo, sales y solvatos». Aquí, lo que toca a la cristalización.
 
 ICH Q6A, la guía de especificaciones de principios activos nuevos, dice en su apartado 3.3.1 c) que, cuando las diferencias entre formas afectan al comportamiento del medicamento, a su biodisponibilidad o a su estabilidad, hay que especificar el estado sólido adecuado. Su árbol de decisión 4 lo ordena así:
 
@@ -159,6 +189,12 @@ Cualquier valor fuera de rango se anota tal cual, con hora y aviso: ICH Q7 pide 
 Los números de esta lección son de ejemplo para entender. En planta manda siempre el procedimiento vigente (SOP) y la hoja de producción de tu lote.
 `,
   plant: `
+"Disolver a 70 °C. Filtrar en caliente por filtro de cartucho de 1 µm (clarificación). Enfriar a 55 °C, sembrar con 0,3 kg de forma A, mantener 1 h. Enfriar a 0–5 °C en ≥ 5 h (rampa automática). Mantener 2 h y centrifugar". Si la rampa se interrumpe, el operador lo anota y avisa: un enfriamiento brusco es una posible desviación.
+
+---
+
+**A fondo.**
+
 Turno de tarde. En el cristalizador vitrificado ficticio **R-102** tienes la disolución del lote FX-101: unos 420 L a 80 °C, recién pasados por el filtro de cartucho F-301. Todos los valores son de ejemplo.
 
 Pones la rampa hasta 60 °C en automático. A 60,5 °C la masa está transparente: bien, todavía no ha nucleado. Tu compañero y tú comprobáis la etiqueta de la semilla (forma especificada, lote aprobado, cantidad de la hoja), sembráis por la boca de carga con nitrógeno y anotáis 60,5 °C y la hora. A los diez minutos la masa empieza a enturbiarse de forma pareja: la semilla ha agarrado.
@@ -168,6 +204,15 @@ Arrancas la rampa de 120 minutos hacia 2 °C. A 35 °C salta una alarma: la dife
 La rampa termina en 128 minutos, a 2 °C. Mantienes 60 minutos. En la centrífuga C-201 la torta escurre como siempre y el agua de lavado sale a 4 °C. En la hoja quedan la siembra, la rampa real, la alarma con su hora y el aviso dado.
 `,
   batchRecord: `
+- Temperatura de disolución, de siembra y final; perfil de enfriamiento (gráfico del sistema de control distribuido, DCS, adjunto).
+- Lote y cantidad de semilla.
+- Tiempo de maduración y aspecto (aparición de cristales).
+- Volumen y destino de las aguas madres.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) de una cristalización por enfriamiento con siembra verás y anotarás:
 
 - **Disolución**: temperatura alcanzada, aspecto transparente y hora; filtración en caliente (filtro y presión diferencial).
@@ -182,7 +227,16 @@ En la hoja de producción (*batch record*) de una cristalización por enfriamien
 
 Siempre el valor real que marca el instrumento, nunca el de la consigna.
 `,
+  esencial: { minutes: 18, quiz: 3, summary: "El paso que purifica el API y decide su forma cristalina y su tamaño de partícula." },
   terms: [
+    { es: "Cristalización", en: "Crystallization", def: "Formación de cristales sólidos a partir de una solución." },
+    { es: "Aguas madres", en: "Mother liquor", def: "Líquido que queda tras separar los cristales; contiene las impurezas." },
+    { es: "Sobresaturación", en: "Supersaturation", def: "Estado en que hay más soluto disuelto del que admite la solución." },
+    { es: "Antidisolvente", en: "Antisolvent", def: "Líquido en el que el producto es poco soluble y que provoca su cristalización." },
+    { es: "Nucleación", en: "Nucleation", def: "Formación de los primeros cristales." },
+    { es: "Maduración", en: "Aging / digestion", def: "Mantener la suspensión con agitación para que los cristales crezcan." },
+    { es: "Separación en aceite", en: "Oiling out", def: "El producto se separa como líquido aceitoso en vez de como cristal." },
+    { es: "Clarificación", en: "Clarification / polish filtration", def: "Filtración de la solución para quitar partículas antes de cristalizar." },
     { es: "Curva de solubilidad", en: "Solubility curve", def: "Gráfico de cuánto producto cabe disuelto a cada temperatura; cada punto es una disolución saturada." },
     { es: "Temperatura de saturación", en: "Saturation temperature", def: "Temperatura a la que una disolución de concentración dada queda justo saturada; por debajo está sobresaturada." },
     { es: "Zona metaestable", en: "Metastable zone", def: "Franja por debajo de la saturación donde los cristales existentes crecen pero casi no nacen cristales nuevos." },
@@ -195,10 +249,31 @@ Siempre el valor real que marca el instrumento, nunca el de la consigna.
     { es: "Oclusión", en: "Occlusion / inclusion", def: "Aguas madres atrapadas dentro de un cristal que creció demasiado deprisa; no se quitan lavando." },
     { es: "Aglomerado", en: "Agglomerate", def: "Grupo de cristales pegados entre sí que puede encerrar aguas madres en sus huecos." },
     { es: "Incrustación", en: "Encrustation", def: "Costra de producto cristalizado sobre la pared fría del equipo; frena el paso del calor." },
-    { es: "Separación en aceite", en: "Oiling out", def: "El producto se separa como un líquido aceitoso en vez de como cristal, normalmente por sobresaturación muy alta." },
     { es: "Medida en línea", en: "In-line measurement", def: "Medida con el sensor dentro del proceso, sin sacar la muestra; la guía PAT de la FDA la distingue de on-line y at-line." },
   ],
   quiz: [
+    {
+      kind: "number",
+      q: "Solubilidad 120 g/L a 60 °C y 15 g/L a 5 °C, 500 L de solución saturada a 60 °C. ¿Cuántos kg cristalizan como máximo al enfriar a 5 °C?",
+      answer: 52.5,
+      tolerance: 0.01,
+      unit: "kg",
+      explain: "(120 − 15) × 500 = 52 500 g = 52,5 kg.",
+    },
+    {
+      kind: "choice",
+      q: "Enfriar de golpe en vez de seguir la rampa suele dar…",
+      options: ["Cristales más grandes y puros","Cristales finos que filtran mal, atrapan impurezas o una forma distinta","Más rendimiento sin inconvenientes","Nada distinto"],
+      answer: 1,
+      explain: "La sobresaturación brusca dispara la nucleación: cristales pequeños e impuros.",
+    },
+    {
+      kind: "choice",
+      q: "¿Dónde quedan la mayoría de las impurezas tras cristalizar?",
+      options: ["En los cristales","En las aguas madres","En el condensador","En el aire"],
+      answer: 1,
+      explain: "Por eso además se lava la torta: para quitar las aguas madres que la mojan.",
+    },
     {
       kind: "number",
       q: "Una disolución lleva 290 g/L de producto. Según la curva de ejemplo, la solubilidad es 220 g/L a 60 °C y 430 g/L a 70 °C. Interpolando en línea recta, ¿a qué temperatura queda saturada?",
@@ -250,48 +325,28 @@ Siempre el valor real que marca el instrumento, nunca el de la consigna.
     {
       kind: "choice",
       q: "La hoja pide sembrar a 58–62 °C y la disolución está saturada a unos 64 °C. Por un error de lectura siembras a 68 °C. ¿Qué es lo más probable?",
-      options: [
-        "La semilla se disuelve y es como no haber sembrado",
-        "La semilla crece mejor porque hay más producto disuelto",
-        "Se forma un aceite en lugar de cristales al momento",
-        "Cristaliza de golpe todo el lote en pocos segundos",
-      ],
+      options: ["La semilla se disuelve y es como no haber sembrado","La semilla crece mejor porque hay más producto disuelto","Se forma un aceite en lugar de cristales al momento","Cristaliza de golpe todo el lote en pocos segundos"],
       answer: 0,
       explain: "A 68 °C la disolución está insaturada: la semilla se disuelve. Se anota y se avisa; no se improvisa otra siembra sin instrucción.",
     },
     {
       kind: "choice",
       q: "Un lote cristalizado de golpe da impurezas altas aunque el lavado de la torta fue correcto. ¿Cuál es la explicación más probable?",
-      options: [
-        "El agua de lavado estaba demasiado fría y no disolvió nada",
-        "Hay aguas madres atrapadas dentro de cristales y aglomerados",
-        "La semilla era de la forma cristalina correcta y aprobada",
-        "La centrífuga giró a más velocidad de la habitual ese día",
-      ],
+      options: ["El agua de lavado estaba demasiado fría y no disolvió nada","Hay aguas madres atrapadas dentro de cristales y aglomerados","La semilla era de la forma cristalina correcta y aprobada","La centrífuga giró a más velocidad de la habitual ese día"],
       answer: 1,
       explain: "Al crecer deprisa, los cristales y aglomerados encierran aguas madres con impurezas. Eso está dentro y el lavado solo limpia la superficie.",
     },
     {
       kind: "choice",
       q: "Durante la rampa salta una alarma de diferencia excesiva entre camisa y masa. ¿Qué riesgo de producto vigila esa alarma, además del choque térmico?",
-      options: [
-        "Que el producto se disuelva otra vez en las aguas madres",
-        "Que la semilla cambie de forma cristalina en la camisa",
-        "Que el producto cristalice sobre la pared fría e incruste",
-        "Que suba la presión del reactor por encima del tarado",
-      ],
+      options: ["Que el producto se disuelva otra vez en las aguas madres","Que la semilla cambie de forma cristalina en la camisa","Que el producto cristalice sobre la pared fría e incruste","Que suba la presión del reactor por encima del tarado"],
       answer: 2,
       explain: "Junto a la pared fría el líquido está más sobresaturado y el producto cristaliza allí: incrustaciones que frenan el calor y se sueltan a trozos.",
     },
     {
       kind: "choice",
       q: "En la mirilla ves gotas aceitosas en vez de cristales durante el enfriamiento. ¿Qué haces?",
-      options: [
-        "Subo la agitación al máximo para romper las gotas",
-        "Bajo la camisa al mínimo para que cristalice ya",
-        "Añado más semilla de otro lote que tengo a mano",
-        "Lo anoto con hora y temperatura y aviso al responsable",
-      ],
+      options: ["Subo la agitación al máximo para romper las gotas","Bajo la camisa al mínimo para que cristalice ya","Añado más semilla de otro lote que tengo a mano","Lo anoto con hora y temperatura y aviso al responsable"],
       answer: 3,
       explain: "Es separación en aceite (oiling out): el aceite disuelve impurezas y el producto puede salir impuro. Se anota y se avisa; no se improvisa.",
     },

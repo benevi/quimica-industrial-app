@@ -3,14 +3,13 @@ import type { Lesson } from "./types";
 export const energiaYCalor: Lesson = {
   slug: "energia-y-calor",
   level: 1,
-  order: 2.2,
+  order: 2,
   title: "Energía, calor y temperatura: julios, kilovatios y calor específico",
   titleEn: "Energy, heat and temperature",
-  minutes: 20,
-  summary:
-    "Qué es la energía y el trabajo, por qué calor y temperatura no son lo mismo, la potencia en kW y la energía en kWh, el calor específico del agua y del tolueno, la fórmula Q = m × cp × ΔT con cuatro ejemplos de planta y cómo entra y sale el calor de un reactor por la camisa.",
+  minutes: 16,
+  summary: "Qué es la energía y el trabajo, por qué calor y temperatura no son lo mismo, la potencia en kW y la energía en kWh, el calor específico del agua y del tolueno, la fórmula Q = m × cp × ΔT con cuatro ejemplos de planta y cómo entra y sale el calor de un reactor por la camisa.",
   body: `
-En planta pasas el turno calentando y enfriando: subir la masa del reactor a reflujo, bajarla para cristalizar, secar una torta con la camisa caliente. Todo eso es mover **energía**. Esta lección te da las palabras y una sola fórmula para entenderlo. Se apoya en dos lecciones anteriores: en «Unidades de medida a fondo: el SI, las conversiones de planta y los errores que cuestan caro» viste el julio y el vatio, y en «La materia a fondo: estados, cambios de estado y mezclas» que la temperatura mide lo que se agitan las partículas.
+En planta pasas el turno calentando y enfriando: subir la masa del reactor a reflujo, bajarla para cristalizar, secar una torta con la camisa caliente. Todo eso es mover **energía**. Esta lección te da las palabras y una sola fórmula para entenderlo. Se apoya en dos lecciones anteriores: en «Unidades y conversiones» viste el julio y el vatio, y en «La materia y sus estados» que la temperatura mide lo que se agitan las partículas.
 
 ### Qué es la energía
 La **energía** (*energy*) es lo que permite mover algo o cambiarlo. El libro de instrumentación de Tony Kuphaldt la describe como «lo que permite o produce movimiento», incluido el movimiento de los átomos dentro de una sustancia. Tiene muchas formas y pasa de una a otra:
@@ -24,17 +23,7 @@ La regla de oro es la **conservación de la energía** (*conservation of energy*
 ### Trabajo: empujar a lo largo de un camino
 El **trabajo** (*work*) es la energía que se gasta al empujar algo y moverlo en la dirección del empuje. Subir un saco a la tolva es trabajo; sujetarlo quieto, no.
 
-Su unidad, como la de cualquier energía, es el **julio** (*joule*, J): empujar con un newton a lo largo de un metro, como viste en «Unidades de medida a fondo». Un ejemplo para hacerte una idea: un saco de 25 kg pesa 25 × 9,81 = 245 newtons, así que subirlo un metro cuesta unos **245 J**. Un julio es poquísimo; por eso en planta se cuenta en kilojulios (kJ, mil julios) y megajulios (MJ, un millón).
-
-### Calor y temperatura no son lo mismo
-En la calle se dice «hace calor» por «hace mucha temperatura». En planta hay que separarlas:
-
-- La **temperatura** (*temperature*) dice **lo agitadas que están** las partículas de una cosa. Se mide con un termómetro, en °C.
-- El **calor** (*heat*) es **energía que pasa** de un cuerpo a otro porque están a distinta temperatura. Se mide en julios.
-
-Piensa en una taza de café a 80 °C y en una piscina a 25 °C. El café está a más temperatura, pero la piscina guarda muchísima más energía, porque tiene muchísima más agua. Si echas el café en la piscina, la piscina apenas se calienta: hay poco calor que repartir entre mucha masa.
-
-El calor siempre viaja **de lo caliente a lo frío**, solo, sin que nadie lo empuje. Deja la taza en la mesa: el café se enfría, la mesa y el aire se templan un poco, y el paso de calor se para cuando todo está a la misma temperatura. Sin diferencia de temperatura no pasa calor. Para sacar calor de algo frío y echarlo a algo más caliente hace falta una máquina que gaste energía, como la enfriadora de la planta (lo verás en «Intercambio de calor y frío a fondo: cómo se calienta y se enfría un proceso»).
+Su unidad, como la de cualquier energía, es el **julio** (*joule*, J): empujar con un newton a lo largo de un metro, como viste en «Unidades y conversiones». Un ejemplo para hacerte una idea: un saco de 25 kg pesa 25 × 9,81 = 245 newtons, así que subirlo un metro cuesta unos **245 J**. Un julio es poquísimo; por eso en planta se cuenta en kilojulios (kJ, mil julios) y megajulios (MJ, un millón).
 
 ### Potencia: lo rápido que pasa la energía
 Imagina que llenas un cubo con un grifo. El agua del cubo es la **energía**; lo abierto que está el grifo es la **potencia** (*power*): cuánta energía pasa cada segundo.
@@ -55,18 +44,6 @@ De ahí sale el **kilovatio hora** (*kilowatt-hour*, kWh), la unidad de la factu
 
 Un hervidor de agua de 2 kW (valor de ejemplo) encendido 3 minutos gasta 2 kJ/s × 180 s = **360 kJ**, que son 0,1 kWh. No confundas kW con kWh: el primero es el grifo; el segundo, el agua del cubo.
 
-### Calor específico: lo que cuesta calentar cada sustancia
-Con la misma camisa, un reactor lleno de tolueno se calienta antes que uno lleno de agua. Cada sustancia «pide» una cantidad distinta de energía para subir un grado. Esa cantidad es el **calor específico** (*specific heat capacity*, cp): la energía que hace falta para subir **1 °C un kilo** de sustancia. El Real Decreto 2032/2009 la llama **capacidad térmica másica** y le da la unidad J/(kg·K); en planta se usa kJ/(kg·K). Recuerda que una subida de 1 °C es igual que una de 1 K.
-
-| Sustancia (líquida, a unos 25 °C) | Calor específico |
-|---|---|
-| Agua | 4,18 kJ/(kg·K) |
-| Metanol | 2,53 kJ/(kg·K) |
-| Acetona | 2,18 kJ/(kg·K) |
-| Tolueno | 1,70 kJ/(kg·K) |
-
-El agua es la que más cuesta calentar de la tabla: hacen falta 4,18 kJ para subir un grado un kilo. Eso son unas diecisiete veces los 245 J de subir el saco de 25 kg a un metro. El tolueno necesita menos de la mitad que el agua. Cuanto **más bajo** es el calor específico, **más fácil** es calentar y enfriar la sustancia, y más sube su temperatura con el mismo calor. El calor específico cambia algo con la temperatura; el valor de tu producto lo da su ficha o el procedimiento. En otras lecciones verás 2,0 kJ/(kg·K) como valor de ejemplo para un disolvente: está dentro de este rango.
-
 ### La fórmula del calor sensible
 El calor que cambia la temperatura de algo sin cambiar su estado se llama **calor sensible** (*sensible heat*), porque se nota en el termómetro. Se calcula así:
 
@@ -74,7 +51,7 @@ El calor que cambia la temperatura de algo sin cambiar su estado se llama **calo
 
 - **Q**: el calor que entra o sale, en kJ.
 - **m**: la masa, en kg.
-- **cp**: el calor específico, en kJ/(kg·K).
+- **cp**: el **calor específico** (*specific heat capacity*), en kJ/(kg·K): la energía que hace falta para subir 1 °C un kilo de esa sustancia. Cada sustancia tiene el suyo: el agua, 4,18; el tolueno, 1,70. Cuanto más alto, más le cuesta calentarse y enfriarse. Cómo pasa ese calor por la pared de la camisa se ve en «Intercambio de calor y frío».
 - **ΔT** («delta T»): cuántos grados sube o baja, temperatura final menos inicial.
 
 Las unidades se tachan solas: kg × kJ/(kg·K) × K deja kJ.
@@ -93,7 +70,7 @@ Con el mismo calor y la misma masa, el tolueno sube unas 2,5 veces más. Por eso
 **Ejemplo 4: enfriar.** Hay que enfriar 800 kg de tolueno de 60 a 20 °C. ΔT = 20 − 60 = −40 °C, y Q = 800 × 1,70 × (−40) = −54 400 kJ. El signo menos dice que el calor **sale**: la camisa tiene que **retirar 54 400 kJ**.
 
 ### Calor latente: cuando el termómetro se para
-En «La materia a fondo» viste la meseta: mientras un líquido hierve, el calor se gasta en convertirlo en vapor y la temperatura no sube. Ese es el **calor latente** (*latent heat*), y la fórmula Q = m × cp × ΔT no sirve para él; sus números los verás en «Vapor y calderas a fondo: el servicio que calienta la planta».
+En «La materia y sus estados» viste la meseta: mientras un líquido hierve, el calor se gasta en convertirlo en vapor y la temperatura no sube. Ese es el **calor latente** (*latent heat*), y la fórmula Q = m × cp × ΔT no sirve para él; sus números los verás en «Calor, vapor e intercambiadores».
 
 ### Cómo entra y sale el calor de un reactor
 El reactor tiene una **camisa** (*jacket*): una segunda pared alrededor, por la que circula vapor, agua o un fluido térmico. El calor cruza la pared del reactor desde el lado caliente al frío. Para calentar, la camisa va más caliente que la masa; para enfriar, más fría. Cuánto calor pasa cada segundo depende de cuatro cosas:
@@ -105,7 +82,7 @@ El reactor tiene una **camisa** (*jacket*): una segunda pared alrededor, por la 
 
 Y a veces el calor nace dentro: una reacción que desprende calor lo suelta en la masa, y la camisa tiene que llevárselo al mismo ritmo.
 
-Lo verás con números en el nivel 11 («Vapor y calderas a fondo: el servicio que calienta la planta» e «Intercambio de calor y frío a fondo: cómo se calienta y se enfría un proceso») y en el nivel 12 («El reactor a fondo: agitación, intercambio de calor y protecciones», con la fórmula de la camisa, y «Agitación a fondo: rodetes, potencia y mezcla en el reactor»).
+Lo verás con números en el nivel 11 («Calor, vapor e intercambiadores» e «Intercambio de calor y frío») y en el nivel 12 («El reactor y sus servicios», con la fórmula de la camisa, y «Agitación a fondo: rodetes, potencia y mezcla en el reactor»).
 
 ### Lo que hace el operador
 - Mira siempre **dos temperaturas**: la de la masa y la de la camisa. La diferencia te dice si el calor está pasando.
@@ -156,18 +133,6 @@ En la hoja de producción (*batch record*) no apuntas julios ni kilovatios: apun
       explain: "Q = m × cp × ΔT = 500 × 4,18 × 30 = 62700 kJ.",
     },
     {
-      kind: "choice",
-      q: "Das la misma cantidad de calor a 200 kg de agua (cp = 4,18) y a 200 kg de tolueno (cp = 1,70), los dos a 20 °C. ¿Qué pasa?",
-      options: [
-        "Los dos suben lo mismo, porque tienen la misma masa y el mismo calor",
-        "El tolueno sube unas 2,5 veces más, porque su calor específico es menor",
-        "El agua sube más, porque su calor específico es más alto que el del tolueno",
-        "Ninguno cambia de temperatura hasta que empiezan a hervir los dos",
-      ],
-      answer: 1,
-      explain: "ΔT = Q / (m × cp): con el mismo Q y la misma m, sube más el de cp más bajo. 4,18 / 1,70 = 2,46, así que el tolueno sube unas 2,5 veces más.",
-    },
-    {
       kind: "number",
       q: "¿Cuánto calor hace falta para calentar 200 kg de tolueno (cp = 1,70 kJ/(kg·K)) de 20 a 50 °C?",
       answer: 10200,
@@ -201,37 +166,15 @@ En la hoja de producción (*batch record*) no apuntas julios ni kilovatios: apun
     },
     {
       kind: "choice",
-      q: "Una chispa diminuta está muy caliente y un depósito de 2000 kg de agua está a 40 °C. ¿Qué es correcto?",
-      options: [
-        "La chispa tiene más temperatura y también guarda más energía que el agua",
-        "Los dos guardan la misma energía, porque los dos están calientes",
-        "El agua tiene más temperatura, porque tiene mucha más masa que la chispa",
-        "La chispa tiene más temperatura, pero el agua guarda mucha más energía",
-      ],
-      answer: 3,
-      explain: "La temperatura dice lo agitadas que están las partículas; la energía guardada depende además de la masa y del calor específico. La chispa es diminuta y el depósito, enorme.",
-    },
-    {
-      kind: "choice",
       q: "Calientas un reactor con la camisa a 80 °C. La masa sube rápido al principio y cada vez más despacio al acercarse a 75 °C. ¿Por qué?",
-      options: [
-        "Porque baja la diferencia de temperatura entre camisa y masa y pasa menos calor",
-        "Porque el calor específico de la masa se multiplica al acercarse a 75 °C",
-        "Porque la camisa deja de calentar cuando la masa pasa de 70 °C",
-        "Porque el termómetro de masa pierde precisión a temperaturas altas",
-      ],
+      options: ["Porque baja la diferencia de temperatura entre camisa y masa y pasa menos calor","Porque el calor específico de la masa se multiplica al acercarse a 75 °C","Porque la camisa deja de calentar cuando la masa pasa de 70 °C","Porque el termómetro de masa pierde precisión a temperaturas altas"],
       answer: 0,
       explain: "El calor pasa por la diferencia de temperatura: cuanto más se acerca la masa a la camisa, menor es esa diferencia y menos calor entra cada segundo. Los últimos grados son los más lentos.",
     },
     {
       kind: "choice",
       q: "La camisa está a su consigna, bien caliente, pero la masa casi no sube. Ves que el agitador está parado. ¿Qué es lo más probable?",
-      options: [
-        "El calor específico de la masa ha bajado y ya no se puede calentar",
-        "La masa ha llegado a su meseta de ebullición y es normal que no suba",
-        "Sin agitar, el líquido junto a la pared no se renueva y pasa mucho menos calor",
-        "La camisa enfría en vez de calentar porque el agitador manda sobre ella",
-      ],
+      options: ["El calor específico de la masa ha bajado y ya no se puede calentar","La masa ha llegado a su meseta de ebullición y es normal que no suba","Sin agitar, el líquido junto a la pared no se renueva y pasa mucho menos calor","La camisa enfría en vez de calentar porque el agitador manda sobre ella"],
       answer: 2,
       explain: "La agitación es uno de los factores de los que depende el paso de calor en un reactor (NTP 528). Agitador parado: menos calor y mezcla desigual. Se avisa y se sigue el procedimiento.",
     },

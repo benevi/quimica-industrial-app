@@ -7,8 +7,7 @@ export const fluidosAFondo: Lesson = {
   title: "Fluidos a fondo: presión, caudal y por qué un líquido se mueve por una tubería",
   titleEn: "Fluids in depth: pressure, flow rate and why a liquid moves through a pipe",
   minutes: 38,
-  summary:
-    "Qué es la presión y cuánta da una columna de líquido, cómo se calculan el caudal y la velocidad en un tubo, qué son la viscosidad y la pérdida de carga, y cómo se mueve un líquido por gravedad, con nitrógeno, con vacío o con bomba.",
+  summary: "Qué es la presión y cuánta da una columna de líquido, cómo se calculan el caudal y la velocidad en un tubo, qué son la viscosidad y la pérdida de carga, y cómo se mueve un líquido por gravedad, con nitrógeno, con vacío o con bomba.",
   body: `
 En una planta casi todo consiste en mover líquidos: cargar un disolvente, pasar un reactor a la centrífuga, vaciar un depósito. La idea que lo resume todo: **un líquido solo se mueve si algo lo empuja, y va de donde hay más presión a donde hay menos**. Las lecciones siguientes (tuberías y válvulas, bombas) cuentan con qué equipos se hace. Aquí va la base.
 
@@ -49,7 +48,7 @@ La misma fuerza y 400 veces más presión.
 
 **La fuerza sobre una tapa.** Al revés: fuerza = presión × superficie. Una boca de hombre redonda de 0,5 m de diámetro mide 3,1416 × 0,25 × 0,25 = 0,196 m². Con solo 0,5 bar dentro (50000 Pa), el gas la empuja con 50000 × 0,196 = 9817 N: lo que pesa una masa de unos 1000 kg. Por eso antes de abrir un equipo se comprueba que está a presión ambiente.
 
-**Absoluta, manométrica y vacío.** La lección de inertización a fondo lo explica con detalle. En resumen: la manométrica (*gauge pressure*, bar g) cuenta desde la presión del ambiente y la absoluta (*absolute pressure*, bar a) desde el vacío total; absoluta = manométrica + atmosférica. El vacío (*vacuum*) es cualquier presión por debajo de la del ambiente. Para mover un líquido lo que cuenta es la **diferencia** de presión entre los dos extremos, que sale igual en absoluta que en manométrica si no mezclas las dos.
+**Absoluta, manométrica y vacío.** La lección «Carga e inertización del reactor» lo explica con detalle. En resumen: la manométrica (*gauge pressure*, bar g) cuenta desde la presión del ambiente y la absoluta (*absolute pressure*, bar a) desde el vacío total; absoluta = manométrica + atmosférica. El vacío (*vacuum*) es cualquier presión por debajo de la del ambiente. Para mover un líquido lo que cuenta es la **diferencia** de presión entre los dos extremos, que sale igual en absoluta que en manométrica si no mezclas las dos.
 
 ### La presión que da el propio líquido
 Si buceas, notas más presión en los oídos cuanto más bajas: es el peso del agua que tienes encima. Eso es la **presión hidrostática** (*hydrostatic pressure*):
@@ -262,12 +261,7 @@ Se anota lo que marca el instrumento, con su unidad, en el momento. Si la cantid
     {
       kind: "choice",
       q: "Dos depósitos abiertos tienen 3 m de altura del mismo líquido. Uno es estrecho y el otro muy ancho. ¿Dónde hay más presión en el fondo?",
-      options: [
-        "En los dos igual: solo cuenta la altura de líquido",
-        "En el ancho, porque contiene más kilos de líquido",
-        "En el estrecho, porque el peso se concentra más",
-        "No se puede saber sin conocer los litros de cada uno",
-      ],
+      options: ["En los dos igual: solo cuenta la altura de líquido","En el ancho, porque contiene más kilos de líquido","En el estrecho, porque el peso se concentra más","No se puede saber sin conocer los litros de cada uno"],
       answer: 0,
       explain: "La presión hidrostática es densidad × g × altura. El depósito ancho tiene más peso de líquido pero también más fondo donde repartirlo, y se compensa.",
     },
@@ -298,12 +292,7 @@ Se anota lo que marca el instrumento, con su unidad, en el momento. Si la cantid
     {
       kind: "choice",
       q: "Una tubería pasa de 50 mm a 25 mm de diámetro interior y el caudal no cambia. ¿Qué hace la velocidad del líquido en el tramo estrecho?",
-      options: [
-        "Se queda igual, porque el caudal es el mismo en los dos",
-        "Se multiplica por cuatro, porque el área es la cuarta parte",
-        "Se multiplica por dos, porque el diámetro es la mitad",
-        "Se divide entre cuatro, porque el tubo frena el líquido",
-      ],
+      options: ["Se queda igual, porque el caudal es el mismo en los dos","Se multiplica por cuatro, porque el área es la cuarta parte","Se multiplica por dos, porque el diámetro es la mitad","Se divide entre cuatro, porque el tubo frena el líquido"],
       answer: 1,
       explain: "Con la mitad de diámetro el área es la cuarta parte. Como el caudal (velocidad × área) es el mismo, la velocidad se multiplica por cuatro.",
     },
@@ -326,24 +315,14 @@ Se anota lo que marca el instrumento, con su unidad, en el momento. Si la cantid
     {
       kind: "choice",
       q: "¿Por qué con vacío no se puede subir agua mucho más de unos 10 m, por bueno que sea el vacío?",
-      options: [
-        "Porque las bombas de vacío de planta no tienen potencia para más",
-        "Porque el agua se vuelve más densa y pesada al estar en vacío",
-        "Porque quien empuja es la atmósfera, y solo sostiene unos 10 m",
-        "Porque por encima de 10 m el tubo siempre deja entrar el aire",
-      ],
+      options: ["Porque las bombas de vacío de planta no tienen potencia para más","Porque el agua se vuelve más densa y pesada al estar en vacío","Porque quien empuja es la atmósfera, y solo sostiene unos 10 m","Porque por encima de 10 m el tubo siempre deja entrar el aire"],
       answer: 2,
       explain: "El vacío no tira: empuja la presión atmosférica sobre el origen. Su máximo es 101325 / (1000 × 9,81) = 10,33 m de agua, y en la práctica menos.",
     },
     {
       kind: "choice",
       q: "Estás trasvasando con bomba por una línea larga y tienes que cortar. ¿Cómo evitas el golpe de ariete?",
-      options: [
-        "Cierro la válvula de bola de golpe para que el corte sea limpio",
-        "Paro la bomba y abro enseguida todas las válvulas de la línea",
-        "Dejo la bomba en marcha y cierro rápido la válvula de aspiración",
-        "Bajo el caudal y cierro despacio, como indica el procedimiento",
-      ],
+      options: ["Cierro la válvula de bola de golpe para que el corte sea limpio","Paro la bomba y abro enseguida todas las válvulas de la línea","Dejo la bomba en marcha y cierro rápido la válvula de aspiración","Bajo el caudal y cierro despacio, como indica el procedimiento"],
       answer: 3,
       explain: "El golpe de ariete aparece cuando el líquido en movimiento se frena de golpe. Se evita reduciendo el caudal y cerrando despacio, sobre todo con válvulas de un cuarto de vuelta.",
     },

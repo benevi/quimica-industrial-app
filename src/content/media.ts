@@ -1440,7 +1440,7 @@ export const lessonMedia: Record<string, LessonMedia> = {
     ],
   },
   "toma-de-muestras": {
-    images: ["planta-bidones-api", "guantera"],
+    images: ["planta-bidones-api", "guantera", "micropipeta", "embudo-decantacion"],
   },
   "mantenimiento-gmp": {
     images: ["estacion-consignacion", "disco-ruptura"],
@@ -1508,16 +1508,16 @@ export const lessonMedia: Record<string, LessonMedia> = {
     ],
   },
   "densidad-viscosidad": { images: ["densimetro", "viscosimetro-ubbelohde"] },
-  "atomos-y-tabla-periodica": { images: ["tabla-periodica", "modelo-bohr", "tabla-bloques"] },
-  "acidos-bases-ph": { images: ["phmetro", "indicador-azul-bromotimol"] },
+  "atomos-y-tabla-periodica": { images: ["tabla-periodica", "modelo-bohr", "tabla-bloques", "orbitales-atomicos", "regla-hund"] },
+  "acidos-bases-ph": { images: ["phmetro", "indicador-azul-bromotimol", "indicador-escala-ph", "curvas-valoracion-acido-debil"] },
   "potenciometria-conductimetria": { images: ["phmetro"] },
   "balanzas-y-pesada": { images: ["balanza-analitica"] },
-  "material-volumetrico": { images: ["matraz-aforado", "material-vidrio", "pipeta-aforada", "bureta-esquema"] },
+  "material-volumetrico": { images: ["matraz-aforado", "material-vidrio", "pipeta-aforada", "bureta-esquema", "pipeta-graduada", "micropipeta"] },
   "material-y-seguridad-laboratorio": {
-    images: ["material-vidrio", "vitrina-gases", "epi-gafas", "erlenmeyer"],
+    images: ["material-vidrio", "vitrina-gases", "epi-gafas", "erlenmeyer", "filtracion-vacio-esquema", "kitasato"],
     signs: [{ title: "Señales del laboratorio", ids: ["P022", "M004", "M009", "E011"] }],
   },
-  "cromatografia-principios": { images: ["cromatograma", "tlc-secuencia", "tlc-tinta"] },
+  "cromatografia-principios": { images: ["cromatograma", "tlc-secuencia", "tlc-tinta", "tlc-uv"] },
   hplc: {
     images: ["hplc-equipo", "hplc-antiguo", "cromatograma"],
     videos: [
@@ -1606,61 +1606,28 @@ export const lessonMedia: Record<string, LessonMedia> = {
   },
   "salas-limpias": { images: ["vestuario-sala-limpia"] },
   "pid-y-simbologia": { images: ["pid-real", "valvula-asiento-esquema", "reactor-agitado-esquema"] },
-  "la-materia": { images: ["destilacion-simple", "aceite-agua"] },
-  "materia-a-fondo": { images: ["diagrama-fases-agua", "aceite-agua"] },
-  "atomos-a-fondo": { images: ["orbitales-atomicos", "regla-hund", "tabla-bloques"] },
-  "enlaces-y-polaridad": { images: ["nacl-red", "agua-dipolo"] },
-  "enlaces-a-fondo": { images: ["puentes-hidrogeno", "nacl-poliedros", "agua-dipolo"] },
-  disoluciones: { images: ["curva-solubilidad-cuso4"] },
-  "disoluciones-a-fondo": { images: ["curva-solubilidad-cuso4", "filtracion-vacio-esquema"] },
-  "acidos-bases-a-fondo": { images: ["indicador-escala-ph", "indicador-azul-bromotimol"] },
+  "la-materia": { images: ["destilacion-simple", "aceite-agua", "diagrama-fases-agua"] },
+  "enlaces-y-polaridad": { images: ["nacl-red", "agua-dipolo", "puentes-hidrogeno", "nacl-poliedros"] },
+  disoluciones: { images: ["curva-solubilidad-cuso4", "filtracion-vacio-esquema"] },
   "velocidad-y-catalisis": { images: ["energia-catalizador"] },
-  "cinetica-a-fondo": { images: ["energia-catalizador"] },
-  "oxidacion-reduccion": { images: ["pila-daniell"] },
-  "redox-a-fondo": { images: ["pila-galvanica", "oxido-hierro"] },
+  "oxidacion-reduccion": { images: ["pila-daniell", "pila-galvanica", "oxido-hierro"] },
   "carbono-y-formulas": { images: ["etanol-desarrollada", "etanol-esqueleto"] },
-  "organica-a-fondo": { images: ["etanol-esqueleto", "etanol-desarrollada"] },
-  "disolventes-organicos": { images: ["embudo-decantacion"] },
-  "disolventes-a-fondo": { images: ["rotavapor", "destilacion-vacio-lab"] },
+  "disolventes-organicos": { images: ["embudo-decantacion", "rotavapor", "destilacion-vacio-lab"] },
   "isomeros-y-quiralidad": { images: ["quiralidad-manos"] },
-  "quiralidad-a-fondo": { images: ["quiralidad-manos"] },
-  "polimorfismo-y-sales": { images: ["paracetamol-cristales"] },
-  "polimorfismo-a-fondo": { images: ["paracetamol-cristales", "drx-difractograma"] },
-  "laboratorio-seguridad-a-fondo": { images: ["filtracion-vacio-esquema", "kitasato", "erlenmeyer"] },
-  "volumetrico-a-fondo": { images: ["pipeta-aforada", "pipeta-graduada", "micropipeta"] },
-  "preparacion-muestra-a-fondo": { images: ["micropipeta", "embudo-decantacion"] },
-  "volumetrias-acido-base": { images: ["valoracion-demostracion", "valoracion-fenolftaleina", "bureta-esquema"] },
-  "valoraciones-a-fondo": { images: ["curvas-valoracion-acido-debil", "valoracion-fenolftaleina", "indicador-azul-bromotimol"] },
-  gravimetria: { images: ["desecador"] },
-  "gravimetria-a-fondo": { images: ["mufla", "desecador"] },
-  "espectroscopia-uv-vis": { images: ["espectrofotometro", "cubeta-espectrofotometro"] },
-  "espectroscopia-infrarrojo": { images: ["espectro-ir-etanol"] },
-  "espectroscopia-a-fondo": { images: ["espectro-electromagnetico", "transmitancia", "espectro-ir-etanol"] },
-  "cromatografia-a-fondo": { images: ["tlc-uv", "tlc-secuencia"] },
-  "cromatografia-de-gases": { images: ["cromatografo-gases", "cromatografo-gases-esquema"] },
-  "gc-a-fondo": { images: ["cromatografo-gases-esquema", "gc-ms"] },
-  "otras-tecnicas": { images: ["rmn-etanol", "drx-difractograma"] },
-  "otras-tecnicas-a-fondo": { images: ["rmn-etanol", "gc-ms"] },
+  "polimorfismo-y-sales": { images: ["paracetamol-cristales", "drx-difractograma"] },
+  "volumetrias-acido-base": { images: ["valoracion-demostracion", "valoracion-fenolftaleina", "bureta-esquema", "curvas-valoracion-acido-debil", "indicador-azul-bromotimol"] },
+  gravimetria: { images: ["desecador", "mufla"] },
+  "espectroscopia-uv-vis": { images: ["espectrofotometro", "cubeta-espectrofotometro", "espectro-ir-etanol", "espectro-electromagnetico", "transmitancia"] },
+  "cromatografia-de-gases": { images: ["cromatografo-gases", "cromatografo-gases-esquema", "gc-ms"] },
+  "otras-tecnicas": { images: ["rmn-etanol", "drx-difractograma", "gc-ms", "espectro-electromagnetico", "modelo-bohr"] },
   "punto-de-fusion-dsc": { images: ["punto-fusion", "dsc-termograma"] },
-  "analisis-termico-a-fondo": { images: ["dsc-termograma", "punto-fusion"] },
-  "densidad-y-viscosidad-a-fondo": { images: ["viscosimetro-ubbelohde"] },
   "tamano-de-particula": { images: ["tamices", "tamizadora"] },
-  "tamano-de-particula-a-fondo": { images: ["tamizadora"] },
-  "aspecto-y-solubilidad-a-fondo": { images: ["curva-solubilidad-cuso4"] },
+  "aspecto-solubilidad": { images: ["curva-solubilidad-cuso4"] },
   "microorganismos-y-contaminacion": { images: ["microscopio", "placa-agar-revision"] },
-  "microbiologia-a-fondo": { images: ["microscopio"] },
-  "recuento-microbiano-endotoxinas": { images: ["placa-colonias"] },
-  "ensayos-microbiologicos-a-fondo": { images: ["placa-colonias", "autoclave", "cabina-flujo-laminar"] },
-  "estructura-electronica-a-fondo": { images: ["modelo-bohr", "orbitales-atomicos", "regla-hund", "tabla-bloques"] },
-  "geometria-molecular-a-fondo": { images: ["agua-dipolo", "nacl-red"] },
+  "recuento-microbiano-endotoxinas": { images: ["placa-colonias", "autoclave", "cabina-flujo-laminar"] },
   "diagramas-de-fases-a-fondo": { images: ["diagrama-fases-agua", "curva-solubilidad-cuso4", "punto-fusion"] },
-  "electroquimica-a-fondo": { images: ["pila-daniell", "pila-galvanica", "oxido-hierro"] },
-  "acido-base-avanzado-a-fondo": { images: ["curvas-valoracion-acido-debil", "indicador-azul-bromotimol"] },
-  "ley-de-velocidad-a-fondo": { images: ["energia-catalizador"] },
-  "operaciones-laboratorio-a-fondo": { images: ["filtracion-vacio-esquema", "embudo-decantacion", "destilacion-vacio-lab", "rotavapor"] },
   "identificacion-quimica-a-fondo": { images: ["punto-fusion", "espectro-ir-etanol"] },
   "capa-fina-a-fondo": { images: ["tlc-secuencia", "tlc-tinta", "tlc-uv"] },
-  "espectroscopia-atomica-a-fondo": { images: ["espectro-electromagnetico", "modelo-bohr"] },
   "tecnicas-microbiologicas-a-fondo": { images: ["microscopio", "autoclave", "cabina-flujo-laminar", "placa-colonias"] },
 };
 
@@ -1687,18 +1654,11 @@ const videosComprobados: Record<string, Video[]> = {
   ],
   "el-mol": [
     { id: "JtJvaxM589Y", title: "Concepto de Mol", channel: "Universitat Politècnica de València - UPV", lang: "es", why: "Clase corta de la UPV sobre el concepto de mol, la unidad con la que se mide la cantidad de sustancia. Complementa al otro vídeo: fíjate en cómo se pasa de gramos a moles." },
-  ],
-  "mol-a-fondo": [
     { id: "gZ2vIMDLCLY", title: "Concepto de Mol. (Ejercicios Prácticos)", channel: "Universitat Politècnica de València - UPV", lang: "es", why: "Continuación del vídeo de la UPV sobre el mol, dedicada a resolver ejercicios. Úsalo para practicar los cálculos de esta lección paso a paso." },
-  ],
-  "reactivo-limitante": [
-    { id: "lrw8i0swD58", title: "Ejemplo de problema de reactivo limitante 1", channel: "KhanAcademyEspañol", lang: "es", why: "Ejemplo resuelto de Khan Academy en español de un problema de reactivo limitante. Fíjate en cómo se decide qué reactivo se acaba primero antes de calcular el producto." },
   ],
   "volumetrias-acido-base": [
     { id: "-PxmvoZmrmU", title: "Volumetría de ácido base", channel: "Audiovisuales UNED", lang: "es", why: "Práctica de laboratorio de una universidad pública: se determina el ácido acético de un vinagre comercial con una volumetría ácido-base. Fíjate en el manejo de la bureta y en el viraje del indicador." },
     { id: "2IG-9TsG0ng", title: "Lección 5. Curvas de valoración.", channel: "Universitat Politècnica de València - UPV", lang: "es", why: "Lección de la UPV sobre las curvas de valoración ácido-base. Fíjate en el salto de pH cerca del punto de equivalencia: es lo que localiza el indicador o el electrodo." },
-  ],
-  "valoraciones-a-fondo": [
     { id: "yahSm3eTKR8", title: "Lección 4. Indicadores ácido base.", channel: "Universitat Politècnica de València - UPV", lang: "es", why: "Lección de la UPV sobre los indicadores ácido-base, dentro de su serie de equilibrios ácido-base. Fíjate en por qué cada indicador sirve para un intervalo de pH distinto." },
   ],
   "potenciometria-conductimetria": [
@@ -1706,18 +1666,16 @@ const videosComprobados: Record<string, Video[]> = {
   ],
   "espectroscopia-uv-vis": [
     { id: "xJZIOOkvTOo", title: "Aplicación de la ley de Lambert-Beer en espectroscopía UV-visible", channel: "Universitat Politècnica de València - UPV", lang: "es", why: "La UPV explica cómo se aplica la ley de Lambert-Beer en la espectroscopía de absorción UV-visible, una de las técnicas analíticas principales. Fíjate en la relación entre absorbancia y concentración." },
+    { id: "kSG17jtWKpQ", title: "Fundamentos de la espectroscopia NIR", channel: "MetrohmTV", lang: "es", why: "Metrohm, fabricante de equipos, explica cómo funciona la espectroscopía de infrarrojo cercano (NIR). Fíjate en que no necesita preparar la muestra y mide en menos de un minuto: por eso se usa para identificar materias primas." },
+    { id: "Mw-i9WyjFsU", title: "What are the major differences between infrared and near infrared spectroscopy?", channel: "MetrohmTV", lang: "en", why: "Metrohm compara el infrarrojo medio (IR) con el cercano (NIR): tamaño de muestra, penetración de la luz e información del espectro. Ayuda a no confundir las dos técnicas." },
   ],
   "cromatografia-de-gases": [
     { id: "OTc31pCjtjM", title: "Cromatografía: Cromatografía de gases", channel: "Universitat Politècnica de València - UPV", lang: "es", why: "La UPV introduce la cromatografía como técnica analítica y después se centra en la de gases. Buen resumen antes de entrar en los disolventes residuales." },
-  ],
-  "gc-a-fondo": [
     { id: "ljOctkdC1Dc", title: "Vídeo divulgativo sobre cromatografía de gases con detección de ionización por llama (GC-FID)", channel: "Daura Vega-Moreno ULPGC", lang: "es", why: "Vídeo divulgativo docente de la ULPGC sobre la cromatografía de gases con detector de ionización de llama (GC-FID), el detector habitual para disolventes residuales." },
   ],
   "oxidacion-reduccion": [
     { id: "AfatsvxAE64", title: "Concepto de oxidación y de reducción. Origen y evolución", channel: "Universitat Politècnica de València - UPV", lang: "es", why: "Primer vídeo de contenido del curso de la UPV sobre reacciones redox: qué significa oxidarse y reducirse y cómo ha cambiado el concepto. Fíjate en la definición por ganancia y pérdida de electrones." },
     { id: "axlYMFpWj_4", title: "Concepto de Número de oxidación.", channel: "Universitat Politècnica de València - UPV", lang: "es", why: "La UPV explica los fundamentos del número de oxidación y para qué sirve. Es la herramienta para saber quién se oxida y quién se reduce en una reacción." },
-  ],
-  "redox-a-fondo": [
     { id: "-d5X5oYFKts", title: "Concepto de Número de oxidación. Ejercicios prácticos", channel: "Universitat Politècnica de València - UPV", lang: "es", why: "Ejercicios prácticos de la UPV para determinar números de oxidación. Úsalo para practicar antes de ajustar reacciones redox." },
   ],
   "volumetrias-redox-complexometria": [
@@ -1729,15 +1687,11 @@ const videosComprobados: Record<string, Video[]> = {
   ],
   "grupos-funcionales": [
     { id: "-KczWfFRjCo", title: "Clasificación de los compuestos orgánicos. Grupos funcionales", channel: "Universitat Politècnica de València - UPV", lang: "es", why: "Vídeo del curso de introducción a la química de la UPV que clasifica los compuestos orgánicos por grupos funcionales. Fíjate en cómo reconocer cada grupo en una fórmula." },
-  ],
-  "grupos-funcionales-a-fondo": [
     { id: "YGXgd-ubgOE", title: "Clasificación de los compuestos orgánicos. Grupos funcionales. (Ejercicio práctico-so", channel: "Universitat Politècnica de València - UPV", lang: "es", why: "Ejercicio práctico con soluciones de la UPV para clasificar compuestos orgánicos por su grupo funcional. Úsalo para comprobar que reconoces las familias." },
   ],
   "velocidad-y-catalisis": [
     { id: "sbkw8cgyzqc", title: "Velocidad de una reacción química: Efecto de la temperatura de reacción", channel: "Universitat Politècnica de València - UPV", lang: "es", why: "Experimento de la UPV que muestra cómo la temperatura cambia la velocidad de una reacción. Fíjate en la diferencia de tiempos: es la razón de que en planta se controle tanto la temperatura." },
     { id: "zf6mHX6429I", title: "Velocidad de una reacción química: Efecto de la presencia de un catalizador", channel: "Universitat Politècnica de València - UPV", lang: "es", why: "Experimento de la UPV que muestra el efecto de un catalizador sobre la velocidad de reacción. Fíjate en que el catalizador acelera la reacción sin gastarse." },
-  ],
-  "cinetica-a-fondo": [
     { id: "_q_aKZvP3HQ", title: "Velocidad de una reacción química: Efecto de la concentración de un reactivo", channel: "Universitat Politècnica de València - UPV", lang: "es", why: "Experimento de la UPV sobre el efecto de la concentración de un reactivo en la velocidad de reacción. Complementa los de temperatura y catalizador." },
   ],
   "equilibrio-quimico": [
@@ -1775,11 +1729,7 @@ const videosComprobados: Record<string, Video[]> = {
   "calor-de-reaccion": [
     { id: "sRuz9bzBrtY", title: "CSB Safety Video: Reactive Hazards", channel: "USCSB", lang: "en", why: "Vídeo de seguridad del CSB sobre los peligros de las reacciones químicas descontroladas (reactive hazards). Complementa el caso T2: fíjate en las lecciones generales que saca para cualquier planta." },
   ],
-  "espectroscopia-infrarrojo": [
-    { id: "kSG17jtWKpQ", title: "Fundamentos de la espectroscopia NIR", channel: "MetrohmTV", lang: "es", why: "Metrohm, fabricante de equipos, explica cómo funciona la espectroscopía de infrarrojo cercano (NIR). Fíjate en que no necesita preparar la muestra y mide en menos de un minuto: por eso se usa para identificar materias primas." },
-    { id: "Mw-i9WyjFsU", title: "What are the major differences between infrared and near infrared spectroscopy?", channel: "MetrohmTV", lang: "en", why: "Metrohm compara el infrarrojo medio (IR) con el cercano (NIR): tamaño de muestra, penetración de la luz e información del espectro. Ayuda a no confundir las dos técnicas." },
-  ],
-  "karl-fischer-a-fondo": [
+  "karl-fischer": [
     { id: "vY3YqZseblU", title: "Karl Fischer Titration - How to carry out the titer determination using water (volume addition)?", channel: "MetrohmTV", lang: "en", why: "Metrohm muestra cómo se determina el título del reactivo Karl Fischer volumétrico añadiendo agua pura. Es el paso que hace fiable el resultado de agua de tu lote." },
   ],
   "gravimetria": [
@@ -1797,6 +1747,7 @@ const videosComprobados: Record<string, Video[]> = {
   "ecuaciones-y-estequiometria": [
     { id: "w7xKFA3kFb0", title: "Ecuaciones químicas y reacciones químicas", channel: "Universitat Politècnica de València - UPV", lang: "es", why: "Vídeo del curso de introducción a la química de la UPV sobre ecuaciones y reacciones químicas. Fíjate en qué representa cada parte de una ecuación: reactivos, productos y coeficientes." },
     { id: "WUydXHlNNXo", title: "Ajuste de ecuaciones químicas", channel: "Universitat Politècnica de València - UPV", lang: "es", why: "Continuación del curso de la UPV: cómo se ajustan las ecuaciones químicas. Es el paso previo a cualquier cálculo de cantidades." },
+    { id: "lrw8i0swD58", title: "Ejemplo de problema de reactivo limitante 1", channel: "KhanAcademyEspañol", lang: "es", why: "Ejemplo resuelto de Khan Academy en español de un problema de reactivo limitante. Fíjate en cómo se decide qué reactivo se acaba primero antes de calcular el producto." },
   ],
   "disoluciones": [
     { id: "kolWsU_-UxM", title: "Disoluciones", channel: "Universitat Politècnica de València - UPV", lang: "es", why: "Vídeo sobre disoluciones del curso de introducción a la química de la UPV. Úsalo como repaso de la lección." },
@@ -1818,7 +1769,7 @@ const videosComprobados: Record<string, Video[]> = {
   "acidos-bases-ph": [
     { id: "oda2K4IFBaE", title: "Introduction to pH", channel: "Khan Academy", lang: "en", why: "Khan Academy presenta el pH y su escala, que es logarítmica: cada unidad de pH supone multiplicar o dividir por diez la concentración. Fíjate en esa idea, es la que más cuesta al principio." },
   ],
-  "unidades-a-fondo": [
+  "unidades-y-conversiones": [
     { id: "OwJVQNkQvY4", title: "El \"nuevo\" Sistema Internacional de Unidades (Nuevo SIv2).", channel: "CENAM", lang: "es", why: "Charla del CENAM, el centro nacional de metrología de México, sobre el «nuevo» Sistema Internacional de Unidades. Para quien quiera saber de dónde salen el kilo y el resto de unidades." },
   ],
   "atomos-y-tabla-periodica": [
@@ -1841,10 +1792,7 @@ for (const [slug, vs] of Object.entries(videosComprobados)) {
 
 /** Simulaciones PhET por lección. Se suman a lo que la lección tenga en lessonMedia. */
 export const lessonSims: Record<string, Sim[]> = {
-  "acido-base-avanzado-a-fondo": [
-    { sim: "acid-base-solutions", title: "Soluciones ácido-base", why: "Compara un ácido fuerte con uno débil a la misma concentración: mira cuántas moléculas se disocian y cómo cambia el pH." },
-  ],
-  "estadistica-laboratorio-a-fondo": [
+  "calculo-y-expresion-de-resultados": [
     { sim: "plinko-probability", title: "Probabilidad Plinko", why: "Deja caer cientos de bolas y mira cómo se forma la campana de Gauss: así se reparten los resultados de un análisis repetido." },
   ],
   "diagramas-de-fases-a-fondo": [
@@ -1854,51 +1802,40 @@ export const lessonSims: Record<string, Sim[]> = {
     { sim: "gases-intro", title: "Gases: introducción", why: "Fija la temperatura, el volumen o la presión y comprueba con números las leyes de Boyle, Charles y Gay-Lussac." },
     { sim: "gas-properties", title: "Propiedades de los gases", why: "Bombea partículas pesadas y ligeras, calienta o comprime la caja y mira cómo responde la presión: P·V = n·R·T en movimiento." },
   ],
-  "estructura-electronica-a-fondo": [
-    { sim: "models-of-the-hydrogen-atom", title: "Modelos del átomo de hidrógeno", why: "Compara el modelo de Bohr con el cuántico y mira qué rayas de luz salen cuando el electrón baja de nivel." },
+  densidad: [
+    { sim: "density", title: "Densidad", why: "Cambia la masa y el volumen de un bloque y míralo flotar o hundirse en el agua: la densidad decide." },
   ],
-  "geometria-molecular-a-fondo": [
-    { sim: "molecule-shapes", title: "Geometría molecular", why: "Añade enlaces y pares solitarios al átomo central y mira cómo se reparten en el espacio y cambian los ángulos." },
-    { sim: "molecule-shapes-basics", title: "Geometría molecular: conceptos básicos", why: "Empieza por aquí: forma moléculas sencillas y nombra su geometría antes de pasar a la versión completa." },
-  ],
-  densidad: [{ sim: "density", title: "Densidad", why: "Cambia la masa y el volumen de un bloque y míralo flotar o hundirse en el agua: la densidad decide." }],
-  "densidad-a-fondo": [{ sim: "density", title: "Densidad", why: "Mide la masa y el volumen de bloques misteriosos y calcula su densidad para saber de qué material son." }],
-  "la-materia": [{ sim: "states-of-matter-basics", title: "Estados de la materia: conceptos básicos", why: "Calienta y enfría agua, oxígeno o neón y mira cómo se mueven las partículas en sólido, líquido y gas." }],
-  "materia-a-fondo": [
+  "la-materia": [
+    { sim: "states-of-matter-basics", title: "Estados de la materia: conceptos básicos", why: "Calienta y enfría agua, oxígeno o neón y mira cómo se mueven las partículas en sólido, líquido y gas." },
     { sim: "states-of-matter", title: "Estados de la materia", why: "Relaciona la temperatura con el movimiento de las partículas y mira el cambio de estado en el diagrama de fases." },
     { sim: "diffusion", title: "Difusión", why: "Quita la pared entre dos gases y mira cómo se mezclan solos: más rápido cuanto más calientes y más ligeros." },
   ],
-  "atomos-y-tabla-periodica": [{ sim: "build-an-atom", title: "Construye un átomo", why: "Añade protones, neutrones y electrones: el número de protones decide el elemento; los neutrones, el isótopo; los electrones, la carga." }],
-  "atomos-a-fondo": [
-    { sim: "build-an-atom", title: "Construye un átomo", why: "Comprueba el número atómico, el másico y la carga de un ion construyéndolo partícula a partícula." },
+  "atomos-y-tabla-periodica": [
+    { sim: "build-an-atom", title: "Construye un átomo", why: "Añade protones, neutrones y electrones: el número de protones decide el elemento; los neutrones, el isótopo; los electrones, la carga." },
     { sim: "isotopes-and-atomic-mass", title: "Isótopos y masa atómica", why: "Mezcla isótopos y mira cómo sale la masa atómica media que aparece en la tabla periódica." },
   ],
-  "enlaces-y-polaridad": [{ sim: "molecule-polarity", title: "Polaridad de las moléculas", why: "Cambia la electronegatividad de los átomos y mira aparecer las cargas parciales y el dipolo." }],
-  "enlaces-a-fondo": [
-    { sim: "molecule-polarity", title: "Polaridad de las moléculas", why: "Pon la molécula en un campo eléctrico: las polares se orientan; las simétricas, aunque tengan enlaces polares, no." },
+  "enlaces-y-polaridad": [
+    { sim: "molecule-polarity", title: "Polaridad de las moléculas", why: "Cambia la electronegatividad de los átomos y mira aparecer las cargas parciales y el dipolo." },
     { sim: "atomic-interactions", title: "Interacciones atómicas", why: "Acerca dos átomos y mira la curva de energía: a qué distancia se atraen y cuándo se repelen." },
   ],
-  disoluciones: [{ sim: "concentration", title: "Concentración", why: "Añade soluto o agua y mira cómo cambia el color y la concentración; llega a saturar la disolución." }],
-  "disoluciones-a-fondo": [
+  disoluciones: [
+    { sim: "concentration", title: "Concentración", why: "Añade soluto o agua y mira cómo cambia el color y la concentración; llega a saturar la disolución." },
     { sim: "molarity", title: "Molaridad", why: "Cambia los moles de soluto y el volumen y comprueba la fórmula M = n / V sin hacer cuentas." },
-    { sim: "concentration", title: "Concentración", why: "Diluye y evapora: la cantidad de soluto no cambia, solo el volumen (C₁·V₁ = C₂·V₂)." },
   ],
-  "acidos-bases-ph": [{ sim: "ph-scale-basics", title: "Escala de pH: conceptos básicos", why: "Mide el pH de líquidos de casa y mira qué pasa al diluirlos con agua." }],
-  "acidos-bases-a-fondo": [
+  "acidos-bases-ph": [
+    { sim: "ph-scale-basics", title: "Escala de pH: conceptos básicos", why: "Mide el pH de líquidos de casa y mira qué pasa al diluirlos con agua." },
+    { sim: "acid-base-solutions", title: "Soluciones ácido-base", why: "Compara un ácido fuerte con uno débil a la misma concentración: mira cuántas moléculas se disocian y cómo cambia el pH." },
     { sim: "ph-scale", title: "Escala de pH", why: "Relaciona el pH con la concentración de H₃O⁺ y OH⁻ en escala logarítmica: un punto de pH es un factor 10." },
-    { sim: "acid-base-solutions", title: "Disoluciones ácido-base", why: "Compara un ácido fuerte con uno débil a la misma concentración: cuántas moléculas se disocian y qué pH da." },
   ],
-  "ecuaciones-y-estequiometria": [{ sim: "balancing-chemical-equations", title: "Balanceo de ecuaciones químicas", why: "Ajusta ecuaciones con los coeficientes y comprueba en la balanza que hay los mismos átomos a cada lado." }],
-  "estequiometria-a-fondo": [{ sim: "balancing-chemical-equations", title: "Balanceo de ecuaciones químicas", why: "Practica el ajuste en el modo juego, con niveles de dificultad creciente." }],
-  "reactivo-limitante": [{ sim: "reactants-products-and-leftovers", title: "Reactivos, productos y sobrantes", why: "Prepara sándwiches y luego moléculas: el ingrediente que se acaba primero decide cuánto producto sale y cuánto sobra." }],
-  "espectroscopia-uv-vis": [{ sim: "beers-law-lab", title: "Laboratorio de la ley de Beer", why: "Cambia la concentración, el ancho de la cubeta y la longitud de onda y mira la absorbancia: A = ε·b·c." }],
-  "espectroscopia-a-fondo": [
-    { sim: "beers-law-lab", title: "Laboratorio de la ley de Beer", why: "Comprueba que la absorbancia es proporcional a la concentración y que la transmitancia no lo es." },
+  "ecuaciones-y-estequiometria": [
+    { sim: "balancing-chemical-equations", title: "Balanceo de ecuaciones químicas", why: "Ajusta ecuaciones con los coeficientes y comprueba en la balanza que hay los mismos átomos a cada lado." },
+    { sim: "reactants-products-and-leftovers", title: "Reactivos, productos y sobrantes", why: "Prepara sándwiches y luego moléculas: el ingrediente que se acaba primero decide cuánto producto sale y cuánto sobra." },
+  ],
+  "espectroscopia-uv-vis": [
+    { sim: "beers-law-lab", title: "Laboratorio de la ley de Beer", why: "Cambia la concentración, el ancho de la cubeta y la longitud de onda y mira la absorbancia: A = ε·b·c." },
     { sim: "molecules-and-light", title: "Moléculas y luz", why: "Ilumina moléculas con microondas, infrarrojo, visible y ultravioleta y mira qué hace cada luz: rotar, vibrar o excitar electrones." },
   ],
-  "espectroscopia-infrarrojo": [{ sim: "molecules-and-light", title: "Moléculas y luz", why: "Con luz infrarroja las moléculas vibran: es lo que mide un espectro IR." }],
-  "calculo-de-resultados-a-fondo": [{ sim: "plinko-probability", title: "Probabilidad Plinko", why: "Deja caer bolas y mira cómo se forma la campana de Gauss: así se reparten los resultados de las réplicas." }],
-  "validacion-de-metodos-a-fondo": [{ sim: "least-squares-regression", title: "Regresión por mínimos cuadrados", why: "Pon puntos de calibración y mira la recta que mejor se ajusta y su coeficiente de correlación r." }],
+  "validacion-de-metodos": [{ sim: "least-squares-regression", title: "Regresión por mínimos cuadrados", why: "Pon puntos de calibración y mira la recta que mejor se ajusta y su coeficiente de correlación r." }],
 };
 
 /** Imágenes, señales, vídeos y simulaciones de una lección (undefined si no tiene). */

@@ -1,16 +1,41 @@
 import type { Lesson } from "./types";
 
-export const sistemaDeControlAFondo: Lesson = {
-  slug: "sistema-de-control-a-fondo",
+export const dcsScadaRecetas: Lesson = {
+  slug: "dcs-scada-recetas",
   level: 13,
-  order: 8,
-  title: "El sistema de control a fondo: pantallas, recetas y registro electrónico",
-  titleEn: "The control system in depth: displays, recipes and electronic records",
-  minutes: 40,
-  summary:
-    "Cómo llega una medida desde el reactor hasta tu pantalla, qué significa cada símbolo y cada estado, cómo se lee una tendencia, cómo avanza una receta de lote y qué queda registrado con tu nombre.",
+  order: 4,
+  title: "DCS, PLC, SCADA y recetas",
+  titleEn: "DCS, PLC, SCADA and batch recipes (ISA-88)",
+  minutes: 46,
+  summary: "Cómo llega una medida desde el reactor hasta tu pantalla, qué significa cada símbolo y cada estado, cómo se lee una tendencia, cómo avanza una receta de lote y qué queda registrado con tu nombre.",
   body: `
-En la lección anterior viste los nombres: PLC (autómata programable), DCS (sistema de control distribuido), SCADA (sistema de supervisión, control y adquisición de datos), receta, fase. Aquí te sientas en la sala de control: qué hay detrás de la pantalla, qué te dice cada dibujo y qué queda escrito cada vez que pulsas un botón.
+### Los sistemas
+- **PLC** (*Programmable Logic Controller*): ordenador industrial que controla una máquina o un equipo (una centrífuga, un secadero).
+- **DCS** (*Distributed Control System*): sistema que controla toda la planta o un área grande, con muchos lazos y equipos coordinados.
+- **SCADA** (*Supervisory Control and Data Acquisition*): software de supervisión que muestra y registra datos de PLC.
+- **HMI** (*Human-Machine Interface*): la pantalla donde el operador ve el proceso y da órdenes.
+- **Historiador** (*historian*): base de datos que guarda todas las medidas con hora. De ahí salen los gráficos que se adjuntan al lote.
+
+### Recetas por lotes (ISA-88)
+La norma **ISA-88** organiza la automatización de procesos por lotes en niveles:
+- **Procedimiento** (*procedure*): el lote completo.
+- **Procedimiento de unidad** (*unit procedure*): lo que se hace en un equipo (reacción en R-101).
+- **Operación** (*operation*): una etapa (carga, reacción, destilación).
+- **Fase** (*phase*): la acción básica (calentar, dosificar, agitar, inertizar).
+
+La **receta maestra** (*master recipe*) es la aprobada. Cada lote ejecuta una **receta de control** (*control recipe*) copiada de ella. Los **parámetros** (temperaturas, tiempos, cantidades) están en la receta y no se cambian sin control de cambios.
+
+### Interacción del operador
+- **Arrancar** fases, **confirmar** pasos manuales (por ejemplo, "Carga de sólido realizada"), **responder a preguntas** del sistema.
+- Las acciones quedan registradas con **usuario, fecha y hora**: es parte del registro del lote.
+- **Usuario personal**: nunca se comparte contraseña ni se deja la sesión abierta para otro (lo pide el principio «atribuible» de ALCOA+, las reglas de integridad de datos: atribuible, legible, contemporáneo, original y exacto, más completo, coherente, duradero y disponible).
+
+### GMP de los sistemas
+Un sistema que controla o registra datos GMP (los que piden las normas de correcta fabricación, *Good Manufacturing Practice*) es un **sistema informatizado** validado (EU GMP Anexo 11 y la guía GAMP 5, *Good Automated Manufacturing Practice*): pruebas, control de acceso, *audit trail*, copias de seguridad. Lo verás a fondo en el bloque de Sistemas informáticos (niveles 18 a 21).
+
+---
+
+**A fondo.** Arriba viste los nombres: PLC (autómata programable), DCS (sistema de control distribuido), SCADA (sistema de supervisión, control y adquisición de datos), receta, fase. Aquí te sientas en la sala de control: qué hay detrás de la pantalla, qué te dice cada dibujo y qué queda escrito cada vez que pulsas un botón.
 
 Cada planta dibuja las pantallas a su manera. Aquí aprendes las ideas que se repiten.
 
@@ -188,6 +213,12 @@ Al volver el sistema, comprueba en qué paso está la secuencia: un paso no debe
 Los números de esta lección son ejemplos. En planta manda siempre el procedimiento vigente (SOP).
 `,
   plant: `
+El DCS ejecuta la operación "Reacción". Al llegar a la fase "Carga manual de sólido", se para y pide confirmación. El operador carga, escanea el código del saco y confirma con su usuario. El sistema sigue con la fase "Calentar a 60 °C".
+
+---
+
+**A fondo.**
+
 Turno de tarde. El reactor R-310 ejecuta la receta de control del lote 0427 del intermedio ficticio NB-22. La operación «Reacción» está en la fase «Calentar», con consigna de 65 °C.
 
 A las 16:20 miras la pantalla de secuencia: la fase sigue en el paso 3, «Abrir vapor a camisa», desde hace cuatro minutos. La lista de condiciones del paso tiene una sin marcar: «XV-314 confirmada abierta». En la pantalla de unidad, la válvula de vapor XV-314 parpadea con una alarma de discrepancia: tiene orden de abrir y ningún final de carrera activo.
@@ -201,6 +232,13 @@ A las 17:42 la fase «Calentar» pasa a completa y la receta pregunta: «Confirm
 En el comentario del lote escribes lo ocurrido con la XV-314 y sus horas. La jefa de turno abre la incidencia.
 `,
   batchRecord: `
+- En lotes con receta automática, el registro del lote incluye el **informe de lote** (*batch report*) del DCS: fases, parámetros, alarmas y confirmaciones del operador.
+- Si hay hoja en papel, se indica qué pasos hace el sistema y cuáles el operador.
+
+---
+
+**A fondo.**
+
 En un lote con receta automática, buena parte de la hoja de producción (*batch record*) es el informe que genera el sistema. En él verás, y en él dejas, lo siguiente:
 
 - **Cabecera**: producto, número de lote, receta maestra y su versión, equipo (p. ej. R-310).
@@ -215,7 +253,15 @@ En un lote con receta automática, buena parte de la hoja de producción (*batch
 
 Lo que tú anotas a mano (comprobaciones visuales, pasos fuera del sistema) lleva la hora del reloj que indique el procedimiento, para que encaje con la del informe.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Los sistemas que automatizan la planta y cómo se organiza una receta de lote." },
   terms: [
+    { es: "PLC", en: "Programmable Logic Controller", def: "Controlador industrial programable para un equipo o máquina." },
+    { es: "DCS", en: "Distributed Control System", def: "Sistema de control de planta con muchos lazos coordinados." },
+    { es: "SCADA", en: "Supervisory Control and Data Acquisition", def: "Sistema de supervisión y adquisición de datos." },
+    { es: "HMI", en: "Human-Machine Interface", def: "Pantalla de interacción entre operador y sistema." },
+    { es: "Historiador", en: "Historian", def: "Base de datos con el historial de medidas del proceso." },
+    { es: "Receta maestra", en: "Master recipe", def: "Receta aprobada de la que se copian las de cada lote." },
+    { es: "Fase", en: "Phase (ISA-88)", def: "Acción básica de una receta automática: calentar, dosificar, agitar." },
     { es: "Estación de operación", en: "Operator station / HMI", def: "Pantalla, teclado y ratón desde los que el operador ve el proceso y da órdenes. Es una ventana al controlador, no el controlador." },
     { es: "Entradas y salidas", en: "Inputs and outputs (I/O)", def: "Señales que llegan al controlador desde la planta (entradas) y órdenes que el controlador manda a la planta (salidas)." },
     { es: "Señal digital", en: "Digital (discrete) signal", def: "Señal que solo tiene dos valores, sí o no: un final de carrera, una orden de marcha." },
@@ -233,6 +279,27 @@ Lo que tú anotas a mano (comprobaciones visuales, pasos fuera del sistema) llev
   ],
   quiz: [
     {
+      kind: "choice",
+      q: "Según ISA-88, 'calentar a 60 °C' dentro de una operación de reacción es una…",
+      options: ["Procedimiento","Fase","Planta","Receta maestra"],
+      answer: 1,
+      explain: "La fase es la acción básica de la receta.",
+    },
+    {
+      kind: "choice",
+      q: "Un compañero te pide que confirmes un paso en el DCS con tu usuario porque él no tiene sesión. ¿Qué haces?",
+      options: ["Confirmarlo","No: cada uno confirma solo lo que ha hecho con su propio usuario","Darle tu contraseña","Dejar tu sesión abierta"],
+      answer: 1,
+      explain: "El registro debe ser atribuible a quien hizo la acción (ALCOA+).",
+    },
+    {
+      kind: "choice",
+      q: "¿Dónde se guardan las medidas con hora que luego se adjuntan como gráficos al lote?",
+      options: ["En el PLC solo","En el historiador","En el P&ID","En la FDS"],
+      answer: 1,
+      explain: "El historiador registra las variables en el tiempo.",
+    },
+    {
       kind: "number",
       q: "En la tendencia de un reactor lees dos puntos: a las 14:05 la temperatura es 28 °C y a las 14:45 es 52 °C. ¿Cuál es la velocidad media de calentamiento?",
       answer: 0.6,
@@ -243,12 +310,7 @@ Lo que tú anotas a mano (comprobaciones visuales, pasos fuera del sistema) llev
     {
       kind: "choice",
       q: "El reactor está calentando en automático y tu estación de operación se queda colgada. ¿Qué es lo más probable que esté pasando y qué haces?",
-      options: [
-        "El calentamiento se ha detenido; espero a que la pantalla vuelva sola",
-        "Se ha perdido el lote; apago y enciendo el armario del controlador",
-        "El controlador sigue controlando; paso a otra estación y aviso",
-        "La receta se ha abortado; la inicio de nuevo desde otra pantalla",
-      ],
+      options: ["El calentamiento se ha detenido; espero a que la pantalla vuelva sola","Se ha perdido el lote; apago y enciendo el armario del controlador","El controlador sigue controlando; paso a otra estación y aviso","La receta se ha abortado; la inicio de nuevo desde otra pantalla"],
       answer: 2,
       explain: "El programa corre en el controlador, no en la pantalla: lo que se pierde es la vista desde ese puesto. Se pasa a otra estación, se comprueba el proceso y se avisa según el procedimiento.",
     },
@@ -263,12 +325,7 @@ Lo que tú anotas a mano (comprobaciones visuales, pasos fuera del sistema) llev
     {
       kind: "choice",
       q: "Das orden de abrir a una válvula todo o nada. Pasa el tiempo de recorrido y no se activa ninguno de sus dos finales de carrera. Salta una alarma de discrepancia. ¿Qué haces?",
-      options: [
-        "Miro qué paso depende de ella, pido comprobarla en campo y aviso",
-        "Repito la orden de abrir varias veces hasta que la alarma se quite",
-        "Reconozco la alarma y sigo, porque la orden de abrir ya está dada",
-        "Salto el paso de la secuencia para que el lote no pierda más tiempo",
-      ],
+      options: ["Miro qué paso depende de ella, pido comprobarla en campo y aviso","Repito la orden de abrir varias veces hasta que la alarma se quite","Reconozco la alarma y sigo, porque la orden de abrir ya está dada","Salto el paso de la secuencia para que el lote no pierda más tiempo"],
       answer: 0,
       explain: "La discrepancia dice que orden y confirmación no coinciden, pero no dice por qué: la válvula puede no haberse movido, haberse quedado a medias o tener un final de carrera averiado. Hay que comprobarlo y avisar, no dar la posición por buena.",
     },
@@ -283,12 +340,7 @@ Lo que tú anotas a mano (comprobaciones visuales, pasos fuera del sistema) llev
     {
       kind: "choice",
       q: "La fase «Mantener» lleva parada más tiempo del previsto. No hay ninguna alarma activa. ¿Cómo averiguas qué pasa?",
-      options: [
-        "Aborto la fase y la inicio otra vez para que empiece de cero",
-        "Miro el paso activo y qué condición de transición falta por cumplirse",
-        "Paso todos los equipos a manual y termino la fase a mano yo mismo",
-        "Cambio el tiempo de mantenimiento de la receta para que avance ya",
-      ],
+      options: ["Aborto la fase y la inicio otra vez para que empiece de cero","Miro el paso activo y qué condición de transición falta por cumplirse","Paso todos los equipos a manual y termino la fase a mano yo mismo","Cambio el tiempo de mantenimiento de la receta para que avance ya"],
       answer: 1,
       explain: "Una secuencia parada casi siempre está esperando una condición: una temperatura, un tiempo, una válvula sin confirmar, un equipo en manual o una pregunta sin contestar. La pantalla de secuencia muestra el paso activo y, normalmente, la condición que falta.",
     },
@@ -303,36 +355,21 @@ Lo que tú anotas a mano (comprobaciones visuales, pasos fuera del sistema) llev
     {
       kind: "choice",
       q: "Durante un calentamiento, la tendencia de la temperatura del producto dibuja una línea perfectamente plana desde hace quince minutos, mientras la de la camisa sigue subiendo. ¿Qué piensas?",
-      options: [
-        "Que el producto ya ha alcanzado la consigna y la fase está completa",
-        "Que es lo normal: una temperatura bien controlada no se mueve nada",
-        "Que la escala de tiempo está mal y basta con ampliar la gráfica",
-        "Que la lectura puede estar congelada: pido comprobar el instrumento",
-      ],
+      options: ["Que el producto ya ha alcanzado la consigna y la fase está completa","Que es lo normal: una temperatura bien controlada no se mueve nada","Que la escala de tiempo está mal y basta con ampliar la gráfica","Que la lectura puede estar congelada: pido comprobar el instrumento"],
       answer: 3,
       explain: "Una medida real casi siempre tiembla un poco y, con la camisa subiendo, el producto debería calentarse. Una línea perfectamente plana no prueba un fallo, pero es motivo para comprobar el instrumento y avisar antes de fiarse del valor.",
     },
     {
       kind: "choice",
       q: "La receta pregunta «Introduzca el peso real cargado». Tu compañero, que ha hecho la carga, no tiene sesión abierta y te pide que lo teclees y firmes tú. ¿Qué haces?",
-      options: [
-        "Lo tecleo y firmo yo: lo importante es que el dato quede escrito",
-        "Él abre su sesión y lo firma: cada uno firma lo que ha hecho",
-        "Le dejo mi contraseña para que lo firme con mi usuario esta vez",
-        "Contesto el peso teórico de la receta para que el lote continúe",
-      ],
+      options: ["Lo tecleo y firmo yo: lo importante es que el dato quede escrito","Él abre su sesión y lo firma: cada uno firma lo que ha hecho","Le dejo mi contraseña para que lo firme con mi usuario esta vez","Contesto el peso teórico de la receta para que el lote continúe"],
       answer: 1,
       explain: "La firma electrónica es de una sola persona y tiene el mismo efecto que la firma a mano: lo que se firme con tu usuario lo has hecho tú. Quien hizo la carga la confirma con su propia sesión, y las cuentas compartidas deben prohibirse.",
     },
     {
       kind: "choice",
       q: "A mitad de lote el servidor que guarda los datos deja de funcionar. El reactor sigue controlado. ¿Qué haces con el registro?",
-      options: [
-        "Espero a que vuelva y reconstruyo de memoria los datos que falten",
-        "No anoto nada: lo que no guarda el sistema no forma parte del lote",
-        "Copio luego los valores de un lote anterior, que serán muy parecidos",
-        "Paso a papel según contingencia, anoto las horas de caída y aviso",
-      ],
+      options: ["Espero a que vuelva y reconstruyo de memoria los datos que falten","No anoto nada: lo que no guarda el sistema no forma parte del lote","Copio luego los valores de un lote anterior, que serán muy parecidos","Paso a papel según contingencia, anoto las horas de caída y aviso"],
       answer: 3,
       explain: "ICH Q7 (5.48 y 5.49) y el anexo 11 (punto 16) piden un respaldo o un medio alternativo cuando una avería puede hacer perder registros. Se aplica el procedimiento de contingencia en papel, se anotan las horas de caída y de recuperación y se comunica la incidencia; nunca se reconstruye de memoria.",
     },

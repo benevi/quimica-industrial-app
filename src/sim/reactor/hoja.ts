@@ -207,14 +207,14 @@ export type Leccion = { slug: string; titulo: string };
 export type Hallazgo = { grav: Gravedad; texto: string; porque?: string; leccion?: Leccion };
 
 const LEC = {
-  inert: { slug: "inertizacion-a-fondo", titulo: "Inertización a fondo" },
-  reactor: { slug: "reactor-a-fondo", titulo: "El reactor a fondo" },
-  termo: { slug: "termoquimica-a-fondo", titulo: "Calor de reacción a fondo" },
-  cinetica: { slug: "cinetica-a-fondo", titulo: "Velocidad de reacción a fondo" },
-  calor: { slug: "calor-y-frio-a-fondo", titulo: "Intercambio de calor y frío a fondo" },
-  alarmas: { slug: "alarmas-y-seguridad-a-fondo", titulo: "Alarmas, enclavamientos y sistemas de seguridad a fondo" },
-  alcoa: { slug: "normas-integridad-a-fondo", titulo: "Integridad de datos a fondo" },
-  desv: { slug: "desviaciones-y-capa-a-fondo", titulo: "Desviaciones y CAPA a fondo" },
+  inert: { slug: "carga-e-inertizacion", titulo: "Carga de materiales e inertización" },
+  reactor: { slug: "reactor-y-servicios", titulo: "El reactor y sus servicios" },
+  termo: { slug: "calor-de-reaccion", titulo: "Calor de reacción y reacciones descontroladas" },
+  cinetica: { slug: "velocidad-y-catalisis", titulo: "Velocidad de reacción y catalizadores" },
+  calor: { slug: "frio-y-refrigeracion", titulo: "Intercambio de calor y frío" },
+  alarmas: { slug: "alarmas-y-enclavamientos", titulo: "Alarmas, enclavamientos y sistemas de seguridad" },
+  alcoa: { slug: "part-11-y-anexo-11", titulo: "Las normas: 21 CFR Part 11, Anexo 11 y guías de integridad de datos" },
+  desv: { slug: "desviaciones", titulo: "Desviaciones, investigaciones y CAPA" },
 } satisfies Record<string, Leccion>;
 
 export function revisar(s: State, h: Hoja): { hallazgos: Hallazgo[]; veredicto: string; resumen: string[] } {

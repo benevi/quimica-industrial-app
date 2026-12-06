@@ -3,14 +3,13 @@ import type { Lesson } from "./types";
 export const adsorcionYAbsorcionAFondo: Lesson = {
   slug: "adsorcion-y-absorcion-a-fondo",
   level: 12,
-  order: 7.7,
+  order: 8,
   title: "Adsorción, absorción y evaporación a fondo",
   titleEn: "Adsorption, absorption and evaporation in depth",
   minutes: 40,
-  summary:
-    "Cómo el carbón activo y los secuestrantes quitan color y paladio, qué es una isoterma sin fórmulas pesadas, el tratamiento con carbón y la filtración en caliente, el polvo combustible, el lavador de gases con la cuenta de la sosa para el HCl, los evaporadores y la economía de vapor, la sedimentación con la ley de Stokes y el secadero de lecho fluido.",
+  summary: "Cómo el carbón activo y los secuestrantes quitan color y paladio, qué es una isoterma sin fórmulas pesadas, el tratamiento con carbón y la filtración en caliente, el polvo combustible, el lavador de gases con la cuenta de la sosa para el HCl, los evaporadores y la economía de vapor, la sedimentación con la ley de Stokes y el secadero de lecho fluido.",
   body: `
-Esta lección junta operaciones que el temario oficial de Química Industrial agrupa: adsorción, absorción, evaporación, sedimentación y fluidización. Lo que ya conoces solo se enlaza: el paladio y el catalizador gastado, en «Hidrogenación a fondo: hidrógeno, catalizadores y reactores a presión»; concentrar en el reactor, en «Destilación a fondo: reflujo, vacío y cambio de disolvente en el reactor»; la decantación de dos líquidos, en «Extracción líquido-líquido a fondo: fases, lavados y separación en el reactor».
+Esta lección junta operaciones que el temario oficial de Química Industrial agrupa: adsorción, absorción, evaporación, sedimentación y fluidización. Lo que ya conoces solo se enlaza: el paladio y el catalizador gastado, en «Hidrogenación a fondo: hidrógeno, catalizadores y reactores a presión»; concentrar en el reactor, en «Destilación y concentración»; la decantación de dos líquidos, en «Extracción líquido-líquido y separación de fases».
 
 ### Adsorber y absorber: una letra de diferencia
 | | Adsorción (*adsorption*) | Absorción (*absorption*) |
@@ -19,7 +18,7 @@ Esta lección junta operaciones que el temario oficial de Química Industrial ag
 | Comparación | El polvo que se pega a un trapo | El azúcar que se disuelve en el café |
 | En planta | Carbón activo que quita color; secuestrante que atrapa paladio | Lavador de gases que retiene el HCl en sosa |
 
-En la adsorción, el sólido que atrapa es el **adsorbente** (*adsorbent*) y lo atrapado, el **adsorbato**. Cuanta más superficie tiene el sólido, más puede retener. Por eso los adsorbentes son sólidos muy porosos, llenos de huecos por dentro, como una esponja: el **carbón activo** (*activated carbon*) es el más conocido. Lo verás quitando el cloro del agua en «Agua farmacéutica a fondo: cómo se produce, se reparte y se vigila», y adsorbiendo el oxígeno en los generadores de nitrógeno en «Nitrógeno, aire comprimido y vacío a fondo: los gases que mueven la planta» (las dos, del nivel 14).
+En la adsorción, el sólido que atrapa es el **adsorbente** (*adsorbent*) y lo atrapado, el **adsorbato**. Cuanta más superficie tiene el sólido, más puede retener. Por eso los adsorbentes son sólidos muy porosos, llenos de huecos por dentro, como una esponja: el **carbón activo** (*activated carbon*) es el más conocido. Lo verás quitando el cloro del agua en «Agua: potable, purificada y para inyectables», y adsorbiendo el oxígeno en los generadores de nitrógeno en «Aire comprimido, nitrógeno y vacío» (las dos, del nivel 14).
 
 ### La isoterma, sin fórmulas
 El adsorbente no lo atrapa todo. Llega un momento en que el reparto entre el sólido y el líquido ya no cambia: es el **equilibrio**. La curva que dice cuánto retiene cada kilo de adsorbente según lo que queda en el líquido, a temperatura constante, se llama **isoterma de adsorción** (*adsorption isotherm*). «Iso-terma» significa «misma temperatura». La mide el laboratorio de desarrollo para cada producto y cada adsorbente.
@@ -62,7 +61,7 @@ Mismo caso, pero en dos tandas de 14,5 kg: se añade, se agita, se filtra y se r
 
 Con el mismo secuestrante en total, ocho veces menos paladio que en una sola tanda. Es la lógica de «varias extracciones pequeñas mejor que una grande». A cambio, se filtra dos veces.
 
-Por eso un **secuestrante de metales** (*metal scavenger*) es útil: es un sólido con grupos químicos que atrapan un metal concreto. La guía ICH Q11, en sus preguntas y respuestas, cita el uso de secuestrantes junto a la extracción y la destilación entre las operaciones que eliminan impurezas. Cuál se usa, cuánto y cuántas veces lo fija la hoja; el paladio lo confirma el análisis por plasma de acoplamiento inductivo (ICP, *inductively coupled plasma*) («Espectroscopia atómica y fluorescencia a fondo»).
+Por eso un **secuestrante de metales** (*metal scavenger*) es útil: es un sólido con grupos químicos que atrapan un metal concreto. La guía ICH Q11, en sus preguntas y respuestas, cita el uso de secuestrantes junto a la extracción y la destilación entre las operaciones que eliminan impurezas. Cuál se usa, cuánto y cuántas veces lo fija la hoja; el paladio lo confirma el análisis por plasma de acoplamiento inductivo (ICP, *inductively coupled plasma*) («Otras técnicas: DRX, RMN, masas, ICP»).
 
 ### Lecho fijo y ruptura
 A veces el adsorbente va empaquetado en un cartucho y el líquido pasa a través. La primera capa se satura, luego la siguiente, y la zona saturada avanza como una mancha. Cuando llega al final, el líquido sale con la sustancia que debía quedarse dentro: es la **ruptura** (*breakthrough*). El INSST la define, para sus tubos de carbón, como el momento en que la salida alcanza el 5 % de la concentración de entrada. El volumen máximo por cartucho lo da el procedimiento, y se respeta aunque el filtrado «se vea bien»: la ruptura no se ve.
@@ -78,13 +77,13 @@ Secuencia típica (los tiempos y cantidades, los de tu hoja):
 4. **Filtración en caliente** por un filtro con ayuda filtrante (*filter aid*) y después por un **filtro de pulido** (*polish filter*) que retiene los finos de carbón.
 5. **Enjuague** del filtro con disolvente caliente, para recuperar el producto que moja la torta.
 
-**Por qué en caliente.** En «Cristalización a fondo: solubilidad, sobresaturación y siembra» viste una disolución saturada a 64 °C. Si se filtra por debajo de esa temperatura, el producto cristaliza en la torta, mezclado con el carbón, y se pierde. Por eso se mantienen calientes el filtro y las líneas, y por eso un filtro frío o una línea atascada son un aviso inmediato.
+**Por qué en caliente.** En «Cristalización» viste una disolución saturada a 64 °C. Si se filtra por debajo de esa temperatura, el producto cristaliza en la torta, mezclado con el carbón, y se pierde. Por eso se mantienen calientes el filtro y las líneas, y por eso un filtro frío o una línea atascada son un aviso inmediato.
 
 **Si el filtrado sale gris,** han pasado finos de carbón: se para y se avisa. Un lote con carbón no se arregla después de cristalizar.
 
 ### Los riesgos del carbón
 - **Polvo combustible.** La ficha internacional de seguridad química del carbono (ICSC 0702, escrita para el carbono puro no fibroso) dice que es altamente inflamable en forma de polvo, que las partículas finas forman mezclas explosivas con el aire y que, seco, se carga de electricidad estática con el vertido o el transporte. La NTP 427 del INSST da, para los polvos, límites inferiores de explosividad de 10 a 500 g/m³, y añade que los finos son los que más pesan en la ignición.
-- **Mezclas híbridas.** Echar polvo a un reactor con vapor de disolvente es el peor caso: la misma NTP 427 dice que incluso un poco de gas inflamable aumenta mucho la violencia de la explosión de una nube de polvo. Por eso se carga con el reactor inertizado, con puesta a tierra y por el sistema cerrado («Atmósferas explosivas a fondo: por qué arde un disolvente y cómo se evita»).
+- **Mezclas híbridas.** Echar polvo a un reactor con vapor de disolvente es el peor caso: la misma NTP 427 dice que incluso un poco de gas inflamable aumenta mucho la violencia de la explosión de una nube de polvo. Por eso se carga con el reactor inertizado, con puesta a tierra y por el sistema cerrado («Incendio, explosión y zonas ATEX»).
 - **Calentamiento propio.** La ICSC 0702 añade que el carbono puede incendiarse espontáneamente en contacto con el aire y le asigna la clase de peligro 4.2 de la ONU para el transporte. Si el carbón lleva paladio, además, rigen las reglas del catalizador pirofórico: siempre mojado.
 - **Limpieza.** La guía técnica del INSST sobre atmósferas explosivas pide limpiar el polvo por aspiración o con paños húmedos, **nunca barriendo ni soplando**, porque eso lo pone en suspensión.
 
@@ -97,7 +96,7 @@ La NTP 338 del INSST explica que estas torres de absorción funcionan disolviend
 
 > HCl + NaOH da NaCl + H₂O
 
-Un mol de sosa por mol de HCl, y sale sal y agua. Los números de neutralizar con sosa los tienes en «Ácidos, bases y pH a fondo: medir, ajustar y neutralizar sin riesgos». Lo nuevo aquí es el equipo: una **columna de relleno** (*packed column*), un tubo lleno de piezas que dan mucha superficie mojada; el gas sube, la sosa baja **a contracorriente** (*countercurrent*) impulsada por una bomba de recirculación, y por arriba sale el gas limpio. Lo que vigilas lo fija tu hoja, empezando por el pH o la concentración de la sosa y el caudal de recirculación. La guía británica de gestión de residuos químicos, al hablar de los lavadores, pide mantener su líquido al pH correcto y reponerlo o cambiarlo con la frecuencia adecuada.
+Un mol de sosa por mol de HCl, y sale sal y agua. Los números de neutralizar con sosa los tienes en «Ácidos, bases y pH». Lo nuevo aquí es el equipo: una **columna de relleno** (*packed column*), un tubo lleno de piezas que dan mucha superficie mojada; el gas sube, la sosa baja **a contracorriente** (*countercurrent*) impulsada por una bomba de recirculación, y por arriba sale el gas limpio. Lo que vigilas lo fija tu hoja, empezando por el pH o la concentración de la sosa y el caudal de recirculación. La guía británica de gestión de residuos químicos, al hablar de los lavadores, pide mantener su líquido al pH correcto y reponerlo o cambiarlo con la frecuencia adecuada.
 
 ### Ejercicio resuelto 3: la sosa para el HCl
 Valores de ejemplo. Una reacción libera 14,6 kg de HCl gas. El lavador tiene 500 kg de sosa al 10 % en masa. Masas molares del NIST (instituto nacional de metrología de Estados Unidos):  HCl 36,461 g/mol, NaOH 39,997 g/mol, NaCl 58,443 g/mol.
@@ -111,7 +110,7 @@ Valores de ejemplo. Una reacción libera 14,6 kg de HCl gas. El lavador tiene 50
 La NTP 338 dice que la cantidad se calcula «en principio» con la estequiometría; la cantidad real, con su margen, la fija la hoja. La neutralización, además, desprende calor. Si el pH baja del límite, o la bomba de recirculación se para, el gas sale sin tratar: se avisa y se sigue el procedimiento, **sin seguir añadiendo el reactivo que suelta el HCl**.
 
 ### Evaporación y evaporadores
-**Evaporar** (*evaporation*) es quitar disolvente hirviéndolo para **concentrar** una disolución. Interesa lo que queda, no lo que sale. En una planta de principios activos farmacéuticos (API, *Active Pharmaceutical Ingredients*) casi siempre se hace en el propio reactor («Destilación a fondo»); las plantas grandes usan además **evaporadores** (*evaporators*), equipos hechos solo para eso.
+**Evaporar** (*evaporation*) es quitar disolvente hirviéndolo para **concentrar** una disolución. Interesa lo que queda, no lo que sale. En una planta de principios activos farmacéuticos (API, *Active Pharmaceutical Ingredients*) casi siempre se hace en el propio reactor («Destilación y concentración»); las plantas grandes usan además **evaporadores** (*evaporators*), equipos hechos solo para eso.
 
 La clave es el calor latente. El libro de instrumentación de Tony Kuphaldt da para el agua 539,1 cal/g a presión atmosférica, es decir, 539,1 × 4,184 = **2256 kJ por kilo** evaporado. Y el vapor que sale guarda casi todo ese calor.
 
@@ -140,7 +139,7 @@ La velocidad de caída de una partícula pequeña la da la **ley de Stokes** (*S
 - v = 9,807 × 300 × (0,000050)² / (18 × 0,0008007) = 0,00051 m/s, es decir, **0,51 mm/s**. Para bajar un metro: unos **33 minutos**.
 - Con finos de 10 µm, cinco veces más pequeños, la velocidad es 5 × 5 = **25 veces menor**: 0,020 mm/s, y el mismo metro tarda unas **13,6 horas**.
 
-Por eso los finos casi no sedimentan. Cuando la gravedad no basta, la centrífuga la multiplica («La centrífuga a fondo: fuerza G, ciclo completo y qué hacer cuando vibra»).
+Por eso los finos casi no sedimentan. Cuando la gravedad no basta, la centrífuga la multiplica («La centrífuga»).
 
 ### El lecho fluidizado
 Pon arena sobre un fondo agujereado y sopla aire desde abajo. Con poco aire, la arena no se mueve: es un **lecho fijo**. Si aumentas el aire, llega un punto en que el empuje del gas sujeta el peso de los granos: se separan y la arena se mueve como un líquido que hierve. Es un **lecho fluidizado** (*fluidized bed*). La guía SUPAC (*Scale-Up and Post-Approval Changes*, cambios de escala y posteriores a la autorización) de la FDA sobre equipos describe así el secadero de lecho fluido: las partículas están expandidas, sostenidas por el arrastre del gas, y sólidos y gas se mezclan y se comportan como un líquido en ebullición. Si sigues aumentando el gas, se lleva las partículas: es el **arrastre** (*entrainment*), y el polvo acaba en los filtros de polvo del secadero.
@@ -203,12 +202,7 @@ En la hoja de producción (*batch record*) de estas operaciones verás casillas 
     {
       kind: "choice",
       q: "En el reactor echas carbón activo para quitar color y en el venteo el HCl pasa a la sosa del lavador. ¿Qué operación es cada una?",
-      options: [
-        "Las dos son absorción, porque el color y el gas acaban dentro",
-        "El carbón absorbe el color y la sosa adsorbe el gas del venteo",
-        "El carbón adsorbe el color y la sosa absorbe el HCl del venteo",
-        "Las dos son adsorción, porque siempre hay un sólido que retiene",
-      ],
+      options: ["Las dos son absorción, porque el color y el gas acaban dentro","El carbón absorbe el color y la sosa adsorbe el gas del venteo","El carbón adsorbe el color y la sosa absorbe el HCl del venteo","Las dos son adsorción, porque siempre hay un sólido que retiene"],
       answer: 2,
       explain: "Adsorber es pegar a la superficie de un sólido (el carbón); absorber es que un gas entre en un líquido y se disuelva o reaccione (el HCl en la sosa).",
     },
@@ -223,12 +217,7 @@ En la hoja de producción (*batch record*) de estas operaciones verás casillas 
     {
       kind: "choice",
       q: "Acaba el tratamiento con carbón y la hoja pide filtrar a 65–70 °C. El traceado del filtro está averiado y el filtro está a 40 °C. ¿Qué haces?",
-      options: [
-        "No filtro y aviso: el producto cristalizaría en la torta con el carbón",
-        "Filtro igual, porque el carbón se retiene a cualquier temperatura",
-        "Filtro más despacio para que el líquido tenga tiempo de calentarse",
-        "Enfrío también el reactor a 40 °C para que no haya diferencia",
-      ],
+      options: ["No filtro y aviso: el producto cristalizaría en la torta con el carbón","Filtro igual, porque el carbón se retiene a cualquier temperatura","Filtro más despacio para que el líquido tenga tiempo de calentarse","Enfrío también el reactor a 40 °C para que no haya diferencia"],
       answer: 0,
       explain: "Por debajo de la temperatura de saturación el producto cristaliza en el filtro mezclado con el carbón y se pierde; la filtración es en caliente por eso. Se avisa y se sigue el procedimiento.",
     },
@@ -251,12 +240,7 @@ En la hoja de producción (*batch record*) de estas operaciones verás casillas 
     {
       kind: "choice",
       q: "Tras el tratamiento con carbón, el filtrado que llega al reactor siguiente sale gris. ¿Qué haces?",
-      options: [
-        "Sigo: el gris se irá en la cristalización y en el lavado de la torta",
-        "Añado más carbón al reactor siguiente para que atrape el gris",
-        "Subo la presión del filtro para acabar antes y lo anoto al final",
-        "Paro la transferencia y aviso: han pasado finos de carbón",
-      ],
+      options: ["Sigo: el gris se irá en la cristalización y en el lavado de la torta","Añado más carbón al reactor siguiente para que atrape el gris","Subo la presión del filtro para acabar antes y lo anoto al final","Paro la transferencia y aviso: han pasado finos de carbón"],
       answer: 3,
       explain: "El gris son finos de carbón que han atravesado el filtro, a menudo por un cartucho de pulido mal asentado o roto. Se para, se avisa y se sigue el procedimiento; no se arregla después.",
     },
@@ -271,12 +255,7 @@ En la hoja de producción (*batch record*) de estas operaciones verás casillas 
     {
       kind: "choice",
       q: "Mientras se dosifica un reactivo que suelta HCl, el pH de la sosa del lavador baja por debajo del límite de la hoja. ¿Qué es lo correcto?",
-      options: [
-        "Paro la bomba de recirculación para que la sosa no se gaste más",
-        "Aviso y sigo el procedimiento, sin seguir dosificando por mi cuenta",
-        "Sigo dosificando: el pH volverá a subir cuando acabe la reacción",
-        "Abro el venteo directo a la atmósfera hasta que se recupere",
-      ],
+      options: ["Paro la bomba de recirculación para que la sosa no se gaste más","Aviso y sigo el procedimiento, sin seguir dosificando por mi cuenta","Sigo dosificando: el pH volverá a subir cuando acabe la reacción","Abro el venteo directo a la atmósfera hasta que se recupere"],
       answer: 1,
       explain: "Con la sosa agotada el HCl sale sin tratar. Se avisa y se sigue el procedimiento, que normalmente pide parar la adición y reponer la sosa; nunca se para la recirculación ni se ventea a la atmósfera.",
     },
@@ -291,12 +270,7 @@ En la hoja de producción (*batch record*) de estas operaciones verás casillas 
     {
       kind: "choice",
       q: "Al cargar carbón activo se ha caído un poco de polvo junto a la boca del reactor. ¿Cómo se limpia?",
-      options: [
-        "Con aire comprimido, para que no quede nada en las rendijas",
-        "Barriendo en seco y echándolo después al contenedor general",
-        "Por aspiración adecuada o con paño húmedo, según el procedimiento",
-        "Se deja hasta el final del turno para no interrumpir la carga",
-      ],
+      options: ["Con aire comprimido, para que no quede nada en las rendijas","Barriendo en seco y echándolo después al contenedor general","Por aspiración adecuada o con paño húmedo, según el procedimiento","Se deja hasta el final del turno para no interrumpir la carga"],
       answer: 2,
       explain: "El polvo de carbón es combustible y puede formar una nube explosiva. La guía técnica del INSST pide aspiración o paños húmedos y nunca barrer ni soplar, porque eso lo pone en suspensión.",
     },

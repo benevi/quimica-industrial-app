@@ -1,16 +1,39 @@
 import type { Lesson } from "./types";
 
-export const trazabilidadAFondo: Lesson = {
-  slug: "trazabilidad-a-fondo",
+export const trazabilidadYDistribucion: Lesson = {
+  slug: "trazabilidad-y-distribucion",
   level: 17,
-  order: 8,
-  title: "Trazabilidad, devoluciones y retiradas a fondo: seguir cada kilo desde la materia prima hasta el cliente",
-  titleEn: "Traceability, returns and recalls in depth: following every kilo from raw material to customer",
-  minutes: 38,
-  summary:
-    "Cómo se construye el árbol de un lote hacia atrás y hacia delante, qué registros lo hacen posible, qué dicen ICH Q7 y las buenas prácticas de distribución sobre mezclas, envíos, devoluciones, rechazos, reclamaciones y retiradas, con las cuentas de kilos y rendimientos y lo que hace el operador para que nada se pierda.",
+  order: 4,
+  title: "Trazabilidad, distribución, devoluciones y retiradas",
+  titleEn: "Traceability, distribution, returns and recalls",
+  minutes: 44,
+  summary: "Cómo se construye el árbol de un lote hacia atrás y hacia delante, qué registros lo hacen posible, qué dicen ICH Q7 y las buenas prácticas de distribución sobre mezclas, envíos, devoluciones, rechazos, reclamaciones y retiradas, con las cuentas de kilos y rendimientos y lo que hace el operador para que nada se pierda.",
   body: `
-En la lección anterior viste en pocas líneas qué es la trazabilidad. Aquí verás cómo se construye, registro a registro y kilo a kilo, y cómo se usa deprisa cuando hace falta.
+### Trazabilidad (*traceability*)
+Tiene dos direcciones:
+- **Hacia atrás**: de un lote de principio activo (API) a todos los lotes de materias primas, equipos, personas y registros que intervinieron.
+- **Hacia delante**: de un lote a todos los clientes que lo recibieron.
+Se consigue con los números de lote, el sistema de gestión de la empresa (ERP) y registros completos. Sin trazabilidad, una retirada es imposible.
+
+### Distribución
+Los API se distribuyen siguiendo las **Buenas Prácticas de Distribución** para principios activos (*GDP for active substances*, directrices de la Comisión Europea de 2015):
+- Solo a clientes autorizados y desde almacenes controlados.
+- Transporte en las **condiciones** indicadas (temperatura, protección), con registro si es necesario.
+- Documentación que permita la trazabilidad (lote, cantidad, fecha, destinatario).
+
+### Liberación
+Un lote de API solo se envía cuando **Calidad lo ha liberado** tras revisar el registro del lote completo (incluidas las desviaciones) y los resultados analíticos.
+
+### Devoluciones (*returns*)
+Un API devuelto se pone en **cuarentena**. Solo puede volver al stock si Calidad evalúa que sus condiciones de almacenamiento y transporte no han afectado a su calidad (ICH Q7, guía del Consejo Internacional de Armonización, sección 14).
+
+### Reclamaciones y retiradas
+- **Reclamación** (*complaint*): un cliente comunica un problema. Se registra, se investiga y se responde.
+- **Retirada** (*recall*): si un lote puede ser un riesgo, se retira del mercado. Debe haber un procedimiento probado para hacerlo rápido, gracias a la trazabilidad hacia delante.
+
+---
+
+**A fondo.** Arriba viste en pocas líneas qué es la trazabilidad. Aquí verás cómo se construye, registro a registro y kilo a kilo, y cómo se usa deprisa cuando hace falta.
 
 ### El árbol genealógico de un lote
 Piensa en tu árbol genealógico: hacia arriba, tus padres y abuelos; hacia abajo, tus hijos y nietos. Ante una enfermedad hereditaria, el médico mira hacia arriba para saber de dónde viene y hacia abajo para avisar a quien pueda tenerla.
@@ -168,6 +191,12 @@ Una retirada no se improvisa. EudraLex (8.30) pide evaluar periódicamente el si
 Recuerda: en planta manda siempre el procedimiento vigente (SOP).
 `,
   plant: `
+Un cliente reclama partículas negras en un bidón. Con el número de lote, Calidad localiza en la hoja de fabricación el equipo de molienda usado, la revisión de la malla, el operador y los lotes de bolsas. Encuentra que una junta del molino se había desgastado y abre una acción correctiva y preventiva (CAPA). Gracias a la trazabilidad hacia delante sabe qué otros clientes recibieron el mismo lote.
+
+---
+
+**A fondo.**
+
 Turno de tarde en la sala del reactor R-210. Vas a cargar el sólido ficticio KA-12 para el intermedio INT-26-016. La hoja pide 380 kg del lote MP-26-0177.
 
 En el palé hay 16 sacos de 25 kg. Antes de abrir nada, comparas la etiqueta de cada saco con la hoja: nombre, código y número interno. Quince sacos dicen MP-26-0177. El decimosexto, del mismo color y del mismo proveedor, dice MP-26-0152. Lo apartas y avisas a la jefa de turno: es otro lote, quizá liberado, pero no es el de tu hoja. Almacén lo recoge y trae uno correcto.
@@ -177,6 +206,13 @@ Cargas 15 sacos completos, 375 kg, y del siguiente pesas 5 kg en la báscula de 
 Un mes después, Calidad hace un simulacro de trazabilidad con ese lote de materia prima. Encuentran en un momento los sacos cargados, la carga parcial y el saco de sobrante en la estantería, con su etiqueta. La suma de kilos cuadra con lo recibido. Nadie tiene que preguntarte nada.
 `,
   batchRecord: `
+- Todos los números de lote, equipos, firmas y horas: son la base de la trazabilidad.
+- Número de lote del API en cada envase y en la documentación de expedición.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) de cualquier paso verás casillas para que el árbol no se rompa:
 
 - **Cada material cargado**: nombre o código, número interno de lote, número de cada saco o bidón si la hoja lo pide, peso o volumen real con su unidad, hora y firma. Si es un paso crítico, firma de quien verifica.
@@ -190,7 +226,14 @@ En la hoja de producción (*batch record*) de cualquier paso verás casillas par
 
 Nunca se escribe un número de lote de memoria: se copia de la etiqueta que tienes delante.
 `,
+  esencial: { minutes: 12, quiz: 2, summary: "Cómo se sigue un lote hasta el cliente y qué pasa si hay que retirarlo." },
   terms: [
+    { es: "Trazabilidad", en: "Traceability", def: "Capacidad de seguir la historia y el destino de un lote." },
+    { es: "Buenas Prácticas de Distribución", en: "Good Distribution Practice (GDP)", def: "Normas para almacenar y transportar medicamentos y principios activos." },
+    { es: "Liberación del lote", en: "Batch release", def: "Decisión de Calidad que autoriza el uso o la venta de un lote." },
+    { es: "Devolución", en: "Return", def: "Producto que el cliente devuelve; queda en cuarentena hasta que Calidad decida." },
+    { es: "Reclamación", en: "Complaint", def: "Comunicación de un posible problema de calidad." },
+    { es: "Retirada", en: "Recall", def: "Retirada del mercado de un lote por un posible riesgo." },
     { es: "Trazabilidad hacia atrás", en: "Backward traceability", def: "Saber de qué materiales, lotes, equipos y personas salió un lote." },
     { es: "Trazabilidad hacia delante", en: "Forward traceability", def: "Saber a qué lotes posteriores y a qué clientes fue un lote, en qué envases y en qué cantidad." },
     { es: "Número de lote", en: "Batch number / lot number", def: "Combinación única que identifica un lote y permite reconstruir su historia de producción y distribución." },
@@ -199,14 +242,25 @@ Nunca se escribe un número de lote de memoria: se copia de la etiqueta que tien
     { es: "Mezcla de lotes", en: "Blending", def: "Juntar lotes que cumplen la misma especificación para formar un lote homogéneo. Nunca con lotes fuera de especificación." },
     { es: "Colas", en: "Tailings", def: "Cantidades pequeñas de material aislado de lotes del mismo producto que se pueden juntar en un lote." },
     { es: "Rendimiento teórico", en: "Theoretical yield", def: "Cantidad que se obtendría sin ninguna pérdida ni error." },
-    { es: "Devolución", en: "Return", def: "Producto que vuelve del cliente; se identifica, se pone en cuarentena y Calidad decide su destino." },
     { es: "Reprocesado", en: "Reprocessing", def: "Repetir un paso que ya forma parte del proceso establecido, como volver a cristalizar." },
     { es: "Retrabajo", en: "Reworking", def: "Aplicar pasos distintos de los del proceso establecido a un material que no cumple; exige investigación y pruebas de equivalencia." },
-    { es: "Reclamación", en: "Complaint", def: "Comunicación, oral o escrita, sobre un posible problema de calidad; se registra y se investiga." },
-    { es: "Retirada", en: "Recall", def: "Recuperación de un lote ya distribuido por un problema de calidad." },
     { es: "Simulacro de retirada", en: "Mock recall", def: "Ejercicio en el que se reconstruye el árbol de un lote para comprobar que la retirada sería posible y rápida." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "Saber a qué clientes fue un lote es trazabilidad…",
+      options: ["Hacia atrás","Hacia delante","Lateral","No es trazabilidad"],
+      answer: 1,
+      explain: "Hacia delante: del lote a sus destinos.",
+    },
+    {
+      kind: "choice",
+      q: "¿Quién decide que un lote de API se puede enviar al cliente?",
+      options: ["El operador","Calidad (liberación del lote)","El transportista","El cliente"],
+      answer: 1,
+      explain: "Calidad libera el lote tras revisar el registro y los análisis.",
+    },
     {
       kind: "number",
       q: "Se recibieron 800 kg del lote de materia prima MP-26-0201. La hoja del lote INT-26-030 registra que se cargaron 320 kg de ese lote. ¿Qué porcentaje del lote de materia prima fue al INT-26-030?",
@@ -250,60 +304,35 @@ Nunca se escribe un número de lote de memoria: se copia de la etiqueta que tien
     {
       kind: "choice",
       q: "Un lote de 150 kg dio una riqueza del 98,6 % y la especificación pide al menos 99,0 %. Alguien propone juntarlo con 250 kg de otro lote con 99,6 %, porque la media da 99,2 %. ¿Qué dice ICH Q7?",
-      options: [
-        "Que se permite si el lote mezclado se analiza y cumple al final",
-        "Que se permite si la proporción del lote malo es menor que la mitad",
-        "Que se permite si Producción firma la mezcla en la hoja del lote",
-        "Que no se mezclan lotes fuera de especificación para que cumplan",
-      ],
+      options: ["Que se permite si el lote mezclado se analiza y cumple al final","Que se permite si la proporción del lote malo es menor que la mitad","Que se permite si Producción firma la mezcla en la hoja del lote","Que no se mezclan lotes fuera de especificación para que cumplan"],
       answer: 3,
       explain: "ICH Q7 8.41: los lotes fuera de especificación no se mezclan con otros para cumplir; cada lote debe cumplir por separado antes de mezclar.",
     },
     {
       kind: "choice",
       q: "De una sola cristalización en el reactor salen tres descargas de la centrífuga, que se juntan en el secadero. ¿Qué es eso según ICH Q7?",
-      options: [
-        "Parte del proceso de producción, no una mezcla de lotes",
-        "Una mezcla de lotes que necesita validación de homogeneidad",
-        "Un reprocesado, porque el material pasa dos veces por equipos",
-        "Un retrabajo, porque las descargas se separaron y se juntaron",
-      ],
+      options: ["Parte del proceso de producción, no una mezcla de lotes","Una mezcla de lotes que necesita validación de homogeneidad","Un reprocesado, porque el material pasa dos veces por equipos","Un retrabajo, porque las descargas se separaron y se juntaron"],
       answer: 0,
       explain: "ICH Q7 8.40 pone este ejemplo: juntar varias descargas de centrífuga de una misma cristalización es parte del proceso y no se considera mezcla.",
     },
     {
       kind: "choice",
       q: "Un lote no cumple la especificación y Calidad decide recristalizarlo con un disolvente distinto del que usa el proceso. ¿Qué es y qué exige?",
-      options: [
-        "Un reprocesado: basta con repetir el paso y analizar el lote",
-        "Un retrabajo: hay que investigar la causa antes y probar equivalencia",
-        "Una continuación del paso: no hace falta ninguna evaluación extra",
-        "Una recuperación de disolvente: solo hay que analizar el disolvente",
-      ],
+      options: ["Un reprocesado: basta con repetir el paso y analizar el lote","Un retrabajo: hay que investigar la causa antes y probar equivalencia","Una continuación del paso: no hace falta ninguna evaluación extra","Una recuperación de disolvente: solo hay que analizar el disolvente"],
       answer: 1,
       explain: "Un paso distinto del proceso establecido es retrabajo (ICH Q7 14.30 a 14.32): investigación previa, análisis, estabilidad si procede y comparación del perfil de impurezas.",
     },
     {
       kind: "choice",
       q: "Vuelve de un cliente un bidón de principio activo con el precinto roto y sin datos de cómo se guardó. ¿Qué se hace?",
-      options: [
-        "Se devuelve al stock si el análisis de riqueza sale bien",
-        "Se reenvía a otro cliente que lo necesite con urgencia",
-        "Se identifica como devuelto, cuarentena y decide Calidad",
-        "Se tira enseguida para que no se confunda con otro bidón",
-      ],
+      options: ["Se devuelve al stock si el análisis de riqueza sale bien","Se reenvía a otro cliente que lo necesite con urgencia","Se identifica como devuelto, cuarentena y decide Calidad","Se tira enseguida para que no se confunda con otro bidón"],
       answer: 2,
       explain: "ICH Q7 14.50 y 14.51: se identifica y se pone en cuarentena; si su estado hace dudar de su calidad, se reprocesa, se retrabaja o se destruye, y todo se registra (14.52).",
     },
     {
       kind: "choice",
       q: "Durante una retirada, Calidad te pide la hoja de un lote que cargaste hace meses. Ves que no anotaste el número de uno de los sacos. ¿Qué haces?",
-      options: [
-        "Escribes el número que crees que era, para que la hoja cuadre",
-        "Dices que no lo recuerdas y no tocas la hoja; aportas lo que hay",
-        "Rompes la hoja y la rehaces completa con todos los datos limpios",
-        "No dices nada: si nadie lo ve, la retirada sigue igual de rápida",
-      ],
+      options: ["Escribes el número que crees que era, para que la hoja cuadre","Dices que no lo recuerdas y no tocas la hoja; aportas lo que hay","Rompes la hoja y la rehaces completa con todos los datos limpios","No dices nada: si nadie lo ve, la retirada sigue igual de rápida"],
       answer: 1,
       explain: "En una investigación se responde con exactitud y no se completa ni se destruye nada. El hueco se comunica para que Calidad lo valore con los demás registros.",
     },

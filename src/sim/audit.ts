@@ -10,15 +10,15 @@ export type AuditCategory = "spec" | "registro" | "calculo" | "firma" | "hora" |
 export const AUDIT_LESSONS = {
   alcoa: { slug: "alcoa-plus", title: "ALCOA+: datos en los que se puede confiar" },
   bpd: { slug: "buenas-practicas-documentacion", title: "Buenas prácticas de documentación" },
-  hoja: { slug: "hoja-de-produccion-a-fondo", title: "La hoja de producción a fondo" },
-  desv: { slug: "desviaciones", title: "Desviaciones e investigaciones" },
+  hoja: { slug: "buenas-practicas-documentacion", title: "Buenas prácticas de documentación" },
+  desv: { slug: "desviaciones", title: "Desviaciones, investigaciones y CAPA" },
   recepcion: { slug: "recepcion-y-cuarentena", title: "Recepción de materiales y estados de calidad" },
-  pesar: { slug: "solidos-a-fondo", title: "Manejo de sólidos a fondo: pesar, cargar y trasvasar" },
+  pesar: { slug: "solidos-y-balances", title: "Manejo de sólidos y balance de materia" },
   cristal: { slug: "cristalizacion", title: "Cristalización" },
   secado: { slug: "secaderos", title: "Secaderos" },
   envasado: { slug: "envasado-y-etiquetado", title: "Envasado y etiquetado del API" },
   limpieza: { slug: "limpieza-de-equipos", title: "Limpieza de equipos y validación de limpieza" },
-  instrumentos: { slug: "instrumentos-a-fondo", title: "Instrumentos de medida a fondo" },
+  instrumentos: { slug: "medidas-de-proceso", title: "Medidas de proceso: temperatura, presión, nivel y caudal" },
 } as const;
 export type AuditLesson = (typeof AUDIT_LESSONS)[keyof typeof AUDIT_LESSONS];
 

@@ -619,7 +619,7 @@ log("horas al acabar cada tramo", [trasA, trasB, trasC, trasD, s].map((x) => (x.
 log("fin del lote", M.fmtHora(s.t), "Tm", f1(M.tmReal(s)), "V", f1(M.volumen(s, "R-204")), "alarmas", s.alarms.filter((a) => a.active).map((a) => a.id).join(","));
 contarPasos(s);
 
-// 1. Inertización: O₂ por ciclo 4,2 / 0,84 / 0,17 % (`inertizacion-a-fondo`, igual que v1)
+// 1. Inertización: O₂ por ciclo 4,2 / 0,84 / 0,17 % (`carga-e-inertizacion`, igual que v1)
 {
   const [a, b, c] = A.o2Ciclo;
   expect(Math.abs(a - 4.2) < 0.05 && Math.abs(b - 0.84) < 0.02 && Math.abs(c - 0.17) < 0.01, `1: O₂ por ciclo como en la lección (${A.o2Ciclo.map((x) => x.toFixed(2))})`);
@@ -680,7 +680,7 @@ contarPasos(s);
   contarPasos(s3);
 }
 
-// 4. Calentar, adición, acumulación y máximo teórico (`reactor-a-fondo`, igual que v1)
+// 4. Calentar, adición, acumulación y máximo teórico (`reactor-y-servicios`, igual que v1)
 {
   expect(A.calentamiento > 60 && A.calentamiento < 85, `4: calentar de 20 a 70 °C lleva 60–85 min (${A.calentamiento.toFixed(0)})`);
   expect(A.adicion.min >= 68 && A.adicion.max <= 75, `4: adición a 600 kg/h entre 68 y 75 °C (${A.adicion.min.toFixed(1)}–${A.adicion.max.toFixed(1)})`);
@@ -750,7 +750,7 @@ contarPasos(s);
   contarPasos(w);
 }
 
-// 8. Lavado 1 con bicarbonato: CO₂, presión y pH (3.3, `extraccion-a-fondo`)
+// 8. Lavado 1 con bicarbonato: CO₂, presión y pH (3.3, `extraccion-liquido-liquido`)
 {
   const l = B.lav1;
   expect(B.bic.min >= 20, `8: el bicarbonato entra en ≥ 20 min (${B.bic.min.toFixed(1)})`);
@@ -810,7 +810,7 @@ contarPasos(s);
   contarPasos(c); contarPasos(t); contarPasos(b); contarPasos(v);
 }
 
-// 10. Secado azeotrópico con la bola de cabeza S-204 (3.7, `destilacion-a-fondo`)
+// 10. Secado azeotrópico con la bola de cabeza S-204 (3.7, `destilacion`)
 {
   const c = Cc.secado;
   expect(Cc.aguaIni > 20 && Cc.aguaIni < 30, `10: tras los lavados la orgánica lleva unos 25 kg de agua (${Cc.aguaIni.toFixed(1)} kg)`);
@@ -853,7 +853,7 @@ contarPasos(s);
   contarPasos(g); contarPasos(a);
 }
 
-// 12. Cristalización (3.10, `cristalizacion-a-fondo`)
+// 12. Cristalización (3.10, `cristalizacion`)
 {
   const c = Dd.crist;
   expect(Math.abs(M.solubilidad(56) - 380) < 5, `12: S(56 °C) ≈ 380 g/L (${M.solubilidad(56).toFixed(0)})`);
@@ -1266,7 +1266,7 @@ const bueno = (x) => {
   const bien = clonar(base.s);
   const B = aislamiento(bien);
   log("24", JSON.stringify(B));
-  // Filtración (Darcy simplificada, `filtros-a-fondo`): 40–120 min con 1 bar de N₂ para unos 2400 L
+  // Filtración (Darcy simplificada, `filtros`): 40–120 min con 1 bar de N₂ para unos 2400 L
   expect(B.filtrMin >= 40 && B.filtrMin <= 120, `24: la filtración con N₂ dura 40–120 min (${B.filtrMin.toFixed(0)} min)`);
   expect(B.lodSoplado > 5 && B.lodSoplado < 15, `24: tras el soplado la torta queda con un 5–15 % de LOD (${B.lodSoplado.toFixed(1)} %)`);
   expect(B.secadoH >= 4 && B.secadoH <= 14 && B.lod <= 0.5 && B.pSecado <= 100, `24: a vacío (${B.pSecado.toFixed(0)} mbar abs) y camisa a 50 °C, el secado dura 4–14 h y llega a LOD ≤ 0,5 % (${B.secadoH.toFixed(1)} h, ${B.lod} %)`);

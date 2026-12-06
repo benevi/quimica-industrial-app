@@ -1,16 +1,64 @@
 import type { Lesson } from "./types";
 
-export const salasAFondo: Lesson = {
-  slug: "salas-limpias-a-fondo",
+export const salasLimpias: Lesson = {
+  slug: "salas-limpias",
   level: 9,
-  order: 6,
-  title: "Salas limpias y zonas de producción a fondo",
-  titleEn: "Cleanrooms and production areas in depth",
-  minutes: 38,
-  summary:
-    "Qué es una partícula en el aire y de dónde sale, los grados A a D del anexo 1 con sus límites de partículas y de microorganismos, la diferencia entre clasificar y vigilar, qué zonas pide ICH Q7 a un API no estéril y qué haces tú al entrar material, al abrir un bidón o un secadero y ante una alarma o un resultado fuera de límite.",
+  order: 4,
+  title: "Salas limpias y su clasificación",
+  titleEn: "Clean rooms and classification",
+  minutes: 46,
+  summary: "Qué es una partícula en el aire y de dónde sale, los grados A a D del anexo 1 con sus límites de partículas y de microorganismos, la diferencia entre clasificar y vigilar, qué zonas pide ICH Q7 a un API no estéril y qué haces tú al entrar material, al abrir un bidón o un secadero y ante una alarma o un resultado fuera de límite.",
   body: `
-En «Salas limpias y su clasificación» viste qué es una sala limpia. En «Aire, presiones y salas a fondo» (nivel 14), la unidad de aire, los filtros de alta eficacia (HEPA), las renovaciones, la cascada de presiones y las esclusas. Aquí vamos a lo que se mide en la sala, a lo que exige la norma de un principio activo y a lo que haces tú.
+### ¿Qué es una sala limpia? (*clean room*)
+Una sala donde se controla el número de **partículas** y **microorganismos** en el aire, gracias a:
+- **Filtros HEPA** (*High Efficiency Particulate Air*) en la impulsión de aire.
+- Muchas **renovaciones** de aire por hora.
+- **Cascada de presiones** (*pressure cascade*): la sala más limpia tiene más presión, así el aire sale de ella y no entra suciedad. Se vigila con **manómetros diferenciales** en las puertas.
+- Superficies lisas y fáciles de limpiar, **esclusas** (*airlocks*) para personas y materiales.
+
+### Clasificación
+La norma **ISO 14644-1** (Organización Internacional de Normalización) clasifica por partículas por m³ de aire. Las GMP (buenas prácticas de fabricación, *Good Manufacturing Practice*) europeas (**Anexo 1**) usan **grados**:
+
+| Grado GMP | Uso típico | Equivalencia aproximada en reposo |
+|---|---|---|
+| A | Operaciones asépticas críticas | ISO 5 |
+| B | Entorno del grado A | ISO 5 |
+| C | Etapas menos críticas de productos estériles | ISO 7 |
+| D | Etapas de menor riesgo | ISO 8 |
+
+Los límites del Anexo 1 (versión de 2022) para clasificar una sala, en **partículas por m³ de aire**:
+
+| Grado | ≥ 0,5 µm, en reposo | ≥ 0,5 µm, en funcionamiento | ≥ 5 µm, en reposo | ≥ 5 µm, en funcionamiento |
+|---|---|---|---|---|
+| A | 3 520 | 3 520 | No especificado | No especificado |
+| B | 3 520 | 352 000 | No especificado | 2 930 |
+| C | 352 000 | 3 520 000 | 2 930 | 29 300 |
+| D | 3 520 000 | No predeterminado | 29 300 | No predeterminado |
+
+«En reposo» (*at rest*) es con la instalación en marcha pero sin personas trabajando; «en funcionamiento» (*in operation*), con el proceso y el personal. Las personas son la mayor fuente de partículas: por eso el límite en funcionamiento es más alto.
+
+Y los límites de **microorganismos** al cualificar la sala (UFC, unidades formadoras de colonias):
+
+| Grado | Aire (UFC/m³) | Placa de sedimentación de 90 mm (UFC en 4 h) | Placa de contacto de 55 mm (UFC por placa) |
+|---|---|---|---|
+| A | Sin crecimiento | Sin crecimiento | Sin crecimiento |
+| B | 10 | 5 | 5 |
+| C | 100 | 50 | 25 |
+| D | 200 | 100 | 50 |
+
+Para **API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) no estériles**, las etapas finales (secado, molienda, envasado) suelen hacerse en salas controladas, a menudo con requisitos parecidos a un grado D. Los **API estériles** requieren grados A/B.
+
+### Monitorización ambiental (*environmental monitoring*)
+- **Contadores de partículas**.
+- **Placas de sedimentación** (*settle plates*): se dejan abiertas para que caigan microorganismos.
+- **Placas de contacto** (*contact plates*): se apoyan en superficies, guantes o ropa.
+- **Muestreadores activos de aire**.
+
+Los resultados tienen **niveles de alerta y de acción**.
+
+---
+
+**A fondo.** Arriba viste qué es una sala limpia. En «HVAC: aire de las salas y cascada de presiones» (nivel 14), la unidad de aire, los filtros de alta eficacia (HEPA), las renovaciones, la cascada de presiones y las esclusas. Aquí vamos a lo que se mide en la sala, a lo que exige la norma de un principio activo y a lo que haces tú.
 
 ### Qué es una partícula en suspensión
 Una **partícula en suspensión** (*airborne particle*) es un trocito de materia, sólido o una gota, tan pequeño y ligero que flota en el aire en vez de caer enseguida. Las que cuentan en una sala limpia no se ven a simple vista.
@@ -167,7 +215,7 @@ Además, la desinfección se **valida**, incluida la caducidad de las disolucion
 
 **Al abrir un bidón o un secadero en sala.** Antes compruebas que la sala está en condiciones: presión, temperatura y humedad en rango y sala liberada. Abres solo lo necesario y el tiempo mínimo (ICH Q7, 5.15). Te mueves despacio. No tocas el producto con la mano, ni con guante, salvo con el útil previsto (ICH Q7, 3.22). No te pones entre el aire limpio y el producto, ni tapas rejillas. Cierras en cuanto terminas.
 
-**Ante una alarma de presión diferencial.** Paras, cierras envases y bocas, miras las puertas, avisas y anotas hora, valor y producto expuesto, como explica «Aire, presiones y salas a fondo».
+**Ante una alarma de presión diferencial.** Paras, cierras envases y bocas, miras las puertas, avisas y anotas hora, valor y producto expuesto, como explica «HVAC: aire de las salas y cascada de presiones».
 
 **Ante un resultado de monitorización fuera de límite.** No eres quien lo decide, pero sí quien da la información:
 
@@ -179,6 +227,12 @@ Además, la desinfección se **valida**, incluida la caducidad de las disolucion
 Las cifras de esta lección son las de las guías. Las de tu sala, sus límites de alerta y de acción y lo que haces en cada caso los fija tu empresa: en planta manda siempre el procedimiento vigente (SOP).
 `,
   plant: `
+El manómetro de la puerta de la sala de envasado debería marcar una presión positiva (por ejemplo, +15 Pa respecto al pasillo). Marca 0 Pa. No entras a trabajar con producto expuesto: avisas, porque puede estar entrando aire sucio.
+
+---
+
+**A fondo.**
+
 Sala de acabado SA-03, donde se descarga y envasa el producto ficticio FX-207. La torta húmeda llega de la centrífuga CF-202 al secadero de vacío SD-302, que se descarga en sala a bidones. La empresa ha clasificado la sala con los límites de un grado D en reposo y ha fijado sus propios límites de vigilancia. Para las placas de contacto ha puesto un nivel de alerta de 15 UFC y un límite de acción de 25 UFC por placa. Todos los valores son de ejemplo.
 
 El lunes, el técnico de calidad toma placas de contacto en la boca de descarga del SD-302, en la mesa de envasado y en el suelo junto a la esclusa de materiales. El jueves llega el resultado: la boca del secadero da 31 UFC, por encima del límite de acción; las otras dos placas cumplen.
@@ -188,6 +242,12 @@ Tu responsable te pregunta qué pasó el lunes en esa zona. Lo buscas en la hoja
 Calidad abre una investigación que incluye los tres lotes envasados entre el lunes y el jueves, refuerza la desinfección de la boca y la limpieza con el esporicida del programa y repite el muestreo. No limpiaste el punto por tu cuenta antes del nuevo muestreo: lo hizo limpieza según el plan de calidad, y quedó registrado.
 `,
   batchRecord: `
+Comprobación de presiones diferenciales, temperatura y humedad de la sala antes de exponer el producto.
+
+---
+
+**A fondo.**
+
 - **Antes de exponer producto**: sala liberada y limpia, con la referencia de su registro de limpieza y desinfección; presión diferencial, temperatura y humedad en rango, con hora, indicador y firma.
 - **Entrada de materiales**: qué entró, por qué esclusa, cómo se limpió o desinfectó su exterior y a qué hora.
 - **Apertura de equipos y envases**: hora de apertura y de cierre de la boca del secadero, de cada bidón o de cada bolsa; incidencias, como una intervención manual con útil, con su descripción.
@@ -195,7 +255,14 @@ Calidad abre una investigación que incluye los tres lotes envasados entre el lu
 - **Monitorización ambiental**: si la toma el operador, punto, tipo de muestra (placa de contacto, de sedimentación, aire o contador), hora de inicio y fin de exposición y firma. El resultado llega días después y lo registra calidad.
 - **Alarmas e incidencias**: hora, valor, producto expuesto, a quién se avisó y número de la desviación, si se abre.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Cómo se protege el producto en las etapas finales: aire filtrado, presiones y grados de limpieza." },
   terms: [
+    { es: "Sala limpia", en: "Clean room", def: "Sala con partículas y microorganismos controlados en el aire." },
+    { es: "Filtro HEPA", en: "HEPA filter", def: "Filtro de aire de muy alta eficacia." },
+    { es: "Cascada de presiones", en: "Pressure cascade", def: "Diferencias de presión entre salas para que el aire vaya de lo limpio a lo menos limpio." },
+    { es: "Esclusa", en: "Airlock", def: "Pequeña sala entre dos zonas para pasar sin mezclar el aire." },
+    { es: "Monitorización ambiental", en: "Environmental monitoring (EM)", def: "Control periódico de partículas y microorganismos de las salas." },
+    { es: "Placa de contacto", en: "Contact plate (RODAC, replicate organism detection and counting)", def: "Placa de cultivo que se apoya en una superficie para tomar muestra." },
     { es: "Partícula en suspensión", en: "Airborne particle", def: "Trocito de sólido o gota tan pequeño que flota en el aire; en sala limpia se cuentan las de 0,5 µm o más y las de 5 µm o más." },
     { es: "Partículas totales", en: "Total particles", def: "Todas las partículas del aire, vivas o no; se cuentan con un contador de partículas." },
     { es: "Partículas viables", en: "Viable particles", def: "Partículas que llevan microorganismos capaces de crecer; se cuentan en UFC tras incubar." },
@@ -203,7 +270,6 @@ Calidad abre una investigación que incluye los tres lotes envasados entre el lu
     { es: "En operación", en: "In operation", def: "Sala con los equipos funcionando y el número máximo de personas previsto trabajando." },
     { es: "Clasificación de sala", en: "Cleanroom classification", def: "Medida de partículas totales para comprobar que una sala alcanza su grado; forma parte de la cualificación." },
     { es: "Cualificación de sala", en: "Cleanroom qualification", def: "Conjunto de pruebas que demuestra que la sala sirve para su uso: filtros, caudales, presiones, microorganismos, recuperación y más." },
-    { es: "Monitorización ambiental", en: "Environmental monitoring", def: "Vigilancia rutinaria de partículas, microorganismos y condiciones de la sala durante el trabajo." },
     { es: "Nivel de alerta", en: "Alert level", def: "Valor que avisa de una desviación temprana; obliga a mirar y hacer seguimiento." },
     { es: "Límite de acción", en: "Action limit", def: "Valor que, si se supera, obliga a investigar y a tomar acciones correctivas." },
     { es: "Huella de guante", en: "Glove print", def: "Muestra microbiológica de los cinco dedos de cada mano apoyados sobre una placa de cultivo." },
@@ -212,6 +278,27 @@ Calidad abre una investigación que incluye los tres lotes envasados entre el lu
     { es: "Zona controlada no clasificada", en: "Controlled not classified (CNC) area", def: "Zona con algunas condiciones controladas, como la temperatura, pero sin clasificación de sala limpia." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "¿Por qué la sala más limpia tiene más presión que el pasillo?",
+      options: ["Para que la puerta cierre mejor","Para que el aire salga de ella y no entre suciedad del pasillo","Para que haga menos ruido","No tiene más presión"],
+      answer: 1,
+      explain: "El aire siempre va de mayor a menor presión.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué grado GMP es el más exigente?",
+      options: ["A","B","C","D"],
+      answer: 0,
+      explain: "El grado A es para las operaciones asépticas críticas.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué muestra una placa de contacto?",
+      options: ["Las partículas del aire","Los microorganismos de la superficie, guante o ropa sobre la que se apoya","La presión de la sala","La temperatura"],
+      answer: 1,
+      explain: "Se apoya el agar sobre la superficie, se incuba y se cuentan las colonias.",
+    },
     {
       kind: "number",
       q: "El límite de un grado A para partículas de 0,5 µm o más es de 3520 por m³. Si un pie cúbico son 0,028317 m³, ¿cuántas partículas por pie cúbico son?",
@@ -255,60 +342,35 @@ Calidad abre una investigación que incluye los tres lotes envasados entre el lu
     {
       kind: "choice",
       q: "Para clasificar una sala en reposo, ¿en qué estado debe estar según el anexo 1?",
-      options: [
-        "Con todo el personal trabajando y los equipos funcionando a plena carga",
-        "Con el aire acondicionado parado y las puertas abiertas para ventilar",
-        "Con el aire en marcha y los equipos instalados pero parados, sin personas",
-        "Con una sola persona dentro, quieta junto al contador de partículas",
-      ],
+      options: ["Con todo el personal trabajando y los equipos funcionando a plena carga","Con el aire acondicionado parado y las puertas abiertas para ventilar","Con el aire en marcha y los equipos instalados pero parados, sin personas","Con una sola persona dentro, quieta junto al contador de partículas"],
       answer: 2,
       explain: "El apartado 4.29 define el estado en reposo así: instalación completa y aire acondicionado funcionando, equipos instalados pero sin operar y sin personas en la sala.",
     },
     {
       kind: "choice",
       q: "Tu planta fabrica un API no estéril. Un compañero dice que la sala de envasado tiene que ser de grado A porque lo dice ICH Q7. ¿Qué le respondes?",
-      options: [
-        "ICH Q7 no usa grados: pide controlar el aire según la etapa, sobre todo donde el API queda expuesto",
-        "Tiene razón: ICH Q7 exige grado A en el envasado de cualquier principio activo",
-        "ICH Q7 exige grado D en toda la planta, también en la síntesis con equipos cerrados",
-        "ICH Q7 no dice nada de salas, ventilación ni zonas para las etapas finales",
-      ],
+      options: ["ICH Q7 no usa grados: pide controlar el aire según la etapa, sobre todo donde el API queda expuesto","Tiene razón: ICH Q7 exige grado A en el envasado de cualquier principio activo","ICH Q7 exige grado D en toda la planta, también en la síntesis con equipos cerrados","ICH Q7 no dice nada de salas, ventilación ni zonas para las etapas finales"],
       answer: 0,
       explain: "Los grados son del anexo 1, para productos estériles. ICH Q7 (4.21) pide ventilación y filtración según la etapa y atención especial donde el API está expuesto; la clasificación concreta la decide la empresa.",
     },
     {
       kind: "choice",
       q: "Llega el resultado de una placa de contacto de la boca del secadero, por encima del límite de acción. Te piden que no toques nada hasta el nuevo muestreo. ¿Por qué?",
-      options: [
-        "Porque el desinfectante podría dañar la placa de cultivo del laboratorio",
-        "Porque limpiar el punto antes de muestrear de nuevo falsearía el resultado",
-        "Porque la boca del secadero no se limpia nunca entre un lote y otro",
-        "Porque un resultado fuera de límite se anula solo si se espera una semana",
-      ],
+      options: ["Porque el desinfectante podría dañar la placa de cultivo del laboratorio","Porque limpiar el punto antes de muestrear de nuevo falsearía el resultado","Porque la boca del secadero no se limpia nunca entre un lote y otro","Porque un resultado fuera de límite se anula solo si se espera una semana"],
       answer: 1,
       explain: "La nueva muestra debe reflejar el estado real. Por la misma razón, la guía de la FDA de 2004 considera inapropiado desinfectar los guantes justo antes de tomar su muestra.",
     },
     {
       kind: "choice",
       q: "El programa de desinfección de tu sala alterna un desinfectante habitual con un esporicida cada cierto tiempo. ¿Cuál es la razón principal?",
-      options: [
-        "Que el esporicida es más barato y así se ahorra en productos de limpieza",
-        "Que alternar productos evita tener que limpiar antes de desinfectar",
-        "Que así se puede dejar de vigilar la sala con placas de cultivo",
-        "Que muchos desinfectantes no matan esporas y hace falta un agente que sí",
-      ],
+      options: ["Que el esporicida es más barato y así se ahorra en productos de limpieza","Que alternar productos evita tener que limpiar antes de desinfectar","Que así se puede dejar de vigilar la sala con placas de cultivo","Que muchos desinfectantes no matan esporas y hace falta un agente que sí"],
       answer: 3,
       explain: "El anexo 1 (4.33) pide más de un tipo de desinfectante y un esporicida periódico. La FDA da un ejemplo: el alcohol isopropílico al 70 % no es eficaz contra esporas de Bacillus.",
     },
     {
       kind: "choice",
       q: "Tienes que meter en la sala de acabado un bidón vacío que viene del almacén. ¿Qué es lo correcto?",
-      options: [
-        "Entrarlo por la esclusa de personas, que está más cerca de la mesa",
-        "Abrir las dos puertas de la esclusa a la vez para pasarlo más rápido",
-        "Pasarlo por la esclusa de materiales y limpiar su exterior según el SOP",
-        "Entrarlo tal cual y limpiarlo dentro de la sala cuando haya un hueco",
-      ],
+      options: ["Entrarlo por la esclusa de personas, que está más cerca de la mesa","Abrir las dos puertas de la esclusa a la vez para pasarlo más rápido","Pasarlo por la esclusa de materiales y limpiar su exterior según el SOP","Entrarlo tal cual y limpiarlo dentro de la sala cuando haya un hueco"],
       answer: 2,
       explain: "El paso de materiales es una de las mayores fuentes de contaminación (anexo 1, 4.10). Va por su esclusa, se limpia o desinfecta según el riesgo y las puertas no se abren a la vez.",
     },

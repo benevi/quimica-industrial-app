@@ -1,21 +1,35 @@
 import type { Lesson } from "./types";
 
-export const termicoAFondo: Lesson = {
-  slug: "analisis-termico-a-fondo",
+export const puntoDeFusionDsc: Lesson = {
+  slug: "punto-de-fusion-dsc",
   level: 8,
-  order: 2,
-  title: "Punto de fusión y análisis térmico a fondo",
-  titleEn: "Melting point and thermal analysis in depth",
-  minutes: 38,
-  summary:
-    "Qué es fundir y por qué un sólido puro funde en un intervalo estrecho, cómo lo bajan y lo ensanchan las impurezas y el disolvente retenido, cómo se mide el punto de fusión y se verifica el aparato, cómo se lee un termograma de DSC y se calibra con indio, qué cuenta la termogravimetría frente a la pérdida por secado, y qué pasa con tu lote cuando funde bajo.",
+  order: 1,
+  title: "Punto de fusión y DSC",
+  titleEn: "Melting point and DSC",
+  minutes: 37,
+  summary: "Qué es fundir y por qué un sólido puro funde en un intervalo estrecho, cómo lo bajan y lo ensanchan las impurezas y el disolvente retenido, cómo se mide el punto de fusión y se verifica el aparato, cómo se lee un termograma de DSC y se calibra con indio, qué cuenta la termogravimetría frente a la pérdida por secado, y qué pasa con tu lote cuando funde bajo.",
   body: `
-En «Punto de fusión y DSC» (DSC: calorimetría diferencial de barrido, *differential scanning calorimetry*) viste las palabras. Aquí verás qué pasa dentro del cristal al fundir, cómo se leen las curvas de los equipos térmicos y qué hace la planta cuando un lote funde bajo. Las formas cristalinas están en «Polimorfismo, sales y solvatos a fondo» y el agua en «El agua en la muestra a fondo: Karl Fischer y pérdida por secado».
+### Punto de fusión (*melting point*)
+Temperatura a la que un sólido pasa a líquido. Una sustancia **pura** funde en un intervalo **estrecho** y a una temperatura característica. Las **impurezas** hacen que funda **antes** y en un **intervalo más amplio**.
+
+### Cómo se mide
+- **Método del capilar** (Ph. Eur. 2.2.14, USP 741): se introduce un poco de polvo seco en un tubo capilar y se calienta despacio en un aparato con lupa o cámara. Se anota cuándo empieza y cuándo termina de fundir.
+- La muestra debe estar **seca** y bien **molida**; el equipo, **calibrado** con patrones de punto de fusión conocido.
+
+### DSC (*Differential Scanning Calorimetry*)
+Mide el **calor** que absorbe o desprende la muestra al calentarla. La fusión aparece como un pico. Da información extra:
+- Diferencia entre **polimorfos** (funden a temperaturas distintas).
+- Detecta **solvatos** o hidratos.
+- Estudios de **seguridad térmica**: a qué temperatura empieza a descomponerse una sustancia (muy importante en planta).
+
+---
+
+**A fondo.** En «Punto de fusión y DSC» (DSC: calorimetría diferencial de barrido, *differential scanning calorimetry*) viste las palabras. Aquí verás qué pasa dentro del cristal al fundir, cómo se leen las curvas de los equipos térmicos y qué hace la planta cuando un lote funde bajo. Las formas cristalinas están en «Polimorfismo, sales y solvatos» y el agua en «Valoración Karl Fischer: medir el agua».
 
 ### Fundir, desde cero
 Un **sólido cristalino** (*crystalline solid*) es como un muro de piezas de lego: moléculas en orden, sujetas por atracciones. Al calentar, vibran cada vez más fuerte, hasta que la vibración vence a la atracción, el orden se deshace y las moléculas se deslizan unas sobre otras. Eso es la **fusión** (*melting*).
 
-Dos ideas que ya conoces de «La materia a fondo»:
+Dos ideas que ya conoces de «La materia y sus estados»:
 
 - **Mientras funde, no sube la temperatura.** El calor se gasta en romper el orden, no en agitar más. Es la meseta del hielo que se queda en 0 °C hasta que no queda hielo.
 - **Ese calor se puede medir.** Es el **calor de fusión** (*heat of fusion*), la energía que hay que dar a cada gramo para fundirlo. Lo verás más abajo como el área de un pico.
@@ -71,15 +85,6 @@ El **capilar** (*capillary tube*) es un tubo de vidrio muy fino, cerrado por un 
 ### El aparato automático
 Los **aparatos automáticos** (*automatic melting point apparatus*) miden varios capilares a la vez con una cámara. Según los fabricantes, una forma habitual de detectar la fusión es medir la luz que atraviesa el capilar: el polvo es opaco y el líquido, transparente. La grabación queda como dato, y el analista la revisa: una muestra que se oscurece o burbujea antes de fundir no se lee igual que una que funde limpia.
 
-### Verificar el aparato con sustancias de referencia
-Un termómetro que lee medio grado de más da lotes falsamente buenos o falsamente malos. Por eso:
-
-- La guía de la OMS (Organización Mundial de la Salud) sobre buenas prácticas en laboratorios de control de calidad (WHO TRS 957, anexo 1) dice que los **materiales de referencia** pueden hacer falta para calibrar o cualificar equipos (11.2), que el funcionamiento se verifica a intervalos según un plan (12.4), que para los termómetros de temperaturas de fusión se siguen los procedimientos de la Farmacopea Internacional (nota del 12.12) y que las calibraciones deben ser trazables a materiales de referencia certificados y al Sistema Internacional (13.2). Un **material de referencia certificado** (*certified reference material*) trae un certificado con el valor, su incertidumbre y su trazabilidad.
-
-- ICH Q7 pide calibrar los equipos críticos según procedimientos y calendario (5.30), **no usar** los que no cumplen (5.34) e investigar si una desviación afectó a los lotes analizados desde la última calibración buena (5.35).
-
-**Cuenta 2: una verificación que no cumple.** El certificado de una sustancia de referencia dice que funde a 135,0 °C y el procedimiento admite ± 0,5 °C (valores de ejemplo). El aparato da 135,6 °C. Desvío: 135,6 − 135,0 = **0,6 °C**, fuera de tolerancia. El aparato no se usa hasta repararlo y verificarlo, se revisan los resultados desde la última verificación correcta y no se «corrige a mano» ningún lote.
-
 ### DSC: medir el calor que entra y sale
 La **calorimetría diferencial de barrido** (*differential scanning calorimetry*, DSC) calienta unos miligramos de muestra en un crisol, con un programa, junto a un crisol de referencia, y mide cuánto calor de más o de menos necesita la muestra para seguir el programa. Mientras no pasa nada, la curva es plana: la **línea base** (*baseline*). Cuando la muestra funde, absorbe calor y aparece un pico.
 
@@ -99,19 +104,6 @@ Tres lecturas de cada pico:
 - **Área del pico**: el calor total (potencia por tiempo bajo la curva). Dividido entre la masa da J/g: la **entalpía** (*enthalpy*) de fusión o de descomposición.
 
 **Cuenta 3: entalpía desde el área.** Una muestra de 3,50 mg da un pico de fusión cuya área integra el programa: 420 mJ (valores de ejemplo). El equipo da el área en milijulios y la masa está en miligramos; como mJ entre mg es lo mismo que J entre g, la cuenta es una división: 420 / 3,50 = **120 J/g**.
-
-### Calibrar el DSC con indio
-Para fiarse de temperatura y área, el DSC se calibra con un metal muy puro de fusión bien conocida; uno muy usado es el **indio** (*indium*). Se funde un trocito pesado, se compara con el certificado y se ajustan la escala de temperatura y el factor que convierte el área en julios.
-
-**De dónde sale cada valor.** La temperatura y la entalpía de fusión del indio vienen en el **certificado de su material de referencia**, y el laboratorio usa el de su lote. Esta lección no ha podido leer ese certificado: los números de la cuenta son **valores de ejemplo**, cercanos a los que se ven publicados en el buscador (unos 156,6 °C y 28,5 J/g), y no deben copiarse a ningún procedimiento.
-
-**Cuenta 4: la calibración.** Certificado de ejemplo: 156,6 °C y 28,5 J/g. El equipo mide 157,1 °C y 27,9 J/g.
-
-- Temperatura: lee 157,1 − 156,6 = **0,5 °C** de más; la calibración corrige ese desplazamiento.
-- Calor: factor 28,5 / 27,9 = **1,0215**; el equipo daba un 2 % de menos.
-- Una muestra que antes daba 120 J/g, con el factor: 120 × 1,0215 = **122,6 J/g**.
-
-Después se mide otra vez el indio para comprobar que cae dentro de tolerancia.
 
 ### TGA: pesar mientras se calienta
 La **termogravimetría** (*thermogravimetric analysis*, TGA) es una balanza muy sensible con el platillo dentro de un horno. Calienta la muestra con un programa y dibuja la masa frente a la temperatura. Si nada se va, la línea es plana. Si sale agua o disolvente, o el producto se descompone en gases, la masa baja.
@@ -146,7 +138,7 @@ El DSC también dice **a qué temperatura un producto o una mezcla empieza a des
 
 Por eso el pico exotérmico de un DSC de cribado **no es una temperatura de trabajo**: es una señal de peligro, medida en miligramos, que seguridad de proceso convierte en límites con margen. Llegan a la hoja como temperatura máxima de camisa del reactor o de producto en el secadero y el molino.
 
-**Cuenta 7: cuánto subiría.** Descomposición de 400 J/g y calor específico de 1,7 J/(g·K) (valores de ejemplo), sin pérdidas, como en «Calor de reacción a fondo»: 400 / 1,7 = **235 °C** de subida, igual para un kilo que para una tonelada. Las protecciones están en «El reactor a fondo».
+**Cuenta 7: cuánto subiría.** Descomposición de 400 J/g y calor específico de 1,7 J/(g·K) (valores de ejemplo), sin pérdidas, como en «Calor de reacción y reacciones descontroladas»: 400 / 1,7 = **235 °C** de subida, igual para un kilo que para una tonelada. Las protecciones están en «El reactor y sus servicios».
 
 ### Qué pasa en planta cuando el lote funde bajo
 Un resultado fuera de especificación se investiga según procedimiento (ICH Q7, 11.15). La guía de la FDA sobre resultados fuera de especificación (OOS) describe dos fases: el laboratorio busca primero un error de medida; si no lo hay, la investigación completa **revisa la producción y el muestreo**. Ahí entras tú.
@@ -168,6 +160,12 @@ Qué haces tú como operador:
 Los números de esta lección son de ejemplo para entender. En planta y en el laboratorio manda siempre el procedimiento vigente (SOP) y la hoja de producción de tu lote.
 `,
   plant: `
+Especificación de un intermedio: "Punto de fusión 168–171 °C". El lote da 162–167 °C: funde antes y en un intervalo más amplio. Es señal de impurezas o de humedad. El laboratorio lo comunicará como OOS (resultado fuera de especificación, *out of specification*).
+
+---
+
+**A fondo.**
+
 Turno de mañana en la planta ficticia. El intermedio ficticio **KT-77** se ha centrifugado en la **C-701** y se ha secado en el secadero de paletas a vacío **SP-702**. Todos los valores son de ejemplo.
 
 La especificación dice: punto de fusión 151–154 °C. El laboratorio llama: el lote funde de 146 a 151 °C, con el polvo empañando el capilar antes de fundir. Han verificado el aparato con su sustancia de referencia esa misma mañana y cumple, así que no es un fallo de medida.
@@ -177,6 +175,12 @@ Tú no tocas el lote: está en bidones identificados en cuarentena. Calidad abre
 El laboratorio mide sobre la muestra de liberación: LOD 1,6 %, KF 0,2 %; la cromatografía de gases encuentra el disolvente del lavado. Es secado incompleto, no impureza ni otra forma: el DSC y la difracción coinciden con el patrón. Calidad aprueba volver a secar con los parámetros validados y repetir el muestreo. Tras el nuevo secado, el lote funde de 151,5 a 153,5 °C y cumple. La acción preventiva: recordar en la hoja el punto y el momento del muestreo, que es lo que tu anotación ayudó a encontrar.
 `,
   batchRecord: `
+Punto de fusión en la especificación de intermedios y API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*); datos de DSC en estudios de seguridad de proceso.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) y en lo que la acompaña verás y anotarás:
 
 - **Secado**: temperatura de camisa y de producto, presión absoluta, tiempo, y la temperatura máxima de producto (puede venir de los estudios térmicos de seguridad).
@@ -187,13 +191,16 @@ En la hoja de producción (*batch record*) y en lo que la acompaña verás y ano
 - **Resultados de liberación** que verás en el certificado: intervalo de fusión con inicio y final, y a veces DSC (temperatura de inicio) o forma cristalina.
 - **Si hay un resultado fuera de especificación**: número de investigación, estado de cuarentena del lote, y lo que te pidan aportar; nada se corrige ni se tacha sin dejar rastro.
 `,
+  esencial: { minutes: 12, quiz: 3, summary: "Una propiedad sencilla que dice mucho de la identidad y la pureza de un sólido." },
   terms: [
+    { es: "Punto de fusión", en: "Melting point / melting range", def: "Temperatura o intervalo en que un sólido funde." },
+    { es: "Tubo capilar", en: "Capillary tube", def: "Tubo fino de vidrio donde se coloca la muestra para medir el punto de fusión." },
+    { es: "Calorimetría diferencial de barrido", en: "Differential Scanning Calorimetry (DSC)", def: "Técnica que mide el calor absorbido o desprendido al calentar." },
+    { es: "Solvato / hidrato", en: "Solvate / hydrate", def: "Cristal que incorpora moléculas de disolvente o de agua." },
+    { es: "Descomposición", en: "Decomposition", def: "Rotura de una sustancia por el calor." },
     { es: "Fusión", en: "Melting", def: "Paso de sólido a líquido cuando la vibración de las moléculas vence al orden del cristal." },
     { es: "Intervalo de fusión", en: "Melting range", def: "Temperaturas entre el primer líquido visible (inicio) y la desaparición del último sólido (final)." },
     { es: "Calor de fusión", en: "Heat of fusion", def: "Energía que hay que dar a cada gramo de sólido para fundirlo, sin que suba su temperatura." },
-    { es: "Tubo capilar", en: "Capillary tube", def: "Tubo de vidrio muy fino, cerrado por un extremo, donde se pone el polvo para medir el punto de fusión." },
-    { es: "Material de referencia certificado", en: "Certified reference material", def: "Material con certificado que da el valor de una propiedad, su incertidumbre y su trazabilidad; sirve para verificar o calibrar equipos." },
-    { es: "Calorimetría diferencial de barrido", en: "Differential scanning calorimetry (DSC)", def: "Técnica que calienta unos miligramos con un programa y mide el calor que absorben o desprenden frente a una referencia." },
     { es: "Termograma", en: "Thermogram", def: "Curva que da un equipo de análisis térmico: calor o masa frente a la temperatura." },
     { es: "Pico endotérmico", en: "Endothermic peak", def: "Pico en el que la muestra absorbe calor: fusión, salida de agua o disolvente del cristal." },
     { es: "Pico exotérmico", en: "Exothermic peak", def: "Pico en el que la muestra desprende calor: cristalización, cambio a forma estable o descomposición." },
@@ -201,9 +208,29 @@ En la hoja de producción (*batch record*) y en lo que la acompaña verás y ano
     { es: "Línea base", en: "Baseline", def: "Tramo de la curva en el que la muestra no sufre ningún cambio; de ella se separan los picos." },
     { es: "Termogravimetría", en: "Thermogravimetric analysis (TGA)", def: "Técnica que pesa la muestra sin parar mientras la calienta y dibuja la masa frente a la temperatura." },
     { es: "Desolvatación", en: "Desolvation", def: "Salida del disolvente de dentro de la red de un solvato; en la TGA se ve como un escalón de masa." },
-    { es: "Descomposición", en: "Decomposition", def: "Rotura de una sustancia por el calor en otras; a menudo da calor y gases y es un riesgo de proceso." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "Una muestra impura, comparada con la pura…",
+      options: ["Funde a mayor temperatura","Funde antes y en un intervalo más amplio","No funde","Funde igual"],
+      answer: 1,
+      explain: "Las impurezas rebajan y ensanchan el intervalo de fusión.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué información de seguridad de proceso puede dar un DSC?",
+      options: ["El color del producto","A qué temperatura empieza a descomponerse una sustancia","El precio","El tamaño de partícula"],
+      answer: 1,
+      explain: "Detectar descomposiciones exotérmicas ayuda a fijar temperaturas máximas seguras.",
+    },
+    {
+      kind: "choice",
+      q: "¿Por qué la muestra para el punto de fusión debe estar seca?",
+      options: ["Para que pese menos","Porque el agua o el disolvente actúan como impureza: rebajan y ensanchan el intervalo","Para no ensuciar el capilar","No importa"],
+      answer: 1,
+      explain: "Un producto húmedo funde antes y en un intervalo más amplio, y parecería impuro.",
+    },
     {
       kind: "number",
       q: "Un aparato de punto de fusión sube a 10 °C/min desde 40 °C hasta 160 °C y luego a 1 °C/min hasta 175 °C (valores de ejemplo). ¿Cuántos minutos dura una medida?",
@@ -211,14 +238,6 @@ En la hoja de producción (*batch record*) y en lo que la acompaña verás y ano
       tolerance: 0.01,
       unit: "min",
       explain: "Tramo rápido: (160 − 40) / 10 = 12 min. Tramo lento: (175 − 160) / 1 = 15 min. Total: 12 + 15 = 27 min por medida, sin preparar la muestra.",
-    },
-    {
-      kind: "number",
-      q: "Una sustancia de referencia tiene certificado de 122,4 °C y el aparato la mide a 122,9 °C. ¿Cuántos grados se desvía el aparato?",
-      answer: 0.5,
-      tolerance: 0.01,
-      unit: "°C",
-      explain: "122,9 − 122,4 = 0,5 °C. Si la tolerancia del procedimiento es menor, el aparato no se usa hasta repararlo y verificarlo.",
     },
     {
       kind: "number",
@@ -255,48 +274,28 @@ En la hoja de producción (*batch record*) y en lo que la acompaña verás y ano
     {
       kind: "choice",
       q: "La especificación dice 151–154 °C y el lote funde de 146 a 151 °C. ¿Qué indica ese resultado?",
-      options: [
-        "Que el lote es más puro, porque funde antes y con menos calor",
-        "Que hay algo más en el sólido: impurezas o disolvente retenido",
-        "Que el aparato está bien, porque el final cae dentro del intervalo",
-        "Que hay que repetir la medida calentando más rápido el capilar",
-      ],
+      options: ["Que el lote es más puro, porque funde antes y con menos calor","Que hay algo más en el sólido: impurezas o disolvente retenido","Que el aparato está bien, porque el final cae dentro del intervalo","Que hay que repetir la medida calentando más rápido el capilar"],
       answer: 1,
       explain: "Inicio mucho más bajo e intervalo ancho es la huella de una impureza, y el disolvente retenido actúa igual. Qué es exactamente lo dicen la LOD, el KF, la cromatografía y el HPLC.",
     },
     {
       kind: "choice",
       q: "En un termograma de DSC aparece un pico exotérmico a 210 °C, muy por encima de la fusión. ¿Qué es lo más probable y qué importa en planta?",
-      options: [
-        "Una segunda fusión del producto, que no afecta al proceso",
-        "La salida del agua del hidrato, que se arregla secando más",
-        "Un error del equipo, porque una muestra pura no da picos así",
-        "Una descomposición: marca un peligro y lleva a límites de temperatura",
-      ],
+      options: ["Una segunda fusión del producto, que no afecta al proceso","La salida del agua del hidrato, que se arregla secando más","Un error del equipo, porque una muestra pura no da picos así","Una descomposición: marca un peligro y lleva a límites de temperatura"],
       answer: 3,
       explain: "Las fusiones y la salida de agua o disolvente absorben calor. Un pico que desprende calor a alta temperatura suele ser una descomposición, y de ahí salen las temperaturas máximas de la hoja con su margen.",
     },
     {
       kind: "choice",
       q: "El DSC da un pico endotérmico a 112 °C y la TGA pierde un 5 % justo a esa temperatura. ¿Qué interpretación encaja?",
-      options: [
-        "Sale agua o disolvente de dentro del cristal: es un hidrato o un solvato",
-        "Es la fusión del producto, porque fundir siempre hace perder masa",
-        "Es una descomposición, porque toda pérdida de masa es descomposición",
-        "Es humedad de la superficie, que siempre sale a una sola temperatura",
-      ],
+      options: ["Sale agua o disolvente de dentro del cristal: es un hidrato o un solvato","Es la fusión del producto, porque fundir siempre hace perder masa","Es una descomposición, porque toda pérdida de masa es descomposición","Es humedad de la superficie, que siempre sale a una sola temperatura"],
       answer: 0,
       explain: "Fundir no cambia la masa. Pico que absorbe calor más escalón de masa a la vez es la salida del agua o del disolvente de la red; la humedad de superficie sale poco a poco desde el principio.",
     },
     {
       kind: "choice",
       q: "Te comunican que tu lote ha salido fuera de especificación en punto de fusión. ¿Qué haces?",
-      options: [
-        "Mezclo el lote con otro bueno para que la media cumpla",
-        "Vuelvo a secar unas horas más antes de que llegue calidad",
-        "Mantengo el lote en cuarentena y aporto lo que anoté en la hoja",
-        "Pido al laboratorio que repita la medida hasta que cumpla",
-      ],
+      options: ["Mezclo el lote con otro bueno para que la media cumpla","Vuelvo a secar unas horas más antes de que llegue calidad","Mantengo el lote en cuarentena y aporto lo que anoté en la hoja","Pido al laboratorio que repita la medida hasta que cumpla"],
       answer: 2,
       explain: "ICH Q7 pide investigar el resultado y no mezclar lotes fuera de especificación para que cumplan. Repetir pasos del proceso lo decide calidad; tú conservas el lote y das tus datos.",
     },

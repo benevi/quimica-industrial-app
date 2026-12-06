@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 const root = fileURLToPath(new URL("../src", import.meta.url));
 const jiti = createJiti(import.meta.url, { alias: { "@": root } });
 const { lessons } = await jiti.import(root + "/content/index.ts");
-const catalog = lessons.map((l) => ({ slug: l.slug, level: l.level, order: l.order, title: l.title, titleEn: l.titleEn, minutes: l.minutes, summary: l.summary, nTerms: l.terms.length, nQuiz: l.quiz.length }));
+const catalog = lessons.map((l) => ({ slug: l.slug, level: l.level, order: l.order, title: l.title, titleEn: l.titleEn, minutes: l.minutes, summary: l.summary, nTerms: l.terms.length, nQuiz: l.quiz.length, ...(l.esencial ? { esencial: { minutes: l.esencial.minutes, summary: l.esencial.summary } } : {}) }));
 const terms = lessons.flatMap((l) => l.terms.map((t) => ({ es: t.es, en: t.en, def: t.def, lesson: l.slug })));
 const files = [
   [root + "/content/catalog.generated.json", JSON.stringify(catalog) + "\n"],

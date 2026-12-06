@@ -1,16 +1,59 @@
 import type { Lesson } from "./types";
 
-export const pidAFondo: Lesson = {
-  slug: "pid-a-fondo",
+export const pidYSimbologia: Lesson = {
+  slug: "pid-y-simbologia",
   level: 13,
-  order: 4,
-  title: "Leer un P&ID a fondo: seguir una línea, entender un lazo y preparar una maniobra",
-  titleEn: "Reading a P&ID in depth: following a line, understanding a loop and preparing a line-up",
-  minutes: 38,
-  summary:
-    "Los tres planos de una planta, el código de letras completo con quince etiquetas descifradas, el número de lazo, la posición de fallo de cada válvula razonada, un reactor ficticio recorrido etiqueta a etiqueta y cómo usar el plano para alinear válvulas y aislar un equipo.",
+  order: 2,
+  title: "Diagramas P&ID y nomenclatura de instrumentos",
+  titleEn: "P&ID diagrams and instrument tags (ISA 5.1)",
+  minutes: 49,
+  summary: "Los tres planos de una planta, el código de letras completo con quince etiquetas descifradas, el número de lazo, la posición de fallo de cada válvula razonada, un reactor ficticio recorrido etiqueta a etiqueta y cómo usar el plano para alinear válvulas y aislar un equipo.",
   body: `
-En la lección anterior aprendiste qué es un P&ID (diagrama de tuberías e instrumentación, *Piping and Instrumentation Diagram*) y a descifrar etiquetas sencillas. Aquí vas a usarlo como un operador: para seguir una tubería de punta a punta, entender qué instrumento manda sobre qué válvula y preparar una maniobra sin sorpresas.
+### Tipos de diagramas
+- **Diagrama de bloques**: cada etapa del proceso es un rectángulo.
+- **Diagrama de flujo de proceso** (*PFD, Process Flow Diagram*): equipos principales y corrientes, con caudales y temperaturas de diseño.
+- **P&ID** (*Piping and Instrumentation Diagram*): **todas** las tuberías, válvulas, instrumentos y lazos de control. Es el documento de referencia para operar y para hacer mantenimiento.
+
+### Códigos de instrumentos (norma ISA 5.1 de la *International Society of Automation*, la sociedad internacional de automatización)
+Formato: **letras + número de lazo**. La **primera letra** es la variable medida; las siguientes, la función.
+
+| Primera letra | Variable | Letras siguientes | Función |
+|---|---|---|---|
+| T | Temperatura | I | Indicador |
+| P | Presión | T | Transmisor |
+| L | Nivel (*level*) | C | Controlador |
+| F | Caudal (*flow*) | A | Alarma |
+| W | Peso (*weight*) | V | Válvula |
+| A | Análisis (pH, O₂) | S | Interruptor (*switch*) |
+| S | Velocidad (*speed*) | E | Elemento primario (sensor) |
+| Z | Posición (*position*) | Y | Relé o electroválvula |
+| X | Sin clasificar (se usa para válvulas todo/nada: **XV**) | SO / SC | Interruptor de abierto / cerrado (*ZSO*, *ZSC*) |
+
+Con **H** y **L** se indica alto (*high*) y bajo (*low*); **HH** y **LL**, muy alto y muy bajo.
+
+Ejemplos:
+- **TT-101**: transmisor de temperatura del lazo 101.
+- **TIC-101**: indicador-controlador de temperatura (el que regula).
+- **PSV-205**: válvula de seguridad de presión.
+- **LAHH-310**: alarma de nivel muy alto.
+- **FV-120**: válvula de control de caudal (*flow valve*): la primera letra es la variable del lazo (F, caudal) y la V indica que es la válvula. En muchas plantas la verás escrita **FCV-120**; es una costumbre extendida, pero la forma de la norma es FV.
+- **XV-130**: válvula automática todo/nada; sus finales de carrera son **ZSO-130** (abierta) y **ZSC-130** (cerrada).
+
+### Símbolos básicos
+- **Círculo**: instrumento suelto. Sin raya: instalado **en campo**, junto al equipo. Con una **raya horizontal continua**: en un sitio al que llega el operador, como el panel o la sala de control. Con raya **discontinua**: detrás del panel, no accesible normalmente.
+- **Círculo dentro de un cuadrado**: función del **sistema de control** (pantalla y control compartidos, como en un DCS (sistema de control distribuido, *Distributed Control System*)). Es el símbolo que más verás en un P&ID moderno: el indicador o el controlador no es un aparato suelto, sino una pantalla del sistema.
+- Las formas exactas cambian algo entre ediciones de la norma y entre empresas: cada P&ID trae una hoja de **leyenda** (*legend sheet*) que manda.
+- Líneas continuas gruesas: tuberías de proceso. Líneas discontinuas: señales eléctricas.
+- Cada equipo lleva su **código**: R-101 (reactor), P-101 (bomba), E-101 (intercambiador), T-101 o TK-101 (tanque), C-101 (centrífuga, aunque varía según la empresa).
+
+### Por qué importa al operador
+- Para **seguir una ruta** de transferencia o un procedimiento de aislamiento.
+- Para identificar sin ambigüedad el instrumento del que hablas cuando avisas.
+- Cualquier cambio físico en planta debe reflejarse en el P&ID mediante **control de cambios**: un P&ID desactualizado es un riesgo.
+
+---
+
+**A fondo.** Arriba aprendiste qué es un P&ID (diagrama de tuberías e instrumentación, *Piping and Instrumentation Diagram*) y a descifrar etiquetas sencillas. Aquí vas a usarlo como un operador: para seguir una tubería de punta a punta, entender qué instrumento manda sobre qué válvula y preparar una maniobra sin sorpresas.
 
 Un aviso. El código de letras viene de una norma de pago (ISA-5.1). Aquí va lo que reproducen de ella guías gratuitas, entre ellas el libro de texto abierto de Tony Kuphaldt, y solo las letras de uso general. Los dibujos cambian de una empresa a otra: cada juego de planos trae su **leyenda** (*legend sheet*), y la de tu planta manda sobre lo que leas aquí.
 
@@ -203,7 +246,7 @@ Un plano que no coincide con la planta es peor que no tener plano, porque te fí
 
 La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*) lo pide en su apartado 5.16: debe mantenerse un juego de planos actualizados de los equipos y de las instalaciones críticas, y pone como ejemplo la instrumentación y los servicios. El apartado 4.20 pide que haya planos de los sistemas de servicios. Y al cualificar un equipo se verifica que tuberías e instrumentos están instalados conforme a los planos.
 
-De ahí que cualquier cambio físico (una válvula nueva, una línea anulada, un instrumento cambiado de sitio) pase por control de cambios. Q7 exige un sistema formal para evaluar los cambios en instalaciones y equipos (13.10 y 13.11) y que, al implantarlos, se revisen todos los documentos afectados (13.14). El P&ID es uno de ellos. Lo tienes desarrollado en la lección «Control de cambios y gestión de riesgos a fondo» del nivel 16.
+De ahí que cualquier cambio físico (una válvula nueva, una línea anulada, un instrumento cambiado de sitio) pase por control de cambios. Q7 exige un sistema formal para evaluar los cambios en instalaciones y equipos (13.10 y 13.11) y que, al implantarlos, se revisen todos los documentos afectados (13.14). El P&ID es uno de ellos. Lo tienes desarrollado en la lección «Control de cambios y gestión de riesgos» del nivel 16.
 
 Si en campo ves algo que no está en el plano, o al revés, no lo arregles tú ni lo ignores: avisa.
 
@@ -219,6 +262,12 @@ Si en campo ves algo que no está en el plano, o al revés, no lo arregles tú n
 El reactor, las etiquetas y el número de línea de esta lección son inventados. En planta mandan la leyenda de tus planos y el procedimiento vigente (SOP).
 `,
   plant: `
+El jefe de turno dice: "Comprueba el TI-102 de la camisa del R-101". En el P&ID localizas el lazo 102: un termómetro local en la salida de la camisa. Vas al reactor, lees 34 °C y lo comparas con el TT-101 del producto, que marca 25 °C en el DCS.
+
+---
+
+**A fondo.**
+
 Turno de tarde. La hoja pide cargar 800 L de etanol en el reactor R-401 para el lote del intermedio ficticio MT-22. Antes de tocar nada, abres el P&ID vigente de R-401 y compruebas en el cajetín que la revisión es la misma que cita el procedimiento.
 
 Sigues la línea de carga con el dedo: conector desde el colector de disolventes, válvula manual V-405, filtro F-407 con su PDI-407, caudalímetro FT-405 con el totalizador FQI-405, válvula automática XV-405 y tapa del reactor. Hay una rama entre el filtro y el caudalímetro: una purga con la válvula V-414, marcada NC.
@@ -230,6 +279,12 @@ No la cierras sin más y sigues. Avisas al jefe de turno, cerráis V-414, se ret
 Durante la carga miras tres cosas: el caudal en FT-405, el PDI-407 del filtro, que se mantiene bajo, y el nivel LI-403, que sube. Al llegar a 800 L en el FQI-405, XV-405 cierra. Cierras V-405 y anotas la lectura.
 `,
   batchRecord: `
+- Las instrucciones citan equipos e instrumentos por su código: "Ajustar TIC-101 a 60 °C", "Comprobar PI-103 ≤ 0,2 bar g".
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) las instrucciones no describen los equipos: los nombran por su etiqueta. Saber leer el P&ID es lo que te permite entender qué te están pidiendo. Verás y anotarás:
 
 - **Instrucciones con etiquetas**: «Cargar 800 L de etanol por FQI-405», «Ajustar TIC-401 a 60 °C», «Comprobar PDI-407 por debajo del límite del procedimiento».
@@ -242,7 +297,13 @@ En la hoja de producción (*batch record*) las instrucciones no describen los eq
 
 Nunca se corrige a mano una copia del plano para «dejarlo bien»: una diferencia entre plano y planta se comunica y se resuelve por control de cambios.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Cómo leer el 'mapa' de la planta y entender códigos como TIC-101 o PSV-205." },
   terms: [
+    { es: "P&ID", en: "Piping and Instrumentation Diagram", def: "Diagrama con todas las tuberías, válvulas e instrumentos." },
+    { es: "PFD", en: "Process Flow Diagram", def: "Diagrama de flujo con los equipos y corrientes principales." },
+    { es: "Lazo", en: "Loop", def: "Conjunto de sensor, controlador y elemento final que controla una variable." },
+    { es: "Código de instrumento", en: "Instrument tag", def: "Identificación de un instrumento según la norma ISA 5.1 (TIC-101)." },
+    { es: "Elemento final", en: "Final control element", def: "Lo que actúa sobre el proceso, normalmente una válvula de control." },
     { es: "Diagrama de flujo de proceso", en: "Process flow diagram (PFD)", def: "Plano con los equipos y las corrientes principales y sus condiciones de trabajo. No detalla cada válvula ni cada instrumento." },
     { es: "Leyenda", en: "Legend sheet", def: "Hoja que explica los símbolos, las abreviaturas y el formato de las etiquetas de un juego de planos. Manda sobre cualquier regla general." },
     { es: "Número de lazo", en: "Loop number", def: "Número que comparten todos los instrumentos que trabajan juntos sobre una misma variable, del sensor a la válvula." },
@@ -260,6 +321,27 @@ Nunca se corrige a mano una copia del plano para «dejarlo bien»: una diferenci
   ],
   quiz: [
     {
+      kind: "choice",
+      q: "¿Qué es un PIC-201?",
+      options: ["Una bomba","Un indicador-controlador de presión del lazo 201","Un tanque","Una alarma de temperatura"],
+      answer: 1,
+      explain: "P = presión, I = indicador, C = controlador.",
+    },
+    {
+      kind: "choice",
+      q: "En un P&ID, LAHH significa…",
+      options: ["Nivel bajo","Alarma de nivel muy alto","Válvula de caudal","Temperatura alta"],
+      answer: 1,
+      explain: "L = nivel, A = alarma, HH = muy alto.",
+    },
+    {
+      kind: "choice",
+      q: "Se ha añadido una válvula en planta pero el P&ID no se ha actualizado. ¿Es un problema?",
+      options: ["No, es solo papel","Sí: el P&ID es la referencia para operar y aislar equipos; debe pasar por control de cambios","Solo si la válvula es grande","Solo en auditorías"],
+      answer: 1,
+      explain: "Un P&ID desactualizado puede llevar a aislar mal un equipo o a errores de operación.",
+    },
+    {
       kind: "number",
       q: "En una lista de instrumentos aparecen estas doce etiquetas: TE-401, TT-401, TIC-401, TV-401A, TV-401B, TAH-401, PT-402, PIC-402, LT-403, PSV-404, FT-405 y FQI-405. ¿Cuántas pertenecen al lazo 401?",
       answer: 6,
@@ -270,72 +352,42 @@ Nunca se corrige a mano una copia del plano para «dejarlo bien»: una diferenci
     {
       kind: "choice",
       q: "En la línea de carga hay un filtro con un instrumento PDI-407. Durante la carga su lectura va subiendo poco a poco. ¿Qué te está diciendo?",
-      options: [
-        "Que la presión dentro del reactor está subiendo y hay que ventear",
-        "Que el caudal de disolvente aumenta porque la válvula abre más",
-        "Que la diferencia de presión en el filtro crece: se está atascando",
-        "Que el totalizador ha llegado a la cantidad que pedía la hoja",
-      ],
+      options: ["Que la presión dentro del reactor está subiendo y hay que ventear","Que el caudal de disolvente aumenta porque la válvula abre más","Que la diferencia de presión en el filtro crece: se está atascando","Que el totalizador ha llegado a la cantidad que pedía la hoja"],
       answer: 2,
       explain: "P es presión, D es diferencial e I es indicador: marca la diferencia de presión entre la entrada y la salida del filtro. Si crece, el filtro opone cada vez más resistencia.",
     },
     {
       kind: "choice",
       q: "La hoja pide cargar 800 L de disolvente. En la línea hay un FT-405 y un FQI-405. ¿En cuál lees los litros que llevas cargados?",
-      options: [
-        "En el FQI-405, porque la Q indica que suma lo que ha pasado",
-        "En el FT-405, porque la T indica que mide el total cargado",
-        "En cualquiera de los dos, porque comparten número de lazo",
-        "En ninguno: los litros cargados solo se ven en el nivel LT",
-      ],
+      options: ["En el FQI-405, porque la Q indica que suma lo que ha pasado","En el FT-405, porque la T indica que mide el total cargado","En cualquiera de los dos, porque comparten número de lazo","En ninguno: los litros cargados solo se ven en el nivel LT"],
       answer: 0,
       explain: "F es caudal, Q es totalizador e I es indicador: el FQI suma todo lo que ha pasado. El FT es el transmisor de caudal y da lo que pasa en cada momento.",
     },
     {
       kind: "choice",
       q: "En el plano de un reactor aparece la etiqueta LSHH-403 unida por una línea de señal a la válvula de carga. ¿Qué es?",
-      options: [
-        "Un transmisor de nivel que da la altura de líquido en pantalla",
-        "Una alarma de nivel bajo que avisa de que el reactor se vacía",
-        "Una válvula de seguridad que alivia el nivel hacia otro depósito",
-        "Un interruptor de nivel muy alto que actúa sobre esa válvula",
-      ],
+      options: ["Un transmisor de nivel que da la altura de líquido en pantalla","Una alarma de nivel bajo que avisa de que el reactor se vacía","Una válvula de seguridad que alivia el nivel hacia otro depósito","Un interruptor de nivel muy alto que actúa sobre esa válvula"],
       answer: 3,
       explain: "L es nivel, S en esa posición es interruptor y HH es muy alto. No da un número: cambia de estado al llegar el líquido a una altura fija y, en este caso, actúa sobre la válvula de carga.",
     },
     {
       kind: "choice",
       q: "Un compañero dice que la PSV-404 es «un interruptor de presión con válvula». ¿Tiene razón?",
-      options: [
-        "Sí: la S significa interruptor en cualquier posición de la etiqueta",
-        "No: aquí la S es el modificador seguridad; es la válvula de seguridad",
-        "Sí: toda etiqueta que empieza por PS es un presostato de proceso",
-        "No: la P es de purga y la S de salida; es la válvula de drenaje",
-      ],
+      options: ["Sí: la S significa interruptor en cualquier posición de la etiqueta","No: aquí la S es el modificador seguridad; es la válvula de seguridad","Sí: toda etiqueta que empieza por PS es un presostato de proceso","No: la P es de purga y la S de salida; es la válvula de drenaje"],
       answer: 1,
       explain: "Justo después de la primera letra, la S actúa como modificador y significa seguridad: PSV es presión, seguridad, válvula. En LSHH la S va en el sitio de las funciones y sí es un interruptor.",
     },
     {
       kind: "choice",
       q: "Se corta el aire de instrumentos. En la camisa del reactor, la válvula de vapor TV-401A es FC y la de agua de refrigeración TV-401B es FO. ¿Cómo queda el reactor?",
-      options: [
-        "Con el vapor abierto y el agua cerrada: sigue calentando",
-        "Con el vapor cerrado y el agua abierta: deja de calentar y enfría",
-        "Con las dos válvulas cerradas: ni calienta ni enfría el reactor",
-        "Con las dos válvulas tal como estaban antes de fallar el aire",
-      ],
+      options: ["Con el vapor abierto y el agua cerrada: sigue calentando","Con el vapor cerrado y el agua abierta: deja de calentar y enfría","Con las dos válvulas cerradas: ni calienta ni enfría el reactor","Con las dos válvulas tal como estaban antes de fallar el aire"],
       answer: 1,
       explain: "FC es cierra al fallar y FO es abre al fallar. Sin aire, el vapor se corta y el agua queda pasando: el reactor va hacia el lado seguro, que es dejar de calentar y mantener la refrigeración.",
     },
     {
       kind: "choice",
       q: "Hay que elegir la posición de fallo de la válvula automática que dosifica un reactivo a un reactor donde ocurre una reacción que desprende calor. ¿Cuál es la razonable y por qué?",
-      options: [
-        "FC: si falla, deja de entrar reactivo y no se acumula ni reacciona más",
-        "FO: si falla, entra todo el reactivo y la reacción termina mucho antes",
-        "FL: si falla, sigue dosificando igual y el lote no se retrasa nada",
-        "Da igual: la posición de fallo solo importa en las válvulas de vapor",
-      ],
+      options: ["FC: si falla, deja de entrar reactivo y no se acumula ni reacciona más","FO: si falla, entra todo el reactivo y la reacción termina mucho antes","FL: si falla, sigue dosificando igual y el lote no se retrasa nada","Da igual: la posición de fallo solo importa en las válvulas de vapor"],
       answer: 0,
       explain: "La pregunta es cómo queda el proceso más seguro si falla todo. Cortar la entrada de reactivo detiene el aporte de lo que genera calor. Lo que vale en tu equipo es lo que diga su P&ID.",
     },
@@ -350,24 +402,14 @@ Nunca se corrige a mano una copia del plano para «dejarlo bien»: una diferenci
     {
       kind: "choice",
       q: "Recorriendo una línea antes de un trasvase encuentras una válvula manual en una rama que no aparece en el P&ID vigente. ¿Qué haces?",
-      options: [
-        "La cierro, la dibujo a mano en mi copia del plano y sigo adelante",
-        "La ignoro: si no está en el plano es que no afecta a la maniobra",
-        "No sigo: aviso al responsable; plano y planta deben coincidir",
-        "La abro un momento para ver a dónde va y así saber qué anotar",
-      ],
+      options: ["La cierro, la dibujo a mano en mi copia del plano y sigo adelante","La ignoro: si no está en el plano es que no afecta a la maniobra","No sigo: aviso al responsable; plano y planta deben coincidir","La abro un momento para ver a dónde va y así saber qué anotar"],
       answer: 2,
       explain: "Un plano que no coincide con la planta no sirve para decidir. La diferencia se comunica y se resuelve por control de cambios; ICH Q7 pide planos actualizados (5.16) y revisar los documentos afectados por un cambio (13.14).",
     },
     {
       kind: "choice",
       q: "Mantenimiento va a desmontar la bomba P-401 y te piden ayudar a preparar el aislamiento con el P&ID. ¿Cómo lo usas?",
-      options: [
-        "Miro solo la aspiración y la impulsión, que son las dos líneas de la bomba",
-        "Cierro la válvula más cercana a la bomba y doy el equipo por aislado",
-        "Decido yo si basta una válvula o hace falta doble bloqueo y purga",
-        "Marco todas las líneas que llegan a la bomba y el corte de cada una",
-      ],
+      options: ["Miro solo la aspiración y la impulsión, que son las dos líneas de la bomba","Cierro la válvula más cercana a la bomba y doy el equipo por aislado","Decido yo si basta una válvula o hace falta doble bloqueo y purga","Marco todas las líneas que llegan a la bomba y el corte de cada una"],
       answer: 3,
       explain: "El plano sirve para no olvidar ninguna conexión: proceso, drenajes, purgas y servicios. Cada punto de corte se bloquea y se verifica, y el tipo de aislamiento lo fija el permiso de trabajo.",
     },

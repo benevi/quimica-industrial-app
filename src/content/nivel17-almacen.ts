@@ -1,16 +1,44 @@
 import type { Lesson } from "./types";
 
-export const almacenAFondo: Lesson = {
-  slug: "almacen-a-fondo",
+export const almacenamiento: Lesson = {
+  slug: "almacenamiento",
   level: 17,
-  order: 4,
-  title: "Almacenamiento a fondo: guardar materiales y producto sin que pierdan calidad ni provoquen un accidente",
-  titleEn: "Storage in depth: keeping materials and product safe and in specification",
-  minutes: 40,
-  summary:
-    "Qué piden ICH Q7, las GMP europeas y la OMS a un almacén, cómo se vigila la temperatura y qué haces si se sale de rango, por qué manda el estado y no la posición, cuándo se aplica el Reglamento de almacenamiento de productos químicos, qué se guarda con qué y cómo se mueven, apilan, trasvasan y cuentan los envases, con sus cuentas.",
+  order: 2,
+  title: "Almacenamiento: condiciones, FEFO y fechas",
+  titleEn: "Storage: conditions, FEFO and dating",
+  minutes: 44,
+  summary: "Qué piden ICH Q7, las GMP europeas y la OMS a un almacén, cómo se vigila la temperatura y qué haces si se sale de rango, por qué manda el estado y no la posición, cuándo se aplica el Reglamento de almacenamiento de productos químicos, qué se guarda con qué y cómo se mueven, apilan, trasvasan y cuentan los envases, con sus cuentas.",
   body: `
-En «Almacenamiento: condiciones, FEFO y fechas» viste las ideas básicas, y en «Almacenamiento, emergencias y residuos a fondo», las reglas de la instrucción técnica complementaria MIE APQ-10 (del reglamento de almacenamiento de productos químicos) para bidones. Aquí entramos en el día a día del almacén de una planta de principios activos.
+### Condiciones de almacenamiento
+Cada material tiene sus condiciones (en la etiqueta y la especificación):
+- **Temperatura ambiente controlada** (por ejemplo, "no conservar por encima de 25 °C").
+- **Refrigerado** (2–8 °C).
+- **Congelado**.
+- Protegido de la **luz** o de la **humedad**.
+
+Los almacenes GMP (que cumplen las normas de correcta fabricación, *Good Manufacturing Practice*) tienen **registro continuo de temperatura** (y humedad cuando importa), con alarmas. Se hace un **mapeo térmico** (*temperature mapping*) para saber dónde están los puntos más fríos y calientes.
+
+### Orden de salida
+- **FEFO** (*First Expired, First Out*): sale primero lo que caduca antes. Es la regla preferida.
+- **FIFO** (*First In, First Out*): sale primero lo que entró antes.
+
+### Fechas
+- **Fecha de caducidad** (*expiry date*): después de esta fecha **no se usa**.
+- **Fecha de reanálisis** (*retest date*): habitual en principios activos farmacéuticos (API, *Active Pharmaceutical Ingredients*) y materias primas. Llegada esa fecha, el material se **vuelve a analizar** y, si cumple, se puede usar (ICH Q7, la guía del Consejo Internacional de Armonización, apartado 11.6). Un API con fecha de reanálisis de 24 meses fabricado en marzo de 2026 debe reanalizarse antes de usarse a partir de marzo de 2028.
+
+### Separación de químicos peligrosos
+La normativa de almacenamiento de productos químicos (**RD 656/2017** y sus instrucciones técnicas, APQ) pide separar incompatibles:
+- Inflamables lejos de **oxidantes**.
+- **Ácidos** separados de **bases**.
+- Cubetos de retención (*bunds*) para recoger derrames.
+- Armarios o almacenes específicos para inflamables.
+
+### Orden y limpieza
+Palés en buen estado, nada en el suelo, pasillos libres, plagas controladas (*pest control*), zonas identificadas. Una confusión en el almacén se convierte en un **error de carga** en producción.
+
+---
+
+**A fondo.** Arriba viste las ideas básicas, y en «Emergencias, vertidos y residuos», las reglas de la instrucción técnica complementaria MIE APQ-10 (del reglamento de almacenamiento de productos químicos) para bidones. Aquí entramos en el día a día del almacén de una planta de principios activos.
 
 ### Las dos caras del almacén
 Un almacén tiene que cumplir dos cosas a la vez:
@@ -144,7 +172,7 @@ Tres casos:
 2. **Un ácido en garrafas de vidrio (H314) y un disolvente H225.** La NTP solo los admite juntos si el corrosivo no va en recipiente frágil. La guía de 2023 pide separación física (obra, distancia, cubetos o armarios).
 3. **Un ácido y una base, los dos H314.** Ambos corrosivos, pero reaccionan entre sí: como mínimo, cubetos separados (guía de 2023), y nunca en la misma pila o estantería (MIE APQ-10, artículo 26).
 
-Además, los tóxicos (H300, H301, H310, H311, H330, H331, H370) en almacén cerrado no comparten sector de incendio con combustibles (MIE APQ-10, artículo 25). Las botellas de gases se tratan en «Nitrógeno, aire comprimido y vacío a fondo».
+Además, los tóxicos (H300, H301, H310, H311, H330, H331, H370) en almacén cerrado no comparten sector de incendio con combustibles (MIE APQ-10, artículo 25). Las botellas de gases se tratan en «Aire comprimido, nitrógeno y vacío».
 
 ### Mover, apilar y trasvasar
 **Carretillas elevadoras** (*forklifts*). La NTP 714 resume: solo las conduce personal formado y autorizado, con la llave en poder del operador o de un responsable; se circula con el mástil inclinado hacia atrás y las horquillas a unos 15 cm del suelo, nunca con la carga elevada; si la carga tapa la vista, marcha atrás; nada de llevar o subir personas en las horquillas; antes de elevar, se consulta la tabla de cargas. En zonas con atmósfera inflamable, solo carretillas certificadas para ese uso.
@@ -171,6 +199,12 @@ Los bidones del API llevan nombre o código, lote y condiciones de almacenamient
 Los números de esta lección son para entender y estimar. En planta manda siempre el procedimiento vigente (SOP).
 `,
   plant: `
+Hay dos lotes aprobados del mismo disolvente: el A caduca en junio y el B en septiembre. Aunque el B está más a mano, el operador coge el A (FEFO). El escáner del sistema de gestión (ERP) lo confirma.
+
+---
+
+**A fondo.**
+
 Planta ficticia de principios activos, almacén AL-02. Turno de tarde. Ana, operadora de almacén, recibe a las 15:05 un mensaje de alarma del registrador TT-AL-05 de la sala de temperatura controlada (límite de ejemplo, no superior a 25 °C): marca 27,0 °C. Va a la sala, ve que la puerta rápida se ha quedado abierta por un palé mal colocado y avisa al jefe de turno, Íker. Él cierra la puerta y llama a mantenimiento y a Calidad. Ana anota en el registro de incidencias la hora del aviso, la lectura y la causa aparente. No mueve ningún palé.
 
 Al día siguiente, Calidad descarga el registro: 7 lecturas por encima de 25 °C, unos 70 minutos, con una media de 26,1 °C. Los lotes de la sala quedan bloqueados en el sistema mientras se evalúa la desviación.
@@ -180,6 +214,13 @@ Mientras tanto, producción pide 200 kg del reactivo ficticio RX-14 para el reac
 Por la tarde trasvasa disolvente ficticio SV-9 (H225) de un bidón a una lata de 20 L en la sala de trasvase: conecta las pinzas de tierra al bidón, a la bomba y a la lata antes de abrir. En el recuento semanal de la ubicación B-07 faltan 2 sacos de 25 kg: no toca el sistema y lo comunica. Aparecen en la ubicación B-08, mal registrados en la recepción.
 `,
   batchRecord: `
+- Comprobación en la carga: lote aprobado y dentro de fecha.
+- Condiciones de almacenamiento del producto intermedio entre etapas y su **tiempo máximo de espera** (*hold time*).
+
+---
+
+**A fondo.**
+
 - **Materiales cargados**: código, lote interno, estado aprobado comprobado (escáner o etiqueta) y fecha de reanálisis o caducidad vigente el día de uso.
 - **Intermedios almacenados entre etapas**: ubicación, condiciones (temperatura, protección de la luz o de la humedad) y tiempo máximo de espera (*hold time*).
 - **Sobrantes**: peso devuelto a almacén y número de su etiqueta.
@@ -187,12 +228,18 @@ Por la tarde trasvasa disolvente ficticio SV-9 (H225) de un bidón a una lata de
 - **Registro del almacén** (aparte de la hoja): lecturas de temperatura de mañana y tarde, alarmas con hora y acción, recuentos y diferencias, comprobación de pinzas de tierra en trasvases.
 - Cualquier excursión o diferencia se anota y se avisa; la desviación la abre quien diga el procedimiento.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Cómo se guardan materiales y producto para que no se degraden ni se confundan." },
   terms: [
+    { es: "FEFO", en: "First Expired, First Out", def: "Sale primero lo que caduca antes." },
+    { es: "FIFO", en: "First In, First Out", def: "Sale primero lo que entró antes." },
+    { es: "Fecha de caducidad", en: "Expiry date", def: "Fecha a partir de la cual el material no debe usarse." },
+    { es: "Fecha de reanálisis", en: "Retest date", def: "Fecha en que el material debe volver a analizarse antes de usarse." },
+    { es: "Mapeo térmico", en: "Temperature mapping", def: "Estudio de la distribución de temperaturas de un almacén o cámara." },
+    { es: "Cubeto de retención", en: "Bund / secondary containment", def: "Recinto que recoge un posible derrame." },
+    { es: "Tiempo de espera", en: "Hold time", def: "Tiempo máximo que un intermedio puede esperar antes de la siguiente etapa." },
     { es: "Mapeo de temperaturas", en: "Temperature mapping", def: "Estudio que mide cómo varía la temperatura dentro de una sala o cámara, vacía y cargada, para hallar los puntos calientes y fríos y las zonas que no deben usarse." },
     { es: "Excursión de temperatura", en: "Temperature excursion", def: "Periodo en que un producto ha estado fuera del rango de temperatura fijado para su almacenamiento o transporte." },
     { es: "Registrador de datos", en: "Data logger", def: "Equipo que mide y guarda la temperatura (o la humedad) a intervalos fijos, por ejemplo cada 10 minutos." },
-    { es: "FEFO", en: "First expired, first out", def: "Regla de rotación: sale primero el lote aprobado que caduca o se reanaliza antes." },
-    { es: "FIFO", en: "First in, first out", def: "Regla de rotación: sale primero lo que entró primero." },
     { es: "Retirada", en: "Recall", def: "Recogida de un lote ya distribuido; vuelve a una zona separada hasta que Calidad decide." },
     { es: "Producto devuelto", en: "Returned goods", def: "Material que vuelve del cliente; queda en cuarentena hasta su evaluación." },
     { es: "Conciliación de existencias", en: "Stock reconciliation", def: "Comparación entre lo que dice el registro y lo que hay de verdad, con investigación de las diferencias." },
@@ -203,6 +250,27 @@ Por la tarde trasvasa disolvente ficticio SV-9 (H225) de un bidón a una lata de
     { es: "Conexión equipotencial", en: "Bonding", def: "Unión con cable entre recipientes, bomba y tuberías para que no haya diferencia de carga eléctrica entre ellos; el conjunto se pone a tierra." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "Según FEFO, ¿qué lote usas primero?",
+      options: ["El que llegó último","El que caduca antes","El más grande","El más cercano"],
+      answer: 1,
+      explain: "First Expired, First Out.",
+    },
+    {
+      kind: "choice",
+      q: "Un API ha superado su fecha de reanálisis. ¿Se puede usar?",
+      options: ["Nunca","Solo si se reanaliza y cumple, según el procedimiento","Sí, sin más","Solo la mitad"],
+      answer: 1,
+      explain: "La fecha de reanálisis obliga a volver a analizar; la de caducidad, en cambio, impide el uso.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué no debe almacenarse junto a disolventes inflamables?",
+      options: ["Otros inflamables en su armario","Oxidantes","Etiquetas","Las fichas de datos de seguridad de esos disolventes"],
+      answer: 1,
+      explain: "Oxidante + combustible = riesgo de incendio grave.",
+    },
     {
       kind: "number",
       q: "Un registrador anota la temperatura de un almacén cada 10 minutos. Durante una avería, 9 lecturas seguidas superan el límite. ¿Cuántos minutos estimas que estuvo fuera de rango, contando 10 minutos por lectura?",
@@ -254,48 +322,28 @@ Por la tarde trasvasa disolvente ficticio SV-9 (H225) de un bidón a una lata de
     {
       kind: "choice",
       q: "Te piden un reactivo. El lote más cercano caduca en marzo pero el escáner lo marca bloqueado; al fondo hay otro aprobado que caduca en mayo y otro aprobado que caduca en septiembre. ¿Cuál sacas?",
-      options: [
-        "El de marzo, porque es el que caduca antes",
-        "El de septiembre, porque es el más nuevo",
-        "El de mayo: el aprobado que caduca antes",
-        "El de marzo, y luego avisas a Calidad",
-      ],
+      options: ["El de marzo, porque es el que caduca antes","El de septiembre, porque es el más nuevo","El de mayo: el aprobado que caduca antes","El de marzo, y luego avisas a Calidad"],
       answer: 2,
       explain: "FEFO se aplica solo entre lotes aprobados. Un lote bloqueado no sale aunque caduque antes ni aunque esté a mano: manda el estado, no la posición.",
     },
     {
       kind: "choice",
       q: "Suena la alarma de alta temperatura de la cámara de 2 a 8 °C. ¿Qué haces primero?",
-      options: [
-        "Avisar según el procedimiento y anotar hora, lectura y lo que ves",
-        "Pasar todo el producto a otra cámara sin decir nada",
-        "Silenciar la alarma y esperar a que baje sola",
-        "Bajar la consigna del equipo para compensar",
-      ],
+      options: ["Avisar según el procedimiento y anotar hora, lectura y lo que ves","Pasar todo el producto a otra cámara sin decir nada","Silenciar la alarma y esperar a que baje sola","Bajar la consigna del equipo para compensar"],
       answer: 0,
       explain: "Una excursión se investiga con procedimiento escrito (OMS, anexo 7, 18.40). Tú avisas y anotas; el traslado de emergencia y la evaluación los decide quien diga el SOP.",
     },
     {
       kind: "choice",
       q: "En la zona de inflamables queda un hueco junto a unos bidones de disolvente H225. Un compañero quiere dejar ahí un oxidante sólido H272. ¿Qué dices?",
-      options: [
-        "Que vale, si se pone una etiqueta de aviso visible",
-        "No: comburentes e inflamables no comparten área",
-        "Que vale, si el oxidante es un sólido y no líquido",
-        "Que vale solo hasta que acabe el turno de tarde",
-      ],
+      options: ["Que vale, si se pone una etiqueta de aviso visible","No: comburentes e inflamables no comparten área","Que vale, si el oxidante es un sólido y no líquido","Que vale solo hasta que acabe el turno de tarde"],
       answer: 1,
       explain: "La tabla de la NTP 725 marca «No» entre comburentes e inflamables y la guía del INSST de 2023 solo los admite sectorizados con armarios protegidos.",
     },
     {
       kind: "choice",
       q: "Vas a trasvasar un disolvente inflamable de un bidón metálico a una lata con una bomba portátil. Los cables con pinzas cuelgan de la bomba. ¿Qué haces?",
-      options: [
-        "Empezar y conectar las pinzas si ves chispas",
-        "Conectar solo la pinza del bidón que se vacía",
-        "Llenar rápido desde arriba para acabar antes",
-        "Conectar bidón, bomba y lata entre sí y a tierra",
-      ],
+      options: ["Empezar y conectar las pinzas si ves chispas","Conectar solo la pinza del bidón que se vacía","Llenar rápido desde arriba para acabar antes","Conectar bidón, bomba y lata entre sí y a tierra"],
       answer: 3,
       explain: "La NTP 225 pide unir el recipiente que se vacía, la bomba y el que se llena, con el conjunto a tierra, antes de empezar, y llenar con el tubo cerca del fondo.",
     },

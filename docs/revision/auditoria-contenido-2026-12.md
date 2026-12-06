@@ -1,5 +1,17 @@
 # Auditoría de contenido del Aula (diciembre de 2026)
 
+> **Aplicada el 6/12/2026**, con el visto bueno de Victor y estos ajustes suyos: `hidrogenacion-a-fondo` se queda entera;
+> de `tecnicas-opticas-a-fondo` se conserva la refractometría, que pasa a `densidad-viscosidad` (ahora «Densidad, viscosidad
+> e índice de refracción», la lección superviviente más cercana: es la que ya trata las medidas físicas de un líquido), y
+> salen la polarimetría, la turbidez y el color Pt-Co; `mes-y-ebr` se queda corta y `mes-y-ebr-a-fondo` se retira y lleva
+> a ella; la teoría de SAP se queda como se propone aquí. Lo demás se aplicó tal como está escrito.
+>
+> Cifras finales: **123 lecciones y 4486 minutos (unas 75 h)**, frente a 252 lecciones y 6854 minutos (114 h) antes;
+> 129 lecciones retiradas, todas en `src/content/retiradas.ts` (su enlace viejo lleva a la lección que las recoge, o al
+> nivel si se quitaron sin sustituta, y su progreso pasa a la lección de destino). Los minutos salen por encima de la
+> estimación de abajo (4053) porque las lecciones fusionadas se midieron por longitud del texto final y nunca bajan de lo
+> que duraba la lección corta. Las tablas de fuentes se renombraron, ampliaron o archivaron (`docs/fuentes/archivo/`).
+
 Revisión de las 252 lecciones con el criterio que eligió Victor el 6/12/2026: *«El resto de contenidos quiero que de verdad sirvan para nuestro cometido, no quiero contenido de paja que no sirva realmente para nada sino solo añadir por añadir»*. Alcance elegido: **operador y certificaciones**. Una lección se queda si la necesita un operador de una planta de principios activos (reactores vitrificados con camisa, recipientes de adición de vidrio, condensadores, filtro Nutsche, centrífuga y secaderos) **o** si la pide el temario oficial de alguno de estos exámenes:
 
 - Certificado de profesionalidad **QUIE0108** (unidades `uf0227` a `uf0232` y `mf0048` de `src/certs/prep.ts`).
@@ -9,7 +21,7 @@ Revisión de las 252 lecciones con el criterio que eligió Victor el 6/12/2026: 
 
 El título de Laboratorio de Análisis y Control de Calidad (RD 1395/2007), que cita `docs/temario.md`, **no** está en `src/certs/data.ts`: lo que solo justificaba ese título se ha mirado con más dureza.
 
-Esta auditoría solo propone. No se ha cambiado ningún archivo de la app.
+Esta auditoría se escribió como propuesta; se aplicó el 6/12/2026 (ver la nota de arriba).
 
 ## 1. Cifras
 

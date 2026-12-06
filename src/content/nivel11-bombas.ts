@@ -1,16 +1,40 @@
 import type { Lesson } from "./types";
 
-export const bombasAFondo: Lesson = {
-  slug: "bombas-a-fondo",
+export const bombas: Lesson = {
+  slug: "bombas",
   level: 11,
   order: 4,
-  title: "Bombas a fondo: cómo elegir, arrancar y cuidar una bomba",
-  titleEn: "Pumps in depth: how to choose, start and look after a pump",
-  minutes: 40,
-  summary:
-    "Altura y presión, la curva de la bomba y la del sistema, cavitación y NPSH con cuentas resueltas, variador y leyes de afinidad, potencia, bombas de desplazamiento positivo una a una, cierres del eje, bombas de vacío, seguridad y la rutina del operador.",
+  title: "Bombas",
+  titleEn: "Pumps",
+  minutes: 43,
+  summary: "Altura y presión, la curva de la bomba y la del sistema, cavitación y NPSH con cuentas resueltas, variador y leyes de afinidad, potencia, bombas de desplazamiento positivo una a una, cierres del eje, bombas de vacío, seguridad y la rutina del operador.",
   body: `
-En la lección «Bombas» viste los tipos y los errores que las rompen. Aquí vas a entender el porqué, con números. Los datos de bombas e instalaciones de esta lección son **valores de ejemplo** inventados; los de tu bomba están en su placa, su curva y su manual.
+### Para qué
+Una **bomba** (*pump*) da energía a un líquido para moverlo a otro sitio o a más altura. También se transfiere con **presión de N₂** o con **vacío**, sin bomba.
+
+### Dos grandes familias
+**Centrífugas** (*centrifugal pumps*)
+- Un **rodete** (*impeller*) que gira lanza el líquido hacia fuera.
+- El caudal baja si sube la resistencia de la línea. Se regula con una **válvula en la impulsión** o con **variador de frecuencia** (*VFD*).
+- Si se cierra la impulsión unos segundos no pasa nada grave, pero mucho tiempo **calienta** el líquido.
+
+**De desplazamiento positivo** (*positive displacement*)
+- Mueven un volumen fijo por ciclo: **membrana neumática** (*AODD, air-operated double diaphragm*), **engranajes** (*gear*), **lóbulos**, **peristáltica**, **pistón**.
+- En las de **engranajes, lóbulos, pistón y peristáltica** **nunca** se cierra la impulsión con la bomba en marcha: como empujan un volumen fijo, la presión sube hasta romper algo. Por eso llevan **válvula de alivio** (*relief valve*).
+- La de **membrana neumática** es la excepción: con la salida cerrada simplemente **se para sola**, porque no puede dar más presión que la del aire comprimido que la mueve. Aun así, la manguera y la línea tienen que aguantar esa presión.
+- La de membrana neumática es muy común en plantas químicas: aguanta trabajar en vacío y suspensiones, y no tiene motor eléctrico (útil en zonas ATEX, de atmósfera explosiva).
+
+### Problemas típicos
+- **Trabajar en seco** (*dry running*): sin líquido, el **cierre mecánico** (*mechanical seal*) se quema. Muchas bombas llevan protección por falta de caudal.
+- **Cavitación** (*cavitation*): en la aspiración la presión baja tanto que el líquido hierve y forma burbujas que implosionan. Suena como "grava" y destroza el rodete. Causas: aspiración obstruida, líquido muy caliente o volátil, depósito con poco nivel. Se relaciona con el **NPSH** (*Net Positive Suction Head*).
+- **Fugas por el cierre**: avisar; puede ser disolvente inflamable o producto tóxico.
+
+### Leyes de afinidad (centrífugas)
+El caudal es proporcional a la velocidad de giro. Con un variador: si pasas de 50 Hz a 40 Hz, el caudal baja aproximadamente al 80 %.
+
+---
+
+**A fondo.** Arriba viste los tipos y los errores que las rompen. Aquí vas a entender el porqué, con números. Los datos de bombas e instalaciones de esta lección son **valores de ejemplo** inventados; los de tu bomba están en su placa, su curva y su manual.
 
 ### Qué hace una bomba: dar altura
 Una bomba no «fabrica» líquido: le da energía. La forma más cómoda de medir esa energía es la **altura** o **carga** (*head*): los metros que la bomba sería capaz de subir el líquido por un tubo vertical.
@@ -194,6 +218,12 @@ Sacan gas de un equipo para bajar su presión. En una planta de principios activ
 En planta manda siempre el procedimiento vigente (SOP) y el manual del fabricante de cada bomba.
 `,
   plant: `
+Al trasvasar una suspensión con una bomba de membrana, el operador nota golpes irregulares y el caudal cae: la aspiración se está quedando sin líquido. Para la bomba antes de que trabaje en seco y lo anota en la hoja.
+
+---
+
+**A fondo.**
+
 Turno de tarde. Hay que trasvasar las aguas madres del lote ficticio KV-23 desde el colector V-310 al depósito T-520 con la bomba centrífuga P-311, que lleva cierre mecánico doble y variador.
 
 Antes de arrancar repasas la lista: pinzas de tierra puestas, resguardo del acoplamiento en su sitio, válvula de aspiración abierta del todo, bomba venteada, nivel del líquido de barrera entre marcas. El V-310 marca un 60 %.
@@ -207,6 +237,14 @@ No la dejas así. Bajas la velocidad con el variador, el ruido desaparece, y avi
 En la hoja anotas la hora, lo que oíste, las lecturas y lo que hiciste. Al revisar, el nivel del líquido de barrera no ha bajado: el cierre no ha sufrido.
 `,
   batchRecord: `
+- Equipo de transferencia usado (bomba, N₂ o vacío) e identificación.
+- Hora de inicio y fin de la transferencia y volumen trasvasado.
+- Lavado de línea (*line flush*) con disolvente para arrastrar el producto que queda en la tubería.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) el trasvase suele ser un paso con origen, destino, bomba y cantidad. Lo que anotas:
 
 - **Equipos**: código de la bomba (p. ej. P-311) y de los depósitos de origen y destino.
@@ -221,7 +259,16 @@ En el registro del equipo (*equipment logbook*) de la bomba se apunta el uso (lo
 
 Todo se anota en el momento, con fecha, hora y firma.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Tipos de bomba, cómo se usan y los errores que las rompen." },
   terms: [
+    { es: "Bomba centrífuga", en: "Centrifugal pump", def: "Bomba con rodete giratorio; el caudal depende de la resistencia de la línea." },
+    { es: "Bomba de desplazamiento positivo", en: "Positive displacement pump", def: "Bomba que mueve un volumen fijo por ciclo." },
+    { es: "Bomba de membrana neumática", en: "Air-operated double diaphragm pump (AODD)", def: "Bomba accionada por aire comprimido, típica en química." },
+    { es: "Rodete", en: "Impeller", def: "Pieza giratoria de una bomba centrífuga." },
+    { es: "Cierre mecánico", en: "Mechanical seal", def: "Sello que evita fugas en el eje de la bomba." },
+    { es: "Cavitación", en: "Cavitation", def: "Formación y colapso de burbujas de vapor en la bomba, que la daña." },
+    { es: "Variador de frecuencia", en: "Variable frequency drive (VFD)", def: "Equipo que cambia la velocidad del motor." },
+    { es: "Lavado de línea", en: "Line flush", def: "Paso de disolvente para arrastrar el producto que queda en la tubería." },
     { es: "Altura o carga", en: "Head", def: "Energía que la bomba da al líquido, medida en metros de columna de ese líquido. Se pasa a presión con P = ρ · g · h." },
     { es: "Cebado", en: "Priming", def: "Llenar de líquido la bomba y la aspiración y sacar el aire antes de arrancar. Una centrífuga con aire no aspira." },
     { es: "Voluta", en: "Volute", def: "Carcasa en forma de caracol que recoge el líquido que lanza el rodete y convierte su velocidad en presión." },
@@ -239,6 +286,28 @@ Todo se anota en el momento, con fecha, hora y firma.
   ],
   quiz: [
     {
+      kind: "choice",
+      q: "¿Qué no debes hacer nunca con una bomba de engranajes o de lóbulos en marcha?",
+      options: ["Abrir la aspiración","Cerrar la válvula de impulsión","Comprobar el caudal","Vigilar fugas"],
+      answer: 1,
+      explain: "Mueve un volumen fijo en cada vuelta: con la salida cerrada la presión sube hasta romper la bomba o la línea. La de membrana neumática es distinta: con la salida cerrada se para sola.",
+    },
+    {
+      kind: "number",
+      q: "Una bomba centrífuga da 10 m³/h a 50 Hz. Si el variador baja a 40 Hz, ¿qué caudal aproximado dará?",
+      answer: 8,
+      tolerance: 0.01,
+      unit: "m³/h",
+      explain: "El caudal es proporcional a la velocidad: 10 × 40 / 50 = 8 m³/h.",
+    },
+    {
+      kind: "choice",
+      q: "La bomba suena como si bombeara grava. ¿Qué está pasando probablemente?",
+      options: ["Funciona perfecto","Cavitación","Está apagada","Sobra líquido"],
+      answer: 1,
+      explain: "El ruido de grava es típico de la cavitación: revisar la aspiración y el nivel.",
+    },
+    {
       kind: "number",
       q: "Una bomba centrífuga da una altura de 25 m. Bombea un disolvente de densidad 900 kg/m³ (valor de ejemplo). Con g = 9,81 m/s², ¿qué presión da, en bar? (1 bar = 100 000 Pa)",
       answer: 2.21,
@@ -249,12 +318,7 @@ Todo se anota en el momento, con fecha, hora y firma.
     {
       kind: "choice",
       q: "Una centrífuga que ayer movía agua hoy mueve un disolvente más ligero. Gira igual y el caudal es el mismo, pero el manómetro de impulsión marca menos. ¿Qué pasa?",
-      options: [
-        "El rodete está gastado y ya no llega a dar la misma altura que ayer",
-        "Está cavitando por culpa de la baja densidad del disolvente de hoy",
-        "Nada raro: da la misma altura y un líquido ligero es menos presión",
-        "El manómetro se ha descalibrado al cambiar de un líquido a otro",
-      ],
+      options: ["El rodete está gastado y ya no llega a dar la misma altura que ayer","Está cavitando por culpa de la baja densidad del disolvente de hoy","Nada raro: da la misma altura y un líquido ligero es menos presión","El manómetro se ha descalibrado al cambiar de un líquido a otro"],
       answer: 2,
       explain: "Una centrífuga da la misma altura en metros con cualquier líquido, y la presión es P = ρ · g · h: con menos densidad sale menos presión sin que haya avería.",
     },
@@ -277,12 +341,7 @@ Todo se anota en el momento, con fecha, hora y firma.
     {
       kind: "choice",
       q: "Trasvasas con una centrífuga y empieza a sonar como si llevara grava dentro; el caudal cae. El depósito de origen está casi vacío y el líquido viene caliente. ¿Qué haces?",
-      options: [
-        "Reducir el caudal, avisar y no dejarla trabajando en ese estado",
-        "Cerrar un poco la válvula de aspiración para estabilizar la bomba",
-        "Subir la velocidad con el variador para recuperar el caudal perdido",
-        "Seguir hasta acabar, porque el ruido no llega a dañar la bomba",
-      ],
+      options: ["Reducir el caudal, avisar y no dejarla trabajando en ese estado","Cerrar un poco la válvula de aspiración para estabilizar la bomba","Subir la velocidad con el variador para recuperar el caudal perdido","Seguir hasta acabar, porque el ruido no llega a dañar la bomba"],
       answer: 0,
       explain: "Es cavitación: poco nivel y líquido caliente bajan el NPSH disponible. Menos caudal baja el NPSH requerido. Cerrar la aspiración o subir la velocidad lo empeora, y seguir así pica el rodete.",
     },
@@ -313,24 +372,14 @@ Todo se anota en el momento, con fecha, hora y firma.
     {
       kind: "choice",
       q: "Alguien cierra la impulsión de una bomba de engranajes en marcha y, en otra línea, la de una bomba de membrana neumática. ¿Qué ocurre en cada una?",
-      options: [
-        "Las dos se paran solas sin daño, porque ambas mueven un volumen fijo",
-        "En las dos sube la presión sin límite hasta que rompe alguna pieza",
-        "La de engranajes se para sola y la neumática sigue subiendo presión",
-        "La de engranajes sube presión hasta el alivio; la neumática se para",
-      ],
+      options: ["Las dos se paran solas sin daño, porque ambas mueven un volumen fijo","En las dos sube la presión sin límite hasta que rompe alguna pieza","La de engranajes se para sola y la neumática sigue subiendo presión","La de engranajes sube presión hasta el alivio; la neumática se para"],
       answer: 3,
       explain: "La de engranajes sigue empujando un volumen fijo y la presión sube hasta que abre la válvula de alivio o algo cede. La neumática no puede superar la presión del aire que la mueve y se para sola.",
     },
     {
       kind: "choice",
       q: "Hay que bombear a diario un disolvente tóxico e inflamable y se quiere evitar cualquier fuga por el eje. ¿Qué bomba encaja mejor?",
-      options: [
-        "Una centrífuga con empaquetadura bien apretada para que no gotee",
-        "Una centrífuga de accionamiento magnético, sin cierre en el eje",
-        "Una centrífuga con cierre mecánico simple y bandeja de goteo",
-        "Una centrífuga cualquiera, colocada lejos del paso de personas",
-      ],
+      options: ["Una centrífuga con empaquetadura bien apretada para que no gotee","Una centrífuga de accionamiento magnético, sin cierre en el eje","Una centrífuga con cierre mecánico simple y bandeja de goteo","Una centrífuga cualquiera, colocada lejos del paso de personas"],
       answer: 1,
       explain: "En la de accionamiento magnético el eje no atraviesa la carcasa, así que no hay cierre que pueda fugar. La empaquetadura necesita gotear para lubricarse y el cierre simple puede perder producto si falla.",
     },
