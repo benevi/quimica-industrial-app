@@ -8,7 +8,7 @@ import { useFrame } from "@react-three/fiber";
 import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { niveles, type State } from "@/sim/vidrio";
-import { ACERO, ACERO_OSCURO, ESTRUCTURA, INOX, NEGRO, REJILLA, SUELO, VIDRIO, torno } from "./comun";
+import { ACERO, ACERO_OSCURO, CHAPA, ESTRUCTURA, INOX, NEGRO, SUELO, VIDRIO, torno } from "./comun";
 import { EQ, R, RED, Y_ENTREPLANTA, type V3 } from "./disposicion";
 import { Pieza } from "./modelos";
 import type { Pulsar } from "./tipos";
@@ -38,9 +38,32 @@ function Sombra({ p, r }: { p: [number, number, number]; r: number }) {
   );
 }
 
-/** Suelo, entreplanta con su hueco para el reactor, pilares, barandillas y el soporte de las redes de servicios. */
+/** Medidas de la entreplanta: chapa de 8,8 × 4,85 m con el hueco del reactor, 3 cm de espesor y vigas debajo. */
+const ENTREPLANTA = { x0: -4.4, x1: 4.4, z0: -2.45, z1: 2.4, espesor: 0.03, canto: 0.16 };
+
+/** Vigas bajo la chapa: perímetro, dos vigas a lo largo y cuatro de través (dejan libre el hueco del reactor). */
+function vigasEntreplanta(): { p: V3; s: V3 }[] {
+  const { x0, x1, z0, z1, espesor, canto } = ENTREPLANTA;
+  const y = Y_ENTREPLANTA - espesor - canto / 2;
+  const ancho = 0.1;
+  const largoX = x1 - x0;
+  const largoZ = z1 - z0;
+  const zc = (z0 + z1) / 2;
+  const out: { p: V3; s: V3 }[] = [
+    { p: [0, y, z0], s: [largoX, canto, ancho] },
+    { p: [0, y, z1], s: [largoX, canto, ancho] },
+    { p: [x0, y, zc], s: [ancho, canto, largoZ] },
+    { p: [x1, y, zc], s: [ancho, canto, largoZ] },
+  ];
+  const hueco = R.rCamisa + 0.2;
+  for (const z of [-hueco, hueco]) out.push({ p: [0, y, z], s: [largoX, canto * 0.8, ancho * 0.8] });
+  for (const x of [-2.2, -hueco, hueco, 2.2]) out.push({ p: [x, y, zc], s: [ancho * 0.8, canto * 0.8, largoZ] });
+  return out;
+}
+
+/** Suelo, entreplanta de chapa lagrimada con su hueco para el reactor, pilares, barandillas y el soporte de las redes. */
 function Estructura({ pulsar }: { pulsar: Pulsar }) {
-  const rejilla = useMemo(() => {
+  const chapa = useMemo(() => {
     const sh = new THREE.Shape();
     sh.moveTo(-4.4, -2.45);
     sh.lineTo(4.4, -2.45);
@@ -50,14 +73,12 @@ function Estructura({ pulsar }: { pulsar: Pulsar }) {
     const h = new THREE.Path();
     h.absarc(0, 0, R.rCamisa + 0.08, 0, Math.PI * 2, true);
     sh.holes.push(h);
-    const g = new THREE.ShapeGeometry(sh, 40);
+    // Extruida hacia abajo: la cara de arriba queda a la altura de la entreplanta; sus UV son metros (para el relieve)
+    const g = new THREE.ExtrudeGeometry(sh, { depth: ENTREPLANTA.espesor, bevelEnabled: false, curveSegments: 40 });
     g.rotateX(Math.PI / 2);
     return g;
   }, []);
-  const borde = useMemo(() => {
-    const g = new THREE.EdgesGeometry(new THREE.BoxGeometry(8.8, 0.08, 4.85));
-    return g;
-  }, []);
+  const vigas = useMemo(vigasEntreplanta, []);
   const pilares: [number, number][] = [
     [-4.4, -2.45],
     [4.4, -2.45],
@@ -67,15 +88,19 @@ function Estructura({ pulsar }: { pulsar: Pulsar }) {
   ];
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} material={SUELO} position={[0, 0, 0.6]}>
+      <mesh name="suelo" rotation={[-Math.PI / 2, 0, 0]} material={SUELO} position={[0, 0, 0.6]}>
         <planeGeometry args={[16, 13]} />
       </mesh>
-      {/* Entreplanta (rejilla tramex, translúcida para ver lo de abajo) */}
-      <mesh geometry={rejilla} material={REJILLA} position={[0, Y_ENTREPLANTA, 0]} raycast={() => null} />
-      <lineSegments geometry={borde} position={[0, Y_ENTREPLANTA, -0.025]} raycast={() => null}>
-        <lineBasicMaterial color="#59626f" />
-      </lineSegments>
-      {/* Pilares y barandillas: se pueden pulsar (la rejilla no, para poder pulsar lo que se ve a través) */}
+      {/* Entreplanta de chapa lagrimada (se pulsa como la entreplanta y tapa lo que hay debajo) con sus vigas */}
+      <group {...pulsar("entreplanta")}>
+        <mesh name="chapa" geometry={chapa} material={CHAPA} position={[0, Y_ENTREPLANTA, 0]} />
+        {vigas.map((v, i) => (
+          <mesh key={i} material={ESTRUCTURA} position={v.p}>
+            <boxGeometry args={v.s} />
+          </mesh>
+        ))}
+      </group>
+      {/* Pilares y barandillas: también se pulsan como la entreplanta */}
       <group {...pulsar("entreplanta")}>
       {pilares.map(([x, z]) => (
         <mesh key={`${x},${z}`} material={ESTRUCTURA} position={[x, Y_ENTREPLANTA / 2, z]}>

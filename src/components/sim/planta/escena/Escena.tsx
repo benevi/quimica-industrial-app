@@ -3,7 +3,7 @@
 // Lienzo 3D de la planta. Se carga solo en el navegador (next/dynamic sin SSR). Pinta a demanda: cuando cambia el
 // estado y, si hay animaciones (y no se ha pedido reducir movimiento), unas 30 veces por segundo.
 
-import { CameraControls, ContactShadows } from "@react-three/drei";
+import { CameraControls } from "@react-three/drei";
 import { Canvas, useThree, type ThreeEvent } from "@react-three/fiber";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
@@ -80,6 +80,44 @@ function Entorno() {
       pm.dispose();
     };
   }, [gl, scene, invalidate]);
+  return null;
+}
+
+/**
+ * Solo con `?hornear` en la dirección: deja en `window.__plantaExportar` una función que exporta a glTF lo opaco de la
+ * escena, para precalcular en Blender la luz del suelo y de la entreplanta (scripts/blender/exportar-escena.mjs y
+ * hornear_luz.py). El exportador se descarga solo entonces.
+ */
+function ExportarParaHornear() {
+  const scene = useThree((st) => st.scene);
+  useEffect(() => {
+    if (!new URLSearchParams(window.location.search).has("hornear")) return;
+    const w = window as unknown as { __plantaExportar?: () => Promise<string> };
+    w.__plantaExportar = async () => {
+      const { GLTFExporter } = await import("three/examples/jsm/exporters/GLTFExporter.js");
+      scene.updateMatrixWorld(true);
+      const copia = new THREE.Scene();
+      const gris = new THREE.MeshStandardMaterial({ color: "#8a8f96", roughness: 0.8 });
+      scene.traverseVisible((o) => {
+        const m = o as THREE.Mesh;
+        if (!m.isMesh || (o as THREE.InstancedMesh).isInstancedMesh || o.name === "suelo") return;
+        const mat = m.material as THREE.Material;
+        if (Array.isArray(m.material) || mat.transparent || !mat.colorWrite) return;
+        const c = new THREE.Mesh(m.geometry, gris);
+        c.name = o.name;
+        m.matrixWorld.decompose(c.position, c.quaternion, c.scale);
+        copia.add(c);
+      });
+      const glb = (await new GLTFExporter().parseAsync(copia, { binary: true })) as ArrayBuffer;
+      let bin = "";
+      const b = new Uint8Array(glb);
+      for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode(...b.subarray(i, i + 0x8000));
+      return btoa(bin);
+    };
+    return () => {
+      delete w.__plantaExportar;
+    };
+  }, [scene]);
   return null;
 }
 
@@ -197,8 +235,8 @@ export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, equi
         <Vidrio3D s={s} animar={animar} pulsar={pulsar} />
         <Tuberias3D fl={fl} animar={animar} pulsar={pulsar} />
         <Valvulas3D s={s} realce={realce} pulsar={pulsar} />
-        {/* Sombra de contacto bajo los equipos: se calcula una vez (la planta no se mueve de sitio) */}
-        <ContactShadows position={[0, 0.004, 0.6]} scale={[16, 13]} resolution={1024} far={4} blur={2.2} opacity={0.7} frames={1} color="#0b1018" />
+        {/* La sombra de los equipos en el suelo y en la entreplanta está precalculada (texturas.ts) */}
+        <ExportarParaHornear />
         <Proyector capa={capa} />
       </Canvas>
       <div ref={capa} className="pointer-events-none absolute inset-0 overflow-hidden">

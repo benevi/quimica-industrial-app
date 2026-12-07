@@ -18,11 +18,11 @@ El motor (`src/sim/vidrio/`), la hoja fija, la guía, las fichas, la mirilla con
      desaturado, relieve y rugosidad), relieve y rugosidad de acero pintado para estructura, camisas y motores, y
      rayado fino en la rugosidad del acero sin pintar. Las texturas solo añaden detalle: el color de cada pieza y su
      rugosidad media son los de antes;
-   - sombra de contacto bajo los equipos (`ContactShadows`, se calcula una vez);
+   - sombra de contacto bajo los equipos (`ContactShadows`, se calculaba una vez; desde el punto 5, luz precalculada);
    - código en `src/components/sim/planta/escena/texturas.ts`; créditos en `texturas3d` de `src/content/media.ts`,
      en `/creditos`, y `npm run check:media` comprueba que cada archivo de `public/planta` tiene su ficha;
    - pendiente si se quiere: hormigón para paredes (la escena no tiene paredes) y chapa lagrimada para la entreplanta
-     (hoy es rejilla translúcida para ver lo de abajo);
+     (hecha en el punto 5);
    - capturas de antes (izquierda) y después (derecha) en `docs/plan/capturas-vidrio/luz-materiales-*.jpg`.
 2. **Reactor R-501 y esferas HV-511/HV-512** como .glb hechos en Blender con su script de Python. **Hecho el
    7/12/2026**, siguiendo las fotos de referencia que mandó Victor (reactores vitrificados azules con la tapa sujeta
@@ -43,7 +43,7 @@ El motor (`src/sim/vidrio/`), la hoja fija, la guía, las fichas, la mirilla con
      `esfera`, y se pulsan como antes;
    - en código: tapa y parte alta del R-501 en azul, turbina de 1100 mm y pilares, barandillas y pórtico de
      inoxidable pulido;
-   - sin hacer: la iluminación precalculada en textura (*baked*); la sombra de contacto ya asienta los equipos.
+   - la iluminación precalculada se hizo después (punto 5).
 3. **Capturas de antes y después** para Victor (`docs/plan/capturas-vidrio/blender-*.jpg`).
 4. **Resto de equipos en el mismo estilo** (pedido por Victor el 7/12/2026). **Hecho el 7/12/2026**: el mismo script
    genera `public/planta/equipos.glb` (533 KB; con todo, `public/planta` pesa unos 1,7 MB), con un nodo por equipo
@@ -65,8 +65,23 @@ El motor (`src/sim/vidrio/`), la hoja fija, la guía, las fichas, la mirilla con
      dice si está en marcha sigue en código, dentro de su tapa abierta;
    - en código: bridas azules en los tramos de vidrio SG-522, SG-523 y los goteos, y cuerpo de inoxidable en las
      válvulas (los volantes siguen siendo rojos o azules y giran como antes).
-   Capturas de antes (izquierda) y después (derecha) en `docs/plan/capturas-vidrio/blender-equipos-*.jpg`. Sin hacer:
-   la iluminación precalculada y paredes o chapa en la entreplanta.
+   Capturas de antes (izquierda) y después (derecha) en `docs/plan/capturas-vidrio/blender-equipos-*.jpg`.
+5. **Luz precalculada y chapa de la entreplanta** (pedido por Victor el 7/12/2026). **Hecho el 7/12/2026**:
+   - la entreplanta pasa de rejilla translúcida a **chapa lagrimada** opaca de 3 cm sobre vigas (perímetro, dos a lo
+     largo y cuatro de través, dejando el hueco del reactor). Se pulsa como la entreplanta y tapa lo de debajo: las
+     etiquetas de lo que queda tapado se esconden, y la cámara de cada equipo de abajo (`vistaDe`) se queda bajo la
+     chapa para verlo. El relieve de las lágrimas es una textura propia hecha por código
+     (`scripts/blender/chapa.py` → `public/planta/chapa-normal.jpg`, 16 KB);
+   - **luz precalculada** del suelo y de la chapa con Cycles a partir de la escena real: `npm run dev`,
+     `node scripts/blender/exportar-escena.mjs /tmp/escena.glb` (abre `/simulador?hornear`, que deja exportar lo opaco
+     de la escena a glTF) y `blender -b -P scripts/blender/hornear_luz.py -- /tmp/escena.glb public/planta`
+     (minuto y medio). Las luces imitan las de `Escena.tsx` (dos soles y cielo). Sale `luz-suelo.jpg` y
+     `luz-chapa.jpg` (en gris: 1 = como al aire libre), y `texturas.ts` multiplica por ellas la luz del suelo y de la
+     chapa buscando cada punto por su x y su z (sin UV). Sustituye a la sombra de contacto. Si se mueven equipos, hay
+     que volver a hornear;
+   - el Blender de Ubuntu viene sin OpenImageDenoise: con el eliminador de ruido activo, Cycles devuelve negro (el
+     script lo desactiva y suaviza la imagen él mismo);
+   - capturas de antes (izquierda) y después (derecha) en `docs/plan/capturas-vidrio/luz-chapa-*.jpg`.
 
 ## Reglas
 

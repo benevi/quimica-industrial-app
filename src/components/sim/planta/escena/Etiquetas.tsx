@@ -48,7 +48,7 @@ function tapado(ray: THREE.Raycaster, escena: THREE.Object3D, camara: THREE.Came
     const o = h.object as THREE.Mesh;
     if (!(o as THREE.Mesh).isMesh || !o.visible) continue;
     const m = Array.isArray(o.material) ? o.material[0] : o.material;
-    if (!m || (m.transparent && m.opacity < 0.95)) continue; // vidrio, líquidos, rejilla: se ve a través
+    if (!m || (m.transparent && m.opacity < 0.95)) continue; // vidrio y líquidos: se ve a través
     return true;
   }
   return false;

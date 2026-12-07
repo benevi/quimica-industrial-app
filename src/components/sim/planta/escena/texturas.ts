@@ -8,7 +8,7 @@
 import * as THREE from "three";
 import { HDRLoader } from "three/examples/jsm/loaders/HDRLoader.js";
 import { pub } from "@/lib/ruta";
-import { ACERO, ACERO_OSCURO, ESTRUCTURA, PINTURA, SUELO } from "./comun";
+import { ACERO, ACERO_OSCURO, CHAPA, ESTRUCTURA, PINTURA, SUELO } from "./comun";
 
 const DIR = "/planta/";
 
@@ -21,7 +21,25 @@ export const ARCHIVOS_PLANTA = {
   pinturaNormal: "pintura-normal.jpg",
   pinturaArm: "pintura-arm.jpg",
   aceroRugosidad: "acero-rugosidad.jpg",
+  chapaNormal: "chapa-normal.jpg",
+  luzSuelo: "luz-suelo.jpg",
+  luzChapa: "luz-chapa.jpg",
 } as const;
+
+/**
+ * Luz precalculada (scripts/blender/hornear_luz.py): zonas de la escena que cubre cada imagen (x y z mínimos y
+ * medidas en metros). Tienen que ser las mismas que ZONAS en el script.
+ */
+const LUZ = {
+  suelo: { archivo: ARCHIVOS_PLANTA.luzSuelo, min: [-8, -5.9], tam: [16, 13] },
+  chapa: { archivo: ARCHIVOS_PLANTA.luzChapa, min: [-4.4, -2.45], tam: [8.8, 4.85] },
+} as const;
+
+/** Cuánto oscurece la luz precalculada (1 = toda): algo menos de la calculada, para no esconder lo que hay debajo. */
+const FUERZA_LUZ = 0.85;
+
+/** Paso del mosaico de la chapa lagrimada (m): el doble del real, para que se vea desde la cámara. */
+const MOSAICO_CHAPA = 0.24;
 
 /** Medida del suelo en metros (la del plano de Equipos3D) y de un mosaico de la textura. */
 const SUELO_M: [number, number] = [16, 13];
@@ -45,14 +63,44 @@ export function alCargar(fn: () => void): () => void {
 }
 const avisar = () => avisos.forEach((f) => f());
 
-function cargar(archivo: string, opciones: { color?: boolean; repetir?: [number, number] } = {}): THREE.Texture {
-  const t = new THREE.TextureLoader().load(pub(DIR + archivo), avisar);
+function cargar(archivo: string, opciones: { color?: boolean; repetir?: [number, number] } = {}, listo?: () => void): THREE.Texture {
+  const t = new THREE.TextureLoader().load(pub(DIR + archivo), () => {
+    listo?.();
+    avisar();
+  });
   t.wrapS = THREE.RepeatWrapping;
   t.wrapT = THREE.RepeatWrapping;
   t.anisotropy = 4;
   if (opciones.color) t.colorSpace = THREE.SRGBColorSpace;
   if (opciones.repetir) t.repeat.set(...opciones.repetir);
   return t;
+}
+
+/**
+ * Multiplica la luz de un material por su imagen de luz precalculada, que se busca por la x y la z de cada punto (no
+ * hacen falta UV). Se engancha al llegar la imagen; hasta entonces el material se ve sin ella.
+ */
+function luzHorneada(m: THREE.MeshStandardMaterial, zona: (typeof LUZ)[keyof typeof LUZ]) {
+  const tex = cargar(zona.archivo, {}, () => {
+    m.onBeforeCompile = (sh) => {
+      sh.uniforms.uLuz = { value: tex };
+      sh.uniforms.uLuzMin = { value: new THREE.Vector2(zona.min[0], zona.min[1]) };
+      sh.uniforms.uLuzTam = { value: new THREE.Vector2(zona.tam[0], zona.tam[1]) };
+      sh.vertexShader = `uniform vec2 uLuzMin;\nuniform vec2 uLuzTam;\nvarying vec2 vLuzUv;\n${sh.vertexShader}`.replace(
+        "#include <project_vertex>",
+        "#include <project_vertex>\n  vLuzUv = ((modelMatrix * vec4(transformed, 1.0)).xz - uLuzMin) / uLuzTam;",
+      );
+      sh.fragmentShader = `uniform sampler2D uLuz;\nvarying vec2 vLuzUv;\n${sh.fragmentShader}`.replace(
+        "#include <opaque_fragment>",
+        `outgoingLight *= mix(1.0, texture2D(uLuz, vLuzUv).r, ${FUERZA_LUZ.toFixed(2)});\n#include <opaque_fragment>`,
+      );
+    };
+    m.customProgramCacheKey = () => `luz:${zona.archivo}`;
+    m.needsUpdate = true;
+  });
+  tex.wrapS = THREE.ClampToEdgeWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.colorSpace = THREE.NoColorSpace;
 }
 
 /** Cuelga las texturas de los materiales compartidos. Solo una vez y solo en el navegador. */
@@ -85,6 +133,19 @@ function prepararMateriales() {
     m.roughnessMap = aceroRug;
     m.roughness = m.roughness / MEDIA.acero;
   }
+
+  // Chapa lagrimada de la entreplanta: relieve de las lágrimas (sus UV van en metros) y rayado del acero
+  const rc = 1 / MOSAICO_CHAPA;
+  CHAPA.normalMap = cargar(ARCHIVOS_PLANTA.chapaNormal, { repetir: [rc, rc] });
+  CHAPA.normalScale.set(0.9, 0.9);
+  const chapaRug = aceroRug.clone();
+  chapaRug.repeat.set(0.5, 0.5);
+  CHAPA.roughnessMap = chapaRug;
+  CHAPA.roughness = CHAPA.roughness / MEDIA.acero;
+
+  // Luz precalculada: sombra de los equipos en el suelo y en la chapa
+  luzHorneada(SUELO, LUZ.suelo);
+  luzHorneada(CHAPA, LUZ.chapa);
 }
 
 prepararMateriales();

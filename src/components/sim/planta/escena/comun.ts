@@ -45,7 +45,8 @@ export const VIDRIO = new THREE.MeshStandardMaterial({
 });
 export const VIDRIO_BORDE = new THREE.MeshBasicMaterial({ color: "#8fb2d6", transparent: true, opacity: 0.55, side: THREE.BackSide, depthWrite: false });
 export const SUELO = new THREE.MeshStandardMaterial({ color: "#4b535e", metalness: 0, roughness: 0.95 });
-export const REJILLA = new THREE.MeshStandardMaterial({ color: "#7b8696", metalness: 0.3, roughness: 0.7, transparent: true, opacity: 0.32, depthWrite: false });
+/** Chapa lagrimada de la entreplanta (el relieve y la luz precalculada se cuelgan en texturas.ts). */
+export const CHAPA = new THREE.MeshStandardMaterial({ color: "#a3acb8", metalness: 0.55, roughness: 0.42 });
 /** Pilares, barandillas y pórticos de inoxidable, como la estructura de tubo de las fotos de referencia. */
 export const ESTRUCTURA = new THREE.MeshStandardMaterial({ color: "#b9c0ca", metalness: 0.8, roughness: 0.3 });
 /** Piezas de los modelos de Blender (public/planta/*.glb), como en las fotos de referencia de Victor. */

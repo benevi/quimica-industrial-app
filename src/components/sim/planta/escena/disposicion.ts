@@ -356,5 +356,8 @@ export function vistaDe(id: string): Vista | null {
   if (!p) return null;
   const lejos = id === "R-501" || id === "camisa" ? 7 : id === "servicios" ? 8 : 4.2;
   const lado = p[0] < -1 ? -0.55 : 0.55;
-  return { pos: [p[0] + lado * lejos, p[1] + lejos * 0.45, p[2] + lejos * 0.85], mira: p };
+  // Lo que está debajo de la entreplanta (de chapa, no deja ver a través) se mira desde debajo de ella
+  const bajoChapa = p[1] < Y_ENTREPLANTA && Math.abs(p[0]) < 4.4 && p[2] > -2.45 && p[2] < 2.4;
+  const y = bajoChapa ? Math.min(p[1] + lejos * 0.45, Y_ENTREPLANTA - 0.25) : p[1] + lejos * 0.45;
+  return { pos: [p[0] + lado * lejos, y, p[2] + lejos * 0.85], mira: p };
 }

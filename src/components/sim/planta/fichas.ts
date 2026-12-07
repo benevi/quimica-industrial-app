@@ -176,7 +176,7 @@ export const FICHAS: readonly Ficha[] = [
     grupo: "Planta",
     titulo: "Entreplanta",
     nombre: "Entreplanta y estructura",
-    queEs: "El piso de rejilla (tramex) a 3,2 m, con sus pilares y barandillas. El reactor la atraviesa y se apoya en ella con sus orejetas.",
+    queEs: "El piso de chapa lagrimada (antideslizante) a 3,2 m, sobre vigas, con sus pilares y barandillas. El reactor la atraviesa y se apoya en ella con sus orejetas.",
     paraQue: "Arriba se trabaja en la tapa del reactor, las esferas, el condensador y el receptor; abajo quedan el fondo, el filtro-secador, la centrífuga y T-541.",
     valvulas: [],
     lecturas: [],

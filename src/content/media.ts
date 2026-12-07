@@ -1091,7 +1091,10 @@ export interface Textura3D {
   use: string;
 }
 
-/** Modelos 3D propios de la planta (public/planta), generados con Blender por scripts/blender/planta_vidrio.py. */
+/**
+ * Modelos 3D y texturas propios de la planta (public/planta), generados con Blender por los scripts de scripts/blender
+ * (planta_vidrio.py, chapa.py y hornear_luz.py).
+ */
 export const modelos3d: { file: string; what: string }[] = [
   { file: "r501.glb", what: "Reactor R-501: brida de la tapa con su corona de abrazaderas, bocas y motorreductor" },
   { file: "esfera.glb", what: "Esferas HV-511 y HV-512: bridas azules y soporte de tubo de inoxidable" },
@@ -1099,6 +1102,9 @@ export const modelos3d: { file: string; what: string }[] = [
     file: "equipos.glb",
     what: "Condensador E-521 (bridas, cabezales y bastidor), receptor D-524, filtro-secador FN-551, centrífuga C-552, tanque T-541 y bomba P-531",
   },
+  { file: "chapa-normal.jpg", what: "Relieve de la chapa lagrimada de la entreplanta" },
+  { file: "luz-suelo.jpg", what: "Luz precalculada del suelo: sombra de los equipos y de la entreplanta" },
+  { file: "luz-chapa.jpg", what: "Luz precalculada de la entreplanta: sombra de los equipos sobre la chapa" },
 ];
 
 export const polyhavenUrl = (id: string) => `https://polyhaven.com/a/${id}`;
