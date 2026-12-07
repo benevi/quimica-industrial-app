@@ -4,11 +4,12 @@
 // de vidrio SG-522 y SG-523 con sus gotas, el goteo bajo las esferas y el receptor D-524.
 
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { flujos, niveles, type State } from "@/sim/vidrio";
 import { ACERO, ACERO_OSCURO, VIDRIO, VIDRIO_BORDE } from "./comun";
-import { EQ, GOTEO, Y_ENTREPLANTA, type V3 } from "./disposicion";
+import { EQ, GOTEO, type V3 } from "./disposicion";
+import { useCopia, useModelo } from "./modelos";
 import type { Pulsar } from "./tipos";
 
 /** Altura del líquido en una esfera de radio r con una fracción de volumen f. */
@@ -40,6 +41,13 @@ export function marcasVidrio(): { equipo: string; p: V3; texto: string }[] {
   const b = EQ.d524;
   for (const L of [250, 500, 750, 1000]) out.push({ equipo: "D-524", p: [b[0] + EQ.rD524 * 0.74, b[1] + (L / 1000) * EQ.hD524, b[2] + EQ.rD524 * 0.74], texto: `${L} L` });
   return out;
+}
+
+/** Montaje de una esfera (public/planta/esfera.glb): una copia por esfera; se pulsa como la esfera. */
+function MontajeEsfera({ id, pulsar }: { id: string; pulsar: Pulsar }) {
+  const n = useModelo("esfera");
+  const copia = useCopia(n["esfera"]);
+  return copia ? <primitive object={copia} {...pulsar(id)} /> : null;
 }
 
 function Esfera({ id, c, litros, color, pulsar }: { id: string; c: V3; litros: number; color: string; pulsar: Pulsar }) {
@@ -83,9 +91,6 @@ function Esfera({ id, c, litros, color, pulsar }: { id: string; c: V3; litros: n
         <mesh material={VIDRIO} position={[0, r + 0.05, 0]}>
           <cylinderGeometry args={[0.09, 0.09, 0.14, 16, 1, true]} />
         </mesh>
-        <mesh material={ACERO} position={[0, r + 0.12, 0]}>
-          <cylinderGeometry args={[0.12, 0.12, 0.03, 20]} />
-        </mesh>
         <mesh material={VIDRIO} position={[0, -r - 0.04, 0]}>
           <cylinderGeometry args={[0.05, 0.05, 0.1, 12, 1, true]} />
         </mesh>
@@ -99,27 +104,10 @@ function Esfera({ id, c, litros, color, pulsar }: { id: string; c: V3; litros: n
           </mesh>
         </group>
       ))}
-      {/* Soporte: anillo y patas hasta la entreplanta */}
-      <mesh material={ACERO_OSCURO} position={[0, -r * 0.55, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[r * 0.84, 0.02, 6, 32]} />
-      </mesh>
-      {[0, 1, 2, 3].map((k) => {
-        const a = (k * Math.PI) / 2 + Math.PI / 4;
-        const largo = c[1] - r * 0.55 - Y_ENTREPLANTA;
-        return (
-          <mesh key={k} material={ACERO_OSCURO} position={[0.62 * Math.cos(a), -r * 0.55 - largo / 2, 0.62 * Math.sin(a)]}>
-            <boxGeometry args={[0.05, largo, 0.05]} />
-          </mesh>
-        );
-      })}
-      {[0, 1, 2, 3].map((k) => {
-        const a = (k * Math.PI) / 2 + Math.PI / 4;
-        return (
-          <mesh key={`b${k}`} material={ACERO_OSCURO} position={[0.5 * Math.cos(a), -r * 0.55, 0.5 * Math.sin(a)]} rotation={[0, -a, 0]}>
-            <boxGeometry args={[0.28, 0.03, 0.03]} />
-          </mesh>
-        );
-      })}
+      {/* Bridas azules del cuello y de la salida y soporte de tubo de inoxidable (modelo de Blender) */}
+      <Suspense fallback={null}>
+        <MontajeEsfera id={id} pulsar={pulsar} />
+      </Suspense>
     </group>
   );
 }

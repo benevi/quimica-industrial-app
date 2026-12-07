@@ -1091,6 +1091,12 @@ export interface Textura3D {
   use: string;
 }
 
+/** Modelos 3D propios de la planta (public/planta), generados con Blender por scripts/blender/planta_vidrio.py. */
+export const modelos3d: { file: string; what: string }[] = [
+  { file: "r501.glb", what: "Reactor R-501: brida de la tapa con su corona de abrazaderas, bocas y motorreductor" },
+  { file: "esfera.glb", what: "Esferas HV-511 y HV-512: bridas azules y soporte de tubo de inoxidable" },
+];
+
 export const polyhavenUrl = (id: string) => `https://polyhaven.com/a/${id}`;
 
 export const texturas3d: Textura3D[] = [

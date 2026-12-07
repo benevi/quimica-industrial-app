@@ -22,7 +22,8 @@ for (const t of M.texturas3d) {
   if (!M.licenses[t.license] || !t.author || !t.polyhaven || !t.use) err(`textura 3D ${t.name}: falta autor, origen, licencia o uso`);
   for (const f of t.files) { enTexturas.add(f); if (!existsSync(`${pub}/planta/${f}`)) err(`textura 3D ${t.name}: falta public/planta/${f}`); }
 }
-for (const f of readdirSync(`${pub}/planta`)) if (!enTexturas.has(f)) err(`public/planta/${f} sin créditos en texturas3d`);
+for (const m of M.modelos3d) { enTexturas.add(m.file); if (!existsSync(`${pub}/planta/${m.file}`)) err(`modelo 3D: falta public/planta/${m.file}`); }
+for (const f of readdirSync(`${pub}/planta`)) if (!enTexturas.has(f)) err(`public/planta/${f} sin créditos en texturas3d ni en modelos3d`);
 for (let i = 1; i <= 9; i++) if (!existsSync(`${pub}/ghs/GHS0${i}.svg`)) err(`falta public/ghs/GHS0${i}.svg`);
 
 const usedImages = new Set();

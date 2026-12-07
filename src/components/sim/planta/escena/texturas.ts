@@ -8,7 +8,7 @@
 import * as THREE from "three";
 import { HDRLoader } from "three/examples/jsm/loaders/HDRLoader.js";
 import { pub } from "@/lib/ruta";
-import { ACERO, ACERO_OSCURO, BARANDILLA, PINTURA, SUELO } from "./comun";
+import { ACERO, ACERO_OSCURO, ESTRUCTURA, PINTURA, SUELO } from "./comun";
 
 const DIR = "/planta/";
 
@@ -69,10 +69,10 @@ function prepararMateriales() {
   SUELO.color.set("#d4dbe6");
   SUELO.roughness = 0.92 / MEDIA.suelo;
 
-  // Acero pintado (estructura, camisas, motores): arañazos y juntas de chapa suaves, sin cambiar el color
+  // Acero pintado (camisas, motores, soportes): arañazos y juntas de chapa suaves, sin cambiar el color
   const pinturaNormal = cargar(ARCHIVOS_PLANTA.pinturaNormal);
   const pinturaArm = cargar(ARCHIVOS_PLANTA.pinturaArm);
-  for (const m of [PINTURA, ACERO_OSCURO, BARANDILLA]) {
+  for (const m of [PINTURA, ACERO_OSCURO]) {
     m.normalMap = pinturaNormal;
     m.normalScale.set(0.35, 0.35);
     m.roughnessMap = pinturaArm;
@@ -80,8 +80,11 @@ function prepararMateriales() {
   }
 
   // Acero inoxidable o galvanizado: rayado fino del laminado en la rugosidad
-  ACERO.roughnessMap = cargar(ARCHIVOS_PLANTA.aceroRugosidad);
-  ACERO.roughness = ACERO.roughness / MEDIA.acero;
+  const aceroRug = cargar(ARCHIVOS_PLANTA.aceroRugosidad);
+  for (const m of [ACERO, ESTRUCTURA]) {
+    m.roughnessMap = aceroRug;
+    m.roughness = m.roughness / MEDIA.acero;
+  }
 }
 
 prepararMateriales();

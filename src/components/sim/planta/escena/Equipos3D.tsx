@@ -7,7 +7,7 @@ import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { niveles, type State } from "@/sim/vidrio";
-import { ACERO, ACERO_OSCURO, BARANDILLA, NEGRO, PINTURA, REJILLA, SUELO, VIDRIO, torno } from "./comun";
+import { ACERO, ACERO_OSCURO, ESTRUCTURA, NEGRO, PINTURA, REJILLA, SUELO, VIDRIO, torno } from "./comun";
 import { EQ, R, RED, Y_ENTREPLANTA } from "./disposicion";
 import type { Pulsar } from "./tipos";
 
@@ -74,7 +74,7 @@ function Estructura({ pulsar }: { pulsar: Pulsar }) {
       {/* Pilares y barandillas: se pueden pulsar (la rejilla no, para poder pulsar lo que se ve a través) */}
       <group {...pulsar("entreplanta")}>
       {pilares.map(([x, z]) => (
-        <mesh key={`${x},${z}`} material={PINTURA} position={[x, Y_ENTREPLANTA / 2, z]}>
+        <mesh key={`${x},${z}`} material={ESTRUCTURA} position={[x, Y_ENTREPLANTA / 2, z]}>
           <boxGeometry args={[0.14, Y_ENTREPLANTA, 0.14]} />
         </mesh>
       ))}
@@ -85,12 +85,12 @@ function Estructura({ pulsar }: { pulsar: Pulsar }) {
         { p: [-4.4, Y_ENTREPLANTA + 1.05, 0] as const, s: [0.04, 0.04, 4.85] as const },
         { p: [4.4, Y_ENTREPLANTA + 1.05, 0] as const, s: [0.04, 0.04, 4.85] as const },
       ].map((b, i) => (
-        <mesh key={i} material={BARANDILLA} position={[...b.p]}>
+        <mesh key={i} material={ESTRUCTURA} position={[...b.p]}>
           <boxGeometry args={[...b.s]} />
         </mesh>
       ))}
       {[-4.4, -2.2, 0, 2.2, 4.4].map((x) => (
-        <mesh key={x} material={BARANDILLA} position={[x, Y_ENTREPLANTA + 0.53, -2.45]}>
+        <mesh key={x} material={ESTRUCTURA} position={[x, Y_ENTREPLANTA + 0.53, -2.45]}>
           <boxGeometry args={[0.04, 1.05, 0.04]} />
         </mesh>
       ))}
@@ -99,18 +99,18 @@ function Estructura({ pulsar }: { pulsar: Pulsar }) {
       <group {...pulsar("servicios")}>
       {[RED.x0 - 0.15, 0, RED.x1 + 0.15].map((x) => (
         <group key={x}>
-          <mesh material={PINTURA} position={[x, (Y_ENTREPLANTA + RED.n2 + 0.2) / 2, RED.z - 0.15]}>
+          <mesh material={ESTRUCTURA} position={[x, (Y_ENTREPLANTA + RED.n2 + 0.2) / 2, RED.z - 0.15]}>
             <boxGeometry args={[0.12, RED.n2 + 0.2 - Y_ENTREPLANTA, 0.12]} />
           </mesh>
-          <mesh material={PINTURA} position={[x, RED.n2 + 0.15, RED.z]}>
+          <mesh material={ESTRUCTURA} position={[x, RED.n2 + 0.15, RED.z]}>
             <boxGeometry args={[0.12, 0.08, 0.4]} />
           </mesh>
-          <mesh material={PINTURA} position={[x, RED.ap - 0.12, RED.z]}>
+          <mesh material={ESTRUCTURA} position={[x, RED.ap - 0.12, RED.z]}>
             <boxGeometry args={[0.12, 0.08, 0.4]} />
           </mesh>
         </group>
       ))}
-      <mesh material={PINTURA} position={[0, RED.n2 + 0.15, RED.z - 0.15]}>
+      <mesh material={ESTRUCTURA} position={[0, RED.n2 + 0.15, RED.z - 0.15]}>
         <boxGeometry args={[RED.x1 - RED.x0 + 0.4, 0.08, 0.08]} />
       </mesh>
       </group>

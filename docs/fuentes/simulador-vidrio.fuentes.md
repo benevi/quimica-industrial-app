@@ -55,6 +55,11 @@ Fuentes:
 | CE 6300: bocas de camisa | N11 DN 80 a 90°; N15 DN 80 a 208°; N16, N17, N18 DN 50 a 208° | CE, página 4 | Leído en la fuente |
 | Funciones de cada boca (carga, venteo, termopozo, etc.) | — | BE y CE | No aparece (solo DN, radio y ángulo) |
 | Relación área/volumen BE 6300 | 18 m² / 6,3 m³ ≈ 2,9 m²/m³ | A partir de BE, página 2 | Recalculado |
+| CE: ejecución, releída el 7/12/2026 | «Two pieces execution with clamped top cover with heating jacket»; CE 6300: 7590 L, 695 L, 16,6 m², 8100 kg, d1 2000, d2 2100, d4 770, h7 5607 mm; bocas de la tapa N2, N3, N6, N9, N10 DN 150 a R 800 (60°, 95°, 180°, 265°, 300°), N5 y N7 DN 250 a R 750 (135°, 225°), N1 DN 500 | CE, páginas 1 y 4 | Leído en la fuente |
+| Relación área/volumen CE 6300 | 16,6 m² / 6,3 m³ ≈ 2,6 m²/m³ | A partir de CE, página 4 | Recalculado |
+
+Desde el 7/12/2026 el R-501 del simulador usa la ficha **CE 6300** (tapa con corona de abrazaderas, como en las fotos que
+eligió Victor). Las filas del BE se quedan como referencia.
 
 ## 2. De Dietrich (DDPS en EE. UU. y dedietrich.com)
 
@@ -129,7 +134,7 @@ Contraste: Engineering ToolBox, https://www.engineeringtoolbox.com/saturated-ste
 
 | Afirmación | Valor | Base | Estado |
 |---|---|---|---|
-| U·A de un BE 6300 con camisa | ≈ 18 m² × 416 a 456 W/(m²·K) ≈ 7,5 a 8,2 kW/K | Área de 3V Tech y K del ejemplo de Pfaudler (que es de un reactor de 55 m³, no de 6,3 m³) | Recalculado; orden de magnitud |
+| U·A de un BE 6300 con camisa (CE 6300: 16,6 m² × 400 ≈ 6,6 kW/K) | ≈ 18 m² × 416 a 456 W/(m²·K) ≈ 7,5 a 8,2 kW/K | Área de 3V Tech y K del ejemplo de Pfaudler (que es de un reactor de 55 m³, no de 6,3 m³) | Recalculado; orden de magnitud |
 | Mismo con el U de De Dietrich (vapor) | ≈ 18 m² × 400 W/(m²·K) ≈ 7,2 kW/K | Área de 3V Tech y U de DDPS | Recalculado |
 | Área de un condensador de serpentín para ese reactor | 1,5 a 3 × 18 m² ≈ 27 a 54 m² (más que el máximo de 15 m² de un serpentín QVF: haría falta carcasa y tubos o varios equipos) | Factor de DDPS y catálogo QVF | Recalculado |
 

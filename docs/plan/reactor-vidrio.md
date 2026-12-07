@@ -68,7 +68,7 @@ cuadra con un margen de ±0,5 % (VE). Las cifras exactas se fijan al construir e
 
 | Código | Equipo | Datos del modelo |
 |---|---|---|
-| R-501 | Reactor vitrificado con camisa, talla 6300 (DIN 28136, serie BE) | Datos de la ficha 3V Tech BE 6300 (leídos): volumen total 8820 L, camisa 760 L, área encamisada 18 m², d1 2000 mm, turbina de 740 mm a 107 rpm, 11 kW. Recipiente y camisa: −1/+6 bar, −25/+200 °C (también De Dietrich AE/BE/CE). Se trabaja hasta unos 6300 L. Mirilla con luz, boca de carga DN 500, toma de muestras, válvula de fondo, disco de ruptura. |
+| R-501 | Reactor vitrificado con camisa, talla 6300 (DIN 28136, serie CE desde el 7/12/2026; antes BE) | Datos de la ficha 3V Tech CE 6300 (leídos): dos piezas con la tapa embridada con abrazaderas, recipiente de 7590 L, camisa 695 L, área encamisada 16,6 m², d1 2000 mm, 8100 kg, turbina de 1100 mm a 107 rpm, 11 kW. Recipiente y camisa: −1/+6 bar, −25/+200 °C (también De Dietrich AE/BE/CE). Se trabaja hasta unos 6300 L. Mirilla con luz, boca de carga DN 500, toma de muestras, válvula de fondo, disco de ruptura. |
 | HV-511 | Depósito de adición de vidrio borosilicato 3.3, esfera de 200 L graduada | Vidrio 3.3: 1,2 W/(m·K), máximo 200 °C, choque térmico máximo 120 K (De Dietrich, leído). Vacío total. La presión admisible de la esfera de 200 L **no se pudo verificar** (catálogo tras formulario): el simulador usa un límite de la SOP ficticia de 0,5 bar g (VE) y lo dice. Válvulas: aspiración, vacío, N₂, venteo, fondo y reguladora FV-511. |
 | HV-512 | Igual, para agua y aclarados | Sin reguladora: fondo manual. |
 | E-521 | Condensador de vidrio con agua de torre | Regla de DDPS (leída): área del condensador 1,5–3 veces el área de calefacción del reactor, es decir 27–54 m², por encima del mayor serpentín QVF (15 m²). Se modela un condensador de haz tubular de vidrio de 25 m² (VE dentro del rango QVF de 0,3–27 m²), U ≈ 400 W/(m²·K) (DDPS, leído: 70–100 BTU/h·ft²·°F). |
@@ -109,7 +109,7 @@ Los parámetros son todos nuevos.
   - *Con agua:* la temperatura de salida del agua se calcula con el caudal (ε-NTU sencillo, VE).
   - *Cambiar de servicio* exige cerrar, drenar y soplar. Si entra agua con vapor o con la camisa caliente, hay golpe de
     ariete: alarma, y el lote queda en observación de calidad.
-- **U global.** Con vapor, unos 400 W/(m²·K) (DDPS, leído: 70 BTU/h·ft²·°F); Pfaudler da 416–456 W/(m²·K) en un ejemplo de 55 m³ y dice que el vidrio es casi la mitad de la resistencia (leído). El modelo usa 400 con vapor y 350 con agua (VE), × 0,3 sin agitar (VE); U·A ≈ 7,2 kW/K con el reactor lleno.
+- **U global.** Con vapor, unos 400 W/(m²·K) (DDPS, leído: 70 BTU/h·ft²·°F); Pfaudler da 416–456 W/(m²·K) en un ejemplo de 55 m³ y dice que el vidrio es casi la mitad de la resistencia (leído). El modelo usa 400 con vapor y 350 con agua (VE), × 0,3 sin agitar (VE); U·A ≈ 6,6 kW/K con el reactor lleno (16,6 m² del CE 6300).
   - Baja mucho sin agitar.
   - Con agua es menor que con vapor.
 - **Choque térmico (lo más didáctico).** Diagrama del vidrio De Dietrich 3009 (leído, limitado a 200 °C): con la pared a

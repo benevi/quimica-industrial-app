@@ -171,7 +171,7 @@ Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido c
   `LessonMedia`/`LessonImages`, `certs/pool`/`certs/fdsPool`). Si una lección de la edición deja de cuadrar con un
   ajuste, `check:operador` lo dice.
 - `supabase/migrations/`: SQL de la tabla `aula_progreso` (con RLS).
-- `scripts/`: los `check-*.mjs`.
+- `scripts/`: los `check-*.mjs`. `scripts/blender/`: modelos 3D de la planta de vidrio (`.glb` en `public/planta`), hechos con Blender por código (cómo rehacerlos en `docs/plan/planta-vidrio-blender.md`).
 - `docs/fuentes/`: tabla de fuentes de cada lección con parte «a fondo», afirmación por afirmación, con lo que se leyó en la
   página oficial, lo que solo se vio en el buscador y lo que se recalculó. Toda lección nueva lleva la suya. Las tablas
   de las lecciones retiradas el 6/12/2026 están en `docs/fuentes/archivo/`.

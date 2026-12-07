@@ -115,6 +115,19 @@ const nVap = nV(118, 0.6);
 const nN2 = nV(160, 0.45);
 const nRet: V3 = [0.85, yTapaEn(0.92), -0.35];
 
+/**
+ * Bocas de la tapa del R-501 a las que llegan tuberías, con su diámetro nominal (VE). Las usa el script de Blender
+ * (scripts/blender) para poner en cada una su tubuladura con brida y abrazaderas.
+ */
+export const BOCAS_TAPA: { id: string; p: V3; dn: number }[] = [
+  { id: "HV511", p: n511, dn: 50 },
+  { id: "HV512", p: n512, dn: 50 },
+  { id: "IPA", p: nIPA, dn: 50 },
+  { id: "vapores", p: nVap, dn: 150 },
+  { id: "N2", p: nN2, dn: 25 },
+  { id: "reflujo", p: nRet, dn: 50 },
+];
+
 // Estación de servicios de la camisa (lado izquierdo, x = −1,8)
 const XS = -1.8;
 

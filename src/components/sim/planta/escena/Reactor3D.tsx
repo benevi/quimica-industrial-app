@@ -5,11 +5,13 @@
 
 import { RoundedBox } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { niveles, type State } from "@/sim/vidrio";
-import { ACERO, ACERO_OSCURO, BLANCO, ESMALTE, ESMALTE_PIEZA, PINTURA, azar, texturaPunto, torno } from "./comun";
+import { P } from "@/sim/vidrio/parametros";
+import { ACERO, ACERO_OSCURO, AZUL_EQUIPO, BLANCO, ESMALTE, ESMALTE_PIEZA, PINTURA, azar, texturaPunto, torno } from "./comun";
 import { EQ, R, nivelR, radioR, yTapa } from "./disposicion";
+import { useModelo } from "./modelos";
 import type { Pulsar } from "./tipos";
 
 const PHI1 = R.corteIni;
@@ -159,6 +161,20 @@ function Mirilla({ s, luz, pulsar }: { s: State; luz: boolean; pulsar: Pulsar })
   );
 }
 
+/**
+ * Piezas de Blender del R-501 (public/planta/r501.glb): brida de la tapa con su corona de abrazaderas (CE de dos
+ * piezas), tubuladuras de las bocas y motorreductor M-501 con su linterna.
+ */
+function PiezasR501({ pulsar }: { pulsar: Pulsar }) {
+  const n = useModelo("r501");
+  return (
+    <>
+      {n["R-501"] && <primitive object={n["R-501"]} {...pulsar("R-501")} />}
+      {n["M-501"] && <primitive object={n["M-501"]} {...pulsar("M-501")} />}
+    </>
+  );
+}
+
 export function Reactor3D({ s, vivo, animar, pulsar, luz }: { s: State; vivo: React.RefObject<State | null>; animar: boolean; pulsar: Pulsar; luz: boolean }) {
   const nv = niveles(s)["R-501"];
   const litros = nv.litros;
@@ -194,7 +210,7 @@ export function Reactor3D({ s, vivo, animar, pulsar, luz }: { s: State; vivo: Re
 
   // Camisa: agua hasta su nivel; vapor encima
   const cam = s.camisa;
-  const fAgua = Math.min(1, cam.agua / 760);
+  const fAgua = Math.min(1, cam.agua / P.volCamisa);
   const yAguaCam = R.y0 + 0.04 + (R.yCamisa - 0.02 - (R.y0 + 0.04)) * fAgua;
   const hayVapor = cam.gas === "vapor" && cam.p > 0.02;
   const aguaCam = useMemo(() => {
@@ -324,11 +340,11 @@ export function Reactor3D({ s, vivo, animar, pulsar, luz }: { s: State; vivo: Re
     <group>
       {/* Pared interior esmaltada (se ve por el corte) */}
       <mesh geometry={geo.interior} material={ESMALTE} {...pulsar("R-501")} />
-      {/* Parte alta (sin camisa) y tapa */}
-      <mesh geometry={geo.exteriorSup} material={PINTURA} {...pulsar("R-501")} />
+      {/* Parte alta (sin camisa) y tapa, pintadas de azul como en las fotos de referencia */}
+      <mesh geometry={geo.exteriorSup} material={AZUL_EQUIPO} {...pulsar("R-501")} />
       {/* Camisa */}
       <mesh geometry={geo.camisa} material={matCamisa} {...pulsar("camisa")} />
-      <mesh geometry={geo.tapaCamisa} material={PINTURA} rotation={[-Math.PI / 2, 0, 0]} position={[0, R.yCamisa, 0]} />
+      <mesh geometry={geo.tapaCamisa} material={AZUL_EQUIPO} rotation={[-Math.PI / 2, 0, 0]} position={[0, R.yCamisa, 0]} />
       {/* Cortes: pared y hueco de la camisa */}
       {[PHI1, PHI2].map((phi) => (
         <group key={phi}>
@@ -352,17 +368,17 @@ export function Reactor3D({ s, vivo, animar, pulsar, luz }: { s: State; vivo: Re
       )}
       {particulas && <points ref={part} geometry={particulas} material={matCristal} renderOrder={3} />}
 
-      {/* Agitador: eje y turbina vitrificados */}
+      {/* Agitador: eje y turbina vitrificados (d5 = 1100 mm, ficha CE 6300) */}
       <group ref={agit} {...pulsar("M-501")}>
         <mesh material={ESMALTE_PIEZA} position={[0, (R.y0 + 0.25 + yTapa + 0.3) / 2, 0]}>
           <cylinderGeometry args={[0.05, 0.05, yTapa + 0.3 - (R.y0 + 0.25), 12]} />
         </mesh>
-        <mesh material={ESMALTE_PIEZA} position={[0, R.y0 + 0.27, 0]}>
+        <mesh material={ESMALTE_PIEZA} position={[0, R.y0 + 0.3, 0]}>
           <cylinderGeometry args={[0.1, 0.1, 0.14, 16]} />
         </mesh>
         {[0, 1, 2].map((k) => (
-          <mesh key={k} material={ESMALTE_PIEZA} position={[0.2 * Math.cos((k * 2 * Math.PI) / 3), R.y0 + 0.27, 0.2 * Math.sin((k * 2 * Math.PI) / 3)]} rotation={[0.35, (-k * 2 * Math.PI) / 3, 0]}>
-            <boxGeometry args={[0.38, 0.12, 0.03]} />
+          <mesh key={k} material={ESMALTE_PIEZA} position={[0.32 * Math.cos((k * 2 * Math.PI) / 3), R.y0 + 0.3, 0.32 * Math.sin((k * 2 * Math.PI) / 3)]} rotation={[0.35, (-k * 2 * Math.PI) / 3, 0]}>
+            <boxGeometry args={[0.46, 0.13, 0.03]} />
           </mesh>
         ))}
       </group>
@@ -374,21 +390,10 @@ export function Reactor3D({ s, vivo, animar, pulsar, luz }: { s: State; vivo: Re
         <cylinderGeometry args={[0.025, 0.025, yTapa - R.y0 - 0.6, 8]} />
       </mesh>
 
-      {/* Motorreductor del agitador */}
-      <group position={[0, yTapa, 0]} {...pulsar("M-501")}>
-        <mesh material={ACERO} position={[0, 0.12, 0]}>
-          <cylinderGeometry args={[0.3, 0.34, 0.24, 24]} />
-        </mesh>
-        <mesh material={PINTURA} position={[0, 0.45, 0]}>
-          <boxGeometry args={[0.46, 0.42, 0.46]} />
-        </mesh>
-        <mesh material={ACERO_OSCURO} position={[0, 0.85, 0]}>
-          <cylinderGeometry args={[0.2, 0.2, 0.42, 20]} />
-        </mesh>
-        <mesh material={ACERO_OSCURO} position={[0, 1.08, 0]}>
-          <cylinderGeometry args={[0.12, 0.2, 0.06, 20]} />
-        </mesh>
-      </group>
+      {/* Brida de la tapa con sus abrazaderas, bocas y motorreductor (modelos de Blender) */}
+      <Suspense fallback={null}>
+        <PiezasR501 pulsar={pulsar} />
+      </Suspense>
 
       {/* Boca de carga con su tapa abatible */}
       <group position={bc} {...pulsar("boca")}>

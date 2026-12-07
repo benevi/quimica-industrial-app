@@ -24,13 +24,27 @@ El motor (`src/sim/vidrio/`), la hoja fija, la guía, las fichas, la mirilla con
    - pendiente si se quiere: hormigón para paredes (la escena no tiene paredes) y chapa lagrimada para la entreplanta
      (hoy es rejilla translúcida para ver lo de abajo);
    - capturas de antes (izquierda) y después (derecha) en `docs/plan/capturas-vidrio/luz-materiales-*.jpg`.
-2. **Reactor R-501 y esferas HV-511/HV-512** como .glb hechos en Blender con su script de Python (para poder
-   rehacerlos):
-   - reactor BE 6300 con tapa y fondo abombados, bocas, bridas, motorreductor y camisa (medidas en
-     `docs/fuentes/simulador-vidrio.fuentes.md`);
-   - esferas de vidrio graduadas;
-   - iluminación precalculada (*baked*) en una textura de oclusión.
-3. **Capturas de antes y después** para Victor. Si le gusta, se hace el resto: condensador E-521, D-524, servicios,
+2. **Reactor R-501 y esferas HV-511/HV-512** como .glb hechos en Blender con su script de Python. **Hecho el
+   7/12/2026**, siguiendo las fotos de referencia que mandó Victor (reactores vitrificados azules con la tapa sujeta
+   por una corona de abrazaderas, estructura de tubo de inoxidable pulido y bridas azules en el vidrio):
+   - el R-501 pasa a ser un **CE 6300** (dos piezas, tapa embridada con abrazaderas; ficha 3V Tech releída): 7590 L,
+     camisa 695 L, 16,6 m², 8100 kg, turbina de 1100 mm. Cambiados `src/sim/vidrio/parametros.ts`, `planta.ts`, la
+     guía y la documentación; `check:sim-vidrio` sigue en verde (la inertización baja de 36 a 32 min);
+   - `scripts/blender/datos.mjs` saca las medidas de `disposicion.ts` (incluidas las bocas, `BOCAS_TAPA`) y
+     `scripts/blender/planta_vidrio.py` genera `public/planta/r501.glb` (307 KB: brida de la tapa con 24 abrazaderas
+     en la parte que no está cortada, tubuladuras azules con brida, contrabrida y abrazaderas, y el motorreductor
+     M-501 con su linterna) y `public/planta/esfera.glb` (84 KB: bridas azules del cuello y la salida, aro con
+     almohadilla y soporte de tubo pulido con riostras). Para rehacerlos:
+     `node scripts/blender/datos.mjs > /tmp/datos.json` y
+     `blender -b -P scripts/blender/planta_vidrio.py -- /tmp/datos.json public/planta` (Blender 4.0 de Ubuntu, con
+     `apt-get install -y blender python3-numpy`);
+   - `src/components/sim/planta/escena/modelos.ts` los carga sin Draco ni meshopt (irían a una CDN) y cambia sus
+     materiales por los de `comun.ts` (inox, azul, azul_ptfe, junta, negro). Los nodos se llaman `R-501`, `M-501` y
+     `esfera`, y se pulsan como antes;
+   - en código: tapa y parte alta del R-501 en azul, turbina de 1100 mm y pilares, barandillas y pórtico de
+     inoxidable pulido;
+   - sin hacer: la iluminación precalculada en textura (*baked*); la sombra de contacto ya asienta los equipos.
+3. **Capturas de antes y después** para Victor (`docs/plan/capturas-vidrio/blender-*.jpg`). Si le gusta, se hace el resto: condensador E-521, D-524, servicios,
    FN-551, C-552, válvulas y estructura.
 
 ## Reglas

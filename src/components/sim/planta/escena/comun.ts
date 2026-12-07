@@ -1,4 +1,5 @@
-// Materiales, colores y geometrías compartidas de la escena 3D. Todo procedural: sin texturas ni modelos de fuera.
+// Materiales, colores y geometrías compartidas de la escena 3D. Las texturas (texturas.ts) y los modelos de Blender
+// (modelos.ts) se cuelgan de estos materiales.
 
 import * as THREE from "three";
 import type { Servicio } from "./disposicion";
@@ -45,7 +46,13 @@ export const VIDRIO = new THREE.MeshStandardMaterial({
 export const VIDRIO_BORDE = new THREE.MeshBasicMaterial({ color: "#8fb2d6", transparent: true, opacity: 0.55, side: THREE.BackSide, depthWrite: false });
 export const SUELO = new THREE.MeshStandardMaterial({ color: "#4b535e", metalness: 0, roughness: 0.95 });
 export const REJILLA = new THREE.MeshStandardMaterial({ color: "#7b8696", metalness: 0.3, roughness: 0.7, transparent: true, opacity: 0.32, depthWrite: false });
-export const BARANDILLA = new THREE.MeshStandardMaterial({ color: "#7d8796", metalness: 0.2, roughness: 0.65 });
+/** Pilares, barandillas y pórticos de inoxidable, como la estructura de tubo de las fotos de referencia. */
+export const ESTRUCTURA = new THREE.MeshStandardMaterial({ color: "#b9c0ca", metalness: 0.8, roughness: 0.3 });
+/** Piezas de los modelos de Blender (public/planta/*.glb), como en las fotos de referencia de Victor. */
+export const INOX = new THREE.MeshStandardMaterial({ color: "#c3c9d1", metalness: 0.85, roughness: 0.26 });
+export const AZUL_EQUIPO = new THREE.MeshStandardMaterial({ color: "#1f4fa6", metalness: 0.12, roughness: 0.32 });
+export const AZUL_PTFE = new THREE.MeshStandardMaterial({ color: "#26458f", metalness: 0, roughness: 0.45 });
+export const JUNTA = new THREE.MeshStandardMaterial({ color: "#e4e2dc", metalness: 0, roughness: 0.6 });
 export const NEGRO = new THREE.MeshStandardMaterial({ color: "#2a2f38", metalness: 0.3, roughness: 0.6 });
 export const BLANCO = new THREE.MeshStandardMaterial({ color: "#cfd3d8", metalness: 0, roughness: 0.8 });
 
