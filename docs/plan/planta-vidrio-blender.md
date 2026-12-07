@@ -70,7 +70,8 @@ El motor (`src/sim/vidrio/`), la hoja fija, la guía, las fichas, la mirilla con
    - la entreplanta pasa de rejilla translúcida a **chapa lagrimada** opaca de 3 cm sobre vigas (perímetro, dos a lo
      largo y cuatro de través, dejando el hueco del reactor). Se pulsa como la entreplanta y tapa lo de debajo: las
      etiquetas de lo que queda tapado se esconden, y la cámara de cada equipo de abajo (`vistaDe`) se queda bajo la
-     chapa para verlo. El relieve de las lágrimas es una textura propia hecha por código
+     chapa para verlo. El botón «Ocultar la chapa» de la escena la esconde (deja las vigas) para ver la planta baja
+     desde arriba; se guarda en las preferencias (`sinChapa`). El relieve de las lágrimas es una textura propia hecha por código
      (`scripts/blender/chapa.py` → `public/planta/chapa-normal.jpg`, 16 KB);
    - **luz precalculada** del suelo y de la chapa con Cycles a partir de la escena real: `npm run dev`,
      `node scripts/blender/exportar-escena.mjs /tmp/escena.glb` (abre `/simulador?hornear`, que deja exportar lo opaco

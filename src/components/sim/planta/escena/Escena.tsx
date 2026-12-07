@@ -37,6 +37,8 @@ export type PropsEscena = {
   mirar: boolean;
   /** Luz de la mirilla del R-501 encendida (estado de la pantalla, no del motor). */
   luz: boolean;
+  /** Chapa de la entreplanta a la vista (se puede ocultar para ver la planta baja desde arriba). */
+  chapa: boolean;
 };
 
 /** Fondo de la escena: gris azulado oscuro y mate, para que la planta no deslumbre (Victor: «está todo muy blanco»). */
@@ -161,7 +163,7 @@ function Camara({ vista, animar }: { vista: PropsEscena["vista"]; animar: boolea
   );
 }
 
-export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, equipoVisible, valvulaVisible, redes, detalle, onElegir, animar, mirar, luz }: PropsEscena) {
+export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, equipoVisible, valvulaVisible, redes, detalle, onElegir, animar, mirar, luz, chapa }: PropsEscena) {
   const [sobre, setSobre] = useState<string | null>(null);
   // Punto 3D donde está el ratón (o donde se pulsó): ahí sale el nombre de lo que no tiene etiqueta propia.
   const [puntoSobre, setPuntoSobre] = useState<V3 | null>(null);
@@ -223,14 +225,14 @@ export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, equi
         onPointerMissed={() => onElegir(null)}
         style={{ background: `linear-gradient(180deg, ${fondo.arriba} 0%, ${fondo.abajo} 100%)` }}
       >
-        <Latido animar={animar} tick={tick} cambio={`${sobre}|${seleccion}|${objetivo}|${redes}|${luz}`} />
+        <Latido animar={animar} tick={tick} cambio={`${sobre}|${seleccion}|${objetivo}|${redes}|${luz}|${chapa}`} />
         <Entorno />
         <fog attach="fog" args={[fondo.niebla, 26, 52]} />
         <hemisphereLight args={["#dfe6ef", "#3a4250", 0.7]} />
         <directionalLight position={[6, 12, 8]} intensity={1.15} />
         <directionalLight position={[-8, 6, -4]} intensity={0.35} />
         <Camara vista={vista} animar={animar} />
-        <Equipos3D s={s} animar={animar} pulsar={pulsar} />
+        <Equipos3D s={s} animar={animar} pulsar={pulsar} chapa={chapa} />
         <Reactor3D s={s} vivo={vivo} animar={animar} pulsar={pulsar} luz={luz} />
         <Vidrio3D s={s} animar={animar} pulsar={pulsar} />
         <Tuberias3D fl={fl} animar={animar} pulsar={pulsar} />

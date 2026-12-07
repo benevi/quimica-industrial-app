@@ -27,7 +27,14 @@ const Escena = dynamic(() => import("./escena/Escena"), {
   ),
 });
 
-export type Prefs = { guiado: boolean; camaraAuto: boolean; velocidad: number; guia?: { lote: string; paso: PasoId; idx: number } };
+export type Prefs = {
+  guiado: boolean;
+  camaraAuto: boolean;
+  velocidad: number;
+  /** Esconder la chapa de la entreplanta para ver la planta baja desde arriba. */
+  sinChapa?: boolean;
+  guia?: { lote: string; paso: PasoId; idx: number };
+};
 export const CLAVE_PREFS = "quimica-app:planta-vidrio-prefs";
 
 export function leerPrefs(): Prefs {
@@ -307,6 +314,7 @@ export function Juego({ lote, s, debeParar, onSalir, onRevisar }: { lote: Lote; 
                 animar={!reducido}
                 mirar={!!item?.espera}
                 luz={luz}
+                chapa={!prefs.sinChapa}
               />
             </div>
             {/* Mandos de la vista */}
@@ -324,6 +332,10 @@ export function Juego({ lote, s, debeParar, onSalir, onRevisar }: { lote: Lote; 
               <label className="inline-flex cursor-pointer items-center gap-2 rounded-[9px] border border-line bg-surface/95 px-3 py-1.5 text-sm text-ink shadow-sm hover:bg-soft">
                 <input type="checkbox" className="h-4 w-4 accent-[var(--accent)]" checked={todas} onChange={(e) => setTodas(e.target.checked)} />
                 Todas las válvulas
+              </label>
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-[9px] border border-line bg-surface/95 px-3 py-1.5 text-sm text-ink shadow-sm hover:bg-soft">
+                <input type="checkbox" className="h-4 w-4 accent-[var(--accent)]" checked={!!prefs.sinChapa} onChange={(e) => cambiarPrefs({ sinChapa: e.target.checked })} />
+                Ocultar la chapa
               </label>
             </div>
             <p data-obstaculo className="pointer-events-none absolute bottom-2 left-3 rounded-[7px] bg-surface/85 px-2 py-1 text-[0.78rem] text-muted">

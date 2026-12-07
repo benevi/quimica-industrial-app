@@ -62,7 +62,7 @@ function vigasEntreplanta(): { p: V3; s: V3 }[] {
 }
 
 /** Suelo, entreplanta de chapa lagrimada con su hueco para el reactor, pilares, barandillas y el soporte de las redes. */
-function Estructura({ pulsar }: { pulsar: Pulsar }) {
+function Estructura({ pulsar, chapa: verChapa }: { pulsar: Pulsar; chapa: boolean }) {
   const chapa = useMemo(() => {
     const sh = new THREE.Shape();
     sh.moveTo(-4.4, -2.45);
@@ -93,7 +93,8 @@ function Estructura({ pulsar }: { pulsar: Pulsar }) {
       </mesh>
       {/* Entreplanta de chapa lagrimada (se pulsa como la entreplanta y tapa lo que hay debajo) con sus vigas */}
       <group {...pulsar("entreplanta")}>
-        <mesh name="chapa" geometry={chapa} material={CHAPA} position={[0, Y_ENTREPLANTA, 0]} />
+        {/* Oculta, ni se ve ni se pulsa: se pulsa lo que hay debajo */}
+        <mesh name="chapa" geometry={chapa} material={CHAPA} position={[0, Y_ENTREPLANTA, 0]} visible={verChapa} raycast={verChapa ? THREE.Mesh.prototype.raycast : () => null} />
         {vigas.map((v, i) => (
           <mesh key={i} material={ESTRUCTURA} position={v.p}>
             <boxGeometry args={v.s} />
@@ -539,10 +540,10 @@ function Bidones({ s, pulsar }: { s: State; pulsar: Pulsar }) {
   );
 }
 
-export function Equipos3D({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsar }) {
+export function Equipos3D({ s, animar, pulsar, chapa }: { s: State; animar: boolean; pulsar: Pulsar; chapa: boolean }) {
   return (
     <group>
-      <Estructura pulsar={pulsar} />
+      <Estructura pulsar={pulsar} chapa={chapa} />
       <FN551 s={s} animar={animar} pulsar={pulsar} />
       <C552 s={s} animar={animar} pulsar={pulsar} />
       <T541 s={s} pulsar={pulsar} />
