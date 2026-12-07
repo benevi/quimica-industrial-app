@@ -1,6 +1,7 @@
 # Propuesta: el lote del simulador de planta con paracetamol
 
-Propuesta del 7/12/2026, **pendiente de la decisión de Victor**. No se ha tocado código.
+Propuesta del 7/12/2026, **sustituida** el mismo día por `simulador-aspirina.md`: Victor pidió un producto que use todos
+los elementos de la planta, y el paracetamol no destila. Se guarda como referencia.
 
 Hoy el simulador fabrica un producto ficticio, AX-33, con reactivos también ficticios (AX-31 y B-32). Victor preguntó si
 el proceso podría ser de un principio activo (API) real. De los candidatos estudiados, el que mejor encaja en la planta de
