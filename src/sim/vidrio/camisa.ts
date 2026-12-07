@@ -237,12 +237,13 @@ type Comprobacion = { lado: "A" | "B"; medio: number; pared: number; texto: stri
 function comprobaciones(s: State): Comprobacion[] {
   const out: Comprobacion[] = [];
   const c = s.camisa;
-  if (c.vaporKgs > 0 && c.p > 0.05) out.push({ lado: "A", medio: tSatVapor(c.p), pared: s.tPared, texto: "vapor en la camisa" });
+  // El vapor toca toda la pared de la camisa, aunque el reactor esté vacío y no condense nada.
+  if (c.gas === "vapor" && c.p > 0.05) out.push({ lado: "A", medio: tSatVapor(c.p), pared: s.tPared, texto: "vapor en la camisa" });
   if (c.aguaKgs > 0) out.push({ lado: "A", medio: tAguaTorre(s), pared: s.tPared, texto: "agua de torre en la camisa" });
   const tj = tCamisa(s);
   if ((s.caudales["HV512-R501"] ?? 0) > 0) out.push({ lado: "B", medio: s.rec["HV-512"].T, pared: tj, texto: "agua de HV-512 al reactor" });
-  if ((s.caudales["HV511-R501"] ?? 0) > 0) out.push({ lado: "B", medio: s.rec["HV-511"].T, pared: tj, texto: "B-32 de HV-511 al reactor" });
-  if ((s.caudales["IBC-R501"] ?? 0) > 0 && vol(s, "R-501") < P.tuboBuzo) out.push({ lado: "B", medio: P.tAmb, pared: tj, texto: "IPA con el tubo buzo sin cubrir" });
+  if ((s.caudales["HV511-R501"] ?? 0) > 0) out.push({ lado: "B", medio: s.rec["HV-511"].T, pared: tj, texto: "anhídrido acético de HV-511 al reactor" });
+  if ((s.caudales["IBC-R501"] ?? 0) > 0 && vol(s, "R-501") < P.tuboBuzo) out.push({ lado: "B", medio: P.tPPV, pared: tj, texto: "ácido acético con el tubo buzo sin cubrir" });
   return out;
 }
 

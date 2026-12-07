@@ -2,8 +2,8 @@
 // nitrógeno, venteos, colector de vacío con P-531, boca de carga, esferas de vidrio y filtro-secador.
 // Método de v2 (`src/sim/reactor/v2/fisica.ts`): P = (n_N₂ + n_O₂)·R·T/V_gas + p_vapor(Raoult).
 
-import { fraccionIPAVapor, hVap, capCalor } from "./materia";
-import { P, pSatIPA } from "./parametros";
+import { fraccionAceticoVapor, hVap, capCalor } from "./materia";
+import { P, pSatAcetico } from "./parametros";
 import {
   activa, alarma, ap, nuevoEvento, o2R, pEsfera, pFN, pIncondR, pR, pVaporR, sinCorriente, volGasEsfera,
   volGasFN, volGasR,
@@ -46,19 +46,23 @@ function arrastreVapor(s: State, nSale: number, dt: number) {
   const pv = pVaporR(s);
   if (nSale <= 0 || pv <= 0 || pT <= 0) return 0;
   const conAgua = ap(s, "HV-521") > 0.05 && (s.interno.aguaCond ?? 0) > 0.1;
-  const pvSale = conAgua ? Math.min(pv, pSatIPA(tAguaCondSalida(s) + 5)) : pv;
-  const fIPA = fraccionIPAVapor(r.m, r.T);
-  const mm = fIPA * P.mmIPA + (1 - fIPA) * P.mmAgua;
-  const kgV = Math.min(r.m.ipa + r.m.agua, nSale * (pvSale / pT) * mm * dt);
+  const pvSale = conAgua ? Math.min(pv, pSatAcetico(tAguaCondSalida(s) + 5)) : pv;
+  const fAc = fraccionAceticoVapor(r.m, r.T);
+  const mm = fAc * P.mmAcetico + (1 - fAc) * P.mmAgua;
+  // Sin agua en el condensador sale el gas de la cabeza tal cual; con agua, el vapor se condensa y solo sale el que
+  // acompaña a los incondensables a la presión de saturación de la salida del condensador
+  const nInc = nSale * Math.max(0, pT - pv) / pT;
+  const nVap = conAgua ? (nInc * pvSale) / Math.max(pT - pvSale, 0.01 * pT) : nSale * (pv / pT);
+  const kgV = Math.min(r.m.acetico + r.m.agua, nVap * mm * dt);
   if (kgV <= 0) return 0;
-  const antes = r.m.ipa + r.m.agua;
-  const fi = antes > 0 ? r.m.ipa / antes : 1;
-  const qi = Math.min(r.m.ipa, kgV * Math.max(fIPA, fi * 0.5));
-  r.m.ipa -= qi;
+  const antes = r.m.acetico + r.m.agua;
+  const fi = antes > 0 ? r.m.acetico / antes : 1;
+  const qi = Math.min(r.m.acetico, kgV * Math.max(fAc, fi * 0.5));
+  r.m.acetico -= qi;
   r.m.agua = Math.max(0, r.m.agua - (kgV - qi));
   // El calor latente sale del líquido (evaporación en el vacío)
   const C = capCalor(r.m) + P.cParedR;
-  if (C > 0) r.T -= (kgV * hVap(fIPA)) / C;
+  if (C > 0) r.T -= (kgV * hVap(fAc)) / C;
   s.registros.salidaVenteo += kgV;
   return kgV;
 }
@@ -126,7 +130,7 @@ export function gases(s: State, dt: number) {
       } else if (p < P.pAtm - 0.001) {
         const n = Math.min(P.kVenteo * aV * (P.pAtm - p), molesPara(P.pAtm - p, Vg, T) * 0.5 / dt);
         meter(s.gasR, n * dt, P.o2Aire);
-        if (n * dt > 0.5 && r.m.ipa > 50) {
+        if (n * dt > 0.5 && r.m.acetico > 50) {
           if (!s.interno.aireEntrando) {
             s.registros.aireConDisolvente++;
             nuevoEvento(s, "Entra aire por el venteo en un reactor con disolvente.", "aviso");
@@ -238,7 +242,7 @@ export function gases(s: State, dt: number) {
     }
   }
   // Soplado: con la torta sin líquido encima y el filtrado abierto, el N₂ atraviesa la torta
-  if (ap(s, "HV-551F") > 0.05 && (s.interno.fnLibre ?? 0) < 1 && s.rec["FN-551"].m.ax33s > 1) {
+  if (ap(s, "HV-551F") > 0.05 && (s.interno.fnLibre ?? 0) < 1 && s.rec["FN-551"].m.aasS > 1) {
     const dp = pFN(s) - P.pAtm;
     if (dp > 0) sacar(gf, Math.min(2 * dp * dt, molesPara(dp, Vf, Tf) * 0.5));
   }
@@ -250,7 +254,7 @@ export function gases(s: State, dt: number) {
   alarma(s, "PAH-501", pg > P.pahR);
   alarma(s, "PAHH-501", pg > P.pahhR);
   const o2 = o2R(s);
-  alarma(s, "OAH-501", r.m.ipa > 50 && (s.boca ? o2 > P.o2MaxBoca : o2 > P.o2Max + 1));
+  alarma(s, "OAH-501", r.m.acetico > 50 && (s.boca ? o2 > P.o2MaxBoca : o2 > P.o2Max + 1));
   alarma(s, "PAL-N2", pN2(s) - P.pAtm < 1.5);
   const bombeando = s.bombaVacio && (ap(s, "HV-531") > 0.05 || ap(s, "HV-551P") > 0.05);
   s.interno.bombeo = bombeando ? (s.interno.bombeo ?? 0) + dt : 0;

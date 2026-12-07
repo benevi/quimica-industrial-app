@@ -201,15 +201,15 @@ type Props = {
 export const EQUIPOS_ETIQUETA: { id: string; nombre: string; lectura: (L: Record<string, Lectura>, s: State) => string; dy?: number; titulo?: string }[] = [
   { id: "R-501", nombre: "Reactor", lectura: (L) => `${valorLectura(L["TI-501"])} °C · ${valorLectura(L["LI-501"])} L`, dy: 2.0 },
   { id: "mirilla", titulo: "Mirilla del R-501", nombre: "Visor y luz", lectura: () => "", dy: 0.55 },
-  { id: "HV-511", nombre: "Esfera B-32", lectura: (L) => `${valorLectura(L["LI-511"])} L`, dy: 0.62 },
+  { id: "HV-511", nombre: "Esfera anhídrido", lectura: (L) => `${valorLectura(L["LI-511"])} L`, dy: 0.62 },
   { id: "HV-512", nombre: "Esfera agua", lectura: (L) => `${valorLectura(L["LI-512"])} L`, dy: 0.62 },
   { id: "E-521", nombre: "Condensador", lectura: (L) => `${valorLectura(L["TI-521"])} °C`, dy: 0.62 },
   { id: "SG-522", nombre: "Mirilla reflujo", lectura: () => "", dy: 0.45 },
   { id: "SG-523", nombre: "Mirilla destilado", lectura: () => "", dy: 0.55 },
   { id: "D-524", nombre: "Receptor", lectura: (L) => `${valorLectura(L["LI-524"])} L`, dy: 0.9 },
   { id: "P-531", nombre: "Bomba de vacío", lectura: (_, s) => (s.bombaVacio ? "en marcha" : "parada"), dy: 0.45 },
-  { id: "IBC", titulo: "PPV", nombre: "IPA", lectura: (L) => `${valorLectura(L["LI-PPV"])} L`, dy: 0.85 },
-  { id: "B32", nombre: "Bidón B-32", lectura: (_, s) => `${Math.round(s.b32Contenedor)} kg`, dy: 0.6 },
+  { id: "IBC", titulo: "PPV", nombre: "Ácido acético", lectura: (L) => `${valorLectura(L["LI-PPV"])} L`, dy: 0.85 },
+  { id: "ANH", nombre: "Anhídrido acético", lectura: (_, s) => `${Math.round(s.anhidridoContenedor)} kg`, dy: 0.6 },
   { id: "T-541", nombre: "Aguas madres", lectura: (L) => `${valorLectura(L["LI-541"])} L`, dy: 1.15 },
   { id: "FN-551", nombre: "Filtro-secador", lectura: (L) => `${valorLectura(L["TI-551"])} °C`, dy: 0.55 },
   { id: "C-552", nombre: "Centrífuga", lectura: (L) => `${valorLectura(L["SI-552"])} rpm`, dy: 0.65 },
@@ -290,10 +290,10 @@ export function Etiquetas({ s, equipoVisible, valvulaVisible, redes, seleccion, 
   const verContenido = equipoVisible("R-501") && (nR.aspecto === "suspensión" || nR.aspecto === "turbidez incipiente" || nR.aspecto === "sólido sin disolver") && yLiqR > R.y0 + 0.2;
   const textoContenido =
     nR.aspecto === "suspensión"
-      ? `Suspensión: ${fmtKg(s.rec["R-501"].m.ax33s)} kg de cristal`
+      ? `Suspensión: ${fmtKg(s.rec["R-501"].m.aasS)} kg de cristal`
       : nR.aspecto === "turbidez incipiente"
         ? "Primera turbidez: empieza a salir cristal"
-        : `Sólido sin disolver: ${fmtKg(s.rec["R-501"].m.ax31s)} kg`;
+        : `Sólido sin disolver: ${fmtKg(s.rec["R-501"].m.salicilicoS)} kg`;
   return (
     <>
       {EQUIPOS_ETIQUETA.map((e) => {

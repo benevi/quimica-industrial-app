@@ -8,18 +8,18 @@
 //   (periodo decreciente) y el resto del calor sube la temperatura del producto.
 
 import {
-  capCalor, fraccionIPAVapor, hVap, kg, litros, masaVacia, mezclar, sacarFraccion, sacarKg, sumar, tEbullicion,
+  capCalor, fraccionAceticoVapor, hVap, kg, litros, masaVacia, mezclar, sacarFraccion, sacarKg, sumar, tEbullicion,
 } from "./materia";
 import { P } from "./parametros";
 import { alarma, ap, nuevoEvento, pFN, sinCorriente } from "./nucleo";
 import { COMPONENTES, type Masa, type State } from "./tipos";
 
-const volatiles = (m: Masa) => m.ipa + m.agua;
+const volatiles = (m: Masa) => m.acetico + m.agua;
 
 /** Líquido libre = líquido total − retenido. */
 export function libreDe(m: Masa, ret: Masa): Masa {
   const l = masaVacia();
-  for (const c of COMPONENTES) if (c !== "ax33s" && c !== "ax31s") l[c] = Math.max(0, m[c] - ret[c]);
+  for (const c of COMPONENTES) if (c !== "aasS" && c !== "salicilicoS") l[c] = Math.max(0, m[c] - ret[c]);
   return l;
 }
 
@@ -61,7 +61,7 @@ function saturar(m: Masa, ret: Masa, cap: number) {
 
 /** Pérdida por secado (LOD, % base húmeda) de una torta. */
 export function lodTorta(m: Masa, ret: Masa) {
-  const tot = m.ax33s + kg(ret);
+  const tot = m.aasS + kg(ret);
   return tot > 0.01 ? (volatiles(ret) / tot) * 100 : 0;
 }
 
@@ -75,7 +75,7 @@ function filtroSecador(s: State, dt: number) {
   const f = s.fn;
   const rec = s.rec["FN-551"];
   const m = rec.m;
-  const solido = m.ax33s;
+  const solido = m.aasS;
   const fin = f.finos ? P.fFinos : 1;
   if (s.interno.finos && solido > 0) f.finos = true;
   saturar(m, f.retenido, P.retSat * solido);
@@ -125,16 +125,16 @@ function filtroSecador(s: State, dt: number) {
     let q = ua * (f.tj - rec.T);
     if (vol > 0.01 && Number.isFinite(tEb) && rec.T >= tEb - 0.5 && f.tj > tEb) {
       const fr = X > P.xCritica ? 1 : Math.max(0, (X - P.xEquilibrio) / (P.xCritica - P.xEquilibrio));
-      const fIPA = fraccionIPAVapor(f.retenido, rec.T);
-      const h = hVap(fIPA);
+      const fAc = fraccionAceticoVapor(f.retenido, rec.T);
+      const h = hVap(fAc);
       const qEv = ua * (f.tj - tEb) * fr;
       const ev = Math.min(volatiles(f.retenido), (qEv * dt) / h);
       if (ev > 0) {
-        const vi = Math.min(f.retenido.ipa, ev * fIPA);
+        const vi = Math.min(f.retenido.acetico, ev * fAc);
         const va = Math.min(f.retenido.agua, ev - vi);
-        f.retenido.ipa -= vi;
+        f.retenido.acetico -= vi;
         f.retenido.agua -= va;
-        m.ipa -= vi;
+        m.acetico -= vi;
         m.agua -= va;
         f.evaporado = (vi + va) / dt;
         s.registros.salidaVenteo += vi + va;
@@ -163,7 +163,7 @@ function centrifuga(s: State, dt: number) {
   const m = rec.m;
   const obj = sinCorriente(s) ? 0 : c.consigna;
   c.rpm += Math.max(-10 * dt, Math.min(10 * dt, obj - c.rpm));
-  const solido = m.ax33s;
+  const solido = m.aasS;
   const fin = s.interno.finos ? P.fFinos : 1;
   saturar(m, c.retenido, P.retSat * solido);
   const libre = libreCesta(s);
@@ -206,7 +206,7 @@ function centrifuga(s: State, dt: number) {
     sumar(s.fn.retenido, ret);
     c.cargas++;
     s.caudales["C552-FN551"] = kg(torta);
-    nuevoEvento(s, `Rasqueteo de la carga ${c.cargas}: ${Math.round(torta.ax33s)} kg de cristal al FN-551.`);
+    nuevoEvento(s, `Rasqueteo de la carga ${c.cargas}: ${Math.round(torta.aasS)} kg de cristal al FN-551.`);
   }
 }
 
@@ -219,7 +219,7 @@ export function aislamiento(s: State, dt: number) {
 /** Termina un bidón: saca hasta 50 kg de producto del FN-551 (deja el talón). */
 export function llenarBidon(s: State) {
   const m = s.rec["FN-551"].m;
-  const total = m.ax33s + kg(s.fn.retenido);
+  const total = m.aasS + kg(s.fn.retenido);
   const disp = Math.max(0, total - P.talonFN);
   const k = Math.min(P.bidon, disp);
   if (k <= 0) return 0;
@@ -227,6 +227,7 @@ export function llenarBidon(s: State) {
   const sale = sacarFraccion(m, fr);
   sacarFraccion(s.fn.retenido, fr); // el retenido sale con el producto (ya está contado en `m`)
   const kgSale = kg(sale);
+  s.registros.salicilicoEnvasado += sale.salicilico + sale.salicilicoS;
   s.envasado.bidones.push(Math.round(kgSale * 10) / 10);
   s.envasado.kg += kgSale;
   s.fn.descargado += kgSale;

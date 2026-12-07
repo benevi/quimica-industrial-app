@@ -1,10 +1,10 @@
-// Planta de vidrio (simulador v3): partida guardada en `quimica-app:planta-vidrio:v1`. El estado es JSON puro y se
+// Planta de vidrio (simulador v3): partida guardada en `quimica-app:planta-vidrio:v2`. El estado es JSON puro y se
 // guarda tal cual, con su número de versión. Toda lectura y escritura va con try/catch (navegación privada, almacenamiento
 // lleno o bloqueado): sin almacenamiento la partida sigue en memoria.
 
 import type { State } from "./tipos";
 
-export const CLAVE_VIDRIO = "quimica-app:planta-vidrio:v1";
+export const CLAVE_VIDRIO = "quimica-app:planta-vidrio:v2";
 
 /** Lo que se guarda: la versión del formato, cuándo se guardó (ms) y el estado del lote. */
 export type PartidaVidrio = { version: 1; guardado: number; s: State };

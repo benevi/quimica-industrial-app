@@ -340,7 +340,7 @@ function reactorLote(opts = {}) {
   const g = M.misionesGuardadas();
   expect(g.includes("pl-lote-guiado") && g.includes("pl-r204-conforme"), `19: el lote guardado del R-204 v2 cuenta (${g})`);
   almacen.clear();
-  almacen.set("quimica-app:planta-vidrio:v1", JSON.stringify({ version: 1, guardado: 0, s: lotesV["C-552"] }));
+  almacen.set("quimica-app:planta-vidrio:v2", JSON.stringify({ version: 1, guardado: 0, s: lotesV["C-552"] }));
   const gv = M.misionesGuardadas();
   expect(gv.includes("pl-lote-liberable") && gv.includes("pl-nutsche"), `19: el lote guardado de la planta de vidrio cuenta (${gv})`);
 }

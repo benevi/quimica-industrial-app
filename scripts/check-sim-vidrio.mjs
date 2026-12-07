@@ -18,6 +18,13 @@ const log = (...a) => { if (VERBOSE) console.log(...a); };
 const t00 = Date.now();
 const h = (t) => (t / 3600).toFixed(1);
 const graves = (r) => r.hallazgos.filter((x) => x.grav !== "menor");
+/** Lleva un lote bueno hasta media destilación a vacío (para mirar lecturas y medir el rendimiento). */
+function destilando(op) {
+  OP.correrHasta(op, "destilacion");
+  const s = op.s;
+  OP.empezarDestilacion(op);
+  op.hasta(() => s.registros.destilado > 100, 3 * 3600, "media destilación");
+}
 
 /* ───────────────────────────── 1. Lote bueno por los dos caminos ───────────────────────────── */
 
@@ -42,16 +49,24 @@ for (const destino of ["FN-551", "C-552"]) {
   const cierre = V.cierreBalance(s);
   expect(Math.abs(cierre) <= 0.5, `1 ${destino}: balance de materia dentro de ±0,5 % (${cierre.toFixed(3)} %)`);
   const rend = (s.envasado.kg / V.TEORICO) * 100;
-  expect(rend >= 90 && rend <= 100, `1 ${destino}: rendimiento entre 90 y 100 % (${rend.toFixed(1)} %)`);
+  expect(rend >= 88 && rend <= 98, `1 ${destino}: rendimiento entre 88 y 98 % (${rend.toFixed(1)} %)`);
+  const sal = V.salicilicoProducto(s);
+  expect(sal !== null && sal <= 0.05, `1 ${destino}: ácido salicílico libre en el producto ≤ 0,05 % (${sal?.toFixed(3)} %)`);
   expect(s.t / 3600 > 20 && s.t / 3600 < 36, `1 ${destino}: duración realista, unas 30 h de planta (${h(s.t)} h)`);
   const lod = s.registros.lodFinal;
   expect(lod !== null && lod <= 0.5, `1 ${destino}: LOD final ≤ 0,5 % (${lod})`);
   expect(s.registros.destinoUsado === destino, `1 ${destino}: la suspensión fue al destino de la hoja (${s.registros.destinoUsado})`);
   // Coherencia física con docs/simulador-vidrio.md
   const g = s.registros;
-  expect(g.tReflujo >= 80 && g.tReflujo <= 88, `1 ${destino}: reflujo entre 80 y 88 °C (${g.tReflujo?.toFixed(1)})`);
-  expect(g.litrosAguaTurbidez >= 90 && g.litrosAguaTurbidez <= 130, `1 ${destino}: primera turbidez con 90–130 L de agua (${g.litrosAguaTurbidez?.toFixed(0)})`);
-  expect(g.destilado >= 1100 && g.destilado <= 1300, `1 ${destino}: destilado 1100–1300 L (${g.destilado.toFixed(0)})`);
+  expect(g.tPost >= 78 && g.tPost <= 85 && g.tiempoPost >= 3600, `1 ${destino}: postreacción de 1 h a 78–85 °C (${g.tPost?.toFixed(1)} °C, ${(g.tiempoPost / 60).toFixed(0)} min)`);
+  const ipc = s.muestras.find((m) => m.que === "ipc");
+  expect(ipc && ipc.valor <= 0.5, `1 ${destino}: IPC de ácido salicílico ≤ 0,5 % (${ipc?.valor})`);
+  expect(g.tMaxAdicion >= 60 && g.tMaxAdicion <= 65 && g.tMinAdicion >= 59.5, `1 ${destino}: adición entre 60 y 65 °C (${g.tMinAdicion?.toFixed(1)}–${g.tMaxAdicion?.toFixed(1)})`);
+  expect(g.litrosAguaTurbidez >= 15 && g.litrosAguaTurbidez <= 45, `1 ${destino}: primera turbidez con 15–45 L de agua (${g.litrosAguaTurbidez?.toFixed(0)})`);
+  expect(g.anhidridoAlAgua > 25 && g.tMaxAgua <= 62 && g.siembra && g.siembra.T > g.tMaxAgua - 1, `1 ${destino}: la primera agua destruye el anhídrido que sobra (${g.anhidridoAlAgua?.toFixed(1)} kg) y calienta la masa antes de sembrar (máx. ${g.tMaxAgua?.toFixed(1)} °C)`);
+  expect(g.destilado >= 290 && g.destilado <= 310, `1 ${destino}: destilado 290–310 L (${g.destilado.toFixed(0)})`);
+  expect(g.pMinDest >= 120 && g.pMinDest <= 250 && g.tMaxDest <= 75, `1 ${destino}: destilación a vacío, 120–250 mbar y masa ≤ 75 °C (${g.pMinDest?.toFixed(0)} mbar, ${g.tMaxDest?.toFixed(1)} °C)`);
+  expect(g.perdidaCondensador < 1, `1 ${destino}: el condensador lo recoge todo (${g.perdidaCondensador.toFixed(2)} kg perdidos)`);
   expect(!s.interno.finos, `1 ${destino}: sin nucleación espontánea ni finos (σ máx ${g.sobresaturacionMax.toFixed(3)})`);
   expect(g.rampaMax <= 10, `1 ${destino}: rampa de enfriamiento ≤ 10 °C/h (${g.rampaMax.toFixed(1)})`);
   expect(g.choqueSOP.length === 0 && g.golpes.length === 0 && g.estatica.length === 0, `1 ${destino}: sin choque térmico, golpes de ariete ni estática`);
@@ -70,6 +85,8 @@ const ESPERADO = {
   cargaFria: { alarma: "TSAHH-501", grav: "crítica", texto: /agua de HV-512 al reactor/, disparo: "choque" },
   aguaConVapor: { alarma: "JHA-501", grav: "mayor", texto: /Golpe de ariete/ },
   dosisRapida: { alarma: "TAHH-501", grav: "crítica", texto: /Fuga térmica/, disparo: "reaccion" },
+  sinPostreaccion: { grav: "crítica", texto: /IPC fuera de especificación/ },
+  aguaEnCaliente: { grav: "mayor", texto: /con la primera agua/ },
   sinPinza: { alarma: "ESD-501", grav: "mayor", texto: /pinza de tierra/ },
   sobrepresionEsfera: { alarma: "PSV-511", grav: "crítica", texto: /HV-511 llegó a/ },
 };
@@ -83,7 +100,11 @@ for (const e of OP.ERRORES) {
   const x = ESPERADO[e.id];
   expect(!!x, `2 ${e.id}: hay resultado esperado`);
   if (!x) continue;
-  expect(s.alarmas[x.alarma].veces > 0, `2 ${e.id}: salta ${x.alarma}`);
+  if (x.alarma) expect(s.alarmas[x.alarma].veces > 0, `2 ${e.id}: salta ${x.alarma}`);
+  if (e.id === "aguaEnCaliente") {
+    const R = s.rec["R-501"].m;
+    expect(R.salicilico + R.salicilicoS > 20, `2 ${e.id}: el AAS se hidroliza y vuelve a ácido salicílico (${(R.salicilico + R.salicilicoS).toFixed(1)} kg)`);
+  }
   const r = V.revisar(s);
   expect(r.hallazgos.some((y) => y.grav === x.grav && x.texto.test(y.texto)), `2 ${e.id}: hallazgo ${x.grav} «${x.texto}» (${r.hallazgos.map((y) => y.grav + ": " + y.texto).slice(0, 4).join(" | ")})`);
   if (x.disparo) expect(s.disparo[x.disparo], `2 ${e.id}: dispara el enclavamiento ${x.disparo}`);
@@ -133,7 +154,7 @@ const SINTOMA = {
   corte: (s) => s.alarmas["CORTE"].veces > 0,
   poroVidrio: (s) => s.etiqueta === "Fuera de servicio" && s.registros.inspeccionVidrio === "poro",
   laboratorio: (s) => { const m = s.muestras.find((x) => x.que === "ipc"); return !!m && m.listo - m.t === 7200; },
-  purgador: (s) => s.registros.tiempoReflujo >= 3600,
+  purgador: (s) => s.registros.tiempoPost >= 3600,
   aguaCaliente: (s) => s.registros.hora30 !== null,
   fv511Pegada: (s) => s.registros.finAdicion !== null,
   sg523Empanado: (s) => s.registros.finDestilacion !== null,
@@ -169,28 +190,28 @@ for (const grupo of GRUPOS) {
   expect(!V.actuarEn(s, { tipo: "firmar", paso: "inertizacion" }).ok, "5: no se firma un paso antes que el anterior");
   expect(!V.actuarEn(s, { tipo: "firmar", paso: "previas" }).ok, "5: no se firma con casillas vacías");
   V.actuarEn(s, { tipo: "anotar", campo: "previas.d524", valor: "50" }); // inexacto: D-524 está vacío
-  V.actuarEn(s, { tipo: "anotar", campo: "ipa.ini", valor: "07:30" }); // algo que aún no ha pasado
+  V.actuarEn(s, { tipo: "anotar", campo: "acetico.ini", valor: "07:30" }); // algo que aún no ha pasado
   const r = V.revisar(s);
   expect(r.hallazgos.some((x) => /Nivel de D-524.*planta marcaba/.test(x.texto)), "5: un dato que no es el que marcaba la planta da hallazgo");
   expect(r.hallazgos.some((x) => /aún no había pasado/.test(x.texto)), "5: anotar algo que no ha pasado da hallazgo");
   const { s: b } = lotes["FN-551"];
-  expect(!V.actuarEn(V.clonar(b), { tipo: "anotar", campo: "ipa.litros", valor: "2000" }).ok, "5: un paso firmado no se reescribe");
+  expect(!V.actuarEn(V.clonar(b), { tipo: "anotar", campo: "acetico.litros", valor: "2000" }).ok, "5: un paso firmado no se reescribe");
 }
 
 /* ───────────────────────────── 6. Pantalla: lecturas, flujos y niveles ───────────────────────────── */
 {
   const s = V.nuevoLote();
   const op = OP.crearOperador(s);
-  OP.correrHasta(op, "reflujo");
-  OP.GUION.reflujo(op);
+  destilando(op);
   const L = V.lecturas(s);
   for (const tag of ["TI-501", "TI-501J", "PI-501", "PI-501J", "LI-501", "AI-501", "SI-501", "FI-521", "LI-524", "PI-531", "LI-511", "LI-512", "PI-VAP", "TI-551"]) expect(L[tag] && typeof L[tag].unidad === "string", `6: lectura ${tag}`);
-  expect(L["TI-501"].valor > 80 && L["TI-501"].valor < 88, `6: TI-501 a reflujo (${L["TI-501"].valor})`);
+  expect(L["TI-501"].valor > 60 && L["TI-501"].valor < 75, `6: TI-501 destilando a vacío (${L["TI-501"].valor})`);
+  expect(L["PI-501"].valor > 120 && L["PI-501"].valor < 300, `6: PI-501 a vacío (${L["PI-501"].valor} mbar abs)`);
   const F = V.flujos(s);
-  expect(["gotas", "chorro"].includes(F["SG522-R501"].aspecto), `6: SG-522 muestra el reflujo (${F["SG522-R501"].aspecto}, ${F["SG522-R501"].caudal} L/h)`);
-  expect(F["SG523-D524"].aspecto === "nada", "6: SG-523 sin destilado a reflujo");
+  expect(["gotas", "chorro"].includes(F["SG523-D524"].aspecto), `6: SG-523 muestra el destilado (${F["SG523-D524"].aspecto}, ${F["SG523-D524"].caudal} L/h)`);
+  expect(F["SG522-R501"].aspecto === "nada", "6: SG-522 sin reflujo destilando al receptor");
   const Nv = V.niveles(s);
-  expect(Nv["R-501"].aspecto === "transparente" && Nv["R-501"].litros > 2000, `6: reactor transparente a reflujo (${Nv["R-501"].aspecto})`);
+  expect(Nv["R-501"].aspecto === "transparente" && Nv["R-501"].litros > 700, `6: reactor transparente destilando (${Nv["R-501"].aspecto})`);
   const ids = new Set(V.VALVULAS.map((v) => v.id));
   expect(Object.keys(s.valvulas).every((id) => ids.has(id)) && Object.keys(s.reguladoras).every((id) => ids.has(id)), "6: VALVULAS describe todas las válvulas del estado");
   expect(V.EQUIPOS.length >= 13, "6: EQUIPOS");
@@ -223,7 +244,7 @@ for (const grupo of GRUPOS) {
 {
   const almacen = new Map();
   globalThis.localStorage = { getItem: (k) => almacen.get(k) ?? null, setItem: (k, v) => almacen.set(k, String(v)), removeItem: (k) => almacen.delete(k) };
-  expect(V.CLAVE_VIDRIO === "quimica-app:planta-vidrio:v1", "8: clave con el prefijo quimica-app:");
+  expect(V.CLAVE_VIDRIO === "quimica-app:planta-vidrio:v2", "8: clave con el prefijo quimica-app: (v2: lote de AAS)");
   const s = lotes["C-552"].s;
   expect(V.guardarPartida(s), "8: se guarda");
   const p = V.leerPartida();
@@ -244,8 +265,7 @@ for (const grupo of GRUPOS) {
 {
   const s = V.nuevoLote();
   const op = OP.crearOperador(s);
-  OP.correrHasta(op, "reflujo");
-  OP.GUION.reflujo(op);
+  destilando(op);
   const medir = (n) => { const x = V.clonar(s); const t0 = performance.now(); V.avanzarEn(x, n); return (performance.now() - t0) / n; };
   medir(3000); // calentamiento del JIT
   const porPaso = medir(6000);
@@ -254,10 +274,10 @@ for (const grupo of GRUPOS) {
   for (let i = 0; i < 60; i++) x = V.avanzar(x, 300);
   const porSegundoReal = (performance.now() - t0) / 60;
   const seg = Math.max(lotes["FN-551"].seg, lotes["C-552"].seg);
-  expect(porPaso <= 0.15, `9: un paso de 1 s tarda ≤ 0,15 ms a reflujo (${(porPaso * 1000).toFixed(1)} µs)`);
+  expect(porPaso <= 0.15, `9: un paso de 1 s tarda ≤ 0,15 ms destilando (${(porPaso * 1000).toFixed(1)} µs)`);
   expect(porSegundoReal <= 50, `9: a ×300 cada segundo real cuesta ≤ 50 ms (${porSegundoReal.toFixed(1)} ms)`);
   expect(seg < 30, `9: un lote completo con el operador se simula en menos de 30 s (${seg.toFixed(1)} s)`);
-  console.log(`Rendimiento: ${(porPaso * 1000).toFixed(1)} µs por paso de 1 s a reflujo; ×300 cuesta ${porSegundoReal.toFixed(1)} ms por segundo real; lote completo con el operador en ${seg.toFixed(1)} s; todas las pruebas en ${((Date.now() - t00) / 1000).toFixed(1)} s`);
+  console.log(`Rendimiento: ${(porPaso * 1000).toFixed(1)} µs por paso de 1 s destilando; ×300 cuesta ${porSegundoReal.toFixed(1)} ms por segundo real; lote completo con el operador en ${seg.toFixed(1)} s; todas las pruebas en ${((Date.now() - t00) / 1000).toFixed(1)} s`);
 }
 
 if (errors) { console.error(`${errors} errores`); process.exit(1); }

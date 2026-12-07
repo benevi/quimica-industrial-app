@@ -1,12 +1,14 @@
-// Planta de vidrio (simulador v3): trasvases (vacío, gravedad, presión de N₂), reacción con acumulación,
-// disolución del sólido, cristalización por antidisolvente y frío, balance de energía de la masa con ebullición,
-// condensador E-521 y reparto del condensado (SG-522 al reactor, SG-523 al receptor).
+// Planta de vidrio (simulador v3): trasvases (vacío, gravedad, presión de N₂), acetilación del ácido salicílico con
+// acumulación, hidrólisis del anhídrido y del AAS con el agua, disolución del sólido, cristalización por antidisolvente
+// y frío, balance de energía de la masa con ebullición (a presión atmosférica o a vacío), condensador E-521 y reparto
+// del condensado (SG-522 al reactor, SG-523 al receptor).
 
 import {
-  CP, RHO, capCalor, fraccionIPAVapor, hVap, kg, litros, masa, mezclar, sacarKg, sacarLitros,
-  sobresaturacion, ax33Soluble, tEbullicion,
+  CP, RHO, aasSoluble, capCalor, disolvente, fraccionAceticoVapor, hVap, kg, litros, masa, mezclar, sacarKg,
+  sacarLitros, salicilicoSoluble, sobresaturacion, tEbullicion,
 } from "./materia";
-import { P, kReaccion } from "./parametros";
+import { P, kHidrolisisAAS, kHidrolisisAnh, kReaccion } from "./parametros";
+import { pUltimoBomba } from "./gas";
 import { tAguaTorre } from "./camisa";
 import {
   alarma, ap, contar, nuevoEvento, pEsfera, pFN, pR, sinCorriente, vol, volGasR,
@@ -58,34 +60,34 @@ export function trasvases(s: State, dt: number) {
   const pRe = pR(s);
   const ocupado = (tipo: string) => s.tareas.some((x) => x.tipo === tipo);
 
-  // 1. IPA del PPV (el IBC de otras plantas) al reactor por vacío, con la lanza y el contador FQ-503
-  const aIPA = ap(s, "HV-503");
-  if (aIPA > 0) {
-    const H = metros(P.pAtm - pRe, RHO.ipa) - P.zIPA;
-    const Q = Math.min(caudal(P.cvIPA, aIPA, H), s.ibcLitros / dt);
+  // 1. Ácido acético del PPV (el IBC de otras plantas) al reactor por vacío, con la lanza y el contador FQ-503
+  const aAc = ap(s, "HV-503");
+  if (aAc > 0) {
+    const H = metros(P.pAtm - pRe, RHO.acetico) - P.zAcetico;
+    const Q = Math.min(caudal(P.cvAcetico, aAc, H), s.ibcLitros / dt);
     if (Q > 0 && !ocupado("ibc")) {
       const L = Q * dt;
       s.ibcLitros -= L;
       s.fq503 += L;
-      const m = masa({ ipa: L * RHO.ipa });
-      reg.entradaIPA += m.ipa;
+      const m = masa({ acetico: L * RHO.acetico });
+      reg.entradaAcetico += m.acetico;
       const sinBuzo = vol(s, "R-501") < P.tuboBuzo;
-      mezclar(R, m, P.tAmb, P.cParedR);
+      mezclar(R, m, P.tPPV, P.cParedR);
       cau["IBC-R501"] = Q * 60; // L/min
-      if (reg.iniCargaIPA === null) reg.iniCargaIPA = s.t;
+      if (reg.iniCargaAcetico === null) reg.iniCargaAcetico = s.t;
       if (sinBuzo) reg.caudalMaxSinBuzo = Math.max(reg.caudalMaxSinBuzo, Q * 60);
       if (!s.pinzas.ibc) {
         reg.sinPinza += dt;
-        estatica(s, "Carga de IPA sin la pinza de tierra del PPV conectada.");
+        estatica(s, "Carga de ácido acético sin la pinza de tierra del PPV conectada.");
       }
-      if (sinBuzo && Q * 60 > 30) estatica(s, `Carga de IPA a ${Math.round(Q * 60)} L/min con el tubo buzo sin cubrir (máximo 30 de la SOP).`);
-      s.interno.cargandoIPA = 1;
+      if (sinBuzo && Q * 60 > 30) estatica(s, `Carga de ácido acético a ${Math.round(Q * 60)} L/min con el tubo buzo sin cubrir (máximo 30 de la SOP).`);
+      s.interno.cargandoAcetico = 1;
     } else if (H > 0 && s.ibcLitros <= 0.01 && !ocupado("ibc")) {
       // PPV vacío con la válvula abierta: el vacío aspira aire por la lanza
-      const n = 2 * aIPA * dt;
+      const n = 2 * aAc * dt;
       s.gasR.nO2 += n * P.o2Aire;
       s.gasR.nN2 += n * (1 - P.o2Aire);
-      if (!s.interno.aireIBC && R.m.ipa > 50) {
+      if (!s.interno.aireIBC && R.m.acetico > 50) {
         reg.aireConDisolvente++;
         nuevoEvento(s, "El PPV se ha vaciado con la válvula abierta: entra aire por la lanza.", "aviso");
       }
@@ -93,29 +95,29 @@ export function trasvases(s: State, dt: number) {
     }
   }
   if (!((cau["IBC-R501"] ?? 0) > 0)) {
-    if (s.interno.cargandoIPA) reg.finCargaIPA = s.t;
-    s.interno.cargandoIPA = 0;
+    if (s.interno.cargandoAcetico) reg.finCargaAcetico = s.t;
+    s.interno.cargandoAcetico = 0;
   }
-  if (aIPA <= 0 || s.ibcLitros > 0.01) s.interno.aireIBC = 0;
+  if (aAc <= 0 || s.ibcLitros > 0.01) s.interno.aireIBC = 0;
 
   // 2. Llenado de las esferas por vacío
   const e511 = s.rec["HV-511"];
   const a511 = ap(s, "HV-511A");
-  if (a511 > 0 && s.b32Contenedor > 0) {
-    const rho = 0.98; // kg/L de la solución de B-32 (VE)
+  if (a511 > 0 && s.anhidridoContenedor > 0) {
+    const rho = RHO.anhidrido;
     const H = metros(P.pAtm - pEsfera(s, "HV-511"), rho) - P.zAspEsfera;
     const libre = P.capEsfera - vol(s, "HV-511");
-    const Q = Math.min(caudal(P.cvAspEsfera, a511, H), Math.max(0, libre) / dt, (s.b32Contenedor / rho) / dt);
+    const Q = Math.min(caudal(P.cvAspEsfera, a511, H), Math.max(0, libre) / dt, (s.anhidridoContenedor / rho) / dt);
     if (Q > 0) {
       const k = Q * dt * rho;
-      s.b32Contenedor -= k;
-      const m = masa({ b32: k * P.fraccionB32, ipa: k * (1 - P.fraccionB32) });
-      reg.entradaB32sol += k;
+      s.anhidridoContenedor -= k;
+      const m = masa({ anhidrido: k });
+      reg.entradaAnhidrido += k;
       mezclar(e511, m, P.tAmb);
-      cau["B32-HV511"] = Q * 60;
-      if (!s.pinzas.b32) {
+      cau["ANH-HV511"] = Q * 60;
+      if (!s.pinzas.anhidrido) {
         reg.sinPinza += dt;
-        estatica(s, "Aspiración de B-32 sin la pinza de tierra del contenedor.");
+        estatica(s, "Aspiración de anhídrido acético sin la pinza de tierra del bidón.");
       }
     }
   }
@@ -143,17 +145,17 @@ export function trasvases(s: State, dt: number) {
     s.interno.fi511 = Q * 3600;
     if (Q > 0) {
       const m = sacarLitros(e511.m, Q * dt);
-      reg.b32Dosificado += kg(m);
+      reg.anhidridoDosificado += kg(m);
       mezclar(R, m, e511.T, P.cParedR);
       cau["HV511-R501"] = Q * 3600; // L/h
       if (reg.iniAdicion === null) {
         reg.iniAdicion = s.t;
-        nuevoEvento(s, "Empieza la adición de B-32.");
+        nuevoEvento(s, "Empieza la adición de anhídrido acético.");
       }
     }
-    if (reg.iniAdicion !== null && reg.finAdicion === null && vol(s, "HV-511") < 0.3 && reg.b32Dosificado > 100) {
+    if (reg.iniAdicion !== null && reg.finAdicion === null && vol(s, "HV-511") < 0.3 && reg.anhidridoDosificado > 100) {
       reg.finAdicion = s.t;
-      nuevoEvento(s, "HV-511 vacío: termina la adición de B-32.");
+      nuevoEvento(s, "HV-511 vacía: termina la adición de anhídrido acético.");
     }
   } else s.interno.fi511 = 0;
 
@@ -206,9 +208,9 @@ export function trasvases(s: State, dt: number) {
         const agitado = s.agitador.rpm > 5;
         const m = sacarLitros(R.m, Q * dt);
         if (!agitado && VR > 100) {
-          const queda = m.ax33s * 0.7;
-          m.ax33s -= queda;
-          R.m.ax33s += queda;
+          const queda = m.aasS * 0.7;
+          m.aasS -= queda;
+          R.m.aasS += queda;
         }
         mezclar(s.rec[dest], m, R.T);
         cau["R501-FONDO"] = Q * 3600;
@@ -257,7 +259,7 @@ export function estaticaAgitacion(s: State, dt: number) {
     s.registros.agitacionAltaCarga += dt;
     estatica(s, `Carga de sólido con el agitador a ${Math.round(rpm)} rpm (máximo 30 de la SOP).`);
   }
-  const cristalizando = R.m.ax33s > 5 && s.registros.siembra !== null && s.registros.finDescarga === null;
+  const cristalizando = R.m.aasS > 5 && s.registros.siembra !== null && s.registros.finDescarga === null;
   if (cristalizando && rpm > 80) {
     s.registros.agitacionAltaCrist += dt;
     estatica(s, `Cristalización con el agitador a ${Math.round(rpm)} rpm (máximo 80 de la SOP).`);
@@ -267,65 +269,109 @@ export function estaticaAgitacion(s: State, dt: number) {
 
 /* ───────────────────────────── Química ───────────────────────────── */
 
-/** Reacción, disolución del AX-31 y cristalización del AX-33 en el reactor. Devuelve los W de la reacción. */
+/**
+ * Química del reactor: disolución del ácido salicílico, acetilación con el anhídrido, hidrólisis del anhídrido y del AAS
+ * cuando hay agua, precipitado del ácido salicílico que no cabe disuelto y cristalización del AAS. Devuelve los W que
+ * desprenden las reacciones.
+ */
 export function quimica(s: State, dt: number): number {
-  const R = s.rec["R-501"];
-  const m = R.m;
-  const T = R.T;
-  const agit = s.agitador.rpm > 5 ? Math.min(1, 0.3 + s.agitador.rpm / 60) : 0.1;
-  // Disolución del AX-31 sólido (VE)
-  if (m.ax31s > 0 && m.ipa > 10) {
-    const f = Math.max(0, Math.min(1, (T - 25) / 35));
-    const d = Math.min(m.ax31s, m.ax31s * P.kDisolAX31 * f * agit * dt);
-    m.ax31s -= d;
-    m.ax31 += d;
+  return quimicaEn(s, s.rec["R-501"], dt, s.agitador.rpm);
+}
+
+/** La misma química en cualquier recipiente (el agua y el anhídrido también se encuentran en el FN-551 y en T-541). */
+export function quimicaEn(s: State, rec: { m: Masa; T: number }, dt: number, rpm: number): number {
+  const m = rec.m;
+  const T = rec.T;
+  const esR = rec === s.rec["R-501"];
+  const agit = rpm > 5 ? Math.min(1, 0.3 + rpm / 60) : 0.1;
+  const { d, w } = disolvente(m);
+  // Disolución del ácido salicílico sólido mientras quepa (VE)
+  if (m.salicilicoS > 0 && d > 10) {
+    const cabe = salicilicoSoluble(m, T) - m.salicilico;
+    if (cabe > 0) {
+      const f = Math.max(0, Math.min(1, (T - 25) / 35));
+      const di = Math.min(m.salicilicoS, cabe, Math.max(m.salicilicoS * P.kDisolSal * f * agit * dt, 0.002 * dt * f));
+      m.salicilicoS -= di;
+      m.salicilico += di;
+    }
   }
-  // Reacción de seudoprimer orden en B-32; sin agitación, B-32 se queda en la zona de adición (VE)
   let q = 0;
-  if (m.b32 > 1e-6 && m.ax31 > 1e-6) {
-    const nB = m.b32 / P.mmB32;
-    const nA = m.ax31 / P.mmAX31;
-    const r = Math.min(kReaccion(T) * agit * nB * dt, nB, nA);
-    m.b32 -= r * P.mmB32;
-    m.ax31 -= r * P.mmAX31;
-    m.ax33 += r * P.mmAX33;
-    m.sal += r * P.mmSal;
-    q = (r * P.dHr) / dt;
+  // Acetilación: r = k · n(anhídrido) · x(salicílico sin acetilar); sin agitación, el anhídrido se queda en la zona de
+  // adición (VE)
+  if (m.anhidrido > 1e-6 && m.salicilico > 1e-6) {
+    const nAn = m.anhidrido / P.mmAnhidrido;
+    const nS = m.salicilico / P.mmSalicilico;
+    const nP = (m.aas + m.aasS) / P.mmAAS;
+    const x = nS / (nS + nP);
+    const r = Math.min(kReaccion(T) * agit * nAn * x * dt, nAn, nS);
+    m.anhidrido -= r * P.mmAnhidrido;
+    m.salicilico -= r * P.mmSalicilico;
+    m.aas += r * P.mmAAS;
+    m.acetico += r * P.mmAcetico;
+    q += r * P.dHr;
+  }
+  // Hidrólisis del anhídrido con el agua (desprende calor)
+  if (m.anhidrido > 1e-6 && m.agua > 1e-6) {
+    const nAn = m.anhidrido / P.mmAnhidrido;
+    const nW = m.agua / P.mmAgua;
+    const r = Math.min(kHidrolisisAnh(T) * Math.max(w, 0.02) * agit * nAn * dt, nAn, nW);
+    m.anhidrido -= r * P.mmAnhidrido;
+    m.agua -= r * P.mmAgua;
+    m.acetico += 2 * r * P.mmAcetico;
+    q += r * P.dHh;
+    if (esR && s.registros.anhidridoAlAgua === null) s.registros.anhidridoAlAgua = m.anhidrido + r * P.mmAnhidrido;
+  }
+  // Hidrólisis del AAS disuelto: vuelve a ácido salicílico (calor despreciable)
+  if (m.aas > 1e-6 && m.agua > 1e-6 && w > 0) {
+    const nP = m.aas / P.mmAAS;
+    const r = Math.min(kHidrolisisAAS(T) * w * nP * dt, nP, m.agua / P.mmAgua);
+    m.aas -= r * P.mmAAS;
+    m.agua -= r * P.mmAgua;
+    m.salicilico += r * P.mmSalicilico;
+    m.acetico += r * P.mmAcetico;
+  }
+  // El ácido salicílico que no cabe disuelto precipita (con el AAS, impureza en la torta)
+  if (d > 5 && m.salicilico > 0) {
+    const sobra = m.salicilico - salicilicoSoluble(m, T);
+    if (sobra > 0) {
+      const k = Math.min(sobra, Math.max(0.01 * sobra * dt, 0.001 * dt));
+      m.salicilico -= k;
+      m.salicilicoS += k;
+    }
   }
   // Cristalización (VE): crecimiento ∝ m^(2/3)·σ, disolución ∝ m·σ, nucleación espontánea por encima de la zona metaestable
-  const d = m.ipa + m.agua;
   if (d > 5) {
     const sigma = sobresaturacion(m, T);
     const reg = s.registros;
-    if (m.ax33s < 0.5 && sigma > P.nucleacion) {
-      const k = Math.min(m.ax33, 2);
-      m.ax33 -= k;
-      m.ax33s += k;
-      if (!s.interno.finos) nuevoEvento(s, "Nucleación espontánea: aparecen cristales finos de golpe.", "aviso");
-      s.interno.finos = 1;
-    } else if (m.ax33s > 0.01 && sigma > P.nucleacionSec) {
+    if (m.aasS < 0.5 && sigma > P.nucleacion) {
+      const k = Math.min(m.aas, 2);
+      m.aas -= k;
+      m.aasS += k;
+      if (esR && !s.interno.finos) nuevoEvento(s, "Nucleación espontánea: aparecen cristales finos de golpe.", "aviso");
+      if (esR) s.interno.finos = 1;
+    } else if (esR && m.aasS > 0.01 && sigma > P.nucleacionSec) {
       if (!s.interno.finos) nuevoEvento(s, "Nucleación secundaria: la sobresaturación es tan alta que salen finos.", "aviso");
       s.interno.finos = 1;
     }
-    if (m.ax33s > 0.01) {
-      const eq = ax33Soluble(m, T);
+    if (m.aasS > 0.01) {
+      const eq = aasSoluble(m, T);
       if (sigma > 0) {
-        const g = Math.min(m.ax33 - eq, P.kCrec * Math.cbrt(m.ax33s * m.ax33s) * sigma * dt);
+        const g = Math.min(m.aas - eq, P.kCrec * Math.cbrt(m.aasS * m.aasS) * sigma * dt);
         if (g > 0) {
-          m.ax33 -= g;
-          m.ax33s += g;
+          m.aas -= g;
+          m.aasS += g;
         }
       } else if (sigma < 0) {
-        const di = Math.min(m.ax33s, eq - m.ax33, P.kDisol * m.ax33s * -sigma * dt);
+        const di = Math.min(m.aasS, eq - m.aas, P.kDisol * m.aasS * -sigma * dt);
         if (di > 0) {
-          m.ax33s -= di;
-          m.ax33 += di;
+          m.aasS -= di;
+          m.aas += di;
         }
       }
     }
-    if (reg.siembra !== null && reg.finDescarga === null) reg.sobresaturacionMax = Math.max(reg.sobresaturacionMax, sobresaturacion(m, T));
+    if (esR && reg.siembra !== null && reg.finDescarga === null) reg.sobresaturacionMax = Math.max(reg.sobresaturacionMax, sobresaturacion(m, T));
   }
-  return q;
+  return q / dt;
 }
 
 /* ───────────────────────────── Energía, ebullición y condensador ───────────────────────────── */
@@ -355,34 +401,50 @@ export function energia(s: State, dt: number, qCamisa: number, qReac: number) {
   R.T += ((qCamisa + qReac + qAgit + qPerd) * dt) / C;
 
   // ¿Puede hervir? Con la cabeza abierta al venteo (o la boca abierta) la presión es la atmosférica: el vapor que
-  // sube empuja el N₂ de la cabeza por el condensador hacia el venteo (simplificación: hierve a la presión atmosférica)
+  // sube empuja el N₂ de la cabeza por el condensador hacia el venteo (simplificación: hierve a la presión atmosférica).
+  // A vacío (P-531 en marcha, HV-531 abierta y el venteo cerrado) hierve a la presión de destilación, que no baja del
+  // último vacío de la bomba más la pérdida de las líneas, y llega a ella poco a poco desde la que había (VE)
   const abierto = s.boca || ap(s, "HV-532") > 0.05;
+  const aVac = ap(s, "HV-531");
+  const aVacio = !abierto && aVac > 0.05 && s.bombaVacio && !sinCorriente(s);
+  let pB = abierto ? P.pAtm : Infinity;
+  if (aVacio) {
+    const obj = Math.min(P.pAtm, pUltimoBomba(s) + P.perdidaVacio / Math.max(aVac, 0.1));
+    const ant = s.interno.pDest ?? pR(s);
+    const pD = Math.max(obj, ant + ((obj - ant) * dt) / P.tauVacio);
+    s.interno.pDest = pD;
+    pB = pD;
+  } else delete s.interno.pDest;
   let mv = 0;
-  if (abierto) {
-    const tEb = tEbullicion(R.m, P.pAtm);
+  if (pB < Infinity) {
+    const tEb = tEbullicion(R.m, pB);
     if (R.T > tEb) {
-      const fIPA = fraccionIPAVapor(R.m, tEb);
-      mv = Math.min(R.m.ipa + R.m.agua, ((R.T - tEb) * C) / hVap(fIPA));
-      R.T = tEb;
-      const vi = Math.min(R.m.ipa, mv * fIPA);
-      R.m.ipa -= vi;
+      const fAc = fraccionAceticoVapor(R.m, tEb);
+      mv = Math.min(R.m.acetico + R.m.agua, ((R.T - tEb) * C) / hVap(fAc));
+      // A vacío, lo que no cabe en el condensador sube la presión y frena la ebullición: no hierve más de lo que condensa
+      if (aVacio) mv = Math.min(mv, capacidadCondensador(s, tEb, fAc) * dt);
+      R.T -= (mv * hVap(fAc)) / C;
+      const vi = Math.min(R.m.acetico, mv * fAc);
+      R.m.acetico -= vi;
       R.m.agua = Math.max(0, R.m.agua - (mv - vi));
       // El vapor barre los incondensables de la cabeza por el venteo
-      const nv = mv / (fIPA * P.mmIPA + (1 - fIPA) * P.mmAgua);
-      const nTot = (pR(s) * 1e5 * volGasR(s)) / (P.R * (R.T + 273.15)) + nv;
-      const f = Math.min(1, nv / Math.max(1, nTot));
-      s.gasR.nN2 *= 1 - f;
-      s.gasR.nO2 *= 1 - f;
+      if (!aVacio) {
+        const nv = mv / (fAc * P.mmAcetico + (1 - fAc) * P.mmAgua);
+        const nTot = (pR(s) * 1e5 * volGasR(s)) / (P.R * (R.T + 273.15)) + nv;
+        const f = Math.min(1, nv / Math.max(1, nTot));
+        s.gasR.nN2 *= 1 - f;
+        s.gasR.nO2 *= 1 - f;
+      }
       s.interno.tVapor = tEb;
-      s.interno.fIPAVapor = fIPA;
+      s.interno.fAcVapor = fAc;
     }
   }
   // Condensador: ε-NTU con el lado del vapor a temperatura constante
   let mc = 0;
   if (mv > 0) {
-    const fIPA = s.interno.fIPAVapor ?? 1;
-    const h = hVap(fIPA);
-    const tV = s.interno.tVapor ?? 82;
+    const fAc = s.interno.fAcVapor ?? 1;
+    const h = hVap(fAc);
+    const tV = s.interno.tVapor ?? 100;
     if (aguaCond > 0) {
       const cw = aguaCond * CP.agua;
       const eps = 1 - Math.exp(-(P.uCond * P.aCond) / cw);
@@ -402,8 +464,8 @@ export function energia(s: State, dt: number, qCamisa: number, qReac: number) {
     const a23 = ap(s, "HV-523");
     const fRec = a22 + a23 > 0 ? a23 / (a22 + a23) : 0;
     const libreD = Math.max(0, P.capD524 - vol(s, "D-524"));
-    const cond = masa({ ipa: mc * fIPA, agua: mc * (1 - fIPA) });
-    const alRec = sacarKg(cond, Math.min(mc * fRec, libreD * 0.785));
+    const cond = masa({ acetico: mc * fAc, agua: mc * (1 - fAc) });
+    const alRec = sacarKg(cond, Math.min(mc * fRec, libreD * RHO.acetico));
     if (kg(alRec) > 0) {
       const L = litros(alRec);
       mezclar(s.rec["D-524"], alRec, Math.max(tIn + 5, 30));
@@ -424,6 +486,15 @@ export function energia(s: State, dt: number, qCamisa: number, qReac: number) {
   if (conVapor && aguaCond <= 0) reg.tiempoSinAguaCond += dt;
   alarma(s, "FAL-521", conVapor && aguaCond <= 0.01);
   alarma(s, "TAH-521", (s.interno.tCondSal ?? tIn) > P.tAguaCondAlta);
+}
+
+/** Lo que puede condensar E-521 (kg/s) con el agua de torre que tiene y el vapor a tV. */
+function capacidadCondensador(s: State, tV: number, fAc: number) {
+  const aguaCond = s.interno.aguaCond ?? 0;
+  if (aguaCond <= 0) return 0;
+  const cw = aguaCond * CP.agua;
+  const eps = 1 - Math.exp(-(P.uCond * P.aCond) / cw);
+  return (eps * cw * Math.max(0, tV - tAguaTorre(s))) / hVap(fAc);
 }
 
 /** Temperatura de la masa de dos recipientes que no tienen camisa propia: tienden al ambiente (VE). */

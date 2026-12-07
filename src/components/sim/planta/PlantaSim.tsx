@@ -14,7 +14,7 @@ type Fase = "inicio" | "juego" | "final";
 function nombreLote() {
   const d = new Date();
   const n = Math.floor(Math.random() * 900) + 100;
-  return `AX33-${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, "0")}-${n}`;
+  return `AAS-${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, "0")}-${n}`;
 }
 
 export function PlantaSim() {

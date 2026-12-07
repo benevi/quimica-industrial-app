@@ -17,7 +17,7 @@ const ACCION_OBJETIVO: Record<string, AccionCampo[]> = {
   "P-531": ["bomba"],
   boca: ["boca", "saco", "sembrar"],
   IBC: ["pinzaIBC", "cambiarIBC"],
-  B32: ["pinzaB32"],
+  ANH: ["pinzaAnhidrido"],
   "C-552": ["centrifuga"],
   mirilla: ["luzMirilla", "mirarMirilla"],
 };

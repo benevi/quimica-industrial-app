@@ -9,6 +9,12 @@ fragmento de buscador o de un cálculo propio y no se usa en una lección hasta 
 ejemplo elegido para que todo cuadre. Proceso, producto, códigos y límites de la «SOP» del simulador son **ficticios**.
 En planta manda el procedimiento vigente (SOP).
 
+**Cambio del 7/12/2026.** El proceso ficticio del apartado 1 (AX-31, B-32, AX-33 en IPA) se sustituyó por un lote de
+ácido acetilsalicílico (AAS) con química real, por decisión de Victor: `docs/plan/simulador-aspirina.md`. Los equipos,
+la camisa, los 18 pasos y las averías siguen como aquí; cambian los materiales, la postreacción del paso 8 (a 80 °C, sin
+reflujo), la destilación del paso 10 (a vacío) y la primera agua del paso 12. El apartado 1 queda como historia; lo
+vigente está en el código y en `docs/simulador-vidrio.md`.
+
 ## 0. Lo que pidió Victor (y lo que sale de ahí)
 
 | Petición | Consecuencia en el diseño |
@@ -23,7 +29,7 @@ En planta manda el procedimiento vigente (SOP).
 | 3D, animado, didáctico, la hoja siempre al lado, solo escritorio | Escena 3D a la izquierda, hoja fija a la derecha y lecturas grandes abajo (apartado 6). En el móvil solo se ve la hoja y un aviso. |
 | «No se entiende nada» (el sinóptico P&ID de antes) | Nada de pantallas de símbolos diminutos. Se pulsa sobre el equipo en 3D, y cada paso señala qué tocar y explica por qué. |
 
-## 1. Proceso ficticio
+## 1. Proceso ficticio (sustituido el 7/12/2026 por el lote de AAS)
 
 ### 1.1 Química
 
@@ -235,4 +241,4 @@ Los parámetros son todos nuevos.
    - su pantalla y sus rutas;
    - los botones «Practicar» y las misiones, que pasan al lote nuevo conservando sus ids;
    - las lecciones que nombran el R-204 como ejemplo se revisan.
-4. **Revisión con Victor** con capturas y, con su ok, publicación.
+4. **Revisión con Victor** con capturas y, con su ok, publicación. Capturas del lote de AAS hechas el 7/12/2026 (`docs/plan/revision-simulador-aas.md`); falta su respuesta y su ok para publicar.

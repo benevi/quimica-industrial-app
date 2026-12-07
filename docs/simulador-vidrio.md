@@ -2,7 +2,8 @@
 
 Especificación y decisiones: `docs/plan/reactor-vidrio.md` (manda el código si no coinciden; las diferencias están en el
 apartado «Cambios respecto al plan» de este documento). Fuentes leídas, afirmación por afirmación:
-`docs/fuentes/simulador-vidrio.fuentes.md`.
+`docs/fuentes/simulador-vidrio.fuentes.md` (equipos, camisa, vidrio) y `docs/fuentes/simulador-aspirina.fuentes.md` (química
+del lote de AAS, desde el 7/12/2026).
 
 Código del motor (fase 1, sin pantalla): `src/sim/vidrio/`.
 
@@ -19,20 +20,23 @@ Código del motor (fase 1, sin pantalla): `src/sim/vidrio/`.
 | `hoja.ts`, `pasos.ts` | Hoja de 18 pasos, revisión de calidad y textos de guía |
 | `motor.ts` | Paso de 1 s, acciones del operador, lecturas y alarmas |
 | `operador.ts` | Operador automático (lote bueno por los dos caminos) y errores clásicos |
-| `guardado.ts` | Partida en `quimica-app:planta-vidrio:v1` |
+| `guardado.ts` | Partida en `quimica-app:planta-vidrio:v2` (la v1, del producto ficticio, ya no se lee) |
 | `index.ts` | API pública documentada |
 
 Pruebas: `npm run check:sim-vidrio` (`scripts/check-sim-vidrio.mjs`).
 
-Proceso, producto (AX-31, B-32, AX-33), equipos (R-501, HV-511, HV-512, D-524, FN-551, C-552, T-541…) y límites de la
-«SOP» del simulador son **ficticios**. El modelo es didáctico: sirve para practicar causa y efecto con números coherentes,
-no para diseñar procesos. En planta manda el procedimiento vigente (SOP).
+Desde el 7/12/2026 el lote es de **ácido acetilsalicílico** (AAS, la aspirina), con decisión de Victor
+(`docs/plan/simulador-aspirina.md`): ácido salicílico y anhídrido acético en ácido acético. La química y las sustancias
+son reales, con datos públicos; las cantidades, los límites de la «SOP», los tiempos y los equipos (R-501, HV-511, HV-512,
+D-524, FN-551, C-552, T-541…) son **ficticios**. La pantalla de inicio lo dice: «Proceso didáctico inspirado en la síntesis
+publicada del ácido acetilsalicílico. No es un procedimiento de fabricación». El modelo es didáctico: sirve para practicar
+causa y efecto con números coherentes, no para diseñar procesos. En planta manda el procedimiento vigente (SOP).
 
 - **VE** = valor de ejemplo elegido para que todo cuadre.
 - **Leído** = dato de fabricante o tabla oficial, con su fila en el archivo de fuentes.
 - **Recalculado** = cuenta hecha con datos leídos.
 
-## El lote (18 pasos, unas 26 a 28 h de planta)
+## El lote (18 pasos, unas 22 a 24 h de planta)
 
 Tiempos de un lote bien hecho con el operador automático (`check:sim-vidrio`, camino FN-551; entre paréntesis, el
 camino por la centrífuga C-552 cuando cambia).
@@ -40,34 +44,40 @@ camino por la centrífuga C-552 cuando cambia).
 | # | Paso | Tiempo |
 |---|---|---|
 | 1 | Comprobaciones previas | 1 min |
-| 2 | Inertización (3 ciclos de vacío y N₂) | 36 min |
-| 3 | Carga de 2400 L de IPA por vacío desde PPV (contenedor de 1000 L con jaula; IBC en otras plantas) | 1,2 h |
-| 4 | Carga de 300 kg de AX-31 por la boca con barrido de N₂ | 44 min |
-| 5 | Agitar y calentar a 60 °C con vapor por escalones | 1,2 h |
-| 6 | Preparar HV-511 (168 kg de solución de B-32) | 7 min |
-| 7 | Adición dosificada (≥ 60 min) | 1,3 h |
-| 8 | Reflujo 1 h | 1,5 h |
-| 9 | IPC 1 | 31 min |
-| 10 | Destilación a presión atmosférica | 1,6 h |
+| 2 | Inertización (3 ciclos de vacío y N₂) | 32 min |
+| 3 | Carga de 650 L de ácido acético glacial por vacío desde PPV (contenedor de 1000 L con jaula; IBC en otras plantas) | 38 min |
+| 4 | Carga de 220 kg de ácido salicílico (11 sacos de 20 kg) por la boca con barrido de N₂ | 42 min |
+| 5 | Agitar y calentar a 60 °C con vapor por escalones, hasta disolver el ácido salicílico | 1,1 h |
+| 6 | Preparar HV-511 (195 kg de anhídrido acético, unos 180 L) | 7 min |
+| 7 | Adición dosificada (≥ 60 min, masa a 60–65 °C con agua de torre) | 1,4 h |
+| 8 | Postreacción: 1 h a 78 °C o más | 1,3 h |
+| 9 | IPC (ácido salicílico ≤ 0,5 %) | 31 min |
+| 10 | Destilación a vacío de 300 L de ácido acético (unos 150 mbar, 65–70 °C) y enfriar a 55 °C | 57 min |
 | 11 | Preparar HV-512 (190 L de agua) | 7 min |
-| 12 | Antidisolvente y siembra | 1,2 h |
-| 13 | Cristalización: resto del agua, rampa a 30 °C y 1 h de mantenimiento | 4,5 h |
+| 12 | Primera agua (destruye el anhídrido que sobra) y siembra | 37 min |
+| 13 | Cristalización: resto del agua, rampa a 30 °C y 1 h de mantenimiento | 4,1 h |
 | 14 | Preparar el aislamiento | 5 min |
-| 15 | Descarga y aclarado | 56 min (1,7 h) |
-| 16 | Lavado y secado | 10,3 h (7,4 h) |
-| 17 | Envasado | 35 min |
-| 18 | Limpieza y cierre | 1,9 h |
+| 15 | Descarga y aclarado | 36 min (1,2 h) |
+| 16 | Lavado y secado | 8,4 h (5,9 h) |
+| 17 | Envasado | 30 min |
+| 18 | Limpieza y cierre (reflujo de 800 L de ácido acético) | 2,5 h |
 
 Resultados del lote bueno:
 
-- **FN-551:** 28,3 h; 348,8 kg en 7 bidones; rendimiento 95,7 %; LOD 0,28 %; balance de materia 0,000 %.
-- **C-552:** 26,1 h; 346,2 kg; rendimiento 95,0 %; balance de materia 0,000 %.
+- **FN-551:** 24,2 h; 267,4 kg en 6 bidones; rendimiento 93,2 %; LOD 0,23 %; ácido salicílico libre 0,018 %; balance de
+  materia 0,000 %.
+- **C-552:** 22,2 h; 261,2 kg; rendimiento 91,0 %; LOD 0,22 %; ácido salicílico libre 0,011 %; balance de materia 0,000 %.
 
-El rendimiento teórico (`TEORICO`, unos 364,6 kg) sale del reactivo limitante:
+En el FN-551 el líquido que moja la torta sigue reaccionando mientras se lava y se seca (la misma `quimicaEn` que en el
+reactor): por eso secar a más temperatura de la cuenta sube el ácido salicílico libre (a 90 °C sale en torno al 0,05 % y
+la revisión lo marca como hallazgo mayor).
 
-- B-32 = 168 kg × 0,70 = 117,6 kg, que son 1176 mol con 100 g/mol (VE).
-- AX-31 = 300 kg, que son 1200 mol con 250 g/mol (VE).
-- AX-33 = 1176 mol × 310 g/mol.
+El rendimiento teórico (`TEORICO`, 287,0 kg) sale del reactivo limitante, el ácido salicílico:
+
+- 220 kg / 138,12 g/mol = 1593 mol (masas molares recalculadas con los pesos atómicos de la IUPAC);
+- el anhídrido acético va en exceso: 195 kg / 102,09 g/mol = 1910 mol, 1,2 equivalentes (VE, como el exceso de alrededor
+  del 20 % de una patente vista solo en el buscador, posiblemente US3373187A);
+- AAS = 1593 mol × 180,16 g/mol = 287,0 kg.
 
 Se juega con aceleración (×1 a ×300) y con pausas en los momentos que hay que mirar (`tomarPausa`).
 
@@ -90,7 +100,7 @@ Se juega con aceleración (×1 a ×300) y con pausas en los momentos que hay que
 13. averías;
 14. registros.
 
-Todo es determinista y el estado es JSON puro. Coste medido: unos 65–70 µs por paso de 1 s, así que ×300 cuesta unos
+Todo es determinista y el estado es JSON puro. Coste medido: unos 70–110 µs por paso de 1 s, así que ×300 cuesta unos
 22–26 ms por segundo real; un lote entero con el operador automático tarda unos 6,5 s. Las medidas se tomaron con `jiti`,
 que añade su propia sobrecarga: con el código compilado debería ir algo más rápido.
 
@@ -109,22 +119,29 @@ fotos de referencia de Victor; hasta el 7/12/2026 era un BE 6300, de una pieza),
 Los repartos del modelo son VE:
 
 - 750 L de fondo abombado con 4 m² de camisa;
-- carga mínima de 600 L para cubrir la turbina, con la regla de no arrancar sin volumen de DDPS (leído);
-- el tubo buzo de la carga de IPA queda cubierto a partir de 200 L;
+- carga mínima de 600 L para cubrir la turbina, con la regla de no arrancar sin volumen de DDPS (leído); por eso se
+  cargan 650 L de ácido acético: con los sacos, el lote pasa de 600 L antes de calentar;
+- el tubo buzo de la carga de ácido acético queda cubierto a partir de 200 L;
 - 2,0 MJ/K de acero que se calienta con la masa: la mitad de 8100 kg × 0,5 kJ/(kg·K), con el peso leído y el reparto VE.
 
-La masa se guarda por componentes: IPA, agua, AX-31 sólido y disuelto, B-32, AX-33 disuelto y cristal, y sal.
+La masa se guarda por componentes: ácido acético, agua, ácido salicílico sólido y disuelto, anhídrido acético y AAS
+disuelto y cristal. No hay catalizador: la cinética es VE y ya da la velocidad que hace falta.
 
 | Componente | Densidad (kg/L) | cp (kJ/(kg·K)) | Origen |
 |---|---|---|---|
-| IPA | 0,785 | 3,0 | Leído y recalculado (apartado 6 de las fuentes) |
+| Ácido acético | 1,049 | 2,05 | cp: 123,1 J/(mol·K) a 25 °C (NIST, Martin y Andon, 1982, leído) / 60,05 g/mol; densidad: fichas de proveedor (buscador) |
+| Anhídrido acético | 1,082 | 1,65 | cp: 168,2 J/(mol·K) a 30 °C (NIST, Phillip, 1939, leído) / 102,09 g/mol; densidad: fichas (buscador) |
 | Agua | 1,0 | 4,18 | NIST (leído) |
+| Ácido salicílico y AAS sólidos | 1,44 y 1,4 | — | VE con el orden de magnitud de las fichas |
 | Resto | — | — | VE |
 
 ### Gases de cabeza
 
 - P = n·R·T/V_gas + p_vapor, con Raoult ideal y Antoine.
-  - IPA: Antoine de NIST, Biddiscombe 1963, válido de 57 a 89 °C (leído). Fuera de ese rango es extrapolación.
+  - Ácido acético: Antoine de NIST (McDonald, Shrader et al., 1959), log₁₀(P/bar) = 4,68206 − 1642,54/(T/K − 39,764),
+    válido de 17 a 118 °C (leído). Da 117,9 °C a 1013 mbar, 64,9 °C a 150 mbar y 77,5 °C a 250 mbar.
+  - El anhídrido acético se trata como no volátil (hierve a unos 139 °C; NIST da 412 ± 5 K, leído): solo hierven el
+    ácido acético y el agua.
   - Agua: Antoine de `destilacion-a-fondo`.
 - El gas de cabeza incluye el condensador y las líneas, 400 L (VE).
 - Moles de N₂ y O₂ por recipiente.
@@ -183,29 +200,58 @@ El simulador interpola las dos y aplica un margen de la SOP ficticia de 30 K (VE
 
 La pared sigue a la masa con τ = 600 s con el reactor vacío (VE).
 
-Por qué el escalón de 1 bar g funciona y el de golpe no: con la pared a 15 °C (la nave) la gráfica admite unos 160 °C
+Por qué el escalón de 1 bar g funciona y el de golpe no: con la pared a 15 °C (la nave, reactor vacío) la gráfica admite unos 160 °C
 (interpolado entre 145 a 0 °C y 165 a 20 °C), y la SOP ficticia, unos 130 °C.
 
 - 1 bar g son 120,4 °C: entra.
 - 3 bar g son 143,7 °C: preaviso.
-- Con el bypass, la red a 5,5 bar g son 162 °C: disparo.
+- Con el bypass, la red a 5,5 bar g son 162 °C: disparo con el reactor vacío. El vapor toca toda la pared aunque no
+  haya nada dentro, así que la comprobación se hace siempre que haya vapor en la camisa.
+- El ácido acético llega del almacén a 20 °C (`tPPV`, VE: el glacial se congela a unos 17 °C y se guarda templado). Con
+  él cargado la pared sube a unos 19 °C y la gráfica admite unos 164 °C: el bypass ya no pasa de la gráfica, pero sí de
+  la SOP (preaviso y hallazgo mayor por vapor a más de 3 bar g). Por eso el error clásico del bypass se prueba con el
+  reactor vacío.
 
-### Reacción y dosificación (todo VE)
+### Reacción y dosificación
 
-- AX-31 (s) + B-32 da AX-33 + sal; masas molares 250 + 100 = 310 + 40 g/mol.
-- Cinética: seudoprimer orden en B-32, k = 1/300 s⁻¹ a 62 °C, Ea = 80 kJ/mol (Arrhenius).
-- El sólido se disuelve con k = 1/600 s⁻¹ a 60 °C agitando.
-- Calor de reacción ΔHr = 220 kJ/mol de B-32: 1176 mol × 220 kJ son unos 259 MJ.
-  - La masa del lote más el acero que se calienta con ella es unos 8 MJ/K: subida adiabática de unos 32 K.
-  - Dosificando en 60 min el calor sale por la camisa con agua.
-  - Dosificando de golpe, la acumulación lleva la masa por encima de 75 °C (TAHH-501), que corta FV-511 y el vapor.
-- Alarmas de temperatura durante la reacción: TAH 68 °C y TAHH 75 °C; fuera de ella, 90 y 95 °C (VE).
+Tres reacciones, cada una con Arrhenius (`quimicaEn` en `proceso.ts`):
+
+1. **Acetilación**: ácido salicílico + anhídrido acético da AAS + ácido acético (C₇H₆O₃ + C₄H₆O₃ → C₉H₈O₄ + C₂H₄O₂).
+   - Velocidad r = k·n_anhídrido·x, con x la fracción de ácido salicílico que queda por reaccionar y un factor por la
+     agitación. k = 1/600 s⁻¹ a 62 °C y Ea = 88 kJ/mol (VE): a 80 °C va 5 veces más deprisa, y la postreacción termina en
+     una hora.
+   - Calor: 31,2 kJ/mol, recalculado con la ley de Hess con dos datos de NIST leídos: hidrólisis del anhídrido acético,
+     −58,4 ± 0,4 kJ/mol a 30 °C (Conn, Kistiakowsky et al., 1942), e hidrólisis del AAS sólido, −27,2 ± 0,3 kJ/mol
+     (Nelander, 1964). Es una estimación con los estados de esos dos datos, no una medida en el medio del lote.
+   - 1593 mol × 31,2 kJ son unos 50 MJ. Con 3,7 a 4,0 MJ/K de masa más acero (al empezar y al acabar la adición), la subida adiabática es de 12 a 14 K. NIST da para el ácido acético un cp medio algo mayor entre 22 y 96 °C (139,7 J/(mol·K), Swietoslawski): con él la subida sería algo menor, así que el modelo se queda del lado seguro.
+2. **Hidrólisis del anhídrido acético** con el agua: anhídrido + agua da 2 de ácido acético, con 58,4 kJ/mol (NIST,
+   leído). k = 0,5 s⁻¹ a 60 °C por unidad de fracción de agua del disolvente (VE: un par de minutos) y Ea = 57,8 kJ/mol
+   (valor publicado visto solo en el buscador). En el lote bueno, las unas 314 mol que sobran (32 kg; 317 por estequiometría) se destruyen con la
+   primera agua y la masa sube de unos 55 a unos 59 °C.
+3. **Hidrólisis del AAS** a ácido salicílico y ácido acético, proporcional a la fracción de agua: vida media de 153 h en
+   agua a 22,5 °C (estudio visto en el buscador) y Ea = 70 kJ/mol (VE). Es lenta a 30 °C, pero con agua y calor sube el
+   ácido salicílico libre del producto.
+
+El ácido salicílico disuelto que no reacciona precipita con el AAS cuando pasa de su solubilidad (un 60 % de la del AAS en
+la misma mezcla, VE).
+
+**Alarmas de temperatura** (VE):
+
+- En la fase de reacción (mientras se dosifica o mientras el potencial adiabático de lo acumulado pasa de 3 K): TAH-501 a
+  67 °C y TAHH-501 a 71 °C, que corta FV-511 y el vapor.
+- Fuera de ella: TAH 122 °C y TAHH 128 °C, por encima del reflujo de limpieza (unos 118 °C).
+- El rearme solo se permite por debajo de 67 °C.
+- Lote bueno: la masa va de 59,8 a 63,5 °C durante la adición.
+- Error de libro: dosificar todo con la masa a 40 °C (en frío el anhídrido se acumula) y calentar después con vapor; al
+  arrancar la reacción, la masa pasa de 71 °C y salta el TAHH.
 
 ### Ebullición, condensador y destilación
 
 - El calor por encima del punto de ebullición evapora disolvente.
 - Con el venteo abierto se hierve a la presión atmosférica: el vapor barre el N₂ por el condensador.
-- Calor latente del IPA: 663 kJ/kg (recalculado con NIST); del agua, 2256 kJ/kg (Engineering ToolBox).
+- Calor latente del ácido acético: 395 kJ/kg, recalculado con 23,7 kJ/mol a 391 K (NIST, Majer y Svoboda, 1985, leído).
+  NIST da también valores aparentes de unos 40 kJ/mol entre 300 y 360 K: el vapor del ácido acético tiene dímeros y el
+  modelo no los trata (Raoult ideal). Del agua, 2256 kJ/kg (Engineering ToolBox).
 - Condensador: 25 m² (VE del plan) con U = 400 W/(m²·K) (DDPS, leído) y 20 m³/h de agua (VE).
 - En la escena 3D (7/12/2026, petición de Victor) el condensador es un haz tubular horizontal de vidrio: carcasa de
   0,56 m de diámetro y 3 m de largo (3,5 m con los cabezales), inclinado unos 3° hacia la salida de condensado. Los
@@ -213,23 +259,35 @@ Por qué el escalón de 1 bar g funciona y el de golpe no: con la pared a 15 °C
   de torre va por dentro de los tubos y entra y sale por los cabezales (en contracorriente). De Dietrich QVF ofrece las
   dos disposiciones según el modelo (producto en la carcasa o en los tubos); no se ha leído la ficha de un modelo concreto.
   Las medidas son VE: 25 m² son unos 165 tubos de 16 mm de diámetro y 3 m de largo.
-- El PPV de IPA y el palé de sacos esperan en el suelo, en la zona de materias primas, aparte de la planta. El IPA sube
-  por una manguera y una tubería fija unos 5 m hasta la boca del reactor (como `zIPA`); los sacos se suben a la plataforma
-  de carga junto a la boca.
+- El PPV de ácido acético y el palé de sacos esperan en el suelo, en la zona de materias primas, aparte de la planta. El
+  ácido acético sube por una manguera y una tubería fija unos 5 m hasta la boca del reactor (`zAcetico`); los sacos se
+  suben a la plataforma de carga junto a la boca.
   - TAH-521 salta a 45 °C (VE). Sin agua, el vapor sale por el venteo y se pierde.
 - Tubos de vidrio SG-522 y SG-523: «nada» por debajo de 1 L/h, «gotas», y «chorro» desde 300 L/h (VE).
-- Fin de la destilación: 120 s sin destilado después de 500 L.
-  - Con 2400 L de IPA el modelo da unos 1180 L de destilado.
-  - Especificación de la hoja: 1100–1300 L (VE).
+- **Destilación a vacío** (paso 10). Con la boca cerrada, el venteo HV-532 cerrado, HV-531 abierta y P-531 en marcha, la
+  cabeza va hacia p = p_última de la bomba + 0,1 bar / apertura de HV-531 (VE: pérdida de carga de la línea y del
+  condensador), con τ = 120 s. Con la bomba buena (50 mbar) y HV-531 abierta, unos 150 mbar: la masa hierve a unos
+  65–70 °C. A vacío, lo que hierve está limitado por lo que puede condensar E-521: el vapor que no condensa iría a la bomba.
+  - Con la avería de la bomba (300 mbar de última presión, unos 400 mbar en la cabeza) la masa hervería a unos 90 °C y la hoja lo recoge: la casilla pide ≤ 250 mbar y
+    ≤ 75 °C pasados los primeros 10 min.
+  - Fin: 120 s sin destilado después de 250 L. Especificación de la hoja: 290–310 L (VE); en el lote bueno, 295 L y el
+    reactor queda en unos 685 L.
+- **Reflujo de limpieza** (paso 18): 800 L de ácido acético a reflujo total, a unos 118 °C, con el vapor por escalones (1, 2
+  y 3 bar g).
 
-### Cristalización (todo VE)
+### Cristalización
 
-- Solubilidad: S = 0,0828·e^(T/25,2)·e^(−w/0,10) kg por kg de disolvente, con w = fracción de agua.
-- Primera turbidez con sobresaturación relativa de 0,03.
+- Solubilidad del AAS en kg por kg de disolvente (ácido acético más agua), con w la fracción de agua:
+  S = exp((1 − w′)·ln S_acético + w′·ln S_agua), con w′ = w^0,6 (VE).
+  - En agua: S_agua = 0,003·e^((T − 25)/9,97), ajustada a los dos puntos de la ficha de Sigma-Aldrich (3 g/L a 25 °C y
+    10 g/L a 37 °C; vistos en el buscador).
+  - En ácido acético: S_acético = 0,33·e^((T − 25)/40). **VE**: no se ha encontrado el dato; se eligió para que el AAS
+    siga disuelto al final de la destilación y la nube salga con unos 25 L de agua y un rendimiento de alrededor del 90 %.
+- Primera turbidez con sobresaturación relativa de 0,03 (lote bueno: a unos 27 L de agua y 59 °C).
 - Nucleación espontánea a 0,2 sin cristales y secundaria (finos) a 0,35 con cristales.
 - Crecimiento con k = 0,2; disolución de cristales con k = 0,01 s⁻¹.
-- Semilla de 1,5 kg.
-- No hay calor de cristalización: ver «Simplificaciones».
+- Semilla de 1,5 kg de AAS, sembrada entre 55 y 62 °C.
+- No hay calor de cristalización: ver «Lo que no se pudo verificar».
 
 ### Aislamiento, secado y envasado (VE; métodos del motor v2)
 
@@ -255,10 +313,14 @@ Por qué el escalón de 1 bar g funciona y el de golpe no: con la pared a 15 °C
 
 - Periodo decreciente con humedad crítica 0,08 kg/kg y de equilibrio 0,001 kg/kg.
 - Camisa del FN-551: 10 m², U = 50 W/(m²·K) agitando y 15 W/(m²·K) quieto.
-- Producto ≤ 55 °C (SOP ficticia).
+- Producto ≤ 55 °C (SOP ficticia): caliente y húmedo, el AAS se hidroliza.
 - LOD ≤ 0,5 % (VE del plan); el laboratorio tarda 20 min.
 
-**IPC.** B-32 ≤ 0,5 % (VE del plan); el laboratorio tarda 30 min, o 2 h con la avería.
+**IPC.** Ácido salicílico ≤ 0,5 % de (ácido salicílico + AAS) en moles, como el área de un HPLC (VE); el laboratorio
+tarda 30 min, o 2 h con la avería. Lote bueno: 0,012 %.
+
+**Producto.** Ácido salicílico libre ≤ 0,15 % (SOP ficticia, VE): el límite de la impureza C en la monografía vigente de
+la Ph. Eur. (0309) no se ha leído, y las ediciones vistas en el buscador no coinciden. Si se pasa, es un hallazgo crítico.
 
 **Envasado.** Bidones de 50 kg netos, 5 min por bidón.
 
@@ -290,6 +352,23 @@ Por qué el escalón de 1 bar g funciona y el de golpe no: con la pared a 15 °C
 
 ## Cambios respecto al plan
 
+Respecto a `docs/plan/simulador-aspirina.md` (lote de AAS):
+
+- **650 L de ácido acético** en vez de 600: con 600 L el agitador no arrancaba antes de los sacos (enclavamiento de 600 L).
+- **Sin catalizador**: la cinética VE ya da la velocidad que hace falta, y así no se carga un ácido fuerte que no se ha
+  verificado.
+- **Postreacción a 80 °C sin reflujo** (paso 8): vapor a 0,5 bar g hasta 79 °C, se cierra y la masa aguanta la hora.
+- **Destilación a vacío de 300 L** (paso 10) a unos 150 mbar; después, enfriar a 55 °C con agua de torre y vaciar la
+  camisa.
+- **Primera agua a ≤ 62 °C** (paso 12) con la masa a unos 55 °C, porque el anhídrido que sobra la calienta unos 4 K.
+- **Alarmas** TAH 67 °C y TAHH 71 °C en la reacción (el plan decía 70 y 78): la reacción real desprende poco calor y con
+  78 °C el error de la dosificación en frío no llegaba a la alarma.
+- **Errores de libro nuevos** (`ERRORES` de `operador.ts`): «Adición rápida con la masa a 40 °C y calentar después con
+  vapor», «Saltarse la hora a 80 °C y tomar el IPC enseguida» (el IPC sale fuera de especificación) y «Echar la primera agua
+  con la masa a 80 °C y dejarla caliente» (sube el ácido salicílico libre). El agua de golpe no se añadió como error: con el modelo, la masa no llega a hervir.
+
+Respecto a `docs/plan/reactor-vidrio.md` (de cuando el producto era ficticio):
+
 **Vapor de red a 5,5 bar g (el plan decía 3–4).** Con 3–4 bar g el «bypass de la reductora» no pasaba de la gráfica del
 vidrio y el error clásico no enseñaba nada. 5,5 bar g es un valor normal de red de vapor de una planta (VE). La consigna
 de la SOP ficticia sigue siendo ≤ 3 bar g.
@@ -302,8 +381,8 @@ de la SOP ficticia sigue siendo ≤ 3 bar g.
 
 Así no se pasa de 65 °C con la inercia del acero.
 
-**Después de la destilación (paso 10)** se enfría con agua hasta 67 °C y se vacía la camisa. Si el agua se queda quieta
-en la camisa, la masa baja sola hasta unos 47 °C. El antidisolvente (paso 12) se añade con la camisa vacía.
+**Después de la destilación (paso 10)** se enfría con agua hasta 55 °C y se vacía la camisa. La primera agua (paso 12) se
+añade con la camisa vacía.
 
 **Cristalización (paso 13).**
 
@@ -312,24 +391,26 @@ en la camisa, la masa baja sola hasta unos 47 °C. El antidisolvente (paso 12) s
 - El límite de la hoja sigue en ≤ 10 °C/h, medido en ventanas de 15 min.
 - Temperatura final especificada: 25–30,5 °C (VE). Con agua de torre a 25 °C no se llega a 30,0 exactos sin pasarse.
 
-**ΔHr de 220 kJ/mol y τ de la camisa de 5 s** se eligieron para que los errores clásicos den su efecto:
+**τ de la camisa de 5 s** se eligió para que el bypass del vapor dispare el choque térmico.
 
-- la dosificación rápida se embala;
-- el bypass del vapor dispara el choque térmico.
-
-**El tiempo mínimo de adición** solo cuenta mientras corre B-32, así que una parada por avería no lo falsea.
+**El tiempo mínimo de adición** solo cuenta mientras corre el anhídrido acético, así que una parada por avería no lo
+falsea.
 
 ## Lo que no se pudo verificar o se simplificó
 
 - **Presión admisible de las esferas de vidrio.** No se encontró en una fuente leída. PSV a 0,5 bar g y PAH a 0,4 bar g
   son de la SOP ficticia (VE).
-- **Azeótropo IPA–agua.** No se modela: Raoult ideal. Sus datos no se han verificado en una fuente leída. En el lote
-  pesa poco, porque la destilación va antes de añadir el agua.
+- **Ácido acético ideal.** Raoult ideal entre ácido acético y agua, sin dímeros en el vapor ni la desviación de la mezcla.
+  El anhídrido acético no se evapora en el modelo.
+- **Calor de acetilación.** Recalculado con la ley de Hess; no se ha encontrado una medida por calorimetría.
+- **Solubilidad del AAS en ácido acético y en sus mezclas con agua.** No se ha encontrado: es VE (ver «Cristalización»).
+- **Degradación del AAS en ácido acético caliente.** No se ha encontrado a qué temperatura ni en cuánto tiempo; solo se
+  modela la hidrólisis con agua.
+- **Cinéticas.** Las constantes de la acetilación y de las dos hidrólisis son VE (la vida media en agua y la Ea de la
+  hidrólisis del anhídrido, del buscador).
 - **Calor de cristalización.** No se modela.
 - **Calor latente del vapor.** El de 3 bar g se usa a todas las presiones, aunque en realidad baja algo al subir la
   presión.
-- **Química, solubilidad, filtración y secado.** Son todos VE, sin fuente: el producto es ficticio.
+- **Filtración y secado.** Son VE, con los métodos del motor v2.
 - **U con agua y U sin agitar.** Son VE, con Pfaudler y DDPS solo como orden de magnitud.
-- **Antoine del IPA.** Es válido de 57 a 89 °C; por debajo es extrapolación, aunque ahí la presión de vapor solo pesa en
-  el vacío y en el O₂.
-- **Densidad del IPA.** Se toma constante a 0,785 kg/L (20 °C), sin dilatación con la temperatura.
+- **Densidades.** Constantes a 20 °C, sin dilatación con la temperatura.

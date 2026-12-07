@@ -9,7 +9,8 @@ export const P = {
   pAtm: 1.01325, // bar a
   R: 8.314, // J/(mol·K)
   g: 9.81, // m/s²
-  tAmb: 15, // °C de la nave, de los PPV y de los sacos (VE)
+  tAmb: 15, // °C de la nave y de los sacos (VE)
+  tPPV: 20, // °C del ácido acético del PPV: se guarda en un almacén templado, porque el glacial funde a unos 17 °C (VE)
   tAguaTorre: 25, // °C del agua de torre (VE del plan)
   tAguaTorreAveria: 33, // °C con la avería «agua de torre caliente» (VE)
   tAguaPurificada: 15, // °C del agua purificada de la red (VE)
@@ -25,7 +26,7 @@ export const P = {
   volCamisa: 695, // L (leído)
   volCondensador: 400, // L de gas del condensador y las líneas de cabeza (VE)
   cargaMinima: 600, // L por debajo de los que la turbina no está cubierta (VE, DDPS: no arrancar sin volumen)
-  tuboBuzo: 200, // L a partir de los que el tubo buzo de la carga de IPA queda cubierto (VE)
+  tuboBuzo: 200, // L a partir de los que el tubo buzo de la carga de ácido acético queda cubierto (VE)
   rpmMax: 107, // rpm (leído)
   kWAgitador: 11, // kW (leído)
   cParedR: 2.0e6, // J/K del acero que se calienta con la masa: la mitad de 8100 kg × 0,5 kJ/(kg·K) ≈ 2,0 MJ/K (peso leído; reparto VE)
@@ -84,8 +85,8 @@ export const P = {
   psvEsfera: 0.5, // bar g de la SOP ficticia (VE; la presión admisible de la esfera no se pudo verificar)
 
   // Trasvases (L/(s·m^½) y alturas, VE)
-  cvIPA: 0.45, // carga de IPA por vacío desde el IBC (unos 60 L/min con 200 mbar)
-  zIPA: 5, // m que sube el IPA del PPV (en el suelo) a la entrada del reactor
+  cvAcetico: 0.45, // carga de ácido acético por vacío desde el PPV (unos 60 L/min con 200 mbar)
+  zAcetico: 5, // m que sube el ácido acético del PPV (en el suelo) a la entrada del reactor
   ibc: 1000, // L de cada PPV (contenedor con jaula; IBC en otras plantas)
   cambioIBC: 300, // s para cambiar de PPV (VE)
   cvAspEsfera: 0.3, // aspiración de las esferas
@@ -103,34 +104,56 @@ export const P = {
   capFN: 2500, // L (VE)
   muestraKg: 0.5, // kg de cada muestra (VE)
 
-  // Química (VE): AX-31 (s) + B-32 → AX-33 + sal
-  mmAX31: 0.25, mmB32: 0.1, mmAX33: 0.31, mmSal: 0.04, // kg/mol (VE; 250 + 100 = 310 + 40)
-  mmIPA: 0.060095, // kg/mol (NIST)
+  // Química: ácido salicílico + anhídrido acético → ácido acetilsalicílico (AAS) + ácido acético.
+  // Masas molares recalculadas con los pesos atómicos de la IUPAC: la ecuación cuadra (138,121 + 102,089 = 180,158 + 60,052).
+  mmSalicilico: 0.138121, mmAnhidrido: 0.102089, mmAAS: 0.180158, // kg/mol
+  mmAcetico: 0.060052, // kg/mol
   mmAgua: 0.018015,
-  kRef: 1 / 300, // s⁻¹ a 62 °C (seudoprimer orden en B-32, VE)
+  // Acetilación de segundo orden: r = k · n(anhídrido) · x(salicílico), con x la fracción del salicílico que queda sin
+  // acetilar. Al principio de la adición es de seudoprimer orden en el anhídrido (se acumula si se dosifica rápido) (VE)
+  kRef: 1 / 600, // s⁻¹ a 62 °C (VE)
   tRef: 62,
-  ea: 80e3, // J/mol (VE)
-  dHr: 220e3, // J/mol de B-32 (exotérmica, VE: subida adiabática de unos 32 K con la carga del lote)
-  kDisolAX31: 1 / 600, // s⁻¹ de la disolución del sólido a 60 °C agitando (VE)
-  saco: 25, // kg por saco de AX-31 (VE)
-  sacos: 12, // sacos (VE): 300 kg
+  ea: 88e3, // J/mol (VE: la cola de la reacción va unas 5 veces más rápida a 80 °C que a 62 °C)
+  dHr: 31.2e3, // J/mol de AAS que se forma: −58,4 − (−27,2) kJ/mol (ley de Hess con dos datos de NIST; recalculado)
+  // Hidrólisis del anhídrido que sobra al entrar el agua: (CH₃CO)₂O + H₂O → 2 CH₃COOH
+  dHh: 58.4e3, // J/mol (NIST, calorimetría a 30 °C)
+  kHidAnh: 0.5, // s⁻¹ a 60 °C por unidad de fracción de agua del disolvente (VE: rápida, un par de minutos)
+  eaHidAnh: 57.8e3, // J/mol (energía de activación publicada para la hidrólisis del anhídrido; buscador)
+  // Hidrólisis del AAS disuelto: AAS + H₂O → ácido salicílico + ácido acético. Vida media de unos 153 h en agua sin
+  // tampón a 22,5 °C (publicado); se escala con la fracción de agua del disolvente. Ea VE
+  kHidAAS: Math.LN2 / (153 * 3600), // s⁻¹ en agua a 22,5 °C
+  tHidAAS: 22.5,
+  eaHidAAS: 70e3, // J/mol (VE)
+  kDisolSal: 1 / 600, // s⁻¹ de la disolución del ácido salicílico a 60 °C agitando (VE)
+  saco: 20, // kg por saco de ácido salicílico (VE)
+  sacos: 11, // sacos (VE): 220 kg, 1593 mol
   cargaSaco: 120, // s por saco (VE)
-  b32Solucion: 168, // kg de solución en el contenedor: 117,6 kg de B-32 y 50,4 de IPA (70 %, VE)
-  fraccionB32: 0.7,
+  anhidridoBidon: 195, // kg de anhídrido acético en el bidón: 1910 mol, 1,2 equivalentes (VE)
+  rhoAnhidrido: 1.082, // kg/L a 20 °C (buscador; por confirmar)
+  aceticoLote: 650, // L de ácido acético glacial del PPV (VE: con los sacos, por encima de los 600 L que pide el agitador)
 
-  // Solubilidad del AX-33 (VE): S = s0 · e^(T/a) · e^(−w/b), kg por kg de disolvente (IPA + agua), w = fracción de agua
-  sol0: 0.0828, solA: 25.2, solB: 0.10,
+  // Solubilidad del AAS (VE salvo los dos puntos en agua): S = exp((1 − w′)·ln S_acético + w′·ln S_agua), kg por kg de
+  // disolvente (ácido acético + agua), w′ = w^0,6 y w = fracción de agua del disolvente
+  solAc0: 0.33, solAcA: 40, // S_acético = 0,33 · e^((T − 25)/40) (VE: no se ha encontrado el dato)
+  solAg0: 0.003, solAgA: 9.97, // S_agua = 0,003 · e^((T − 25)/9,97): 3 g/L a 25 °C y 10 g/L a 37 °C (Sigma-Aldrich, buscador)
+  solExp: 0.6,
+  solSalF: 0.6, // el ácido salicílico disuelto cabe un 60 % de lo que cabe de AAS en la misma mezcla (VE)
   turbidez: 0.03, // sobresaturación relativa con la que se ve la primera turbidez (punto de nube, VE)
   nucleacion: 0.2, // sobresaturación de nucleación espontánea sin cristales (VE)
   nucleacionSec: 0.35, // con cristales (nucleación secundaria: finos) (VE)
   kCrec: 0.2, // kg/s por kg^(2/3) y unidad de sobresaturación (VE)
   kDisol: 0.01, // s⁻¹ de disolución de cristales (VE)
-  semilla: 1.5, // kg de semilla (VE)
+  semilla: 1.5, // kg de semilla de AAS (VE)
+  salicilicoMax: 0.15, // % de ácido salicílico libre en el producto seco (límite de la SOP ficticia, VE)
 
   // Destilación y condensador
-  hVapIPA: 663e3, // J/kg: 39,85 kJ/mol a 355,4 K / 60,095 g/mol (NIST, recalculado)
+  hVapAcetico: 395e3, // J/kg: 23,7 kJ/mol a 391 K / 60,05 g/mol (NIST, recalculado; el vapor tiene dímeros)
   hVapAgua: 2256e3, // J/kg a 100 °C (Engineering ToolBox; v2)
-  antIPA: { A: 4.861, B: 1357.427, C: -75.814 }, // log10(P/bar) = A − B/(T/K + C), 329,9–362,4 K (NIST, Biddiscombe 1963)
+  antAcetico: { A: 4.68206, B: 1642.54, C: -39.764 }, // log10(P/bar) = A − B/(T/K + C), 290–391 K (NIST, McDonald, Shrader et al., 1959, leído; hierve a 118 °C)
+  // Destilación a vacío: la cabeza no baja del último vacío de P-531 más la pérdida de las líneas y el condensador,
+  // que crece al cerrar HV-531 (VE): con HV-531 abierta del todo, unos 150 mbar abs (unos 65 °C en el ácido acético)
+  perdidaVacio: 0.1, // bar
+  tauVacio: 120, // s con que la cabeza llega a la presión de destilación (VE)
   antAgua: { A: 8.07131, B: 1730.63, C: 233.426 }, // mmHg y °C (`destilacion-a-fondo`)
   aCond: 25, // m² (VE, plan)
   uCond: 400, // W/(m²·K) (DDPS, leído: 70–100 BTU/h·ft²·°F)
@@ -225,9 +248,9 @@ export const rangoChoque = (lado: "A" | "B", t: number): [number, number] => {
   return [interp(tabla, t, 1), interp(tabla, t, 2)];
 };
 
-/** Presión de vapor del 2-propanol (bar) con Antoine de NIST (fuera de 57–89 °C es extrapolación). */
-export function pSatIPA(t: number) {
-  const a = P.antIPA;
+/** Presión de vapor del ácido acético (bar) con Antoine de NIST (17–118 °C). */
+export function pSatAcetico(t: number) {
+  const a = P.antAcetico;
   return 10 ** (a.A - a.B / (t + 273.15 + a.C));
 }
 
@@ -237,18 +260,28 @@ export function pSatAgua(t: number) {
   return (10 ** (a.A - a.B / (t + a.C)) * 1.01325) / 760;
 }
 
-/** Temperatura (°C) a la que el IPA puro tiene presión de vapor p (bar). */
-export function tEbIPA(p: number) {
-  const a = P.antIPA;
+/** Temperatura (°C) a la que el ácido acético puro tiene presión de vapor p (bar). */
+export function tEbAcetico(p: number) {
+  const a = P.antAcetico;
   return a.B / (a.A - Math.log10(Math.max(p, 1e-4))) - a.C - 273.15;
 }
 
-/** Constante de velocidad (s⁻¹) con Arrhenius (VE). */
-export function kReaccion(t: number) {
-  return P.kRef * Math.exp((-P.ea / P.R) * (1 / (t + 273.15) - 1 / (P.tRef + 273.15)));
-}
+const arrhenius = (k: number, ea: number, tRef: number, t: number) =>
+  k * Math.exp((-ea / P.R) * (1 / (t + 273.15) - 1 / (tRef + 273.15)));
 
-/** Solubilidad del AX-33 (kg por kg de disolvente) con w = fracción de agua del disolvente (VE). */
+/** Constante de la acetilación (s⁻¹) con Arrhenius (VE). */
+export const kReaccion = (t: number) => arrhenius(P.kRef, P.ea, P.tRef, t);
+
+/** Constante de la hidrólisis del anhídrido (s⁻¹ por unidad de fracción de agua). */
+export const kHidrolisisAnh = (t: number) => arrhenius(P.kHidAnh, P.eaHidAnh, 60, t);
+
+/** Constante de la hidrólisis del AAS disuelto (s⁻¹ por unidad de fracción de agua). */
+export const kHidrolisisAAS = (t: number) => arrhenius(P.kHidAAS, P.eaHidAAS, P.tHidAAS, t);
+
+/** Solubilidad del AAS (kg por kg de disolvente) con w = fracción de agua del disolvente (VE, ver P). */
 export function solubilidad(t: number, w: number) {
-  return P.sol0 * Math.exp(t / P.solA) * Math.exp(-w / P.solB);
+  const ac = Math.log(P.solAc0) + (t - 25) / P.solAcA;
+  const ag = Math.log(P.solAg0) + (t - 25) / P.solAgA;
+  const f = Math.pow(Math.max(0, Math.min(1, w)), P.solExp);
+  return Math.exp((1 - f) * ac + f * ag);
 }

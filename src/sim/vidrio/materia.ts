@@ -1,31 +1,33 @@
 // Planta de vidrio (simulador v3): masa por componentes, volumen, calor, presión de vapor (Raoult) y solubilidad.
 
-import { P, pSatAgua, pSatIPA, solubilidad } from "./parametros";
+import { P, pSatAcetico, pSatAgua, solubilidad } from "./parametros";
 import { COMPONENTES, type Componente, type Masa } from "./tipos";
 
-/** Densidad de cada componente (kg/L). IPA 0,785 a 20 °C (Engineering ToolBox); el resto VE. */
+/** Densidad de cada componente (kg/L). Ácido acético 1,049 y anhídrido 1,082 a 20 °C (buscador); el resto VE. */
 export const RHO: Record<Componente, number> = {
-  ipa: 0.785, agua: 1.0, ax31s: 1.3, ax31: 1.2, b32: 1.1, ax33: 1.25, ax33s: 1.3, sal: 1.6,
+  acetico: 1.049, agua: 1.0, salicilicoS: 1.44, salicilico: 1.25, anhidrido: 1.082, aas: 1.25, aasS: 1.4,
 };
 
-/** Calor específico (J/(kg·K)). IPA 3,0 kJ/(kg·K): media de 21 a 81 °C, 180,3 J/(mol·K) (NIST); agua 4,18 (NIST); resto VE. */
+/** Calor específico (J/(kg·K)). Ácido acético 123,1 J/(mol·K) y anhídrido 168,2 J/(mol·K) (NIST, leído; recalculados
+ * a 2050 y 1648 J/(kg·K)); agua 4,18 (NIST); los sólidos y solutos, VE. */
 export const CP: Record<Componente, number> = {
-  ipa: 3000, agua: 4180, ax31s: 1500, ax31: 1500, b32: 2000, ax33: 1500, ax33s: 1500, sal: 1000,
+  acetico: 2050, agua: 4180, salicilicoS: 1150, salicilico: 1150, anhidrido: 1648, aas: 1200, aasS: 1200,
 };
 
-/** Masa molar (kg/mol) para Raoult: IPA (NIST) y agua; el resto, VE (no volátiles). */
+/** Masa molar (kg/mol) para Raoult (IUPAC, recalculadas). */
 const MM: Record<Componente, number> = {
-  ipa: P.mmIPA, agua: P.mmAgua, ax31s: P.mmAX31, ax31: P.mmAX31, b32: P.mmB32, ax33: P.mmAX33, ax33s: P.mmAX33, sal: P.mmSal,
+  acetico: P.mmAcetico, agua: P.mmAgua, salicilicoS: P.mmSalicilico, salicilico: P.mmSalicilico, anhidrido: P.mmAnhidrido,
+  aas: P.mmAAS, aasS: P.mmAAS,
 };
 
-export const masaVacia = (): Masa => ({ ipa: 0, agua: 0, ax31s: 0, ax31: 0, b32: 0, ax33: 0, ax33s: 0, sal: 0 });
+export const masaVacia = (): Masa => ({ acetico: 0, agua: 0, salicilicoS: 0, salicilico: 0, anhidrido: 0, aas: 0, aasS: 0 });
 
 export function masa(p: Partial<Masa>): Masa {
   return { ...masaVacia(), ...p };
 }
 
 export function kg(m: Masa) {
-  return m.ipa + m.agua + m.ax31s + m.ax31 + m.b32 + m.ax33 + m.ax33s + m.sal;
+  return m.acetico + m.agua + m.salicilicoS + m.salicilico + m.anhidrido + m.aas + m.aasS;
 }
 
 export function litros(m: Masa) {
@@ -73,10 +75,10 @@ export function sacarKg(m: Masa, k: number): Masa {
 
 /** Líquido de una mezcla: todo menos los sólidos. */
 export function liquidoDe(m: Masa): Masa {
-  return { ...m, ax31s: 0, ax33s: 0 };
+  return { ...m, salicilicoS: 0, aasS: 0 };
 }
 
-export const solidos = (m: Masa) => m.ax31s + m.ax33s;
+export const solidos = (m: Masa) => m.salicilicoS + m.aasS;
 
 /** Mezcla un recipiente con lo que entra (masa y temperatura) conservando la energía. */
 export function mezclar(dest: { m: Masa; T: number }, entra: Masa, T: number, cExtra = 0) {
@@ -86,62 +88,69 @@ export function mezclar(dest: { m: Masa; T: number }, entra: Masa, T: number, cE
   sumar(dest.m, entra);
 }
 
-/** Fracciones molares del IPA y del agua en el líquido (los solutos cuentan como no volátiles). */
+/** Fracciones molares del ácido acético y del agua en el líquido (el resto cuenta como no volátil: el anhídrido, que
+ * hierve a unos 140 °C, también; simplificación). */
 export function fraccionesMolares(m: Masa) {
   let n = 0;
-  for (const c of COMPONENTES) if (c !== "ax31s" && c !== "ax33s") n += m[c] / MM[c];
-  if (n <= 1e-9) return { xIPA: 0, xAgua: 0 };
-  return { xIPA: m.ipa / P.mmIPA / n, xAgua: m.agua / P.mmAgua / n };
+  for (const c of COMPONENTES) if (c !== "salicilicoS" && c !== "aasS") n += m[c] / MM[c];
+  if (n <= 1e-9) return { xAc: 0, xAgua: 0 };
+  return { xAc: m.acetico / P.mmAcetico / n, xAgua: m.agua / P.mmAgua / n };
 }
 
-/** Presión de vapor de la mezcla (bar), Raoult ideal (el IPA y el agua no son ideales: simplificación). */
+/** Presión de vapor de la mezcla (bar), Raoult ideal (el ácido acético con agua no es ideal y su vapor forma dímeros:
+ * simplificación). */
 export function pVapor(m: Masa, T: number) {
-  const { xIPA, xAgua } = fraccionesMolares(m);
-  return xIPA * pSatIPA(T) + xAgua * pSatAgua(T);
+  const { xAc, xAgua } = fraccionesMolares(m);
+  return xAc * pSatAcetico(T) + xAgua * pSatAgua(T);
 }
 
 /** Temperatura de ebullición de la mezcla a la presión p (bar a). Infinity si no hay volátiles. */
 export function tEbullicion(m: Masa, p: number) {
-  const { xIPA, xAgua } = fraccionesMolares(m);
-  if (xIPA + xAgua < 1e-6) return Infinity;
+  const { xAc, xAgua } = fraccionesMolares(m);
+  if (xAc + xAgua < 1e-6) return Infinity;
   let lo = -20;
-  let hi = 200;
+  let hi = 250;
   for (let i = 0; i < 40; i++) {
     const mid = (lo + hi) / 2;
-    if (xIPA * pSatIPA(mid) + xAgua * pSatAgua(mid) > p) hi = mid;
+    if (xAc * pSatAcetico(mid) + xAgua * pSatAgua(mid) > p) hi = mid;
     else lo = mid;
   }
   return (lo + hi) / 2;
 }
 
-/** Fracción en masa de IPA en el vapor que sale de la mezcla a T. */
-export function fraccionIPAVapor(m: Masa, T: number) {
-  const { xIPA, xAgua } = fraccionesMolares(m);
-  const pi = xIPA * pSatIPA(T) * P.mmIPA;
+/** Fracción en masa de ácido acético en el vapor que sale de la mezcla a T. */
+export function fraccionAceticoVapor(m: Masa, T: number) {
+  const { xAc, xAgua } = fraccionesMolares(m);
+  const pi = xAc * pSatAcetico(T) * P.mmAcetico;
   const pa = xAgua * pSatAgua(T) * P.mmAgua;
   return pi + pa > 0 ? pi / (pi + pa) : 1;
 }
 
 /** Calor latente de la mezcla de vapor (J/kg). */
-export const hVap = (fIPA: number) => fIPA * P.hVapIPA + (1 - fIPA) * P.hVapAgua;
+export const hVap = (fAc: number) => fAc * P.hVapAcetico + (1 - fAc) * P.hVapAgua;
 
-/** Disolvente (IPA + agua, kg) y fracción de agua del disolvente. */
+/** Disolvente (ácido acético + agua, kg) y fracción de agua del disolvente. */
 export function disolvente(m: Masa) {
-  const d = m.ipa + m.agua;
+  const d = m.acetico + m.agua;
   return { d, w: d > 0 ? m.agua / d : 0 };
 }
 
-/** Sobresaturación relativa del AX-33: c/S − 1. */
+/** Sobresaturación relativa del AAS: c/S − 1. */
 export function sobresaturacion(m: Masa, T: number) {
   const { d, w } = disolvente(m);
   if (d < 1) return 0;
-  return m.ax33 / d / solubilidad(T, w) - 1;
+  return m.aas / d / solubilidad(T, w) - 1;
 }
 
-/** Cuántos kg de AX-33 caben disueltos. */
-export function ax33Soluble(m: Masa, T: number) {
+/** Cuántos kg de AAS caben disueltos. */
+export function aasSoluble(m: Masa, T: number) {
   const { d, w } = disolvente(m);
   return d * solubilidad(T, w);
+}
+
+/** Cuántos kg de ácido salicílico caben disueltos (VE: una fracción de lo que cabe de AAS). */
+export function salicilicoSoluble(m: Masa, T: number) {
+  return aasSoluble(m, T) * P.solSalF;
 }
 
 export const redondea = (x: number, d = 1) => Math.round(x * 10 ** d) / 10 ** d;

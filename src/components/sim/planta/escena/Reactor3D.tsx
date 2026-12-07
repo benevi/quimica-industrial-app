@@ -86,7 +86,7 @@ function Pale() {
   );
 }
 
-/** Saco de 25 kg (0,58 × 0,38 m), abombado, con una banda impresa. */
+/** Saco de 20 kg (0,58 × 0,38 m), abombado, con una banda impresa. */
 function Saco({ position, giro = 0 }: { position: [number, number, number]; giro?: number }) {
   return (
     <group position={position} rotation={[0, giro, 0]}>
@@ -235,7 +235,7 @@ export function Reactor3D({ s, vivo, animar, pulsar, luz }: { s: State; vivo: Re
   matCamisa.color.set(tinte);
 
   // Líquido
-  const cristal = s.rec["R-501"].m.ax33s;
+  const cristal = s.rec["R-501"].m.aasS;
   const fCristal = Math.min(1, cristal / KG_LECHOSO);
   const { color, opacidad } = colorLiquido(nv.aspecto, fCristal);
   const matLiq = useMemo(() => new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.15, metalness: 0, side: THREE.DoubleSide, depthWrite: false }), []);
@@ -336,7 +336,7 @@ export function Reactor3D({ s, vivo, animar, pulsar, luz }: { s: State; vivo: Re
 
   // Sacos: los que quedan en el palé y el que se está cargando
   const cargando = s.tareas.find((x) => x.tipo === "saco");
-  const quedan = Math.max(0, 12 - s.registros.sacos - (cargando ? 1 : 0));
+  const quedan = Math.max(0, P.sacos - s.registros.sacos - (cargando ? 1 : 0));
   const sembrando = s.tareas.find((x) => x.tipo === "sembrar");
   const bc = EQ.bocaCarga;
 
@@ -464,7 +464,7 @@ export function Reactor3D({ s, vivo, animar, pulsar, luz }: { s: State; vivo: Re
           </mesh>
         ))}
       </group>
-      {/* Palé de sacos de AX-31 en el suelo, en la zona de materias primas (se retira cuando ya no quedan sacos) */}
+      {/* Palé de sacos de ácido salicílico en el suelo, en la zona de materias primas (se retira cuando ya no quedan sacos) */}
       <group position={EQ.palet} visible={quedan > 0 || !!cargando} {...pulsar("palet")}>
         <Pale />
         {Array.from({ length: quedan }, (_, i) => {

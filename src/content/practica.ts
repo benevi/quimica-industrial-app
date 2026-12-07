@@ -20,17 +20,17 @@ const AUDITORIA: Practica = { href: "/simulador/auditoria", label: "Auditar hoja
 const FDS: Practica = { href: "/fds", label: "Practicar con fichas de seguridad", detalle: "Lee fichas de práctica y responde qué EPI, qué hacer ante un vertido y qué no mezclar." };
 
 const SERVICIOS = LOTE("Pasos 1 «Comprobaciones previas» y 5 «Agitar y calentar»: inspecciona el vidrio, comprueba vapor, agua de torre y nitrógeno, y sube el vapor de la camisa por escalones para no dar un choque térmico al vidrio.");
-const INERTIZAR = LOTE("Pasos 2 «Inertización», 3 «Carga de IPA» y 4 «Carga de sólido»: tres ciclos de vacío y nitrógeno hasta O₂ < 2 %, carga por vacío con la pinza de tierra y el tubo buzo cubierto, y carga de sacos con barrido de N₂.");
-const REACCION = LOTE("Paso 7 «Adición dosificada»: cambia la camisa de vapor a agua (drenar y soplar antes), y dosifica B-32 desde la esfera HV-511 con FV-511 a 170 L/h y la masa entre 60 y 65 °C.");
-const CALENTAR = LOTE("Paso 5 «Agitar y calentar» y paso 8 «Reflujo»: vapor directo en la camisa con la reductora PCV-501, por escalones de presión, y reflujo suave mirando el tubo de vidrio SG-522.");
-const DESTILAR = LOTE("Pasos 8 «Reflujo» y 10 «Destilación»: reflujo total con HV-522 y después destilado al receptor D-524 por SG-523 hasta dejar el reactor en 1500 L.");
-const CRISTALIZAR = LOTE("Pasos 12 «Antidisolvente y siembra» y 13 «Cristalización»: agua desde la esfera HV-512 hasta la primera turbidez, siembra, y enfriamiento con agua de torre a 8 °C/h hasta 30 °C.");
+const INERTIZAR = LOTE("Pasos 2 «Inertización», 3 «Carga de ácido acético» y 4 «Carga de sólido»: tres ciclos de vacío y nitrógeno hasta O₂ < 2 %, carga por vacío con la pinza de tierra y el tubo buzo cubierto, y carga de sacos con barrido de N₂.");
+const REACCION = LOTE("Paso 7 «Adición dosificada»: cambia la camisa de vapor a agua (drenar y soplar antes), y dosifica el anhídrido acético desde la esfera HV-511 con FV-511 a 165 L/h y la masa entre 60 y 65 °C.");
+const CALENTAR = LOTE("Paso 5 «Agitar y calentar» y paso 8 «Postreacción a 80 °C»: vapor directo en la camisa con la reductora PCV-501, por escalones de presión, y una hora a 78 °C o más con la camisa cerrada.");
+const DESTILAR = LOTE("Paso 10 «Destilación a vacío»: 300 L de ácido acético al receptor D-524 por SG-523 con la cabeza a unos 150 mbar, para que la masa hierva a unos 65–70 °C; en la limpieza (paso 18), reflujo total con HV-522.");
+const CRISTALIZAR = LOTE("Pasos 12 «Primera agua y siembra» y 13 «Cristalización»: agua desde la esfera HV-512 hasta la primera turbidez sin pasar de 62 °C, siembra con AAS, y enfriamiento con agua de torre a 8 °C/h hasta 30 °C.");
 const FILTRO_SECADOR = LOTE("Pasos 14 «Preparar el aislamiento», 15 «Descarga» y 16 «Lavado y secado» con el filtro-secador FN-551: filtrar, lavar la torta, soplar con nitrógeno, secar a vacío y medir la pérdida por secado (LOD).");
 const CENTRIFUGA = LOTE("Pasos 15 «Descarga» y 16 «Lavado y secado» con la centrífuga C-552 (elige ese destino al empezar): cargas de unos 180 kg, lavado y escurrido de cada carga y rasqueteo al FN-551.");
-const ENVASAR = LOTE("Paso 17 «Envasado»: bidones de 50 kg con doble bolsa, pesada y etiqueta, y cálculo del rendimiento frente a los 364,6 kg teóricos.");
-const LIMPIAR = LOTE("Paso 18 «Limpieza y cierre»: reflujo de IPA, vaciado a T-541, inspección del vidrio por la mirilla y etiqueta de estado del equipo.");
+const ENVASAR = LOTE("Paso 17 «Envasado»: bidones de 50 kg con doble bolsa, pesada y etiqueta, y cálculo del rendimiento frente a los 287,0 kg teóricos.");
+const LIMPIAR = LOTE("Paso 18 «Limpieza y cierre»: reflujo de ácido acético a unos 118 °C, vaciado a T-541, inspección del vidrio por la mirilla y etiqueta de estado del equipo.");
 const HOJA = LOTE("Todo el lote: anota cada dato cuando lo lees, firma cada paso y, al cerrar, calidad compara tu hoja con lo que guardó el sistema.");
-const IPC = LOTE("Paso 9 «Control en proceso (IPC)»: toma la muestra con el reflujo en marcha y espera el resultado (B-32 ≤ 0,5 %) antes de seguir.");
+const IPC = LOTE("Paso 9 «Control en proceso (IPC)»: toma la muestra con la masa caliente y agitada y espera el resultado (ácido salicílico ≤ 0,5 %) antes de seguir.");
 
 export const practicas: Record<string, Practica[]> = {
   "reactor-y-servicios": [SERVICIOS, AVERIA("Falta de vapor", "al calentar (paso 5)")],
@@ -41,7 +41,7 @@ export const practicas: Record<string, Practica[]> = {
   "incendio-y-atex": [INERTIZAR, AVERIA("Presión baja de nitrógeno", "al reinertizar tras la carga de sólido (paso 4)")],
   "alarmas-y-enclavamientos": [REACCION, AVERIA("FV-511 pegada", "en la adición (paso 7)")],
   "lazos-de-control": [REACCION, AVERIA("FV-511 pegada", "en la adición (paso 7)")],
-  "calor-vapor-intercambiadores": [CALENTAR, AVERIA("Purgador atascado", "en el reflujo (paso 8)")],
+  "calor-vapor-intercambiadores": [CALENTAR, AVERIA("Purgador atascado", "al calentar a 80 °C para la postreacción (paso 8)")],
   "frio-y-refrigeracion": [CRISTALIZAR, AVERIA("Agua de torre caliente", "al enfriar en la cristalización (paso 13)")],
   "medidas-de-proceso": [AVERIA("Sonda de temperatura congelada", "en la adición (paso 7)"), AVERIA("SG-523 empañado", "en la destilación (paso 10)")],
   "balanzas-y-pesada": [ENVASAR],

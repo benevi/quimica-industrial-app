@@ -7,7 +7,7 @@ import type { ReguladoraId, ValvulaId } from "@/sim/vidrio";
 
 export type AccionCampo =
   | "agitador" | "bomba" | "boca" | "saco" | "sembrar" | "muestraIPC" | "muestraLOD" | "inspeccion" | "etiqueta" | "sonda"
-  | "rearmar" | "pinzaIBC" | "pinzaB32" | "cambiarIBC" | "ceroFQ" | "centrifuga" | "rasquetear" | "palas" | "camisaFN"
+  | "rearmar" | "pinzaIBC" | "pinzaAnhidrido" | "cambiarIBC" | "ceroFQ" | "centrifuga" | "rasquetear" | "palas" | "camisaFN"
   | "envasar" | "luzMirilla" | "mirarMirilla";
 
 export type Ficha = {
@@ -54,8 +54,8 @@ export const FICHAS: readonly Ficha[] = [
   ficha("palet", {
     grupo: "Reactor",
     titulo: "Palé de sacos",
-    nombre: "Palé de sacos de AX-31",
-    queEs: "Un palé de madera con 12 sacos de 25 kg de AX-31, el sólido de partida (300 kg en total). Espera en el suelo, en la zona de materias primas, aparte de la planta.",
+    nombre: "Palé de sacos de ácido salicílico",
+    queEs: "Un palé de madera con 11 sacos de 20 kg de ácido salicílico, el sólido de partida (220 kg en total). Espera en el suelo, en la zona de materias primas, aparte de la planta.",
     paraQue: "En el paso 4 los sacos se suben uno a uno a la plataforma de carga y se vacían por la boca, con la boca abierta y el barrido de N₂. Cuando se acaban, el palé se retira.",
     valvulas: [],
     lecturas: [],
@@ -83,7 +83,7 @@ export const FICHAS: readonly Ficha[] = [
     grupo: "Reactor",
     titulo: "Boca de carga",
     nombre: "Boca de carga DN 500",
-    paraQue: "Por aquí entran los sacos de AX-31 y la semilla. Solo se abre a presión atmosférica y con el barrido de N₂.",
+    paraQue: "Por aquí entran los sacos de ácido salicílico y la semilla de AAS. Solo se abre a presión atmosférica y con el barrido de N₂.",
     valvulas: ["HV-501B", "HV-532"],
     lecturas: ["XI-BOCA", "PI-501G", "AI-501"],
     acciones: ["boca", "saco", "sembrar"],
@@ -103,14 +103,14 @@ export const FICHAS: readonly Ficha[] = [
     lecturas: ["LI-511", "PI-511", "FI-511", "ZI-511"],
     acciones: [],
   }),
-  ficha("B32", {
+  ficha("ANH", {
     grupo: "Depósitos de adición",
-    titulo: "Contenedor de B-32",
-    nombre: "Contenedor de la disolución de B-32",
-    paraQue: "De aquí aspira la esfera HV-511 la disolución de B-32 (168 kg). Antes, la pinza de tierra.",
+    titulo: "Bidón de anhídrido acético",
+    nombre: "Bidón de anhídrido acético",
+    paraQue: "De aquí aspira la esfera HV-511 el anhídrido acético (195 kg, unos 180 L). Es inflamable, corrosivo y nocivo: va en circuito cerrado. Antes, la pinza de tierra.",
     valvulas: ["HV-511A"],
     lecturas: [],
-    acciones: ["pinzaB32"],
+    acciones: ["pinzaAnhidrido"],
   }),
   ficha("HV-512", {
     grupo: "Depósitos de adición",
@@ -125,12 +125,12 @@ export const FICHAS: readonly Ficha[] = [
   ficha("P-531", { grupo: "Servicios", valvulas: ["HV-531", "HV-511P", "HV-512P", "HV-551P"], lecturas: ["PI-531"], acciones: ["bomba"] }),
   ficha("IBC", {
     grupo: "Servicios",
-    titulo: "PPV de IPA",
-    nombre: "PPV de 2-propanol (IPA)",
+    titulo: "PPV de ácido acético",
+    nombre: "PPV de ácido acético glacial",
     queEs:
       "PPV: contenedor de 1000 L con jaula (en otras plantas lo llaman IBC, del inglés intermediate bulk container). Está en el suelo, en la zona de materias primas, aparte de la planta.",
     paraQue:
-      "El IPA se aspira desde el PPV con la lanza, la manguera y el vacío del reactor; el contador FQ-503 mide lo que entra. Antes de abrir, la pinza de tierra a la jaula.",
+      "El ácido acético se aspira desde el PPV con la lanza, la manguera y el vacío del reactor; el contador FQ-503 mide lo que entra. Antes de abrir, la pinza de tierra a la jaula.",
     valvulas: ["HV-503"],
     lecturas: ["FQ-503", "LI-PPV"],
     acciones: ["pinzaIBC", "ceroFQ", "cambiarIBC"],
@@ -166,7 +166,7 @@ export const FICHAS: readonly Ficha[] = [
     grupo: "Aislamiento",
     titulo: "Bidones",
     nombre: "Bidones de producto",
-    queEs: "Bidones donde se envasa el AX-33 seco que sale del filtro-secador FN-551.",
+    queEs: "Bidones donde se envasa el AAS seco que sale del filtro-secador FN-551.",
     paraQue: "En el paso 17 se llenan uno a uno bajo la descarga HV-551D, se pesan en la báscula y se etiquetan.",
     valvulas: ["HV-551D"],
     lecturas: ["WI-ENV"],
@@ -193,8 +193,8 @@ const TUBERIA: Record<Servicio, { nombre: string; paraQue: string }> = {
   agua: { nombre: "agua", paraQue: "Agua de torre para enfriar la camisa o el condensador (ida o retorno), o agua purificada para la esfera HV-512." },
   n2: { nombre: "nitrógeno", paraQue: "Nitrógeno: quita el oxígeno (inertiza), rompe el vacío y empuja líquidos sin meter aire. Los venteos sacan gas a la cabeza o al lavador." },
   vacio: { nombre: "vacío", paraQue: "Une el equipo con la bomba de vacío P-531 para aspirar líquidos o bajar la presión." },
-  proceso: { nombre: "proceso", paraQue: "Lleva disolvente o reactivo del proceso (IPA, disolución de B-32) hacia el reactor o una esfera." },
-  vaporProceso: { nombre: "vapores", paraQue: "Por aquí suben los vapores de IPA del reactor al condensador E-521, y sale el gas hacia el vacío o el venteo." },
+  proceso: { nombre: "proceso", paraQue: "Lleva disolvente o reactivo del proceso (ácido acético, anhídrido acético) hacia el reactor o una esfera." },
+  vaporProceso: { nombre: "vapores", paraQue: "Por aquí suben los vapores de ácido acético del reactor al condensador E-521, y sale el gas hacia el vacío o el venteo." },
   condensado: { nombre: "condensado", paraQue: "Líquido que vuelve del condensador (reflujo o destilado), o el agua que sale de la camisa (condensado del vapor, drenaje)." },
   suspension: { nombre: "suspensión", paraQue: "Sale por el fondo del reactor: la suspensión de cristal va al filtro-secador, a la centrífuga o a T-541; abajo, el producto seco va a los bidones." },
   aguasMadres: { nombre: "aguas madres", paraQue: "Líquido que queda al separar el cristal en el filtro-secador o la centrífuga, camino de T-541." },
