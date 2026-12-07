@@ -59,7 +59,31 @@ procedimiento de fabricación: en planta manda el procedimiento vigente (SOP).
 | La primera agua puede calentar mucho la mezcla | Una práctica de laboratorio avisa de que puede hervir por el anhídrido que sobra | [CCSF](https://fog.ccsf.edu/~pherrman/documents/aspirin.pdf) | Buscador |
 | El ácido salicílico es la impureza principal | Impureza C de la monografía 0309 de la Ph. Eur. | [BP 2013](https://www.drugfuture.com/Pharmacopoeia/BP2013/data/6893.html), [Ph. Eur. 7.0](https://www.drugfuture.com/Pharmacopoeia/EP7/DATA/0309E.PDF) | Buscador. **Los límites no coinciden entre ediciones**: el de la hoja (≤ 0,15 %) es de la SOP ficticia (VE) |
 
-## 5. Lo que no se ha encontrado
+## 5. Fichas de seguridad del lote (`src/content/fds.ts`)
+
+Las tres fichas nuevas (ácido acético, anhídrido acético y ácido salicílico) usan estos datos. El Reglamento CLP y sus
+adaptaciones se leyeron en las copias del DOUE que publica el BOE (EUR-Lex pedía una comprobación de navegador).
+
+| Afirmación | Valor | Fuente | Estado |
+|---|---|---|---|
+| Ácido acético, anexo VI | 607-002-00-6, CE 200-580-7: Flam. Liq. 3 H226; Skin Corr. 1A H314; límites específicos: 1A ≥ 90 %, 1B del 25 al 90 %, Skin Irrit. 2 y Eye Irrit. 2 del 10 al 25 %; sin cambios en las adaptaciones revisadas | [CLP, DOUE L 353 de 2008](https://www.boe.es/doue/2008/353/L00001-01355.pdf) y adaptaciones posteriores | Leído en la fuente |
+| Anhídrido acético, anexo VI | 607-008-00-9, CE 203-564-8: Flam. Liq. 3 H226; Acute Tox. 4 (*) H302 y H332; Skin Corr. 1B H314; límites específicos para disoluciones (STOT SE 3 H335 a partir del 5 %, entre otros). Sin H312 ni H330 armonizados | Mismas fuentes | Leído en la fuente. El H330 de algunas fichas es clasificación de notificantes (visto en el buscador) |
+| Ácido salicílico, anexo VI | 607-732-00-5, CE 200-712-3: Acute Tox. 4 H302; Eye Dam. 1 H318; Repr. 2 H361d. Lo añadió la 13.ª adaptación, Reglamento (UE) 2018/1480, aplicable desde el 1/5/2020 | [Reglamento (UE) 2018/1480](https://www.boe.es/doue/2018/251/L00001-00012.pdf) | Leído en la fuente |
+| Texto de H361d | «Se sospecha que daña al feto.» | Anexo III del CLP | Leído en la fuente |
+| Consejos P | Se usa la redacción vigente (P201, P305+P351+P338, P310…). Los consejos nuevos P203, P317 o P318 aún no están en ninguna adaptación adoptada (revisadas las 21.ª, 22.ª y 23.ª) | Adaptaciones 2024/197, 2024/2564 y 2025/1222 | Leído en la fuente |
+| VLA del ácido acético | VLA-ED 10 ppm (25 mg/m³) y VLA-EC 20 ppm (50 mg/m³), VLI | [INSST, LEP 2026](https://www.insst.es/documents/94886/8404970/LEP+2026.pdf/afbc6afa-3826-dcf0-9802-275a3f2059c4) | Leído en la fuente |
+| VLA del anhídrido acético | VLA-ED 5 ppm (21 mg/m³), sin VLA-EC | INSST, LEP 2026 | Leído en la fuente |
+| VLA del ácido salicílico | No tiene; el ácido acetilsalicílico, VLA-ED 5 mg/m³ | INSST, LEP 2026 | Leído en la fuente |
+| Datos físicos y DL50 del ácido acético | Fusión 17 °C, inflamación 39 °C, explosividad 6,0–17 % vol, presión de vapor 1,47 kPa a 20 °C, miscible; DL50 oral en rata 3310 mg/kg | [INSST, DLEP 119](https://www.insst.es/documents/94886/431980/DLEP+119+%C3%81cido+ac%C3%A9tico++A%C3%B1o+2018.pdf/1d5b5a9a-4438-4105-8b77-3e68196f2701) | Leído en la fuente |
+| Fusión del anhídrido y del ácido salicílico | Unos −73 °C y 159 °C | NIST WebBook (C108247, C69727) | Leído en la fuente |
+| Inflamación y explosividad del anhídrido (49 °C; 2,7–10,3 % vol); inflamación y solubilidad del ácido salicílico (157 °C; 2 g/L) | Fichas ICSC 0209 y 0563 | [ICSC 0209](https://inchem.org/documents/icsc/icsc/eics0209.htm), [ICSC 0563](https://inchem.org/documents/icsc/icsc/eics0563.htm) | Buscador; las fichas lo dicen |
+| Transporte | UN 2789 ácido acético glacial y UN 1715 anhídrido acético: clase 8, riesgo subsidiario 3, grupo II, número de peligro 83. El ácido salicílico no está en la tabla A | [ADR 2025, BOE-A-2025-77](https://www.boe.es/boe/dias/2025/01/03/pdfs/BOE-A-2025-77.pdf) | Leído en la fuente |
+| Precursor de drogas | Anhídrido acético: categoría 2, subcategoría 2A, del anexo I del Reglamento (CE) 273/2004, desde el Reglamento (UE) 1258/2013 | [Reglamento (UE) 1258/2013](https://www.boe.es/doue/2013/330/L00021-00029.pdf) | Leído en la fuente |
+
+No se han leído las fichas completas de un proveedor; los materiales de los guantes y los filtros quedan para la FDS de
+cada proveedor, y la ficha lo dice.
+
+## 6. Lo que no se ha encontrado
 
 - El calor de acetilación medido por calorimetría (se usa el recalculado con la ley de Hess).
 - La solubilidad del AAS en ácido acético y en sus mezclas con agua.

@@ -210,7 +210,7 @@ patents.google.com ni las páginas de ECHA. Antes de escribir código hay que le
 | Energía de activación de la hidrólisis: 57,8 kJ/mol | [J. Therm. Anal. Calorim. 2021](https://link.springer.com/doi/10.1007/s10973-021-11065-x) | Buscador |
 | Ph. Eur. 0049: impureza K (4-aminofenol) ≤ 50 ppm; J ≤ 10 ppm; no especificadas ≤ 0,05 %; total ≤ 0,2 % | Copia de la monografía (Ph. Eur. 10.0, 04/2018:0049) | Buscador; hay que leer el texto vigente |
 | El 4-aminofenol se oxida al aire a productos rosa o violeta | [PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/PLIKAWJENQZMHA-UHFFFAOYSA-N), [CAMEO](https://cameochemicals.noaa.gov/report?key=CH3929) | Buscador |
-| Anhídrido acético, armonizado en el anexo VI (607-008-00-9): Flam. Liq. 3 H226, Acute Tox. 4 H302 + H312 + H332, Skin Corr. 1B H314 | Agregador NextSDS e [INRS, ficha 219](https://inrs.fr/dam/ficheTox/FicheFicheTox/FICHETOX_219-1.pdf) | Buscador; **hay que confirmarlo en el anexo VI**, porque algún notificante pone H330 |
+| Anhídrido acético, armonizado en el anexo VI (607-008-00-9): Flam. Liq. 3 H226, Acute Tox. 4 H302 + H312 + H332, Skin Corr. 1B H314 | Agregador NextSDS e [INRS, ficha 219](https://inrs.fr/dam/ficheTox/FicheFicheTox/FICHETOX_219-1.pdf) | Buscador. **Corregido el 7/12/2026** tras leer el anexo VI: es H226, H302, H332 y H314, sin H312; el H330 es solo de algunos notificantes (ver `docs/fuentes/simulador-aspirina.fuentes.md`) |
 | 4-aminofenol, armonizado (612-127-00-4): Acute Tox. 4 H302 y H332, Muta. 2 H341, Aquatic Acute 1 H400, Aquatic Chronic 1 H410 | Documento de [ECHA](https://chesar.echa.europa.eu/documents/10162/0020acd0-d93c-4ccd-dc78-b6d20ea0bdfb) | Buscador, con la tabla mal extraída: **hay que confirmarlo** |
 
 **No encontrado** (quedaría como VE y se diría):
