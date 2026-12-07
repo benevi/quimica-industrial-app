@@ -10,4 +10,4 @@ for (let i = 0; i <= 24; i++) {
   const r = (D.R.r * i) / 24;
   perfilTapa.push([r, D.yTapaEn(r)]);
 }
-console.log(JSON.stringify({ R: D.R, yTapa: D.yTapa, EQ: D.EQ, bocas: D.BOCAS_TAPA, perfilTapa, yEntreplanta: D.Y_ENTREPLANTA }, null, 1));
+console.log(JSON.stringify({ R: D.R, yTapa: D.yTapa, EQ: D.EQ, bocas: D.BOCAS_TAPA, perfilTapa, yEntreplanta: D.Y_ENTREPLANTA, E521: D.E521 }, null, 1));

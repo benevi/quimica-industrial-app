@@ -7,7 +7,7 @@ import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { State } from "@/sim/vidrio";
-import { ACERO, ACERO_OSCURO, AZUL, ROJO } from "./comun";
+import { ACERO, ACERO_OSCURO, AZUL, INOX, ROJO } from "./comun";
 import { VALVULAS_3D, type Valvula3D } from "./disposicion";
 import type { Pulsar } from "./tipos";
 
@@ -35,7 +35,7 @@ function Valvula({ v, pos, obj, realce, pulsar }: { v: Valvula3D; pos: number; o
         <sphereGeometry args={[0.2, 8, 6]} />
       </mesh>
       {/* Cuerpo */}
-      <mesh material={ACERO_OSCURO}>
+      <mesh material={INOX}>
         <sphereGeometry args={[reg ? 0.08 : 0.065, 14, 10]} />
       </mesh>
       <group quaternion={q}>

@@ -1,14 +1,16 @@
 "use client";
 
 // Resto de la planta: suelo, entreplanta, estructura, filtro-secador FN-551, centrífuga C-552, tanque de aguas madres
-// T-541, bomba de vacío P-531, zona de materias primas (PPV de IPA y palé), contenedor de B-32 y bidones de producto. Formas sencillas y procedurales.
+// T-541, bomba de vacío P-531, zona de materias primas (PPV de IPA y palé), contenedor de B-32 y bidones de producto. Lo que
+// se ve por dentro o se mueve es geometría de código; bridas, patas, motores y bocas vienen de equipos.glb (Blender).
 
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { niveles, type State } from "@/sim/vidrio";
-import { ACERO, ACERO_OSCURO, ESTRUCTURA, NEGRO, PINTURA, REJILLA, SUELO, VIDRIO, torno } from "./comun";
+import { ACERO, ACERO_OSCURO, ESTRUCTURA, INOX, NEGRO, REJILLA, SUELO, VIDRIO, torno } from "./comun";
 import { EQ, R, RED, Y_ENTREPLANTA, type V3 } from "./disposicion";
+import { Pieza } from "./modelos";
 import type { Pulsar } from "./tipos";
 
 const CORTE_INI = (80 * Math.PI) / 180;
@@ -208,15 +210,7 @@ function FN551({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsa
   return (
     <group position={[x, 0, z]} {...pulsar("FN-551")}>
       <Sombra p={[0, 0, 0]} r={1.05} />
-      {[0, 1, 2, 3].map((k) => {
-        const a = (k * Math.PI) / 2 + Math.PI / 4;
-        return (
-          <mesh key={k} material={ACERO_OSCURO} position={[0.78 * Math.cos(a), 0.15, 0.78 * Math.sin(a)]}>
-            <boxGeometry args={[0.08, 0.3, 0.08]} />
-          </mesh>
-        );
-      })}
-      <mesh geometry={geo.casco} material={camisaOn ? CAMISA_FN : ACERO} />
+      <mesh geometry={geo.casco} material={camisaOn ? CAMISA_FN : INOX} />
       <mesh geometry={geo.interior} material={INTERIOR} />
       {/* Placa filtrante perforada con la tela encima; debajo, la cámara del filtrado */}
       <CapaCorte r={ri} y0={yFondo - 0.05} y1={yFondo} material={PLACA} />
@@ -234,13 +228,10 @@ function FN551({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsa
           </mesh>
         ))}
       </group>
-      {/* Motor de las palas y boca lateral de descarga */}
-      <mesh material={PINTURA} position={[0, 2.2, 0]}>
-        <cylinderGeometry args={[0.18, 0.18, 0.4, 18]} />
-      </mesh>
-      <mesh material={ACERO} position={[0.86, 0.9, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.1, 0.1, 0.12, 16]} />
-      </mesh>
+      {/* Bridas, patas, motorreductor de las palas, cilindros hidráulicos, bocas y descarga (equipos.glb) */}
+      <Suspense fallback={null}>
+        <Pieza nodo="FN-551" />
+      </Suspense>
     </group>
   );
 }
@@ -281,10 +272,7 @@ function C552({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsar
   return (
     <group position={[x, 0, z]} {...pulsar("C-552")}>
       <Sombra p={[0, 0, 0]} r={0.9} />
-      <mesh material={PINTURA} position={[0, 0.15, 0]}>
-        <boxGeometry args={[1.5, 0.3, 1.5]} />
-      </mesh>
-      <mesh geometry={geo.casco} material={ACERO} />
+      <mesh geometry={geo.casco} material={INOX} />
       <group ref={cesta} position={[0, yc + hc / 2, 0]}>
         <mesh geometry={geo.cesta} material={ACERO_OSCURO} />
         {[0, 1, 2, 3, 4, 5].map((k) => (
@@ -313,9 +301,13 @@ function C552({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsar
         <boxGeometry args={[0.04, hc - 0.1, 0.12]} />
       </mesh>
       {/* Salida lateral de sólidos hacia el FN-551 */}
-      <mesh material={ACERO} position={[0.62, 0.9, 0.3]} rotation={[0, 0, Math.PI / 2]}>
+      <mesh material={INOX} position={[0.62, 0.9, 0.3]} rotation={[0, 0, Math.PI / 2]}>
         <cylinderGeometry args={[0.09, 0.09, 0.12, 16]} />
       </mesh>
+      {/* Bancada azul con amortiguadores, motor y cubrecorreas, brida de la tapa y bocas (equipos.glb) */}
+      <Suspense fallback={null}>
+        <Pieza nodo="C-552" />
+      </Suspense>
     </group>
   );
 }
@@ -356,21 +348,17 @@ function T541({ s, pulsar }: { s: State; pulsar: Pulsar }) {
   return (
     <group position={[x, 0, z]} {...pulsar("T-541")}>
       <Sombra p={[0, 0, 0]} r={1.0} />
-      <mesh geometry={geo.casco} material={PINTURA} />
+      <mesh geometry={geo.casco} material={INOX} />
       <mesh geometry={geo.interior} material={INTERIOR} />
       {hL > 0.01 && (
         <mesh material={AGUAS_MADRES} position={[0, 0.27 + hL / 2, 0]}>
           <cylinderGeometry args={[r - 0.025, r - 0.025, hL, 36, 1, false, CORTE_INI, CORTE_LEN]} />
         </mesh>
       )}
-      {[0, 1, 2].map((k) => {
-        const a = (k * 2 * Math.PI) / 3 + 0.4;
-        return (
-          <mesh key={k} material={ACERO_OSCURO} position={[(r - 0.1) * Math.sin(a), 0.125, (r - 0.1) * Math.cos(a)]}>
-            <boxGeometry args={[0.1, 0.25, 0.1]} />
-          </mesh>
-        );
-      })}
+      {/* Patas, refuerzos, boca de hombre y tubuladuras (equipos.glb) */}
+      <Suspense fallback={null}>
+        <Pieza nodo="T-541" />
+      </Suspense>
     </group>
   );
 }
@@ -384,20 +372,12 @@ function P531({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsar
   });
   return (
     <group position={[x, y, z]} {...pulsar("P-531")}>
-      <mesh material={ACERO_OSCURO} position={[0, 0.05, 0]}>
-        <boxGeometry args={[1.1, 0.1, 0.5]} />
-      </mesh>
-      <mesh material={ACERO} position={[-0.25, 0.32, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.22, 0.22, 0.35, 20]} />
-      </mesh>
-      <mesh material={PINTURA} position={[0.22, 0.3, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.17, 0.17, 0.45, 20]} />
-      </mesh>
-      <mesh ref={vent} material={NEGRO} position={[0.47, 0.3, 0]}>
+      {/* Bancada, bomba de anillo líquido y motor azul (equipos.glb); el ventilador gira si está en marcha */}
+      <Suspense fallback={null}>
+        <Pieza nodo="P-531" />
+      </Suspense>
+      <mesh ref={vent} material={NEGRO} position={[0.79, 0.34, 0]}>
         <boxGeometry args={[0.03, 0.3, 0.06]} />
-      </mesh>
-      <mesh material={ACERO} position={[0, 0.5, 0]}>
-        <cylinderGeometry args={[0.05, 0.05, 0.4, 10]} />
       </mesh>
     </group>
   );

@@ -1095,6 +1095,10 @@ export interface Textura3D {
 export const modelos3d: { file: string; what: string }[] = [
   { file: "r501.glb", what: "Reactor R-501: brida de la tapa con su corona de abrazaderas, bocas y motorreductor" },
   { file: "esfera.glb", what: "Esferas HV-511 y HV-512: bridas azules y soporte de tubo de inoxidable" },
+  {
+    file: "equipos.glb",
+    what: "Condensador E-521 (bridas, cabezales y bastidor), receptor D-524, filtro-secador FN-551, centrífuga C-552, tanque T-541 y bomba P-531",
+  },
 ];
 
 export const polyhavenUrl = (id: string) => `https://polyhaven.com/a/${id}`;

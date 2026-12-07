@@ -44,8 +44,29 @@ El motor (`src/sim/vidrio/`), la hoja fija, la guía, las fichas, la mirilla con
    - en código: tapa y parte alta del R-501 en azul, turbina de 1100 mm y pilares, barandillas y pórtico de
      inoxidable pulido;
    - sin hacer: la iluminación precalculada en textura (*baked*); la sombra de contacto ya asienta los equipos.
-3. **Capturas de antes y después** para Victor (`docs/plan/capturas-vidrio/blender-*.jpg`). Si le gusta, se hace el resto: condensador E-521, D-524, servicios,
-   FN-551, C-552, válvulas y estructura.
+3. **Capturas de antes y después** para Victor (`docs/plan/capturas-vidrio/blender-*.jpg`).
+4. **Resto de equipos en el mismo estilo** (pedido por Victor el 7/12/2026). **Hecho el 7/12/2026**: el mismo script
+   genera `public/planta/equipos.glb` (533 KB; con todo, `public/planta` pesa unos 1,7 MB), con un nodo por equipo
+   que se pulsa como antes:
+   - `E-521`, en las coordenadas del condensador (el código lo inclina): bridas azules en los extremos del vidrio y en
+     la unión central de los dos tramos, placas tubulares, cabezales abombados de inoxidable con sus tornillos y las
+     tubuladuras del agua de torre, y bridas azules con contrabrida en las bocas de vapores, venteo y salida;
+   - `E-521-bastidor`, en coordenadas de la escena: bastidor de tubo de inoxidable sobre la entreplanta con cruces de
+     San Andrés, cunas y almohadillas azules bajo el vidrio;
+   - `D-524`: bridas azules arriba y abajo del vidrio, fondo y tapa de inoxidable atornillados, bocas y soporte de tres
+     patas de tubo pulido con topes azules;
+   - `FN-551`: bridas de la placa filtrante y de la tapa (cortadas como el casco), patas, motorreductor azul de las
+     palas, cilindros hidráulicos con su yugo, tubuladuras de la tapa, aro de la mirilla y boca de descarga; el casco
+     pasa a inoxidable (sigue en color cobre con la camisa caliente);
+   - `C-552`: bancada azul con amortiguadores, motor vertical azul con cubrecorreas, brida de la tapa, bisagra y bocas;
+     el casco pasa a inoxidable;
+   - `T-541`: casco de inoxidable, patas, refuerzos, boca de hombre con abrazaderas y tubuladuras;
+   - `P-531`: bancada, cuerpo de inoxidable de la bomba de anillo líquido y motor azul con aletas; el ventilador que
+     dice si está en marcha sigue en código, dentro de su tapa abierta;
+   - en código: bridas azules en los tramos de vidrio SG-522, SG-523 y los goteos, y cuerpo de inoxidable en las
+     válvulas (los volantes siguen siendo rojos o azules y giran como antes).
+   Capturas de antes (izquierda) y después (derecha) en `docs/plan/capturas-vidrio/blender-equipos-*.jpg`. Sin hacer:
+   la iluminación precalculada y paredes o chapa en la entreplanta.
 
 ## Reglas
 
