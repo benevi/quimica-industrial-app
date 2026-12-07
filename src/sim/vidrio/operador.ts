@@ -273,7 +273,7 @@ function ciclosReactor(op: Operador, n: number, pMax: number) {
   op.hacer({ tipo: "bombaVacio", marcha: false });
 }
 
-/** Carga IPA del IBC por vacío hasta `litros` en FQ-503 (empieza despacio hasta cubrir el tubo buzo). */
+/** Carga IPA del PPV por vacío hasta `litros` en FQ-503 (empieza despacio hasta cubrir el tubo buzo). */
 function cargarIPA(op: Operador, litros: number) {
   const s = op.s;
   op.hacer({ tipo: "pinza", id: "ibc", conectada: true });
@@ -298,12 +298,12 @@ function cargarIPA(op: Operador, litros: number) {
       op.v("HV-503", 0);
       op.espera(10);
       op.hacer({ tipo: "cambiarIBC" });
-      op.hasta(() => !s.tareas.some((x) => x.tipo === "ibc"), 900, "cambio de IBC");
+      op.hasta(() => !s.tareas.some((x) => x.tipo === "ibc"), 900, "cambio de PPV");
       // El vacío ha ido bajando con la carga: se repasa antes de seguir
       if (pR(s) > 0.35) {
         op.hacer({ tipo: "bombaVacio", marcha: true });
         op.v("HV-531", 100);
-        op.hasta(() => pR(s) < 0.2, 3600, "vacío tras el cambio de IBC");
+        op.hasta(() => pR(s) < 0.2, 3600, "vacío tras el cambio de PPV");
         op.v("HV-531", 0);
         op.hacer({ tipo: "bombaVacio", marcha: false });
       }

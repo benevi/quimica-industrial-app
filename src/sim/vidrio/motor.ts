@@ -148,7 +148,7 @@ function tareas(s: State) {
     } else if (x.tipo === "ibc") {
       s.ibcLitros = P.ibc;
       s.ibcUsados++;
-      nuevoEvento(s, `IBC ${s.ibcUsados} conectado.`);
+      nuevoEvento(s, `PPV ${s.ibcUsados} conectado.`);
     } else if (x.tipo === "bidon") {
       const k = llenarBidon(s);
       nuevoEvento(s, `Bidón ${s.envasado.bidones.length}: ${k.toFixed(1).replace(".", ",")} kg.`);
@@ -285,7 +285,7 @@ export function actuarEn(s: State, a: Accion): Resultado {
       if (!v) return no(`No existe la válvula ${a.id}.`);
       const obj = cl(a.abrir, 0, 100);
       if (a.id === "HV-506" && obj > 0 && vaporEnCamisa(s)) return no(ENCLAVAMIENTOS.fondo);
-      if (a.id === "HV-503" && obj > 0 && s.tareas.some((x) => x.tipo === "ibc")) return no("Estás cambiando el IBC: espera a tener la lanza en el nuevo.");
+      if (a.id === "HV-503" && obj > 0 && s.tareas.some((x) => x.tipo === "ibc")) return no("Estás cambiando el PPV: espera a tener la lanza en el nuevo.");
       v.obj = obj;
       return ok;
     }
@@ -340,8 +340,8 @@ export function actuarEn(s: State, a: Accion): Resultado {
       return ok;
     }
     case "cambiarIBC":
-      if (s.valvulas["HV-503"].pos > 0.5) return no("Cierra HV-503 antes de sacar la lanza del IBC.");
-      if (s.tareas.some((x) => x.tipo === "ibc")) return no("Ya estás cambiando el IBC.");
+      if (s.valvulas["HV-503"].pos > 0.5) return no("Cierra HV-503 antes de sacar la lanza del PPV.");
+      if (s.tareas.some((x) => x.tipo === "ibc")) return no("Ya estás cambiando el PPV.");
       s.tareas.push({ tipo: "ibc", fin: s.t + P.cambioIBC });
       return ok;
     case "ponerACeroFQ503":
@@ -519,7 +519,7 @@ export function lecturas(s: State): Record<string, Lectura> {
   L("ZI-501S", "Abertura de PCV-501", s.reguladoras["PCV-501"].pos, "%", 0);
   L("ZI-501W", "Abertura de TV-501", s.reguladoras["TV-501"].pos, "%", 0);
   L("FQ-503", "Contador de carga de IPA", s.fq503, "L", 0);
-  L("LI-IBC", "IPA que queda en el IBC", s.ibcLitros, "L", 0);
+  L("LI-PPV", "IPA que queda en el PPV", s.ibcLitros, "L", 0);
   L("FI-521", "Agua de torre al condensador (rotámetro)", (s.interno.aguaCond ?? 0) * 3.6, "m³/h", 1);
   L("TI-521", "Agua de salida del condensador", tAguaCondSalida(s), "°C");
   L("LI-524", "Graduación de D-524", vol(s, "D-524"), "L", 0);

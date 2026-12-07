@@ -41,7 +41,7 @@ camino por la centrífuga C-552 cuando cambia).
 |---|---|---|
 | 1 | Comprobaciones previas | 1 min |
 | 2 | Inertización (3 ciclos de vacío y N₂) | 36 min |
-| 3 | Carga de 2400 L de IPA por vacío desde IBC | 1,2 h |
+| 3 | Carga de 2400 L de IPA por vacío desde PPV (contenedor de 1000 L con jaula; IBC en otras plantas) | 1,2 h |
 | 4 | Carga de 300 kg de AX-31 por la boca con barrido de N₂ | 44 min |
 | 5 | Agitar y calentar a 60 °C con vapor por escalones | 1,2 h |
 | 6 | Preparar HV-511 (168 kg de solución de B-32) | 7 min |
@@ -207,6 +207,15 @@ Por qué el escalón de 1 bar g funciona y el de golpe no: con la pared a 15 °C
 - Con el venteo abierto se hierve a la presión atmosférica: el vapor barre el N₂ por el condensador.
 - Calor latente del IPA: 663 kJ/kg (recalculado con NIST); del agua, 2256 kJ/kg (Engineering ToolBox).
 - Condensador: 25 m² (VE del plan) con U = 400 W/(m²·K) (DDPS, leído) y 20 m³/h de agua (VE).
+- En la escena 3D (7/12/2026, petición de Victor) el condensador es un haz tubular horizontal de vidrio: carcasa de
+  0,56 m de diámetro y 3 m de largo (3,5 m con los cabezales), inclinado unos 3° hacia la salida de condensado. Los
+  vapores entran por arriba en el extremo alto y condensan por fuera de los tubos, dentro de la carcasa de vidrio; el agua
+  de torre va por dentro de los tubos y entra y sale por los cabezales (en contracorriente). De Dietrich QVF ofrece las
+  dos disposiciones según el modelo (producto en la carcasa o en los tubos); no se ha leído la ficha de un modelo concreto.
+  Las medidas son VE: 25 m² son unos 165 tubos de 16 mm de diámetro y 3 m de largo.
+- El PPV de IPA y el palé de sacos esperan en el suelo, en la zona de materias primas, aparte de la planta. El IPA sube
+  por una manguera y una tubería fija unos 5 m hasta la boca del reactor (como `zIPA`); los sacos se suben a la plataforma
+  de carga junto a la boca.
   - TAH-521 salta a 45 °C (VE). Sin agua, el vapor sale por el venteo y se pierde.
 - Tubos de vidrio SG-522 y SG-523: «nada» por debajo de 1 L/h, «gotas», y «chorro» desde 300 L/h (VE).
 - Fin de la destilación: 120 s sin destilado después de 500 L.

@@ -15,7 +15,7 @@ En planta manda el procedimiento vigente (SOP).
 |---|---|
 | «Reactor vitrificado con camisa» | R-501, acero con vidrio por dentro, unos 6300 L. Choque térmico, estática y cuidado del vidrio son parte del juego. |
 | «Dos depósitos de adición de 200 L de vidrio con vacío y nitrógeno» | HV-511 y HV-512, esferas de vidrio graduadas. Se llenan aspirando con vacío y se descargan por gravedad, con la ayuda del N₂ si hace falta. El nivel se lee en la graduación. |
-| «Condensador, tubos de vidrio para ver el flujo de los disolventes» | Condensador de serpentín de vidrio E-521 y tramos de vidrio SG-522 (retorno al reactor) y SG-523 (al receptor): se ve si gotea, si corre o si no baja nada. |
+| «Condensador, tubos de vidrio para ver el flujo de los disolventes» | Condensador de vidrio E-521 (haz tubular horizontal, inclinado hacia la salida; cambio pedido por Victor el 7/12/2026) y tramos de vidrio SG-522 (retorno al reactor) y SG-523 (al receptor): se ve si gotea, si corre o si no baja nada. |
 | «Válvulas reguladoras como manuales» | Una reguladora de vapor (presión), una de agua y la de dosificación desde HV-511, que el operador mueve en manual o deja en automático. Todo lo demás es manual, de campo. |
 | «Servicios directos de agua, vapor, nitrógeno» | La camisa recibe vapor o agua de torre directamente, nunca a la vez. El cambio de uno a otro se hace a mano: cerrar, drenar el condensado, soplar con N₂ y abrir el otro. |
 | «Aguas madres, filtro o centrífuga» | Descarga a filtro-secador FN-551 o a centrífuga C-552. Aguas madres a T-541. |
@@ -43,7 +43,7 @@ En planta manda el procedimiento vigente (SOP).
 |---|---|---|---|
 | 1 | Comprobaciones previas | Reactor limpio y seco, sin daños visibles en el vidrio por la mirilla; pinzas de puesta a tierra; servicios disponibles; válvula de fondo cerrada; receptor y T-541 con hueco; etiquetas | Lista de arranque |
 | 2 | Inertización | 3 ciclos: vacío con la bomba de anillo líquido hasta ≤ 100 mbar abs (VE) y N₂ hasta presión atmosférica; O₂ < 2 % (SOP ficticia) | Ciclos de vacío y N₂: C = C₀·(P_baja/P_alta)ⁿ |
-| 3 | Carga de IPA | Aspirar 2400 L (VE) por vacío desde contenedores IBC con la lanza, conectada a tierra; parar al volumen | Carga por vacío, estática, contador |
+| 3 | Carga de IPA | Aspirar 2400 L (VE) por vacío desde contenedores PPV (1000 L con jaula, lo que en otras plantas se llama IBC) con la lanza, conectada a tierra; parar al volumen | Carga por vacío, estática, contador |
 | 4 | Carga de sólido | Romper el vacío con N₂; abrir la boca de carga con barrido de N₂; cargar AX-31 en sacos con EPI; cerrar y reinertizar | Carga de sólidos, polvo, O₂ al abrir |
 | 5 | Agitar y calentar | Agitador a la velocidad de la hoja; vapor a la camisa **por escalones de presión**; disolver a 60 °C | Choque térmico, condensado, Q = U·A·ΔT |
 | 6 | Preparar HV-511 | Aspirar por vacío la disolución de B-32 (unos 180 L, VE) desde su contenedor; romper con N₂; leer la graduación | Depósito de adición de vidrio: vacío, N₂ y graduación |

@@ -58,7 +58,7 @@ export function trasvases(s: State, dt: number) {
   const pRe = pR(s);
   const ocupado = (tipo: string) => s.tareas.some((x) => x.tipo === tipo);
 
-  // 1. IPA del IBC al reactor por vacío, con la lanza y el contador FQ-503
+  // 1. IPA del PPV (el IBC de otras plantas) al reactor por vacío, con la lanza y el contador FQ-503
   const aIPA = ap(s, "HV-503");
   if (aIPA > 0) {
     const H = metros(P.pAtm - pRe, RHO.ipa) - P.zIPA;
@@ -76,18 +76,18 @@ export function trasvases(s: State, dt: number) {
       if (sinBuzo) reg.caudalMaxSinBuzo = Math.max(reg.caudalMaxSinBuzo, Q * 60);
       if (!s.pinzas.ibc) {
         reg.sinPinza += dt;
-        estatica(s, "Carga de IPA sin la pinza de tierra del IBC conectada.");
+        estatica(s, "Carga de IPA sin la pinza de tierra del PPV conectada.");
       }
       if (sinBuzo && Q * 60 > 30) estatica(s, `Carga de IPA a ${Math.round(Q * 60)} L/min con el tubo buzo sin cubrir (máximo 30 de la SOP).`);
       s.interno.cargandoIPA = 1;
     } else if (H > 0 && s.ibcLitros <= 0.01 && !ocupado("ibc")) {
-      // IBC vacío con la válvula abierta: el vacío aspira aire por la lanza
+      // PPV vacío con la válvula abierta: el vacío aspira aire por la lanza
       const n = 2 * aIPA * dt;
       s.gasR.nO2 += n * P.o2Aire;
       s.gasR.nN2 += n * (1 - P.o2Aire);
       if (!s.interno.aireIBC && R.m.ipa > 50) {
         reg.aireConDisolvente++;
-        nuevoEvento(s, "El IBC se ha vaciado con la válvula abierta: entra aire por la lanza.", "aviso");
+        nuevoEvento(s, "El PPV se ha vaciado con la válvula abierta: entra aire por la lanza.", "aviso");
       }
       s.interno.aireIBC = 1;
     }
