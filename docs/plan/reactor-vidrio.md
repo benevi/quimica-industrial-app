@@ -241,4 +241,4 @@ Los parámetros son todos nuevos.
    - su pantalla y sus rutas;
    - los botones «Practicar» y las misiones, que pasan al lote nuevo conservando sus ids;
    - las lecciones que nombran el R-204 como ejemplo se revisan.
-4. **Revisión con Victor** con capturas y, con su ok, publicación. Capturas del lote de AAS hechas el 7/12/2026 (`docs/plan/revision-simulador-aas.md`); falta su respuesta y su ok para publicar.
+4. **Revisión con Victor** con capturas y, con su ok, publicación. Capturas del lote de AAS hechas el 7/12/2026 (`docs/plan/revision-simulador-aas.md`); con su ok, publicado solo en GitHub Pages el mismo día.

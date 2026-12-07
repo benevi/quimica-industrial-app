@@ -33,4 +33,6 @@ lecturas y la revisión final cuadran con `docs/simulador-vidrio.md`. Detalle me
 4. Ok para publicar la edición completa con el simulador nuevo en Netlify (`npm run export:completa`) y en GitHub Pages
    (`npm run export:pages`, rama `gh-pages`). Sin ese ok no se publica nada.
 
-Estado: capturas hechas; pendiente de la respuesta de Victor.
+Estado: Victor dio el ok el 7/12/2026 para publicar solo en GitHub Pages. Publicado ese día en
+https://benevi.github.io/quimica-industrial-app/ (rama `gh-pages`, desde la rama de trabajo tras fusionar el PR #79).
+Netlify no se ha tocado: sigue con la versión anterior.
