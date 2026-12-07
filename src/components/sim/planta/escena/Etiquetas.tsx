@@ -18,6 +18,7 @@ import * as THREE from "three";
 import type { Lectura, State } from "@/sim/vidrio";
 import { lecturas, niveles } from "@/sim/vidrio";
 import { valorLectura } from "../Controles";
+import { fichaDe } from "../fichas";
 import { capasFN } from "./Equipos3D";
 import { NOMBRE_SERVICIO } from "./comun";
 import { EQ, POS, R, RED, VALVULAS_3D, nivelR, type V3 } from "./disposicion";
@@ -122,23 +123,53 @@ export function Proyector({ capa }: { capa: React.RefObject<HTMLDivElement | nul
           break;
         }
       }
-      if (puesto === null && it.fija) puesto = 0;
+      if (puesto === null && it.fija) {
+        // No cabe en ningún sitio libre, pero no se esconde: se queda en su punto y reserva su sitio igualmente.
+        puesto = 0;
+        ocupado.push({ x0: it.x - w / 2, y0: it.y - h / 2, x1: it.x + w / 2, y1: it.y + h / 2 });
+      }
       if (puesto === null) {
         it.el.style.visibility = "hidden";
         continue;
       }
       it.el.style.visibility = "visible";
       it.el.style.transform = `translate3d(${it.x.toFixed(1)}px, ${(it.y + puesto).toFixed(1)}px, 0) translate(-50%, -50%)`;
+      // Línea guía hasta lo que nombra (válvulas y nombres al pasar el ratón): así no hay duda de a qué volante va.
+      const linea = it.el.querySelector<HTMLElement>(":scope > [data-linea]");
+      const punta = it.el.dataset.punta;
+      if (linea && punta) {
+        const [a, b2, c2] = punta.split(",").map(Number);
+        v.set(a, b2, c2).project(camera);
+        const dx = ((v.x + 1) / 2) * size.width - it.x;
+        const dy = ((1 - v.y) / 2) * size.height - (it.y + puesto);
+        const len = Math.hypot(dx, dy);
+        if (len < 10) linea.style.display = "none";
+        else {
+          linea.style.display = "block";
+          linea.style.width = `${len.toFixed(1)}px`;
+          linea.style.transform = `rotate(${Math.atan2(dy, dx).toFixed(4)}rad)`;
+        }
+      }
     }
   });
   return null;
 }
 
 /** Contenedor de una etiqueta anclada a un punto de la escena. `fija`: no se esconde aunque esté tapada o pise a otra. */
-function Ancla({ p, z, prio, fija = false, caja, children }: { p: V3; z: number; prio: number; fija?: boolean; caja?: string; children: React.ReactNode }) {
+function Ancla({ p, z, prio, fija = false, caja, punta, children }: { p: V3; z: number; prio: number; fija?: boolean; caja?: string; punta?: V3; children: React.ReactNode }) {
   return (
-    <div data-p={p.join(",")} data-prio={prio} data-fija={fija ? "1" : "0"} data-caja={caja} className="absolute left-0 top-0" style={{ visibility: "hidden", zIndex: z }}>
-      {children}
+    <div data-p={p.join(",")} data-prio={prio} data-fija={fija ? "1" : "0"} data-caja={caja} data-punta={punta?.join(",")} className="absolute left-0 top-0" style={{ visibility: "hidden", zIndex: z }}>
+      {punta && (
+        <span
+          aria-hidden
+          data-linea
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[1.5px] origin-left bg-[#e8edf4] shadow-[0_0_0_1px_rgba(12,16,24,0.55)]"
+          style={{ display: "none" }}
+        >
+          <span className="absolute -right-[3px] -top-[2.25px] h-[6px] w-[6px] rounded-full bg-[#e8edf4] shadow-[0_0_0_1px_rgba(12,16,24,0.6)]" />
+        </span>
+      )}
+      <div className="relative">{children}</div>
     </div>
   );
 }
@@ -159,10 +190,17 @@ type Props = {
   mirar: boolean;
   /** Equipos cuyo detalle (graduación del vidrio, capas del filtro) se ve. */
   detalle: (id: string) => boolean;
+  /** Lo que está bajo el ratón y el punto 3D donde está. */
+  sobre: { id: string; p: V3 | null } | null;
+  /** Punto donde se pulsó lo elegido (para los objetos sin posición propia). */
+  puntoSel: V3 | null;
+  /** Luz de la mirilla encendida. */
+  luz: boolean;
 };
 
-export const EQUIPOS_ETIQUETA: { id: string; nombre: string; lectura: (L: Record<string, Lectura>, s: State) => string; dy?: number }[] = [
+export const EQUIPOS_ETIQUETA: { id: string; nombre: string; lectura: (L: Record<string, Lectura>, s: State) => string; dy?: number; titulo?: string }[] = [
   { id: "R-501", nombre: "Reactor", lectura: (L) => `${valorLectura(L["TI-501"])} °C · ${valorLectura(L["LI-501"])} L`, dy: 2.0 },
+  { id: "mirilla", titulo: "Mirilla del R-501", nombre: "Visor y luz", lectura: () => "", dy: 0.55 },
   { id: "HV-511", nombre: "Esfera B-32", lectura: (L) => `${valorLectura(L["LI-511"])} L`, dy: 0.62 },
   { id: "HV-512", nombre: "Esfera agua", lectura: (L) => `${valorLectura(L["LI-512"])} L`, dy: 0.62 },
   { id: "E-521", nombre: "Condensador", lectura: (L) => `${valorLectura(L["TI-521"])} °C`, dy: 1.15 },
@@ -218,7 +256,33 @@ function Rotulo({ texto, oscuro = false }: { texto: string; oscuro?: boolean }) 
   );
 }
 
-export function Etiquetas({ s, equipoVisible, valvulaVisible, redes, seleccion, objetivo, onElegir, animar, mirar, detalle }: Props) {
+/** Objetos que ya tienen su propia etiqueta (equipos con código y válvulas). */
+const CON_ETIQUETA = new Set<string>([...EQUIPOS_ETIQUETA.map((e) => e.id), ...VALVULAS_3D.map((v) => v.id)]);
+
+/** Nombre al pasar el ratón (o al elegir) de lo que no tiene etiqueta propia: palé, plataforma, tuberías, boca, camisa… */
+function Nombre({ id, p, elegido, onElegir }: { id: string; p: V3; elegido: boolean; onElegir: (id: string) => void }) {
+  const f = fichaDe(id);
+  if (!f) return null;
+  // El nombre largo manda; debajo, el código si lo tiene (HV-505E, M-501…).
+  const titulo = f.nombre;
+  const sub = f.titulo === f.id && /\d/.test(f.id) ? f.id : null;
+  return (
+    <Ancla p={[p[0], p[1] + 0.3, p[2]]} z={6} prio={PRIO.activo + 1} fija punta={p}>
+      <button
+        type="button"
+        tabIndex={-1}
+        onClick={() => onElegir(id)}
+        className={`pointer-events-auto max-w-[260px] rounded-[8px] border bg-surface/95 px-2 py-1 text-left leading-tight shadow-sm ${elegido ? "border-accent ring-2 ring-accent/40" : "border-line-strong"}`}
+      >
+        <span className="block text-[0.8rem] font-semibold text-ink">{titulo}</span>
+        {sub && <span className="block text-[0.72rem] text-muted">{sub}</span>}
+        {!elegido && <span className="block text-[0.7rem] text-muted">Pulsa para ver qué es</span>}
+      </button>
+    </Ancla>
+  );
+}
+
+export function Etiquetas({ s, equipoVisible, valvulaVisible, redes, seleccion, objetivo, onElegir, animar, mirar, detalle, sobre, puntoSel, luz }: Props) {
   const L = lecturas(s);
   const nR = niveles(s)["R-501"];
   const fn = detalle("FN-551") ? capasFN(s) : null;
@@ -236,7 +300,7 @@ export function Etiquetas({ s, equipoVisible, valvulaVisible, redes, seleccion, 
         const p = POS[e.id];
         const activo = seleccion === e.id || objetivo === e.id;
         if (!p || !(activo || equipoVisible(e.id))) return null;
-        const lec = e.lectura(L, s);
+        const lec = e.id === "mirilla" ? (luz ? "luz encendida" : "luz apagada") : e.lectura(L, s);
         return (
           <Ancla key={e.id} p={suma(p, e.dy ?? 0.5)} z={activo ? 4 : 2} prio={activo ? PRIO.activo : PRIO.equipo} fija={activo}>
             <button
@@ -245,7 +309,7 @@ export function Etiquetas({ s, equipoVisible, valvulaVisible, redes, seleccion, 
               onClick={() => onElegir(e.id)}
               className={`pointer-events-auto whitespace-nowrap rounded-[8px] border bg-surface/95 px-2 py-1 text-left leading-tight shadow-sm transition-colors hover:border-accent ${activo ? "border-accent ring-2 ring-accent/40" : "border-line-strong"}`}
             >
-              <span className="block font-mono text-[0.8rem] font-semibold text-ink">{e.id}</span>
+              <span className={`block text-[0.8rem] font-semibold text-ink ${e.titulo ? "" : "font-mono"}`}>{e.titulo ?? e.id}</span>
               <span className="block text-[0.72rem] text-muted">
                 {e.nombre}
                 {lec && <span className="font-mono text-ink"> · {lec}</span>}
@@ -259,7 +323,7 @@ export function Etiquetas({ s, equipoVisible, valvulaVisible, redes, seleccion, 
         if (!(activo || valvulaVisible(v.id))) return null;
         const st = estadoValvula(s, v.id);
         return (
-          <Ancla key={v.id} p={suma(v.p, DY_VALVULA[v.id] ?? 0.27)} z={activo ? 4 : 3} prio={activo ? PRIO.activo : PRIO.valvula} fija={activo}>
+          <Ancla key={v.id} p={suma(v.p, DY_VALVULA[v.id] ?? 0.27)} z={activo ? 4 : 3} prio={activo ? PRIO.activo : PRIO.valvula} fija={activo} punta={v.p}>
             <button
               type="button"
               tabIndex={-1}
@@ -316,6 +380,9 @@ export function Etiquetas({ s, equipoVisible, valvulaVisible, redes, seleccion, 
           </Ancla>
         </>
       )}
+      {/* Nombre de lo que está bajo el ratón o elegido, si no tiene etiqueta propia */}
+      {sobre && sobre.p && !CON_ETIQUETA.has(sobre.id) && sobre.id !== seleccion && <Nombre id={sobre.id} p={sobre.p} elegido={false} onElegir={onElegir} />}
+      {seleccion && !CON_ETIQUETA.has(seleccion) && (puntoSel ?? POS[seleccion]) && <Nombre id={seleccion} p={(puntoSel ?? POS[seleccion]) as V3} elegido onElegir={onElegir} />}
       <Senal p={(objetivo && POS[objetivo]) || null} animar={animar} mirar={mirar} />
     </>
   );

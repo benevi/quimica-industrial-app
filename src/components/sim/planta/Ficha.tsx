@@ -19,6 +19,7 @@ const ACCION_OBJETIVO: Record<string, AccionCampo[]> = {
   IBC: ["pinzaIBC", "cambiarIBC"],
   B32: ["pinzaB32"],
   "C-552": ["centrifuga"],
+  mirilla: ["luzMirilla", "mirarMirilla"],
 };
 
 export function Ficha({
@@ -29,6 +30,9 @@ export function Ficha({
   onCerrar,
   onIr,
   mensaje,
+  luz = false,
+  onLuz,
+  onMirar,
 }: {
   id: string;
   s: State;
@@ -37,6 +41,11 @@ export function Ficha({
   onCerrar: () => void;
   onIr: (id: string) => void;
   mensaje: string | null;
+  /** Luz de la mirilla del R-501 (estado de la pantalla). */
+  luz?: boolean;
+  onLuz?: (v: boolean) => void;
+  /** Abre la vista por la mirilla. */
+  onMirar?: () => void;
 }) {
   const f = fichaDe(id);
   const ref = useRef<HTMLDivElement>(null);
@@ -69,6 +78,12 @@ export function Ficha({
         </button>
       </div>
       <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto px-4 py-3">
+        {f.queEs && (
+          <p className="text-[0.9rem] leading-snug text-muted">
+            <span className="font-medium text-ink">Qué es: </span>
+            {f.queEs}
+          </p>
+        )}
         <p className="text-[0.9rem] leading-snug text-muted">
           <span className="font-medium text-ink">Para qué sirve: </span>
           {f.paraQue}
@@ -85,9 +100,32 @@ export function Ficha({
             {mensaje}
           </p>
         )}
-        {f.acciones.map((a) => (
-          <AccionCtl key={a} que={a} s={s} hacer={hacer} destacado={!!item && (ACCION_OBJETIVO[objetivo ?? ""] ?? []).includes(a)} />
-        ))}
+        {id === "mirilla" && (
+          <div className={`rounded-[10px] border p-2.5 ${aquiToca ? "border-accent bg-accent-soft ring-2 ring-accent/40" : "border-line bg-surface"}`}>
+            <p className="flex items-center gap-1.5 text-[0.92rem] font-medium text-ink">
+              <span aria-hidden className={`inline-block h-2.5 w-2.5 rounded-full ${luz ? "bg-[#f3e2b0] ring-2 ring-[#f3e2b0]/40" : "border-2 border-muted"}`} />
+              Luz de mirilla: {luz ? "encendida" : "apagada"}
+            </p>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              <button type="button" aria-pressed={luz} onClick={() => onLuz?.(!luz)} className="rounded-[8px] border border-line bg-surface px-2.5 py-1.5 text-sm font-medium text-ink hover:border-line-strong hover:bg-soft">
+                {luz ? "Apagar la luz" : "Encender la luz"}
+              </button>
+              <button type="button" onClick={() => onMirar?.()} className="rounded-[8px] border border-accent bg-accent px-2.5 py-1.5 text-sm font-medium text-[var(--on-accent)] hover:bg-accent-ink">
+                Mirar por la mirilla
+              </button>
+            </div>
+          </div>
+        )}
+        {id === "R-501" && (
+          <button type="button" className="text-left text-sm font-medium text-accent underline underline-offset-2" onClick={() => onIr("mirilla")}>
+            Mirilla con luz: mirar dentro e inspeccionar el vidrio
+          </button>
+        )}
+        {f.acciones
+          .filter((a) => a !== "luzMirilla" && a !== "mirarMirilla")
+          .map((a) => (
+            <AccionCtl key={a} que={a} s={s} hacer={hacer} destacado={!!item && (ACCION_OBJETIVO[objetivo ?? ""] ?? []).includes(a)} />
+          ))}
         {f.valvulas.map((v) => (
           <MandoValvula key={v} id={v as ValvulaId | ReguladoraId} s={s} hacer={hacer} destacado={objetivo === v} />
         ))}

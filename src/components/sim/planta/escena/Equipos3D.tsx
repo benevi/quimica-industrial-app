@@ -14,16 +14,16 @@ import type { Pulsar } from "./tipos";
 const CORTE_INI = (80 * Math.PI) / 180;
 const CORTE_LEN = (270 * Math.PI) / 180;
 
-const CAMISA_FN = new THREE.MeshStandardMaterial({ color: "#c08e7a", metalness: 0.4, roughness: 0.4 });
-const SOMBRA = new THREE.MeshBasicMaterial({ color: "#1d2533", transparent: true, opacity: 0.16, depthWrite: false });
-const INTERIOR = new THREE.MeshStandardMaterial({ color: "#7f8a9a", metalness: 0.5, roughness: 0.4, side: THREE.BackSide });
+const CAMISA_FN = new THREE.MeshStandardMaterial({ color: "#9a7466", metalness: 0.35, roughness: 0.55 });
+const SOMBRA = new THREE.MeshBasicMaterial({ color: "#11161d", transparent: true, opacity: 0.3, depthWrite: false });
+const INTERIOR = new THREE.MeshStandardMaterial({ color: "#5f6a79", metalness: 0.45, roughness: 0.55, side: THREE.BackSide });
 const LIQUIDO = new THREE.MeshStandardMaterial({ color: "#8fbfe8", transparent: true, opacity: 0.7, roughness: 0.15 });
 const AGUAS_MADRES = new THREE.MeshStandardMaterial({ color: "#9fb6e4", transparent: true, opacity: 0.75, roughness: 0.2 });
-const TORTA = new THREE.MeshStandardMaterial({ color: "#f1ede4", roughness: 0.95 });
-const IBC_TANQUE = new THREE.MeshStandardMaterial({ color: "#f4f6f8", transparent: true, opacity: 0.45, roughness: 0.5, depthWrite: false });
+const TORTA = new THREE.MeshStandardMaterial({ color: "#d9d3c6", roughness: 0.95 });
+const IBC_TANQUE = new THREE.MeshStandardMaterial({ color: "#cfd6de", transparent: true, opacity: 0.42, roughness: 0.6, depthWrite: false });
 const IBC_LIQ = new THREE.MeshStandardMaterial({ color: "#9ed0f2", transparent: true, opacity: 0.8 });
 const B32_MAT = new THREE.MeshStandardMaterial({ color: "#7b88a8", metalness: 0.3, roughness: 0.5 });
-const BIDON = new THREE.MeshStandardMaterial({ color: "#dfe4ea", roughness: 0.6 });
+const BIDON = new THREE.MeshStandardMaterial({ color: "#aeb6c0", metalness: 0.2, roughness: 0.6 });
 const TAPA_BIDON = new THREE.MeshStandardMaterial({ color: "#3a5bbf", roughness: 0.5 });
 
 function Sombra({ p, r }: { p: [number, number, number]; r: number }) {
@@ -35,7 +35,7 @@ function Sombra({ p, r }: { p: [number, number, number]; r: number }) {
 }
 
 /** Suelo, entreplanta con su hueco para el reactor, pilares, barandillas y el soporte de las redes de servicios. */
-function Estructura() {
+function Estructura({ pulsar }: { pulsar: Pulsar }) {
   const rejilla = useMemo(() => {
     const sh = new THREE.Shape();
     sh.moveTo(-4.4, -2.45);
@@ -67,10 +67,12 @@ function Estructura() {
         <planeGeometry args={[16, 13]} />
       </mesh>
       {/* Entreplanta (rejilla tramex, translúcida para ver lo de abajo) */}
-      <mesh geometry={rejilla} material={REJILLA} position={[0, Y_ENTREPLANTA, 0]} />
-      <lineSegments geometry={borde} position={[0, Y_ENTREPLANTA, -0.025]}>
-        <lineBasicMaterial color="#6b7587" />
+      <mesh geometry={rejilla} material={REJILLA} position={[0, Y_ENTREPLANTA, 0]} raycast={() => null} />
+      <lineSegments geometry={borde} position={[0, Y_ENTREPLANTA, -0.025]} raycast={() => null}>
+        <lineBasicMaterial color="#59626f" />
       </lineSegments>
+      {/* Pilares y barandillas: se pueden pulsar (la rejilla no, para poder pulsar lo que se ve a través) */}
+      <group {...pulsar("entreplanta")}>
       {pilares.map(([x, z]) => (
         <mesh key={`${x},${z}`} material={PINTURA} position={[x, Y_ENTREPLANTA / 2, z]}>
           <boxGeometry args={[0.14, Y_ENTREPLANTA, 0.14]} />
@@ -92,7 +94,9 @@ function Estructura() {
           <boxGeometry args={[0.04, 1.05, 0.04]} />
         </mesh>
       ))}
+      </group>
       {/* Pórtico de las redes de servicios */}
+      <group {...pulsar("servicios")}>
       {[RED.x0 - 0.15, 0, RED.x1 + 0.15].map((x) => (
         <group key={x}>
           <mesh material={PINTURA} position={[x, (Y_ENTREPLANTA + RED.n2 + 0.2) / 2, RED.z - 0.15]}>
@@ -109,6 +113,7 @@ function Estructura() {
       <mesh material={PINTURA} position={[0, RED.n2 + 0.15, RED.z - 0.15]}>
         <boxGeometry args={[RED.x1 - RED.x0 + 0.4, 0.08, 0.08]} />
       </mesh>
+      </group>
       <Sombra p={[0, 0, 0]} r={1.4} />
     </group>
   );
@@ -128,12 +133,12 @@ export function capasFN(s: State) {
   return { n, r, yFondo, hTorta, hLiq, liquidoL, seca, yTorta: yFondo + 0.02 };
 }
 
-const PLACA = new THREE.MeshStandardMaterial({ color: "#c9d1dc", metalness: 0.6, roughness: 0.35, side: THREE.DoubleSide });
+const PLACA = new THREE.MeshStandardMaterial({ color: "#9aa4b1", metalness: 0.5, roughness: 0.5, side: THREE.DoubleSide });
 const TELA_C = new THREE.MeshStandardMaterial({ color: "#46557a", roughness: 0.9, side: THREE.DoubleSide });
-const TORTA_C = new THREE.MeshStandardMaterial({ color: "#f4efe3", roughness: 0.95, side: THREE.DoubleSide });
+const TORTA_C = new THREE.MeshStandardMaterial({ color: "#ddd6c8", roughness: 0.95, side: THREE.DoubleSide });
 const TORTA_HUMEDA_C = new THREE.MeshStandardMaterial({ color: "#cfc6b4", roughness: 0.8, side: THREE.DoubleSide });
 const LIQUIDO_C = new THREE.MeshStandardMaterial({ color: "#6fa7e6", transparent: true, opacity: 0.6, roughness: 0.15, side: THREE.DoubleSide, depthWrite: false });
-const SUSPENSION_C = new THREE.MeshStandardMaterial({ color: "#e3e9f0", transparent: true, opacity: 0.85, roughness: 0.3, side: THREE.DoubleSide, depthWrite: false });
+const SUSPENSION_C = new THREE.MeshStandardMaterial({ color: "#c7d0db", transparent: true, opacity: 0.85, roughness: 0.3, side: THREE.DoubleSide, depthWrite: false });
 
 /** Capa cilíndrica cortada como el casco (sin la cuña que mira a la cámara), con sus dos caras de corte: se ve en sección. */
 function CapaCorte({ r, y0, y1, material }: { r: number; y0: number; y1: number; material: THREE.Material }) {
@@ -455,11 +460,11 @@ function B32({ s, pulsar }: { s: State; pulsar: Pulsar }) {
 }
 
 /** Bidones de producto envasado junto al FN-551 y el que se está llenando bajo la descarga. */
-function Bidones({ s }: { s: State }) {
+function Bidones({ s, pulsar }: { s: State; pulsar: Pulsar }) {
   const llenos = s.envasado.bidones;
   const llenando = s.tareas.some((t) => t.tipo === "bidon");
   return (
-    <group>
+    <group {...pulsar("bidones")}>
       {llenando && (
         <group position={[3.2, 0, 2.0]}>
           <mesh material={BIDON} position={[0, 0.3, 0]}>
@@ -484,16 +489,16 @@ function Bidones({ s }: { s: State }) {
 export function Equipos3D({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsar }) {
   return (
     <group>
-      <Estructura />
+      <Estructura pulsar={pulsar} />
       <FN551 s={s} animar={animar} pulsar={pulsar} />
       <C552 s={s} animar={animar} pulsar={pulsar} />
       <T541 s={s} pulsar={pulsar} />
       <P531 s={s} animar={animar} pulsar={pulsar} />
       <IBC s={s} pulsar={pulsar} />
       <B32 s={s} pulsar={pulsar} />
-      <Bidones s={s} />
+      <Bidones s={s} pulsar={pulsar} />
       {/* Vidrio de la mirilla del FN-551 (decorativo) */}
-      <mesh material={VIDRIO} position={[EQ.fn551[0] + 0.3, 1.97, EQ.fn551[2] - 0.2]}>
+      <mesh material={VIDRIO} position={[EQ.fn551[0] + 0.3, 1.97, EQ.fn551[2] - 0.2]} {...pulsar("FN-551")}>
         <cylinderGeometry args={[0.07, 0.07, 0.03, 16]} />
       </mesh>
     </group>

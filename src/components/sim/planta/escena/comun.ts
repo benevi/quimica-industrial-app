@@ -5,15 +5,15 @@ import type { Servicio } from "./disposicion";
 
 /** Colores de los fluidos. Sin verde (regla del proyecto); el ámbar queda para avisos. */
 export const COLOR: Record<Servicio, string> = {
-  vapor: "#d9423a",
-  agua: "#2f7de1",
-  n2: "#8f7fd6",
-  vacio: "#5d6b82",
-  proceso: "#4fb3e8",
-  vaporProceso: "#e7eef7",
-  condensado: "#62b6f0",
-  suspension: "#e9edf3",
-  aguasMadres: "#9fb6e4",
+  vapor: "#c4483f",
+  agua: "#3474c8",
+  n2: "#8a7cc8",
+  vacio: "#68778e",
+  proceso: "#4a9fd0",
+  vaporProceso: "#b9c6d6",
+  condensado: "#5aa3d8",
+  suspension: "#c4ccd6",
+  aguasMadres: "#8ea3cc",
 };
 
 export const NOMBRE_SERVICIO: Record<Servicio, string> = {
@@ -28,26 +28,26 @@ export const NOMBRE_SERVICIO: Record<Servicio, string> = {
   aguasMadres: "aguas madres",
 };
 
-export const ACERO = new THREE.MeshStandardMaterial({ color: "#b9c1cc", metalness: 0.55, roughness: 0.38 });
-export const ACERO_OSCURO = new THREE.MeshStandardMaterial({ color: "#7b8594", metalness: 0.5, roughness: 0.45 });
-export const PINTURA = new THREE.MeshStandardMaterial({ color: "#9aa6b6", metalness: 0.35, roughness: 0.45 });
-export const ESMALTE = new THREE.MeshStandardMaterial({ color: "#1b3474", metalness: 0.1, roughness: 0.12, side: THREE.BackSide });
+export const ACERO = new THREE.MeshStandardMaterial({ color: "#8e98a5", metalness: 0.5, roughness: 0.55 });
+export const ACERO_OSCURO = new THREE.MeshStandardMaterial({ color: "#5d6673", metalness: 0.45, roughness: 0.6 });
+export const PINTURA = new THREE.MeshStandardMaterial({ color: "#727f90", metalness: 0.25, roughness: 0.62 });
+export const ESMALTE = new THREE.MeshStandardMaterial({ color: "#1d3a80", metalness: 0.1, roughness: 0.2, side: THREE.BackSide });
 export const ESMALTE_PIEZA = new THREE.MeshStandardMaterial({ color: "#1f3c86", metalness: 0.1, roughness: 0.15 });
 export const VIDRIO = new THREE.MeshStandardMaterial({
-  color: "#d7e7f6",
+  color: "#bcd2e6",
   metalness: 0,
-  roughness: 0.04,
+  roughness: 0.08,
   transparent: true,
-  opacity: 0.2,
+  opacity: 0.22,
   depthWrite: false,
   side: THREE.DoubleSide,
 });
 export const VIDRIO_BORDE = new THREE.MeshBasicMaterial({ color: "#8fb2d6", transparent: true, opacity: 0.55, side: THREE.BackSide, depthWrite: false });
-export const SUELO = new THREE.MeshStandardMaterial({ color: "#cdd3dc", metalness: 0, roughness: 0.95 });
-export const REJILLA = new THREE.MeshStandardMaterial({ color: "#8e98a8", metalness: 0.3, roughness: 0.6, transparent: true, opacity: 0.3, depthWrite: false });
-export const BARANDILLA = new THREE.MeshStandardMaterial({ color: "#98a3b3", metalness: 0.2, roughness: 0.6 });
+export const SUELO = new THREE.MeshStandardMaterial({ color: "#4b535e", metalness: 0, roughness: 0.95 });
+export const REJILLA = new THREE.MeshStandardMaterial({ color: "#7b8696", metalness: 0.3, roughness: 0.7, transparent: true, opacity: 0.32, depthWrite: false });
+export const BARANDILLA = new THREE.MeshStandardMaterial({ color: "#7d8796", metalness: 0.2, roughness: 0.65 });
 export const NEGRO = new THREE.MeshStandardMaterial({ color: "#2a2f38", metalness: 0.3, roughness: 0.6 });
-export const BLANCO = new THREE.MeshStandardMaterial({ color: "#f3f5f8", metalness: 0, roughness: 0.7 });
+export const BLANCO = new THREE.MeshStandardMaterial({ color: "#cfd3d8", metalness: 0, roughness: 0.8 });
 
 /** Rojo (cerrada) y azul (abierta) de los volantes. */
 export const ROJO = "#c52a1e";

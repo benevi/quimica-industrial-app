@@ -14,6 +14,7 @@ import { GUIA, avanzarGuia, urgente } from "./guia";
 import { HojaLateral } from "./HojaLateral";
 import { Lecturas } from "./Lecturas";
 import { ListaEquipos } from "./ListaEquipos";
+import { VistaMirilla } from "./VistaMirilla";
 import type { Lote } from "./useLote";
 import { VISTA_PASO, vistaDe, type Vista } from "./escena/disposicion";
 
@@ -126,6 +127,9 @@ export function Juego({ lote, s, debeParar, onSalir, onRevisar }: { lote: Lote; 
   const [seleccion, setSeleccion] = useState<string | null>(null);
   const [lista, setLista] = useState(false);
   const [todas, setTodas] = useState(false);
+  // Luz de la mirilla del R-501 y vista por la mirilla: estado de la pantalla (el motor no los necesita).
+  const [luz, setLuz] = useState(false);
+  const [mirando, setMirando] = useState(false);
   const [vista, setVista] = useState<{ v: Vista; n: number } | null>(paso ? { v: VISTA_PASO[paso], n: 0 } : null);
   const nVista = useRef(1);
   const mover = useCallback((v: Vista | null) => {
@@ -235,7 +239,18 @@ export function Juego({ lote, s, debeParar, onSalir, onRevisar }: { lote: Lote; 
   }
 
   const ficha = seleccion ? (
-    <Ficha id={seleccion} s={s} hacer={lote.hacer} item={prefs.guiado ? item : null} onCerrar={() => setSeleccion(null)} onIr={(id) => setSeleccion(id)} mensaje={null} />
+    <Ficha
+      id={seleccion}
+      s={s}
+      hacer={lote.hacer}
+      item={prefs.guiado ? item : null}
+      onCerrar={() => setSeleccion(null)}
+      onIr={(id) => setSeleccion(id)}
+      mensaje={null}
+      luz={luz}
+      onLuz={setLuz}
+      onMirar={() => setMirando(true)}
+    />
   ) : null;
 
   return (
@@ -264,7 +279,9 @@ export function Juego({ lote, s, debeParar, onSalir, onRevisar }: { lote: Lote; 
           <div className="grid h-full grid-cols-[340px_minmax(0,1fr)] gap-3 p-3">
             <ListaEquipos s={s} seleccion={seleccion} objetivo={objetivo} onElegir={elegir} />
             <div className="min-h-0">
-              {ficha ?? (
+              {mirando ? (
+                <VistaMirilla s={s} luz={luz} onLuz={setLuz} hacer={lote.hacer} onCerrar={() => setMirando(false)} animar={!reducido} destacado={objetivo === "mirilla"} />
+              ) : ficha ?? (
                 <div className="rounded-[var(--radius-lg)] border border-line bg-surface p-4 text-sm text-muted">
                   Este navegador no puede dibujar la planta en 3D (WebGL), pero el lote se juega igual: elige un equipo o una válvula en la lista para ver
                   sus mandos y lecturas.
@@ -289,6 +306,7 @@ export function Juego({ lote, s, debeParar, onSalir, onRevisar }: { lote: Lote; 
                 onElegir={elegir}
                 animar={!reducido}
                 mirar={!!item?.espera}
+                luz={luz}
               />
             </div>
             {/* Mandos de la vista */}
@@ -317,6 +335,11 @@ export function Juego({ lote, s, debeParar, onSalir, onRevisar }: { lote: Lote; 
               </div>
             )}
             {ficha && <div className="absolute bottom-3 right-3 top-3 z-[60] flex items-start">{ficha}</div>}
+            {mirando && (
+              <div className="absolute bottom-10 left-3 top-14 z-[61] flex items-start">
+                <VistaMirilla s={s} luz={luz} onLuz={setLuz} hacer={lote.hacer} onCerrar={() => setMirando(false)} animar={!reducido} destacado={objetivo === "mirilla"} />
+              </div>
+            )}
           </>
         )}
         {lote.pausa && (

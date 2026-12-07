@@ -132,7 +132,11 @@ const tm = (s: State) => tMasaSonda(s);
 
 export const GUIA: Record<PasoId, ItemGuia[]> = {
   previas: [
-    { texto: "Inspecciona el vidrio del reactor por la mirilla, con la luz.", objetivo: "R-501", hecho: (s) => s.interno.inspeccionInicial !== undefined },
+    {
+      texto: "Pulsa la mirilla de la tapa del reactor: enciende su luz, mira dentro (limpio y seco) y pulsa «Inspeccionar el vidrio».",
+      objetivo: "mirilla",
+      hecho: (s) => s.interno.inspeccionInicial !== undefined,
+    },
     firma("previas"),
   ],
   inertizacion: [cierra("HV-532", "Comprueba que el venteo HV-532 está cerrado."), ...ciclos(3, 0.09), firma("inertizacion")],
@@ -182,7 +186,7 @@ export const GUIA: Record<PasoId, ItemGuia[]> = {
     cierra("HV-505S", "Cierra el vapor HV-505S."),
     reg("PCV-501", "Pon PCV-501 en manual al 0 %.", (s) => manCero("PCV-501", s)),
     abre("HV-505E", "Abre el venteo de la camisa HV-505E: se va el vapor que queda."),
-    espera("Mira por el corte del reactor: espera a que el sólido se disuelva (mirilla clara).", "R-501", (s) => s.rec["R-501"].m.ax31s < 1),
+    espera("Mira por la mirilla, con la luz encendida: espera a que el sólido se disuelva (líquido claro, sin grumos en el fondo).", "mirilla", (s) => s.rec["R-501"].m.ax31s < 1),
     firma("calentar"),
   ],
   prepararHV511: [
@@ -251,7 +255,7 @@ export const GUIA: Record<PasoId, ItemGuia[]> = {
     { texto: "Agitador M-501 a 60 rpm.", objetivo: "M-501", hecho: (s) => s.agitador.marcha && s.agitador.consigna >= 55 && s.agitador.consigna <= 65 },
     espera("Espera a que la masa esté a 65 °C o menos.", "TI-501", (s) => tm(s) <= 65.5),
     abre("HV-512F", "Abre HV-512F poco (unos 20 %): el agua cae despacio al reactor."),
-    espera("Mira el reactor: espera a la primera turbidez.", "R-501", (s) => sobresaturacion(s.rec["R-501"].m, s.rec["R-501"].T) >= P.turbidez || s.rec["R-501"].m.ax33s > 0.05),
+    espera("Mira por la mirilla, con la luz encendida: espera a la primera turbidez (el líquido se vela).", "mirilla", (s) => sobresaturacion(s.rec["R-501"].m, s.rec["R-501"].T) >= P.turbidez || s.rec["R-501"].m.ax33s > 0.05),
     cierra("HV-512F", "Cierra HV-512F en cuanto veas la turbidez."),
     abre("HV-532", "Abre el venteo HV-532 para la presión atmosférica."),
     abre("HV-501B", "Abre el barrido de N₂ de la boca HV-501B."),
@@ -327,7 +331,7 @@ export const GUIA: Record<PasoId, ItemGuia[]> = {
     { texto: "Calienta a reflujo: agitador, condensador, HV-522 y vapor a 1–2 bar g.", objetivo: "camisa", hecho: (s) => s.registros.reflujoLimpieza > 0 },
     espera("30 min de reflujo de limpieza.", "SG-522", (s) => s.registros.reflujoLimpieza >= 31 * 60),
     { texto: "Cierra el vapor, vacía la camisa y manda el IPA a T-541 (HV-541 y HV-506).", objetivo: "HV-541", hecho: (s) => vol(s, "R-501") < 0.05 },
-    { texto: "Inspecciona el vidrio por la mirilla.", objetivo: "R-501", hecho: (s) => s.registros.inspeccionVidrio !== null },
+    { texto: "Enciende la luz de la mirilla e inspecciona el vidrio desde la vista de la mirilla (reactor vacío).", objetivo: "mirilla", hecho: (s) => s.registros.inspeccionVidrio !== null },
     { texto: "Pon la etiqueta del reactor («Limpio» o «Fuera de servicio»).", objetivo: "R-501", hecho: (s) => s.etiqueta === "Limpio" || s.etiqueta === "Fuera de servicio" },
     firma("limpieza"),
   ],

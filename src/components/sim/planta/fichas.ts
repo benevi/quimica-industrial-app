@@ -2,18 +2,21 @@
 // acciones de campo tiene cada cosa. Todo sale de los datos del motor (EQUIPOS, VALVULAS); aquí solo se agrupa.
 
 import { EQUIPOS, VALVULAS, type InfoValvula } from "@/sim/vidrio";
+import { TUBOS, type Servicio } from "./escena/disposicion";
 import type { ReguladoraId, ValvulaId } from "@/sim/vidrio";
 
 export type AccionCampo =
   | "agitador" | "bomba" | "boca" | "saco" | "sembrar" | "muestraIPC" | "muestraLOD" | "inspeccion" | "etiqueta" | "sonda"
   | "rearmar" | "pinzaIBC" | "pinzaB32" | "cambiarIBC" | "ceroFQ" | "centrifuga" | "rasquetear" | "palas" | "camisaFN"
-  | "envasar";
+  | "envasar" | "luzMirilla" | "mirarMirilla";
 
 export type Ficha = {
   id: string;
   titulo: string;
   nombre: string;
   paraQue: string;
+  /** Qué es, en palabras de quien no lo ha visto nunca (objetos de la escena que no son equipos con código). */
+  queEs?: string;
   valvulas: (ValvulaId | ReguladoraId)[];
   lecturas: string[];
   acciones: AccionCampo[];
@@ -34,7 +37,39 @@ export const FICHAS: readonly Ficha[] = [
     grupo: "Reactor",
     valvulas: ["HV-531", "HV-532", "HV-501N", "HV-501B", "HV-503", "HV-506"],
     lecturas: ["TI-501", "TI-501A", "TI-501B", "PI-501", "PI-501G", "LI-501", "WI-501", "AI-501"],
-    acciones: ["inspeccion", "muestraIPC", "sonda", "etiqueta", "rearmar"],
+    acciones: ["muestraIPC", "sonda", "etiqueta", "rearmar"],
+  }),
+  ficha("mirilla", {
+    grupo: "Reactor",
+    titulo: "Mirilla del R-501",
+    nombre: "Mirilla con luz de la tapa",
+    queEs:
+      "Una ventana redonda de vidrio grueso en la tapa del reactor y, al lado, en otra boca, una lámpara (luz de mirilla) que alumbra dentro. El reactor es opaco: sin la luz, por la mirilla no se ve nada.",
+    paraQue:
+      "Mirar dentro sin abrir: si el sólido se ha disuelto, si hay turbidez o cristal, si cae el reflujo, el vórtice del agitador y, en la limpieza, si el vidrio tiene algún daño.",
+    valvulas: [],
+    lecturas: ["LI-501", "TI-501", "SI-501"],
+    acciones: ["luzMirilla", "mirarMirilla"],
+  }),
+  ficha("palet", {
+    grupo: "Reactor",
+    titulo: "Palé de sacos",
+    nombre: "Palé de sacos de AX-31",
+    queEs: "Un palé de madera con 12 sacos de 25 kg de AX-31, el sólido de partida (300 kg en total).",
+    paraQue: "Los sacos se cargan uno a uno por la boca de carga en el paso 4, con la boca abierta y el barrido de N₂. Cuando se acaban, el palé se retira.",
+    valvulas: [],
+    lecturas: [],
+    acciones: ["saco"],
+  }),
+  ficha("plataforma", {
+    grupo: "Reactor",
+    titulo: "Plataforma de carga",
+    nombre: "Plataforma de carga de sólidos",
+    queEs: "Una plataforma de acero a la altura de la boca de carga, sobre la entreplanta.",
+    paraQue: "Aquí se deja el palé de sacos y se pone el operador para vaciar los sacos en la boca sin levantarlos del suelo.",
+    valvulas: [],
+    lecturas: [],
+    acciones: [],
   }),
   ficha("M-501", {
     grupo: "Reactor",
@@ -101,6 +136,7 @@ export const FICHAS: readonly Ficha[] = [
     grupo: "Servicios",
     titulo: "Servicios",
     nombre: "Redes de vapor, agua de torre y nitrógeno",
+    queEs: "Las tuberías horizontales del fondo, en su pórtico: nitrógeno, vapor, agua de torre (ida y retorno), vacío y agua purificada.",
     paraQue: "Llegan de la central de servicios: vapor de red a 5,5 bar g, agua de torre a unos 25 °C y nitrógeno a 3 bar g.",
     valvulas: [],
     lecturas: ["PI-VAP", "TI-CW", "PI-N2"],
@@ -123,15 +159,66 @@ export const FICHAS: readonly Ficha[] = [
   }),
   ficha("C-552", { grupo: "Aislamiento", valvulas: ["HV-552", "HV-552L"], lecturas: ["SI-552", "LI-552"], acciones: ["centrifuga", "rasquetear"] }),
   ficha("T-541", { grupo: "Aislamiento", valvulas: ["HV-541"], lecturas: ["LI-541"], acciones: [] }),
+  ficha("bidones", {
+    grupo: "Aislamiento",
+    titulo: "Bidones",
+    nombre: "Bidones de producto",
+    queEs: "Bidones donde se envasa el AX-33 seco que sale del filtro-secador FN-551.",
+    paraQue: "En el paso 17 se llenan uno a uno bajo la descarga HV-551D, se pesan en la báscula y se etiquetan.",
+    valvulas: ["HV-551D"],
+    lecturas: ["WI-ENV"],
+    acciones: ["envasar"],
+  }),
+  ficha("entreplanta", {
+    grupo: "Planta",
+    titulo: "Entreplanta",
+    nombre: "Entreplanta y estructura",
+    queEs: "El piso de rejilla (tramex) a 3,2 m, con sus pilares y barandillas. El reactor la atraviesa y se apoya en ella con sus orejetas.",
+    paraQue: "Arriba se trabaja en la tapa del reactor, las esferas, el condensador y el receptor; abajo quedan el fondo, el filtro-secador, la centrífuga y T-541.",
+    valvulas: [],
+    lecturas: [],
+    acciones: [],
+  }),
 ];
 
 export const FICHA_POR_ID: Record<string, Ficha> = Object.fromEntries(FICHAS.map((f) => [f.id, f]));
 
 export const infoValvula = (id: string): InfoValvula | undefined => VALVULAS.find((v) => v.id === id);
 
+const TUBERIA: Record<Servicio, { nombre: string; paraQue: string }> = {
+  vapor: { nombre: "vapor", paraQue: "Lleva vapor de la red a la camisa para calentar. Va a más de 100 °C: quema." },
+  agua: { nombre: "agua", paraQue: "Agua de torre para enfriar la camisa o el condensador (ida o retorno), o agua purificada para la esfera HV-512." },
+  n2: { nombre: "nitrógeno", paraQue: "Nitrógeno: quita el oxígeno (inertiza), rompe el vacío y empuja líquidos sin meter aire. Los venteos sacan gas a la cabeza o al lavador." },
+  vacio: { nombre: "vacío", paraQue: "Une el equipo con la bomba de vacío P-531 para aspirar líquidos o bajar la presión." },
+  proceso: { nombre: "proceso", paraQue: "Lleva disolvente o reactivo del proceso (IPA, disolución de B-32) hacia el reactor o una esfera." },
+  vaporProceso: { nombre: "vapores", paraQue: "Por aquí suben los vapores de IPA del reactor al condensador E-521, y sale el gas hacia el vacío o el venteo." },
+  condensado: { nombre: "condensado", paraQue: "Líquido que vuelve del condensador (reflujo o destilado), o el agua que sale de la camisa (condensado del vapor, drenaje)." },
+  suspension: { nombre: "suspensión", paraQue: "Sale por el fondo del reactor: la suspensión de cristal va al filtro-secador, a la centrífuga o a T-541; abajo, el producto seco va a los bidones." },
+  aguasMadres: { nombre: "aguas madres", paraQue: "Líquido que queda al separar el cristal en el filtro-secador o la centrífuga, camino de T-541." },
+};
+
+/** Ficha de una tubería de la escena (id `tubo:<tramo>`): qué lleva y para qué. */
+function fichaTubo(id: string): Ficha | null {
+  const t = TUBOS.find((x) => `tubo:${x.id}` === id);
+  if (!t) return null;
+  const d = TUBERIA[t.tipo];
+  return {
+    id,
+    titulo: "Tubería",
+    nombre: `Tubería de ${d.nombre} (${t.id.replace(/-[a-z]$/, "")})`,
+    queEs: "Un tramo de tubería. En reposo se ve de acero con un tinte de lo que lleva; cuando pasa algo, se colorea y unas rayas corren en el sentido del flujo.",
+    paraQue: d.paraQue,
+    valvulas: [],
+    lecturas: [],
+    acciones: [],
+    grupo: "Tuberías",
+  };
+}
+
 /** Ficha de una válvula suelta: la propia válvula y el equipo al que pertenece. */
 export function fichaDe(id: string): Ficha | null {
   if (FICHA_POR_ID[id]) return FICHA_POR_ID[id];
+  if (id.startsWith("tubo:")) return fichaTubo(id);
   const v = infoValvula(id);
   if (!v) return null;
   return { id: v.id, titulo: v.id, nombre: v.nombre, paraQue: v.paraQue, valvulas: [v.id], lecturas: [], acciones: [], grupo: v.equipo };
@@ -149,5 +236,5 @@ export function padreDe(id: string): string | null {
 
 /** Lecturas que muestran los instrumentos de la escena cuando la guía apunta a ellos. */
 export const INSTRUMENTO_EQUIPO: Record<string, string> = {
-  "PI-501": "R-501", "TI-501": "R-501", "AI-501": "R-501", "SG-522": "SG-522", "SG-523": "SG-523",
+  "PI-501": "R-501", "TI-501": "R-501", "AI-501": "R-501", "SG-522": "SG-522", "SG-523": "SG-523", mirilla: "R-501",
 };

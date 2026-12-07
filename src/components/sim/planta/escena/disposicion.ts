@@ -83,6 +83,11 @@ export const EQ = {
   fn551: [2.0, 0, 2.0] as V3,
   c552: [-2.0, 0, 2.0] as V3,
   bocaCarga: boca(35, 0.55),
+  /** Mirilla de la tapa (visor de vidrio) y, a su lado, la luz de mirilla que alumbra dentro. */
+  mirilla: boca(140, 0.72),
+  luzMirilla: boca(176, 0.72),
+  /** Plataforma de carga de sólidos con el palé de sacos de AX-31, junto a la boca. */
+  palet: [-1.75, 5.02, 1.45] as V3,
   motor: [0, yTapa, 0] as V3,
 };
 
@@ -257,6 +262,10 @@ export const POS: Record<string, V3> = {
   "M-501": [0, yTapa + 0.6, 0],
   boca: [EQ.bocaCarga[0], EQ.bocaCarga[1] + 0.3, EQ.bocaCarga[2]],
   camisa: [-1.5, 3.6, -0.2],
+  mirilla: [EQ.mirilla[0], EQ.mirilla[1] + 0.2, EQ.mirilla[2]],
+  palet: [EQ.palet[0], EQ.palet[1] + 0.45, EQ.palet[2]],
+  plataforma: [EQ.palet[0] + 0.7, EQ.palet[1] - 0.9, EQ.palet[2] + 0.6],
+  bidones: [3.8, 0.7, 3.1],
   fondo: [0, 1.9, 0.3],
   "HV-511": EQ.hv511,
   "HV-512": EQ.hv512,

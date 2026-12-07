@@ -10,6 +10,7 @@ import * as THREE from "three";
 import type { Flujo, LineaId } from "@/sim/vidrio";
 import { COLOR } from "./comun";
 import { TUBOS, type Servicio, type Tubo, type V3 } from "./disposicion";
+import type { Pulsar } from "./tipos";
 
 let _rayasV: THREE.CanvasTexture | null = null;
 function rayasV(): THREE.CanvasTexture {
@@ -21,7 +22,7 @@ function rayasV(): THREE.CanvasTexture {
   if (g) {
     g.fillStyle = "#ffffff";
     g.fillRect(0, 0, 8, 64);
-    g.fillStyle = "#9aa3b2";
+    g.fillStyle = "#7d8594";
     g.fillRect(0, 0, 8, 20);
   }
   const t = new THREE.CanvasTexture(c);
@@ -32,12 +33,12 @@ function rayasV(): THREE.CanvasTexture {
   return t;
 }
 
-const ACERO_BASE = new THREE.Color("#a9b2bf");
+const ACERO_BASE = new THREE.Color("#848e9b");
 const matReposo = new Map<Servicio, THREE.MeshStandardMaterial>();
 function reposo(tipo: Servicio) {
   let m = matReposo.get(tipo);
   if (!m) {
-    m = new THREE.MeshStandardMaterial({ color: ACERO_BASE.clone().lerp(new THREE.Color(COLOR[tipo]), 0.32), metalness: 0.45, roughness: 0.4 });
+    m = new THREE.MeshStandardMaterial({ color: ACERO_BASE.clone().lerp(new THREE.Color(COLOR[tipo]), 0.32), metalness: 0.4, roughness: 0.55 });
     matReposo.set(tipo, m);
   }
   return m;
@@ -61,7 +62,7 @@ function segmentos(pts: V3[]): Seg[] {
   return out;
 }
 
-function Tuberia({ t, activo, animar }: { t: Tubo; activo: boolean; animar: boolean }) {
+function Tuberia({ t, activo, animar, pulsar }: { t: Tubo; activo: boolean; animar: boolean; pulsar: Pulsar }) {
   const r = t.r ?? 0.04;
   const segs = useMemo(() => segmentos(t.pts), [t.pts]);
   const codos = useMemo(() => t.pts.slice(1, -1), [t.pts]);
@@ -72,10 +73,10 @@ function Tuberia({ t, activo, animar }: { t: Tubo; activo: boolean; animar: bool
       tex.needsUpdate = true;
       tex.repeat.set(1, Math.max(1, s.len / 0.32));
       const color = new THREE.Color(COLOR[t.tipo]);
-      return new THREE.MeshStandardMaterial({ color, map: tex, emissive: color, emissiveIntensity: 0.45, roughness: 0.35, metalness: 0.1 });
+      return new THREE.MeshStandardMaterial({ color, map: tex, emissive: color, emissiveIntensity: 0.3, roughness: 0.45, metalness: 0.1 });
     });
   }, [activo, segs, t.tipo]);
-  const matCodo = useMemo(() => (activo ? new THREE.MeshStandardMaterial({ color: COLOR[t.tipo], emissive: COLOR[t.tipo], emissiveIntensity: 0.45, roughness: 0.35 }) : reposo(t.tipo)), [activo, t.tipo]);
+  const matCodo = useMemo(() => (activo ? new THREE.MeshStandardMaterial({ color: COLOR[t.tipo], emissive: COLOR[t.tipo], emissiveIntensity: 0.3, roughness: 0.45 }) : reposo(t.tipo)), [activo, t.tipo]);
   useEffect(
     () => () => {
       mats?.forEach((m) => {
@@ -93,7 +94,7 @@ function Tuberia({ t, activo, animar }: { t: Tubo; activo: boolean; animar: bool
     for (const m of mats) if (m.map) m.map.offset.y = off.current;
   });
   return (
-    <group>
+    <group {...pulsar(t.id.startsWith("red-") ? "servicios" : `tubo:${t.id}`)}>
       {segs.map((s, i) => (
         <mesh key={i} position={s.p} quaternion={s.q} material={mats ? mats[i] : reposo(t.tipo)}>
           <cylinderGeometry args={[r, r, s.len, 10, 1, true]} />
@@ -108,11 +109,11 @@ function Tuberia({ t, activo, animar }: { t: Tubo; activo: boolean; animar: bool
   );
 }
 
-export function Tuberias3D({ fl, animar }: { fl: Record<LineaId, Flujo>; animar: boolean }) {
+export function Tuberias3D({ fl, animar, pulsar }: { fl: Record<LineaId, Flujo>; animar: boolean; pulsar: Pulsar }) {
   return (
     <group>
       {TUBOS.map((t) => (
-        <Tuberia key={t.id} t={t} activo={t.lineas.some((l) => fl[l]?.activo)} animar={animar} />
+        <Tuberia key={t.id} t={t} activo={t.lineas.some((l) => fl[l]?.activo)} animar={animar} pulsar={pulsar} />
       ))}
     </group>
   );

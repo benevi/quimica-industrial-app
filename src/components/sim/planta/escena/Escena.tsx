@@ -15,7 +15,7 @@ import { Reactor3D } from "./Reactor3D";
 import { Tuberias3D } from "./Tuberias3D";
 import { Valvulas3D } from "./Valvulas3D";
 import { Vidrio3D } from "./Vidrio3D";
-import { VISTA_GENERAL, type Vista } from "./disposicion";
+import { VISTA_GENERAL, type V3, type Vista } from "./disposicion";
 import type { PropsPulsar } from "./tipos";
 
 export type PropsEscena = {
@@ -34,7 +34,24 @@ export type PropsEscena = {
   onElegir: (id: string | null) => void;
   animar: boolean;
   mirar: boolean;
+  /** Luz de la mirilla del R-501 encendida (estado de la pantalla, no del motor). */
+  luz: boolean;
 };
+
+/** Fondo de la escena: gris azulado oscuro y mate, para que la planta no deslumbre (Victor: «está todo muy blanco»). */
+const FONDO = { claro: { arriba: "#46515f", abajo: "#262e38", niebla: "#2f3843" }, oscuro: { arriba: "#2a323d", abajo: "#141a21", niebla: "#1b222b" } };
+
+function useOscuro() {
+  const [v, setV] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia("(prefers-color-scheme: dark)");
+    setV(m.matches);
+    const f = () => setV(m.matches);
+    m.addEventListener("change", f);
+    return () => m.removeEventListener("change", f);
+  }, []);
+  return v;
+}
 
 function Entorno() {
   const { gl, scene } = useThree();
@@ -42,7 +59,7 @@ function Entorno() {
     const pm = new THREE.PMREMGenerator(gl);
     const env = pm.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = env;
-    scene.environmentIntensity = 0.55;
+    scene.environmentIntensity = 0.38;
     return () => {
       scene.environment = null;
       env.dispose();
@@ -89,8 +106,13 @@ function Camara({ vista, animar }: { vista: PropsEscena["vista"]; animar: boolea
   );
 }
 
-export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, equipoVisible, valvulaVisible, redes, detalle, onElegir, animar, mirar }: PropsEscena) {
+export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, equipoVisible, valvulaVisible, redes, detalle, onElegir, animar, mirar, luz }: PropsEscena) {
   const [sobre, setSobre] = useState<string | null>(null);
+  // Punto 3D donde está el ratón (o donde se pulsó): ahí sale el nombre de lo que no tiene etiqueta propia.
+  const [puntoSobre, setPuntoSobre] = useState<V3 | null>(null);
+  const [puntoSel, setPuntoSel] = useState<{ id: string; p: V3 } | null>(null);
+  const oscuro = useOscuro();
+  const fondo = oscuro ? FONDO.oscuro : FONDO.claro;
   useEffect(() => {
     document.body.style.cursor = sobre ? "pointer" : "";
     return () => {
@@ -103,11 +125,13 @@ export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, equi
       onClick: (e: ThreeEvent<MouseEvent>) => {
         e.stopPropagation();
         if (e.delta > 6) return; // era un arrastre de cámara
+        setPuntoSel({ id, p: [e.point.x, e.point.y, e.point.z] });
         onElegir(id);
       },
       onPointerOver: (e: ThreeEvent<PointerEvent>) => {
         e.stopPropagation();
         setSobre(id);
+        setPuntoSobre([e.point.x, e.point.y, e.point.z]);
       },
       onPointerOut: () => setSobre((x) => (x === id ? null : x)),
     }),
@@ -122,6 +146,7 @@ export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, equi
   const gl = useMemo(
     () => ({
       antialias: true,
+      alpha: true,
       powerPreference: "high-performance" as const,
       preserveDrawingBuffer: false,
     }),
@@ -137,22 +162,23 @@ export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, equi
         camera={{ position: VISTA_GENERAL.pos, fov: 40, near: 0.1, far: 80 }}
         onCreated={({ gl: r }) => {
           r.toneMapping = THREE.ACESFilmicToneMapping;
-          r.toneMappingExposure = 1.05;
+          r.toneMappingExposure = 0.85;
+          r.setClearColor(0x000000, 0);
         }}
         onPointerMissed={() => onElegir(null)}
-        style={{ background: "#dde3ea" }}
+        style={{ background: `linear-gradient(180deg, ${fondo.arriba} 0%, ${fondo.abajo} 100%)` }}
       >
-        <Latido animar={animar} tick={tick} cambio={`${sobre}|${seleccion}|${objetivo}|${redes}`} />
+        <Latido animar={animar} tick={tick} cambio={`${sobre}|${seleccion}|${objetivo}|${redes}|${luz}`} />
         <Entorno />
-        <fog attach="fog" args={["#dde3ea", 24, 48]} />
-        <hemisphereLight args={["#ffffff", "#9aa5b5", 0.9]} />
-        <directionalLight position={[6, 12, 8]} intensity={1.6} />
-        <directionalLight position={[-8, 6, -4]} intensity={0.45} />
+        <fog attach="fog" args={[fondo.niebla, 26, 52]} />
+        <hemisphereLight args={["#dfe6ef", "#3a4250", 0.7]} />
+        <directionalLight position={[6, 12, 8]} intensity={1.15} />
+        <directionalLight position={[-8, 6, -4]} intensity={0.35} />
         <Camara vista={vista} animar={animar} />
         <Equipos3D s={s} animar={animar} pulsar={pulsar} />
-        <Reactor3D s={s} vivo={vivo} animar={animar} pulsar={pulsar} />
+        <Reactor3D s={s} vivo={vivo} animar={animar} pulsar={pulsar} luz={luz} />
         <Vidrio3D s={s} animar={animar} pulsar={pulsar} />
-        <Tuberias3D fl={fl} animar={animar} />
+        <Tuberias3D fl={fl} animar={animar} pulsar={pulsar} />
         <Valvulas3D s={s} realce={realce} pulsar={pulsar} />
         <Proyector capa={capa} />
       </Canvas>
@@ -168,6 +194,9 @@ export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, equi
           animar={animar}
           mirar={mirar}
           detalle={detalle}
+          sobre={sobre ? { id: sobre, p: puntoSobre } : null}
+          puntoSel={puntoSel && puntoSel.id === seleccion ? puntoSel.p : null}
+          luz={luz}
         />
       </div>
     </div>

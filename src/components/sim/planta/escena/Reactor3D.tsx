@@ -3,6 +3,7 @@
 // Reactor vitrificado R-501 en corte: se quita una cuña de la pared para ver el esmalte azul de dentro, el líquido con
 // su vórtice, el agitador girando, los cristales y la camisa con su vapor o su agua.
 
+import { RoundedBox } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
@@ -50,7 +51,115 @@ function colorLiquido(aspecto: string, fCristal: number): { color: THREE.Color; 
   return { color: claro, opacidad: 0.55 };
 }
 
-export function Reactor3D({ s, vivo, animar, pulsar }: { s: State; vivo: React.RefObject<State | null>; animar: boolean; pulsar: Pulsar }) {
+const MADERA = new THREE.MeshStandardMaterial({ color: "#7a5f45", roughness: 0.9 });
+const SACO = new THREE.MeshStandardMaterial({ color: "#a98f6b", roughness: 0.95 });
+const SACO_BANDA = new THREE.MeshStandardMaterial({ color: "#3d5189", roughness: 0.9 });
+
+/** Europalé de madera (1,2 × 0,8 m): tablas arriba y tacos debajo. */
+function Pale() {
+  return (
+    <group>
+      {[-0.5, 0, 0.5].map((x) =>
+        [-0.32, 0, 0.32].map((z) => (
+          <mesh key={`${x},${z}`} material={MADERA} position={[x, 0.03, z]}>
+            <boxGeometry args={[0.12, 0.08, 0.12]} />
+          </mesh>
+        )),
+      )}
+      {[-0.32, 0, 0.32].map((z) => (
+        <mesh key={z} material={MADERA} position={[0, 0.08, z]}>
+          <boxGeometry args={[1.2, 0.022, 0.1]} />
+        </mesh>
+      ))}
+      {[-0.34, -0.17, 0, 0.17, 0.34].map((z) => (
+        <mesh key={z} material={MADERA} position={[0, 0.1, z]}>
+          <boxGeometry args={[1.2, 0.02, 0.12]} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+/** Saco de 25 kg (0,58 × 0,38 m), abombado, con una banda impresa. */
+function Saco({ position, giro = 0 }: { position: [number, number, number]; giro?: number }) {
+  return (
+    <group position={position} rotation={[0, giro, 0]}>
+      <RoundedBox args={[0.56, 0.13, 0.37]} radius={0.055} smoothness={3} material={SACO} />
+      <mesh material={SACO_BANDA} position={[0.12, 0, 0]}>
+        <boxGeometry args={[0.07, 0.122, 0.372]} />
+      </mesh>
+    </group>
+  );
+}
+
+const LUZ_ON = new THREE.MeshStandardMaterial({ color: "#fff6e2", emissive: "#fff1d0", emissiveIntensity: 1.6, roughness: 0.3 });
+const LUZ_OFF = new THREE.MeshStandardMaterial({ color: "#4b5260", roughness: 0.4, metalness: 0.2 });
+const VISOR = new THREE.MeshStandardMaterial({ color: "#6d8fb3", transparent: true, opacity: 0.7, roughness: 0.05, metalness: 0.1 });
+const CONO = new THREE.MeshBasicMaterial({ color: "#fff3d8", transparent: true, opacity: 0.16, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+
+/**
+ * Mirilla de la tapa del R-501 (visor de vidrio con su brida) y la luz de mirilla al lado, en su propia boca. Con la luz
+ * encendida, la lámpara brilla, un cono de luz baja hasta el líquido y una luz puntual alumbra el interior.
+ */
+function Mirilla({ s, luz, pulsar }: { s: State; luz: boolean; pulsar: Pulsar }) {
+  const m = EQ.mirilla;
+  const l = EQ.luzMirilla;
+  const litros = niveles(s)["R-501"].litros;
+  const yFondo = Math.max(R.y0 + 0.15, nivelR(litros));
+  const cono = useMemo(() => {
+    const a = new THREE.Vector3(l[0], l[1] + 0.02, l[2]);
+    const b = new THREE.Vector3(0.1, yFondo, 0.05);
+    const d = b.clone().sub(a);
+    const len = d.length();
+    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, -1, 0), d.normalize());
+    const mid = a.clone().add(b).multiplyScalar(0.5);
+    return { len, q, mid: [mid.x, mid.y, mid.z] as [number, number, number] };
+  }, [l, yFondo]);
+  return (
+    <group {...pulsar("mirilla")}>
+      {/* Visor: tubuladura, brida y vidrio */}
+      <group position={m}>
+        <mesh material={ACERO} position={[0, 0.06, 0]}>
+          <cylinderGeometry args={[0.1, 0.1, 0.12, 24]} />
+        </mesh>
+        <mesh material={ACERO_OSCURO} position={[0, 0.13, 0]}>
+          <cylinderGeometry args={[0.15, 0.15, 0.03, 24]} />
+        </mesh>
+        <mesh material={VISOR} position={[0, 0.148, 0]}>
+          <cylinderGeometry args={[0.1, 0.1, 0.01, 24]} />
+        </mesh>
+        <mesh material={ACERO_OSCURO} position={[0, 0.158, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.12, 0.018, 8, 24]} />
+        </mesh>
+      </group>
+      {/* Luz de mirilla: lámpara en su propia boca, inclinada hacia dentro */}
+      <group position={l}>
+        <mesh material={ACERO} position={[0, 0.05, 0]}>
+          <cylinderGeometry args={[0.08, 0.08, 0.1, 20]} />
+        </mesh>
+        <mesh material={ACERO_OSCURO} position={[0, 0.14, 0]}>
+          <cylinderGeometry args={[0.1, 0.09, 0.1, 20]} />
+        </mesh>
+        <mesh material={luz ? LUZ_ON : LUZ_OFF} position={[0, 0.2, 0]}>
+          <cylinderGeometry args={[0.075, 0.075, 0.02, 20]} />
+        </mesh>
+        <mesh material={ACERO_OSCURO} position={[0.12, 0.16, 0]}>
+          <boxGeometry args={[0.08, 0.05, 0.05]} />
+        </mesh>
+      </group>
+      {luz && (
+        <>
+          <mesh material={CONO} position={cono.mid} quaternion={cono.q} renderOrder={4} raycast={() => null}>
+            <cylinderGeometry args={[0.07, 0.55, cono.len, 28, 1, true]} />
+          </mesh>
+          <pointLight position={[0.1, Math.min(yTapa - 0.3, yFondo + 0.9), 0.05]} color="#fff4dc" intensity={4} distance={3.2} decay={1.5} />
+        </>
+      )}
+    </group>
+  );
+}
+
+export function Reactor3D({ s, vivo, animar, pulsar, luz }: { s: State; vivo: React.RefObject<State | null>; animar: boolean; pulsar: Pulsar; luz: boolean }) {
   const nv = niveles(s)["R-501"];
   const litros = nv.litros;
   const yL = nivelR(litros);
@@ -298,9 +407,9 @@ export function Reactor3D({ s, vivo, animar, pulsar }: { s: State; vivo: React.R
           </mesh>
         </group>
         {cargando && (
-          <mesh material={BLANCO} position={[0, 0.65, 0.05]} rotation={[0.5, 0, 0.3]}>
-            <boxGeometry args={[0.42, 0.18, 0.6]} />
-          </mesh>
+          <group position={[0, 0.62, 0.05]} rotation={[0.5, 0, 0.3]}>
+            <Saco position={[0, 0, 0]} giro={Math.PI / 2} />
+          </group>
         )}
         {sembrando && (
           <mesh material={BLANCO} position={[0, 0.55, 0]}>
@@ -308,35 +417,37 @@ export function Reactor3D({ s, vivo, animar, pulsar }: { s: State; vivo: React.R
           </mesh>
         )}
       </group>
-      {/* Palé de sacos de AX-31 en la plataforma de carga (se retira cuando ya no quedan sacos) */}
-      <group position={[-1.75, 5.02, 1.45]} visible={quedan > 0 || !!cargando}>
-        <mesh material={ACERO_OSCURO} position={[0, -0.04, 0]}>
-          <boxGeometry args={[1.5, 0.06, 1.3]} />
-        </mesh>
-        <mesh material={ACERO_OSCURO} position={[0, -0.9, 0.6]}>
-          <boxGeometry args={[0.06, 1.8, 0.06]} />
-        </mesh>
-        <mesh material={ACERO_OSCURO} position={[0.7, -0.9, -0.6]}>
-          <boxGeometry args={[0.06, 1.8, 0.06]} />
-        </mesh>
-        <mesh material={ACERO_OSCURO} position={[0.7, -0.9, 0.6]}>
-          <boxGeometry args={[0.06, 1.8, 0.06]} />
-        </mesh>
-        <mesh material={ACERO_OSCURO} position={[0.1, 0.06, 0]}>
-          <boxGeometry args={[1.0, 0.1, 0.8]} />
-        </mesh>
-        {Array.from({ length: quedan }, (_, i) => (
-          <mesh key={i} material={BLANCO} position={[-0.2 + (i % 2) * 0.5, 0.18 + Math.floor(i / 4) * 0.17, -0.25 + Math.floor((i % 4) / 2) * 0.5]}>
-            <boxGeometry args={[0.44, 0.15, 0.44]} />
+      {/* Plataforma de carga de sólidos y, encima, el palé de sacos de AX-31 (se retira cuando ya no quedan sacos) */}
+      <group position={EQ.palet}>
+        <group {...pulsar("plataforma")}>
+          <mesh material={ACERO_OSCURO} position={[0, -0.04, 0]}>
+            <boxGeometry args={[1.5, 0.06, 1.3]} />
           </mesh>
-        ))}
+          {([[-0.7, 0.6], [0.7, -0.6], [0.7, 0.6]] as const).map(([x, z]) => (
+            <mesh key={`${x},${z}`} material={ACERO_OSCURO} position={[x, -0.9, z]}>
+              <boxGeometry args={[0.06, 1.8, 0.06]} />
+            </mesh>
+          ))}
+        </group>
+        <group visible={quedan > 0 || !!cargando} {...pulsar("palet")}>
+          <Pale />
+          {Array.from({ length: quedan }, (_, i) => {
+            const capa = Math.floor(i / 4);
+            const k = i % 4;
+            const j = azar(31 + i)();
+            return <Saco key={i} position={[(k % 2 ? 0.3 : -0.3) + (j - 0.5) * 0.03, 0.18 + capa * 0.135, (k < 2 ? -0.2 : 0.2) + (j - 0.5) * 0.02]} giro={(j - 0.5) * 0.08} />;
+          })}
+        </group>
       </group>
+
+      {/* Mirilla de la tapa y su luz: con la luz encendida, un cono de luz entra en el reactor */}
+      <Mirilla s={s} luz={luz} pulsar={pulsar} />
 
       {/* Orejetas de apoyo sobre la entreplanta */}
       {[45, 135, 225, 315].map((a) => {
         const r = (a * Math.PI) / 180;
         return (
-          <mesh key={a} material={ACERO_OSCURO} position={[1.24 * Math.sin(r), 3.32, 1.24 * Math.cos(r)]} rotation={[0, r, 0]}>
+          <mesh key={a} material={ACERO_OSCURO} position={[1.24 * Math.sin(r), 3.32, 1.24 * Math.cos(r)]} rotation={[0, r, 0]} {...pulsar("R-501")}>
             <boxGeometry args={[0.12, 0.24, 0.22]} />
           </mesh>
         );
