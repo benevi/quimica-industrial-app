@@ -1,14 +1,16 @@
 "use client";
 
 // Resto de la planta: suelo, entreplanta, estructura, filtro-secador FN-551, centrífuga C-552, tanque de aguas madres
-// T-541, bomba de vacío P-531, zona de materias primas (PPV de IPA y palé), contenedor de B-32 y bidones de producto. Formas sencillas y procedurales.
+// T-541, bomba de vacío P-531, zona de materias primas (PPV de IPA y palé), contenedor de B-32 y bidones de producto. Lo que
+// se ve por dentro o se mueve es geometría de código; bridas, patas, motores y bocas vienen de equipos.glb (Blender).
 
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { niveles, type State } from "@/sim/vidrio";
-import { ACERO, ACERO_OSCURO, BARANDILLA, NEGRO, PINTURA, REJILLA, SUELO, VIDRIO, torno } from "./comun";
+import { ACERO, ACERO_OSCURO, CHAPA, ESTRUCTURA, INOX, NEGRO, SUELO, VIDRIO, torno } from "./comun";
 import { EQ, R, RED, Y_ENTREPLANTA, type V3 } from "./disposicion";
+import { Pieza } from "./modelos";
 import type { Pulsar } from "./tipos";
 
 const CORTE_INI = (80 * Math.PI) / 180;
@@ -36,9 +38,32 @@ function Sombra({ p, r }: { p: [number, number, number]; r: number }) {
   );
 }
 
-/** Suelo, entreplanta con su hueco para el reactor, pilares, barandillas y el soporte de las redes de servicios. */
-function Estructura({ pulsar }: { pulsar: Pulsar }) {
-  const rejilla = useMemo(() => {
+/** Medidas de la entreplanta: chapa de 8,8 × 4,85 m con el hueco del reactor, 3 cm de espesor y vigas debajo. */
+const ENTREPLANTA = { x0: -4.4, x1: 4.4, z0: -2.45, z1: 2.4, espesor: 0.03, canto: 0.16 };
+
+/** Vigas bajo la chapa: perímetro, dos vigas a lo largo y cuatro de través (dejan libre el hueco del reactor). */
+function vigasEntreplanta(): { p: V3; s: V3 }[] {
+  const { x0, x1, z0, z1, espesor, canto } = ENTREPLANTA;
+  const y = Y_ENTREPLANTA - espesor - canto / 2;
+  const ancho = 0.1;
+  const largoX = x1 - x0;
+  const largoZ = z1 - z0;
+  const zc = (z0 + z1) / 2;
+  const out: { p: V3; s: V3 }[] = [
+    { p: [0, y, z0], s: [largoX, canto, ancho] },
+    { p: [0, y, z1], s: [largoX, canto, ancho] },
+    { p: [x0, y, zc], s: [ancho, canto, largoZ] },
+    { p: [x1, y, zc], s: [ancho, canto, largoZ] },
+  ];
+  const hueco = R.rCamisa + 0.2;
+  for (const z of [-hueco, hueco]) out.push({ p: [0, y, z], s: [largoX, canto * 0.8, ancho * 0.8] });
+  for (const x of [-2.2, -hueco, hueco, 2.2]) out.push({ p: [x, y, zc], s: [ancho * 0.8, canto * 0.8, largoZ] });
+  return out;
+}
+
+/** Suelo, entreplanta de chapa lagrimada con su hueco para el reactor, pilares, barandillas y el soporte de las redes. */
+function Estructura({ pulsar, chapa: verChapa }: { pulsar: Pulsar; chapa: boolean }) {
+  const chapa = useMemo(() => {
     const sh = new THREE.Shape();
     sh.moveTo(-4.4, -2.45);
     sh.lineTo(4.4, -2.45);
@@ -48,14 +73,12 @@ function Estructura({ pulsar }: { pulsar: Pulsar }) {
     const h = new THREE.Path();
     h.absarc(0, 0, R.rCamisa + 0.08, 0, Math.PI * 2, true);
     sh.holes.push(h);
-    const g = new THREE.ShapeGeometry(sh, 40);
+    // Extruida hacia abajo: la cara de arriba queda a la altura de la entreplanta; sus UV son metros (para el relieve)
+    const g = new THREE.ExtrudeGeometry(sh, { depth: ENTREPLANTA.espesor, bevelEnabled: false, curveSegments: 40 });
     g.rotateX(Math.PI / 2);
     return g;
   }, []);
-  const borde = useMemo(() => {
-    const g = new THREE.EdgesGeometry(new THREE.BoxGeometry(8.8, 0.08, 4.85));
-    return g;
-  }, []);
+  const vigas = useMemo(vigasEntreplanta, []);
   const pilares: [number, number][] = [
     [-4.4, -2.45],
     [4.4, -2.45],
@@ -65,18 +88,23 @@ function Estructura({ pulsar }: { pulsar: Pulsar }) {
   ];
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} material={SUELO} position={[0, 0, 0.6]}>
+      <mesh name="suelo" rotation={[-Math.PI / 2, 0, 0]} material={SUELO} position={[0, 0, 0.6]}>
         <planeGeometry args={[16, 13]} />
       </mesh>
-      {/* Entreplanta (rejilla tramex, translúcida para ver lo de abajo) */}
-      <mesh geometry={rejilla} material={REJILLA} position={[0, Y_ENTREPLANTA, 0]} raycast={() => null} />
-      <lineSegments geometry={borde} position={[0, Y_ENTREPLANTA, -0.025]} raycast={() => null}>
-        <lineBasicMaterial color="#59626f" />
-      </lineSegments>
-      {/* Pilares y barandillas: se pueden pulsar (la rejilla no, para poder pulsar lo que se ve a través) */}
+      {/* Entreplanta de chapa lagrimada (se pulsa como la entreplanta y tapa lo que hay debajo) con sus vigas */}
+      <group {...pulsar("entreplanta")}>
+        {/* Oculta, ni se ve ni se pulsa: se pulsa lo que hay debajo */}
+        <mesh name="chapa" geometry={chapa} material={CHAPA} position={[0, Y_ENTREPLANTA, 0]} visible={verChapa} raycast={verChapa ? THREE.Mesh.prototype.raycast : () => null} />
+        {vigas.map((v, i) => (
+          <mesh key={i} material={ESTRUCTURA} position={v.p}>
+            <boxGeometry args={v.s} />
+          </mesh>
+        ))}
+      </group>
+      {/* Pilares y barandillas: también se pulsan como la entreplanta */}
       <group {...pulsar("entreplanta")}>
       {pilares.map(([x, z]) => (
-        <mesh key={`${x},${z}`} material={PINTURA} position={[x, Y_ENTREPLANTA / 2, z]}>
+        <mesh key={`${x},${z}`} material={ESTRUCTURA} position={[x, Y_ENTREPLANTA / 2, z]}>
           <boxGeometry args={[0.14, Y_ENTREPLANTA, 0.14]} />
         </mesh>
       ))}
@@ -87,12 +115,12 @@ function Estructura({ pulsar }: { pulsar: Pulsar }) {
         { p: [-4.4, Y_ENTREPLANTA + 1.05, 0] as const, s: [0.04, 0.04, 4.85] as const },
         { p: [4.4, Y_ENTREPLANTA + 1.05, 0] as const, s: [0.04, 0.04, 4.85] as const },
       ].map((b, i) => (
-        <mesh key={i} material={BARANDILLA} position={[...b.p]}>
+        <mesh key={i} material={ESTRUCTURA} position={[...b.p]}>
           <boxGeometry args={[...b.s]} />
         </mesh>
       ))}
       {[-4.4, -2.2, 0, 2.2, 4.4].map((x) => (
-        <mesh key={x} material={BARANDILLA} position={[x, Y_ENTREPLANTA + 0.53, -2.45]}>
+        <mesh key={x} material={ESTRUCTURA} position={[x, Y_ENTREPLANTA + 0.53, -2.45]}>
           <boxGeometry args={[0.04, 1.05, 0.04]} />
         </mesh>
       ))}
@@ -101,18 +129,18 @@ function Estructura({ pulsar }: { pulsar: Pulsar }) {
       <group {...pulsar("servicios")}>
       {[RED.x0 - 0.15, 0, RED.x1 + 0.15].map((x) => (
         <group key={x}>
-          <mesh material={PINTURA} position={[x, (Y_ENTREPLANTA + RED.n2 + 0.2) / 2, RED.z - 0.15]}>
+          <mesh material={ESTRUCTURA} position={[x, (Y_ENTREPLANTA + RED.n2 + 0.2) / 2, RED.z - 0.15]}>
             <boxGeometry args={[0.12, RED.n2 + 0.2 - Y_ENTREPLANTA, 0.12]} />
           </mesh>
-          <mesh material={PINTURA} position={[x, RED.n2 + 0.15, RED.z]}>
+          <mesh material={ESTRUCTURA} position={[x, RED.n2 + 0.15, RED.z]}>
             <boxGeometry args={[0.12, 0.08, 0.4]} />
           </mesh>
-          <mesh material={PINTURA} position={[x, RED.ap - 0.12, RED.z]}>
+          <mesh material={ESTRUCTURA} position={[x, RED.ap - 0.12, RED.z]}>
             <boxGeometry args={[0.12, 0.08, 0.4]} />
           </mesh>
         </group>
       ))}
-      <mesh material={PINTURA} position={[0, RED.n2 + 0.15, RED.z - 0.15]}>
+      <mesh material={ESTRUCTURA} position={[0, RED.n2 + 0.15, RED.z - 0.15]}>
         <boxGeometry args={[RED.x1 - RED.x0 + 0.4, 0.08, 0.08]} />
       </mesh>
       </group>
@@ -208,15 +236,7 @@ function FN551({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsa
   return (
     <group position={[x, 0, z]} {...pulsar("FN-551")}>
       <Sombra p={[0, 0, 0]} r={1.05} />
-      {[0, 1, 2, 3].map((k) => {
-        const a = (k * Math.PI) / 2 + Math.PI / 4;
-        return (
-          <mesh key={k} material={ACERO_OSCURO} position={[0.78 * Math.cos(a), 0.15, 0.78 * Math.sin(a)]}>
-            <boxGeometry args={[0.08, 0.3, 0.08]} />
-          </mesh>
-        );
-      })}
-      <mesh geometry={geo.casco} material={camisaOn ? CAMISA_FN : ACERO} />
+      <mesh geometry={geo.casco} material={camisaOn ? CAMISA_FN : INOX} />
       <mesh geometry={geo.interior} material={INTERIOR} />
       {/* Placa filtrante perforada con la tela encima; debajo, la cámara del filtrado */}
       <CapaCorte r={ri} y0={yFondo - 0.05} y1={yFondo} material={PLACA} />
@@ -234,13 +254,10 @@ function FN551({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsa
           </mesh>
         ))}
       </group>
-      {/* Motor de las palas y boca lateral de descarga */}
-      <mesh material={PINTURA} position={[0, 2.2, 0]}>
-        <cylinderGeometry args={[0.18, 0.18, 0.4, 18]} />
-      </mesh>
-      <mesh material={ACERO} position={[0.86, 0.9, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.1, 0.1, 0.12, 16]} />
-      </mesh>
+      {/* Bridas, patas, motorreductor de las palas, cilindros hidráulicos, bocas y descarga (equipos.glb) */}
+      <Suspense fallback={null}>
+        <Pieza nodo="FN-551" />
+      </Suspense>
     </group>
   );
 }
@@ -281,10 +298,7 @@ function C552({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsar
   return (
     <group position={[x, 0, z]} {...pulsar("C-552")}>
       <Sombra p={[0, 0, 0]} r={0.9} />
-      <mesh material={PINTURA} position={[0, 0.15, 0]}>
-        <boxGeometry args={[1.5, 0.3, 1.5]} />
-      </mesh>
-      <mesh geometry={geo.casco} material={ACERO} />
+      <mesh geometry={geo.casco} material={INOX} />
       <group ref={cesta} position={[0, yc + hc / 2, 0]}>
         <mesh geometry={geo.cesta} material={ACERO_OSCURO} />
         {[0, 1, 2, 3, 4, 5].map((k) => (
@@ -313,9 +327,13 @@ function C552({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsar
         <boxGeometry args={[0.04, hc - 0.1, 0.12]} />
       </mesh>
       {/* Salida lateral de sólidos hacia el FN-551 */}
-      <mesh material={ACERO} position={[0.62, 0.9, 0.3]} rotation={[0, 0, Math.PI / 2]}>
+      <mesh material={INOX} position={[0.62, 0.9, 0.3]} rotation={[0, 0, Math.PI / 2]}>
         <cylinderGeometry args={[0.09, 0.09, 0.12, 16]} />
       </mesh>
+      {/* Bancada azul con amortiguadores, motor y cubrecorreas, brida de la tapa y bocas (equipos.glb) */}
+      <Suspense fallback={null}>
+        <Pieza nodo="C-552" />
+      </Suspense>
     </group>
   );
 }
@@ -356,21 +374,17 @@ function T541({ s, pulsar }: { s: State; pulsar: Pulsar }) {
   return (
     <group position={[x, 0, z]} {...pulsar("T-541")}>
       <Sombra p={[0, 0, 0]} r={1.0} />
-      <mesh geometry={geo.casco} material={PINTURA} />
+      <mesh geometry={geo.casco} material={INOX} />
       <mesh geometry={geo.interior} material={INTERIOR} />
       {hL > 0.01 && (
         <mesh material={AGUAS_MADRES} position={[0, 0.27 + hL / 2, 0]}>
           <cylinderGeometry args={[r - 0.025, r - 0.025, hL, 36, 1, false, CORTE_INI, CORTE_LEN]} />
         </mesh>
       )}
-      {[0, 1, 2].map((k) => {
-        const a = (k * 2 * Math.PI) / 3 + 0.4;
-        return (
-          <mesh key={k} material={ACERO_OSCURO} position={[(r - 0.1) * Math.sin(a), 0.125, (r - 0.1) * Math.cos(a)]}>
-            <boxGeometry args={[0.1, 0.25, 0.1]} />
-          </mesh>
-        );
-      })}
+      {/* Patas, refuerzos, boca de hombre y tubuladuras (equipos.glb) */}
+      <Suspense fallback={null}>
+        <Pieza nodo="T-541" />
+      </Suspense>
     </group>
   );
 }
@@ -384,20 +398,12 @@ function P531({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsar
   });
   return (
     <group position={[x, y, z]} {...pulsar("P-531")}>
-      <mesh material={ACERO_OSCURO} position={[0, 0.05, 0]}>
-        <boxGeometry args={[1.1, 0.1, 0.5]} />
-      </mesh>
-      <mesh material={ACERO} position={[-0.25, 0.32, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.22, 0.22, 0.35, 20]} />
-      </mesh>
-      <mesh material={PINTURA} position={[0.22, 0.3, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.17, 0.17, 0.45, 20]} />
-      </mesh>
-      <mesh ref={vent} material={NEGRO} position={[0.47, 0.3, 0]}>
+      {/* Bancada, bomba de anillo líquido y motor azul (equipos.glb); el ventilador gira si está en marcha */}
+      <Suspense fallback={null}>
+        <Pieza nodo="P-531" />
+      </Suspense>
+      <mesh ref={vent} material={NEGRO} position={[0.79, 0.34, 0]}>
         <boxGeometry args={[0.03, 0.3, 0.06]} />
-      </mesh>
-      <mesh material={ACERO} position={[0, 0.5, 0]}>
-        <cylinderGeometry args={[0.05, 0.05, 0.4, 10]} />
       </mesh>
     </group>
   );
@@ -534,10 +540,10 @@ function Bidones({ s, pulsar }: { s: State; pulsar: Pulsar }) {
   );
 }
 
-export function Equipos3D({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsar }) {
+export function Equipos3D({ s, animar, pulsar, chapa }: { s: State; animar: boolean; pulsar: Pulsar; chapa: boolean }) {
   return (
     <group>
-      <Estructura pulsar={pulsar} />
+      <Estructura pulsar={pulsar} chapa={chapa} />
       <FN551 s={s} animar={animar} pulsar={pulsar} />
       <C552 s={s} animar={animar} pulsar={pulsar} />
       <T541 s={s} pulsar={pulsar} />

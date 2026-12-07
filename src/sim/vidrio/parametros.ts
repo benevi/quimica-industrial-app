@@ -15,19 +15,20 @@ export const P = {
   tAguaPurificada: 15, // °C del agua purificada de la red (VE)
   hora0: 6 * 3600, // el lote empieza a las 06:00
 
-  // Reactor R-501 (3V Tech BE 6300, leído): 8820 L totales, camisa 760 L, 18 m² con camisa, d1 2000 mm, 107 rpm, 11 kW
-  volTotalR: 8820, // L
+  // Reactor R-501 (3V Tech CE 6300, leído): dos piezas con la tapa embridada con abrazaderas; 7590 L de recipiente,
+  // camisa 695 L, 16,6 m² con camisa, d1 2000 mm, 8100 kg, turbina d5 1100 mm, 107 rpm, 11 kW
+  volTotalR: 7590, // L
   volFondoR: 750, // L del fondo abombado (VE)
-  areaFondoR: 4.0, // m² de camisa en el fondo (VE); el resto, 14 m², en la virola: 2,23 m de altura de camisa
+  areaFondoR: 4.0, // m² de camisa en el fondo (VE); el resto, 12,6 m², en la virola: 2,0 m de altura de camisa
   seccionR: Math.PI * 1.0 * 1.0, // m² (d1 = 2000 mm)
-  areaCamisa: 18, // m² (leído)
-  volCamisa: 760, // L (leído)
+  areaCamisa: 16.6, // m² (leído)
+  volCamisa: 695, // L (leído)
   volCondensador: 400, // L de gas del condensador y las líneas de cabeza (VE)
   cargaMinima: 600, // L por debajo de los que la turbina no está cubierta (VE, DDPS: no arrancar sin volumen)
   tuboBuzo: 200, // L a partir de los que el tubo buzo de la carga de IPA queda cubierto (VE)
   rpmMax: 107, // rpm (leído)
   kWAgitador: 11, // kW (leído)
-  cParedR: 1.9e6, // J/K del acero que se calienta con la masa: la mitad de 7500 kg × 0,5 kJ/(kg·K) (peso leído; reparto VE)
+  cParedR: 2.0e6, // J/K del acero que se calienta con la masa: la mitad de 8100 kg × 0,5 kJ/(kg·K) ≈ 2,0 MJ/K (peso leído; reparto VE)
   uaPerdidas: 20, // W/K al ambiente (VE)
 
   // Transmisión de calor

@@ -96,11 +96,13 @@ que añade su propia sobrecarga: con el código compilado debería ir algo más 
 
 ### Reactor y masa
 
-Los datos del reactor son de un 3V Tech BE 6300, leídos:
+Los datos del reactor son de un 3V Tech CE 6300 (de dos piezas, con la tapa embridada con abrazaderas, como en las
+fotos de referencia de Victor; hasta el 7/12/2026 era un BE 6300, de una pieza), leídos:
 
-- 8820 L en total;
-- camisa de 760 L y 18 m²;
-- 2000 mm de diámetro;
+- 7590 L de recipiente;
+- camisa de 695 L y 16,6 m²;
+- 2000 mm de diámetro y 8100 kg;
+- turbina de 1100 mm;
 - 107 rpm y 11 kW;
 - diseño de la camisa de −1 a +6 bar.
 
@@ -109,7 +111,7 @@ Los repartos del modelo son VE:
 - 750 L de fondo abombado con 4 m² de camisa;
 - carga mínima de 600 L para cubrir la turbina, con la regla de no arrancar sin volumen de DDPS (leído);
 - el tubo buzo de la carga de IPA queda cubierto a partir de 200 L;
-- 1,9 MJ/K de acero que se calienta con la masa: la mitad de 7500 kg × 0,5 kJ/(kg·K), con el peso leído y el reparto VE.
+- 2,0 MJ/K de acero que se calienta con la masa: la mitad de 8100 kg × 0,5 kJ/(kg·K), con el peso leído y el reparto VE.
 
 La masa se guarda por componentes: IPA, agua, AX-31 sólido y disuelto, B-32, AX-33 disuelto y cristal, y sal.
 

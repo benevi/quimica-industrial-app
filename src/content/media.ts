@@ -1074,6 +1074,76 @@ export const images = {
 
 export type ImageId = keyof typeof images;
 
+/**
+ * Luz y texturas de la planta de vidrio en 3D (public/planta), cargadas por src/components/sim/planta/escena/texturas.ts.
+ * Todo de Poly Haven, CC0 (https://polyhaven.com/license). Únicas modificaciones: reescalado, compresión JPG y, en el
+ * suelo, color desaturado.
+ */
+export interface Textura3D {
+  /** Archivos de public/planta. */
+  files: string[];
+  /** Nombre del recurso en Poly Haven (https://polyhaven.com/a/<id>). */
+  polyhaven: string;
+  name: string;
+  author: string;
+  license: LicenseKey;
+  /** Para qué se usa en la escena. */
+  use: string;
+}
+
+/**
+ * Modelos 3D y texturas propios de la planta (public/planta), generados con Blender por los scripts de scripts/blender
+ * (planta_vidrio.py, chapa.py y hornear_luz.py).
+ */
+export const modelos3d: { file: string; what: string }[] = [
+  { file: "r501.glb", what: "Reactor R-501: brida de la tapa con su corona de abrazaderas, bocas y motorreductor" },
+  { file: "esfera.glb", what: "Esferas HV-511 y HV-512: bridas azules y soporte de tubo de inoxidable" },
+  {
+    file: "equipos.glb",
+    what: "Condensador E-521 (bridas, cabezales y bastidor), receptor D-524, filtro-secador FN-551, centrífuga C-552, tanque T-541 y bomba P-531",
+  },
+  { file: "chapa-normal.jpg", what: "Relieve de la chapa lagrimada de la entreplanta" },
+  { file: "luz-suelo.jpg", what: "Luz precalculada del suelo: sombra de los equipos y de la entreplanta" },
+  { file: "luz-chapa.jpg", what: "Luz precalculada de la entreplanta: sombra de los equipos sobre la chapa" },
+];
+
+export const polyhavenUrl = (id: string) => `https://polyhaven.com/a/${id}`;
+
+export const texturas3d: Textura3D[] = [
+  {
+    files: ["nave-hdri-512.hdr"],
+    polyhaven: "empty_warehouse_01",
+    name: "Empty Warehouse 01 (HDRI)",
+    author: "Sergej Majboroda",
+    license: "CC0",
+    use: "Luz de entorno y reflejos de la nave",
+  },
+  {
+    files: ["suelo-color.jpg", "suelo-normal.jpg", "suelo-arm.jpg"],
+    polyhaven: "painted_concrete_02",
+    name: "Painted Concrete 02",
+    author: "Rob Tuytel",
+    license: "CC0",
+    use: "Suelo de hormigón pintado",
+  },
+  {
+    files: ["pintura-normal.jpg", "pintura-arm.jpg"],
+    polyhaven: "blue_metal_plate",
+    name: "Blue Metal Plate",
+    author: "Rob Tuytel",
+    license: "CC0",
+    use: "Relieve y brillo del acero pintado (estructura, camisas, motores)",
+  },
+  {
+    files: ["acero-rugosidad.jpg"],
+    polyhaven: "corrugated_iron_02",
+    name: "Corrugated Iron 02",
+    author: "Sergej Majboroda y Jenelle van Heerden",
+    license: "CC0",
+    use: "Rayado fino del acero sin pintar",
+  },
+];
+
 export interface Sign {
   file: string;
   code: string;

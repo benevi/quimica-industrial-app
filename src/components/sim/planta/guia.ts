@@ -275,7 +275,7 @@ export const GUIA: Record<PasoId, ItemGuia[]> = {
     abre("HV-512F", "Abre HV-512F poco otra vez: el resto del agua, en 60 min o más."),
     espera("Espera a que se vacíe HV-512.", "HV-512", (s) => vol(s, "HV-512") < 1),
     cierra("HV-512F", "Cierra HV-512F."),
-    espera("Espera a que se llene la camisa de agua (LI-505J, 760 L).", "camisa", (s) => s.camisa.agua >= P.volCamisa - 5),
+    espera(`Espera a que se llene la camisa de agua (LI-505J, ${P.volCamisa} L).`, "camisa", (s) => s.camisa.agua >= P.volCamisa - 5),
     reg("TV-501", "TV-501 en automático: consigna 30 °C y rampa de 8 °C/h.", (s) => auto("TV-501", s, 29, 31) && s.reguladoras["TV-501"].rampa > 0 && s.reguladoras["TV-501"].rampa <= 10),
     espera("Enfría hasta 30 °C mirando TI-501 (al final va lento: solo es agua de torre).", "TI-501", (s) => s.registros.hora30 !== null),
     espera("Mantén 1 h a 30 °C o menos.", "TI-501", (s) => s.registros.finMantenimiento !== null && s.t >= s.registros.finMantenimiento),

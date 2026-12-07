@@ -10,7 +10,7 @@ export type TipoEquipo =
 export type Equipo = { id: string; nombre: string; tipo: TipoEquipo; paraQue: string; capacidadL?: number };
 
 export const EQUIPOS: readonly Equipo[] = [
-  { id: "R-501", nombre: "Reactor vitrificado con camisa", tipo: "reactor", capacidadL: 8820, paraQue: "Recipiente de acero con vidrio por dentro donde se disuelve, reacciona, destila y cristaliza; se trabaja hasta unos 6300 L." },
+  { id: "R-501", nombre: "Reactor vitrificado con camisa", tipo: "reactor", capacidadL: 7590, paraQue: "Recipiente de acero con vidrio por dentro donde se disuelve, reacciona, destila y cristaliza; se trabaja hasta unos 6300 L." },
   { id: "HV-511", nombre: "Depósito de adición de vidrio (B-32)", tipo: "esfera", capacidadL: 200, paraQue: "Esfera graduada de 200 L que se llena aspirando con vacío y dosifica la disolución de B-32 por gravedad con la reguladora FV-511." },
   { id: "HV-512", nombre: "Depósito de adición de vidrio (agua)", tipo: "esfera", capacidadL: 200, paraQue: "Esfera graduada de 200 L para el agua del antidisolvente, los aclarados y los lavados de la torta." },
   { id: "E-521", nombre: "Condensador de vidrio", tipo: "condensador", paraQue: "Enfría con agua de torre los vapores de IPA que suben del reactor y los convierte otra vez en líquido." },

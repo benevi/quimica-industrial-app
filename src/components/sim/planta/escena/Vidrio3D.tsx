@@ -4,11 +4,12 @@
 // de vidrio SG-522 y SG-523 con sus gotas, el goteo bajo las esferas y el receptor D-524.
 
 import { useFrame } from "@react-three/fiber";
-import { useEffect, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { flujos, niveles, type State } from "@/sim/vidrio";
-import { ACERO, ACERO_OSCURO, VIDRIO, VIDRIO_BORDE } from "./comun";
-import { E521, EQ, GOTEO, Y_ENTREPLANTA, type V3 } from "./disposicion";
+import { AZUL_PTFE, VIDRIO, VIDRIO_BORDE } from "./comun";
+import { E521, EQ, GOTEO, type V3 } from "./disposicion";
+import { Pieza, useCopia, useModelo } from "./modelos";
 import type { Pulsar } from "./tipos";
 
 /** Altura del líquido en una esfera de radio r con una fracción de volumen f. */
@@ -40,6 +41,13 @@ export function marcasVidrio(): { equipo: string; p: V3; texto: string }[] {
   const b = EQ.d524;
   for (const L of [250, 500, 750, 1000]) out.push({ equipo: "D-524", p: [b[0] + EQ.rD524 * 0.74, b[1] + (L / 1000) * EQ.hD524, b[2] + EQ.rD524 * 0.74], texto: `${L} L` });
   return out;
+}
+
+/** Montaje de una esfera (public/planta/esfera.glb): una copia por esfera; se pulsa como la esfera. */
+function MontajeEsfera({ id, pulsar }: { id: string; pulsar: Pulsar }) {
+  const n = useModelo("esfera");
+  const copia = useCopia(n["esfera"]);
+  return copia ? <primitive object={copia} {...pulsar(id)} /> : null;
 }
 
 function Esfera({ id, c, litros, color, pulsar }: { id: string; c: V3; litros: number; color: string; pulsar: Pulsar }) {
@@ -83,9 +91,6 @@ function Esfera({ id, c, litros, color, pulsar }: { id: string; c: V3; litros: n
         <mesh material={VIDRIO} position={[0, r + 0.05, 0]}>
           <cylinderGeometry args={[0.09, 0.09, 0.14, 16, 1, true]} />
         </mesh>
-        <mesh material={ACERO} position={[0, r + 0.12, 0]}>
-          <cylinderGeometry args={[0.12, 0.12, 0.03, 20]} />
-        </mesh>
         <mesh material={VIDRIO} position={[0, -r - 0.04, 0]}>
           <cylinderGeometry args={[0.05, 0.05, 0.1, 12, 1, true]} />
         </mesh>
@@ -99,27 +104,10 @@ function Esfera({ id, c, litros, color, pulsar }: { id: string; c: V3; litros: n
           </mesh>
         </group>
       ))}
-      {/* Soporte: anillo y patas hasta la entreplanta */}
-      <mesh material={ACERO_OSCURO} position={[0, -r * 0.55, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[r * 0.84, 0.02, 6, 32]} />
-      </mesh>
-      {[0, 1, 2, 3].map((k) => {
-        const a = (k * Math.PI) / 2 + Math.PI / 4;
-        const largo = c[1] - r * 0.55 - Y_ENTREPLANTA;
-        return (
-          <mesh key={k} material={ACERO_OSCURO} position={[0.62 * Math.cos(a), -r * 0.55 - largo / 2, 0.62 * Math.sin(a)]}>
-            <boxGeometry args={[0.05, largo, 0.05]} />
-          </mesh>
-        );
-      })}
-      {[0, 1, 2, 3].map((k) => {
-        const a = (k * Math.PI) / 2 + Math.PI / 4;
-        return (
-          <mesh key={`b${k}`} material={ACERO_OSCURO} position={[0.5 * Math.cos(a), -r * 0.55, 0.5 * Math.sin(a)]} rotation={[0, -a, 0]}>
-            <boxGeometry args={[0.28, 0.03, 0.03]} />
-          </mesh>
-        );
-      })}
+      {/* Bridas azules del cuello y de la salida y soporte de tubo de inoxidable (modelo de Blender) */}
+      <Suspense fallback={null}>
+        <MontajeEsfera id={id} pulsar={pulsar} />
+      </Suspense>
     </group>
   );
 }
@@ -161,7 +149,7 @@ export function TuboVidrio({ top, bot, aspecto, animar, color = "#1f6fd6", id, p
         <cylinderGeometry args={[r, r, largo, 16, 1, true]} />
       </mesh>
       {[1, -1].map((sg) => (
-        <mesh key={sg} material={ACERO} position={[0, (sg * largo) / 2, 0]}>
+        <mesh key={sg} material={AZUL_PTFE} position={[0, (sg * largo) / 2, 0]}>
           <cylinderGeometry args={[r + 0.025, r + 0.025, 0.035, 16]} />
         </mesh>
       ))}
@@ -194,7 +182,6 @@ function haz(rMax: number, paso: number): [number, number][] {
 }
 
 const PTFE = new THREE.MeshStandardMaterial({ color: "#eef0f2", roughness: 0.7, transparent: true, opacity: 0.55, depthWrite: false });
-const CABEZAL = new THREE.MeshStandardMaterial({ color: "#c9d2dc", metalness: 0.35, roughness: 0.4 });
 
 /** Gotas de condensado que caen del haz al fondo de la carcasa (coordenadas locales del condensador). */
 function GotasCondensado({ n, animar }: { n: number; animar: boolean }) {
@@ -232,7 +219,6 @@ function GotasCondensado({ n, animar }: { n: number; animar: boolean }) {
 function Condensador({ agua, vapores, animar, pulsar }: { agua: boolean; vapores: number; animar: boolean; pulsar: Pulsar }) {
   const c = EQ.e521;
   const { largo, r, incl } = E521;
-  const L2 = largo / 2;
   const tubos = useMemo(() => haz(r * 0.74, 0.062), [r]);
   const tuboRef = useRef<THREE.InstancedMesh>(null);
   const matTubo = useMemo(() => new THREE.MeshStandardMaterial({ roughness: 0.25, transparent: true }), []);
@@ -256,9 +242,6 @@ function Condensador({ agua, vapores, animar, pulsar }: { agua: boolean; vapores
     m.instanceMatrix.needsUpdate = true;
   }, [tubos]);
   const eje = [0, 0, Math.PI / 2] as const;
-  // Bastidor: dos pórticos (en x = 1,35 y 2,65) con columnas desde la entreplanta y una cuna bajo la carcasa
-  const xs = [1.35, 2.65];
-  const yViga = 6.72;
   return (
     <group>
       <group position={c} rotation={[0, 0, -incl]} {...pulsar("E-521")}>
@@ -273,31 +256,15 @@ function Condensador({ agua, vapores, animar, pulsar }: { agua: boolean; vapores
         <instancedMesh ref={tuboRef} args={[undefined, undefined, tubos.length]} material={matTubo}>
           <cylinderGeometry args={[0.013, 0.013, largo, 6]} />
         </instancedMesh>
-        {/* Placas tubulares, bridas y deflectores */}
-        {[-L2, L2].map((x) => (
-          <group key={x}>
-            <mesh material={ACERO} position={[x, 0, 0]} rotation={[...eje]}>
-              <cylinderGeometry args={[r + 0.06, r + 0.06, 0.07, 36]} />
-            </mesh>
-          </group>
-        ))}
+        {/* Deflectores (las bridas, placas tubulares y cabezales van en equipos.glb) */}
         {[-0.75, 0, 0.75].map((x, i) => (
           <mesh key={x} material={PTFE} position={[x, i % 2 ? -0.03 : 0.03, 0]} rotation={[0, Math.PI / 2, 0]}>
             <circleGeometry args={[r * 0.9, 28, i % 2 ? 0 : Math.PI, Math.PI]} />
           </mesh>
         ))}
-        {/* Cabezales del agua (abombados) */}
-        {[-1, 1].map((sg) => (
-          <mesh key={sg} material={CABEZAL} position={[sg * (L2 + 0.035), 0, 0]} rotation={[0, 0, (-sg * Math.PI) / 2]} scale={[1, 0.65, 1]}>
-            <sphereGeometry args={[r + 0.04, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
-          </mesh>
-        ))}
         {/* Bocas: entrada de vapores (arriba, extremo alto), venteo (arriba, extremo bajo), salida de condensado (abajo) */}
         <mesh material={VIDRIO} position={[E521.xVapor, r + 0.05, 0]}>
           <cylinderGeometry args={[0.1, 0.1, 0.12, 18, 1, true]} />
-        </mesh>
-        <mesh material={ACERO} position={[E521.xVapor, r + 0.1, 0]}>
-          <cylinderGeometry args={[0.14, 0.14, 0.03, 18]} />
         </mesh>
         <mesh material={VIDRIO} position={[E521.xVenteo, r + 0.03, 0]}>
           <cylinderGeometry args={[0.05, 0.05, 0.08, 12, 1, true]} />
@@ -305,11 +272,6 @@ function Condensador({ agua, vapores, animar, pulsar }: { agua: boolean; vapores
         <mesh material={VIDRIO} position={[E521.xSalida, -r - 0.04, 0]}>
           <cylinderGeometry args={[0.05, 0.05, 0.1, 12, 1, true]} />
         </mesh>
-        {[-1, 1].map((sg) => (
-          <mesh key={`a${sg}`} material={ACERO} position={[sg * (E521.xCabezal + 0.03), sg * -0.1, 0]} rotation={[...eje]}>
-            <cylinderGeometry args={[0.045, 0.045, 0.1, 12]} />
-          </mesh>
-        ))}
         {/* Vapores que condensan y gotas que caen al fondo */}
         {vapores > 1 && (
           <mesh material={matNiebla} rotation={[...eje]} position={[-0.25, 0.05, 0]}>
@@ -317,34 +279,14 @@ function Condensador({ agua, vapores, animar, pulsar }: { agua: boolean; vapores
           </mesh>
         )}
         <GotasCondensado n={gotas} animar={animar} />
+        <Suspense fallback={null}>
+          <Pieza nodo="E-521" />
+        </Suspense>
       </group>
-      {/* Cunas y bastidor */}
-      <group {...pulsar("E-521")}>
-        {xs.map((x) => {
-          const yFondo = c[1] - (x - c[0]) * Math.tan(incl) - r;
-          const h = yFondo - yViga;
-          return (
-            <group key={x}>
-              <mesh material={ACERO_OSCURO} position={[x, yViga + h / 2, c[2]]}>
-                <boxGeometry args={[0.12, h, r * 1.5]} />
-              </mesh>
-              <mesh material={ACERO_OSCURO} position={[x, yViga, c[2]]}>
-                <boxGeometry args={[0.1, 0.1, 0.8]} />
-              </mesh>
-              {[-0.38, 0.38].map((dz) => (
-                <mesh key={dz} material={ACERO_OSCURO} position={[x, (yViga + Y_ENTREPLANTA) / 2, c[2] + dz]}>
-                  <boxGeometry args={[0.08, yViga - Y_ENTREPLANTA, 0.08]} />
-                </mesh>
-              ))}
-            </group>
-          );
-        })}
-        {[-0.38, 0.38].map((dz) => (
-          <mesh key={dz} material={ACERO_OSCURO} position={[(xs[0] + xs[1]) / 2, yViga, c[2] + dz]}>
-            <boxGeometry args={[xs[1] - xs[0] + 0.08, 0.08, 0.08]} />
-          </mesh>
-        ))}
-      </group>
+      {/* Bastidor de tubo de inoxidable con sus cunas (equipos.glb, en coordenadas de la escena) */}
+      <Suspense fallback={null}>
+        <Pieza nodo="E-521-bastidor" {...pulsar("E-521")} />
+      </Suspense>
     </group>
   );
 }
@@ -365,11 +307,10 @@ function Receptor({ litros, pulsar }: { litros: number; pulsar: Pulsar }) {
         <mesh material={VIDRIO_BORDE} position={[0, hh / 2, 0]} scale={[1.02, 1, 1.02]}>
           <cylinderGeometry args={[r, r, hh, 32, 1, true]} />
         </mesh>
-        {[0, hh].map((y) => (
-          <mesh key={y} material={ACERO} position={[0, y, 0]}>
-            <cylinderGeometry args={[r + 0.04, r + 0.04, 0.05, 32]} />
-          </mesh>
-        ))}
+        {/* Bridas azules, fondo y tapa de inoxidable y soporte de tubo pulido (equipos.glb) */}
+        <Suspense fallback={null}>
+          <Pieza nodo="D-524" />
+        </Suspense>
         {hq > 0.003 && (
           <mesh material={mat} position={[0, hq / 2 + 0.02, 0]} renderOrder={2}>
             <cylinderGeometry args={[r * 0.97, r * 0.97, hq, 32]} />
@@ -384,14 +325,6 @@ function Receptor({ litros, pulsar }: { litros: number; pulsar: Pulsar }) {
           </mesh>
         </group>
       ))}
-      {[0, 1, 2].map((k) => {
-        const a = (k * 2 * Math.PI) / 3;
-        return (
-          <mesh key={k} material={ACERO_OSCURO} position={[(r + 0.02) * Math.cos(a), -0.08, (r + 0.02) * Math.sin(a)]}>
-            <boxGeometry args={[0.05, 0.2, 0.05]} />
-          </mesh>
-        );
-      })}
     </group>
   );
 }

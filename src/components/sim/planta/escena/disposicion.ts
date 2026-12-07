@@ -129,6 +129,18 @@ const nVap = nV(118, 0.6);
 const nN2 = nV(160, 0.45);
 const nRet: V3 = [0.85, yTapaEn(0.92), -0.35];
 
+/**
+ * Bocas de la tapa del R-501 a las que llegan tuberías, con su diámetro nominal (VE). Las usa el script de Blender
+ * (scripts/blender) para poner en cada una su tubuladura con brida y abrazaderas.
+ */
+export const BOCAS_TAPA: { id: string; p: V3; dn: number }[] = [
+  { id: "HV511", p: n511, dn: 50 },
+  { id: "HV512", p: n512, dn: 50 },
+  { id: "IPA", p: nIPA, dn: 50 },
+  { id: "vapores", p: nVap, dn: 150 },
+  { id: "N2", p: nN2, dn: 25 },
+  { id: "reflujo", p: nRet, dn: 50 },
+];
 // Bocas del condensador E-521: entrada de vapores (arriba, extremo alto), salida de condensado (abajo, extremo bajo),
 // venteo y vacío (arriba, extremo bajo) y agua de torre por los cabezales (entra por el bajo, sale por el alto).
 const eVap = enE521(E521.xVapor, E521.r + 0.1);
@@ -344,5 +356,8 @@ export function vistaDe(id: string): Vista | null {
   if (!p) return null;
   const lejos = id === "R-501" || id === "camisa" ? 7 : id === "servicios" ? 8 : 4.2;
   const lado = p[0] < -1 ? -0.55 : 0.55;
-  return { pos: [p[0] + lado * lejos, p[1] + lejos * 0.45, p[2] + lejos * 0.85], mira: p };
+  // Lo que está debajo de la entreplanta (de chapa, no deja ver a través) se mira desde debajo de ella
+  const bajoChapa = p[1] < Y_ENTREPLANTA && Math.abs(p[0]) < 4.4 && p[2] > -2.45 && p[2] < 2.4;
+  const y = bajoChapa ? Math.min(p[1] + lejos * 0.45, Y_ENTREPLANTA - 0.25) : p[1] + lejos * 0.45;
+  return { pos: [p[0] + lado * lejos, y, p[2] + lejos * 0.85], mira: p };
 }

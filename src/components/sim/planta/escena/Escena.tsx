@@ -16,6 +16,7 @@ import { Tuberias3D } from "./Tuberias3D";
 import { Valvulas3D } from "./Valvulas3D";
 import { Vidrio3D } from "./Vidrio3D";
 import { VISTA_GENERAL, type V3, type Vista } from "./disposicion";
+import { alCargar, cargarEntorno } from "./texturas";
 import type { PropsPulsar } from "./tipos";
 
 export type PropsEscena = {
@@ -36,6 +37,8 @@ export type PropsEscena = {
   mirar: boolean;
   /** Luz de la mirilla del R-501 encendida (estado de la pantalla, no del motor). */
   luz: boolean;
+  /** Chapa de la entreplanta a la vista (se puede ocultar para ver la planta baja desde arriba). */
+  chapa: boolean;
 };
 
 /** Fondo de la escena: gris azulado oscuro y mate, para que la planta no deslumbre (Victor: «está todo muy blanco»). */
@@ -53,21 +56,75 @@ function useOscuro() {
   return v;
 }
 
+/**
+ * Reflejos: mientras llega el HDRI de la nave (public/planta) se usa la sala genérica de three.js; luego, la nave.
+ * También repinta cuando termina de llegar cada textura.
+ */
 function Entorno() {
-  const { gl, scene } = useThree();
+  const { gl, scene, invalidate } = useThree();
   useEffect(() => {
     const pm = new THREE.PMREMGenerator(gl);
-    const env = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environment = env;
+    const sala = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = sala;
     scene.environmentIntensity = 0.38;
+    const soltar = cargarEntorno(gl, (nave) => {
+      scene.environment = nave;
+      scene.environmentIntensity = INTENSIDAD_NAVE;
+      sala.dispose();
+      invalidate();
+    });
+    const baja = alCargar(invalidate);
     return () => {
+      baja();
+      soltar();
       scene.environment = null;
-      env.dispose();
+      sala.dispose();
       pm.dispose();
     };
-  }, [gl, scene]);
+  }, [gl, scene, invalidate]);
   return null;
 }
+
+/**
+ * Solo con `?hornear` en la dirección: deja en `window.__plantaExportar` una función que exporta a glTF lo opaco de la
+ * escena, para precalcular en Blender la luz del suelo y de la entreplanta (scripts/blender/exportar-escena.mjs y
+ * hornear_luz.py). El exportador se descarga solo entonces.
+ */
+function ExportarParaHornear() {
+  const scene = useThree((st) => st.scene);
+  useEffect(() => {
+    if (!new URLSearchParams(window.location.search).has("hornear")) return;
+    const w = window as unknown as { __plantaExportar?: () => Promise<string> };
+    w.__plantaExportar = async () => {
+      const { GLTFExporter } = await import("three/examples/jsm/exporters/GLTFExporter.js");
+      scene.updateMatrixWorld(true);
+      const copia = new THREE.Scene();
+      const gris = new THREE.MeshStandardMaterial({ color: "#8a8f96", roughness: 0.8 });
+      scene.traverseVisible((o) => {
+        const m = o as THREE.Mesh;
+        if (!m.isMesh || (o as THREE.InstancedMesh).isInstancedMesh || o.name === "suelo") return;
+        const mat = m.material as THREE.Material;
+        if (Array.isArray(m.material) || mat.transparent || !mat.colorWrite) return;
+        const c = new THREE.Mesh(m.geometry, gris);
+        c.name = o.name;
+        m.matrixWorld.decompose(c.position, c.quaternion, c.scale);
+        copia.add(c);
+      });
+      const glb = (await new GLTFExporter().parseAsync(copia, { binary: true })) as ArrayBuffer;
+      let bin = "";
+      const b = new Uint8Array(glb);
+      for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode(...b.subarray(i, i + 0x8000));
+      return btoa(bin);
+    };
+    return () => {
+      delete w.__plantaExportar;
+    };
+  }, [scene]);
+  return null;
+}
+
+/** Fuerza de los reflejos de la nave: tenue, para que el acero no brille más que antes (Victor: «muy blanco»). */
+const INTENSIDAD_NAVE = 0.55;
 
 /** Pide fotogramas mientras haya animación (unos 30 por segundo) y cuando cambia algo que mueve las etiquetas. */
 function Latido({ animar, tick, cambio }: { animar: boolean; tick: number; cambio: string }) {
@@ -106,7 +163,7 @@ function Camara({ vista, animar }: { vista: PropsEscena["vista"]; animar: boolea
   );
 }
 
-export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, equipoVisible, valvulaVisible, redes, detalle, onElegir, animar, mirar, luz }: PropsEscena) {
+export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, equipoVisible, valvulaVisible, redes, detalle, onElegir, animar, mirar, luz, chapa }: PropsEscena) {
   const [sobre, setSobre] = useState<string | null>(null);
   // Punto 3D donde está el ratón (o donde se pulsó): ahí sale el nombre de lo que no tiene etiqueta propia.
   const [puntoSobre, setPuntoSobre] = useState<V3 | null>(null);
@@ -168,18 +225,20 @@ export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, equi
         onPointerMissed={() => onElegir(null)}
         style={{ background: `linear-gradient(180deg, ${fondo.arriba} 0%, ${fondo.abajo} 100%)` }}
       >
-        <Latido animar={animar} tick={tick} cambio={`${sobre}|${seleccion}|${objetivo}|${redes}|${luz}`} />
+        <Latido animar={animar} tick={tick} cambio={`${sobre}|${seleccion}|${objetivo}|${redes}|${luz}|${chapa}`} />
         <Entorno />
         <fog attach="fog" args={[fondo.niebla, 26, 52]} />
         <hemisphereLight args={["#dfe6ef", "#3a4250", 0.7]} />
         <directionalLight position={[6, 12, 8]} intensity={1.15} />
         <directionalLight position={[-8, 6, -4]} intensity={0.35} />
         <Camara vista={vista} animar={animar} />
-        <Equipos3D s={s} animar={animar} pulsar={pulsar} />
+        <Equipos3D s={s} animar={animar} pulsar={pulsar} chapa={chapa} />
         <Reactor3D s={s} vivo={vivo} animar={animar} pulsar={pulsar} luz={luz} />
         <Vidrio3D s={s} animar={animar} pulsar={pulsar} />
         <Tuberias3D fl={fl} animar={animar} pulsar={pulsar} />
         <Valvulas3D s={s} realce={realce} pulsar={pulsar} />
+        {/* La sombra de los equipos en el suelo y en la entreplanta está precalculada (texturas.ts) */}
+        <ExportarParaHornear />
         <Proyector capa={capa} />
       </Canvas>
       <div ref={capa} className="pointer-events-none absolute inset-0 overflow-hidden">

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getLesson } from "@/content";
 import { pictograms, type GhsCode } from "@/content/fds";
 import { Disclosure, PageHeader } from "@/components/ui";
-import { commonsUrl, images, lessonMedia, lessonSims, licenses, phetCredit, phetPage, signCredit, signs, type ImageId, type SignId } from "@/content/media";
+import { commonsUrl, images, lessonMedia, lessonSims, licenses, phetCredit, phetPage, polyhavenUrl, signCredit, signs, texturas3d, type ImageId, type SignId } from "@/content/media";
 import { pub } from "@/lib/ruta";
 
 export const metadata = { title: "Créditos de imágenes y vídeos · Aula de Química" };
@@ -138,6 +138,26 @@ export default function CreditosPage() {
                 <span className="text-muted">
                   {" "}
                   · {v.channel}{v.duration ? ` · ${v.duration}` : ""} · {v.lang === "es" ? "español" : "inglés"}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Disclosure>
+
+        <Disclosure summary={sum("Luz y texturas de la planta en 3D", texturas3d.length)}>
+          <p className="mb-3 max-w-[68ch] text-sm text-muted">
+            Entorno de luz y texturas del simulador de planta, de Poly Haven (polyhaven.com), con licencia <LicenseLink k="CC0" />. Se han
+            reescalado y comprimido; el color del suelo, además, se ha desaturado.
+          </p>
+          <ul className="-mx-4 -mb-4 divide-y divide-line border-t border-line text-sm">
+            {texturas3d.map((t) => (
+              <li key={t.polyhaven} className="px-4 py-3">
+                <a href={polyhavenUrl(t.polyhaven)} target="_blank" rel="noreferrer" className="font-medium hover:text-accent hover:underline">
+                  {t.name}
+                </a>
+                <span className="text-muted">
+                  {" "}
+                  · {t.author} · {licenses[t.license].label} · {t.use}
                 </span>
               </li>
             ))}
