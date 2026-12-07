@@ -6,7 +6,7 @@ import { avisar, averias } from "./averias";
 import { camisa, choqueTermico, pVaporEntrada, pVaporRed, reguladoras, tAguaTorre, tCamisa } from "./camisa";
 import { gases, pN2, tAguaCondSalida } from "./gas";
 import { anotar, firmar, verificar } from "./hoja";
-import { kg, litros, masa, masaVacia, mezclar, sacarKg, sobresaturacion, solidos } from "./materia";
+import { RHO, kg, litros, masa, masaVacia, mezclar, sacarKg, sobresaturacion, solidos } from "./materia";
 import { P } from "./parametros";
 import { ALARMAS, LINEAS, PRIO_ALARMA, RECIPIENTES, type LineaId } from "./planta";
 import { pasoActual } from "./pasos";
@@ -40,18 +40,18 @@ function aire(V: number, T: number): Gas {
 
 function registrosIniciales(): Registros {
   return {
-    entradaIPA: 0, entradaAX31: 0, entradaB32sol: 0, entradaAgua: 0, entradaSemilla: 0,
+    entradaAcetico: 0, entradaSalicilico: 0, entradaAnhidrido: 0, entradaAgua: 0, entradaSemilla: 0,
     salidaVenteo: 0, salidaRecuperado: 0, salidaMuestras: 0,
     minPresionCiclos: [], o2Final: null, ciclosPendiente: false, o2MaxBoca: 0, sacos: 0,
-    iniCargaIPA: null, finCargaIPA: null, litrosIPA: 0, caudalMaxSinBuzo: 0,
+    iniCargaAcetico: null, finCargaAcetico: null, litrosAcetico: 0, caudalMaxSinBuzo: 0,
     hora60: null, presVaporMax: 0, litrosHV511: null,
-    iniAdicion: null, finAdicion: null, tMaxAdicion: null, tMinAdicion: null, b32Dosificado: 0,
-    iniReflujo: null, finReflujo: null, tiempoReflujo: 0, tReflujo: null,
-    iniDestilacion: null, finDestilacion: null, destilado: 0, volFinalDest: null,
-    litrosAguaTurbidez: null, siembra: null, sobresaturacionMax: 0,
+    iniAdicion: null, finAdicion: null, tMaxAdicion: null, tMinAdicion: null, anhidridoDosificado: 0,
+    iniPost: null, finPost: null, tiempoPost: 0, tPost: null,
+    iniDestilacion: null, finDestilacion: null, destilado: 0, pMinDest: null, tMaxDest: null, volFinalDest: null,
+    litrosAguaTurbidez: null, tMaxAgua: null, anhidridoAlAgua: null, siembra: null, sobresaturacionMax: 0,
     iniEnfriamiento: null, rampaMax: 0, hora30: null, finMantenimiento: null,
     destinoUsado: null, o2Aislamiento: null, iniDescarga: null, finDescarga: null, aguasMadres: 0, lavadoKg: 0,
-    iniSecado: null, tProductoMax: 0, lodFinal: null, envasadoKg: 0, bidones: 0, limpiezaL: 0, reflujoLimpieza: 0,
+    iniSecado: null, tProductoMax: 0, lodFinal: null, envasadoKg: 0, salicilicoEnvasado: 0, bidones: 0, limpiezaL: 0, reflujoLimpieza: 0,
     inspeccionVidrio: null,
     choqueSOP: [], choqueDisparo: [], golpes: [], estatica: [], disparos: [], psvEsfera: [],
     pMaxR: 0, tMaxReaccion: 0, aireConDisolvente: 0, bocaSinBarrido: 0, sinPinza: 0, agitacionAltaCarga: 0,
@@ -75,7 +75,7 @@ export function nuevoLote(opciones: OpcionesLote = {}): State {
   return {
     version: 1,
     t: 0,
-    lote: opciones.lote ?? "AX33-L001",
+    lote: opciones.lote ?? "AAS-L001",
     destinoHoja: opciones.destino ?? "FN-551",
     rec,
     gasR: aire((P.volTotalR + P.volCondensador + P.capD524) / 1000, T),
@@ -89,10 +89,10 @@ export function nuevoLote(opciones: OpcionesLote = {}): State {
     agitador: { marcha: false, consigna: 60, rpm: 0 },
     bombaVacio: false,
     boca: false,
-    pinzas: { ibc: false, b32: false },
+    pinzas: { ibc: false, anhidrido: false },
     ibcLitros: P.ibc,
     ibcUsados: 1,
-    b32Contenedor: P.b32Solucion,
+    anhidridoContenedor: P.anhidridoBidon,
     fq503: 0,
     sonda: "A",
     sondaCongelada: null,
@@ -109,7 +109,7 @@ export function nuevoLote(opciones: OpcionesLote = {}): State {
     caudales: {},
     registros: registrosIniciales(),
     hoja: { entradas: {}, firmas: {}, verificaciones: {} },
-    eventos: [{ t: 0, texto: `Empieza el lote ${opciones.lote ?? "AX33-L001"} a las 06:00.`, tipo: "info" }],
+    eventos: [{ t: 0, texto: `Empieza el lote ${opciones.lote ?? "AAS-L001"} a las 06:00.`, tipo: "info" }],
     pausa: null,
     interno: {},
   };
@@ -140,11 +140,11 @@ function tareas(s: State) {
       continue;
     }
     if (x.tipo === "saco") {
-      const m = masa({ ax31s: P.saco });
+      const m = masa({ salicilicoS: P.saco });
       mezclar(s.rec["R-501"], m, P.tAmb, P.cParedR);
-      s.registros.entradaAX31 += P.saco;
+      s.registros.entradaSalicilico += P.saco;
       s.registros.sacos++;
-      nuevoEvento(s, `Saco ${s.registros.sacos} de AX-31 cargado.`);
+      nuevoEvento(s, `Saco ${s.registros.sacos} de ácido salicílico cargado.`);
     } else if (x.tipo === "ibc") {
       s.ibcLitros = P.ibc;
       s.ibcUsados++;
@@ -161,7 +161,7 @@ function resultados(s: State) {
   for (const m of s.muestras) {
     if (m.listo <= s.t && !s.interno[`res${m.t}`]) {
       s.interno[`res${m.t}`] = 1;
-      const txt = m.que === "ipc" ? `Resultado del IPC: B-32 ${m.valor.toFixed(2).replace(".", ",")} %.` : `Resultado de LOD: ${m.valor.toFixed(2).replace(".", ",")} %.`;
+      const txt = m.que === "ipc" ? `Resultado del IPC: ácido salicílico ${m.valor.toFixed(2).replace(".", ",")} %.` : `Resultado de LOD: ${m.valor.toFixed(2).replace(".", ",")} %.`;
       nuevoEvento(s, txt, "aviso");
       if (m.que === "lod") s.registros.lodFinal = m.valor;
       if (!s.pausa) s.pausa = { t: s.t, texto: txt };
@@ -188,23 +188,32 @@ function registrar(s: State, dt: number) {
     }
   }
   if (s.boca) g.o2MaxBoca = Math.max(g.o2MaxBoca, o2R(s));
-  if (paso === "cargaIPA") g.litrosIPA = s.fq503;
+  if (paso === "cargaAcetico") g.litrosAcetico = s.fq503;
   if (paso === "calentar" && g.hora60 === null && T >= 59.5) g.hora60 = s.t;
   if (s.camisa.gas === "vapor" && s.camisa.vaporKgs > 0) g.presVaporMax = Math.max(g.presVaporMax, s.camisa.p);
-  // La mínima cuenta mientras entra B-32 (en frío entra sin reaccionar); con la dosificación parada no se acumula
+  // La mínima cuenta mientras entra el anhídrido (en frío entra sin reaccionar); con la dosificación parada no se acumula
   if (g.iniAdicion !== null && g.finAdicion === null && s.t - g.iniAdicion > 300 && (s.caudales["HV511-R501"] ?? 0) > 1) {
     g.tMinAdicion = Math.min(g.tMinAdicion ?? 1e9, T);
   }
   if (g.iniAdicion !== null && g.finAdicion === null) g.tMaxAdicion = Math.max(g.tMaxAdicion ?? -1e9, T);
-  const reflujo = (s.caudales["SG522-R501"] ?? 0) >= 50;
-  if (paso === "reflujo" && reflujo) {
-    g.tiempoReflujo += dt;
-    if (g.iniReflujo === null) g.iniReflujo = s.t;
-    g.tReflujo = T;
+  // Postreacción: cuenta el tiempo con la masa a 78 °C o más
+  if (paso === "postreaccion" && T >= 78) {
+    g.tiempoPost += dt;
+    if (g.iniPost === null) g.iniPost = s.t;
+    g.tPost = Math.max(g.tPost ?? 0, T);
   }
+  // Destilación: el vacío más bajo y la temperatura máxima de la masa una vez pasados los 10 primeros minutos (al
+  // hacer vacío sobre la masa caliente, primero hierve de golpe y se enfría hasta su temperatura de ebullición)
+  if (paso === "destilacion" && (s.caudales["SG523-D524"] ?? 0) > 0) {
+    g.pMinDest = Math.min(g.pMinDest ?? 1e9, p);
+    if (g.iniDestilacion !== null && s.t - g.iniDestilacion > 600) g.tMaxDest = Math.max(g.tMaxDest ?? -1e9, T);
+  }
+  if (paso === "antidisolvente" && g.siembra === null && (s.caudales["HV512-R501"] ?? 0) > 0) g.tMaxAgua = Math.max(g.tMaxAgua ?? -1e9, T);
+  if (g.tMaxAgua !== null && g.siembra === null) g.tMaxAgua = Math.max(g.tMaxAgua, T);
+  const reflujo = (s.caudales["SG522-R501"] ?? 0) >= 50;
   if (paso === "limpieza" && reflujo) g.reflujoLimpieza += dt;
   if (paso === "limpieza") g.limpiezaL = s.fq503;
-  if (paso === "destilacion" && g.destilado > 500 && g.finDestilacion === null) {
+  if (paso === "destilacion" && g.destilado > 250 && g.finDestilacion === null) {
     s.interno.sinDest = (s.caudales["SG523-D524"] ?? 0) > 0 ? 0 : (s.interno.sinDest ?? 0) + dt;
     if (s.interno.sinDest >= 120) {
       g.finDestilacion = s.t - 120;
@@ -350,23 +359,24 @@ export function actuarEn(s: State, a: Accion): Resultado {
     case "sembrar": {
       if (!s.boca) return no("La semilla se echa por la boca de carga: ábrela con el barrido de N₂.");
       const k = cl(a.kg, 0, 5);
-      const m = masa({ ax33s: k });
+      const m = masa({ aasS: k });
       mezclar(s.rec["R-501"], m, P.tAmb, P.cParedR);
       s.registros.entradaSemilla += k;
       if (s.registros.siembra === null) {
         s.registros.siembra = { t: s.t, T: s.rec["R-501"].T, kg: k };
         s.registros.litrosAguaTurbidez = s.interno.aguaAlReactor ?? 0;
       }
-      nuevoEvento(s, `Siembra de ${k.toFixed(2).replace(".", ",")} kg de AX-33.`);
+      nuevoEvento(s, `Siembra de ${k.toFixed(2).replace(".", ",")} kg de AAS.`);
       return ok;
     }
     case "muestra": {
       if (a.que === "ipc") {
         const R = s.rec["R-501"];
         if (vol(s, "R-501") < 50) return no("No hay masa en el reactor.");
-        const nB = R.m.b32 / P.mmB32;
-        const nP = (R.m.ax33 + R.m.ax33s) / P.mmAX33;
-        const valor = nB + nP > 0 ? (100 * nB) / (nB + nP) : 0;
+        // Área de ácido salicílico frente a la de AAS (simplificación: moles)
+        const nS = (R.m.salicilico + R.m.salicilicoS) / P.mmSalicilico;
+        const nP = (R.m.aas + R.m.aasS) / P.mmAAS;
+        const valor = nS + nP > 0 ? (100 * nS) / (nS + nP) : 0;
         const sale = sacarKg(R.m, P.muestraKg);
         s.registros.salidaMuestras += kg(sale);
         const lab = s.averias.some((x) => x.id === "laboratorio" && x.estado !== "resuelta") ? P.ipcLabAveria : P.ipcLab;
@@ -375,10 +385,10 @@ export function actuarEn(s: State, a: Accion): Resultado {
         return ok;
       }
       const F = s.rec["FN-551"];
-      if (F.m.ax33s < 1) return no("No hay torta en el FN-551.");
+      if (F.m.aasS < 1) return no("No hay torta en el FN-551.");
       if (Math.abs(pFN(s) - P.pAtm) > 0.05) return no("Rompe el vacío con N₂ hasta la presión atmosférica antes de abrir el tomamuestras.");
       const valor = lodFN(s);
-      const fr = 0.1 / (F.m.ax33s + kg(s.fn.retenido));
+      const fr = 0.1 / (F.m.aasS + kg(s.fn.retenido));
       const sale = sacarKg(F.m, kg(F.m) * fr);
       sacarKg(s.fn.retenido, kg(s.fn.retenido) * fr);
       s.registros.salidaMuestras += kg(sale);
@@ -396,7 +406,7 @@ export function actuarEn(s: State, a: Accion): Resultado {
       return ok;
     case "rasquetear":
       if (s.cf.rpm > 100) return no("La rasqueta solo entra con la cesta a 100 rpm o menos.");
-      if (s.rec["C-552"].m.ax33s <= P.talonCesta + 0.5) return no("No hay torta en la cesta.");
+      if (s.rec["C-552"].m.aasS <= P.talonCesta + 0.5) return no("No hay torta en la cesta.");
       if (s.cf.rasqueteoFin !== null) return no("Ya se está rasqueteando.");
       s.cf.rasqueteoFin = s.t + P.rasqueteo;
       return ok;
@@ -413,7 +423,7 @@ export function actuarEn(s: State, a: Accion): Resultado {
       if (!s.fn.palas) return no("Las palas tienen que girar para empujar el producto.");
       if (Math.abs(pFN(s) - P.pAtm) > 0.05) return no("El FN-551 tiene que estar a presión atmosférica.");
       if (s.tareas.some((x) => x.tipo === "bidon")) return no("Termina el bidón que estás llenando.");
-      if (s.rec["FN-551"].m.ax33s <= P.talonFN + 0.5) return no("No queda producto en el FN-551.");
+      if (s.rec["FN-551"].m.aasS <= P.talonFN + 0.5) return no("No queda producto en el FN-551.");
       s.tareas.push({ tipo: "bidon", fin: s.t + P.envasarSeg });
       return ok;
     case "inspeccionarVidrio": {
@@ -442,7 +452,7 @@ export function actuarEn(s: State, a: Accion): Resultado {
       return ok;
     }
     case "rearmar":
-      if (s.disparo.reaccion && s.rec["R-501"].T > 68) return no("La masa sigue por encima de 68 °C: no se puede rearmar todavía.");
+      if (s.disparo.reaccion && s.rec["R-501"].T > 67) return no("La masa sigue por encima de 67 °C: no se puede rearmar todavía.");
       s.disparo.choque = false;
       s.disparo.reaccion = false;
       nuevoEvento(s, "Enclavamientos rearmados.");
@@ -514,12 +524,12 @@ export function lecturas(s: State): Record<string, Lectura> {
   L("PI-511", "Presión de HV-511", pEsfera(s, "HV-511") - P.pAtm, "bar g", 2);
   L("LI-512", "Graduación de HV-512", vol(s, "HV-512"), "L", 0);
   L("PI-512", "Presión de HV-512", pEsfera(s, "HV-512") - P.pAtm, "bar g", 2);
-  L("FI-511", "Caudal de B-32 (FV-511)", s.interno.fi511 ?? 0, "L/h", 0);
+  L("FI-511", "Caudal de anhídrido acético (FV-511)", s.interno.fi511 ?? 0, "L/h", 0);
   L("ZI-511", "Abertura de FV-511", s.reguladoras["FV-511"].pos, "%", 0);
   L("ZI-501S", "Abertura de PCV-501", s.reguladoras["PCV-501"].pos, "%", 0);
   L("ZI-501W", "Abertura de TV-501", s.reguladoras["TV-501"].pos, "%", 0);
-  L("FQ-503", "Contador de carga de IPA", s.fq503, "L", 0);
-  L("LI-PPV", "IPA que queda en el PPV", s.ibcLitros, "L", 0);
+  L("FQ-503", "Contador de carga de ácido acético", s.fq503, "L", 0);
+  L("LI-PPV", "Ácido acético que queda en el PPV", s.ibcLitros, "L", 0);
   L("FI-521", "Agua de torre al condensador (rotámetro)", (s.interno.aguaCond ?? 0) * 3.6, "m³/h", 1);
   L("TI-521", "Agua de salida del condensador", tAguaCondSalida(s), "°C");
   L("LI-524", "Graduación de D-524", vol(s, "D-524"), "L", 0);
@@ -550,7 +560,7 @@ export type Flujo = {
 };
 
 const UNIDAD_LINEA: Partial<Record<LineaId, string>> = {
-  "IBC-R501": "L/min", "B32-HV511": "L/min", "AP-HV512": "L/min", "AGUA-E521": "m³/h", "AGUA-CAMISA": "m³/h",
+  "IBC-R501": "L/min", "ANH-HV511": "L/min", "AP-HV512": "L/min", "AGUA-E521": "m³/h", "AGUA-CAMISA": "m³/h",
   "CAMISA-RETORNO": "m³/h", "DRENAJE-CAMISA": "m³/h", "VAPOR-CAMISA": "kg/h", "BYPASS-VAPOR": "kg/h", "CONDENSADO": "kg/h",
   "R501-E521": "kg/h", "N2-R501": "Nm³/h", "R501-VENTEO": "Nm³/h", "R501-VACIO": "Nm³/h", "N2-CAMISA": "Nm³/h",
   "N2-FN551": "Nm³/h", "FN551-VACIO": "Nm³/h", "HV511-VACIO": "Nm³/h", "HV512-VACIO": "Nm³/h", "N2-HV511": "Nm³/h",
@@ -600,11 +610,11 @@ export function niveles(s: State): Record<RecipienteId, Nivel> {
     const sol = solidos(r.m);
     let asp: Nivel["aspecto"] = L < 0.5 ? "vacío" : "transparente";
     if (L >= 0.5) {
-      if (r.m.ax31s > 1) asp = "sólido sin disolver";
-      else if (r.m.ax33s > 5) asp = id === "FN-551" || id === "C-552" ? "torta" : "suspensión";
-      else if (r.m.ax33s > 0.05 || (id === "R-501" && sobresaturacion(r.m, r.T) >= P.turbidez)) asp = "turbidez incipiente";
+      if (r.m.salicilicoS > 1) asp = "sólido sin disolver";
+      else if (r.m.aasS > 5) asp = id === "FN-551" || id === "C-552" ? "torta" : "suspensión";
+      else if (r.m.aasS > 0.05 || (id === "R-501" && sobresaturacion(r.m, r.T) >= P.turbidez)) asp = "turbidez incipiente";
     }
-    if ((id === "FN-551" || id === "C-552") && r.m.ax33s > 5 && litros(r.m) - r.m.ax33s / 1.3 < 1) asp = "torta";
+    if ((id === "FN-551" || id === "C-552") && r.m.aasS > 5 && litros(r.m) - r.m.aasS / RHO.aasS < 1) asp = "torta";
     out[id] = { litros: L, capacidad: CAPACIDAD[id], fraccion: Math.min(1, L / CAPACIDAD[id]), kg: kg(r.m), solidoKg: sol, temperatura: r.T, aspecto: asp };
   }
   return out;

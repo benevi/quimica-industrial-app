@@ -1,6 +1,9 @@
 # Propuesta: el lote del simulador de planta con ácido acetilsalicílico
 
-Propuesta del 7/12/2026, **pendiente de la decisión de Victor**. No se ha tocado código.
+Propuesta del 7/12/2026. **Aprobada por Victor y hecha el mismo día** (su empresa no fabrica AAS; la regla de
+CLAUDE.md cambió como dice el apartado 1). Lo que se construyó y en qué se apartó de este plan está en
+`docs/simulador-vidrio.md` («Cambios respecto al plan»); las fuentes leídas, en `docs/fuentes/simulador-aspirina.fuentes.md`.
+Este documento se guarda como estaba, salvo esta nota.
 
 Victor pidió un producto que use **todos** los elementos de la planta de vidrio. La propuesta del paracetamol
 (`simulador-paracetamol.md`) dejaba sin trabajo al condensador E-521, a los tubos SG-522 y SG-523 y al receptor D-524,

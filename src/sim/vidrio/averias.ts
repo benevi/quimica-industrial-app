@@ -24,17 +24,17 @@ export type InfoAveria = {
 
 export const AVERIAS: readonly InfoAveria[] = [
   { id: "faltaVapor", titulo: "Falta de vapor", cuando: "Al calentar (paso 5).", sintoma: "PI-VAP baja a 0,3 bar g y la masa apenas se calienta (PAL-VAP).", clave: "avisar al jefe de turno y no forzar el bypass", reparacion: 30, avisar: true },
-  { id: "purgador", titulo: "Purgador atascado", cuando: "En el reflujo (paso 8).", sintoma: "El condensado se queda en la camisa: TI-501J baja, la masa deja de hervir y no sale nada por el purgador.", clave: "abrir un poco el bypass del purgador HV-505C", reparacion: 45, avisar: true },
+  { id: "purgador", titulo: "Purgador atascado", cuando: "Al calentar a 80 °C para la postreacción (paso 8).", sintoma: "El condensado se queda en la camisa: TI-501J baja, la masa deja de calentarse y no sale nada por el purgador.", clave: "abrir un poco el bypass del purgador HV-505C", reparacion: 45, avisar: true },
   { id: "aguaCaliente", titulo: "Agua de torre caliente", cuando: "Al enfriar en la cristalización (paso 13).", sintoma: "TI-CW sube a 33 °C: la masa deja de bajar antes de 30 °C.", clave: "avisar y esperar con la masa agitada; no dar por buena la temperatura final", reparacion: 60, avisar: true },
   { id: "vacioBomba", titulo: "La bomba de vacío no llega", cuando: "En la inertización (paso 2).", sintoma: "PI-531 se queda en unos 300 mbar abs (PAL-531).", clave: "avisar a mantenimiento y no contar ciclos que no bajen de 100 mbar", reparacion: 30, avisar: true },
   { id: "fugaN2", titulo: "Presión baja de nitrógeno", cuando: "Al reinertizar tras la carga de sólido (paso 4).", sintoma: "PI-N2 baja a 0,8 bar g (PAL-N2): los ciclos tardan mucho.", clave: "avisar y no abrir nada hasta tener O₂ < 2 %", reparacion: 20, avisar: true },
   { id: "sondaCongelada", titulo: "Sonda de temperatura congelada", cuando: "En la adición (paso 7).", sintoma: "TI-501A no se mueve y no coincide con TI-501B (TDA-501).", clave: "pasar el control a la sonda B", reparacion: 30, avisar: true },
-  { id: "agitadorParado", titulo: "El agitador se para", cuando: "En la adición (paso 7).", sintoma: "SI-501 a 0 rpm y SAL-501: sin agitar, B-32 se acumula sin reaccionar.", clave: "cerrar la dosificación (FV-511 o HV-511F) en menos de 5 min", reparacion: 20, avisar: true },
+  { id: "agitadorParado", titulo: "El agitador se para", cuando: "En la adición (paso 7).", sintoma: "SI-501 a 0 rpm y SAL-501: sin agitar, el anhídrido acético se acumula sin reaccionar.", clave: "cerrar la dosificación (FV-511 o HV-511F) en menos de 5 min", reparacion: 20, avisar: true },
   { id: "fv511Pegada", titulo: "FV-511 pegada", cuando: "En la adición (paso 7).", sintoma: "FI-511 no sigue la consigna: la reguladora se queda al 40 % y la masa se calienta.", clave: "cortar con la válvula de bloqueo HV-511F", reparacion: 30, avisar: true },
   { id: "sg523Empanado", titulo: "SG-523 empañado", cuando: "En la destilación (paso 10).", sintoma: "No se ve si corre el destilado por el tubo de vidrio.", clave: "seguir el destilado por la graduación de D-524 y avisar para limpiarlo", reparacion: 20, avisar: true },
   { id: "poroVidrio", titulo: "Poro en el vitrificado", cuando: "En la inspección del vidrio de la limpieza (paso 18).", sintoma: "La inspección por la mirilla encuentra un punto oscuro con aureola en el vidrio.", clave: "etiquetar el reactor «Fuera de servicio» y avisar (prueba de chispa antes del siguiente lote)", reparacion: 0, avisar: true },
   { id: "corte", titulo: "Corte de corriente", cuando: "En el enfriamiento de la cristalización (paso 13), 10 min.", sintoma: "Se paran el agitador y la bomba de vacío; las reguladoras van a su posición de fallo.", clave: "al volver la corriente, arrancar otra vez el agitador", reparacion: 0, avisar: true },
-  { id: "laboratorio", titulo: "El laboratorio tarda", cuando: "En el IPC (paso 9).", sintoma: "El resultado tarda 2 h en vez de 30 min.", clave: "esperar al resultado manteniendo el reflujo; no seguir sin él", reparacion: 0, avisar: false },
+  { id: "laboratorio", titulo: "El laboratorio tarda", cuando: "En el IPC (paso 9).", sintoma: "El resultado tarda 2 h en vez de 30 min.", clave: "esperar al resultado con la masa caliente y agitada; no seguir sin él", reparacion: 0, avisar: false },
 ];
 
 export const infoAveria = (id: AveriaId) => AVERIAS.find((a) => a.id === id) as InfoAveria;
@@ -99,7 +99,7 @@ export function averias(s: State) {
           if (paso === "adicion" && reg.iniAdicion !== null && s.t - reg.iniAdicion > 900) empezar(s, a);
           break;
         case "purgador":
-          if (paso === "reflujo" && s.camisa.vaporKgs > 0) empezar(s, a);
+          if (paso === "postreaccion" && s.camisa.vaporKgs > 0) empezar(s, a);
           break;
         case "sg523Empanado":
           if (paso === "destilacion" && reg.destilado > 20) empezar(s, a);
@@ -133,7 +133,7 @@ export function averias(s: State) {
         if (s.sonda === "B") responder(s, a);
         break;
       case "agitadorParado":
-        if (a.desde !== null && s.t - a.desde <= 300 && (s.reguladoras["FV-511"].pos < 1 || !abierta(s, "HV-511F") || s.rec["HV-511"].m.b32 < 0.1)) responder(s, a);
+        if (a.desde !== null && s.t - a.desde <= 300 && (s.reguladoras["FV-511"].pos < 1 || !abierta(s, "HV-511F") || s.rec["HV-511"].m.anhidrido < 0.1)) responder(s, a);
         break;
       case "fv511Pegada":
         if (!abierta(s, "HV-511F")) responder(s, a);

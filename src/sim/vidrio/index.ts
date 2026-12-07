@@ -89,7 +89,7 @@ export {
   camposDe,
   /** Pasos que verifica un segundo operador. */
   VERIFICACION,
-  /** Rendimiento teórico (kg de AX-33). */
+  /** Rendimiento teórico (kg de AAS). */
   TEORICO,
   /** Lo que anotaría un operador cuidadoso ahora en una casilla (ayuda para la pantalla y las pruebas). */
   valorParaAnotar,
@@ -102,6 +102,7 @@ export {
   revisar,
   /** Cierre del balance de materia (%): lo que hay más lo que ha salido frente a lo que ha entrado. */
   cierreBalance,
+  salicilicoProducto,
   entradas,
   encontrado,
 } from "./hoja";

@@ -1,7 +1,7 @@
 "use client";
 
 // Resto de la planta: suelo, entreplanta, estructura, filtro-secador FN-551, centrífuga C-552, tanque de aguas madres
-// T-541, bomba de vacío P-531, zona de materias primas (PPV de IPA y palé), contenedor de B-32 y bidones de producto. Lo que
+// T-541, bomba de vacío P-531, zona de materias primas (PPV de ácido acético y palé), bidón de anhídrido acético y bidones de producto. Lo que
 // se ve por dentro o se mueve es geometría de código; bridas, patas, motores y bocas vienen de equipos.glb (Blender).
 
 import { useFrame } from "@react-three/fiber";
@@ -26,7 +26,7 @@ const IBC_TANQUE = new THREE.MeshStandardMaterial({ color: "#cfd6de", transparen
 const IBC_LIQ = new THREE.MeshStandardMaterial({ color: "#9ed0f2", transparent: true, opacity: 0.8 });
 const MARCA = new THREE.MeshBasicMaterial({ color: "#d9b52c" });
 const CABLE_TIERRA = new THREE.MeshStandardMaterial({ color: "#d9b52c", roughness: 0.6 });
-const B32_MAT = new THREE.MeshStandardMaterial({ color: "#7b88a8", metalness: 0.3, roughness: 0.5 });
+const ANH_MAT = new THREE.MeshStandardMaterial({ color: "#7b88a8", metalness: 0.3, roughness: 0.5 });
 const BIDON = new THREE.MeshStandardMaterial({ color: "#aeb6c0", metalness: 0.2, roughness: 0.6 });
 const TAPA_BIDON = new THREE.MeshStandardMaterial({ color: "#3a5bbf", roughness: 0.5 });
 
@@ -424,7 +424,7 @@ function Cable({ a, b }: { a: V3; b: V3 }) {
 }
 
 /**
- * Zona de materias primas, en el suelo y aparte de la planta: marcas amarillas en el suelo, el PPV de IPA (contenedor de
+ * Zona de materias primas, en el suelo y aparte de la planta: marcas amarillas en el suelo, el PPV de ácido acético (contenedor de
  * 1000 L con jaula, el IBC de otras plantas) con su lanza, su manguera y la pinza de tierra, y el sitio del palé.
  */
 function ZonaMateriasPrimas({ s, pulsar }: { s: State; pulsar: Pulsar }) {
@@ -488,12 +488,12 @@ function ZonaMateriasPrimas({ s, pulsar }: { s: State; pulsar: Pulsar }) {
   );
 }
 
-/** Contenedor de la solución de B-32 (bidón). */
-function B32({ s, pulsar }: { s: State; pulsar: Pulsar }) {
-  const [x, y, z] = EQ.b32;
+/** Bidón de anhídrido acético. */
+function ANH({ s, pulsar }: { s: State; pulsar: Pulsar }) {
+  const [x, y, z] = EQ.anhidrido;
   return (
-    <group position={[x, y, z]} {...pulsar("B32")}>
-      <mesh material={B32_MAT} position={[0, 0.45, 0]}>
+    <group position={[x, y, z]} {...pulsar("ANH")}>
+      <mesh material={ANH_MAT} position={[0, 0.45, 0]}>
         <cylinderGeometry args={[0.3, 0.3, 0.9, 24]} />
       </mesh>
       {[0.15, 0.75].map((h) => (
@@ -504,7 +504,7 @@ function B32({ s, pulsar }: { s: State; pulsar: Pulsar }) {
       <mesh material={ACERO} position={[0, 0.93, 0]}>
         <cylinderGeometry args={[0.06, 0.06, 0.06, 12]} />
       </mesh>
-      {s.pinzas.b32 && (
+      {s.pinzas.anhidrido && (
         <mesh material={NEGRO} position={[0.08, 0.95, 0]}>
           <boxGeometry args={[0.07, 0.08, 0.14]} />
         </mesh>
@@ -549,7 +549,7 @@ export function Equipos3D({ s, animar, pulsar, chapa }: { s: State; animar: bool
       <T541 s={s} pulsar={pulsar} />
       <P531 s={s} animar={animar} pulsar={pulsar} />
       <ZonaMateriasPrimas s={s} pulsar={pulsar} />
-      <B32 s={s} pulsar={pulsar} />
+      <ANH s={s} pulsar={pulsar} />
       <Bidones s={s} pulsar={pulsar} />
       {/* Vidrio de la mirilla del FN-551 (decorativo) */}
       <mesh material={VIDRIO} position={[EQ.fn551[0] + 0.3, 1.97, EQ.fn551[2] - 0.2]} {...pulsar("FN-551")}>

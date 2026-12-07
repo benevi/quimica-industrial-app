@@ -11,13 +11,13 @@ export type Equipo = { id: string; nombre: string; tipo: TipoEquipo; paraQue: st
 
 export const EQUIPOS: readonly Equipo[] = [
   { id: "R-501", nombre: "Reactor vitrificado con camisa", tipo: "reactor", capacidadL: 7590, paraQue: "Recipiente de acero con vidrio por dentro donde se disuelve, reacciona, destila y cristaliza; se trabaja hasta unos 6300 L." },
-  { id: "HV-511", nombre: "Depósito de adición de vidrio (B-32)", tipo: "esfera", capacidadL: 200, paraQue: "Esfera graduada de 200 L que se llena aspirando con vacío y dosifica la disolución de B-32 por gravedad con la reguladora FV-511." },
+  { id: "HV-511", nombre: "Depósito de adición de vidrio (anhídrido acético)", tipo: "esfera", capacidadL: 200, paraQue: "Esfera graduada de 200 L que se llena aspirando con vacío y dosifica el anhídrido acético por gravedad con la reguladora FV-511." },
   { id: "HV-512", nombre: "Depósito de adición de vidrio (agua)", tipo: "esfera", capacidadL: 200, paraQue: "Esfera graduada de 200 L para el agua del antidisolvente, los aclarados y los lavados de la torta." },
-  { id: "E-521", nombre: "Condensador de vidrio", tipo: "condensador", paraQue: "Enfría con agua de torre los vapores de IPA que suben del reactor y los convierte otra vez en líquido." },
+  { id: "E-521", nombre: "Condensador de vidrio", tipo: "condensador", paraQue: "Enfría con agua de torre los vapores de ácido acético que suben del reactor y los convierte otra vez en líquido." },
   { id: "SG-522", nombre: "Tubo de vidrio del retorno", tipo: "tubo-vidrio", paraQue: "Deja ver el condensado que vuelve al reactor (reflujo): nada, gotas o chorro." },
   { id: "SG-523", nombre: "Tubo de vidrio al receptor", tipo: "tubo-vidrio", paraQue: "Deja ver el destilado que va al receptor D-524." },
-  { id: "D-524", nombre: "Receptor de destilado", tipo: "receptor", capacidadL: 1000, paraQue: "Recoge el disolvente destilado; se lee en su graduación y se vacía a disolvente recuperado." },
-  { id: "P-531", nombre: "Bomba de vacío de anillo líquido", tipo: "bomba", paraQue: "Hace el vacío del reactor, de las esferas y del filtro-secador por el colector de vacío." },
+  { id: "D-524", nombre: "Receptor de destilado", tipo: "receptor", capacidadL: 1000, paraQue: "Recoge el ácido acético destilado; se lee en su graduación y se vacía a disolvente recuperado." },
+  { id: "P-531", nombre: "Bomba de vacío de anillo líquido", tipo: "bomba", paraQue: "Hace el vacío del reactor, de las esferas y del filtro-secador por el colector de vacío; en la destilación baja la presión para que el ácido acético hierva a unos 65 °C." },
   { id: "PCV-501", nombre: "Reductora de vapor", tipo: "servicio", paraQue: "Baja la presión del vapor de red a la que pide la hoja; la presión fija la temperatura del vapor en la camisa." },
   { id: "TV-501", nombre: "Reguladora de agua de torre", tipo: "servicio", paraQue: "Deja pasar más o menos agua de torre por la camisa para quitar calor a la masa." },
   { id: "T-541", nombre: "Tanque de aguas madres", tipo: "tanque", capacidadL: 5000, paraQue: "Recibe el líquido que sale del filtro o de la centrífuga y el disolvente de la limpieza." },
@@ -32,16 +32,16 @@ export type InfoValvula = { id: ValvulaId | ReguladoraId; nombre: string; equipo
 export const VALVULAS: readonly InfoValvula[] = [
   { id: "HV-501N", nombre: "N₂ a la cabeza del reactor", equipo: "R-501", tipo: "manual", paraQue: "Mete nitrógeno: romper el vacío de los ciclos de inertización y mantener la manta." },
   { id: "HV-501B", nombre: "Barrido de N₂ de la boca de carga", equipo: "R-501", tipo: "manual", paraQue: "Mientras la boca está abierta, el nitrógeno sale por ella y frena la entrada de aire." },
-  { id: "HV-531", nombre: "Vacío de la cabeza del reactor", equipo: "R-501", tipo: "manual", paraQue: "Une la cabeza del reactor (pasando por el condensador) con la bomba de vacío P-531." },
+  { id: "HV-531", nombre: "Vacío de la cabeza del reactor", equipo: "R-501", tipo: "manual", paraQue: "Une la cabeza del reactor (pasando por el condensador) con la bomba de vacío P-531. Cuanto más abierta, más vacío y menos temperatura al destilar." },
   { id: "HV-532", nombre: "Venteo de la cabeza del reactor", equipo: "R-501", tipo: "manual", paraQue: "Abre la cabeza al lavador de gases: con el reactor a presión atmosférica, el vapor que no condensa sale por aquí." },
-  { id: "HV-503", nombre: "Carga de IPA (lanza del PPV)", equipo: "R-501", tipo: "manual", paraQue: "Deja entrar el IPA que aspira el vacío del reactor desde el PPV; se abre poco hasta cubrir el tubo buzo." },
+  { id: "HV-503", nombre: "Carga de ácido acético (lanza del PPV)", equipo: "R-501", tipo: "manual", paraQue: "Deja entrar el ácido acético que aspira el vacío del reactor desde el PPV; se abre poco hasta cubrir el tubo buzo." },
   { id: "HV-506", nombre: "Válvula de fondo del reactor", equipo: "R-501", tipo: "manual", paraQue: "Vacía el reactor hacia el filtro, la centrífuga o T-541. Enclavada mientras haya vapor en la camisa." },
-  { id: "HV-511A", nombre: "Aspiración de HV-511", equipo: "HV-511", tipo: "manual", paraQue: "Une la esfera con el contenedor de B-32 para llenarla aspirando con vacío." },
+  { id: "HV-511A", nombre: "Aspiración de HV-511", equipo: "HV-511", tipo: "manual", paraQue: "Une la esfera con el bidón de anhídrido acético para llenarla aspirando con vacío." },
   { id: "HV-511P", nombre: "Vacío de HV-511", equipo: "HV-511", tipo: "manual", paraQue: "Hace el vacío en la esfera para que aspire." },
   { id: "HV-511N", nombre: "N₂ de HV-511", equipo: "HV-511", tipo: "manual", paraQue: "Rompe el vacío y, si hace falta, empuja un poco el líquido (máximo 0,5 bar g en la SOP)." },
   { id: "HV-511V", nombre: "Venteo de HV-511", equipo: "HV-511", tipo: "manual", paraQue: "Iguala la esfera con la cabeza del reactor para que descargue por gravedad." },
   { id: "HV-511F", nombre: "Fondo de HV-511 (bloqueo)", equipo: "HV-511", tipo: "manual", paraQue: "Válvula de bloqueo antes de la reguladora FV-511: con ella se corta la dosificación a mano." },
-  { id: "FV-511", nombre: "Reguladora de dosificación de B-32", equipo: "HV-511", tipo: "reguladora", paraQue: "Fija el caudal de B-32 al reactor; en automático sigue la consigna en L/h." },
+  { id: "FV-511", nombre: "Reguladora de dosificación de anhídrido", equipo: "HV-511", tipo: "reguladora", paraQue: "Fija el caudal de anhídrido acético al reactor; en automático sigue la consigna en L/h." },
   { id: "HV-512A", nombre: "Aspiración de HV-512", equipo: "HV-512", tipo: "manual", paraQue: "Une la esfera con la red de agua purificada para llenarla aspirando con vacío." },
   { id: "HV-512P", nombre: "Vacío de HV-512", equipo: "HV-512", tipo: "manual", paraQue: "Hace el vacío en la esfera para que aspire." },
   { id: "HV-512N", nombre: "N₂ de HV-512", equipo: "HV-512", tipo: "manual", paraQue: "Rompe el vacío de la esfera." },
@@ -78,7 +78,7 @@ export const VALVULAS: readonly InfoValvula[] = [
 export type InfoAlarma = { id: AlarmaId; texto: string; prio: Prioridad; queHacer: string };
 
 export const ALARMAS: readonly InfoAlarma[] = [
-  { id: "TAH-501", texto: "Temperatura alta en la masa", prio: "media", queHacer: "Mira la camisa y la dosificación; si estás añadiendo B-32, para la adición." },
+  { id: "TAH-501", texto: "Temperatura alta en la masa", prio: "media", queHacer: "Mira la camisa y la dosificación; si estás añadiendo anhídrido, para la adición." },
   { id: "TAHH-501", texto: "Temperatura muy alta en la masa", prio: "alta", queHacer: "Enclavamiento: se cierra FV-511 y se abre el agua. Avisa al jefe de turno." },
   { id: "PAH-501", texto: "Presión alta en la cabeza del reactor", prio: "media", queHacer: "Abre el venteo HV-532 o cierra el N₂; mira si el reactor está cerrado y calentando." },
   { id: "PAHH-501", texto: "Presión muy alta en la cabeza del reactor", prio: "alta", queHacer: "Corta el calor y ventea. Avisa al jefe de turno." },
@@ -88,7 +88,7 @@ export const ALARMAS: readonly InfoAlarma[] = [
   { id: "TSAHH-501", texto: "Choque térmico: fuera de la gráfica del vidrio", prio: "alta", queHacer: "Enclavamiento: se cierran PCV-501 y TV-501. El vidrio queda pendiente de inspección." },
   { id: "JHA-501", texto: "Golpe de ariete en la camisa", prio: "alta", queHacer: "Cierra el agua. Antes de cambiar de vapor a agua hay que cerrar, drenar y soplar." },
   { id: "OAH-501", texto: "Oxígeno alto en la cabeza", prio: "media", queHacer: "No cargues disolvente ni abras nada más; inertiza otra vez." },
-  { id: "FAL-521", texto: "Falta de agua al condensador con vapor", prio: "alta", queHacer: "Abre HV-521: sin agua el vapor de IPA sale por el venteo." },
+  { id: "FAL-521", texto: "Falta de agua al condensador con vapor", prio: "alta", queHacer: "Abre HV-521: sin agua el vapor de ácido acético sale por el venteo o por la bomba de vacío." },
   { id: "TAH-521", texto: "Agua de salida del condensador caliente", prio: "media", queHacer: "El condensador va al límite: baja el vapor o sube el agua." },
   { id: "LAH-524", texto: "Nivel alto en el receptor D-524", prio: "media", queHacer: "Vacía D-524 a disolvente recuperado (HV-524F)." },
   { id: "LAHH-524", texto: "Nivel muy alto en el receptor D-524", prio: "alta", queHacer: "Para la destilación (cierra el vapor) y vacía el receptor." },
@@ -112,7 +112,7 @@ export const PRIO_ALARMA: Record<AlarmaId, Prioridad> = Object.fromEntries(ALARM
 
 /** Líneas que pueden llevar algo (claves de `flujos`). */
 export const LINEAS = [
-  "IBC-R501", "B32-HV511", "AP-HV512", "HV511-R501", "HV512-R501", "HV512-LAVADO",
+  "IBC-R501", "ANH-HV511", "AP-HV512", "HV511-R501", "HV512-R501", "HV512-LAVADO",
   "N2-R501", "R501-VENTEO", "R501-VACIO", "R501-E521", "E521-SG522", "E521-SG523", "SG522-R501", "SG523-D524",
   "D524-RECUPERADO", "AGUA-E521", "VAPOR-CAMISA", "BYPASS-VAPOR", "AGUA-CAMISA", "CAMISA-RETORNO", "CONDENSADO",
   "DRENAJE-CAMISA", "N2-CAMISA", "R501-FONDO", "FONDO-FN551", "FONDO-C552", "FONDO-T541", "FN551-T541", "C552-T541",

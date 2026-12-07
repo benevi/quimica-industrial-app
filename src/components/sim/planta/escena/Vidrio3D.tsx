@@ -212,7 +212,7 @@ function GotasCondensado({ n, animar }: { n: number; animar: boolean }) {
 }
 
 /**
- * Condensador E-521: intercambiador de haz tubular horizontal, con carcasa de vidrio (los vapores de IPA condensan por
+ * Condensador E-521: intercambiador de haz tubular horizontal, con carcasa de vidrio (los vapores de ácido acético condensan por
  * fuera de los tubos, donde se ve) y el agua de torre por dentro de los tubos, que entra y sale por los cabezales.
  * Inclinado hacia la salida de condensado y apoyado en su bastidor sobre la entreplanta.
  */

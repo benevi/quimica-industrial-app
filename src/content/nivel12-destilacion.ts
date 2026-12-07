@@ -198,7 +198,7 @@ Qué haces:
 3. **No cerrar el venteo** para no perder disolvente: es lo que impide que suba la presión.
 4. **Anotar** la hora, la presión máxima y el disolvente perdido.
 
-En el simulador de planta, si destilas con el agua del condensador cerrada (HV-521) o con más vapor del que puede condensar, calidad lo señala en la revisión como vapor de IPA perdido por el venteo.
+En el simulador de planta, si destilas con el agua del condensador cerrada (HV-521) o con más vapor del que puede condensar, calidad lo señala en la revisión como vapor de ácido acético perdido por el venteo.
 
 ### Terminar una destilación a vacío
 La NTP 464 da dos reglas que valen también en planta. Enfriar antes de romper el vacío, porque meter aire en un recipiente caliente con residuo puede provocar inflamaciones o explosiones. Y pasar del vacío a la presión normal de manera lenta. En planta, además, el vacío se rompe con nitrógeno, nunca con aire.

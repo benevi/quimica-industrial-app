@@ -5,18 +5,17 @@
 
 /** Componentes que se siguen por recipiente (kg). */
 export type Componente =
-  | "ipa" // 2-propanol (disolvente)
+  | "acetico" // ácido acético (disolvente y subproducto)
   | "agua"
-  | "ax31s" // AX-31 sólido sin disolver
-  | "ax31" // AX-31 disuelto
-  | "b32" // B-32 sin reaccionar
-  | "ax33" // producto disuelto
-  | "ax33s" // producto cristalizado (suspensión o torta)
-  | "sal"; // sal soluble que da la reacción
+  | "salicilicoS" // ácido salicílico sólido (sin disolver o precipitado)
+  | "salicilico" // ácido salicílico disuelto
+  | "anhidrido" // anhídrido acético sin reaccionar
+  | "aas" // ácido acetilsalicílico disuelto
+  | "aasS"; // ácido acetilsalicílico cristalizado (suspensión o torta)
 
 export type Masa = Record<Componente, number>;
 
-export const COMPONENTES: readonly Componente[] = ["ipa", "agua", "ax31s", "ax31", "b32", "ax33", "ax33s", "sal"];
+export const COMPONENTES: readonly Componente[] = ["acetico", "agua", "salicilicoS", "salicilico", "anhidrido", "aas", "aasS"];
 
 /* ───────────────────────────── Identificadores ───────────────────────────── */
 
@@ -44,7 +43,7 @@ export type Modo = "MAN" | "AUTO";
 export type Destino = "FN-551" | "C-552";
 
 export type PasoId =
-  | "previas" | "inertizacion" | "cargaIPA" | "cargaSolido" | "calentar" | "prepararHV511" | "adicion" | "reflujo"
+  | "previas" | "inertizacion" | "cargaAcetico" | "cargaSolido" | "calentar" | "prepararHV511" | "adicion" | "postreaccion"
   | "ipc" | "destilacion" | "prepararHV512" | "antidisolvente" | "cristalizacion" | "prepararAislamiento" | "descarga"
   | "lavadoSecado" | "envasado" | "limpieza";
 
@@ -126,7 +125,7 @@ export type Muestra = {
   que: "ipc" | "lod";
   t: number;
   listo: number;
-  /** Resultado: IPC en % de área de B-32 frente a AX-33; LOD en % de pérdida por secado. */
+  /** Resultado: IPC en % de área de ácido salicílico frente a AAS; LOD en % de pérdida por secado. */
   valor: number;
 };
 
@@ -164,9 +163,9 @@ export type Hoja = {
 /** Registros de lo que pasó de verdad, para la hoja y la revisión de calidad. */
 export type Registros = {
   // Entradas al lote (kg) para el balance
-  entradaIPA: number;
-  entradaAX31: number;
-  entradaB32sol: number; // kg de solución de B-32 aspirados a HV-511
+  entradaAcetico: number;
+  entradaSalicilico: number;
+  entradaAnhidrido: number; // kg de anhídrido acético aspirados a HV-511
   entradaAgua: number; // kg de agua purificada aspirados a HV-512
   entradaSemilla: number;
   // Salidas fuera de los recipientes (kg)
@@ -179,9 +178,9 @@ export type Registros = {
   ciclosPendiente: boolean;
   o2MaxBoca: number;
   sacos: number;
-  iniCargaIPA: number | null;
-  finCargaIPA: number | null;
-  litrosIPA: number;
+  iniCargaAcetico: number | null;
+  finCargaAcetico: number | null;
+  litrosAcetico: number;
   caudalMaxSinBuzo: number; // L/min con el tubo buzo sin cubrir
   hora60: number | null;
   presVaporMax: number;
@@ -190,16 +189,20 @@ export type Registros = {
   finAdicion: number | null;
   tMaxAdicion: number | null;
   tMinAdicion: number | null;
-  b32Dosificado: number; // kg de solución que entran al reactor desde HV-511
-  iniReflujo: number | null;
-  finReflujo: number | null;
-  tiempoReflujo: number; // s de reflujo con caída en SG-522
-  tReflujo: number | null;
+  anhidridoDosificado: number; // kg de anhídrido que entran al reactor desde HV-511
+  iniPost: number | null;
+  finPost: number | null;
+  tiempoPost: number; // s de postreacción a 78 °C o más
+  tPost: number | null;
   iniDestilacion: number | null;
   finDestilacion: number | null;
   destilado: number; // L que han entrado en D-524
+  pMinDest: number | null; // mbar abs más bajos de la cabeza durante la destilación a vacío
+  tMaxDest: number | null; // °C máximos de la masa durante la destilación
   volFinalDest: number | null;
   litrosAguaTurbidez: number | null;
+  tMaxAgua: number | null; // °C máximos de la masa mientras entra la primera agua (antes de sembrar)
+  anhidridoAlAgua: number | null; // kg de anhídrido que quedaban al empezar a entrar el agua
   siembra: { t: number; T: number; kg: number } | null;
   sobresaturacionMax: number;
   iniEnfriamiento: number | null;
@@ -216,6 +219,7 @@ export type Registros = {
   tProductoMax: number;
   lodFinal: number | null;
   envasadoKg: number;
+  salicilicoEnvasado: number; // kg de ácido salicílico libre que han salido con el producto
   bidones: number;
   limpiezaL: number;
   reflujoLimpieza: number; // s
@@ -265,11 +269,11 @@ export type State = {
   agitador: { marcha: boolean; consigna: number; rpm: number };
   bombaVacio: boolean;
   boca: boolean; // boca de carga abierta
-  pinzas: { ibc: boolean; b32: boolean };
+  pinzas: { ibc: boolean; anhidrido: boolean };
   ibcLitros: number; // L en el IBC conectado
   ibcUsados: number;
-  b32Contenedor: number; // kg de solución en el contenedor de B-32
-  fq503: number; // L del contador de carga de IPA
+  anhidridoContenedor: number; // kg en el bidón de anhídrido acético
+  fq503: number; // L del contador de carga de ácido acético
   sonda: "A" | "B";
   sondaCongelada: number | null;
   fn: FiltroSecador;
@@ -302,9 +306,9 @@ export type Accion =
   | { tipo: "reguladora"; id: ReguladoraId; modo?: Modo; salida?: number; consigna?: number; rampa?: number }
   | { tipo: "agitador"; marcha: boolean; rpm?: number }
   | { tipo: "bombaVacio"; marcha: boolean }
-  | { tipo: "pinza"; id: "ibc" | "b32"; conectada: boolean }
+  | { tipo: "pinza"; id: "ibc" | "anhidrido"; conectada: boolean }
   | { tipo: "boca"; abrir: boolean }
-  /** Cargar un saco de AX-31 por la boca (tarda unos 2 min). */
+  /** Cargar un saco de ácido salicílico por la boca (tarda unos 2 min). */
   | { tipo: "cargarSaco" }
   | { tipo: "cambiarIBC" }
   | { tipo: "ponerACeroFQ503" }

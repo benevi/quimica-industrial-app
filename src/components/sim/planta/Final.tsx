@@ -65,7 +65,7 @@ export function Final({ s, onVolver, onNuevo }: { s: State; onVolver: () => void
           ))}
         </div>
         <p className="-mt-2 text-sm text-muted">
-          Rendimiento teórico: <span className="font-mono">{num(TEORICO, 1)} kg</span> de AX-33. Encontrado (lo que queda en los equipos más lo que ha salido):{" "}
+          Rendimiento teórico: <span className="font-mono">{num(TEORICO, 1)} kg</span> de AAS. Encontrado (lo que queda en los equipos más lo que ha salido):{" "}
           <span className="font-mono">{num(f, 0)} kg</span>.
         </p>
 

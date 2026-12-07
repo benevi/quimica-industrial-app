@@ -56,12 +56,18 @@ Tiene tres partes:
   choque térmico y estática en el vidrio), secuencia completa de 18 pasos con su hoja y averías realistas. Pantalla
   3D donde se pulsa sobre el equipo y cada paso dice qué tocar y por qué (Victor rechazó el sinóptico P&ID anterior:
   «no se entiende nada»). Los números tienen que cuadrar entre sí y con las lecciones (`docs/simulador-vidrio.md`).
-  Proceso, producto y equipos siguen siendo ficticios.
+  Desde el 7/12/2026 (decisión de Victor, `docs/plan/simulador-aspirina.md`) el lote es de **ácido acetilsalicílico**
+  (AAS): ácido salicílico y anhídrido acético en ácido acético, con química y datos públicos reales; las cantidades, los
+  límites de la «SOP», los tiempos y los códigos de equipo siguen siendo ficticios, y la pantalla de inicio dice
+  «Proceso didáctico inspirado en la síntesis publicada del ácido acetilsalicílico. No es un procedimiento de
+  fabricación». La empresa de Victor no fabrica AAS.
 - **Exactitud**: Victor **no puede revisar el contenido técnico**, así que cada dato, norma y cálculo se verifica con
   fuentes fiables (ICH, EudraLex, Farmacopea, CLP/REACH, BOE para títulos de FP, fabricantes) antes de escribirlo.
   Si algo no se puede verificar, no se inventa: se dice.
 - **Confidencialidad**: no uses documentos, procedimientos, hojas de producción, nombres de equipos ni datos reales de la
-  empresa de Victor. Todo proceso, producto, receta y código de equipo es **ficticio** (p. ej. FX-101, FD-401).
+  empresa de Victor. Todo proceso, producto, receta y código de equipo es **ficticio** (p. ej. FX-101, FD-401), salvo
+  la química y el producto del lote del simulador de planta (AAS, ver arriba), que son reales y públicos; sus cantidades,
+  límites, tiempos y equipos siguen siendo ficticios.
   En planta manda siempre el procedimiento vigente (SOP).
 - **Imágenes y vídeos**: solo material con licencia libre (Wikimedia Commons, UNECE para pictogramas GHS, ISO 7010)
   o vídeos de fuentes fiables, con créditos en `src/content/media.ts`.
@@ -142,7 +148,9 @@ Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido c
   origen de cada número en `docs/simulador-vidrio.md`). API pública en `index.ts` (`nuevoLote`, `avanzar`, `actuar`,
   `lecturas`, `PASOS`, `AVERIAS`, `revisar`…): reactor vitrificado R-501, esferas HV-511/HV-512, condensador E-521,
   receptor D-524, camisa con vapor, agua de torre y N₂ directos, FN-551 y C-552; 18 pasos, 12 averías, operador
-  automático (`operador.ts`: `loteBueno` y errores de libro) para las pruebas. Guardado en `quimica-app:planta-vidrio:v1`
+  automático (`operador.ts`: `loteBueno` y errores de libro) para las pruebas. Lote de AAS desde el 7/12/2026 (fuentes de
+  la química en `docs/fuentes/simulador-aspirina.fuentes.md`). Guardado en `quimica-app:planta-vidrio:v2` (la v1, del
+  producto ficticio anterior, ya no se lee)
   (preferencias de pantalla en `quimica-app:planta-vidrio-prefs`); pruebas en `npm run check:sim-vidrio`.
   `reactor/v2/`: reactor R-204 v2, ahora solo en `/simulador/r204` para partidas antiguas (rediseño anterior;
   especificación en `docs/plan/reactor-v2.md`, parámetros y coherencia con las lecciones en `docs/simulador-reactor.md`):
@@ -187,7 +195,7 @@ Convenciones:
   fino, esquinas suaves y sombra ligera, un único acento azul cobalto, fotos de planta en portadas y etapas, Geist para
   todo y Geist Mono solo para códigos y valores. Ámbar solo dentro de los simuladores. Sin etiquetas en mayúsculas ni
   flechas «→» en los textos. Victor rechazó el verde y el rediseño anterior «mundo de planta» (no volver a él).
-- Códigos de equipo y productos siempre inventados.
+- Códigos de equipo y productos siempre inventados (salvo el AAS del simulador de planta, con datos públicos).
 
 ## Documentos de referencia
 

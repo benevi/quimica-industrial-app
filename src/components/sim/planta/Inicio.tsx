@@ -46,11 +46,15 @@ export function Inicio({ guardada, guiadoInicial, onSeguir, onEmpezar }: { guard
           <>
             Una planta de vidrio en 3D: el reactor vitrificado <span className="font-mono">R-501</span> con sus esferas de vidrio, el condensador, las
             mirillas y el receptor, y abajo el filtro-secador <span className="font-mono">FN-551</span> y la centrífuga <span className="font-mono">C-552</span>.
-            Fabricas un lote ficticio del intermedio <span className="font-mono">AX-33</span> de principio a fin, con la hoja de producción (
-            <span lang="en">batch record</span>) siempre a la vista, y al final calidad la revisa.
+            Fabricas un lote de ácido acetilsalicílico (AAS, el principio activo de la aspirina) de principio a fin: ácido salicílico y anhídrido
+            acético en ácido acético, con la hoja de producción (<span lang="en">batch record</span>) siempre a la vista, y al final calidad la revisa.
           </>
         }
       >
+        <p className="pt-2 text-sm text-muted">
+          Proceso didáctico inspirado en la síntesis publicada del ácido acetilsalicílico. No es un procedimiento de fabricación: las cantidades, los
+          límites, los tiempos y los equipos son inventados para el simulador.
+        </p>
         <p className="pt-2 text-sm text-muted">
           Para entrenar el ojo de calidad sin fabricar:{" "}
           <Link className="text-accent underline underline-offset-2" href="/simulador/auditoria">

@@ -241,8 +241,8 @@ function comprobaciones(s: State): Comprobacion[] {
   if (c.aguaKgs > 0) out.push({ lado: "A", medio: tAguaTorre(s), pared: s.tPared, texto: "agua de torre en la camisa" });
   const tj = tCamisa(s);
   if ((s.caudales["HV512-R501"] ?? 0) > 0) out.push({ lado: "B", medio: s.rec["HV-512"].T, pared: tj, texto: "agua de HV-512 al reactor" });
-  if ((s.caudales["HV511-R501"] ?? 0) > 0) out.push({ lado: "B", medio: s.rec["HV-511"].T, pared: tj, texto: "B-32 de HV-511 al reactor" });
-  if ((s.caudales["IBC-R501"] ?? 0) > 0 && vol(s, "R-501") < P.tuboBuzo) out.push({ lado: "B", medio: P.tAmb, pared: tj, texto: "IPA con el tubo buzo sin cubrir" });
+  if ((s.caudales["HV511-R501"] ?? 0) > 0) out.push({ lado: "B", medio: s.rec["HV-511"].T, pared: tj, texto: "anhídrido acético de HV-511 al reactor" });
+  if ((s.caudales["IBC-R501"] ?? 0) > 0 && vol(s, "R-501") < P.tuboBuzo) out.push({ lado: "B", medio: P.tAmb, pared: tj, texto: "ácido acético con el tubo buzo sin cubrir" });
   return out;
 }
 

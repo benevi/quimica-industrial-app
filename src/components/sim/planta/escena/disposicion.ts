@@ -1,8 +1,8 @@
 // Disposición de la planta de vidrio en 3D (metros, eje Y hacia arriba). Todo es ficticio y está simplificado para que
 // se lea bien: el reactor R-501 en el centro, atravesando la entreplanta; las esferas de vidrio y el condensador
-// horizontal encima, en su bastidor; el receptor, la bomba de vacío y el contenedor de B-32 en la entreplanta; el
+// horizontal encima, en su bastidor; el receptor, la bomba de vacío y el bidón de anhídrido acético en la entreplanta; el
 // filtro-secador, la centrífuga y T-541 en la planta baja; a un lado, en el suelo, la zona de materias primas con el PPV
-// de IPA y el palé de sacos; las redes de servicios en el fondo.
+// de ácido acético y el palé de sacos; las redes de servicios en el fondo.
 
 import type { LineaId, PasoId, ReguladoraId, ValvulaId } from "@/sim/vidrio";
 
@@ -77,9 +77,9 @@ export const EQ = {
   rD524: 0.48,
   hD524: 1.4,
   p531: [2.9, Y_ENTREPLANTA, -1.75] as V3,
-  /** PPV de IPA, en el suelo, en la zona de materias primas (a la izquierda de la planta). */
+  /** PPV de ácido acético, en el suelo, en la zona de materias primas (a la izquierda de la planta). */
   ibc: [-6.4, 0, 0.9] as V3,
-  b32: [-3.45, Y_ENTREPLANTA, -0.6] as V3,
+  anhidrido: [-3.45, Y_ENTREPLANTA, -0.6] as V3,
   t541: [-3.3, 0, -1.6] as V3,
   rT541: 0.9,
   hT541: 2.0,
@@ -89,7 +89,7 @@ export const EQ = {
   /** Mirilla de la tapa (visor de vidrio) y, a su lado, la luz de mirilla que alumbra dentro. */
   mirilla: boca(140, 0.72),
   luzMirilla: boca(176, 0.72),
-  /** Palé de sacos de AX-31, en el suelo, en la zona de materias primas. */
+  /** Palé de sacos de ácido salicílico, en el suelo, en la zona de materias primas. */
   palet: [-6.4, 0, 2.75] as V3,
   /** Plataforma de carga junto a la boca (centro de la chapa), sobre la entreplanta. Mira hacia el reactor (340°). */
   plataforma: [1.82 * Math.sin((340 * Math.PI) / 180), 4.45, 1.82 * Math.cos((340 * Math.PI) / 180)] as V3,
@@ -124,7 +124,7 @@ export type Tubo = { id: string; lineas: LineaId[]; tipo: Servicio; pts: V3[]; r
 const nV = (ang: number, r: number, alto = 0) => boca(ang, r, alto);
 const n511 = nV(235, 0.6);
 const n512 = nV(205, 0.62);
-const nIPA = nV(290, 0.6);
+const nAc = nV(290, 0.6);
 const nVap = nV(118, 0.6);
 const nN2 = nV(160, 0.45);
 const nRet: V3 = [0.85, yTapaEn(0.92), -0.35];
@@ -136,7 +136,7 @@ const nRet: V3 = [0.85, yTapaEn(0.92), -0.35];
 export const BOCAS_TAPA: { id: string; p: V3; dn: number }[] = [
   { id: "HV511", p: n511, dn: 50 },
   { id: "HV512", p: n512, dn: 50 },
-  { id: "IPA", p: nIPA, dn: 50 },
+  { id: "acetico", p: nAc, dn: 50 },
   { id: "vapores", p: nVap, dn: 150 },
   { id: "N2", p: nN2, dn: 25 },
   { id: "reflujo", p: nRet, dn: 50 },
@@ -165,11 +165,11 @@ export const TUBOS: Tubo[] = [
   // Bomba de vacío a su red
   { id: "p531-red", tipo: "vacio", lineas: ["R501-VACIO", "HV511-VACIO", "HV512-VACIO", "FN551-VACIO"], pts: [[2.9, 3.75, -1.75], [2.9, 3.75, Z_RED], [2.9, RED.vacio, Z_RED]], r: 0.05 },
 
-  // Carga de IPA desde el PPV: manguera de la lanza a la toma de carga y tubería fija hasta la boca del reactor
+  // Carga de ácido acético desde el PPV: manguera de la lanza a la toma de carga y tubería fija hasta la boca del reactor
   { id: "PPV-R501-m", tipo: "proceso", lineas: ["IBC-R501"], pts: [[-6.4, 1.5, 0.9], [-6.4, 1.72, 0.9], [-6.0, 1.4, 1.0], [-5.5, 1.16, 1.12], [-5.08, 1.2, 1.2], [-5.0, 1.3, 1.2]], r: 0.03 },
-  { id: "PPV-R501", tipo: "proceso", lineas: ["IBC-R501"], pts: [[-5.0, 1.3, 1.2], [-5.0, 5.9, 1.2], [-1.2, 5.9, 1.2], [-1.2, 5.9, nIPA[2]], [nIPA[0], 5.9, nIPA[2]], nIPA] },
+  { id: "PPV-R501", tipo: "proceso", lineas: ["IBC-R501"], pts: [[-5.0, 1.3, 1.2], [-5.0, 5.9, 1.2], [-1.2, 5.9, 1.2], [-1.2, 5.9, nAc[2]], [nAc[0], 5.9, nAc[2]], nAc] },
   // Esferas: aspiración, vacío, N₂, venteo y bajante al reactor
-  { id: "B32-HV511", tipo: "proceso", lineas: ["B32-HV511"], pts: [[-3.45, 4.2, -0.6], [-3.45, 7.78, -0.6], [-2.35, 7.78, -0.6], [-2.35, 7.5, -0.6]], r: 0.03 },
+  { id: "ANH-HV511", tipo: "proceso", lineas: ["ANH-HV511"], pts: [[-3.45, 4.2, -0.6], [-3.45, 7.78, -0.6], [-2.35, 7.78, -0.6], [-2.35, 7.5, -0.6]], r: 0.03 },
   { id: "HV511-VACIO", tipo: "vacio", lineas: ["HV511-VACIO"], pts: [[-2.35, 7.5, -0.6], [-2.35, 7.62, -0.6], [-2.35, 7.62, -1.05], [-2.35, RED.vacio, -1.05], [-2.35, RED.vacio, Z_RED]], r: 0.03 },
   { id: "N2-HV511", tipo: "n2", lineas: ["N2-HV511"], pts: [[-2.2, 7.5, -0.6], [-2.2, 7.9, -0.6], [-2.2, 7.9, Z_RED + 0.3], [-2.2, RED.n2, Z_RED + 0.3], [-2.2, RED.n2, Z_RED]], r: 0.025 },
   { id: "HV511-venteo", tipo: "n2", lineas: [], pts: [[-2.5, 7.5, -0.6], [-2.5, 7.66, -0.6], [-2.5, 7.66, -0.25], [-1.1, 7.66, -0.25], [-1.1, 7.66, -0.1], [-0.1, 7.66, -0.1]], r: 0.025 },
@@ -313,7 +313,7 @@ export const POS: Record<string, V3> = {
   "D-524": [2.95, 4.1, 0.35],
   "P-531": [2.9, 3.6, -1.75],
   IBC: [EQ.ibc[0], 0.75, EQ.ibc[2]],
-  B32: [-3.45, 3.7, -0.6],
+  ANH: [-3.45, 3.7, -0.6],
   "T-541": [-3.3, 1.2, -1.6],
   "FN-551": [2.0, 1.9, 2.0],
   "C-552": [-2.0, 0.9, 2.0],
@@ -332,12 +332,12 @@ export const VISTA_GENERAL: Vista = { pos: [8.6, 7.4, 11.6], mira: [0, 4.1, -0.2
 export const VISTA_PASO: Record<PasoId, Vista> = {
   previas: VISTA_GENERAL,
   inertizacion: { pos: [6.8, 8.2, 8.2], mira: [0.9, 5.6, -0.6] },
-  cargaIPA: { pos: [1.2, 7.6, 10.8], mira: [-3.4, 3.3, 0.8] },
+  cargaAcetico: { pos: [1.2, 7.6, 10.8], mira: [-3.4, 3.3, 0.8] },
   cargaSolido: { pos: [0.6, 8.6, 10.8], mira: [-3.0, 3.4, 1.3] },
   calentar: { pos: [-5.8, 5.9, 7.6], mira: [-1.3, 3.8, -0.1] },
   prepararHV511: { pos: [1.2, 8.8, 6.4], mira: [-2.2, 6.9, -0.7] },
   adicion: { pos: [2.2, 7.6, 9.0], mira: [-1.2, 5.3, -0.6] },
-  reflujo: { pos: [6.0, 8.6, 7.4], mira: [1.3, 6.2, -0.6] },
+  postreaccion: { pos: [6.0, 8.6, 7.4], mira: [1.3, 6.2, -0.6] },
   ipc: { pos: [5.6, 5.8, 7.6], mira: [0, 4.0, 0] },
   destilacion: { pos: [7.4, 7.8, 6.6], mira: [2.0, 5.6, -0.4] },
   prepararHV512: { pos: [2.4, 8.8, 5.8], mira: [-1.1, 7.0, -1.5] },

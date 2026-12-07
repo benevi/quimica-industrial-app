@@ -1,6 +1,6 @@
 // Planta de vidrio (simulador v3): ayudas compartidas por todos los módulos del motor (sin importaciones circulares).
 
-import { P, pSatIPA } from "./parametros";
+import { P, pSatAcetico } from "./parametros";
 import { kg, litros, pVapor } from "./materia";
 import { PRIO_ALARMA } from "./planta";
 import type { AlarmaId, AveriaId, AveriaEstado, Evento, RecipienteId, State, ValvulaId } from "./tipos";
@@ -90,8 +90,8 @@ export function tMasaSonda(s: State, sonda: "A" | "B" = s.sonda) {
   return sonda === "B" ? T + 0.2 : T; // la B está en la válvula de fondo: unas décimas de diferencia (VE)
 }
 
-/** Presión de saturación del IPA a la temperatura del agua del condensador (para el vapor que escapa). */
-export const pSatCond = (t: number) => pSatIPA(t);
+/** Presión de saturación del ácido acético a la temperatura del agua del condensador (para el vapor que escapa). */
+export const pSatCond = (t: number) => pSatAcetico(t);
 
 export function nuevoEvento(s: State, texto: string, tipo: Evento["tipo"] = "info") {
   s.eventos.push({ t: s.t, texto, tipo });

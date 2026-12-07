@@ -22,7 +22,7 @@ export const NOMBRE_SERVICIO: Record<Servicio, string> = {
   agua: "agua",
   n2: "nitrógeno",
   vacio: "vacío",
-  proceso: "IPA",
+  proceso: "ácido acético",
   vaporProceso: "vapores",
   condensado: "condensado",
   suspension: "suspensión",

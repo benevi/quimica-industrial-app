@@ -9,6 +9,7 @@ import { lecturas, type Accion, type Lectura, type Resultado, type State } from 
 import type { ReguladoraId, ValvulaId } from "@/sim/vidrio";
 import { infoValvula, type AccionCampo } from "./fichas";
 import { num } from "./formato";
+import { P } from "@/sim/vidrio/parametros";
 
 type Hacer = (a: Accion) => Resultado;
 
@@ -67,7 +68,7 @@ export function ValvulaCtl({ id, s, hacer, destacado = false }: { id: ValvulaId;
 const UNIDAD_REG: Record<ReguladoraId, { u: string; paso: number; min: number; max: number; d: number; que: string }> = {
   "PCV-501": { u: "bar g", paso: 0.5, min: 0, max: 5, d: 1, que: "presión de vapor" },
   "TV-501": { u: "°C", paso: 1, min: 20, max: 90, d: 0, que: "temperatura de la masa" },
-  "FV-511": { u: "L/h", paso: 10, min: 0, max: 400, d: 0, que: "caudal de B-32" },
+  "FV-511": { u: "L/h", paso: 10, min: 0, max: 400, d: 0, que: "caudal de anhídrido acético" },
 };
 
 function NumeroCommit({ valor, d, min, max, paso, onCommit, label, unidad }: { valor: number; d: number; min: number; max: number; paso: number; onCommit: (n: number) => void; label: string; unidad: string }) {
@@ -195,13 +196,13 @@ export function AccionCtl({ que, s, hacer, destacado = false }: { que: AccionCam
       );
     case "saco":
       return (
-        <Fila titulo={`Sacos de AX-31 cargados: ${s.registros.sacos} de 12${tarea("saco") ? " (cargando uno…)" : ""}`} destacado={destacado}>
-          <Btn onClick={() => hacer({ tipo: "cargarSaco" })} disabled={tarea("saco")}>Cargar un saco de 25 kg</Btn>
+        <Fila titulo={`Sacos de ácido salicílico cargados: ${s.registros.sacos} de ${P.sacos}${tarea("saco") ? " (cargando uno…)" : ""}`} destacado={destacado}>
+          <Btn onClick={() => hacer({ tipo: "cargarSaco" })} disabled={tarea("saco")}>Cargar un saco de 20 kg</Btn>
         </Fila>
       );
     case "sembrar":
       return (
-        <Fila titulo={s.registros.siembra ? `Sembrado: ${num(s.registros.siembra.kg, 1)} kg` : "Semilla de AX-33 (1,5 kg)"} destacado={destacado}>
+        <Fila titulo={s.registros.siembra ? `Sembrado: ${num(s.registros.siembra.kg, 1)} kg` : "Semilla de AAS (1,5 kg)"} destacado={destacado}>
           <Btn onClick={() => hacer({ tipo: "sembrar", kg: 1.5 })} disabled={!!s.registros.siembra}>Echar la semilla</Btn>
         </Fila>
       );
@@ -212,7 +213,7 @@ export function AccionCtl({ que, s, hacer, destacado = false }: { que: AccionCam
       const ult = ms[ms.length - 1];
       const txt = !ult ? "sin muestra" : ult.listo > s.t ? "en el laboratorio…" : `resultado ${num(ult.valor, 2)} %`;
       return (
-        <Fila titulo={`${q === "ipc" ? "Muestra de IPC (B-32 ≤ 0,5 %)" : "Muestra de LOD (≤ 0,5 %)"}: ${txt}`} destacado={destacado}>
+        <Fila titulo={`${q === "ipc" ? "Muestra de IPC (ácido salicílico ≤ 0,5 %)" : "Muestra de LOD (≤ 0,5 %)"}: ${txt}`} destacado={destacado}>
           <Btn onClick={() => hacer({ tipo: "muestra", que: q })}>Tomar la muestra</Btn>
         </Fila>
       );
@@ -249,11 +250,11 @@ export function AccionCtl({ que, s, hacer, destacado = false }: { que: AccionCam
         </Fila>
       );
     case "pinzaIBC":
-    case "pinzaB32": {
-      const id = que === "pinzaIBC" ? "ibc" : "b32";
+    case "pinzaAnhidrido": {
+      const id = que === "pinzaIBC" ? "ibc" : "anhidrido";
       const on = s.pinzas[id];
       return (
-        <Fila titulo={`Pinza de tierra ${id === "ibc" ? "del PPV" : "del contenedor de B-32"}: ${on ? "conectada" : "sin conectar"}`} destacado={destacado}>
+        <Fila titulo={`Pinza de tierra ${id === "ibc" ? "del PPV" : "del bidón de anhídrido acético"}: ${on ? "conectada" : "sin conectar"}`} destacado={destacado}>
           <Btn on={on} onClick={() => hacer({ tipo: "pinza", id, conectada: true })}>Conectar</Btn>
           <Btn on={!on} onClick={() => hacer({ tipo: "pinza", id, conectada: false })}>Quitar</Btn>
         </Fila>
