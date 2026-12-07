@@ -133,7 +133,7 @@ Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido c
   - `fds.ts`: fichas de datos de seguridad ficticias; frases H/P con el texto oficial CLP.
   - `siglas.ts`: significado de las siglas, en el glosario y el buscador. Una sigla nueva en una lección se explica la
     primera vez que sale en esa lección y, si se va a repetir en otras, se añade aquí.
-  - `media.ts`: imágenes (`public/media`), señales ISO 7010, vídeos por lección (`lessonMedia`).
+  - `media.ts`: imágenes (`public/media`), señales ISO 7010, vídeos por lección (`lessonMedia`), luz y texturas CC0 de la planta en 3D (`texturas3d`, archivos en `public/planta`).
 - `src/sim/`: `audit.ts` (hojas del FX-101 con errores para auditar, `AUDIT_CASES`), `misiones.ts` (cómo se cumple cada
   misión de planta: `misionesLoteVidrio` para la planta de vidrio, `misionesLoteR204` para partidas antiguas) y el motor
   del simulador de planta en `vidrio/`. El «Lote completo» FX-101 (`engine.ts`) y el Nutsche FD-401 (`nutsche.ts`) se

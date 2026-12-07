@@ -1074,6 +1074,60 @@ export const images = {
 
 export type ImageId = keyof typeof images;
 
+/**
+ * Luz y texturas de la planta de vidrio en 3D (public/planta), cargadas por src/components/sim/planta/escena/texturas.ts.
+ * Todo de Poly Haven, CC0 (https://polyhaven.com/license). Únicas modificaciones: reescalado, compresión JPG y, en el
+ * suelo, color desaturado.
+ */
+export interface Textura3D {
+  /** Archivos de public/planta. */
+  files: string[];
+  /** Nombre del recurso en Poly Haven (https://polyhaven.com/a/<id>). */
+  polyhaven: string;
+  name: string;
+  author: string;
+  license: LicenseKey;
+  /** Para qué se usa en la escena. */
+  use: string;
+}
+
+export const polyhavenUrl = (id: string) => `https://polyhaven.com/a/${id}`;
+
+export const texturas3d: Textura3D[] = [
+  {
+    files: ["nave-hdri-512.hdr"],
+    polyhaven: "empty_warehouse_01",
+    name: "Empty Warehouse 01 (HDRI)",
+    author: "Sergej Majboroda",
+    license: "CC0",
+    use: "Luz de entorno y reflejos de la nave",
+  },
+  {
+    files: ["suelo-color.jpg", "suelo-normal.jpg", "suelo-arm.jpg"],
+    polyhaven: "painted_concrete_02",
+    name: "Painted Concrete 02",
+    author: "Rob Tuytel",
+    license: "CC0",
+    use: "Suelo de hormigón pintado",
+  },
+  {
+    files: ["pintura-normal.jpg", "pintura-arm.jpg"],
+    polyhaven: "blue_metal_plate",
+    name: "Blue Metal Plate",
+    author: "Rob Tuytel",
+    license: "CC0",
+    use: "Relieve y brillo del acero pintado (estructura, camisas, motores)",
+  },
+  {
+    files: ["acero-rugosidad.jpg"],
+    polyhaven: "corrugated_iron_02",
+    name: "Corrugated Iron 02",
+    author: "Sergej Majboroda y Jenelle van Heerden",
+    license: "CC0",
+    use: "Rayado fino del acero sin pintar",
+  },
+];
+
 export interface Sign {
   file: string;
   code: string;

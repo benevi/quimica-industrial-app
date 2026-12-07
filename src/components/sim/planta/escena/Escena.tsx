@@ -3,7 +3,7 @@
 // Lienzo 3D de la planta. Se carga solo en el navegador (next/dynamic sin SSR). Pinta a demanda: cuando cambia el
 // estado y, si hay animaciones (y no se ha pedido reducir movimiento), unas 30 veces por segundo.
 
-import { CameraControls } from "@react-three/drei";
+import { CameraControls, ContactShadows } from "@react-three/drei";
 import { Canvas, useThree, type ThreeEvent } from "@react-three/fiber";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
@@ -16,6 +16,7 @@ import { Tuberias3D } from "./Tuberias3D";
 import { Valvulas3D } from "./Valvulas3D";
 import { Vidrio3D } from "./Vidrio3D";
 import { VISTA_GENERAL, type V3, type Vista } from "./disposicion";
+import { alCargar, cargarEntorno } from "./texturas";
 import type { PropsPulsar } from "./tipos";
 
 export type PropsEscena = {
@@ -53,21 +54,37 @@ function useOscuro() {
   return v;
 }
 
+/**
+ * Reflejos: mientras llega el HDRI de la nave (public/planta) se usa la sala genérica de three.js; luego, la nave.
+ * También repinta cuando termina de llegar cada textura.
+ */
 function Entorno() {
-  const { gl, scene } = useThree();
+  const { gl, scene, invalidate } = useThree();
   useEffect(() => {
     const pm = new THREE.PMREMGenerator(gl);
-    const env = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environment = env;
+    const sala = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = sala;
     scene.environmentIntensity = 0.38;
+    const soltar = cargarEntorno(gl, (nave) => {
+      scene.environment = nave;
+      scene.environmentIntensity = INTENSIDAD_NAVE;
+      sala.dispose();
+      invalidate();
+    });
+    const baja = alCargar(invalidate);
     return () => {
+      baja();
+      soltar();
       scene.environment = null;
-      env.dispose();
+      sala.dispose();
       pm.dispose();
     };
-  }, [gl, scene]);
+  }, [gl, scene, invalidate]);
   return null;
 }
+
+/** Fuerza de los reflejos de la nave: tenue, para que el acero no brille más que antes (Victor: «muy blanco»). */
+const INTENSIDAD_NAVE = 0.55;
 
 /** Pide fotogramas mientras haya animación (unos 30 por segundo) y cuando cambia algo que mueve las etiquetas. */
 function Latido({ animar, tick, cambio }: { animar: boolean; tick: number; cambio: string }) {
@@ -180,6 +197,8 @@ export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, equi
         <Vidrio3D s={s} animar={animar} pulsar={pulsar} />
         <Tuberias3D fl={fl} animar={animar} pulsar={pulsar} />
         <Valvulas3D s={s} realce={realce} pulsar={pulsar} />
+        {/* Sombra de contacto bajo los equipos: se calcula una vez (la planta no se mueve de sitio) */}
+        <ContactShadows position={[0, 0.004, 0.6]} scale={[16, 13]} resolution={1024} far={4} blur={2.2} opacity={0.7} frames={1} color="#0b1018" />
         <Proyector capa={capa} />
       </Canvas>
       <div ref={capa} className="pointer-events-none absolute inset-0 overflow-hidden">

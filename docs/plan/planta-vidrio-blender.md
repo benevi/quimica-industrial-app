@@ -11,10 +11,19 @@ El motor (`src/sim/vidrio/`), la hoja fija, la guía, las fichas, la mirilla con
 
 ## Orden propuesto
 
-1. **Luz y materiales** (lo que más se nota y menos cuesta):
-   - entorno HDRI de nave industrial y texturas PBR CC0 de Poly Haven (acero galvanizado, acero pintado, suelo,
-     hormigón), guardados en `public/` (la CSP solo admite 'self');
-   - créditos en `src/content/media.ts` o en `/creditos`.
+1. **Luz y materiales** (lo que más se nota y menos cuesta). **Hecho el 7/12/2026**:
+   - entorno HDRI de nave (Empty Warehouse 01, reducido a 512×256) para los reflejos; mientras llega se usa la sala
+     genérica de three.js. El fondo sigue siendo el degradado oscuro (no se pinta la nave detrás);
+   - texturas PBR CC0 de Poly Haven en `public/planta/` (752 KB en total): suelo de hormigón pintado (color
+     desaturado, relieve y rugosidad), relieve y rugosidad de acero pintado para estructura, camisas y motores, y
+     rayado fino en la rugosidad del acero sin pintar. Las texturas solo añaden detalle: el color de cada pieza y su
+     rugosidad media son los de antes;
+   - sombra de contacto bajo los equipos (`ContactShadows`, se calcula una vez);
+   - código en `src/components/sim/planta/escena/texturas.ts`; créditos en `texturas3d` de `src/content/media.ts`,
+     en `/creditos`, y `npm run check:media` comprueba que cada archivo de `public/planta` tiene su ficha;
+   - pendiente si se quiere: hormigón para paredes (la escena no tiene paredes) y chapa lagrimada para la entreplanta
+     (hoy es rejilla translúcida para ver lo de abajo);
+   - capturas de antes (izquierda) y después (derecha) en `docs/plan/capturas-vidrio/luz-materiales-*.jpg`.
 2. **Reactor R-501 y esferas HV-511/HV-512** como .glb hechos en Blender con su script de Python (para poder
    rehacerlos):
    - reactor BE 6300 con tapa y fondo abombados, bocas, bridas, motorreductor y camisa (medidas en
