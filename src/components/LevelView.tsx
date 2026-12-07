@@ -12,9 +12,9 @@ const practice: Record<number, { href: string; label: string; text: string }[]> 
   0: [{ href: "/calculadoras", label: "Calculadoras", text: "Practica conversiones de unidades y densidad." }],
   1: [{ href: "/calculadoras", label: "Calculadoras", text: "Moles, masa molar y concentraciones." }],
   2: [{ href: "/calculadoras", label: "Calculadoras", text: "Cargas en equivalentes y rendimiento." }],
-  11: [{ href: "/simulador", label: "Simulador de planta", text: "Mira cómo se conectan equipos, tuberías y servicios en el sinóptico del reactor." }],
-  12: [{ href: "/simulador", label: "Simulador de planta", text: "Fabrica un lote: reactor, lavados, destilación, cristalización y filtro-secador." }],
-  13: [{ href: "/simulador", label: "Simulador de planta", text: "Lee temperaturas, presiones y alarmas en el panel." }],
+  11: [{ href: "/simulador", label: "Simulador de planta", text: "Mira en la planta en 3D cómo se conectan el reactor vitrificado, la camisa con vapor, agua y nitrógeno, el condensador y las tuberías." }],
+  12: [{ href: "/simulador", label: "Simulador de planta", text: "Fabrica un lote: reacción en el reactor vitrificado, reflujo, destilación, cristalización y filtro-secador o centrífuga." }],
+  13: [{ href: "/simulador", label: "Simulador de planta", text: "Lee temperaturas, presiones, niveles y alarmas en los instrumentos de la planta y en las mirillas." }],
   16: [{ href: "/simulador", label: "Simulador de planta", text: "Rellena la hoja de producción y pasa la revisión de QA." }],
   20: [{ href: "/simulador", label: "Simulador de planta", text: "Registra datos ALCOA+ en la hoja y pasa la revisión de QA." }],
 };

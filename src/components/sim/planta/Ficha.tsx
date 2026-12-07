@@ -53,6 +53,7 @@ export function Ficha({
       tabIndex={-1}
       role="dialog"
       aria-label={`Ficha de ${f.titulo}`}
+      data-obstaculo
       onKeyDown={(e) => {
         if (e.key === "Escape") onCerrar();
       }}

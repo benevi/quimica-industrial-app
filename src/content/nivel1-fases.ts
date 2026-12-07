@@ -87,7 +87,7 @@ El vapor sale **más rico en el más volátil**: de 50 % a 59 % de heptano. Si c
 
 Si se dibuja a presión fija la temperatura frente a la composición, salen dos curvas que forman una «lente»: la **curva de burbuja** (*bubble point curve*), donde el líquido empieza a hervir, y debajo de ella está todo líquido; y la **curva de rocío** (*dew point curve*), donde el vapor empieza a condensar, y encima de ella está todo vapor. Entre las dos conviven líquido y vapor de composiciones distintas.
 
-**Un soluto que no se evapora.** Si lo que se disuelve es un sólido, como el producto, solo el disolvente aporta presión de vapor, y su x es menor que 1: la presión de vapor baja y hay que calentar algo más para hervir. Por eso, en el simulador del R-204, la masa a reflujo queda en unos 115 °C y no en los 112,3 °C del tolueno puro a esa presión.
+**Un soluto que no se evapora.** Si lo que se disuelve es un sólido, como el producto, solo el disolvente aporta presión de vapor, y su x es menor que 1: la presión de vapor baja y hay que calentar algo más para hervir. Por eso, en el reactor de ejemplo R-204, la masa a reflujo queda en unos 115 °C y no en los 112,3 °C del tolueno puro a esa presión.
 
 ### Azeótropos: cuando la destilación se atasca
 Cuando las moléculas de los dos líquidos se atraen mucho menos o mucho más que entre iguales, la mezcla se aparta tanto de Raoult que la lente se deforma y las dos curvas se tocan en un punto. Ahí el vapor tiene **la misma composición que el líquido**: es un **azeótropo** (*azeotrope*). Destilando nunca se pasa de él.

@@ -95,7 +95,7 @@ donde x es la **fracción molar** (*mole fraction*): los moles de ese gas entre 
 
 En el aire, a 1013 mbar, el oxígeno tiene 0,21 × 1013 = 213 mbar.
 
-**Ejercicio resuelto 5. Los ciclos de inertización, vistos con Dalton.** Los del simulador, que verás también en «Carga de materiales e inertización»: vacío a 200 mbar abs y nitrógeno puro hasta 1000 mbar abs.
+**Ejercicio resuelto 5. Los ciclos de inertización, vistos con Dalton.** Los de una hoja de ejemplo, que verás también en «Carga de materiales e inertización»: vacío a 200 mbar abs y nitrógeno puro hasta 1000 mbar abs.
 
 | Momento | Presión total | % de O₂ (fracción) | Presión parcial de O₂ |
 |---|---|---|---|
@@ -107,7 +107,7 @@ En el aire, a 1013 mbar, el oxígeno tiene 0,21 × 1013 = 213 mbar.
 
 **El vacío baja la presión parcial** del oxígeno, no su porcentaje: la bomba se lleva todo por igual. **El nitrógeno no toca la presión parcial**, pero diluye: 42 / 1000 = 4,2 %. El límite de la hoja va en porcentaje, que es lo que mide el analizador.
 
-**Ejercicio resuelto 6. El vapor del disolvente también suma.** El R-204 tiene tolueno a 20 °C con nitrógeno encima, a 1050 mbar abs en total. Con las constantes de Antoine del NIST, el tolueno tiene a 20 °C unos 29 mbar de presión de vapor (las del simulador dan 29,1).
+**Ejercicio resuelto 6. El vapor del disolvente también suma.** El R-204 tiene tolueno a 20 °C con nitrógeno encima, a 1050 mbar abs en total. Con las constantes de Antoine del NIST, el tolueno tiene a 20 °C unos 29 mbar de presión de vapor (con las constantes de la tabla de «Destilación y concentración» sale 29,1).
 
 1. Fracción de tolueno en el gas: 29 / 1050 = **2,8 %** en volumen.
 2. El nitrógeno pone el resto: 1050 − 29 = 1021 mbar.

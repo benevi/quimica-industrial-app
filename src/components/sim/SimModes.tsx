@@ -4,8 +4,8 @@ import { PageHeader } from "@/components/ui";
 
 /**
  * Marco común de las páginas del simulador de lote y de sus ejercicios aparte (auditoría de hojas, reactor anterior).
- * Ya no hay pestañas de modos: el simulador es uno solo, el lote del R-204 de principio a fin (docs/plan/reactor-v2.md,
- * apartado 13). `crumb` añade una miga tras «Simulador de planta» en las páginas que no son el simulador.
+ * Ya no hay pestañas de modos. El simulador de planta (/simulador) es la planta de vidrio y no usa este marco; lo usan
+ * la auditoría de hojas y las partidas antiguas del R-204 (/simulador/r204 y /simulador/reactor-v1). `crumb` añade una miga tras «Simulador de planta» en las páginas que no son el simulador.
  * `wide` ensancha la página (sin pisar la barra lateral) para que la planta y el «qué hacer ahora» quepan lado a lado.
  * La cabecera y el contenido comparten siempre la misma columna: si se ensancha, se ensancha todo junto.
  */

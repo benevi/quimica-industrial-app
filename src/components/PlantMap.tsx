@@ -61,6 +61,7 @@ const flow: Stage[] = [
     what: "Al enfriar o añadir otro disolvente, el producto sale de la disolución como cristales puros.",
     you: "Sigues la rampa de enfriamiento y compruebas que ha cristalizado.",
     lessons: ["la-materia", "cristalizacion", "polimorfismo-y-sales"],
+    practice: { href: "/simulador", label: "Simulador de planta" },
   },
   {
     id: "separacion",

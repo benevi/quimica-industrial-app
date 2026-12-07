@@ -4,7 +4,9 @@
 // de materia del lote.
 
 import Link from "next/link";
+import { MisionesAviso } from "@/components/certs/MisionesAviso";
 import { Card, PageHeader, btn } from "@/components/ui";
+import { misionesLoteVidrio } from "@/sim/misiones";
 import { TEORICO, cierreBalance, encontrado, entradas, revisar, type Gravedad, type State } from "@/sim/vidrio";
 import { num } from "./formato";
 
@@ -95,6 +97,8 @@ export function Final({ s, onVolver, onNuevo }: { s: State; onVolver: () => void
           );
         })}
         {r.hallazgos.length === 0 && <p className="text-sm text-ink">Sin hallazgos: hoja completa, datos en especificación y lote bien llevado.</p>}
+
+        <MisionesAviso ids={misionesLoteVidrio(s)} />
 
         <div className="flex flex-wrap gap-2">
           <button type="button" className={btn.secondary} onClick={onVolver}>

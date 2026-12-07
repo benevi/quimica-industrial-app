@@ -55,7 +55,7 @@ P es la presión de vapor en milímetros de mercurio (mmHg), T la temperatura en
 
 | Sustancia | A | B | C | Válida |
 |---|---|---|---|---|
-| Tolueno | 6,95464 | 1344,8 | 219,482 | La que usa el simulador del R-204 |
+| Tolueno | 6,95464 | 1344,8 | 219,482 | La del ejemplo del R-204 |
 | Agua | 8,07131 | 1730,63 | 233,426 | Entre 1 y 100 °C |
 
 Las constantes solo valen en el intervalo de temperaturas en que se ajustaron.
@@ -78,7 +78,7 @@ A 760 mmHg, la atmósfera normal, la misma cuenta da 110,6 °C, el punto de ebul
 
 Cada fila coincide, en una décima de grado, con una ecuación de referencia más precisa. Fíjate en algo curioso: a presión atmosférica el agua hierve 10 °C antes que el tolueno, y a 100 mbar casi a la vez. Cada líquido tiene su curva, y las curvas se cruzan. No extrapoles «el agua siempre sale antes».
 
-Y un dato para el R-204: si el control de presión lo mantiene a 0,05 bar g, es decir, a 1063 mbar abs, el tolueno puro hierve a 112,3 °C. Con el producto disuelto hierve algo más arriba («Disoluciones y concentración»): en el simulador, la masa a reflujo se queda en unos 115 °C.
+Y un dato para el R-204: si el control de presión lo mantiene a 0,05 bar g, es decir, a 1063 mbar abs, el tolueno puro hierve a 112,3 °C. Con el producto disuelto hierve algo más arriba («Disoluciones y concentración»): en el ejemplo del R-204, la masa a reflujo se queda en unos 115 °C.
 
 ### Reflujo total o destilación: adónde va el líquido
 En los dos casos la masa hierve, el vapor sube y el condensador lo vuelve líquido. La diferencia está en una válvula, debajo del condensador:
@@ -114,11 +114,11 @@ Muchos principios activos e intermedios se estropean con el calor. Si el tolueno
 El vacío tiene precio, y es bueno conocerlo:
 
 - **El vapor ocupa mucho más.** Con la ley de los gases, un kilo de vapor de tolueno ocupa 0,34 m³ a 1013 mbar y 110,6 °C, y 2,87 m³ a 100 mbar y 45,3 °C: más de ocho veces más volumen. Por la misma tubería pasa mucho más gas, que arrastra con más facilidad gotas o espuma.
-- **El condensador rinde menos.** El vapor condensa a su temperatura de ebullición. Con la del R-204 del simulador (un valor de ejemplo de 1670 W/K) y agua a 15 °C, el condensador puede quitar unos 160 kW con el vapor a 110,6 °C, pero solo 50,6 kW con el vapor a 45,3 °C. Es una cuenta simplificada, pero la idea es real: a vacío, el condensador puede quedarse corto con la misma calefacción.
+- **El condensador rinde menos.** El vapor condensa a su temperatura de ebullición. Con la del R-204 de ejemplo (un valor de 1670 W/K) y agua a 15 °C, el condensador puede quitar unos 160 kW con el vapor a 110,6 °C, pero solo 50,6 kW con el vapor a 45,3 °C. Es una cuenta simplificada, pero la idea es real: a vacío, el condensador puede quedarse corto con la misma calefacción.
 - **Las fugas van hacia dentro.** Entra aire, que es oxígeno junto a vapores inflamables. Lo tienes en «Carga de materiales e inertización».
 
 ### Cuánto tarda: Q = m × L
-Para destilar hay que pagar el calor latente de cada kilo que sale. El calor de vaporización del tolueno que usa el simulador es 360 kJ/kg.
+Para destilar hay que pagar el calor latente de cada kilo que sale. El calor de vaporización del tolueno que usa el ejemplo es 360 kJ/kg.
 
 **Ejemplo.** Destilar 1000 L de tolueno (870 kg, con densidad 0,87 kg/L): 870 × 360 = 313200 kJ. Si la camisa entrega de media 50 kW (valor de ejemplo, como en «El reactor y sus servicios»): 313200 / 50 = 6264 s, unos **104 minutos**. Dicho de otro modo, a 50 kW salen unos 500 kg por hora, unos 575 litros.
 
@@ -198,7 +198,7 @@ Qué haces:
 3. **No cerrar el venteo** para no perder disolvente: es lo que impide que suba la presión.
 4. **Anotar** la hora, la presión máxima y el disolvente perdido.
 
-En el simulador del R-204 esta avería aparece durante el reflujo, con las alarmas de condensador sin agua y de vapor por el venteo.
+En el simulador de planta, si destilas con el agua del condensador cerrada (HV-521) o con más vapor del que puede condensar, calidad lo señala en la revisión como vapor de IPA perdido por el venteo.
 
 ### Terminar una destilación a vacío
 La NTP 464 da dos reglas que valen también en planta. Enfriar antes de romper el vacío, porque meter aire en un recipiente caliente con residuo puede provocar inflamaciones o explosiones. Y pasar del vacío a la presión normal de manera lenta. En planta, además, el vacío se rompe con nitrógeno, nunca con aire.

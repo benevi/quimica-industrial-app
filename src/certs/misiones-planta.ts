@@ -20,14 +20,15 @@ const QUIE = "quie0108";
 const GMP = "upv-gmp";
 
 export const MISIONES_PLANTA: MisionPlanta[] = [
-  // Desde el 5/12/2026 el simulador de planta es uno solo (el lote del R-204 de principio a fin): las misiones que
-  // antes eran del «Lote completo» FX-101 y del Nutsche FD-401 conservan su id y se cumplen con ese lote.
+  // Desde diciembre de 2026 el simulador de planta es la planta de vidrio (reactor vitrificado R-501, 18 pasos de la
+  // hoja): las misiones conservan su id (antes eran del «Lote completo» FX-101, del Nutsche FD-401 y del R-204) y se
+  // cumplen con ese lote (`misionesLoteVidrio`). Las del R-204 v2 siguen contando con sus partidas antiguas.
   // Retirada: «pl-nutsche-relevo» (relevo de turno del Nutsche), sin equivalente en el lote nuevo; si ya estaba hecha,
   // sigue guardada pero no se muestra ni cuenta.
   {
     id: "pl-lote-guiado",
     titulo: "Primer lote de principio a fin",
-    reto: "Termina un lote en el simulador de planta, de las comprobaciones previas a la descarga, en cualquier modo y con la guía «Qué hacer ahora» si la necesitas.",
+    reto: "Termina un lote en la planta de vidrio, de las comprobaciones previas a la limpieza y cierre (los 18 pasos de la hoja), con la guía si la necesitas.",
     porque: "Recorres la secuencia completa de una fabricación por lotes: lo que en el examen se pregunta como orden de operaciones.",
     href: "/simulador",
     simulador: "Simulador de planta",
@@ -36,7 +37,7 @@ export const MISIONES_PLANTA: MisionPlanta[] = [
   {
     id: "pl-lote-liberable",
     titulo: "Un lote que calidad libera",
-    reto: "Termina un lote en el modo realista sin hallazgos críticos ni mayores en la revisión de calidad.",
+    reto: "Termina un lote en la planta de vidrio sin hallazgos críticos ni mayores en la revisión de calidad.",
     porque: "Demuestra que sigues la hoja de producción y registras cada dato como pide ALCOA+.",
     href: "/simulador",
     simulador: "Simulador de planta",
@@ -45,7 +46,7 @@ export const MISIONES_PLANTA: MisionPlanta[] = [
   {
     id: "pl-lote-incidencias",
     titulo: "Incidencias sin riesgos",
-    reto: "Termina un lote en el que salgan dos o más averías, avisa de todas y no dejes ningún hallazgo crítico.",
+    reto: "Termina un lote en el que salgan dos o más averías (elígelas al empezar), avisa de todas las que lo piden y no dejes ningún hallazgo crítico.",
     porque: "Ante un fallo se para en seguro, se avisa y se documenta: es lo que se evalúa en los supuestos prácticos.",
     href: "/simulador",
     simulador: "Simulador de planta",
@@ -62,9 +63,9 @@ export const MISIONES_PLANTA: MisionPlanta[] = [
   },
   {
     id: "pl-r204-conforme",
-    titulo: "Reactor conforme",
-    reto: "Termina un lote del reactor R-204 sin hallazgos críticos ni mayores en la revisión de calidad.",
-    porque: "Inertizar, cargar, dosificar con la camisa en control y llevar a reflujo: el núcleo del trabajo con reactores.",
+    titulo: "Reactor vitrificado sin sustos",
+    reto: "Termina un lote del reactor vitrificado R-501 sin hallazgos críticos ni mayores y sin choque térmico, golpe de ariete ni electricidad estática.",
+    porque: "Inertizar, cargar, subir el vapor por escalones, cambiar de servicio en la camisa y dosificar en control: el núcleo del trabajo con reactores de vidrio.",
     href: "/simulador",
     simulador: "Simulador de planta",
     certs: [QUIE],
@@ -72,7 +73,7 @@ export const MISIONES_PLANTA: MisionPlanta[] = [
   {
     id: "pl-r204-turno",
     titulo: "Turno real en el reactor",
-    reto: "Con dos o más averías («Turno real» o elegidas al empezar), responde bien a todas las que salgan y termina el lote sin hallazgos críticos.",
+    reto: "Con dos o más averías (al azar o elegidas al empezar), responde bien a todas las que salgan y termina el lote sin hallazgos críticos.",
     porque: "Reconocer una avería por sus síntomas y actuar a tiempo es lo que más pesa en el puesto de operador.",
     href: "/simulador",
     simulador: "Simulador de planta",
@@ -81,8 +82,8 @@ export const MISIONES_PLANTA: MisionPlanta[] = [
   {
     id: "pl-nutsche",
     titulo: "Filtro-secador conforme",
-    reto: "Termina un lote que pase por el filtro-secador FN-210 sin hallazgos críticos ni mayores.",
-    porque: "Filtrar, lavar, soplar y secar en un mismo equipo: operaciones de separación del temario.",
+    reto: "Termina un lote con el producto seco en el filtro-secador FN-551 (pérdida por secado de 0,5 % o menos) sin hallazgos críticos ni mayores.",
+    porque: "Filtrar o centrifugar, lavar la torta, soplar y secar a vacío: operaciones de separación del temario.",
     href: "/simulador",
     simulador: "Simulador de planta",
     certs: [QUIE],

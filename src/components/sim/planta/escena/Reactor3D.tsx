@@ -33,17 +33,21 @@ function TapaCorte({ puntos, phi, material }: { puntos: [number, number][]; phi:
   return <mesh geometry={geo} material={material} rotation={[0, phi - Math.PI / 2, 0]} />;
 }
 
-function colorLiquido(aspecto: string): { color: string; opacidad: number } {
-  switch (aspecto) {
-    case "suspensión":
-      return { color: "#e8edf4", opacidad: 0.9 };
-    case "turbidez incipiente":
-      return { color: "#c9dcef", opacidad: 0.75 };
-    case "sólido sin disolver":
-      return { color: "#9fcff0", opacidad: 0.6 };
-    default:
-      return { color: "#7fc0ec", opacidad: 0.55 };
+/** Kilos de cristal con los que la suspensión ya se ve blanca como la leche. */
+const KG_LECHOSO = 220;
+
+/**
+ * Color del líquido según lo que hay dentro. Con cristales, el tinte pasa del azul claro de la disolución transparente al
+ * blanco lechoso de una suspensión espesa a medida que crece la masa de cristal (`fCristal`, de 0 a 1).
+ */
+function colorLiquido(aspecto: string, fCristal: number): { color: THREE.Color; opacidad: number } {
+  const claro = new THREE.Color("#7fc0ec");
+  if (aspecto === "sólido sin disolver") return { color: new THREE.Color("#9fcff0"), opacidad: 0.6 };
+  if (aspecto === "suspensión" || aspecto === "turbidez incipiente") {
+    const f = Math.max(aspecto === "suspensión" ? 0.25 : 0.12, fCristal);
+    return { color: claro.lerp(new THREE.Color("#f2f1ec"), f), opacidad: 0.55 + 0.4 * f };
   }
+  return { color: claro, opacidad: 0.55 };
 }
 
 export function Reactor3D({ s, vivo, animar, pulsar }: { s: State; vivo: React.RefObject<State | null>; animar: boolean; pulsar: Pulsar }) {
@@ -102,7 +106,9 @@ export function Reactor3D({ s, vivo, animar, pulsar }: { s: State; vivo: React.R
   matCamisa.color.set(tinte);
 
   // Líquido
-  const { color, opacidad } = colorLiquido(nv.aspecto);
+  const cristal = s.rec["R-501"].m.ax33s;
+  const fCristal = Math.min(1, cristal / KG_LECHOSO);
+  const { color, opacidad } = colorLiquido(nv.aspecto, fCristal);
   const matLiq = useMemo(() => new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.15, metalness: 0, side: THREE.DoubleSide, depthWrite: false }), []);
   matLiq.color.set(color);
   matLiq.opacity = opacidad;
@@ -120,18 +126,20 @@ export function Reactor3D({ s, vivo, animar, pulsar }: { s: State; vivo: React.R
     return { lado, superficie, corte };
   }, [yLq, profQ]);
 
-  // Partículas: sólido sin disolver (abajo) o cristales en suspensión
+  // Partículas: sólido sin disolver (abajo) o cristales en suspensión, más y más gordos cuanto más cristal hay. Solo en la
+  // parte que queda (no en la cuña cortada), para que no floten fuera del líquido.
   const solido = nv.solidoKg;
-  const nPart = Math.min(500, Math.round(solido > 0.05 ? 60 + solido * 1.2 : 0));
+  const enSuspension = nv.aspecto !== "sólido sin disolver";
+  const nPart = solido > 0.05 ? Math.min(enSuspension ? 1600 : 500, Math.round(enSuspension ? 120 + solido * 4 : 60 + solido * 1.2)) : 0;
   const particulas = useMemo(() => {
     if (nPart === 0 || yLq < R.y0 + 0.1) return null;
     const rnd = azar(7);
     const pos = new Float32Array(nPart * 3);
-    const abajo = nv.aspecto === "sólido sin disolver";
+    const abajo = !enSuspension;
     for (let i = 0; i < nPart; i++) {
-      const y = abajo ? R.y0 + 0.03 + rnd() * Math.min(0.5, yLq - R.y0) * rnd() : R.y0 + 0.05 + rnd() * (yLq - R.y0 - 0.1);
-      const rm = radioR(y) * 0.9;
-      const a = rnd() * Math.PI * 2;
+      const y = abajo ? R.y0 + 0.03 + rnd() * Math.min(0.5, yLq - R.y0) * rnd() : R.y0 + 0.04 + rnd() * (yLq - R.y0 - 0.07);
+      const rm = radioR(y) * 0.94;
+      const a = PHI1 + 0.03 + rnd() * (R.corteLen - 0.06);
       const rr = Math.sqrt(rnd()) * rm;
       pos[i * 3] = rr * Math.sin(a);
       pos[i * 3 + 1] = y;
@@ -140,13 +148,17 @@ export function Reactor3D({ s, vivo, animar, pulsar }: { s: State; vivo: React.R
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
     return g;
-  }, [nPart, yLq, nv.aspecto]);
+  }, [nPart, yLq, enSuspension]);
   const matPart = useMemo(
     () => new THREE.PointsMaterial({ size: 0.05, map: texturaPunto(), transparent: true, depthWrite: false, color: "#ffffff" }),
     [],
   );
-  matPart.color.set(nv.aspecto === "sólido sin disolver" ? "#f1e4c8" : "#ffffff");
-  matPart.size = nv.aspecto === "sólido sin disolver" ? 0.07 : 0.045;
+  const matCristal = useMemo(
+    () => new THREE.PointsMaterial({ size: 0.07, map: texturaPunto(), transparent: true, depthWrite: false, color: "#ffffff" }),
+    [],
+  );
+  matCristal.color.set(enSuspension ? "#fffdf4" : "#f1e4c8");
+  matCristal.size = enSuspension ? 0.06 + 0.04 * fCristal : 0.07;
 
   // Vapor en la camisa: partículas que suben por el corte
   const vaporGeo = useMemo(() => {
@@ -175,7 +187,8 @@ export function Reactor3D({ s, vivo, animar, pulsar }: { s: State; vivo: React.R
     if (!st) return;
     const w = animar ? ((st.agitador.rpm / 60) * Math.PI * 2 * Math.min(dt, 0.1)) : 0;
     if (agit.current) agit.current.rotation.y += w;
-    if (part.current) part.current.rotation.y += w * 0.35;
+    // Los cristales no giran (saldrían por el corte): se mecen un poco mientras se agita
+    if (part.current) part.current.position.y = animar && st.agitador.rpm > 5 ? 0.015 * Math.sin(performance.now() / 450) : 0;
     if (vap.current && animar) {
       const p = vap.current.geometry.getAttribute("position") as THREE.BufferAttribute;
       for (let i = 0; i < p.count; i++) {
@@ -228,7 +241,7 @@ export function Reactor3D({ s, vivo, animar, pulsar }: { s: State; vivo: React.R
           <TapaCorte puntos={liquido.corte} phi={PHI2 - 0.01} material={matLiq} />
         </group>
       )}
-      {particulas && <points ref={part} geometry={particulas} material={matPart} renderOrder={3} />}
+      {particulas && <points ref={part} geometry={particulas} material={matCristal} renderOrder={3} />}
 
       {/* Agitador: eje y turbina vitrificados */}
       <group ref={agit} {...pulsar("M-501")}>
@@ -296,7 +309,7 @@ export function Reactor3D({ s, vivo, animar, pulsar }: { s: State; vivo: React.R
         )}
       </group>
       {/* Palé de sacos de AX-31 en la plataforma de carga (se retira cuando ya no quedan sacos) */}
-      <group position={[1.65, 5.02, 1.25]} visible={quedan > 0 || !!cargando}>
+      <group position={[-1.75, 5.02, 1.45]} visible={quedan > 0 || !!cargando}>
         <mesh material={ACERO_OSCURO} position={[0, -0.04, 0]}>
           <boxGeometry args={[1.5, 0.06, 1.3]} />
         </mesh>

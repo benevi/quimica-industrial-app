@@ -64,7 +64,7 @@ Fuera de las lecciones tienes:
 - **Buscador**: se abre con Ctrl K o con la tecla «/» y encuentra lecciones, términos y secciones.
 - **Tarjetas de repaso** (*flashcards*): pregunta y respuesta, en mazos. Cuando completas lecciones aparece un mazo con su vocabulario.
 - **Calculadoras**: unidades, temperatura, densidad, moles, diluciones y rendimiento. Son para practicar. En planta valen los cálculos de la hoja, verificados por otra persona.
-- **Simulador de planta**: un lote entero, de principio a fin, en un reactor con su sistema de control, su hoja de producción y el filtro-secador; aparte, hojas con errores para revisar como lo haría calidad.
+- **Simulador de planta**: una planta de vidrio en 3D donde fabricas un lote entero, de principio a fin, en un reactor vitrificado con sus esferas de vidrio, su condensador, su hoja de producción y el filtro-secador; aparte, hojas con errores para revisar como lo haría calidad.
 - **Certificaciones**: para más adelante. Prepara los certificados oficiales con simulacros.
 
 ### Cómo leer lo que verás escrito

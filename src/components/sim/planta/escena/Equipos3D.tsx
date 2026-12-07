@@ -20,8 +20,6 @@ const INTERIOR = new THREE.MeshStandardMaterial({ color: "#7f8a9a", metalness: 0
 const LIQUIDO = new THREE.MeshStandardMaterial({ color: "#8fbfe8", transparent: true, opacity: 0.7, roughness: 0.15 });
 const AGUAS_MADRES = new THREE.MeshStandardMaterial({ color: "#9fb6e4", transparent: true, opacity: 0.75, roughness: 0.2 });
 const TORTA = new THREE.MeshStandardMaterial({ color: "#f1ede4", roughness: 0.95 });
-const TORTA_HUMEDA = new THREE.MeshStandardMaterial({ color: "#d9dfe6", roughness: 0.8 });
-const TELA = new THREE.MeshStandardMaterial({ color: "#5b6576", roughness: 0.9 });
 const IBC_TANQUE = new THREE.MeshStandardMaterial({ color: "#f4f6f8", transparent: true, opacity: 0.45, roughness: 0.5, depthWrite: false });
 const IBC_LIQ = new THREE.MeshStandardMaterial({ color: "#9ed0f2", transparent: true, opacity: 0.8 });
 const B32_MAT = new THREE.MeshStandardMaterial({ color: "#7b88a8", metalness: 0.3, roughness: 0.5 });
@@ -116,18 +114,50 @@ function Estructura() {
   );
 }
 
-/** Filtro-secador FN-551 (Nutsche agitado) en corte: tela, torta, líquido encima y las palas. */
-function FN551({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsar }) {
+/** Capas del FN-551 que se ven en el corte (alturas en m desde el suelo). Lo usan la escena y sus etiquetas. */
+export function capasFN(s: State) {
   const n = niveles(s)["FN-551"];
-  const [x, , z] = EQ.fn551;
   const r = 0.85;
   const yFondo = 0.55;
   const area = Math.PI * r * r;
   // Torta: densidad aparente ~0,55 kg/L; se exagera un poco para que se vea.
   const hTorta = Math.min(0.7, (n.solidoKg / 550 / area) * 1.4);
   const liquidoL = Math.max(0, n.litros - n.solidoKg / 1.3);
-  const hLiq = Math.min(1.15 - hTorta, liquidoL / 1000 / area);
+  const hLiq = Math.min(1.1 - hTorta, liquidoL / 1000 / area);
   const seca = n.aspecto === "torta" && liquidoL < 5;
+  return { n, r, yFondo, hTorta, hLiq, liquidoL, seca, yTorta: yFondo + 0.02 };
+}
+
+const PLACA = new THREE.MeshStandardMaterial({ color: "#c9d1dc", metalness: 0.6, roughness: 0.35, side: THREE.DoubleSide });
+const TELA_C = new THREE.MeshStandardMaterial({ color: "#46557a", roughness: 0.9, side: THREE.DoubleSide });
+const TORTA_C = new THREE.MeshStandardMaterial({ color: "#f4efe3", roughness: 0.95, side: THREE.DoubleSide });
+const TORTA_HUMEDA_C = new THREE.MeshStandardMaterial({ color: "#cfc6b4", roughness: 0.8, side: THREE.DoubleSide });
+const LIQUIDO_C = new THREE.MeshStandardMaterial({ color: "#6fa7e6", transparent: true, opacity: 0.6, roughness: 0.15, side: THREE.DoubleSide, depthWrite: false });
+const SUSPENSION_C = new THREE.MeshStandardMaterial({ color: "#e3e9f0", transparent: true, opacity: 0.85, roughness: 0.3, side: THREE.DoubleSide, depthWrite: false });
+
+/** Capa cilíndrica cortada como el casco (sin la cuña que mira a la cámara), con sus dos caras de corte: se ve en sección. */
+function CapaCorte({ r, y0, y1, material }: { r: number; y0: number; y1: number; material: THREE.Material }) {
+  const h = Math.max(0.002, y1 - y0);
+  const cara = useMemo(() => {
+    const sh = new THREE.Shape([new THREE.Vector2(0, y0), new THREE.Vector2(r, y0), new THREE.Vector2(r, y0 + h), new THREE.Vector2(0, y0 + h)]);
+    return new THREE.ShapeGeometry(sh);
+  }, [r, y0, h]);
+  return (
+    <group>
+      <mesh material={material} position={[0, y0 + h / 2, 0]}>
+        <cylinderGeometry args={[r, r, h, 40, 1, false, CORTE_INI, CORTE_LEN]} />
+      </mesh>
+      {[CORTE_INI, CORTE_INI + CORTE_LEN].map((phi) => (
+        <mesh key={phi} geometry={cara} material={material} rotation={[0, phi - Math.PI / 2, 0]} />
+      ))}
+    </group>
+  );
+}
+
+/** Filtro-secador FN-551 (Nutsche agitado) en corte: placa filtrante con su tela, torta, líquido encima y las palas. */
+function FN551({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsar }) {
+  const { n, r, yFondo, hTorta, hLiq, seca, yTorta } = capasFN(s);
+  const [x, , z] = EQ.fn551;
   const geo = useMemo(
     () => ({
       casco: torno(
@@ -136,8 +166,8 @@ function FN551({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsa
           [0.35, 1.93],
           [0.7, 1.84],
           [r, 1.72],
-          [r, 0.5],
-          [0.0001, 0.5],
+          [r, 0.3],
+          [0.0001, 0.3],
         ],
         CORTE_INI,
         CORTE_LEN,
@@ -145,7 +175,7 @@ function FN551({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsa
       ),
       interior: torno(
         [
-          [r - 0.03, 0.52],
+          [r - 0.03, 0.32],
           [r - 0.03, 1.7],
           [0.68, 1.81],
           [0.0001, 1.91],
@@ -155,10 +185,10 @@ function FN551({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsa
         40,
       ),
     }),
-    [],
+    [r],
   );
   const palas = useRef<THREE.Group>(null);
-  const alturaPalas = s.fn.palasAbajo ? yFondo + Math.max(0.05, hTorta - 0.05) : yFondo + Math.max(0.35, hTorta + 0.2);
+  const alturaPalas = s.fn.palasAbajo ? yTorta + Math.max(0.05, hTorta - 0.05) : yTorta + Math.max(0.35, hTorta + 0.2);
   useFrame((_, dt) => {
     if (!palas.current) return;
     if (animar && s.fn.palas) palas.current.rotation.y += dt * 0.8;
@@ -166,33 +196,26 @@ function FN551({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsa
     palas.current.position.y += Math.abs(d) < 0.005 ? d : d * Math.min(1, dt * 2);
   });
   const camisaOn = s.fn.camisaOn;
+  const ri = r - 0.035;
+  const yLiq0 = yTorta + hTorta;
   return (
     <group position={[x, 0, z]} {...pulsar("FN-551")}>
       <Sombra p={[0, 0, 0]} r={1.05} />
       {[0, 1, 2, 3].map((k) => {
         const a = (k * Math.PI) / 2 + Math.PI / 4;
         return (
-          <mesh key={k} material={ACERO_OSCURO} position={[0.78 * Math.cos(a), 0.26, 0.78 * Math.sin(a)]}>
-            <boxGeometry args={[0.08, 0.52, 0.08]} />
+          <mesh key={k} material={ACERO_OSCURO} position={[0.78 * Math.cos(a), 0.15, 0.78 * Math.sin(a)]}>
+            <boxGeometry args={[0.08, 0.3, 0.08]} />
           </mesh>
         );
       })}
       <mesh geometry={geo.casco} material={camisaOn ? CAMISA_FN : ACERO} />
       <mesh geometry={geo.interior} material={INTERIOR} />
-      {/* Tela filtrante y placa */}
-      <mesh material={TELA} position={[0, yFondo, 0]}>
-        <cylinderGeometry args={[r - 0.03, r - 0.03, 0.03, 36]} />
-      </mesh>
-      {hTorta > 0.005 && (
-        <mesh material={seca ? TORTA : TORTA_HUMEDA} position={[0, yFondo + hTorta / 2 + 0.015, 0]}>
-          <cylinderGeometry args={[r - 0.04, r - 0.04, hTorta, 36]} />
-        </mesh>
-      )}
-      {hLiq > 0.005 && (
-        <mesh material={n.aspecto === "torta" ? AGUAS_MADRES : LIQUIDO} position={[0, yFondo + hTorta + hLiq / 2 + 0.016, 0]}>
-          <cylinderGeometry args={[r - 0.045, r - 0.045, hLiq, 36]} />
-        </mesh>
-      )}
+      {/* Placa filtrante perforada con la tela encima; debajo, la cámara del filtrado */}
+      <CapaCorte r={ri} y0={yFondo - 0.05} y1={yFondo} material={PLACA} />
+      <CapaCorte r={ri} y0={yFondo} y1={yTorta} material={TELA_C} />
+      {hTorta > 0.005 && <CapaCorte r={ri} y0={yTorta} y1={yTorta + hTorta} material={seca ? TORTA_C : TORTA_HUMEDA_C} />}
+      {hLiq > 0.005 && <CapaCorte r={ri - 0.005} y0={yLiq0} y1={yLiq0 + hLiq} material={n.aspecto === "torta" ? LIQUIDO_C : SUSPENSION_C} />}
       {/* Palas */}
       <mesh material={ACERO} position={[0, 1.55, 0]}>
         <cylinderGeometry args={[0.04, 0.04, 0.9, 10]} />

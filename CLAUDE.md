@@ -11,10 +11,11 @@ Tiene tres partes:
 1. **Aula**: lecciones cortas con idea clave, ejemplo de planta, qué verías en la hoja de producción,
    vocabulario ES-EN y test. Temario alineado con los ciclos de FP de grado superior (Química Industrial,
    Laboratorio de Análisis y Control de Calidad, Fabricación de Productos Farmacéuticos).
-2. **Simulador de planta**: un solo simulador de lote, de principio a fin (decisión de Victor, 5/12/2026): el reactor
-   R-204 con su sistema de control, desde las comprobaciones previas hasta el producto seco en el filtro-secador FN-210,
-   siguiendo la hoja de producción (*batch record*) y registrando datos según GMP y ALCOA+, con alarmas, averías y
-   revisión de calidad. Aparte, como ejercicio, la auditoría de hojas.
+2. **Simulador de planta**: un solo simulador de lote, de principio a fin: una planta de vidrio en 3D (rediseño pedido
+   por Victor el 6/12/2026, `docs/plan/reactor-vidrio.md`) con el reactor vitrificado R-501, desde las comprobaciones
+   previas hasta el producto seco en el filtro-secador FN-551, siguiendo la hoja de producción (*batch record*) de 18
+   pasos, siempre a la vista, y registrando datos según GMP y ALCOA+, con alarmas, averías y revisión de calidad.
+   Aparte, como ejercicio, la auditoría de hojas.
 3. **Certificaciones**: preparación de certificaciones oficiales (exámenes, simulacros, autoevaluación de
    unidades de competencia, supuestos prácticos). El simulador de ERP tipo SAP se retiró el 6/12/2026 por petición de Victor (no se parecía al
    SAP real): de SAP solo queda la preparación teórica de C_TS422 y las rutas oficiales de SAP Learning.
@@ -44,15 +45,18 @@ Tiene tres partes:
      simulaciones PhET (licencia no comercial), y sin nube. Los vídeos de YouTube solo se enlazan, no se insertan. Sigue valiendo la regla de confidencialidad: nada de datos,
      documentos ni procedimientos reales de la empresa salvo que la empresa los aporte y lo autorice por escrito.
      Tampoco sale el nombre de Victor.
-- **Simulador del reactor, lo más realista posible** (petición de Victor, noviembre de 2026): cuando se trabaje en el
-  simulador del reactor, el objetivo es practicar lo más cerca posible de la realidad de planta. Eso significa, entre
-  otras cosas: un modelo físico creíble (calentar y enfriar con Q = U·A·ΔT y tiempos reales, no minutos; presión que
-  responde a temperatura, nitrógeno y vacío; agitación que afecta a la mezcla y al calor; acumulación de reactivo),
-  mandos y pantallas como los de un sistema de control real (consignas, modos manual y automático, alarmas con
-  prioridades, enclavamientos, tendencias), secuencia completa de una operación (comprobaciones previas,
-  inertización con sus ciclos, cargas, adición dosificada, reflujo o destilación, muestreo, descarga, limpieza),
-  hoja de producción completa y averías realistas. Los números del modelo tienen que cuadrar entre sí y con las
-  partes «a fondo» de las lecciones del nivel 12. Proceso, producto y equipos siguen siendo ficticios.
+- **Simulador de planta, lo más realista posible y que se entienda** (peticiones de Victor de noviembre y del
+  6/12/2026): el objetivo es practicar lo más cerca posible de su planta, que es de **vidrio**: reactor vitrificado
+  R-501 con camisa, esferas de vidrio graduadas HV-511 y HV-512 (se llenan con vacío, descargan por gravedad, no
+  aguantan presión), condensador de vidrio E-521 con tubos de vidrio SG-522 y SG-523, receptor D-524, servicios
+  directos en la camisa (vapor con reductora, agua de torre y nitrógeno; **sin glicol ni TCU**: el cambio de servicio
+  se hace a mano, cerrando, drenando y soplando con N₂), válvulas de campo manuales y tres reguladoras (PCV-501,
+  TV-501, FV-511), y descarga al filtro-secador FN-551 o a la centrífuga C-552 con aguas madres a T-541. Modelo
+  físico creíble (Q = U·A·ΔT con tiempos reales, presión con temperatura, nitrógeno y vacío, acumulación de reactivo,
+  choque térmico y estática en el vidrio), secuencia completa de 18 pasos con su hoja y averías realistas. Pantalla
+  3D donde se pulsa sobre el equipo y cada paso dice qué tocar y por qué (Victor rechazó el sinóptico P&ID anterior:
+  «no se entiende nada»). Los números tienen que cuadrar entre sí y con las lecciones (`docs/simulador-vidrio.md`).
+  Proceso, producto y equipos siguen siendo ficticios.
 - **Exactitud**: Victor **no puede revisar el contenido técnico**, así que cada dato, norma y cálculo se verifica con
   fuentes fiables (ICH, EudraLex, Farmacopea, CLP/REACH, BOE para títulos de FP, fabricantes) antes de escribirlo.
   Si algo no se puede verificar, no se inventa: se dice.
@@ -84,8 +88,9 @@ npm run check:certs    # bancos de preguntas, simulacros y supuestos de certific
 npm run check:repaso   # tarjetas de repaso y fichas FDS
 npm run check:media    # imágenes y vídeos: archivo existe y tiene créditos
 npm run check:cloud    # lógica de sincronización con la nube (src/lib/cloud.ts)
-npm run check:sim      # auditoría de hojas, reactor anterior (v1), botones «Practicar» y misiones de planta
-npm run check:sim-v2   # simulador de planta (reactor R-204 v2): lote completo, errores, averías y misiones (src/sim/reactor/v2)
+npm run check:sim      # auditoría de hojas, reactores anteriores, botones «Practicar» y misiones de planta (planta de vidrio y R-204)
+npm run check:sim-vidrio # simulador de planta (planta de vidrio, R-501): lote bueno por los dos destinos, errores, averías y balance (src/sim/vidrio)
+npm run check:sim-v2   # reactor R-204 v2 (solo partidas antiguas): lote completo, errores, averías y misiones (src/sim/reactor/v2)
 npm run check:problemas # banco de problemas: cada generador da cuentas coherentes (src/problemas)
 npm run check:operador # edición de operador: índice, ajustes, textos, licencias y que no cargue simuladores ni SAP
 
@@ -110,7 +115,7 @@ Sin ellas la app funciona igual y guarda el progreso en el navegador.
 Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido como datos TS, sin backend propio.
 
 - `src/app/`: páginas. Rutas principales: `/` (Hoy), `/operador`, `/temario`, `/nivel/[n]`, `/leccion/[slug]`, `/mapa`,
-  `/glosario`, `/simulador` (el lote del R-204; + `/simulador/auditoria`, `/simulador/reactor-v1` solo para partidas antiguas; `/simulador/reactor` y `/simulador/nutsche` solo redirigen a `/simulador`), `/sap` y `/sap/examen` (solo redirigen a Certificaciones), `/calculadoras`, `/tarjetas`,
+  `/glosario`, `/simulador` (la planta de vidrio; + `/simulador/auditoria`; `/simulador/r204` y `/simulador/reactor-v1` solo para partidas antiguas; `/simulador/reactor` y `/simulador/nutsche` solo redirigen a `/simulador`), `/sap` y `/sap/examen` (solo redirigen a Certificaciones), `/calculadoras`, `/tarjetas`,
   `/repaso`, `/problemas`, `/fds` (+ `/fds/[id]`), `/certificaciones` (+ `/certificaciones/[id]`), `/examen/[modulo]`, `/simulacro/[mock]`,
   `/supuesto/[caso]`, `/autoevaluacion/[uc]`, `/progreso`, `/creditos`.
 - `src/content/`: lecciones, en `nivelN.ts`; las largas van cada una en `nivelN-tema.ts`; 123 lecciones en 22 niveles, 0–21,
@@ -130,10 +135,16 @@ Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido c
     primera vez que sale en esa lección y, si se va a repetir en otras, se añade aquí.
   - `media.ts`: imágenes (`public/media`), señales ISO 7010, vídeos por lección (`lessonMedia`).
 - `src/sim/`: `audit.ts` (hojas del FX-101 con errores para auditar, `AUDIT_CASES`), `misiones.ts` (cómo se cumple cada
-  misión de planta) y el motor del simulador de planta en `reactor/v2/`. El «Lote completo» FX-101 (`engine.ts`) y el
-  Nutsche FD-401 (`nutsche.ts`) se retiraron el 5/12/2026 (un solo simulador de principio a fin, `docs/plan/reactor-v2.md`,
-  apartado 13); sus claves viejas (`quimica-app:simulador:v1`, `quimica-app:nutsche:v1`) ya no se leen.
-  `reactor/v2/`: reactor R-204 v2 (diciembre de 2026, rediseño pedido por Victor para que se parezca a la planta real;
+  misión de planta: `misionesLoteVidrio` para la planta de vidrio, `misionesLoteR204` para partidas antiguas) y el motor
+  del simulador de planta en `vidrio/`. El «Lote completo» FX-101 (`engine.ts`) y el Nutsche FD-401 (`nutsche.ts`) se
+  retiraron el 5/12/2026; sus claves viejas (`quimica-app:simulador:v1`, `quimica-app:nutsche:v1`) ya no se leen.
+  `vidrio/`: planta de vidrio (simulador v3, diciembre de 2026; especificación en `docs/plan/reactor-vidrio.md`, modelo y
+  origen de cada número en `docs/simulador-vidrio.md`). API pública en `index.ts` (`nuevoLote`, `avanzar`, `actuar`,
+  `lecturas`, `PASOS`, `AVERIAS`, `revisar`…): reactor vitrificado R-501, esferas HV-511/HV-512, condensador E-521,
+  receptor D-524, camisa con vapor, agua de torre y N₂ directos, FN-551 y C-552; 18 pasos, 12 averías, operador
+  automático (`operador.ts`: `loteBueno` y errores de libro) para las pruebas. Guardado en `quimica-app:planta-vidrio:v1`
+  (preferencias de pantalla en `quimica-app:planta-vidrio-prefs`); pruebas en `npm run check:sim-vidrio`.
+  `reactor/v2/`: reactor R-204 v2, ahora solo en `/simulador/r204` para partidas antiguas (rediseño anterior;
   especificación en `docs/plan/reactor-v2.md`, parámetros y coherencia con las lecciones en `docs/simulador-reactor.md`):
   tanques de cabeza HT que cargan por gravedad al abrir su válvula (la carga la corta el operador; solo avisa), camisa
   monofluido con TCU y cascada, reacción con acumulación, lavados con decantación en el reactor o en la bola de fondo
@@ -142,9 +153,10 @@ Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido c
   permisivos, 21 averías, hoja de 21 pasos, tiempos reales (unas 25 h de planta) con aceleración y pausas; el lote
   siempre empieza por el principio (los puntos de partida de `tramos.ts` solo son para pruebas). Guardado en `quimica-app:reactor-r204:v2`; pruebas en `npm run check:sim-v2`. El reactor anterior
   (`reactor/model.ts`, `hoja.ts`) queda en `/simulador/reactor-v1` solo para partidas antiguas.
-- `src/components/sim/`: marco de las páginas del simulador sin pestañas de modos (`SimModes.tsx`, `SimShell`), página que
-  redirige en el cliente (`Redirige.tsx`, la web es estática), auditoría (`AuditMode.tsx`) y pantalla del reactor en
-  `reactor/v2/` (la de `reactor/` es la versión anterior).
+- `src/components/sim/`: pantalla del simulador de planta en `planta/` (inicio, juego con la hoja fija al lado, revisión
+  final con las misiones; la escena 3D con react-three-fiber en `planta/escena/`), marco de las demás páginas del
+  simulador (`SimModes.tsx`, `SimShell`), página que redirige en el cliente (`Redirige.tsx`, la web es estática),
+  auditoría (`AuditMode.tsx`) y pantallas antiguas del R-204 en `reactor/v2/` y `reactor/`.
 - `src/certs/`: certificaciones. `misiones-planta.ts` (misiones de los simuladores, ids estables), `prep.ts` (temario oficial), `bancos/*` y `casos.ts` (**añadir solo al final**: el índice
   es el id del repaso), `data.ts`, `autoevaluacion.ts`, `useCertState.ts` (Leitner compartido con las tarjetas).
 - `src/problemas/`: banco de problemas (`/problemas`). Cada tipo es un generador con semilla que da enunciado, respuesta y
@@ -182,7 +194,8 @@ Convenciones:
 - `docs/temario.md`: temario completo y su relación con los títulos de FP.
 - `docs/diseno.md`: sistema de diseño de la interfaz.
 - `docs/plan/plan-app-quimica-industrial.md`: plan original de la app (Aula + simulador).
-- `docs/plan/simulador-lotes-gmp.md`: plan de ampliación del simulador (v3) y bocetos en `docs/plan/bocetos-simulador/`.
+- `docs/plan/reactor-vidrio.md`: especificación del simulador de planta actual (planta de vidrio) y `docs/simulador-vidrio.md`, su modelo.
+- `docs/plan/simulador-lotes-gmp.md`: plan anterior de ampliación del simulador y bocetos en `docs/plan/bocetos-simulador/`.
 - `docs/plan/certificaciones-y-sap.md`: ruta de certificaciones oficiales y SAP recomendada a Victor.
 
 Los planes son de noviembre de 2026; parte ya está construida. Compara siempre con el código antes de suponer qué falta.
@@ -192,18 +205,19 @@ Los planes son de noviembre de 2026; parte ya está construida. Compara siempre 
 - Hecho: Aula con 123 lecciones y unas 75 horas (6/12/2026: se aplicó `docs/revision/auditoria-contenido-2026-12.md`, que
   unió cada lección corta con su «a fondo» y recortó o retiró lo que no servía a un operador; antes había 252 lecciones y
   unas 114 horas; temas que solo tienen parte larga: materiales y corrosión, hidrogenación, agitación, turno y factor humano, entre otros), ruta del operador,
-  simulador de planta (un solo lote del reactor R-204 de principio a fin, que se está ampliando hasta el producto seco
-  en el FN-210) y auditoría de hojas, certificaciones,
+  simulador de planta (la planta de vidrio en 3D, un solo lote del R-501 de principio a fin) y auditoría de hojas, certificaciones,
   tarjetas y FDS, imágenes y vídeos con licencia, rediseño de la interfaz, progreso en la nube con Supabase,
   accesibilidad AA y páginas ligeras. Auditoría de noviembre de 2026: fases 1 a 8 hechas (la 7, de contenido, se puede
   seguir ampliando).
-- Simulador de planta (5/12/2026): el «Lote completo» FX-101, el Nutsche FD-401 y las pestañas de modos se retiraron; el
-  simulador es el lote del R-204 de principio a fin. Botones «Practicar» de las lecciones (`src/content/practica.ts`): todos
-  llevan a `/simulador` y dicen en qué paso del lote se practica y, si toca, qué avería elegir al empezar. Misiones de
-  planta de QUIE0108 y GMP (lista en `src/certs/misiones-planta.ts`, comprobación en `src/sim/misiones.ts`): las del
-  FX-101 y la del Nutsche conservan su id y se cumplen con el lote del R-204 (`misionesLoteR204`); `pl-nutsche-relevo`
-  quedó retirada. La preparación de certificaciones cuenta como práctica en planta un lote sin hallazgos críticos ni
-  mayores (misiones `pl-r204-conforme` o `pl-lote-liberable`).
+- Simulador de planta (diciembre de 2026): es la planta de vidrio en `/simulador` (fases 1 a 3 de
+  `docs/plan/reactor-vidrio.md`, apartado 7, hechas; falta la 4: revisión con Victor con capturas en
+  `docs/plan/bocetos-simulador/vidrio-*.png` y, con su ok, publicar). El R-204 v2 queda en `/simulador/r204` solo para
+  partidas antiguas. Botones «Practicar» de las lecciones (`src/content/practica.ts`): todos llevan a `/simulador` y dicen
+  en qué paso de los 18 se practica y, si toca, qué avería elegir al empezar (títulos exactos de `AVERIAS`; `check:sim`
+  lo comprueba). Misiones de planta de QUIE0108 y GMP (lista en `src/certs/misiones-planta.ts`, comprobación en
+  `src/sim/misiones.ts`): conservan sus ids y se cumplen con el lote de vidrio (`misionesLoteVidrio`, al abrir la revisión
+  final); `pl-nutsche-relevo` quedó retirada. La preparación de certificaciones cuenta como práctica en planta un lote
+  sin hallazgos críticos ni mayores (misiones `pl-r204-conforme` o `pl-lote-liberable`).
 - Edición de operador: hecha la primera versión (12 etapas, 53 lecciones básicas (desde el 6/12/2026 solo con su parte esencial y sin lecciones de ampliación), glosario, tarjetas,
   fichas de seguridad y calculadoras). Ya no se publica (ver `docs/edicion-operador.md`); su dirección antigua redirige
   a la edición completa.

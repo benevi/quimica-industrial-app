@@ -44,7 +44,7 @@ export const navGroups: NavGroup[] = [
     id: "practicar",
     label: "Practicar",
     items: [
-      { href: "/simulador", label: "Simulador de planta", en: "Plant simulator", icon: "reactor", hint: "Fabrica un lote de principio a fin con su hoja de producción." },
+      { href: "/simulador", label: "Simulador de planta", en: "Plant simulator", icon: "reactor", hint: "Fabrica un lote en una planta de vidrio en 3D, de principio a fin, con su hoja de producción." },
       { href: "/simulador/auditoria", label: "Auditoría de hojas", en: "Batch record review", icon: "doc", hint: "Encuentra los errores de hojas de lote ya rellenas, como calidad." },
       { href: "/problemas", label: "Problemas", en: "Practice problems", icon: "quiz", hint: "Ejercicios con números nuevos cada vez y solución paso a paso." },
       { href: "/calculadoras", label: "Calculadoras", en: "Calculators", icon: "calc", hint: "Cargas, moles, diluciones y rendimiento." },

@@ -1,7 +1,7 @@
 // Comprobaciones del simulador de planta sin navegador. Uso: npm run check:sim
-// El simulador de planta es uno solo desde el 5/12/2026: el lote del R-204 de principio a fin (su motor se prueba en
-// check:sim-v2). Aquí: la auditoría de hojas, el reactor anterior (/simulador/reactor-v1, para partidas viejas), los
-// botones «Practicar» de las lecciones y las misiones de planta de certificaciones.
+// El simulador de planta es la planta de vidrio (R-501, src/sim/vidrio; su motor se prueba en check:sim-vidrio). Aquí:
+// la auditoría de hojas, los reactores anteriores (/simulador/reactor-v1 y el R-204 v2 en /simulador/r204, para
+// partidas viejas), los botones «Practicar» de las lecciones y las misiones de planta de certificaciones.
 import { createJiti } from "jiti";
 import { fileURLToPath } from "node:url";
 import { readFileSync } from "node:fs";
@@ -222,12 +222,17 @@ function reactorLote(opts = {}) {
     const claves = ps.map((p) => p.href + p.label + p.detalle);
     expect(new Set(claves).size === claves.length, `15: «${slug}» repite un botón`);
   }
-  // Las averías que nombran los botones existen en el simulador
-  const MV = await jiti.import(root + "/sim/reactor/v2/model.ts");
-  const titulos = new Set(MV.FAULTS_V2.map((f) => f.title));
+  // Las averías y los pasos que nombran los botones existen en el simulador de planta (planta de vidrio)
+  const AV = await jiti.import(root + "/sim/vidrio/averias.ts");
+  const PV = await jiti.import(root + "/sim/vidrio/pasos.ts");
+  const titulos = new Set(AV.AVERIAS.map((a) => a.titulo));
+  const pasos = new Map(PV.PASOS.map((p) => [p.n, p.titulo]));
   for (const [slug, ps] of Object.entries(PR.practicas)) for (const p of ps) {
     const m = /elige la avería «([^»]+)»/.exec(p.detalle);
-    if (m) expect(titulos.has(m[1]), `15: «${slug}» nombra una avería que no existe: ${m[1]}`);
+    if (m) expect(titulos.has(m[1]), `15: «${slug}» nombra una avería que no existe en la planta de vidrio: ${m[1]}`);
+    for (const x of p.detalle.matchAll(/[Pp]asos? (\d+) «([^»]+)»/g)) expect(pasos.get(Number(x[1])) === x[2], `15: «${slug}» nombra el paso ${x[1]} «${x[2]}», que en la hoja es «${pasos.get(Number(x[1]))}»`);
+    for (const x of p.detalle.matchAll(/ y (\d+) «([^»]+)»|, (\d+) «([^»]+)»/g)) { const n = Number(x[1] ?? x[3]); const tt = x[2] ?? x[4]; expect(pasos.get(n) === tt, `15: «${slug}» nombra el paso ${n} «${tt}», que en la hoja es «${pasos.get(n)}»`); }
+    expect(!/R-204|HT-2\d\d|glicol|FN-210|C-215|S-20[46]|D-204/.test(p.detalle + p.label), `15: «${slug}» describe el R-204 anterior: ${p.detalle}`);
   }
 }
 
@@ -248,7 +253,41 @@ function reactorLote(opts = {}) {
   }
   expect(!ids.has("pl-nutsche-relevo"), "19: la misión del relevo del Nutsche está retirada");
 
-  // Simulador de planta: lote del R-204 de principio a fin
+  // Simulador de planta: lote de la planta de vidrio (src/sim/vidrio/operador.ts) por los dos destinos
+  const OV = await jiti.import(root + "/sim/vidrio/operador.ts");
+  const NV = await jiti.import(root + "/sim/vidrio/motor.ts");
+  const lotesV = {};
+  for (const destino of ["FN-551", "C-552"]) {
+    const { s, op } = OV.loteBueno({ destino });
+    lotesV[destino] = s;
+    expect(op.fallos.length === 0, `19: el lote bueno de vidrio (${destino}) va sin fallos (${op.fallos.slice(0, 3)})`);
+    const mv = M.misionesLoteVidrio(s);
+    expect(mv.every((x) => ids.has(x)), `19: el lote de vidrio marca misiones que no existen (${mv})`);
+    for (const x of ["pl-lote-guiado", "pl-lote-liberable", "pl-r204-conforme", "pl-nutsche"]) expect(mv.includes(x), `19: un lote bueno de vidrio (${destino}) cumple ${x} (${mv})`);
+    for (const x of ["pl-lote-incidencias", "pl-lote-turno-duro", "pl-r204-turno"]) expect(!mv.includes(x), `19: un lote de vidrio sin averías (${destino}) no cumple ${x} (${mv})`);
+  }
+  expect(M.misionesLoteVidrio(NV.nuevoLote({ destino: "FN-551" })).length === 0, "19: un lote de vidrio recién empezado no cumple nada");
+  {
+    const op = OV.crearOperador(NV.nuevoLote({ destino: "C-552" }));
+    OV.correrHasta(op, "envasado");
+    expect(M.misionesLoteVidrio(op.s).length === 0, "19: un lote de vidrio sin envasar ni cerrar la hoja no cumple nada");
+  }
+  // Averías de vidrio: se simulan sobre el lote terminado
+  const conAveriasV = (n, avisa, responde) => {
+    const s = structuredClone(lotesV["FN-551"]);
+    s.averias = ["faltaVapor", "purgador", "agitadorParado", "fv511Pegada"].slice(0, n).map((id) => ({ id, estado: "resuelta", desde: 100, aviso: avisa ? 110 : null, respuesta: responde ? 120 : null, reparada: 300, dato: 0 }));
+    return M.misionesLoteVidrio(s);
+  };
+  expect(conAveriasV(2, true, true).includes("pl-lote-incidencias") && conAveriasV(2, true, true).includes("pl-r204-turno"), "19: dos averías avisadas y respondidas cumplen «Incidencias» y «Turno real»");
+  expect(!conAveriasV(2, false, false).includes("pl-lote-incidencias") && !conAveriasV(2, true, false).includes("pl-r204-turno"), "19: sin avisar o sin responder no se cumplen");
+  expect(!conAveriasV(2, true, true).includes("pl-lote-turno-duro") && conAveriasV(4, true, true).includes("pl-lote-turno-duro"), "19: «Turno complicado» pide cuatro averías bien respondidas");
+  {
+    const s = structuredClone(lotesV["FN-551"]);
+    s.registros.golpes = [{ t: 100, texto: "golpe" }];
+    expect(!M.misionesLoteVidrio(s).includes("pl-r204-conforme"), "19: con un golpe de ariete no cuenta «Reactor vitrificado sin sustos»");
+  }
+
+  // Lote del R-204 v2 (/simulador/r204, partidas antiguas)
   const OP = await jiti.import(root + "/sim/reactor/v2/operador.ts");
   const H2 = await jiti.import(root + "/sim/reactor/v2/hoja.ts");
   const M2 = await jiti.import(root + "/sim/reactor/v2/model.ts");
@@ -299,8 +338,12 @@ function reactorLote(opts = {}) {
   almacen.set("quimica-app:nutsche:v1", "{rota");
   almacen.set("quimica-app:reactor-r204:v2", JSON.stringify({ version: 2, s: lote.s, hoja: lote.h, started: true, scenario: "", tramo: "A", modo: lote.s.modo }));
   const g = M.misionesGuardadas();
-  expect(g.includes("pl-lote-guiado") && g.includes("pl-r204-conforme"), `19: el lote guardado del simulador de planta cuenta (${g})`);
+  expect(g.includes("pl-lote-guiado") && g.includes("pl-r204-conforme"), `19: el lote guardado del R-204 v2 cuenta (${g})`);
+  almacen.clear();
+  almacen.set("quimica-app:planta-vidrio:v1", JSON.stringify({ version: 1, guardado: 0, s: lotesV["C-552"] }));
+  const gv = M.misionesGuardadas();
+  expect(gv.includes("pl-lote-liberable") && gv.includes("pl-nutsche"), `19: el lote guardado de la planta de vidrio cuenta (${gv})`);
 }
 
-console.log(errors ? `${errors} errores` : "Simulador de planta: auditoría, reactor anterior, botones «Practicar» y misiones OK");
+console.log(errors ? `${errors} errores` : "Simulador de planta: auditoría, reactores anteriores, botones «Practicar» y misiones (planta de vidrio y R-204) OK");
 process.exit(errors ? 1 : 0);

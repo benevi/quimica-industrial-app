@@ -56,7 +56,7 @@ export const operatorStages: OperatorStage[] = [
     lessons: ["tuberias-y-valvulas", "reactor-y-servicios", "carga-e-inertizacion", "calor-de-reaccion", "centrifuga", "filtros", "secaderos"],
     practice: [
       { href: "/mapa", label: "Mapa de planta", text: "Sitúa cada equipo en el recorrido del lote." },
-      { href: "/simulador", label: "Simulador de lote", text: "Fabrica un lote de principio a fin, del reactor al producto seco." },
+      { href: "/simulador", label: "Simulador de lote", text: "Fabrica un lote de principio a fin en una planta de vidrio en 3D, del reactor vitrificado al producto seco." },
     ],
   },
   {

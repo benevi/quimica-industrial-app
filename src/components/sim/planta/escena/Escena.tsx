@@ -26,7 +26,10 @@ export type PropsEscena = {
   vista: { v: Vista; n: number } | null;
   seleccion: string | null;
   objetivo: string | null;
+  equipoVisible: (id: string) => boolean;
   valvulaVisible: (id: string) => boolean;
+  /** Rótulos de las redes de servicios. */
+  redes: boolean;
   detalle: (id: string) => boolean;
   onElegir: (id: string | null) => void;
   animar: boolean;
@@ -49,12 +52,12 @@ function Entorno() {
   return null;
 }
 
-/** Pide fotogramas mientras haya animación (unos 30 por segundo). */
-function Latido({ animar, tick }: { animar: boolean; tick: number }) {
+/** Pide fotogramas mientras haya animación (unos 30 por segundo) y cuando cambia algo que mueve las etiquetas. */
+function Latido({ animar, tick, cambio }: { animar: boolean; tick: number; cambio: string }) {
   const invalidate = useThree((st) => st.invalidate);
   useEffect(() => {
     invalidate();
-  }, [tick, invalidate]);
+  }, [tick, cambio, invalidate]);
   useEffect(() => {
     if (!animar) return;
     const id = window.setInterval(() => invalidate(), 33);
@@ -86,7 +89,7 @@ function Camara({ vista, animar }: { vista: PropsEscena["vista"]; animar: boolea
   );
 }
 
-export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, valvulaVisible, detalle, onElegir, animar, mirar }: PropsEscena) {
+export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, equipoVisible, valvulaVisible, redes, detalle, onElegir, animar, mirar }: PropsEscena) {
   const [sobre, setSobre] = useState<string | null>(null);
   useEffect(() => {
     document.body.style.cursor = sobre ? "pointer" : "";
@@ -114,6 +117,7 @@ export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, valv
   const fl = flujos(s);
   const realce = useCallback((id: string) => id === seleccion || id === objetivo || id === sobre, [seleccion, objetivo, sobre]);
   const visible = useCallback((id: string) => valvulaVisible(id) || id === sobre, [valvulaVisible, sobre]);
+  const equipoVis = useCallback((id: string) => equipoVisible(id) || id === sobre, [equipoVisible, sobre]);
   const capa = useRef<HTMLDivElement>(null);
   const gl = useMemo(
     () => ({
@@ -138,7 +142,7 @@ export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, valv
         onPointerMissed={() => onElegir(null)}
         style={{ background: "#dde3ea" }}
       >
-        <Latido animar={animar} tick={tick} />
+        <Latido animar={animar} tick={tick} cambio={`${sobre}|${seleccion}|${objetivo}|${redes}`} />
         <Entorno />
         <fog attach="fog" args={["#dde3ea", 24, 48]} />
         <hemisphereLight args={["#ffffff", "#9aa5b5", 0.9]} />
@@ -155,7 +159,9 @@ export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, valv
       <div ref={capa} className="pointer-events-none absolute inset-0 overflow-hidden">
         <Etiquetas
           s={s}
+          equipoVisible={equipoVis}
           valvulaVisible={visible}
+          redes={redes}
           seleccion={seleccion}
           objetivo={objetivo}
           onElegir={onElegir}

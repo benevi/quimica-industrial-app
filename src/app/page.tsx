@@ -231,7 +231,7 @@ function Welcome() {
             photo="reactores-encamisados.jpg"
             title="Simulador de planta"
             en="Plant simulator"
-            text="Fabrica un lote ficticio de principio a fin, del reactor al producto seco en el filtro-secador, con alarmas, averías y la revisión de Calidad (QA) al final. La guía «Qué hacer ahora» te lleva paso a paso."
+            text="Fabrica un lote ficticio de principio a fin en una planta de vidrio en 3D, del reactor vitrificado al producto seco en el filtro-secador, con alarmas, averías y la revisión de Calidad (QA) al final. La guía de la hoja te lleva paso a paso."
             cta="Probar el simulador"
           />
           <PathCard
@@ -324,8 +324,8 @@ function SimulatorCard() {
         <span>
           <span className="t-card block group-hover:text-accent">Fabrica un lote en el simulador de planta</span>
           <span className="mt-0.5 block max-w-[62ch] text-sm leading-relaxed text-muted">
-            Un lote entero en el reactor R-204, de las comprobaciones previas al producto seco en el filtro-secador, con su hoja de producción,
-            alarmas y averías. Aparte, la auditoría de hojas.
+            Una planta de vidrio en 3D: un lote entero en el reactor vitrificado R-501, de las comprobaciones previas al producto seco en el
+            filtro-secador FN-551, con la hoja de producción siempre a la vista, alarmas y averías. Aparte, la auditoría de hojas.
           </span>
           <span className="mt-3 inline-flex items-center gap-1.5 text-[0.94rem] font-medium text-accent">
             Abrir el simulador

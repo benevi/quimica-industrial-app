@@ -107,7 +107,7 @@ Para ALCOA+ (los principios de integridad de datos: atribuible, legible, contemp
 ### Leer una tendencia para diagnosticar
 En la lección del sistema de control viste las escalas, la rampa, el escalón y la lectura congelada. Tres hábitos más:
 
-**Elige la ventana de tiempo.** En el simulador del R-204 puedes ver 30 min, 2 h, 8 h o 24 h (el lote entero, que dura un día). La corta enseña el detalle (una oscilación); la larga, la forma del lote (una rampa lenta). El simulador guarda un punto cada 10 s en las dos últimas horas y uno por minuto antes: lo que dure menos no lo verás, y lo antiguo se ve con menos detalle.
+**Elige la ventana de tiempo.** Una ventana corta (30 min, 2 h) enseña el detalle (una oscilación); una larga (8 h o el lote entero), la forma del lote (una rampa lenta).
 
 **Mira PV, SP y OUT juntas.** Kuphaldt explica que un registro con las tres es muy útil para diagnosticar. Una salida que se mueve mucho mientras la PV sigue a la consigna **no es un problema**: el controlador está compensando perturbaciones. Lo sospechoso es otra cosa: la PV se separa de la consigna y la salida está ya al 100 %. El controlador pide todo lo que puede y no basta: falta capacidad (camisa sucia, poco caudal del fluido térmico, una válvula que no abre del todo).
 
@@ -121,7 +121,7 @@ En la lección del sistema de control viste las escalas, la rampa, el escalón y
 | Rampa más lenta y camisa que no llega a su consigna | Poco caudal o poca potencia del fluido térmico | Salida del lazo de camisa, bombas y válvulas del servicio |
 | Rampa más lenta tras un cambio en el agitador | Agitación baja: también baja U | Velocidad del agitador frente a la hoja |
 
-En el simulador del reactor lo puedes practicar: la avería «camisa sucia» deja el coeficiente U en el 60 % de su valor durante todo el lote, y la «sonda congelada» deja fija TT-204A mientras TT-204B sigue subiendo.
+En el simulador de planta lo puedes practicar: la avería «Sonda de temperatura congelada» deja fija TI-501A mientras TI-501B sigue moviéndose (alarma TDA-501), y con «Falta de vapor» la masa apenas se calienta.
 
 ### El historiador como registro GMP
 No todo lo que guarda el historiador es registro del lote, pero mucho sí. La guía de la FDA de 2018 (pregunta 12) lo resume: cuando se generan para cumplir un requisito GMP, **todos los datos pasan a ser registro GMP**. ICH Q7, la guía de GMP del Consejo Internacional de Armonización para principios activos, pide en el registro de lote (6.52) los **resultados reales de los parámetros críticos del proceso**, las fechas y horas y toda desviación observada. El anexo 11 (punto 1) pide basar en una evaluación de riesgos documentada el alcance de la validación y de los controles de integridad de datos; en la práctica, esa evaluación dice qué etiquetas son críticas.

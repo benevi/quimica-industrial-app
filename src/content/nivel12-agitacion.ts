@@ -136,7 +136,7 @@ Un vórtice profundo por la mirilla, o una superficie que gira «en bloque», se
 
 ### Nivel mínimo para arrancar
 
-El rodete solo mueve el líquido que lo cubre. Con el rodete al aire o a medio cubrir no mezcla aunque la pantalla marque rpm, las palas golpean al entrar y salir del líquido y la sonda puede medir el gas en vez de la masa. Por eso cada reactor tiene un **volumen mínimo de agitación** (*minimum stirring volume*), que da la documentación del equipo. En el simulador del reactor R-204 de esta app es de 500 L (valor de ejemplo). La regla es la misma al cargar y al descargar: se arranca cuando el nivel supera el mínimo y se para al bajar de él.
+El rodete solo mueve el líquido que lo cubre. Con el rodete al aire o a medio cubrir no mezcla aunque la pantalla marque rpm, las palas golpean al entrar y salir del líquido y la sonda puede medir el gas en vez de la masa. Por eso cada reactor tiene un **volumen mínimo de agitación** (*minimum stirring volume*), que da la documentación del equipo. En el reactor de ejemplo R-204 es de 500 L (valor de ejemplo); en el reactor vitrificado R-501 del simulador de planta, 600 L. La regla es la misma al cargar y al descargar: se arranca cuando el nivel supera el mínimo y se para al bajar de él.
 
 ### Agitación y calor: cómo se enlaza todo
 
@@ -144,7 +144,7 @@ En «El reactor y sus servicios» viste que el calor que pasa por la camisa es Q
 
 Una forma sencilla de imaginarlo: pegada a la pared hay una capa de líquido casi quieto que el calor cruza despacio. Agitar renueva esa capa; sin agitación, el líquido junto a la pared apenas cambia y U cae.
 
-**Ejemplo con el modelo del simulador.** En el reactor R-204 de la app, U vale 300 W/(m²·K) a 90 rpm y, con el agitador parado, baja a la quinta parte, 60 W/(m²·K) (valores de ejemplo del modelo). Con la carga de la hoja y el reactivo B ya dentro, la superficie mojada es de unos 9,6 m². Con la camisa 10 °C más fría que la masa:
+**Ejemplo con un modelo sencillo.** En el reactor de ejemplo R-204, U vale 300 W/(m²·K) a 90 rpm y, con el agitador parado, baja a la quinta parte, 60 W/(m²·K) (valores de ejemplo del modelo). Con la carga de la hoja y el reactivo B ya dentro, la superficie mojada es de unos 9,6 m². Con la camisa 10 °C más fría que la masa:
 
 - Agitando: 300 × 9,6 × 10 = 28800 W = **28,8 kW** retirados, casi todo lo que da de sí la camisa.
 - Parado: 60 × 9,6 × 10 = 5760 W = **5,8 kW** retirados.
@@ -172,7 +172,7 @@ Sobre la vibración, Kuphaldt recuerda que la fuerza de un desequilibrio en una 
 
 ### Si el agitador se para durante una adición
 
-La NTP 527 pide tres cosas: detectar la pérdida de agitación, tener procedimientos de emergencia para el fallo del agitador y que la válvula de los reactivos esté enclavada con el agitador para cortar la adición si falla. En el R-204 del simulador es el enclavamiento I-01: por debajo de 45 rpm se para la bomba dosificadora P-205.
+La NTP 527 pide tres cosas: detectar la pérdida de agitación, tener procedimientos de emergencia para el fallo del agitador y que la válvula de los reactivos esté enclavada con el agitador para cortar la adición si falla. En el reactor de ejemplo R-204 es el enclavamiento I-01: por debajo de 45 rpm se para la bomba dosificadora P-205. En el simulador de planta (R-501) no hay ese enclavamiento: con la avería «El agitador se para» tienes que cerrar tú la dosificación (FV-511 o HV-511F) en menos de 5 min.
 
 Lo que haces, en este orden:
 

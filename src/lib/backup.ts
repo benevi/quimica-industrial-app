@@ -24,8 +24,10 @@ export const KEY_LABELS: Record<string, string> = {
   "quimica-app:erp-fx101": "Lote FX-101 que el antiguo simulador «Lote completo» pasó al antiguo simulador ERP (ya no se usa)",
   "quimica-app:auditoria:v1": "Auditoría de hojas de producción",
   "quimica-app:reactor-r204": "Lote en curso del reactor R-204 (versión anterior)",
-  "quimica-app:reactor-r204:v2": "Lote en curso del simulador de planta (reactor R-204)",
-  "quimica-app:reactor-r204-prefs": "Preferencias del simulador de planta (guía, pausas)",
+  "quimica-app:reactor-r204:v2": "Lote en curso del reactor R-204 v2 (partida antigua, /simulador/r204)",
+  "quimica-app:reactor-r204-prefs": "Preferencias del reactor R-204 v2 (partida antigua)",
+  "quimica-app:planta-vidrio:v1": "Lote en curso del simulador de planta (planta de vidrio, reactor R-501)",
+  "quimica-app:planta-vidrio-prefs": "Preferencias del simulador de planta (guía, cámara, velocidad)",
 };
 
 export function collectBackup(): Backup {
@@ -96,7 +98,7 @@ export function summarize(data: Record<string, string>) {
     missions: count(certs?.missions),
     cards: count(certs?.cards),
     fds: count(certs?.fds),
-    simulator: "quimica-app:reactor-r204:v2" in data || "quimica-app:simulador:v1" in data,
+    simulator: "quimica-app:planta-vidrio:v1" in data || "quimica-app:reactor-r204:v2" in data || "quimica-app:simulador:v1" in data,
     erp: "quimica-app:erp:v1" in data,
     keys: Object.keys(data),
   };

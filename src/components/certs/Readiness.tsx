@@ -9,7 +9,7 @@ import { Icon } from "@/components/icons";
 import { Bar, Card, Status, btn } from "@/components/ui";
 
 /**
- * La práctica en planta cuenta con las misiones del simulador de planta (lote del R-204 de principio a fin): si hay
+ * La práctica en planta cuenta con las misiones del simulador de planta (la planta de vidrio, o el R-204 antiguo): si hay
  * un lote terminado guardado en este navegador, marca las que cumple. El motor solo se descarga aquí, no con la página.
  */
 function usePlantResult() {

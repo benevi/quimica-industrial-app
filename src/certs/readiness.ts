@@ -64,8 +64,8 @@ export function readiness(p: PrepSummary, s: CertState, progress: Progress) {
   });
 
   if (p.practice === "plant") {
-    // Cuenta un lote del simulador de planta (R-204, de principio a fin) sin hallazgos críticos ni mayores: las misiones
-    // «pl-r204-conforme» o «pl-lote-liberable». `plant` es la nota del antiguo «Lote completo» FX-101 (ya no existe):
+    // Cuenta un lote del simulador de planta (planta de vidrio, o una partida antigua del R-204) sin hallazgos críticos
+    // ni mayores: las misiones «pl-r204-conforme» o «pl-lote-liberable» (las dos las da `misionesLoteVidrio`). `plant` es la nota del antiguo «Lote completo» FX-101 (ya no existe):
     // si alguien lo aprobó entonces, le sigue contando.
     const pl = s.plant;
     const antiguo = !!pl && pl.score >= 80 && pl.decision === "Liberable";

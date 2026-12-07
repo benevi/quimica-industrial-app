@@ -6,7 +6,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { infoPaso, pasoActual, type PasoId, type State } from "@/sim/vidrio";
+import { VALVULAS, infoPaso, pasoActual, type PasoId, type State } from "@/sim/vidrio";
 import { BarraSuperior } from "./BarraSuperior";
 import { Ficha } from "./Ficha";
 import { INSTRUMENTO_EQUIPO, fichaDe } from "./fichas";
@@ -162,12 +162,33 @@ export function Juego({ lote, s, debeParar, onSalir, onRevisar }: { lote: Lote; 
   );
 
   const equiposPaso = useMemo(() => new Set(paso ? infoPaso(paso).equipos : []), [paso]);
+  // Equipos que importan en el paso: los de la hoja y los que señala la guía (un instrumento cuenta como su equipo).
+  const focoPaso = useMemo(() => {
+    const f = new Set<string>(equiposPaso);
+    // La válvula del paso trae su equipo (HV-511F, la esfera HV-511)
+    for (const id of equiposPaso) {
+      const eq = VALVULAS.find((v) => v.id === id)?.equipo;
+      if (eq) f.add(eq);
+    }
+    for (const it of items) {
+      f.add(it.objetivo);
+      const eq = INSTRUMENTO_EQUIPO[it.objetivo];
+      if (eq) f.add(eq);
+    }
+    return f;
+  }, [equiposPaso, items]);
+  const objetivoEquipo = objetivo ? (INSTRUMENTO_EQUIPO[objetivo] ?? objetivo) : null;
+  const equipoVisible = useCallback(
+    (id: string) => todas || id === objetivoEquipo || id === seleccion || focoPaso.has(id),
+    [todas, objetivoEquipo, seleccion, focoPaso],
+  );
   const valvulasFicha = useMemo(() => new Set(seleccion ? (fichaDe(seleccion)?.valvulas ?? []) : []), [seleccion]);
   const valvulaVisible = useCallback(
     (id: string) => todas || id === objetivo || id === seleccion || valvulasFicha.has(id as never) || equiposPaso.has(id),
     [todas, objetivo, seleccion, valvulasFicha, equiposPaso],
   );
-  const detalle = useCallback((id: string) => id === seleccion || id === objetivo || equiposPaso.has(id), [seleccion, objetivo, equiposPaso]);
+  const detalle = useCallback((id: string) => id === seleccion || id === objetivoEquipo || focoPaso.has(id), [seleccion, objetivoEquipo, focoPaso]);
+  const redes = todas || paso === "previas" || seleccion === "servicios";
 
   /* ── Avisos (acciones que no se pueden hacer) ── */
   const [aviso, setAviso] = useState<string | null>(null);
@@ -261,7 +282,9 @@ export function Juego({ lote, s, debeParar, onSalir, onRevisar }: { lote: Lote; 
                 vista={vista}
                 seleccion={seleccion}
                 objetivo={objetivo}
+                equipoVisible={equipoVisible}
                 valvulaVisible={valvulaVisible}
+                redes={redes}
                 detalle={detalle}
                 onElegir={elegir}
                 animar={!reducido}
@@ -269,7 +292,7 @@ export function Juego({ lote, s, debeParar, onSalir, onRevisar }: { lote: Lote; 
               />
             </div>
             {/* Mandos de la vista */}
-            <div className="absolute left-3 top-3 z-[60] flex flex-wrap gap-1.5">
+            <div className="absolute left-3 top-3 z-[60] flex flex-wrap gap-1.5" data-obstaculo>
               <button type="button" className="rounded-[9px] border border-line bg-surface/95 px-3 py-1.5 text-sm font-medium text-ink shadow-sm hover:bg-soft" onClick={() => setLista((x) => !x)} aria-expanded={lista}>
                 Lista de equipos
               </button>
@@ -285,11 +308,11 @@ export function Juego({ lote, s, debeParar, onSalir, onRevisar }: { lote: Lote; 
                 Todas las válvulas
               </label>
             </div>
-            <p className="pointer-events-none absolute bottom-2 left-3 rounded-[7px] bg-surface/85 px-2 py-1 text-[0.78rem] text-muted">
+            <p data-obstaculo className="pointer-events-none absolute bottom-2 left-3 rounded-[7px] bg-surface/85 px-2 py-1 text-[0.78rem] text-muted">
               Arrastra para girar · rueda para acercar · pulsa un equipo o una válvula para abrir su ficha
             </p>
             {lista && (
-              <div className="absolute bottom-10 left-3 top-14 z-[60] w-[330px]">
+              <div className="absolute bottom-10 left-3 top-14 z-[60] w-[330px]" data-obstaculo>
                 <ListaEquipos s={s} seleccion={seleccion} objetivo={objetivo} onElegir={elegir} onCerrar={() => setLista(false)} />
               </div>
             )}

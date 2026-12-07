@@ -39,7 +39,7 @@ Casi todas las lecciones son **cortas**, de 10 a 20 minutos. Una es más larga, 
       poner: "",
     },
     {
-      buscar: `- **Simulador de planta**: un lote entero, de principio a fin, en un reactor con su sistema de control, su hoja de producción y el filtro-secador; aparte, hojas con errores para revisar como lo haría calidad.
+      buscar: `- **Simulador de planta**: una planta de vidrio en 3D donde fabricas un lote entero, de principio a fin, en un reactor vitrificado con sus esferas de vidrio, su condensador, su hoja de producción y el filtro-secador; aparte, hojas con errores para revisar como lo haría calidad.
 - **Certificaciones**: para más adelante. Prepara los certificados oficiales con simulacros.`,
       poner:
         "- **Fichas de seguridad**: fichas de práctica de productos habituales en planta, con ejercicios para aprender a leerlas. Son de práctica: en planta vale la ficha del proveedor.",

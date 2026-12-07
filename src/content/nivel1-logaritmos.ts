@@ -119,7 +119,7 @@ Su inversa es el **logaritmo neperiano** o natural (*natural logarithm*, ln): «
 
 k es la **constante de velocidad** (*rate constant*), en min⁻¹ o en h⁻¹. Lo verás en «Velocidad de reacción y catalizadores» y en «Velocidad de reacción y catalizadores».
 
-**Ejemplo resuelto 10. La vida media en el reactor R-204 del simulador.** La reacción ficticia del simulador del reactor tiene k = 0,1 min⁻¹ a 70 °C. La **vida media** (*half-life*, t½) es el tiempo en que queda la mitad: e^(−k × t) = 0,5. Tomando ln en los dos lados, −k × t = ln 0,5 = −0,693, y despejando:
+**Ejemplo resuelto 10. La vida media en el reactor R-204.** La reacción ficticia del ejemplo tiene k = 0,1 min⁻¹ a 70 °C. La **vida media** (*half-life*, t½) es el tiempo en que queda la mitad: e^(−k × t) = 0,5. Tomando ln en los dos lados, −k × t = ln 0,5 = −0,693, y despejando:
 
 > t½ = ln 2 / k = 0,693 / 0,1 = **6,93 min**
 
@@ -129,7 +129,7 @@ Al cabo de 20 min queda e^(−0,1 × 20) = e^(−2). Teclas: eˣ ( (−) 0,1 × 
 
 **Arrhenius: un poco de temperatura, mucha velocidad.** La **ecuación de Arrhenius** (*Arrhenius equation*), k = A × e^(−Ea / (R × T)), dice cómo cambia k con la temperatura. Ea es la energía de activación (*activation energy*) en J/mol, R = 8,314 J/(mol·K) y T la temperatura en kelvin (°C + 273,15). Como T está dentro de un exponente, un cambio pequeño de temperatura multiplica k por mucho.
 
-**Ejemplo resuelto 12. El R-204 a 60 °C en vez de 70 °C**, con los 90 kJ/mol (90 000 J/mol) del simulador. Para comparar dos temperaturas, k₆₀ / k₇₀ = e^(−Ea / R × (1/T₆₀ − 1/T₇₀)):
+**Ejemplo resuelto 12. El R-204 a 60 °C en vez de 70 °C**, con los 90 kJ/mol (90 000 J/mol) del ejemplo. Para comparar dos temperaturas, k₆₀ / k₇₀ = e^(−Ea / R × (1/T₆₀ − 1/T₇₀)):
 1. Ea / R = 90 000 / 8,314 = 10 825 K.
 2. 1 / 333,15 = 0,0030017 y 1 / 343,15 = 0,0029142. La resta: 0,0000875.
 3. 10 825 × 0,0000875 = 0,947.
@@ -221,7 +221,7 @@ Turno de mañana en el reactor ficticio R-204, con tolueno y el intermedio ficti
       answer: 6.93,
       tolerance: 0.01,
       unit: "min",
-      explain: "t½ = ln 2 / k = 0,693 / 0,1 = 6,93 min. Es la vida media del reactor R-204 del simulador a 70 °C.",
+      explain: "t½ = ln 2 / k = 0,693 / 0,1 = 6,93 min. Es la vida media de la reacción del R-204 a 70 °C.",
     },
     {
       kind: "number",
