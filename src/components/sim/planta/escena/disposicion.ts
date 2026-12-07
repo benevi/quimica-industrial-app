@@ -1,7 +1,8 @@
 // Disposición de la planta de vidrio en 3D (metros, eje Y hacia arriba). Todo es ficticio y está simplificado para que
-// se lea bien: el reactor R-501 en el centro, atravesando la entreplanta; las esferas de vidrio y el condensador encima;
-// el receptor, la bomba de vacío, el IBC y el contenedor de B-32 en la entreplanta; el filtro-secador, la centrífuga y
-// T-541 en la planta baja; las redes de servicios en el fondo.
+// se lea bien: el reactor R-501 en el centro, atravesando la entreplanta; las esferas de vidrio y el condensador
+// horizontal encima, en su bastidor; el receptor, la bomba de vacío y el contenedor de B-32 en la entreplanta; el
+// filtro-secador, la centrífuga y T-541 en la planta baja; a un lado, en el suelo, la zona de materias primas con el PPV
+// de IPA y el palé de sacos; las redes de servicios en el fondo.
 
 import type { LineaId, PasoId, ReguladoraId, ValvulaId } from "@/sim/vidrio";
 
@@ -68,28 +69,41 @@ export const EQ = {
   hv511: [-2.35, 7.0, -0.6] as V3,
   hv512: [-1.15, 7.0, -1.65] as V3,
   rEsfera: 0.42,
-  e521: [1.75, 7.05, -0.85] as V3, // centro del condensador (de 6,15 a 7,95)
+  /** Condensador horizontal de haz tubular: centro de la carcasa de vidrio (de x = 0,33 a 3,33). */
+  e521: [1.83, 7.25, -1.0] as V3,
   sg522: [0.85, 5.95, -0.35] as V3, // arriba del tubo de vidrio (baja 0,5 m)
   sg523: [2.95, 5.95, 0.35] as V3, // arriba (baja 0,75 m)
   d524: [2.95, 3.35, 0.35] as V3, // base del receptor de vidrio
   rD524: 0.48,
   hD524: 1.4,
   p531: [2.9, Y_ENTREPLANTA, -1.75] as V3,
-  ibc: [-3.1, Y_ENTREPLANTA, 1.2] as V3,
+  /** PPV de IPA, en el suelo, en la zona de materias primas (a la izquierda de la planta). */
+  ibc: [-6.4, 0, 0.9] as V3,
   b32: [-3.45, Y_ENTREPLANTA, -0.6] as V3,
   t541: [-3.3, 0, -1.6] as V3,
   rT541: 0.9,
   hT541: 2.0,
   fn551: [2.0, 0, 2.0] as V3,
   c552: [-2.0, 0, 2.0] as V3,
-  bocaCarga: boca(35, 0.55),
+  bocaCarga: boca(340, 0.55),
   /** Mirilla de la tapa (visor de vidrio) y, a su lado, la luz de mirilla que alumbra dentro. */
   mirilla: boca(140, 0.72),
   luzMirilla: boca(176, 0.72),
-  /** Plataforma de carga de sólidos con el palé de sacos de AX-31, junto a la boca. */
-  palet: [-1.75, 5.02, 1.45] as V3,
+  /** Palé de sacos de AX-31, en el suelo, en la zona de materias primas. */
+  palet: [-6.4, 0, 2.75] as V3,
+  /** Plataforma de carga junto a la boca (centro de la chapa), sobre la entreplanta. Mira hacia el reactor (340°). */
+  plataforma: [1.82 * Math.sin((340 * Math.PI) / 180), 4.45, 1.82 * Math.cos((340 * Math.PI) / 180)] as V3,
   motor: [0, yTapa, 0] as V3,
 };
+
+/** Condensador E-521: largo de la carcasa, radio, inclinación hacia la salida de condensado (rad) y bocas (x local). */
+export const E521 = { largo: 3.0, r: 0.28, incl: 0.053, xVapor: -1.3, xSalida: 1.12, xVenteo: 1.25, xCabezal: 1.75 };
+
+/** Punto del condensador a una x local (a lo largo del eje) y una altura sobre el eje. */
+export function enE521(x: number, dy = 0): V3 {
+  const c = EQ.e521;
+  return [c[0] + x * Math.cos(E521.incl), c[1] - x * Math.sin(E521.incl) + dy, c[2]];
+}
 
 /** Goteo bajo las esferas: tramo de vidrio (arriba, abajo). */
 export const GOTEO = {
@@ -115,6 +129,16 @@ const nVap = nV(118, 0.6);
 const nN2 = nV(160, 0.45);
 const nRet: V3 = [0.85, yTapaEn(0.92), -0.35];
 
+// Bocas del condensador E-521: entrada de vapores (arriba, extremo alto), salida de condensado (abajo, extremo bajo),
+// venteo y vacío (arriba, extremo bajo) y agua de torre por los cabezales (entra por el bajo, sale por el alto).
+const eVap = enE521(E521.xVapor, E521.r + 0.1);
+const eSal = enE521(E521.xSalida, -E521.r - 0.08);
+const eVen = enE521(E521.xVenteo, E521.r + 0.06);
+const eAguaIn = enE521(E521.xCabezal + 0.06, -0.1);
+const eAguaOut = enE521(-E521.xCabezal - 0.06, 0.1);
+/** Altura del reparto de condensado bajo el condensador. */
+const Y_REPARTO = 6.3;
+
 // Estación de servicios de la camisa (lado izquierdo, x = −1,8)
 const XS = -1.8;
 
@@ -129,8 +153,9 @@ export const TUBOS: Tubo[] = [
   // Bomba de vacío a su red
   { id: "p531-red", tipo: "vacio", lineas: ["R501-VACIO", "HV511-VACIO", "HV512-VACIO", "FN551-VACIO"], pts: [[2.9, 3.75, -1.75], [2.9, 3.75, Z_RED], [2.9, RED.vacio, Z_RED]], r: 0.05 },
 
-  // Carga de IPA desde el IBC (lanza)
-  { id: "IBC-R501", tipo: "proceso", lineas: ["IBC-R501"], pts: [[-3.1, 4.45, 1.2], [-3.1, 5.7, 1.2], [-1.2, 5.7, 1.2], [-1.2, 5.7, nIPA[2]], [nIPA[0], 5.7, nIPA[2]], nIPA] },
+  // Carga de IPA desde el PPV: manguera de la lanza a la toma de carga y tubería fija hasta la boca del reactor
+  { id: "PPV-R501-m", tipo: "proceso", lineas: ["IBC-R501"], pts: [[-6.4, 1.5, 0.9], [-6.4, 1.72, 0.9], [-6.0, 1.4, 1.0], [-5.5, 1.16, 1.12], [-5.08, 1.2, 1.2], [-5.0, 1.3, 1.2]], r: 0.03 },
+  { id: "PPV-R501", tipo: "proceso", lineas: ["IBC-R501"], pts: [[-5.0, 1.3, 1.2], [-5.0, 5.9, 1.2], [-1.2, 5.9, 1.2], [-1.2, 5.9, nIPA[2]], [nIPA[0], 5.9, nIPA[2]], nIPA] },
   // Esferas: aspiración, vacío, N₂, venteo y bajante al reactor
   { id: "B32-HV511", tipo: "proceso", lineas: ["B32-HV511"], pts: [[-3.45, 4.2, -0.6], [-3.45, 7.78, -0.6], [-2.35, 7.78, -0.6], [-2.35, 7.5, -0.6]], r: 0.03 },
   { id: "HV511-VACIO", tipo: "vacio", lineas: ["HV511-VACIO"], pts: [[-2.35, 7.5, -0.6], [-2.35, 7.62, -0.6], [-2.35, 7.62, -1.05], [-2.35, RED.vacio, -1.05], [-2.35, RED.vacio, Z_RED]], r: 0.03 },
@@ -149,19 +174,20 @@ export const TUBOS: Tubo[] = [
 
   // Cabeza: N₂, barrido de la boca, vapores al condensador, vacío y venteo
   { id: "N2-R501", tipo: "n2", lineas: ["N2-R501"], pts: [[0.15, RED.n2, Z_RED], [0.15, RED.n2, -0.42], [nN2[0], 8.0, nN2[2]], nN2], r: 0.03 },
-  { id: "N2-boca", tipo: "n2", lineas: ["N2-R501"], pts: [[nN2[0], 6.25, nN2[2]], [EQ.bocaCarga[0] + 0.3, 6.25, nN2[2]], [EQ.bocaCarga[0] + 0.3, 6.25, EQ.bocaCarga[2]], [EQ.bocaCarga[0] + 0.3, EQ.bocaCarga[1] + 0.18, EQ.bocaCarga[2]], [EQ.bocaCarga[0] + 0.25, EQ.bocaCarga[1] + 0.18, EQ.bocaCarga[2]]], r: 0.02 },
-  { id: "R501-E521", tipo: "vaporProceso", lineas: ["R501-E521"], pts: [nVap, [nVap[0], 8.3, nVap[2]], [1.75, 8.3, nVap[2]], [1.75, 8.3, -0.85], [1.75, 7.95, -0.85]], r: 0.09 },
-  { id: "E521-cabeza", tipo: "vaporProceso", lineas: ["R501-VACIO", "R501-VENTEO"], pts: [[2.05, 7.75, -0.85], [2.5, 7.75, -0.85]], r: 0.04 },
-  { id: "R501-VENTEO", tipo: "n2", lineas: ["R501-VENTEO"], pts: [[2.5, 7.75, -0.85], [2.5, 8.8, -0.85]], r: 0.04 },
-  { id: "R501-VACIO", tipo: "vacio", lineas: ["R501-VACIO"], pts: [[2.5, 7.75, -0.85], [2.5, 7.75, -1.4], [2.5, RED.vacio, -1.4], [2.5, RED.vacio, Z_RED]], r: 0.04 },
-  // Agua de torre al condensador
-  { id: "AGUA-E521", tipo: "agua", lineas: ["AGUA-E521"], pts: [[1.2, RED.aguaIda, Z_RED], [1.2, 6.35, Z_RED], [1.2, 6.35, -0.85], [1.45, 6.35, -0.85]], r: 0.035 },
-  { id: "AGUA-E521-ret", tipo: "agua", lineas: ["AGUA-E521"], pts: [[1.45, 7.6, -0.85], [1.05, 7.6, -0.85], [1.05, 7.6, Z_RED], [1.05, RED.aguaRet, Z_RED]], r: 0.035 },
-  // Condensado: reparto a SG-522 (reflujo) y SG-523 (destilado)
-  { id: "E521-salida", tipo: "condensado", lineas: ["E521-SG522", "E521-SG523"], pts: [[1.75, 6.15, -0.85], [1.75, 5.95, -0.85]], r: 0.035 },
-  { id: "E521-SG522", tipo: "condensado", lineas: ["E521-SG522"], pts: [[1.75, 5.95, -0.85], [1.75, 5.95, -0.35], [0.85, 5.95, -0.35]], r: 0.035 },
+  // Barrido de N₂ de la boca: rodea el motorreductor por la derecha y baja a la boca
+  { id: "N2-boca", tipo: "n2", lineas: ["N2-R501"], pts: [[nN2[0], 6.6, nN2[2]], [0.55, 6.6, nN2[2]], [0.55, 6.6, EQ.bocaCarga[2]], [EQ.bocaCarga[0] + 0.3, 6.6, EQ.bocaCarga[2]], [EQ.bocaCarga[0] + 0.3, EQ.bocaCarga[1] + 0.18, EQ.bocaCarga[2]], [EQ.bocaCarga[0] + 0.25, EQ.bocaCarga[1] + 0.18, EQ.bocaCarga[2]]], r: 0.02 },
+  { id: "R501-E521", tipo: "vaporProceso", lineas: ["R501-E521"], pts: [nVap, [nVap[0], 8.05, nVap[2]], [nVap[0], 8.05, EQ.e521[2]], [nVap[0], eVap[1], EQ.e521[2]]], r: 0.09 },
+  { id: "E521-cabeza", tipo: "vaporProceso", lineas: ["R501-VACIO", "R501-VENTEO"], pts: [eVen, [eVen[0], 7.75, eVen[2]], [eVen[0], 7.75, -1.5]], r: 0.04 },
+  { id: "R501-VENTEO", tipo: "n2", lineas: ["R501-VENTEO"], pts: [[eVen[0], 7.75, -1.5], [eVen[0], 8.85, -1.5]], r: 0.04 },
+  { id: "R501-VACIO", tipo: "vacio", lineas: ["R501-VACIO"], pts: [[eVen[0], 7.75, -1.5], [eVen[0], 7.75, -2.05], [eVen[0], RED.vacio, -2.05], [eVen[0], RED.vacio, Z_RED]], r: 0.04 },
+  // Agua de torre al condensador: entra por el cabezal bajo (lado de la salida) y sale por el alto (contracorriente)
+  { id: "AGUA-E521", tipo: "agua", lineas: ["AGUA-E521"], pts: [[3.95, RED.aguaIda, Z_RED], [3.95, eAguaIn[1], Z_RED], [3.95, eAguaIn[1], EQ.e521[2]], eAguaIn], r: 0.035 },
+  { id: "AGUA-E521-ret", tipo: "agua", lineas: ["AGUA-E521"], pts: [eAguaOut, [-0.2, eAguaOut[1], EQ.e521[2]], [-0.2, 7.85, EQ.e521[2]], [-0.2, 7.85, Z_RED], [-0.2, RED.aguaRet, Z_RED]], r: 0.035 },
+  // Condensado: sale por abajo en el extremo bajo y se reparte a SG-522 (reflujo) y SG-523 (destilado)
+  { id: "E521-salida", tipo: "condensado", lineas: ["E521-SG522", "E521-SG523"], pts: [eSal, [eSal[0], Y_REPARTO, eSal[2]]], r: 0.035 },
+  { id: "E521-SG522", tipo: "condensado", lineas: ["E521-SG522"], pts: [[eSal[0], Y_REPARTO, eSal[2]], [0.85, Y_REPARTO, eSal[2]], [0.85, Y_REPARTO, -0.35], [0.85, 5.95, -0.35]], r: 0.035 },
   { id: "SG522-R501", tipo: "condensado", lineas: ["SG522-R501"], pts: [[0.85, 5.45, -0.35], nRet], r: 0.035 },
-  { id: "E521-SG523", tipo: "condensado", lineas: ["E521-SG523"], pts: [[1.75, 5.95, -0.85], [2.95, 5.95, -0.85], [2.95, 5.95, 0.35]], r: 0.035 },
+  { id: "E521-SG523", tipo: "condensado", lineas: ["E521-SG523"], pts: [[eSal[0], Y_REPARTO, eSal[2]], [2.95, Y_REPARTO, 0.35], [2.95, 5.95, 0.35]], r: 0.035 },
   { id: "SG523-D524", tipo: "condensado", lineas: ["SG523-D524"], pts: [[2.95, 5.2, 0.35], [2.95, 4.85, 0.35]], r: 0.035 },
   { id: "D524-RECUPERADO", tipo: "condensado", lineas: ["D524-RECUPERADO"], pts: [[2.95, 3.3, 0.35], [2.95, 3.45 - 0.25, 0.35], [3.8, 3.2, 0.35], [3.8, 3.2, -0.6], [4.3, 3.2, -0.6]], r: 0.035 },
 
@@ -204,11 +230,11 @@ const de: V3 = [1, 0, 0];
 
 export const VALVULAS_3D: Valvula3D[] = [
   // Reactor
-  { id: "HV-503", p: [-1.6, 5.7, 1.2], v: up, tipo: "volante" },
+  { id: "HV-503", p: [-1.6, 5.9, 1.2], v: up, tipo: "volante" },
   { id: "HV-501N", p: [nN2[0], 7.2, nN2[2]], v: fr, tipo: "volante" },
-  { id: "HV-501B", p: [EQ.bocaCarga[0] + 0.3, 6.25, (nN2[2] + EQ.bocaCarga[2]) / 2], v: de, tipo: "volante" },
-  { id: "HV-531", p: [2.5, 7.75, -1.15], v: de, tipo: "volante" },
-  { id: "HV-532", p: [2.5, 8.25, -0.85], v: fr, tipo: "volante" },
+  { id: "HV-501B", p: [0.55, 6.6, (nN2[2] + EQ.bocaCarga[2]) / 2], v: de, tipo: "volante" },
+  { id: "HV-531", p: [3.08, 7.75, -1.8], v: de, tipo: "volante" },
+  { id: "HV-532", p: [3.08, 8.3, -1.5], v: fr, tipo: "volante" },
   { id: "HV-506", p: [0, 1.95, 0], v: fr, tipo: "volante" },
   // Esferas
   { id: "HV-511A", p: [-2.9, 7.78, -0.6], v: up, tipo: "volante" },
@@ -224,9 +250,9 @@ export const VALVULAS_3D: Valvula3D[] = [
   { id: "HV-512F", p: [-1.15, 6.18, -1.65], v: fr, tipo: "volante" },
   { id: "HV-512L", p: [-1.6, 5.8, -1.65], v: fr, tipo: "volante" },
   // Condensador y receptor
-  { id: "HV-521", p: [1.2, 6.35, -1.6], v: up, tipo: "volante" },
-  { id: "HV-522", p: [1.3, 5.95, -0.35], v: up, tipo: "volante" },
-  { id: "HV-523", p: [2.4, 5.95, -0.85], v: up, tipo: "volante" },
+  { id: "HV-521", p: [3.95, 7.06, -1.95], v: up, tipo: "volante" },
+  { id: "HV-522", p: [1.6, 6.3, -1.0], v: fr, tipo: "volante" },
+  { id: "HV-523", p: [2.95, 6.3, -0.35], v: de, tipo: "volante" },
   { id: "HV-524F", p: [3.5, 3.22, 0.35], v: fr, tipo: "volante" },
   // Camisa
   { id: "PCV-501", p: [XS, 4.75, -1.25], v: up, tipo: "reguladora" },
@@ -263,8 +289,8 @@ export const POS: Record<string, V3> = {
   boca: [EQ.bocaCarga[0], EQ.bocaCarga[1] + 0.3, EQ.bocaCarga[2]],
   camisa: [-1.5, 3.6, -0.2],
   mirilla: [EQ.mirilla[0], EQ.mirilla[1] + 0.2, EQ.mirilla[2]],
-  palet: [EQ.palet[0], EQ.palet[1] + 0.45, EQ.palet[2]],
-  plataforma: [EQ.palet[0] + 0.7, EQ.palet[1] - 0.9, EQ.palet[2] + 0.6],
+  palet: [EQ.palet[0], EQ.palet[1] + 0.55, EQ.palet[2]],
+  plataforma: [EQ.plataforma[0], EQ.plataforma[1] + 0.1, EQ.plataforma[2]],
   bidones: [3.8, 0.7, 3.1],
   fondo: [0, 1.9, 0.3],
   "HV-511": EQ.hv511,
@@ -274,7 +300,7 @@ export const POS: Record<string, V3> = {
   "SG-523": [2.95, 5.55, 0.35],
   "D-524": [2.95, 4.1, 0.35],
   "P-531": [2.9, 3.6, -1.75],
-  IBC: [-3.1, 3.8, 1.2],
+  IBC: [EQ.ibc[0], 0.75, EQ.ibc[2]],
   B32: [-3.45, 3.7, -0.6],
   "T-541": [-3.3, 1.2, -1.6],
   "FN-551": [2.0, 1.9, 2.0],
@@ -294,14 +320,14 @@ export const VISTA_GENERAL: Vista = { pos: [8.6, 7.4, 11.6], mira: [0, 4.1, -0.2
 export const VISTA_PASO: Record<PasoId, Vista> = {
   previas: VISTA_GENERAL,
   inertizacion: { pos: [6.8, 8.2, 8.2], mira: [0.9, 5.6, -0.6] },
-  cargaIPA: { pos: [3.0, 7.0, 9.6], mira: [-1.4, 4.9, 0.3] },
-  cargaSolido: { pos: [4.0, 7.6, 7.0], mira: [0.3, 5.3, 0.3] },
+  cargaIPA: { pos: [1.2, 7.6, 10.8], mira: [-3.4, 3.3, 0.8] },
+  cargaSolido: { pos: [0.6, 8.6, 10.8], mira: [-3.0, 3.4, 1.3] },
   calentar: { pos: [-5.8, 5.9, 7.6], mira: [-1.3, 3.8, -0.1] },
   prepararHV511: { pos: [1.2, 8.8, 6.4], mira: [-2.2, 6.9, -0.7] },
   adicion: { pos: [2.2, 7.6, 9.0], mira: [-1.2, 5.3, -0.6] },
-  reflujo: { pos: [3.6, 7.4, 8.6], mira: [0, 5.6, -0.5] },
+  reflujo: { pos: [6.0, 8.6, 7.4], mira: [1.3, 6.2, -0.6] },
   ipc: { pos: [5.6, 5.8, 7.6], mira: [0, 4.0, 0] },
-  destilacion: { pos: [7.0, 6.8, 6.8], mira: [2.1, 5.2, -0.1] },
+  destilacion: { pos: [7.4, 7.8, 6.6], mira: [2.0, 5.6, -0.4] },
   prepararHV512: { pos: [2.4, 8.8, 5.8], mira: [-1.1, 7.0, -1.5] },
   antidisolvente: { pos: [3.8, 7.6, 7.4], mira: [-0.6, 5.6, -0.6] },
   cristalizacion: { pos: [3.4, 5.6, 7.0], mira: [-0.4, 3.9, -0.2] },

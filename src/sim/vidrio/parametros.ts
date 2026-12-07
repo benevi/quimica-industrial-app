@@ -9,7 +9,7 @@ export const P = {
   pAtm: 1.01325, // bar a
   R: 8.314, // J/(mol·K)
   g: 9.81, // m/s²
-  tAmb: 15, // °C de la nave, de los IBC y de los sacos (VE)
+  tAmb: 15, // °C de la nave, de los PPV y de los sacos (VE)
   tAguaTorre: 25, // °C del agua de torre (VE del plan)
   tAguaTorreAveria: 33, // °C con la avería «agua de torre caliente» (VE)
   tAguaPurificada: 15, // °C del agua purificada de la red (VE)
@@ -84,9 +84,9 @@ export const P = {
 
   // Trasvases (L/(s·m^½) y alturas, VE)
   cvIPA: 0.45, // carga de IPA por vacío desde el IBC (unos 60 L/min con 200 mbar)
-  zIPA: 5, // m que sube el IPA del IBC a la entrada del reactor
-  ibc: 1000, // L de cada IBC
-  cambioIBC: 300, // s para cambiar de IBC (VE)
+  zIPA: 5, // m que sube el IPA del PPV (en el suelo) a la entrada del reactor
+  ibc: 1000, // L de cada PPV (contenedor con jaula; IBC en otras plantas)
+  cambioIBC: 300, // s para cambiar de PPV (VE)
   cvAspEsfera: 0.3, // aspiración de las esferas
   zAspEsfera: 6, // m del contenedor a la esfera
   cvFV511: 0.3, // FV-511 abierta del todo

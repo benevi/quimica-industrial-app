@@ -9,7 +9,7 @@ import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { niveles, type State } from "@/sim/vidrio";
 import { ACERO, ACERO_OSCURO, BLANCO, ESMALTE, ESMALTE_PIEZA, PINTURA, azar, texturaPunto, torno } from "./comun";
-import { EQ, R, nivelR, radioR, yTapa } from "./disposicion";
+import { EQ, R, Y_ENTREPLANTA, nivelR, radioR, yTapa } from "./disposicion";
 import type { Pulsar } from "./tipos";
 
 const PHI1 = R.corteIni;
@@ -54,6 +54,10 @@ function colorLiquido(aspecto: string, fCristal: number): { color: THREE.Color; 
 const MADERA = new THREE.MeshStandardMaterial({ color: "#7a5f45", roughness: 0.9 });
 const SACO = new THREE.MeshStandardMaterial({ color: "#a98f6b", roughness: 0.95 });
 const SACO_BANDA = new THREE.MeshStandardMaterial({ color: "#3d5189", roughness: 0.9 });
+const CHAPA = new THREE.MeshStandardMaterial({ color: "#6d7684", metalness: 0.4, roughness: 0.6 });
+const BARANDA = new THREE.MeshStandardMaterial({ color: "#d4a62a", roughness: 0.6 });
+/** Giro de la plataforma de carga: su lado −z mira al reactor (la boca está a 340°). */
+const ANG_PLAT = (340 * Math.PI) / 180;
 
 /** Europalé de madera (1,2 × 0,8 m): tablas arriba y tacos debajo. */
 function Pale() {
@@ -417,27 +421,53 @@ export function Reactor3D({ s, vivo, animar, pulsar, luz }: { s: State; vivo: Re
           </mesh>
         )}
       </group>
-      {/* Plataforma de carga de sólidos y, encima, el palé de sacos de AX-31 (se retira cuando ya no quedan sacos) */}
-      <group position={EQ.palet}>
-        <group {...pulsar("plataforma")}>
-          <mesh material={ACERO_OSCURO} position={[0, -0.04, 0]}>
-            <boxGeometry args={[1.5, 0.06, 1.3]} />
+      {/* Plataforma de carga junto a la boca: chapa sobre cuatro patas apoyadas en la entreplanta, barandilla y escalera */}
+      <group position={EQ.plataforma} rotation={[0, ANG_PLAT, 0]} {...pulsar("plataforma")}>
+        <mesh material={CHAPA} position={[0, -0.03, 0]}>
+          <boxGeometry args={[1.25, 0.06, 1.0]} />
+        </mesh>
+        {([[-0.57, -0.45], [0.57, -0.45], [-0.57, 0.45], [0.57, 0.45]] as const).map(([x, z]) => (
+          <mesh key={`${x},${z}`} material={ACERO_OSCURO} position={[x, -(EQ.plataforma[1] - Y_ENTREPLANTA) / 2, z]}>
+            <boxGeometry args={[0.07, EQ.plataforma[1] - Y_ENTREPLANTA, 0.07]} />
           </mesh>
-          {([[-0.7, 0.6], [0.7, -0.6], [0.7, 0.6]] as const).map(([x, z]) => (
-            <mesh key={`${x},${z}`} material={ACERO_OSCURO} position={[x, -0.9, z]}>
-              <boxGeometry args={[0.06, 1.8, 0.06]} />
+        ))}
+        {/* Barandilla por fuera (lejos del reactor) y por un lado */}
+        {[0.5, 1.0].map((h) => (
+          <group key={h}>
+            <mesh material={BARANDA} position={[0, h, 0.48]}>
+              <boxGeometry args={[1.25, 0.035, 0.035]} />
             </mesh>
-          ))}
-        </group>
-        <group visible={quedan > 0 || !!cargando} {...pulsar("palet")}>
-          <Pale />
-          {Array.from({ length: quedan }, (_, i) => {
-            const capa = Math.floor(i / 4);
-            const k = i % 4;
-            const j = azar(31 + i)();
-            return <Saco key={i} position={[(k % 2 ? 0.3 : -0.3) + (j - 0.5) * 0.03, 0.18 + capa * 0.135, (k < 2 ? -0.2 : 0.2) + (j - 0.5) * 0.02]} giro={(j - 0.5) * 0.08} />;
-          })}
-        </group>
+            <mesh material={BARANDA} position={[0.6, h, 0]}>
+              <boxGeometry args={[0.035, 0.035, 1.0]} />
+            </mesh>
+          </group>
+        ))}
+        {([[-0.6, 0.48], [0.6, 0.48], [0.6, -0.48]] as const).map(([x, z]) => (
+          <mesh key={`p${x},${z}`} material={BARANDA} position={[x, 0.5, z]}>
+            <boxGeometry args={[0.04, 1.0, 0.04]} />
+          </mesh>
+        ))}
+        {/* Escalera de peldaños desde la entreplanta, por el lado izquierdo */}
+        {[0, 1, 2, 3].map((k) => (
+          <mesh key={`e${k}`} material={CHAPA} position={[-0.8 - k * 0.22, -0.25 - k * 0.25, 0]}>
+            <boxGeometry args={[0.24, 0.04, 0.7]} />
+          </mesh>
+        ))}
+        {[-0.36, 0.36].map((z) => (
+          <mesh key={`z${z}`} material={ACERO_OSCURO} position={[-1.13, -0.62, z]} rotation={[0, 0, Math.atan2(1.25, 0.9)]}>
+            <boxGeometry args={[0.05, 1.55, 0.05]} />
+          </mesh>
+        ))}
+      </group>
+      {/* Palé de sacos de AX-31 en el suelo, en la zona de materias primas (se retira cuando ya no quedan sacos) */}
+      <group position={EQ.palet} visible={quedan > 0 || !!cargando} {...pulsar("palet")}>
+        <Pale />
+        {Array.from({ length: quedan }, (_, i) => {
+          const capa = Math.floor(i / 4);
+          const k = i % 4;
+          const j = azar(31 + i)();
+          return <Saco key={i} position={[(k % 2 ? 0.3 : -0.3) + (j - 0.5) * 0.03, 0.18 + capa * 0.135, (k < 2 ? -0.2 : 0.2) + (j - 0.5) * 0.02]} giro={(j - 0.5) * 0.08} />;
+        })}
       </group>
 
       {/* Mirilla de la tapa y su luz: con la luz encendida, un cono de luz entra en el reactor */}

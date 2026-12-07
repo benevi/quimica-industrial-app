@@ -42,9 +42,9 @@ export const PASOS: readonly Paso[] = [
   {
     id: "cargaIPA", n: 3, titulo: "Carga de IPA",
     queHacer: [
-      "Conecta la pinza de tierra al IBC y mete la lanza. Pon el contador FQ-503 a cero.",
+      "En la zona de materias primas, conecta la pinza de tierra al PPV (contenedor de 1000 L con jaula; en otras plantas, IBC) y mete la lanza. Pon el contador FQ-503 a cero.",
       "Haz vacío en el reactor (unos 200 mbar) y abre HV-503 poco, a 30 L/min o menos, hasta cubrir el tubo buzo (200 L).",
-      "Después abre más. Cambia de IBC cuando se vacíe (cierra antes HV-503). Para a 2400 L.",
+      "Después abre más. Cambia de PPV cuando se vacíe (cierra antes HV-503). Para a 2400 L.",
       "Cierra HV-503 y rompe el vacío con N₂.",
     ],
     porQue: "El IPA que cae en chorro sobre el vidrio se carga de electricidad estática; la pinza la lleva a tierra y el tubo buzo cubierto evita la caída libre. El vacío aspira sin bombas ni juntas que fallen.",
@@ -54,7 +54,7 @@ export const PASOS: readonly Paso[] = [
     id: "cargaSolido", n: 4, titulo: "Carga de sólido",
     queHacer: [
       "Con el reactor a presión atmosférica, abre el barrido de N₂ HV-501B y después la boca de carga.",
-      "Agitador a 30 rpm o menos. Carga los 12 sacos de 25 kg de AX-31 (300 kg) con EPI; anota el lote.",
+      "Agitador a 30 rpm o menos. Sube los 12 sacos de 25 kg de AX-31 (300 kg) del palé a la plataforma de carga y vacíalos por la boca uno a uno, con EPI; anota el lote.",
       "Cierra la boca y el barrido. Reinertiza: tres ciclos de vacío a 200 mbar o menos y N₂ hasta O₂ < 2 %.",
     ],
     porQue: "Al abrir la boca entra aire; el barrido de N₂ lo frena. El polvo seco que cae y una agitación rápida cargan el vidrio de estática. Al cerrar hay que quitar el aire que entró.",

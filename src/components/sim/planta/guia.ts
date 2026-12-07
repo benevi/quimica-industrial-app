@@ -141,7 +141,7 @@ export const GUIA: Record<PasoId, ItemGuia[]> = {
   ],
   inertizacion: [cierra("HV-532", "Comprueba que el venteo HV-532 está cerrado."), ...ciclos(3, 0.09), firma("inertizacion")],
   cargaIPA: [
-    { texto: "Conecta la pinza de tierra al IBC y pon a cero el contador FQ-503.", objetivo: "IBC", hecho: (s) => s.pinzas.ibc },
+    { texto: "Conecta la pinza de tierra al PPV y pon a cero el contador FQ-503.", objetivo: "IBC", hecho: (s) => s.pinzas.ibc },
     { texto: "Arranca la bomba de vacío P-531.", objetivo: "P-531", hecho: (s) => s.bombaVacio || pR(s) < 0.22 },
     abre("HV-531", "Abre el vacío HV-531 para aspirar el IPA."),
     espera("Espera a unos 200 mbar abs en PI-501.", "PI-501", (s) => pR(s) < 0.2),
@@ -150,7 +150,7 @@ export const GUIA: Record<PasoId, ItemGuia[]> = {
     abre("HV-503", "Abre HV-503 poco (25 %): despacio hasta cubrir el tubo buzo."),
     espera("Espera a tener 200 L en el reactor (LI-501): el tubo buzo queda cubierto.", "R-501", (s) => vol(s, "R-501") > P.tuboBuzo + 10),
     abre("HV-503", "Ahora abre HV-503 del todo.", 90),
-    espera("Carga hasta unos 2370 L en FQ-503 (cuando el IBC se vacíe, cierra HV-503 y cambia el IBC).", "IBC", (s) => s.fq503 >= 2370),
+    espera("Carga hasta unos 2370 L en FQ-503 (cuando el PPV se vacíe, cierra HV-503 y cambia el PPV).", "IBC", (s) => s.fq503 >= 2370),
     { texto: "Cierra HV-503 casi del todo (20 %) para el final.", objetivo: "HV-503", hecho: (s) => ob(s, "HV-503") <= 30 || s.fq503 >= 2398 },
     espera("Para justo en 2400 L de FQ-503.", "IBC", (s) => s.fq503 >= 2398.5),
     cierra("HV-503", "Cierra HV-503."),
@@ -327,7 +327,7 @@ export const GUIA: Record<PasoId, ItemGuia[]> = {
   ],
   limpieza: [
     cierra("HV-506", "Cierra la válvula de fondo HV-506 y las líneas del aislamiento."),
-    { texto: "Carga 800 L de IPA desde el IBC (pinza, vacío, HV-503 despacio hasta el tubo buzo).", objetivo: "IBC", hecho: (s) => s.registros.limpiezaL >= 790 },
+    { texto: "Carga 800 L de IPA desde el PPV (pinza, vacío, HV-503 despacio hasta el tubo buzo).", objetivo: "IBC", hecho: (s) => s.registros.limpiezaL >= 790 },
     { texto: "Calienta a reflujo: agitador, condensador, HV-522 y vapor a 1–2 bar g.", objetivo: "camisa", hecho: (s) => s.registros.reflujoLimpieza > 0 },
     espera("30 min de reflujo de limpieza.", "SG-522", (s) => s.registros.reflujoLimpieza >= 31 * 60),
     { texto: "Cierra el vapor, vacía la camisa y manda el IPA a T-541 (HV-541 y HV-506).", objetivo: "HV-541", hecho: (s) => vol(s, "R-501") < 0.05 },
@@ -342,8 +342,8 @@ export function urgente(s: State, paso: PasoId | null): ItemGuia | null {
   const al = ALARMAS.find((a) => s.alarmas[a.id].activa && !s.alarmas[a.id].reconocida && a.prio === "alta");
   if (al) return { texto: `Alarma ${al.id}: ${al.texto}. ${al.queHacer}`, objetivo: "alarmas", hecho: () => false };
   if ((paso === "cargaIPA" || paso === "limpieza") && s.ibcLitros < 15 && !s.tareas.some((x) => x.tipo === "ibc")) {
-    if (ob(s, "HV-503") > 0) return { texto: "El IBC está vacío: cierra HV-503 antes de cambiarlo.", objetivo: "HV-503", hecho: () => false };
-    if ((paso === "cargaIPA" && s.fq503 < 2390) || (paso === "limpieza" && s.registros.limpiezaL < 790)) return { texto: "Cambia el IBC por uno lleno.", objetivo: "IBC", hecho: () => false };
+    if (ob(s, "HV-503") > 0) return { texto: "El PPV está vacío: cierra HV-503 antes de cambiarlo.", objetivo: "HV-503", hecho: () => false };
+    if ((paso === "cargaIPA" && s.fq503 < 2390) || (paso === "limpieza" && s.registros.limpiezaL < 790)) return { texto: "Cambia el PPV por uno lleno.", objetivo: "IBC", hecho: () => false };
   }
   if (paso === "destilacion" && vol(s, "D-524") > 800 && ob(s, "HV-524F") === 0) return { texto: "D-524 pasa de 800 L: vacíalo a disolvente recuperado (abre HV-524F).", objetivo: "HV-524F", hecho: () => false };
   if (paso === "destilacion" && vol(s, "D-524") < 5 && ob(s, "HV-524F") > 0 && vol(s, "R-501") > 1515) return { texto: "D-524 ya está vacío: cierra HV-524F.", objetivo: "HV-524F", hecho: () => false };

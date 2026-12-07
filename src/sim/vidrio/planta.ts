@@ -34,7 +34,7 @@ export const VALVULAS: readonly InfoValvula[] = [
   { id: "HV-501B", nombre: "Barrido de N₂ de la boca de carga", equipo: "R-501", tipo: "manual", paraQue: "Mientras la boca está abierta, el nitrógeno sale por ella y frena la entrada de aire." },
   { id: "HV-531", nombre: "Vacío de la cabeza del reactor", equipo: "R-501", tipo: "manual", paraQue: "Une la cabeza del reactor (pasando por el condensador) con la bomba de vacío P-531." },
   { id: "HV-532", nombre: "Venteo de la cabeza del reactor", equipo: "R-501", tipo: "manual", paraQue: "Abre la cabeza al lavador de gases: con el reactor a presión atmosférica, el vapor que no condensa sale por aquí." },
-  { id: "HV-503", nombre: "Carga de IPA (lanza del IBC)", equipo: "R-501", tipo: "manual", paraQue: "Deja entrar el IPA que aspira el vacío del reactor desde el IBC; se abre poco hasta cubrir el tubo buzo." },
+  { id: "HV-503", nombre: "Carga de IPA (lanza del PPV)", equipo: "R-501", tipo: "manual", paraQue: "Deja entrar el IPA que aspira el vacío del reactor desde el PPV; se abre poco hasta cubrir el tubo buzo." },
   { id: "HV-506", nombre: "Válvula de fondo del reactor", equipo: "R-501", tipo: "manual", paraQue: "Vacía el reactor hacia el filtro, la centrífuga o T-541. Enclavada mientras haya vapor en la camisa." },
   { id: "HV-511A", nombre: "Aspiración de HV-511", equipo: "HV-511", tipo: "manual", paraQue: "Une la esfera con el contenedor de B-32 para llenarla aspirando con vacío." },
   { id: "HV-511P", nombre: "Vacío de HV-511", equipo: "HV-511", tipo: "manual", paraQue: "Hace el vacío en la esfera para que aspire." },

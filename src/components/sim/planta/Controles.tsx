@@ -253,7 +253,7 @@ export function AccionCtl({ que, s, hacer, destacado = false }: { que: AccionCam
       const id = que === "pinzaIBC" ? "ibc" : "b32";
       const on = s.pinzas[id];
       return (
-        <Fila titulo={`Pinza de tierra ${id === "ibc" ? "del IBC" : "del contenedor de B-32"}: ${on ? "conectada" : "sin conectar"}`} destacado={destacado}>
+        <Fila titulo={`Pinza de tierra ${id === "ibc" ? "del PPV" : "del contenedor de B-32"}: ${on ? "conectada" : "sin conectar"}`} destacado={destacado}>
           <Btn on={on} onClick={() => hacer({ tipo: "pinza", id, conectada: true })}>Conectar</Btn>
           <Btn on={!on} onClick={() => hacer({ tipo: "pinza", id, conectada: false })}>Quitar</Btn>
         </Fila>
@@ -261,7 +261,7 @@ export function AccionCtl({ que, s, hacer, destacado = false }: { que: AccionCam
     }
     case "cambiarIBC":
       return (
-        <Fila titulo={`IBC n.º ${s.ibcUsados}: quedan ${num(s.ibcLitros, 0)} L${tarea("ibc") ? " (cambiando…)" : ""}`} destacado={destacado}>
+        <Fila titulo={`PPV n.º ${s.ibcUsados}: quedan ${num(s.ibcLitros, 0)} L${tarea("ibc") ? " (cambiando…)" : ""}`} destacado={destacado}>
           <Btn onClick={() => hacer({ tipo: "cambiarIBC" })} disabled={tarea("ibc")}>Cambiar por uno lleno</Btn>
         </Fila>
       );

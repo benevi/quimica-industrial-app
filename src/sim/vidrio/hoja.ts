@@ -55,7 +55,7 @@ export const CAMPOS: readonly Campo[] = [
   { id: "ipa.ini", paso: "cargaIPA", label: "Hora de inicio de la carga", tipo: "hora", real: (s) => r(s).iniCargaIPA, cuando: (s) => r(s).iniCargaIPA, tol: 300 },
   { id: "ipa.fin", paso: "cargaIPA", label: "Hora de fin de la carga", tipo: "hora", real: (s) => r(s).finCargaIPA, cuando: (s) => r(s).finCargaIPA, tol: 300 },
   { id: "ipa.litros", paso: "cargaIPA", label: "IPA cargado (FQ-503)", unidad: "L", tipo: "numero", min: 2390, max: 2410, spec: "2390–2410", real: (s) => s.fq503, tol: 5, donde: "FQ-503" },
-  { id: "ipa.pinza", paso: "cargaIPA", label: "Pinza de tierra del IBC conectada", tipo: "opcion", opciones: SI_NO, conforme: "Sí", real: (s) => (r(s).sinPinza > 0 ? "No" : "Sí") },
+  { id: "ipa.pinza", paso: "cargaIPA", label: "Pinza de tierra del PPV conectada", tipo: "opcion", opciones: SI_NO, conforme: "Sí", real: (s) => (r(s).sinPinza > 0 ? "No" : "Sí") },
   // 4
   { id: "solido.sacos", paso: "cargaSolido", label: "Sacos de AX-31 cargados", tipo: "numero", min: 12, max: 12, spec: "12", real: (s) => r(s).sacos, tol: 0 },
   { id: "solido.kg", paso: "cargaSolido", label: "AX-31 cargado", unidad: "kg", tipo: "numero", min: 300, max: 300, spec: "300", real: (s) => r(s).sacos * P.saco, tol: 0.5 },

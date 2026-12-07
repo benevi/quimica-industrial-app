@@ -1,14 +1,14 @@
 "use client";
 
 // Resto de la planta: suelo, entreplanta, estructura, filtro-secador FN-551, centrífuga C-552, tanque de aguas madres
-// T-541, bomba de vacío P-531, IBC de IPA, contenedor de B-32 y bidones de producto. Formas sencillas y procedurales.
+// T-541, bomba de vacío P-531, zona de materias primas (PPV de IPA y palé), contenedor de B-32 y bidones de producto. Formas sencillas y procedurales.
 
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { niveles, type State } from "@/sim/vidrio";
 import { ACERO, ACERO_OSCURO, BARANDILLA, NEGRO, PINTURA, REJILLA, SUELO, VIDRIO, torno } from "./comun";
-import { EQ, R, RED, Y_ENTREPLANTA } from "./disposicion";
+import { EQ, R, RED, Y_ENTREPLANTA, type V3 } from "./disposicion";
 import type { Pulsar } from "./tipos";
 
 const CORTE_INI = (80 * Math.PI) / 180;
@@ -22,6 +22,8 @@ const AGUAS_MADRES = new THREE.MeshStandardMaterial({ color: "#9fb6e4", transpar
 const TORTA = new THREE.MeshStandardMaterial({ color: "#d9d3c6", roughness: 0.95 });
 const IBC_TANQUE = new THREE.MeshStandardMaterial({ color: "#cfd6de", transparent: true, opacity: 0.42, roughness: 0.6, depthWrite: false });
 const IBC_LIQ = new THREE.MeshStandardMaterial({ color: "#9ed0f2", transparent: true, opacity: 0.8 });
+const MARCA = new THREE.MeshBasicMaterial({ color: "#d9b52c" });
+const CABLE_TIERRA = new THREE.MeshStandardMaterial({ color: "#d9b52c", roughness: 0.6 });
 const B32_MAT = new THREE.MeshStandardMaterial({ color: "#7b88a8", metalness: 0.3, roughness: 0.5 });
 const BIDON = new THREE.MeshStandardMaterial({ color: "#aeb6c0", metalness: 0.2, roughness: 0.6 });
 const TAPA_BIDON = new THREE.MeshStandardMaterial({ color: "#3a5bbf", roughness: 0.5 });
@@ -401,35 +403,81 @@ function P531({ s, animar, pulsar }: { s: State; animar: boolean; pulsar: Pulsar
   );
 }
 
-/** IBC de IPA con su jaula, el nivel y la lanza de aspiración. */
-function IBC({ s, pulsar }: { s: State; pulsar: Pulsar }) {
+/** Punto de tierra junto a la toma de carga y sitio de la pinza en la jaula del PPV. */
+const TIERRA: V3 = [-4.92, 0.45, 1.2];
+const PINZA_PPV: V3 = [EQ.ibc[0] + 0.5, 1.08, EQ.ibc[2] + 0.3];
+
+/** Cable de tierra (amarillo) entre dos puntos, con su comba. */
+function Cable({ a, b }: { a: V3; b: V3 }) {
+  const geo = useMemo(() => {
+    const m = new THREE.Vector3((a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 0.25, (a[2] + b[2]) / 2);
+    const curva = new THREE.QuadraticBezierCurve3(new THREE.Vector3(...a), m, new THREE.Vector3(...b));
+    return new THREE.TubeGeometry(curva, 20, 0.012, 6, false);
+  }, [a, b]);
+  return <mesh geometry={geo} material={CABLE_TIERRA} />;
+}
+
+/**
+ * Zona de materias primas, en el suelo y aparte de la planta: marcas amarillas en el suelo, el PPV de IPA (contenedor de
+ * 1000 L con jaula, el IBC de otras plantas) con su lanza, su manguera y la pinza de tierra, y el sitio del palé.
+ */
+function ZonaMateriasPrimas({ s, pulsar }: { s: State; pulsar: Pulsar }) {
   const [x, y, z] = EQ.ibc;
   const f = Math.max(0, Math.min(1, s.ibcLitros / 1000));
   const jaula = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(1.0, 1.0, 1.15, 3, 3, 3)), []);
+  const zona = { x0: -7.35, x1: -5.45, z0: 0.05, z1: 3.55 };
+  const lineas: { p: V3; s: V3 }[] = [
+    { p: [(zona.x0 + zona.x1) / 2, 0.006, zona.z0], s: [zona.x1 - zona.x0, 0.004, 0.08] },
+    { p: [(zona.x0 + zona.x1) / 2, 0.006, zona.z1], s: [zona.x1 - zona.x0, 0.004, 0.08] },
+    { p: [zona.x0, 0.006, (zona.z0 + zona.z1) / 2], s: [0.08, 0.004, zona.z1 - zona.z0] },
+    { p: [zona.x1, 0.006, (zona.z0 + zona.z1) / 2], s: [0.08, 0.004, zona.z1 - zona.z0] },
+    { p: [(zona.x0 + zona.x1) / 2, 0.006, 1.85], s: [zona.x1 - zona.x0, 0.004, 0.05] },
+  ];
   return (
-    <group position={[x, y, z]} {...pulsar("IBC")}>
-      <mesh material={ACERO_OSCURO} position={[0, 0.07, 0]}>
-        <boxGeometry args={[1.05, 0.14, 1.2]} />
+    <group>
+      <group raycast={() => null}>
+        {lineas.map((l, i) => (
+          <mesh key={i} material={MARCA} position={l.p}>
+            <boxGeometry args={l.s} />
+          </mesh>
+        ))}
+      </group>
+      {/* Toma de carga: soporte de la tubería fija, con el punto de tierra */}
+      <mesh material={ACERO_OSCURO} position={[-5.0, 0.65, 1.2]}>
+        <boxGeometry args={[0.08, 1.3, 0.08]} />
       </mesh>
-      <mesh material={IBC_TANQUE} position={[0, 0.65, 0]}>
-        <boxGeometry args={[0.94, 0.98, 1.08]} />
+      <mesh material={ACERO} position={TIERRA}>
+        <boxGeometry args={[0.06, 0.1, 0.12]} />
       </mesh>
-      {f > 0.005 && (
-        <mesh material={IBC_LIQ} position={[0, 0.17 + (0.96 * f) / 2, 0]}>
-          <boxGeometry args={[0.9, 0.96 * f, 1.04]} />
+      <group position={[x, y, z]} {...pulsar("IBC")}>
+        <mesh material={ACERO_OSCURO} position={[0, 0.07, 0]}>
+          <boxGeometry args={[1.05, 0.14, 1.2]} />
         </mesh>
-      )}
-      <lineSegments geometry={jaula} position={[0, 0.65, 0]}>
-        <lineBasicMaterial color="#8a93a3" />
-      </lineSegments>
-      <mesh material={ACERO} position={[0, 1.2, 0]}>
-        <cylinderGeometry args={[0.1, 0.1, 0.08, 16]} />
-      </mesh>
-      {s.pinzas.ibc && (
-        <mesh material={NEGRO} position={[0.12, 1.22, 0]}>
-          <boxGeometry args={[0.08, 0.1, 0.18]} />
+        <mesh material={IBC_TANQUE} position={[0, 0.65, 0]}>
+          <boxGeometry args={[0.94, 0.98, 1.08]} />
         </mesh>
-      )}
+        {f > 0.005 && (
+          <mesh material={IBC_LIQ} position={[0, 0.17 + (0.96 * f) / 2, 0]}>
+            <boxGeometry args={[0.9, 0.96 * f, 1.04]} />
+          </mesh>
+        )}
+        <lineSegments geometry={jaula} position={[0, 0.65, 0]}>
+          <lineBasicMaterial color="#8a93a3" />
+        </lineSegments>
+        {/* Tapón y lanza de aspiración */}
+        <mesh material={ACERO} position={[0, 1.2, 0]}>
+          <cylinderGeometry args={[0.1, 0.1, 0.08, 16]} />
+        </mesh>
+        <mesh material={ACERO} position={[0, 1.35, 0]}>
+          <cylinderGeometry args={[0.025, 0.025, 0.3, 10]} />
+        </mesh>
+        {s.pinzas.ibc && (
+          <mesh material={NEGRO} position={[0.5, 1.1, 0.3]}>
+            <boxGeometry args={[0.05, 0.1, 0.12]} />
+          </mesh>
+        )}
+      </group>
+      {s.pinzas.ibc && <Cable a={PINZA_PPV} b={TIERRA} />}
     </group>
   );
 }
@@ -494,7 +542,7 @@ export function Equipos3D({ s, animar, pulsar }: { s: State; animar: boolean; pu
       <C552 s={s} animar={animar} pulsar={pulsar} />
       <T541 s={s} pulsar={pulsar} />
       <P531 s={s} animar={animar} pulsar={pulsar} />
-      <IBC s={s} pulsar={pulsar} />
+      <ZonaMateriasPrimas s={s} pulsar={pulsar} />
       <B32 s={s} pulsar={pulsar} />
       <Bidones s={s} pulsar={pulsar} />
       {/* Vidrio de la mirilla del FN-551 (decorativo) */}

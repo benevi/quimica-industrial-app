@@ -1,14 +1,14 @@
 "use client";
 
-// Equipos de vidrio: las esferas de adición HV-511 y HV-512 (graduadas), el condensador de serpentín E-521, los tramos
+// Equipos de vidrio: las esferas de adición HV-511 y HV-512 (graduadas), el condensador horizontal de haz tubular E-521, los tramos
 // de vidrio SG-522 y SG-523 con sus gotas, el goteo bajo las esferas y el receptor D-524.
 
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { flujos, niveles, type State } from "@/sim/vidrio";
 import { ACERO, ACERO_OSCURO, VIDRIO, VIDRIO_BORDE } from "./comun";
-import { EQ, GOTEO, Y_ENTREPLANTA, type V3 } from "./disposicion";
+import { E521, EQ, GOTEO, Y_ENTREPLANTA, type V3 } from "./disposicion";
 import type { Pulsar } from "./tipos";
 
 /** Altura del líquido en una esfera de radio r con una fracción de volumen f. */
@@ -180,44 +180,171 @@ export function TuboVidrio({ top, bot, aspecto, animar, color = "#1f6fd6", id, p
   );
 }
 
-function Condensador({ agua, vapores, animar, pulsar }: { agua: boolean; vapores: number; animar: boolean; pulsar: Pulsar }) {
-  const c = EQ.e521;
-  const serpentin = useMemo(() => {
-    const pts: THREE.Vector3[] = [];
-    const vueltas = 11;
-    for (let i = 0; i <= vueltas * 24; i++) {
-      const a = (i / 24) * Math.PI * 2;
-      pts.push(new THREE.Vector3(0.19 * Math.cos(a), -0.8 + (1.6 * i) / (vueltas * 24), 0.19 * Math.sin(a)));
+/** Posiciones (y, z) de los tubos del haz: malla triangular dentro de la carcasa. */
+function haz(rMax: number, paso: number): [number, number][] {
+  const out: [number, number][] = [];
+  for (let i = -8; i <= 8; i++) {
+    for (let j = -8; j <= 8; j++) {
+      const y = i * paso * 0.866;
+      const z = j * paso + (i % 2 ? paso / 2 : 0);
+      if (Math.hypot(y, z) <= rMax) out.push([y, z]);
     }
-    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), vueltas * 24, 0.022, 6, false);
-  }, []);
-  const matSerp = useMemo(() => new THREE.MeshStandardMaterial({ roughness: 0.2, transparent: true }), []);
-  matSerp.color.set(agua ? "#2f7de1" : "#b8c7d8");
-  matSerp.opacity = agua ? 0.95 : 0.55;
-  matSerp.emissive.set(agua ? "#1c4fa8" : "#000000");
-  matSerp.emissiveIntensity = agua ? 0.45 : 0;
-  const matNiebla = useMemo(() => new THREE.MeshStandardMaterial({ color: "#ffffff", transparent: true, depthWrite: false, roughness: 1 }), []);
-  matNiebla.opacity = Math.min(0.45, vapores * 0.002);
+  }
+  return out;
+}
+
+const PTFE = new THREE.MeshStandardMaterial({ color: "#eef0f2", roughness: 0.7, transparent: true, opacity: 0.55, depthWrite: false });
+const CABEZAL = new THREE.MeshStandardMaterial({ color: "#c9d2dc", metalness: 0.35, roughness: 0.4 });
+
+/** Gotas de condensado que caen del haz al fondo de la carcasa (coordenadas locales del condensador). */
+function GotasCondensado({ n, animar }: { n: number; animar: boolean }) {
+  const refs = useRef<(THREE.Mesh | null)[]>([]);
+  const fase = useRef(0);
+  const total = 9;
+  const mat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#1f6fd6", roughness: 0.1, emissive: "#1f6fd6", emissiveIntensity: 0.35 }), []);
+  useFrame((_, dt) => {
+    if (animar) fase.current = (fase.current + dt * 0.7) % 1;
+    for (let i = 0; i < total; i++) {
+      const g = refs.current[i];
+      if (!g) continue;
+      g.visible = i < n;
+      if (!g.visible) continue;
+      const k = (fase.current + (i * 0.37) % 1) % 1;
+      g.position.y = 0.2 - k * 0.44;
+    }
+  });
   return (
-    <group position={c} {...pulsar("E-521")}>
-      <mesh material={VIDRIO}>
-        <cylinderGeometry args={[0.3, 0.3, 1.8, 28, 1, true]} />
-      </mesh>
-      <mesh material={VIDRIO_BORDE} scale={[1.03, 1, 1.03]}>
-        <cylinderGeometry args={[0.3, 0.3, 1.8, 28, 1, true]} />
-      </mesh>
-      {[0.9, -0.9].map((y) => (
-        <mesh key={y} material={ACERO} position={[0, y, 0]}>
-          <cylinderGeometry args={[0.34, 0.34, 0.06, 28]} />
+    <group>
+      {Array.from({ length: total }, (_, i) => (
+        <mesh key={i} ref={(m) => void (refs.current[i] = m)} material={mat} visible={false} position={[-1.2 + (i * 2.5) / total, 0, ((i * 7) % 5) * 0.06 - 0.12]} scale={[1, 1.5, 1]}>
+          <sphereGeometry args={[0.024, 8, 6]} />
         </mesh>
       ))}
-      <mesh geometry={serpentin} material={matSerp} />
-      {vapores > 1 && (
-        <mesh material={matNiebla} position={[0, 0.25, 0]}>
-          <cylinderGeometry args={[0.27, 0.27, 1.2, 20]} />
+    </group>
+  );
+}
+
+/**
+ * Condensador E-521: intercambiador de haz tubular horizontal, con carcasa de vidrio (los vapores de IPA condensan por
+ * fuera de los tubos, donde se ve) y el agua de torre por dentro de los tubos, que entra y sale por los cabezales.
+ * Inclinado hacia la salida de condensado y apoyado en su bastidor sobre la entreplanta.
+ */
+function Condensador({ agua, vapores, animar, pulsar }: { agua: boolean; vapores: number; animar: boolean; pulsar: Pulsar }) {
+  const c = EQ.e521;
+  const { largo, r, incl } = E521;
+  const L2 = largo / 2;
+  const tubos = useMemo(() => haz(r * 0.74, 0.062), [r]);
+  const tuboRef = useRef<THREE.InstancedMesh>(null);
+  const matTubo = useMemo(() => new THREE.MeshStandardMaterial({ roughness: 0.25, transparent: true }), []);
+  matTubo.color.set(agua ? "#2f7de1" : "#b8c7d8");
+  matTubo.opacity = agua ? 0.92 : 0.6;
+  matTubo.emissive.set(agua ? "#1c4fa8" : "#000000");
+  matTubo.emissiveIntensity = agua ? 0.4 : 0;
+  const matNiebla = useMemo(() => new THREE.MeshStandardMaterial({ color: "#ffffff", transparent: true, depthWrite: false, roughness: 1 }), []);
+  matNiebla.opacity = Math.min(0.4, vapores * 0.002);
+  const gotas = vapores > 1 ? (vapores > 300 ? 9 : 4) : 0;
+  useEffect(() => {
+    const m = tuboRef.current;
+    if (!m) return;
+    const o = new THREE.Object3D();
+    tubos.forEach(([y, z], i) => {
+      o.position.set(0, y, z);
+      o.rotation.set(0, 0, Math.PI / 2);
+      o.updateMatrix();
+      m.setMatrixAt(i, o.matrix);
+    });
+    m.instanceMatrix.needsUpdate = true;
+  }, [tubos]);
+  const eje = [0, 0, Math.PI / 2] as const;
+  // Bastidor: dos pórticos (en x = 1,35 y 2,65) con columnas desde la entreplanta y una cuna bajo la carcasa
+  const xs = [1.35, 2.65];
+  const yViga = 6.72;
+  return (
+    <group>
+      <group position={c} rotation={[0, 0, -incl]} {...pulsar("E-521")}>
+        {/* Carcasa de vidrio */}
+        <mesh material={VIDRIO} rotation={[...eje]}>
+          <cylinderGeometry args={[r, r, largo, 36, 1, true]} />
         </mesh>
-      )}
-      {vapores > 1 && <TuboVidrio top={[0, 0.85, 0]} bot={[0, -0.85, 0]} aspecto={vapores > 300 ? "chorro" : "gotas"} animar={animar} r={0.001} />}
+        <mesh material={VIDRIO_BORDE} rotation={[...eje]} scale={[1.03, 1, 1.03]}>
+          <cylinderGeometry args={[r, r, largo, 36, 1, true]} />
+        </mesh>
+        {/* Haz de tubos (con agua de torre, azul) */}
+        <instancedMesh ref={tuboRef} args={[undefined, undefined, tubos.length]} material={matTubo}>
+          <cylinderGeometry args={[0.013, 0.013, largo, 6]} />
+        </instancedMesh>
+        {/* Placas tubulares, bridas y deflectores */}
+        {[-L2, L2].map((x) => (
+          <group key={x}>
+            <mesh material={ACERO} position={[x, 0, 0]} rotation={[...eje]}>
+              <cylinderGeometry args={[r + 0.06, r + 0.06, 0.07, 36]} />
+            </mesh>
+          </group>
+        ))}
+        {[-0.75, 0, 0.75].map((x, i) => (
+          <mesh key={x} material={PTFE} position={[x, i % 2 ? -0.03 : 0.03, 0]} rotation={[0, Math.PI / 2, 0]}>
+            <circleGeometry args={[r * 0.9, 28, i % 2 ? 0 : Math.PI, Math.PI]} />
+          </mesh>
+        ))}
+        {/* Cabezales del agua (abombados) */}
+        {[-1, 1].map((sg) => (
+          <mesh key={sg} material={CABEZAL} position={[sg * (L2 + 0.035), 0, 0]} rotation={[0, 0, (-sg * Math.PI) / 2]} scale={[1, 0.65, 1]}>
+            <sphereGeometry args={[r + 0.04, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
+          </mesh>
+        ))}
+        {/* Bocas: entrada de vapores (arriba, extremo alto), venteo (arriba, extremo bajo), salida de condensado (abajo) */}
+        <mesh material={VIDRIO} position={[E521.xVapor, r + 0.05, 0]}>
+          <cylinderGeometry args={[0.1, 0.1, 0.12, 18, 1, true]} />
+        </mesh>
+        <mesh material={ACERO} position={[E521.xVapor, r + 0.1, 0]}>
+          <cylinderGeometry args={[0.14, 0.14, 0.03, 18]} />
+        </mesh>
+        <mesh material={VIDRIO} position={[E521.xVenteo, r + 0.03, 0]}>
+          <cylinderGeometry args={[0.05, 0.05, 0.08, 12, 1, true]} />
+        </mesh>
+        <mesh material={VIDRIO} position={[E521.xSalida, -r - 0.04, 0]}>
+          <cylinderGeometry args={[0.05, 0.05, 0.1, 12, 1, true]} />
+        </mesh>
+        {[-1, 1].map((sg) => (
+          <mesh key={`a${sg}`} material={ACERO} position={[sg * (E521.xCabezal + 0.03), sg * -0.1, 0]} rotation={[...eje]}>
+            <cylinderGeometry args={[0.045, 0.045, 0.1, 12]} />
+          </mesh>
+        ))}
+        {/* Vapores que condensan y gotas que caen al fondo */}
+        {vapores > 1 && (
+          <mesh material={matNiebla} rotation={[...eje]} position={[-0.25, 0.05, 0]}>
+            <cylinderGeometry args={[r * 0.92, r * 0.92, largo * 0.8, 24]} />
+          </mesh>
+        )}
+        <GotasCondensado n={gotas} animar={animar} />
+      </group>
+      {/* Cunas y bastidor */}
+      <group {...pulsar("E-521")}>
+        {xs.map((x) => {
+          const yFondo = c[1] - (x - c[0]) * Math.tan(incl) - r;
+          const h = yFondo - yViga;
+          return (
+            <group key={x}>
+              <mesh material={ACERO_OSCURO} position={[x, yViga + h / 2, c[2]]}>
+                <boxGeometry args={[0.12, h, r * 1.5]} />
+              </mesh>
+              <mesh material={ACERO_OSCURO} position={[x, yViga, c[2]]}>
+                <boxGeometry args={[0.1, 0.1, 0.8]} />
+              </mesh>
+              {[-0.38, 0.38].map((dz) => (
+                <mesh key={dz} material={ACERO_OSCURO} position={[x, (yViga + Y_ENTREPLANTA) / 2, c[2] + dz]}>
+                  <boxGeometry args={[0.08, yViga - Y_ENTREPLANTA, 0.08]} />
+                </mesh>
+              ))}
+            </group>
+          );
+        })}
+        {[-0.38, 0.38].map((dz) => (
+          <mesh key={dz} material={ACERO_OSCURO} position={[(xs[0] + xs[1]) / 2, yViga, c[2] + dz]}>
+            <boxGeometry args={[xs[1] - xs[0] + 0.08, 0.08, 0.08]} />
+          </mesh>
+        ))}
+      </group>
     </group>
   );
 }
