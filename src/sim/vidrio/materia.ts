@@ -8,7 +8,7 @@ export const RHO: Record<Componente, number> = {
   acetico: 1.049, agua: 1.0, salicilicoS: 1.44, salicilico: 1.25, anhidrido: 1.082, aas: 1.25, aasS: 1.4,
 };
 
-/** Calor específico (J/(kg·K)). Ácido acético 123,1 J/(mol·K) y anhídrido 168,2 J/(mol·K) (NIST, buscador; recalculados
+/** Calor específico (J/(kg·K)). Ácido acético 123,1 J/(mol·K) y anhídrido 168,2 J/(mol·K) (NIST, leído; recalculados
  * a 2050 y 1648 J/(kg·K)); agua 4,18 (NIST); los sólidos y solutos, VE. */
 export const CP: Record<Componente, number> = {
   acetico: 2050, agua: 4180, salicilicoS: 1150, salicilico: 1150, anhidrido: 1648, aas: 1200, aasS: 1200,

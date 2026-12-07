@@ -355,10 +355,10 @@ export function urgente(s: State, paso: PasoId | null): ItemGuia | null {
   if (al) return { texto: `Alarma ${al.id}: ${al.texto}. ${al.queHacer}`, objetivo: "alarmas", hecho: () => false };
   if ((paso === "cargaAcetico" || paso === "limpieza") && s.ibcLitros < 15 && !s.tareas.some((x) => x.tipo === "ibc")) {
     if (ob(s, "HV-503") > 0) return { texto: "El PPV está vacío: cierra HV-503 antes de cambiarlo.", objetivo: "HV-503", hecho: () => false };
-    if ((paso === "cargaAcetico" && s.fq503 < 2390) || (paso === "limpieza" && s.registros.limpiezaL < 790)) return { texto: "Cambia el PPV por uno lleno.", objetivo: "IBC", hecho: () => false };
+    if ((paso === "cargaAcetico" && s.fq503 < P.aceticoLote - 10) || (paso === "limpieza" && s.registros.limpiezaL < 790)) return { texto: "Cambia el PPV por uno lleno.", objetivo: "IBC", hecho: () => false };
   }
-  if (paso === "destilacion" && vol(s, "D-524") > 800 && ob(s, "HV-524F") === 0) return { texto: "D-524 pasa de 800 L: vacíalo a disolvente recuperado (abre HV-524F).", objetivo: "HV-524F", hecho: () => false };
-  if (paso === "destilacion" && vol(s, "D-524") < 5 && ob(s, "HV-524F") > 0 && vol(s, "R-501") > 1515) return { texto: "D-524 ya está vacío: cierra HV-524F.", objetivo: "HV-524F", hecho: () => false };
+  if (paso === "destilacion" && vol(s, "D-524") > 400 && ob(s, "HV-524F") === 0) return { texto: "D-524 pasa de 400 L: vacíalo a disolvente recuperado (abre HV-524F).", objetivo: "HV-524F", hecho: () => false };
+  if (paso === "destilacion" && vol(s, "D-524") < 5 && ob(s, "HV-524F") > 0 && s.registros.finDestilacion === null) return { texto: "D-524 ya está vacío: cierra HV-524F.", objetivo: "HV-524F", hecho: () => false };
   if (paso === "adicion" && s.registros.iniAdicion !== null && s.registros.finAdicion === null && tm(s) > 65 && ob(s, "HV-511F") > 0 && s.reguladoras["FV-511"].pos > 1)
     return { texto: "La masa pasa de 65 °C: cierra FV-511 (manual al 0 %) hasta que baje.", objetivo: "FV-511", hecho: () => false };
   return null;

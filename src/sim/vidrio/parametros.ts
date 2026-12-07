@@ -9,7 +9,8 @@ export const P = {
   pAtm: 1.01325, // bar a
   R: 8.314, // J/(mol·K)
   g: 9.81, // m/s²
-  tAmb: 15, // °C de la nave, de los PPV y de los sacos (VE)
+  tAmb: 15, // °C de la nave y de los sacos (VE)
+  tPPV: 20, // °C del ácido acético del PPV: se guarda en un almacén templado, porque el glacial funde a unos 17 °C (VE)
   tAguaTorre: 25, // °C del agua de torre (VE del plan)
   tAguaTorreAveria: 33, // °C con la avería «agua de torre caliente» (VE)
   tAguaPurificada: 15, // °C del agua purificada de la red (VE)

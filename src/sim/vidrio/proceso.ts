@@ -72,7 +72,7 @@ export function trasvases(s: State, dt: number) {
       const m = masa({ acetico: L * RHO.acetico });
       reg.entradaAcetico += m.acetico;
       const sinBuzo = vol(s, "R-501") < P.tuboBuzo;
-      mezclar(R, m, P.tAmb, P.cParedR);
+      mezclar(R, m, P.tPPV, P.cParedR);
       cau["IBC-R501"] = Q * 60; // L/min
       if (reg.iniCargaAcetico === null) reg.iniCargaAcetico = s.t;
       if (sinBuzo) reg.caudalMaxSinBuzo = Math.max(reg.caudalMaxSinBuzo, Q * 60);

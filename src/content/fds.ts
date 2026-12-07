@@ -145,7 +145,7 @@ export const pStatements: Record<string, string> = {
   "P304+P340": "EN CASO DE INHALACIÓN: Transportar a la persona al aire libre y mantenerla en una posición que le facilite la respiración.",
   "P305+P351+P338": "EN CASO DE CONTACTO CON LOS OJOS: Enjuagar con agua cuidadosamente durante varios minutos. Quitar las lentes de contacto cuando estén presentes y pueda hacerse con facilidad. Proseguir con el lavado.",
   "P308+P311": "EN CASO DE exposición manifiesta o presunta: Llamar a un CENTRO DE TOXICOLOGÍA/médico/…",
-  "P308+P313": "EN CASO DE exposición manifiesta o presunta: consultar a un médico.",
+  "P308+P313": "EN CASO DE exposición manifiesta o presunta: Consultar a un médico.",
   P310: "Llamar inmediatamente a un CENTRO DE TOXICOLOGÍA/médico/…",
   P312: "Llamar a un CENTRO DE TOXICOLOGÍA/médico/… si la persona se encuentra mal.",
   P314: "Consultar a un médico en caso de malestar.",
@@ -742,7 +742,7 @@ export const sdsList: Sds[] = [
     ],
     sections: [
       `**Identificador:** ANHIDRO A. Sustancia: anhídrido acético. N.º CAS 108-24-7 · N.º CE 203-564-8 · N.º índice 607-008-00-9.\n\n**Usos pertinentes:** agente acetilante en la fabricación de principios activos. **Usos desaconsejados:** uso por el público en general.\n\n${SUPPLIER("Ácidos del Ebro S.A.")}`,
-      `**Clasificación armonizada (Reglamento CE 1272/2008, anexo VI):** Flam. Liq. 3, H226 · Acute Tox. 4 (*), H302 · Acute Tox. 4 (*), H332 · Skin Corr. 1B, H314. El asterisco (*) marca una clasificación mínima: el proveedor puede clasificarla más grave si sus datos lo piden, y algunos lo hacen. El anexo VI da además límites de concentración específicos para sus disoluciones (por ejemplo, STOT SE 3, H335, a partir del 5 %).\n\n**Elementos de la etiqueta:** pictogramas GHS02, GHS05 y GHS07 · palabra de advertencia **Peligro** · frases H y P: ver arriba.\n\n**Otros peligros:** reacciona con el agua y desprende calor; sus vapores irritan los ojos y las vías respiratorias.`,
+      `**Clasificación armonizada (Reglamento CE 1272/2008, anexo VI):** Flam. Liq. 3, H226 · Acute Tox. 4 (*), H302 · Acute Tox. 4 (*), H332 · Skin Corr. 1B, H314. El asterisco (*) marca una clasificación mínima: el proveedor puede clasificarla más grave si sus datos lo piden, y algunos lo hacen. El anexo VI da además límites de concentración específicos para las mezclas que lo contienen; uno de ellos, STOT SE 3 (H335, puede irritar las vías respiratorias), vale a partir del 5 % sin límite superior, y por eso muchas fichas de proveedor ponen también H335.\n\n**Elementos de la etiqueta:** pictogramas GHS02, GHS05 y GHS07 · palabra de advertencia **Peligro** · frases H y P: ver arriba.\n\n**Otros peligros:** reacciona con el agua y desprende calor; sus vapores irritan los ojos y las vías respiratorias.`,
       `Sustancia. Anhídrido acético ≥ 99 % (m/m).`,
       `**Inhalación:** sacar a la persona al aire libre y mantenerla en reposo en una posición que le facilite la respiración. Llamar al médico.\n\n**Piel:** quitar enseguida la ropa contaminada y aclarar con abundante agua o ducharse al menos 15 minutos. Llamar al médico.\n\n**Ojos:** aclarar con agua al menos 15 minutos con los párpados abiertos, quitar las lentillas si es fácil y seguir aclarando. Llamar inmediatamente al médico.\n\n**Ingestión:** enjuagar la boca y no provocar el vómito. Llamar inmediatamente a toxicología o al médico.`,
       `**Medios de extinción adecuados:** polvo químico, CO₂, espuma resistente al alcohol. **No usar:** chorro de agua sobre el producto (reacciona con el agua); el agua pulverizada sirve solo para enfriar recipientes desde lejos.\n\n**Peligros específicos:** los vapores pueden desplazarse hasta una fuente de ignición; al arder se forman gases irritantes.\n\n**Bomberos:** equipo de respiración autónomo y traje de protección química.`,
@@ -819,7 +819,7 @@ export const sdsList: Sds[] = [
       `No está clasificado como peligroso para el medio acuático en el anexo VI. No debe llegar al alcantarillado ni a cauces.`,
       `Residuo peligroso. Código LER y gestión, según el gestor autorizado de tu empresa.`,
       `**Transporte:** no es mercancía peligrosa según el ADR (no está en la tabla A ni cumple los criterios de ninguna clase).`,
-      `Reglamentos REACH y CLP. Al estar clasificado como tóxico para la reproducción, la evaluación de riesgos de tu empresa tiene en cuenta a las trabajadoras embarazadas o en periodo de lactancia.`,
+      `Reglamentos REACH y CLP. Al estar clasificado como tóxico para la reproducción, la evaluación de riesgos de tu empresa tiene en cuenta a las trabajadoras embarazadas (H361d trata del daño al feto).`,
       `**Texto completo de las frases H:** ver sección 2.\n\n**Abreviaturas:** VLA-ED, valor límite ambiental de exposición diaria; ADR, acuerdo europeo sobre el transporte de mercancías peligrosas por carretera.\n\n${FOOTER("07/12/2026")}`,
     ],
     questions: [

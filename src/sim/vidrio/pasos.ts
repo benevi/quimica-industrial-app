@@ -102,7 +102,7 @@ export const PASOS: readonly Paso[] = [
       "Vapor a 0,5 bar g hasta que la masa llegue a 79 °C; cierra el vapor y abre el venteo de la camisa.",
       "Mantén una hora a 78 °C o más con el agitador en marcha (la masa apenas se enfría). Si baja, un toque de vapor.",
     ],
-    porQue: "Al final de la adición queda poco ácido salicílico y la reacción va lenta; a 80 °C va unas cinco veces más deprisa y termina en una hora. La masa no hierve: el ácido acético hierve a unos 118 °C.",
+    porQue: "Al final de la adición queda poco ácido salicílico y la reacción va lenta; en el modelo del simulador, a 80 °C va unas cinco veces más deprisa y termina en una hora (la velocidad real no se ha medido aquí: es un valor de ejemplo). La masa no hierve: el ácido acético hierve a unos 118 °C.",
     equipos: ["PCV-501", "HV-505S", "HV-505T", "HV-505E", "TI-501"], leccion: "velocidad-y-catalisis",
   },
   {

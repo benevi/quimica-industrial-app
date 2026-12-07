@@ -852,9 +852,11 @@ export const ERRORES: readonly ErrorClasico[] = [
     },
   },
   {
-    id: "bypassVapor", titulo: "Vapor de red por el bypass de la reductora con el reactor frío", desde: "calentar",
+    // Desde la carga de ácido acético (reactor vacío, pared a 15 °C): la gráfica admite 160 °C y la red da 162 °C. Con el
+    // ácido acético ya cargado (a 20 °C, más de 17 para que no se congele) la pared sube a unos 19 °C, la gráfica admite
+    // unos 164 °C y el bypass solo da el hallazgo mayor de presión: por eso el error se hace con el reactor vacío.
+    id: "bypassVapor", titulo: "Vapor de red por el bypass de la reductora con el reactor vacío y frío", desde: "cargaAcetico",
     hacer(op) {
-      op.hacer({ tipo: "agitador", marcha: true, rpm: 60 });
       op.v("HV-532", 100);
       op.v("HV-521", 100);
       op.espera(30);

@@ -64,15 +64,19 @@ camino por la centrífuga C-552 cuando cambia).
 
 Resultados del lote bueno:
 
-- **FN-551:** 24,2 h; 263,2 kg en 6 bidones; rendimiento 91,7 %; LOD 0,22 %; ácido salicílico libre 0,007 %; balance de
+- **FN-551:** 24,2 h; 267,4 kg en 6 bidones; rendimiento 93,2 %; LOD 0,23 %; ácido salicílico libre 0,018 %; balance de
   materia 0,000 %.
-- **C-552:** 22,3 h; 261,2 kg; rendimiento 91,0 %; balance de materia 0,000 %.
+- **C-552:** 22,2 h; 261,2 kg; rendimiento 91,0 %; LOD 0,22 %; ácido salicílico libre 0,011 %; balance de materia 0,000 %.
+
+En el FN-551 el líquido que moja la torta sigue reaccionando mientras se lava y se seca (la misma `quimicaEn` que en el
+reactor): por eso secar a más temperatura de la cuenta sube el ácido salicílico libre (a 90 °C sale en torno al 0,05 % y
+la revisión lo marca como hallazgo mayor).
 
 El rendimiento teórico (`TEORICO`, 287,0 kg) sale del reactivo limitante, el ácido salicílico:
 
 - 220 kg / 138,12 g/mol = 1593 mol (masas molares recalculadas con los pesos atómicos de la IUPAC);
 - el anhídrido acético va en exceso: 195 kg / 102,09 g/mol = 1910 mol, 1,2 equivalentes (VE, como el exceso de alrededor
-  del 20 % de la patente citada en el plan);
+  del 20 % de una patente vista solo en el buscador, posiblemente US3373187A);
 - AAS = 1593 mol × 180,16 g/mol = 287,0 kg.
 
 Se juega con aceleración (×1 a ×300) y con pausas en los momentos que hay que mirar (`tomarPausa`).
@@ -96,7 +100,7 @@ Se juega con aceleración (×1 a ×300) y con pausas en los momentos que hay que
 13. averías;
 14. registros.
 
-Todo es determinista y el estado es JSON puro. Coste medido: unos 65–70 µs por paso de 1 s, así que ×300 cuesta unos
+Todo es determinista y el estado es JSON puro. Coste medido: unos 70–110 µs por paso de 1 s, así que ×300 cuesta unos
 22–26 ms por segundo real; un lote entero con el operador automático tarda unos 6,5 s. Las medidas se tomaron con `jiti`,
 que añade su propia sobrecarga: con el código compilado debería ir algo más rápido.
 
@@ -196,12 +200,17 @@ El simulador interpola las dos y aplica un margen de la SOP ficticia de 30 K (VE
 
 La pared sigue a la masa con τ = 600 s con el reactor vacío (VE).
 
-Por qué el escalón de 1 bar g funciona y el de golpe no: con la pared a 15 °C (la nave) la gráfica admite unos 160 °C
+Por qué el escalón de 1 bar g funciona y el de golpe no: con la pared a 15 °C (la nave, reactor vacío) la gráfica admite unos 160 °C
 (interpolado entre 145 a 0 °C y 165 a 20 °C), y la SOP ficticia, unos 130 °C.
 
 - 1 bar g son 120,4 °C: entra.
 - 3 bar g son 143,7 °C: preaviso.
-- Con el bypass, la red a 5,5 bar g son 162 °C: disparo.
+- Con el bypass, la red a 5,5 bar g son 162 °C: disparo con el reactor vacío. El vapor toca toda la pared aunque no
+  haya nada dentro, así que la comprobación se hace siempre que haya vapor en la camisa.
+- El ácido acético llega del almacén a 20 °C (`tPPV`, VE: el glacial se congela a unos 17 °C y se guarda templado). Con
+  él cargado la pared sube a unos 19 °C y la gráfica admite unos 164 °C: el bypass ya no pasa de la gráfica, pero sí de
+  la SOP (preaviso y hallazgo mayor por vapor a más de 3 bar g). Por eso el error clásico del bypass se prueba con el
+  reactor vacío.
 
 ### Reacción y dosificación
 
@@ -214,10 +223,10 @@ Tres reacciones, cada una con Arrhenius (`quimicaEn` en `proceso.ts`):
    - Calor: 31,2 kJ/mol, recalculado con la ley de Hess con dos datos de NIST leídos: hidrólisis del anhídrido acético,
      −58,4 ± 0,4 kJ/mol a 30 °C (Conn, Kistiakowsky et al., 1942), e hidrólisis del AAS sólido, −27,2 ± 0,3 kJ/mol
      (Nelander, 1964). Es una estimación con los estados de esos dos datos, no una medida en el medio del lote.
-   - 1593 mol × 31,2 kJ son unos 50 MJ. Con unos 3,7 MJ/K de masa más acero, la subida adiabática es de unos 13 K.
+   - 1593 mol × 31,2 kJ son unos 50 MJ. Con 3,7 a 4,0 MJ/K de masa más acero (al empezar y al acabar la adición), la subida adiabática es de 12 a 14 K. NIST da para el ácido acético un cp medio algo mayor entre 22 y 96 °C (139,7 J/(mol·K), Swietoslawski): con él la subida sería algo menor, así que el modelo se queda del lado seguro.
 2. **Hidrólisis del anhídrido acético** con el agua: anhídrido + agua da 2 de ácido acético, con 58,4 kJ/mol (NIST,
    leído). k = 0,5 s⁻¹ a 60 °C por unidad de fracción de agua del disolvente (VE: un par de minutos) y Ea = 57,8 kJ/mol
-   (valor publicado visto solo en el buscador). En el lote bueno, las 314 mol que sobran (32 kg) se destruyen con la
+   (valor publicado visto solo en el buscador). En el lote bueno, las unas 314 mol que sobran (32 kg; 317 por estequiometría) se destruyen con la
    primera agua y la masa sube de unos 55 a unos 59 °C.
 3. **Hidrólisis del AAS** a ácido salicílico y ácido acético, proporcional a la fracción de agua: vida media de 153 h en
    agua a 22,5 °C (estudio visto en el buscador) y Ea = 70 kJ/mol (VE). Es lenta a 30 °C, pero con agua y calor sube el

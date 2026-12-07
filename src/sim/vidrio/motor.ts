@@ -10,7 +10,7 @@ import { RHO, kg, litros, masa, masaVacia, mezclar, sacarKg, sobresaturacion, so
 import { P } from "./parametros";
 import { ALARMAS, LINEAS, PRIO_ALARMA, RECIPIENTES, type LineaId } from "./planta";
 import { pasoActual } from "./pasos";
-import { ambiente, energia, estaticaAgitacion, quimica, trasvases } from "./proceso";
+import { ambiente, energia, estaticaAgitacion, quimica, quimicaEn, trasvases } from "./proceso";
 import { ENCLAVAMIENTOS, seguridad } from "./seguridad";
 import {
   activa, nuevoEvento, o2FN, o2R, pEsfera, pFN, pR, sinCorriente, tMasaSonda, vol,
@@ -254,6 +254,9 @@ export function paso(s: State, dt = 1) {
   const qReac = quimica(s, dt);
   energia(s, dt, qCam, qReac);
   aislamiento(s, dt);
+  // La torta húmeda del FN-551 también reacciona: con agua y calor, el AAS disuelto en el líquido que la moja se
+  // hidroliza a ácido salicílico (por eso el secado va a 55 °C como máximo). El calor de reacción ahí es despreciable.
+  quimicaEn(s, s.rec["FN-551"], dt, s.fn.palas ? 20 : 0);
   ambiente(s, dt);
   choqueTermico(s);
   estaticaAgitacion(s, dt);
@@ -610,7 +613,7 @@ export function niveles(s: State): Record<RecipienteId, Nivel> {
     const sol = solidos(r.m);
     let asp: Nivel["aspecto"] = L < 0.5 ? "vacío" : "transparente";
     if (L >= 0.5) {
-      if (r.m.salicilicoS > 1) asp = "sólido sin disolver";
+      if (r.m.salicilicoS > 1 && r.m.salicilicoS >= r.m.aasS) asp = "sólido sin disolver";
       else if (r.m.aasS > 5) asp = id === "FN-551" || id === "C-552" ? "torta" : "suspensión";
       else if (r.m.aasS > 0.05 || (id === "R-501" && sobresaturacion(r.m, r.T) >= P.turbidez)) asp = "turbidez incipiente";
     }

@@ -31,10 +31,10 @@ procedimiento de fabricación: en planta manda el procedimiento vigente (SOP).
 
 | Afirmación | Valor | Fuente | Estado |
 |---|---|---|---|
-| Hidrólisis del anhídrido acético (líquido) | ΔrH° = −58,4 ± 0,4 kJ/mol a 303 K (Conn, Kistiakowsky et al., 1942); Wadsö (1962) da −58,6 ± 0,4 | [NIST, anhídrido acético, reacciones](https://webbook.nist.gov/cgi/cbook.cgi?ID=C108247&Mask=8) | Leído en la fuente |
+| Hidrólisis del anhídrido acético (líquido) | ΔrH° = −58,4 ± 0,4 kJ/mol a 303 K (Conn, Kistiakowsky et al., 1942); Wadsö (1962) da −58,6 ± 0,4 y Becker y Maelicke, −56,6 ± 4,0 | [NIST, anhídrido acético, reacciones](https://webbook.nist.gov/cgi/cbook.cgi?ID=C108247&Mask=8) | Leído en la fuente |
 | Hidrólisis del AAS (sólido) | ΔrH° = −27,2 ± 0,3 kJ/mol (Nelander, 1964) | [NIST, AAS, reacciones](https://webbook.nist.gov/cgi/cbook.cgi?ID=C50782&Mask=8) | Leído en la fuente |
 | Calor de acetilación | −58,4 − (−27,2) = −31,2 kJ/mol (ley de Hess) | Con los dos datos anteriores | Recalculado. Es una estimación con los estados de esos datos (anhídrido líquido, AAS sólido), no una medida en el medio del lote |
-| Subida adiabática de la adición | 1593 mol × 31,2 kJ = 50 MJ; con unos 3,7 MJ/K de masa y acero, unos 13 K | Cuenta con los datos del modelo | Recalculado |
+| Subida adiabática de la adición | 1593 mol × 31,2 kJ = 50 MJ; con 3,7 a 4,0 MJ/K de masa y acero, de 12 a 14 K | Cuenta con los datos del modelo | Recalculado |
 
 ## 3. Datos físicos del ácido acético y del anhídrido acético (NIST)
 
