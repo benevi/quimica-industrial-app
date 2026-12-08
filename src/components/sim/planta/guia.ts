@@ -6,7 +6,7 @@
 
 import { libreCesta, libreFN } from "@/sim/vidrio/aislamiento";
 import { tCamisa } from "@/sim/vidrio/camisa";
-import { sobresaturacion } from "@/sim/vidrio/materia";
+import { fmt, sobresaturacion } from "@/sim/vidrio/materia";
 import { pEsfera, pFN, pR, tMasaSonda, vol } from "@/sim/vidrio/nucleo";
 import { P } from "@/sim/vidrio/parametros";
 import { VERIFICACION } from "@/sim/vidrio/hoja";
@@ -46,15 +46,15 @@ function firma(paso: PasoId): ItemGuia {
 /** Ciclos de vacío y N₂ del reactor hasta `pMax` (bar a). */
 function ciclos(n: number, pMax: number, conBomba = true): ItemGuia[] {
   const out: ItemGuia[] = [];
-  const mbar = Math.round(pMax * 1000);
+  const barg = fmt(pMax - ATM, 2);
   if (conBomba) out.push({ texto: "Arranca la bomba de vacío P-531.", objetivo: "P-531", hecho: (s) => s.bombaVacio });
   for (let i = 1; i <= n; i++) {
     out.push(
       abre("HV-531", `Ciclo ${i} de ${n}: abre el vacío de la cabeza HV-531.`),
-      espera(`Espera a que PI-501 baje de ${mbar} mbar abs.`, "PI-501", (s) => pR(s) < pMax),
+      espera(`Espera a que PI-501 baje de ${barg} bar g.`, "PI-501", (s) => pR(s) < pMax),
       cierra("HV-531", "Cierra HV-531: el vacío se queda dentro."),
       abre("HV-501N", "Rompe el vacío con nitrógeno: abre HV-501N."),
-      espera("Espera a que PI-501 llegue a la presión atmosférica (unos 1013 mbar).", "PI-501", (s) => pR(s) > 1.0),
+      espera("Espera a que PI-501 vuelva a la presión atmosférica (0,00 bar g).", "PI-501", (s) => pR(s) > 1.0),
       cierra("HV-501N", "Cierra HV-501N."),
     );
   }
@@ -144,7 +144,7 @@ export const GUIA: Record<PasoId, ItemGuia[]> = {
     { texto: "Conecta la pinza de tierra al PPV y pon a cero el contador FQ-503.", objetivo: "IBC", hecho: (s) => s.pinzas.ibc },
     { texto: "Arranca la bomba de vacío P-531.", objetivo: "P-531", hecho: (s) => s.bombaVacio || pR(s) < 0.22 },
     abre("HV-531", "Abre el vacío HV-531 para aspirar el ácido acético."),
-    espera("Espera a unos 200 mbar abs en PI-501.", "PI-501", (s) => pR(s) < 0.2),
+    espera("Espera a unos −0,80 bar g en PI-501.", "PI-501", (s) => pR(s) < 0.2),
     cierra("HV-531", "Cierra HV-531."),
     { texto: "Para la bomba de vacío P-531.", objetivo: "P-531", hecho: (s) => !s.bombaVacio },
     abre("HV-503", "Abre HV-503 poco (25 %): despacio hasta cubrir el tubo buzo."),
@@ -229,8 +229,8 @@ export const GUIA: Record<PasoId, ItemGuia[]> = {
     cierra("HV-501N", "Cierra la manta de N₂ HV-501N."),
     cierra("HV-532", "Cierra el venteo HV-532."),
     { texto: "Arranca la bomba de vacío P-531.", objetivo: "P-531", hecho: (s) => s.bombaVacio },
-    abre("HV-531", "Abre el vacío HV-531: la cabeza baja hacia 150 mbar abs."),
-    espera("Espera a que PI-501 baje de 300 mbar abs.", "PI-501", (s) => pR(s) < 0.3),
+    abre("HV-531", "Abre el vacío HV-531: la cabeza baja hacia −0,86 bar g."),
+    espera("Espera a que PI-501 baje de −0,71 bar g.", "PI-501", (s) => pR(s) < 0.3),
     cierra("HV-505E", "Cierra el venteo de la camisa HV-505E."),
     ...camisaVapor(1),
     espera("Destila 300 L mirando SG-523 y la graduación de D-524 (la masa hierve a unos 65–70 °C).", "D-524", (s) => s.registros.destilado >= 295),
@@ -297,10 +297,10 @@ export const GUIA: Record<PasoId, ItemGuia[]> = {
     { texto: "Arranca la bomba de vacío P-531.", objetivo: "P-531", hecho: (s) => s.bombaVacio },
     ...[1, 2].flatMap((i): ItemGuia[] => [
       abre("HV-551P", `Ciclo ${i} de 2: vacío en el FN-551 (HV-551P).`),
-      espera("Espera a 200 mbar abs o menos en PI-551.", "FN-551", (s) => pFN(s) < 0.19),
+      espera("Espera a −0,82 bar g o menos en PI-551.", "FN-551", (s) => pFN(s) < 0.19),
       cierra("HV-551P", "Cierra HV-551P."),
       abre("HV-551N", "N₂ al FN-551: abre HV-551N."),
-      espera("Espera a la presión atmosférica en PI-551.", "FN-551", (s) => pFN(s) >= ATM - 0.005),
+      espera("Espera a que PI-551 vuelva a la presión atmosférica (0,00 bar g).", "FN-551", (s) => pFN(s) >= ATM - 0.005),
       cierra("HV-551N", "Cierra HV-551N."),
     ]),
     { texto: "Para la bomba de vacío P-531.", objetivo: "P-531", hecho: (s) => !s.bombaVacio },

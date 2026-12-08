@@ -6,7 +6,7 @@ import { avisar, averias } from "./averias";
 import { camisa, choqueTermico, pVaporEntrada, pVaporRed, reguladoras, tAguaTorre, tCamisa } from "./camisa";
 import { gases, pN2, tAguaCondSalida } from "./gas";
 import { anotar, firmar, verificar } from "./hoja";
-import { RHO, kg, litros, masa, masaVacia, mezclar, sacarKg, sobresaturacion, solidos } from "./materia";
+import { RHO, fmt, kg, litros, masa, masaVacia, mezclar, sacarKg, sobresaturacion, solidos } from "./materia";
 import { P } from "./parametros";
 import { ALARMAS, LINEAS, PRIO_ALARMA, RECIPIENTES, type LineaId } from "./planta";
 import { pasoActual } from "./pasos";
@@ -184,7 +184,7 @@ function registrar(s: State, dt: number) {
       g.minPresionCiclos.push(Math.round(s.interno.cicloMin ?? p));
       s.interno.enVacio = 0;
       s.interno.cicloMin = 1e9;
-      nuevoEvento(s, `Ciclo ${g.minPresionCiclos.length} de inertización: fondo de ${Math.round(g.minPresionCiclos[g.minPresionCiclos.length - 1])} mbar abs.`);
+      nuevoEvento(s, `Ciclo ${g.minPresionCiclos.length} de inertización: fondo de ${fmt(g.minPresionCiclos[g.minPresionCiclos.length - 1] / 1000 - P.pAtm, 2)} bar g.`);
     }
   }
   if (s.boca) g.o2MaxBoca = Math.max(g.o2MaxBoca, o2R(s));
@@ -512,8 +512,8 @@ export function lecturas(s: State): Record<string, Lectura> {
   L("TI-501A", "Temperatura de la masa, sonda A", tMasaSonda(s, "A"), "°C");
   L("TI-501B", "Temperatura de la masa, sonda B (fondo)", tMasaSonda(s, "B"), "°C");
   L("TI-501J", "Temperatura de la camisa", tCamisa(s), "°C");
-  L("PI-501", "Presión de la cabeza", pR(s) * 1000, "mbar abs", 0);
-  L("PI-501G", "Presión de la cabeza (manométrica)", pR(s) - P.pAtm, "bar g", 2);
+  // Las presiones se leen como en un manovacuómetro de planta: relativas a la atmósfera, el vacío en negativo.
+  L("PI-501", "Presión de la cabeza (manovacuómetro)", pR(s) - P.pAtm, "bar g", 2);
   L("PI-501J", "Presión de la camisa", s.camisa.p, "bar g", 2);
   L("XI-501J", "Qué hay en la camisa", s.camisa.gas === "vapor" && s.camisa.p > 0.02 ? "vapor" : s.camisa.agua > 700 ? "agua" : s.camisa.agua > 50 ? "agua o condensado (parcial)" : s.camisa.gas === "n2" ? "vacía con N₂" : "vacía", "");
   L("LI-505J", "Agua o condensado en la camisa", s.camisa.agua, "L", 0);
@@ -522,7 +522,7 @@ export function lecturas(s: State): Record<string, Lectura> {
   L("AI-501", "Oxígeno en la cabeza", o2R(s), "%", 1);
   L("SI-501", "Velocidad del agitador", corte ? 0 : s.agitador.rpm, "rpm", 0);
   L("JI-501", "Potencia del agitador", corte || vol(s, "R-501") < 1 ? 0 : P.kWAgitador * Math.pow(s.agitador.rpm / P.rpmMax, 3) * Math.min(1, vol(s, "R-501") / P.cargaMinima), "kW", 1);
-  L("PI-531", "Vacío del colector (P-531)", s.pColector * 1000, "mbar abs", 0);
+  L("PI-531", "Vacío del colector (P-531)", s.pColector - P.pAtm, "bar g", 2);
   L("LI-511", "Graduación de HV-511", vol(s, "HV-511"), "L", 0);
   L("PI-511", "Presión de HV-511", pEsfera(s, "HV-511") - P.pAtm, "bar g", 2);
   L("LI-512", "Graduación de HV-512", vol(s, "HV-512"), "L", 0);
@@ -540,7 +540,7 @@ export function lecturas(s: State): Record<string, Lectura> {
   L("PI-N2", "Presión del nitrógeno de red", pN2(s) - P.pAtm, "bar g", 1);
   L("PI-VAP", "Presión del vapor de red", pVaporRed(s), "bar g", 1);
   L("TI-CW", "Temperatura del agua de torre", tAguaTorre(s), "°C");
-  L("PI-551", "Presión del FN-551", pFN(s) * 1000, "mbar abs", 0);
+  L("PI-551", "Presión del FN-551 (manovacuómetro)", pFN(s) - P.pAtm, "bar g", 2);
   L("TI-551", "Temperatura del producto en el FN-551", s.rec["FN-551"].T, "°C");
   L("TI-551J", "Agua de la camisa del FN-551", s.fn.tj, "°C");
   L("LI-551", "Líquido sobre la torta del FN-551", libreFN(s), "L", 0);

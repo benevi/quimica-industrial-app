@@ -218,9 +218,9 @@ Los planes son de noviembre de 2026; parte ya está construida. Compara siempre 
   accesibilidad AA y páginas ligeras. Auditoría de noviembre de 2026: fases 1 a 8 hechas (la 7, de contenido, se puede
   seguir ampliando).
 - Simulador de planta (diciembre de 2026): es la planta de vidrio en `/simulador` (fases 1 a 3 de
-  `docs/plan/reactor-vidrio.md`, apartado 7, hechas; de la 4, las capturas del lote de AAS están en
-  `docs/plan/bocetos-simulador/vidrio-aas-*.jpg` y `docs/plan/revision-simulador-aas.md`; falta la respuesta de Victor y,
-  con su ok, publicar). El R-204 v2 queda en `/simulador/r204` solo para
+  `docs/plan/reactor-vidrio.md`, apartado 7, hechas, y la 4: capturas del lote de AAS en `docs/plan/bocetos-simulador/vidrio-aas-*.jpg` y
+  `docs/plan/revision-simulador-aas.md`; con el ok de Victor, publicado solo en GitHub Pages el 7/12/2026; Netlify sigue
+  con la versión anterior). El R-204 v2 queda en `/simulador/r204` solo para
   partidas antiguas. Botones «Practicar» de las lecciones (`src/content/practica.ts`): todos llevan a `/simulador` y dicen
   en qué paso de los 18 se practica y, si toca, qué avería elegir al empezar (títulos exactos de `AVERIAS`; `check:sim`
   lo comprueba). Misiones de planta de QUIE0108 y GMP (lista en `src/certs/misiones-planta.ts`, comprobación en

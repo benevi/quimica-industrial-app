@@ -53,7 +53,7 @@ export const CAMPOS: readonly Campo[] = [
   { id: "previas.t541", paso: "previas", label: "Nivel de T-541", unidad: "L", tipo: "numero", max: 2000, spec: "≤ 2000 L", real: (s) => vol(s, "T-541"), tol: 20, donde: "LI-541" },
   // 2
   { id: "inert.ciclos", paso: "inertizacion", label: "Ciclos de vacío y N₂", tipo: "numero", min: 3, spec: "3", real: (s) => r(s).minPresionCiclos.length, tol: 0 },
-  { id: "inert.pmin", paso: "inertizacion", label: "Peor fondo de vacío de los ciclos", unidad: "mbar abs", tipo: "numero", max: 100, spec: "≤ 100", real: (s) => (r(s).minPresionCiclos.length ? Math.max(...r(s).minPresionCiclos) : null), tol: 10, donde: "PI-501" },
+  { id: "inert.pmin", paso: "inertizacion", label: "Peor fondo de vacío de los ciclos", unidad: "bar g", tipo: "numero", max: -0.9, spec: "≤ −0,90", real: (s) => (r(s).minPresionCiclos.length ? Math.max(...r(s).minPresionCiclos) / 1000 - P.pAtm : null), tol: 0.01, donde: "PI-501" },
   { id: "inert.o2", paso: "inertizacion", label: "O₂ final", unidad: "%", tipo: "numero", max: P.o2Max, spec: "< 2,0", real: (s) => o2R(s), tol: 0.3, donde: "AI-501" },
   // 3
   { id: "acetico.ini", paso: "cargaAcetico", label: "Hora de inicio de la carga", tipo: "hora", real: (s) => r(s).iniCargaAcetico, cuando: (s) => r(s).iniCargaAcetico, tol: 300 },
@@ -85,7 +85,7 @@ export const CAMPOS: readonly Campo[] = [
   { id: "ipc.hora", paso: "ipc", label: "Hora de la muestra", tipo: "hora", real: (s) => s.muestras.find((m) => m.que === "ipc")?.t ?? null, cuando: (s) => s.muestras.find((m) => m.que === "ipc")?.t ?? null, tol: 300 },
   { id: "ipc.salicilico", paso: "ipc", label: "Ácido salicílico (HPLC, % de área)", unidad: "%", tipo: "numero", max: 0.5, spec: "≤ 0,5", real: (s) => muestra(s, "ipc")?.valor ?? null, cuando: (s) => muestra(s, "ipc")?.listo ?? null, tol: 0.02, donde: "Resultado del laboratorio" },
   // 10
-  { id: "dest.p", paso: "destilacion", label: "Vacío durante la destilación (el más bajo)", unidad: "mbar abs", tipo: "numero", max: 250, spec: "≤ 250", real: (s) => r(s).pMinDest, tol: 10, donde: "PI-501" },
+  { id: "dest.p", paso: "destilacion", label: "Vacío durante la destilación (el más bajo)", unidad: "bar g", tipo: "numero", max: -0.75, spec: "≤ −0,75", real: (s) => { const p = r(s).pMinDest; return p === null ? null : p / 1000 - P.pAtm; }, tol: 0.01, donde: "PI-501" },
   { id: "dest.tmax", paso: "destilacion", label: "Temperatura máxima de la masa destilando (pasados 10 min)", unidad: "°C", tipo: "numero", max: 75, spec: "≤ 75", real: (s) => r(s).tMaxDest, tol: 0.5, donde: "TI-501" },
   { id: "dest.litros", paso: "destilacion", label: "Ácido acético destilado (D-524)", unidad: "L", tipo: "numero", min: 290, max: 310, spec: "290–310", real: (s) => r(s).destilado, tol: 5, donde: "LI-524" },
   { id: "dest.nivel", paso: "destilacion", label: "Nivel final del reactor", unidad: "L", tipo: "numero", min: DEST_NIVEL[0], max: DEST_NIVEL[1], spec: `${DEST_NIVEL[0]}–${DEST_NIVEL[1]}`, real: (s) => r(s).volFinalDest, tol: 10, donde: "LI-501" },
@@ -131,7 +131,7 @@ export const VERIFICACION: readonly PasoId[] = ["cargaAcetico", "cargaSolido", "
 export const camposDe = (paso: PasoId) => CAMPOS.filter((c) => c.paso === paso);
 
 export function parseNum(v: string): number | null {
-  const n = Number(v.replace(/\s/g, "").replace(",", "."));
+  const n = Number(v.replace(/\s/g, "").replace(/[−–]/g, "-").replace(",", "."));
   return v.trim() !== "" && Number.isFinite(n) ? n : null;
 }
 
@@ -163,7 +163,7 @@ export function valorParaAnotar(s: State, id: string): string {
   if (v === null) return "";
   if (typeof v === "string") return v;
   if (c.tipo === "hora") return fmtHora(v);
-  const d = c.unidad === "L" || c.unidad === "mbar abs" || c.unidad === "rpm" || c.unidad === "min" ? 0 : c.unidad === "%" && c.max !== undefined && c.max < 1 ? 2 : c.unidad === "kg" && (c.max ?? 99) < 5 ? 2 : 1;
+  const d = c.unidad === "bar g" ? 2 : c.unidad === "L" || c.unidad === "rpm" || c.unidad === "min" ? 0 : c.unidad === "%" && c.max !== undefined && c.max < 1 ? 2 : c.unidad === "kg" && (c.max ?? 99) < 5 ? 2 : 1;
   return fmt(v, d);
 }
 
