@@ -206,7 +206,7 @@ for (const grupo of GRUPOS) {
   const L = V.lecturas(s);
   for (const tag of ["TI-501", "TI-501J", "PI-501", "PI-501J", "LI-501", "AI-501", "SI-501", "FI-521", "LI-524", "PI-531", "LI-511", "LI-512", "PI-VAP", "TI-551"]) expect(L[tag] && typeof L[tag].unidad === "string", `6: lectura ${tag}`);
   expect(L["TI-501"].valor > 60 && L["TI-501"].valor < 75, `6: TI-501 destilando a vacío (${L["TI-501"].valor})`);
-  expect(L["PI-501"].valor > 120 && L["PI-501"].valor < 300, `6: PI-501 a vacío (${L["PI-501"].valor} mbar abs)`);
+  expect(L["PI-501"].valor > -0.9 && L["PI-501"].valor < -0.71 && L["PI-501"].unidad === "bar g", `6: PI-501 a vacío en el manovacuómetro (${L["PI-501"].valor} ${L["PI-501"].unidad})`);
   const F = V.flujos(s);
   expect(["gotas", "chorro"].includes(F["SG523-D524"].aspecto), `6: SG-523 muestra el destilado (${F["SG523-D524"].aspecto}, ${F["SG523-D524"].caudal} L/h)`);
   expect(F["SG522-R501"].aspecto === "nada", "6: SG-522 sin reflujo destilando al receptor");

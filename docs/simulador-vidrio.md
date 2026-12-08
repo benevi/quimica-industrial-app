@@ -212,6 +212,26 @@ Por qué el escalón de 1 bar g funciona y el de golpe no: con la pared a 15 °C
   la SOP (preaviso y hallazgo mayor por vapor a más de 3 bar g). Por eso el error clásico del bypass se prueba con el
   reactor vacío.
 
+### Cómo se leen las presiones (desde el 8/12/2026)
+
+En la pantalla, la guía, la hoja y los textos, las presiones del reactor (PI-501), del colector de vacío (PI-531) y
+del FN-551 (PI-551) se leen como en un manovacuómetro de planta: relativas a la atmósfera, en bar g, con el vacío en
+negativo (petición de Victor: «no se puede ver en bar abs sino como se vería en un manómetro»). El motor sigue
+calculando en bar absolutos y resta la atmósfera (`pAtm`, 1,01325 bar) al mostrar. Equivalencias que se usan:
+
+| Absoluta | En el manovacuómetro |
+|---|---|
+| 1013 mbar (la atmósfera) | 0,00 bar g |
+| 300 mbar | −0,71 bar g |
+| 250 mbar | −0,76 bar g |
+| 200 mbar | −0,81 bar g (en los textos, «unos −0,8») |
+| 150 mbar | −0,86 bar g |
+| 100 mbar | −0,91 bar g (la hoja pide ≤ −0,90 en la inertización) |
+| 50 mbar | −0,96 bar g |
+
+Las casillas de la hoja: peor fondo de vacío de la inertización ≤ −0,90 bar g y vacío más bajo de la destilación
+≤ −0,75 bar g. Lo que sigue en este documento se escribe en presión absoluta, que es como se calcula.
+
 ### Reacción y dosificación
 
 Tres reacciones, cada una con Arrhenius (`quimicaEn` en `proceso.ts`):
@@ -268,7 +288,7 @@ la misma mezcla, VE).
   cabeza va hacia p = p_última de la bomba + 0,1 bar / apertura de HV-531 (VE: pérdida de carga de la línea y del
   condensador), con τ = 120 s. Con la bomba buena (50 mbar) y HV-531 abierta, unos 150 mbar: la masa hierve a unos
   65–70 °C. A vacío, lo que hierve está limitado por lo que puede condensar E-521: el vapor que no condensa iría a la bomba.
-  - Con la avería de la bomba (300 mbar de última presión, unos 400 mbar en la cabeza) la masa hervería a unos 90 °C y la hoja lo recoge: la casilla pide ≤ 250 mbar y
+  - Con la avería de la bomba (300 mbar de última presión, unos 400 mbar en la cabeza) la masa hervería a unos 90 °C y la hoja lo recoge: la casilla pide ≤ −0,75 bar g (unos 263 mbar absolutos) y
     ≤ 75 °C pasados los primeros 10 min.
   - Fin: 120 s sin destilado después de 250 L. Especificación de la hoja: 290–310 L (VE); en el lote bueno, 295 L y el
     reactor queda en unos 685 L.

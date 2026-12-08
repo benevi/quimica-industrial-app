@@ -24,7 +24,8 @@ function Tile({ titulo, l, sub, onClick, mira }: { titulo: string; l: Lectura | 
       <p className="truncate font-mono text-[0.72rem] leading-tight text-muted">{l?.tag}</p>
       <p className="mt-0.5 whitespace-nowrap font-mono text-[1.45rem] font-semibold leading-tight tabular-nums text-ink">
         {valorLectura(l)}
-        <span className="ml-1 text-[0.78rem] font-normal text-muted">{l?.unidad}</span>
+        {/* Una unidad larga («bar g») va debajo para que el valor quepa en la tarjeta. */}
+        <span className={`${(l?.unidad ?? "").length > 3 ? "block" : "ml-1"} text-[0.78rem] font-normal text-muted`}>{l?.unidad}</span>
       </p>
       {p && (
         <p className={`text-[0.8rem] font-semibold ${p.cls}`}>
@@ -47,7 +48,7 @@ export function Lecturas({ s, hacer, onVer, objetivo = null }: { s: State; hacer
       <div className="grid min-w-0 grid-cols-6 gap-2" aria-label="Lecturas principales">
         <Tile titulo="Masa" l={L["TI-501"]} mira={objetivo === "TI-501"} sub={`Agitador ${valorLectura(L["SI-501"])} rpm`} onClick={() => onVer("R-501")} />
         <Tile titulo="Camisa" l={L["TI-501J"]} mira={objetivo === "TI-501J"} sub={`${camisa}${camisa === "vapor" ? ` · ${valorLectura(L["PI-501J"])} bar g` : ""}`} onClick={() => onVer("camisa")} />
-        <Tile titulo="Cabeza" l={L["PI-501"]} mira={objetivo === "PI-501"} sub={`${valorLectura(L["PI-501G"])} bar g`} onClick={() => onVer("R-501")} />
+        <Tile titulo="Cabeza" l={L["PI-501"]} mira={objetivo === "PI-501"} sub="Vacío en negativo" onClick={() => onVer("R-501")} />
         <Tile titulo="Volumen" l={L["LI-501"]} mira={objetivo === "LI-501"} sub={`${valorLectura(L["WI-501"])} kg`} onClick={() => onVer("R-501")} />
         <Tile titulo="Oxígeno" l={L["AI-501"]} mira={objetivo === "AI-501"} sub="Máximo 2 % (SOP)" onClick={() => onVer("R-501")} />
         <Tile titulo="Condensador" l={L["TI-521"]} mira={objetivo === "TI-521"} sub={`Agua ${valorLectura(L["FI-521"])} m³/h`} onClick={() => onVer("E-521")} />

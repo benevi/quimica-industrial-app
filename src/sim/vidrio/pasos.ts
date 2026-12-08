@@ -33,18 +33,18 @@ export const PASOS: readonly Paso[] = [
   {
     id: "inertizacion", n: 2, titulo: "Inertización",
     queHacer: [
-      "Cierra el venteo HV-532. Arranca P-531 y abre el vacío HV-531 hasta 100 mbar abs o menos (PI-501).",
-      "Cierra HV-531 y rompe el vacío con N₂ (HV-501N) hasta la presión atmosférica (unos 1013 mbar).",
+      "Cierra el venteo HV-532. Arranca P-531 y abre el vacío HV-531 hasta −0,90 bar g o menos en el manovacuómetro PI-501.",
+      "Cierra HV-531 y rompe el vacío con N₂ (HV-501N) hasta la presión atmosférica (0 bar g).",
       "Repite hasta tres ciclos. Oxígeno final (AI-501) por debajo del 2 %.",
     ],
-    porQue: "Cada ciclo diluye el aire: con tres ciclos de 1013 a 100 mbar el oxígeno baja a 21 % × (100/1013)³, unas centésimas. El ácido acético y el anhídrido acético son líquidos inflamables: por debajo del 2 % de oxígeno sus vapores no pueden arder dentro.",
+    porQue: "Cada ciclo diluye el aire. El manovacuómetro marca la presión respecto a la atmósfera: 0 bar g es la atmósfera (unos 1013 mbar absolutos) y −0,90 bar g deja unos 100 mbar absolutos dentro. Con tres ciclos el oxígeno baja a 21 % × (100/1013)³, unas centésimas. El ácido acético y el anhídrido acético son líquidos inflamables: por debajo del 2 % de oxígeno sus vapores no pueden arder dentro.",
     equipos: ["P-531", "HV-531", "HV-501N", "HV-532"], leccion: "carga-e-inertizacion",
   },
   {
     id: "cargaAcetico", n: 3, titulo: "Carga de ácido acético",
     queHacer: [
       "En la zona de materias primas, conecta la pinza de tierra al PPV de ácido acético glacial (contenedor de 1000 L con jaula; en otras plantas, IBC) y mete la lanza. Pon el contador FQ-503 a cero. EPI: gafas, pantalla y guantes: es corrosivo.",
-      "Haz vacío en el reactor (unos 200 mbar) y abre HV-503 poco, a 30 L/min o menos, hasta cubrir el tubo buzo (200 L).",
+      "Haz vacío en el reactor (unos −0,8 bar g) y abre HV-503 poco, a 30 L/min o menos, hasta cubrir el tubo buzo (200 L).",
       "Después abre más. Para a 650 L.",
       "Cierra HV-503 y rompe el vacío con N₂.",
     ],
@@ -57,7 +57,7 @@ export const PASOS: readonly Paso[] = [
       "Con el reactor a presión atmosférica, abre el barrido de N₂ HV-501B y después la boca de carga.",
       "Agitador a 30 rpm o menos. Sube los 11 sacos de 20 kg de ácido salicílico (220 kg) del palé a la plataforma y vacíalos por la boca uno a uno; anota el lote.",
       "EPI contra el polvo: gafas cerradas, mascarilla y guantes. El ácido salicílico es nocivo si se ingiere, daña gravemente los ojos y se sospecha que daña al feto.",
-      "Cierra la boca y el barrido. Reinertiza: tres ciclos de vacío a 200 mbar o menos y N₂ hasta O₂ < 2 %.",
+      "Cierra la boca y el barrido. Reinertiza: tres ciclos de vacío a −0,8 bar g o menos y N₂ hasta O₂ < 2 %.",
     ],
     porQue: "Al abrir la boca entra aire; el barrido de N₂ lo frena. El polvo seco que cae y una agitación rápida cargan el vidrio de estática. Al cerrar hay que quitar el aire que entró.",
     equipos: ["HV-501B", "boca", "M-501", "HV-531", "HV-501N"], leccion: "incendio-y-atex",
@@ -118,12 +118,12 @@ export const PASOS: readonly Paso[] = [
     id: "destilacion", n: 10, titulo: "Destilación a vacío",
     queHacer: [
       "Cierra HV-522 y abre HV-523: el condensado irá al receptor D-524 por SG-523. Agua del condensador HV-521 abierta.",
-      "Cierra la manta de N₂ y el venteo HV-532. Arranca P-531 y abre HV-531: la cabeza baja a unos 150 mbar abs (PI-501).",
+      "Cierra la manta de N₂ y el venteo HV-532. Arranca P-531 y abre HV-531: la cabeza baja a unos −0,86 bar g (PI-501).",
       "Vapor a 1 bar g. La masa hierve a unos 65–70 °C; mira SG-523 y la graduación de D-524.",
       "A 300 L destilados, cierra el vapor y HV-531 y para P-531. Rompe el vacío con N₂ y abre el venteo.",
       "Vacía D-524 a disolvente recuperado (HV-524F). Enfría con agua de torre a unos 55 °C y vacía la camisa.",
     ],
-    porQue: "Se quita ácido acético para concentrar el producto antes de cristalizar y recuperar el disolvente. A presión atmosférica hervía a unos 118 °C; a 150 mbar hierve a unos 65 °C, y el producto no pasa horas caliente. Lo que sale por SG-523 más lo que queda en el reactor tiene que cuadrar.",
+    porQue: "Se quita ácido acético para concentrar el producto antes de cristalizar y recuperar el disolvente. A presión atmosférica hervía a unos 118 °C; a −0,86 bar g en PI-501 (quedan unos 150 mbar absolutos) hierve a unos 65 °C, y el producto no pasa horas caliente. Lo que sale por SG-523 más lo que queda en el reactor tiene que cuadrar.",
     equipos: ["HV-523", "SG-523", "D-524", "HV-531", "P-531", "HV-524F", "PCV-501"], leccion: "destilacion",
   },
   {
@@ -161,7 +161,7 @@ export const PASOS: readonly Paso[] = [
     id: "prepararAislamiento", n: 14, titulo: "Preparar el aislamiento",
     queHacer: [
       "Mira en la hoja el destino: filtro-secador FN-551 o centrífuga C-552.",
-      "FN-551: dos ciclos de vacío (HV-551P) a 200 mbar o menos y N₂ (HV-551N); O₂ < 2 %; déjalo a presión atmosférica.",
+      "FN-551: dos ciclos de vacío (HV-551P) a −0,8 bar g o menos y N₂ (HV-551N); O₂ < 2 %; déjalo a presión atmosférica.",
       "C-552: en marcha a 800 rpm. El FN-551 se inertiza igual: allí se secará la torta.",
     ],
     porQue: "El filtro y la centrífuga reciben una suspensión con ácido acético, inflamable: se inertizan igual que el reactor.",

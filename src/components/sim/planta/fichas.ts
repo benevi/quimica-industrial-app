@@ -36,7 +36,7 @@ export const FICHAS: readonly Ficha[] = [
   ficha("R-501", {
     grupo: "Reactor",
     valvulas: ["HV-531", "HV-532", "HV-501N", "HV-501B", "HV-503", "HV-506"],
-    lecturas: ["TI-501", "TI-501A", "TI-501B", "PI-501", "PI-501G", "LI-501", "WI-501", "AI-501"],
+    lecturas: ["TI-501", "TI-501A", "TI-501B", "PI-501", "LI-501", "WI-501", "AI-501"],
     acciones: ["muestraIPC", "sonda", "etiqueta", "rearmar"],
   }),
   ficha("mirilla", {
@@ -85,7 +85,7 @@ export const FICHAS: readonly Ficha[] = [
     nombre: "Boca de carga DN 500",
     paraQue: "Por aquí entran los sacos de ácido salicílico y la semilla de AAS. Solo se abre a presión atmosférica y con el barrido de N₂.",
     valvulas: ["HV-501B", "HV-532"],
-    lecturas: ["XI-BOCA", "PI-501G", "AI-501"],
+    lecturas: ["XI-BOCA", "PI-501", "AI-501"],
     acciones: ["boca", "saco", "sembrar"],
   }),
   ficha("camisa", {
