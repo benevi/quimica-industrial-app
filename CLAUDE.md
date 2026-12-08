@@ -61,12 +61,17 @@ Tiene tres partes:
   límites de la «SOP», los tiempos y los códigos de equipo siguen siendo ficticios, y la pantalla de inicio dice
   «Proceso didáctico inspirado en la síntesis publicada del ácido acetilsalicílico. No es un procedimiento de
   fabricación». La empresa de Victor no fabrica AAS.
+  Desde el 8/12/2026 (petición de Victor) se puede elegir al empezar un segundo lote, de **paracetamol**: 4-aminofenol y
+  anhídrido acético en agua, con 16 pasos (sin destilación ni antidisolvente: el paracetamol cristaliza solo en el agua al
+  formarse). Mismas reglas que el AAS: química real y pública, cantidades, límites, tiempos y equipos ficticios, y la
+  pantalla de inicio dice «Proceso didáctico inspirado en la síntesis publicada del paracetamol. No es un procedimiento de
+  fabricación». La empresa de Victor no fabrica paracetamol ni 4-aminofenol.
 - **Exactitud**: Victor **no puede revisar el contenido técnico**, así que cada dato, norma y cálculo se verifica con
   fuentes fiables (ICH, EudraLex, Farmacopea, CLP/REACH, BOE para títulos de FP, fabricantes) antes de escribirlo.
   Si algo no se puede verificar, no se inventa: se dice.
 - **Confidencialidad**: no uses documentos, procedimientos, hojas de producción, nombres de equipos ni datos reales de la
   empresa de Victor. Todo proceso, producto, receta y código de equipo es **ficticio** (p. ej. FX-101, FD-401), salvo
-  la química y el producto del lote del simulador de planta (AAS, ver arriba), que son reales y públicos; sus cantidades,
+  la química y el producto de los lotes del simulador de planta (AAS y paracetamol, ver arriba), que son reales y públicos; sus cantidades,
   límites, tiempos y equipos siguen siendo ficticios.
   En planta manda siempre el procedimiento vigente (SOP).
 - **Imágenes y vídeos**: solo material con licencia libre (Wikimedia Commons, UNECE para pictogramas GHS, ISO 7010)
@@ -149,8 +154,11 @@ Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido c
   `lecturas`, `PASOS`, `AVERIAS`, `revisar`…): reactor vitrificado R-501, esferas HV-511/HV-512, condensador E-521,
   receptor D-524, camisa con vapor, agua de torre y N₂ directos, FN-551 y C-552; 18 pasos, 12 averías, operador
   automático (`operador.ts`: `loteBueno` y errores de libro) para las pruebas. Lote de AAS desde el 7/12/2026 (fuentes de
-  la química en `docs/fuentes/simulador-aspirina.fuentes.md`). Guardado en `quimica-app:planta-vidrio:v2` (la v1, del
-  producto ficticio anterior, ya no se lee)
+  la química en `docs/fuentes/simulador-aspirina.fuentes.md`) y, desde el 8/12/2026, de paracetamol a elegir (16 pasos,
+  11 averías; `productos.ts` describe los dos lotes, `claves(s)` da los componentes de la masa de cada uno, `pasosDe(s)`,
+  `camposDe(paso, s)` y `averiasDe(producto)` sus pasos, casillas y averías; fuentes en
+  `docs/fuentes/simulador-paracetamol.fuentes.md`). Guardado en `quimica-app:planta-vidrio:v2` (la v1, del
+  producto ficticio anterior, ya no se lee; una partida sin `producto` se lee como lote de AAS)
   (preferencias de pantalla en `quimica-app:planta-vidrio-prefs`); pruebas en `npm run check:sim-vidrio`.
   `reactor/v2/`: reactor R-204 v2, ahora solo en `/simulador/r204` para partidas antiguas (rediseño anterior;
   especificación en `docs/plan/reactor-v2.md`, parámetros y coherencia con las lecciones en `docs/simulador-reactor.md`):
@@ -195,7 +203,7 @@ Convenciones:
   fino, esquinas suaves y sombra ligera, un único acento azul cobalto, fotos de planta en portadas y etapas, Geist para
   todo y Geist Mono solo para códigos y valores. Ámbar solo dentro de los simuladores. Sin etiquetas en mayúsculas ni
   flechas «→» en los textos. Victor rechazó el verde y el rediseño anterior «mundo de planta» (no volver a él).
-- Códigos de equipo y productos siempre inventados (salvo el AAS del simulador de planta, con datos públicos).
+- Códigos de equipo y productos siempre inventados (salvo el AAS y el paracetamol del simulador de planta, con datos públicos).
 
 ## Documentos de referencia
 

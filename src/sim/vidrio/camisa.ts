@@ -12,6 +12,7 @@ import { P, rangoChoque, tSatVapor } from "./parametros";
 import {
   activa, alarma, ap, areaMojada, fAgitacion, nuevoEvento, pausar, sinCorriente, tMasaSonda, vol,
 } from "./nucleo";
+import { producto } from "./productos";
 import { permisoVapor } from "./seguridad";
 import type { State } from "./tipos";
 
@@ -243,7 +244,8 @@ function comprobaciones(s: State): Comprobacion[] {
   const tj = tCamisa(s);
   if ((s.caudales["HV512-R501"] ?? 0) > 0) out.push({ lado: "B", medio: s.rec["HV-512"].T, pared: tj, texto: "agua de HV-512 al reactor" });
   if ((s.caudales["HV511-R501"] ?? 0) > 0) out.push({ lado: "B", medio: s.rec["HV-511"].T, pared: tj, texto: "anhídrido acético de HV-511 al reactor" });
-  if ((s.caudales["IBC-R501"] ?? 0) > 0 && vol(s, "R-501") < P.tuboBuzo) out.push({ lado: "B", medio: P.tPPV, pared: tj, texto: "ácido acético con el tubo buzo sin cubrir" });
+  const liq = producto(s).liquido;
+  if ((s.caudales["IBC-R501"] ?? 0) > 0 && vol(s, "R-501") < P.tuboBuzo) out.push({ lado: "B", medio: liq.T, pared: tj, texto: `${liq.nombre} con el tubo buzo sin cubrir` });
   return out;
 }
 

@@ -1,7 +1,13 @@
 # Propuesta: el lote del simulador de planta con paracetamol
 
 Propuesta del 7/12/2026, **sustituida** el mismo día por `simulador-aspirina.md`: Victor pidió un producto que use todos
-los elementos de la planta, y el paracetamol no destila. Se guarda como referencia.
+los elementos de la planta, y el paracetamol no destila.
+
+**Hecho el 8/12/2026 como segundo lote** (petición de Victor: «añadir el paracetamol»). Victor confirmó que su empresa no
+fabrica paracetamol ni 4-aminofenol y eligió la hoja de 16 pasos, sin destilación ni antidisolvente. Lo construido está en
+`docs/simulador-vidrio.md` («El lote de paracetamol») y las fuentes leídas en
+`docs/fuentes/simulador-paracetamol.fuentes.md`, que manda sobre la tabla del apartado 9 de este documento. Lo de abajo es
+la propuesta original; donde no coincide con el código, manda el código.
 
 Hoy el simulador fabrica un producto ficticio, AX-33, con reactivos también ficticios (AX-31 y B-32). Victor preguntó si
 el proceso podría ser de un principio activo (API) real. De los candidatos estudiados, el que mejor encaja en la planta de
@@ -211,7 +217,7 @@ patents.google.com ni las páginas de ECHA. Antes de escribir código hay que le
 | Ph. Eur. 0049: impureza K (4-aminofenol) ≤ 50 ppm; J ≤ 10 ppm; no especificadas ≤ 0,05 %; total ≤ 0,2 % | Copia de la monografía (Ph. Eur. 10.0, 04/2018:0049) | Buscador; hay que leer el texto vigente |
 | El 4-aminofenol se oxida al aire a productos rosa o violeta | [PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/PLIKAWJENQZMHA-UHFFFAOYSA-N), [CAMEO](https://cameochemicals.noaa.gov/report?key=CH3929) | Buscador |
 | Anhídrido acético, armonizado en el anexo VI (607-008-00-9): Flam. Liq. 3 H226, Acute Tox. 4 H302 + H312 + H332, Skin Corr. 1B H314 | Agregador NextSDS e [INRS, ficha 219](https://inrs.fr/dam/ficheTox/FicheFicheTox/FICHETOX_219-1.pdf) | Buscador. **Corregido el 7/12/2026** tras leer el anexo VI: es H226, H302, H332 y H314, sin H312; el H330 es solo de algunos notificantes (ver `docs/fuentes/simulador-aspirina.fuentes.md`) |
-| 4-aminofenol, armonizado (612-127-00-4): Acute Tox. 4 H302 y H332, Muta. 2 H341, Aquatic Acute 1 H400, Aquatic Chronic 1 H410 | Documento de [ECHA](https://chesar.echa.europa.eu/documents/10162/0020acd0-d93c-4ccd-dc78-b6d20ea0bdfb) | Buscador, con la tabla mal extraída: **hay que confirmarlo** |
+| 4-aminofenol, armonizado: Acute Tox. 4 H302 y H332, Muta. 2 H341, Aquatic Acute 1 H400, Aquatic Chronic 1 H410 | Documento de [ECHA](https://chesar.echa.europa.eu/documents/10162/0020acd0-d93c-4ccd-dc78-b6d20ea0bdfb) | Buscador. **Confirmado el 8/12/2026** en el anexo VI consolidado: el índice es 612-128-00-X (el 612-127-00-4 que decía aquí es el 3-aminofenol). Ver `docs/fuentes/simulador-paracetamol.fuentes.md` |
 
 **No encontrado** (quedaría como VE y se diría):
 

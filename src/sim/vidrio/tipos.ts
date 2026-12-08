@@ -11,11 +11,23 @@ export type Componente =
   | "salicilico" // ácido salicílico disuelto
   | "anhidrido" // anhídrido acético sin reaccionar
   | "aas" // ácido acetilsalicílico disuelto
-  | "aasS"; // ácido acetilsalicílico cristalizado (suspensión o torta)
+  | "aasS" // ácido acetilsalicílico cristalizado (suspensión o torta)
+  | "aminofenolS" // 4-aminofenol sólido (lote de paracetamol)
+  | "aminofenol" // 4-aminofenol disuelto
+  | "pcm" // paracetamol disuelto
+  | "pcmS"; // paracetamol cristalizado
 
 export type Masa = Record<Componente, number>;
 
-export const COMPONENTES: readonly Componente[] = ["acetico", "agua", "salicilicoS", "salicilico", "anhidrido", "aas", "aasS"];
+export const COMPONENTES: readonly Componente[] = [
+  "acetico", "agua", "salicilicoS", "salicilico", "anhidrido", "aas", "aasS", "aminofenolS", "aminofenol", "pcm", "pcmS",
+];
+
+/** Componentes sólidos (no cuentan como líquido ni como disolvente). */
+export const SOLIDOS: readonly Componente[] = ["salicilicoS", "aasS", "aminofenolS", "pcmS"];
+
+/** Producto del lote: ácido acetilsalicílico (AAS) o paracetamol. */
+export type ProductoId = "aas" | "paracetamol";
 
 /* ───────────────────────────── Identificadores ───────────────────────────── */
 
@@ -125,7 +137,7 @@ export type Muestra = {
   que: "ipc" | "lod";
   t: number;
   listo: number;
-  /** Resultado: IPC en % de área de ácido salicílico frente a AAS; LOD en % de pérdida por secado. */
+  /** Resultado: IPC en % de área de la materia prima sin reaccionar frente al producto; LOD en % de pérdida por secado. */
   valor: number;
 };
 
@@ -250,12 +262,16 @@ export type OpcionesLote = {
   averias?: AveriaId[];
   /** Identificador del lote (texto). */
   lote?: string;
+  /** Producto del lote. Por defecto, ácido acetilsalicílico (AAS). */
+  producto?: ProductoId;
 };
 
 export type State = {
   version: 1;
   t: number; // s de planta desde las 06:00
   lote: string;
+  /** Producto del lote (las partidas guardadas antes del paracetamol se leen como AAS). */
+  producto: ProductoId;
   destinoHoja: Destino;
   rec: Record<RecipienteId, Recipiente>;
   gasR: Gas; // cabeza del reactor, condensador y receptor
@@ -308,7 +324,7 @@ export type Accion =
   | { tipo: "bombaVacio"; marcha: boolean }
   | { tipo: "pinza"; id: "ibc" | "anhidrido"; conectada: boolean }
   | { tipo: "boca"; abrir: boolean }
-  /** Cargar un saco de ácido salicílico por la boca (tarda unos 2 min). */
+  /** Cargar un saco de la materia prima sólida por la boca (tarda unos 2 min). */
   | { tipo: "cargarSaco" }
   | { tipo: "cambiarIBC" }
   | { tipo: "ponerACeroFQ503" }

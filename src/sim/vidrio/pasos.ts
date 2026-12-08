@@ -1,8 +1,10 @@
-// Planta de vidrio (simulador v3): los 18 pasos de la hoja con su guía corta «qué hacer y por qué».
-// Lote de ácido acetilsalicílico (AAS): química real y pública; cantidades, límites de la SOP y equipos, ficticios
-// (docs/plan/simulador-aspirina.md). No es un procedimiento de fabricación.
+// Planta de vidrio (simulador v3): los pasos de la hoja con su guía corta «qué hacer y por qué».
+// Lote de ácido acetilsalicílico (AAS), 18 pasos (docs/plan/simulador-aspirina.md), y lote de paracetamol, 16 pasos
+// (docs/plan/simulador-paracetamol.md): química real y pública; cantidades, límites de la SOP y equipos, ficticios.
+// No es un procedimiento de fabricación.
 
-import type { PasoId, State } from "./tipos";
+import { producto } from "./productos";
+import type { PasoId, ProductoId, State } from "./tipos";
 
 export type Paso = {
   id: PasoId;
@@ -211,12 +213,119 @@ export const PASOS: readonly Paso[] = [
   },
 ];
 
+/** Lo que cambia en el lote de paracetamol (el resto de cada paso, igual que en el de AAS). */
+const CAMBIOS_PCM: Partial<Record<PasoId, Partial<Paso>>> = {
+  inertizacion: {
+    porQue: "Cada ciclo diluye el aire. El manovacuómetro marca la presión respecto a la atmósfera: 0 bar g es la atmósfera (unos 1013 mbar absolutos) y −0,90 bar g deja unos 100 mbar absolutos dentro. Con tres ciclos el oxígeno baja a 21 % × (100/1013)³, unas centésimas. El 4-aminofenol se oxida con el aire y da productos de color rosa a violeta que tiñen el paracetamol; además, el anhídrido acético es un líquido inflamable.",
+  },
+  cargaAcetico: {
+    titulo: "Carga de agua purificada",
+    queHacer: [
+      "Pon el contador FQ-503 a cero. El agua purificada llega por la línea de la red (HV-503): no hace falta PPV ni pinza de tierra.",
+      "Haz vacío en el reactor (unos −0,8 bar g) y abre HV-503 poco hasta cubrir el tubo buzo (200 L); después abre más. Para a 800 L.",
+      "Cierra HV-503 y rompe el vacío con N₂.",
+    ],
+    porQue: "En este lote el disolvente es agua: el paracetamol se forma en ella y, como apenas se disuelve en frío, cristaliza solo. El agua no arde ni se carga de estática como un disolvente orgánico, pero el reactor sigue inertizado por el 4-aminofenol.",
+  },
+  cargaSolido: {
+    queHacer: [
+      "Con el reactor a presión atmosférica, abre el barrido de N₂ HV-501B y después la boca de carga.",
+      "Agitador a 30 rpm o menos. Sube los 8 sacos de 25 kg de 4-aminofenol (200 kg) del palé a la plataforma y vacíalos por la boca uno a uno; anota el lote.",
+      "EPI contra el polvo: gafas cerradas, mascarilla y guantes. El 4-aminofenol es nocivo si se ingiere o se inhala, se sospecha que provoca defectos genéticos (H341) y es muy tóxico para los organismos acuáticos: nada al desagüe.",
+      "Cierra la boca y el barrido. Reinertiza: tres ciclos de vacío a −0,8 bar g o menos y N₂ hasta O₂ < 2 %.",
+    ],
+    porQue: "Al abrir la boca entra aire; el barrido de N₂ lo frena, y el 4-aminofenol no debe estar caliente con aire. El polvo seco que cae y una agitación rápida cargan el vidrio de estática. Al cerrar hay que quitar el aire que entró.",
+  },
+  calentar: {
+    queHacer: [
+      "Agitador a 60 rpm. Abre el venteo HV-532 (manta de N₂ con HV-501N un poco abierta) y el agua del condensador HV-521.",
+      "Abre el purgador HV-505T y el vapor HV-505S con PCV-501 en automático a 1 bar g.",
+      "Sube por escalones: 2 bar g con la masa por encima de 25 °C y 3 bar g (máximo) por encima de 40 °C.",
+      "A 50 °C cierra el vapor y abre el venteo de la camisa HV-505E. La masa es una suspensión: el 4-aminofenol apenas se disuelve en agua.",
+    ],
+    porQue: "Con la pared fría, el vapor muy caliente es un choque térmico para el vidrio: se sube por escalones. El 4-aminofenol se queda en suspensión (se disuelve unos 15 g por litro de agua en frío) y se va disolviendo a medida que reacciona.",
+  },
+  prepararHV511: {
+    queHacer: [
+      "Conecta la pinza de tierra al bidón de anhídrido acético. Haz vacío en la esfera (HV-511P) y abre la aspiración HV-511A.",
+      "Aspira todo el bidón (206 kg, unos 190 L: 1,1 moles por mol de 4-aminofenol); cierra HV-511A y HV-511P.",
+      "Rompe el vacío con N₂ (HV-511N) y abre el venteo HV-511V a la cabeza del reactor. Lee la graduación.",
+    ],
+  },
+  adicion: {
+    queHacer: [
+      "Pasa la camisa de vapor a agua: cierra el vapor, abre el venteo y el drenaje de la camisa, sopla con N₂ y ciérralo todo.",
+      "Abre la ida y el retorno del agua (HV-505W, HV-505R) con el venteo de la camisa abierto; TV-501 en automático a 55 °C.",
+      "Abre HV-511F y FV-511 en automático a 190 L/h: la adición dura 60 min o más. La masa, entre 55 y 60 °C.",
+      "Si la temperatura sube de 60 °C, cierra FV-511: para la adición hasta que baje.",
+      "Mira por la mirilla: la suspensión se vuelve blanca y espesa al cristalizar el paracetamol. Cuando HV-511 se vacíe, cierra HV-511F.",
+    ],
+    porQue: "El anhídrido acético acetila el 4-aminofenol y da paracetamol y ácido acético, con calor (unos 70 kJ por mol). La amina reacciona mucho más deprisa que el agua con el anhídrido: por eso se puede hacer en agua. El paracetamol que se forma no cabe disuelto y cristaliza durante la adición. Dosificando despacio, la camisa quita el calor según sale.",
+  },
+  postreaccion: {
+    titulo: "Mantenimiento a 55 °C",
+    queHacer: [
+      "Deja TV-501 en automático a unos 58 °C con el agitador en marcha.",
+      "Mantén una hora a 55 °C o más. La masa casi no se enfría: si baja de 55 °C, cierra el agua de la camisa.",
+    ],
+    porQue: "El 4-aminofenol que queda en suspensión tiene que disolverse para terminar de reaccionar con el poco anhídrido que queda. El que no reacciona es la impureza que más se vigila en el paracetamol.",
+  },
+  ipc: {
+    queHacer: [
+      "Toma la muestra con el tomamuestras cerrado y el agitador en marcha.",
+      "Espera al laboratorio (unos 30 min) con la masa caliente y agitada. 4-Aminofenol ≤ 0,5 % (HPLC).",
+    ],
+    porQue: "Sin el resultado no se sabe si la reacción ha terminado. El 4-aminofenol que no reacciona acaba como impureza en el producto, y en el paracetamol se mide en partes por millón. Seguir sin el resultado es trabajar a ciegas.",
+  },
+  prepararHV512: {
+    queHacer: [
+      "Vacío en HV-512 (HV-512P) y aspiración de agua purificada (HV-512A) hasta 190 L.",
+      "Cierra, rompe el vacío con N₂ y abre el venteo HV-512V. Lee la graduación.",
+    ],
+    porQue: "En este lote el agua de HV-512 sirve para aclarar el reactor y lavar la torta. La misma esfera se recarga varias veces: cada carga se lee en la graduación y se apunta.",
+  },
+  cristalizacion: {
+    queHacer: [
+      "La camisa ya tiene agua de torre: pon TV-501 en automático a 30 °C con rampa de 8 °C/h (la hoja admite 10 como máximo).",
+      "Mantén 1 h a 30 °C o menos con el agitador en marcha.",
+    ],
+    porQue: "Al enfriar cabe menos paracetamol disuelto y el que sobra crece sobre los cristales que ya hay. Enfriar deprisa da cristal fino. Con agua de torre a unos 25 °C la masa no baja mucho de 30 °C: lo que queda disuelto a esa temperatura se pierde en las aguas madres.",
+  },
+  prepararAislamiento: {
+    porQue: "El filtro y la centrífuga se inertizan igual que el reactor: el producto húmedo y las aguas madres llevan 4-aminofenol, que se oxida con el aire.",
+  },
+  lavadoSecado: {
+    porQue: "El lavado desplaza las aguas madres que mojan la torta, con el ácido acético y el 4-aminofenol que no reaccionó. El vacío hace hervir el agua a unos 33 °C, así que se seca sin calentar el producto (la SOP del simulador limita el producto a 55 °C).",
+  },
+  envasado: {
+    porQue: "El rendimiento compara lo envasado con lo que la estequiometría permite (277,0 kg de paracetamol con 200 kg de 4-aminofenol): dice si se ha perdido producto en algún paso. Parte se queda disuelta en las aguas madres.",
+  },
+  limpieza: {
+    queHacer: [
+      "Carga 800 L de agua purificada por HV-503, calienta con vapor por escalones a reflujo (unos 100 °C) 30 min con el agitador en marcha, HV-522 abierta y SG-522 goteando.",
+      "Cierra el vapor y quita la presión de la camisa; vacía el agua a T-541 (HV-541).",
+      "Inspecciona el vidrio por la mirilla; etiqueta «Limpio» (o «Fuera de servicio» si hay daño).",
+      "Escribe las incidencias del lote y firma.",
+    ],
+    porQue: "El paracetamol se disuelve mucho mejor en agua caliente que en fría: el agua que hierve y vuelve del condensador lava la tapa y las paredes. La hoja se cierra con lo que pasó: lo que no está escrito no ha pasado.",
+  },
+};
+
+/** Los 16 pasos del lote de paracetamol, numerados de nuevo. */
+export const PASOS_PCM: readonly Paso[] = producto({ producto: "paracetamol" }).pasos.map((id, i) => ({ ...(PASOS.find((p) => p.id === id) as Paso), ...(CAMBIOS_PCM[id] ?? {}), n: i + 1 }));
+
+/** Pasos de la hoja del lote. */
+export const pasosDe = (x: ProductoId | Pick<State, "producto"> | null | undefined): readonly Paso[] =>
+  (typeof x === "string" ? x : producto(x).id) === "paracetamol" ? PASOS_PCM : PASOS;
+
+/** Ids de los 18 pasos del lote de AAS. */
 export const PASO_IDS: readonly PasoId[] = PASOS.map((p) => p.id);
 
 /** Paso en el que está el lote: el primero que no está firmado. */
 export function pasoActual(s: State): PasoId | null {
-  for (const id of PASO_IDS) if (s.hoja.firmas[id] === undefined) return id;
+  for (const p of pasosDe(s)) if (s.hoja.firmas[p.id] === undefined) return p.id;
   return null;
 }
 
-export const infoPaso = (id: PasoId) => PASOS.find((p) => p.id === id) as Paso;
+/** Paso con su número en el lote (del lote de AAS si no se dice el producto). */
+export const infoPaso = (id: PasoId, x: ProductoId | Pick<State, "producto"> = "aas") => (pasosDe(x).find((p) => p.id === id) ?? PASOS.find((p) => p.id === id)) as Paso;

@@ -146,6 +146,33 @@ export const P = {
   semilla: 1.5, // kg de semilla de AAS (VE)
   salicilicoMax: 0.15, // % de ácido salicílico libre en el producto seco (límite de la SOP ficticia, VE)
 
+  // Paracetamol (segundo lote): 4-aminofenol + anhídrido acético → paracetamol + ácido acético, en agua.
+  // Masas molares recalculadas con los pesos atómicos de la IUPAC: la ecuación cuadra (109,128 + 102,089 = 151,165 + 60,052)
+  mmAminofenol: 0.109128, mmParacetamol: 0.151165, // kg/mol
+  sacoAminofenol: 25, // kg por saco (VE)
+  sacosAminofenol: 8, // sacos (VE): 200 kg, 1833 mol
+  aguaLote: 800, // L de agua purificada (VE: unas 4 partes de agua por parte de sólido, por encima de los 600 L del agitador)
+  anhidridoBidonPcm: 206, // kg de anhídrido acético: 2017 mol, 1,1 equivalentes (US3917695, leída: de 1,0 a 1,2) (VE)
+  // La amina se acetila mucho más deprisa que el agua hidroliza el anhídrido: por eso se puede hacer en agua (VE: casi
+  // instantánea a 55 °C; US3917695 acetila entre unos 40 y 85 °C añadiendo el anhídrido en 5 min)
+  kRefPcm: 50, // s⁻¹ a 55 °C (VE: unas cien veces más deprisa que la hidrólisis del anhídrido del modelo con agua sola)
+  tRefPcm: 55,
+  eaPcm: 50e3, // J/mol (VE)
+  // J/mol de paracetamol: ley de Hess con NIST (4-aminofenol −190,6, anhídrido −625,0, ácido acético −483,52 kJ/mol,
+  // leídos) y el paracetamol sólido, que NIST no da (−396,8 o −410,4 kJ/mol según el resumen del buscador del mismo
+  // artículo): de 65 a 78 kJ/mol (recalculado). Se toma un valor intermedio (VE)
+  dHrPcm: 72e3,
+  kDisolAmf: 1 / 300, // s⁻¹ de la disolución del 4-aminofenol agitando (VE)
+  // Solubilidad del paracetamol en agua: S = solPcm0 · e^((T − 30)/solPcmA), kg por kg de disolvente. Pasa por
+  // 17,39 g/kg a 30 °C (Granberg y Rasmuson, 1999; buscador) y 14 g/L a 20 °C (ICSC 1330, leído); por encima de 30 °C es
+  // una extrapolación (VE): no se ha podido leer ningún dato entre 30 y 100 °C
+  solPcm0: 0.01739, solPcmA: 46,
+  // Del 4-aminofenol en agua: unos 15 g/L a 20 °C (fichas de seguridad de proveedores; buscador); la subida con la
+  // temperatura, VE
+  solAmf0: 0.015, solAmfA: 25,
+  ipcAminofenolMax: 0.5, // % de área de 4-aminofenol en el IPC (SOP ficticia, VE)
+  aminofenolMax: 0.005, // % de 4-aminofenol libre en el producto seco: 50 ppm (SOP ficticia, VE)
+
   // Destilación y condensador
   hVapAcetico: 395e3, // J/kg: 23,7 kJ/mol a 391 K / 60,05 g/mol (NIST, recalculado; el vapor tiene dímeros)
   hVapAgua: 2256e3, // J/kg a 100 °C (Engineering ToolBox; v2)
@@ -277,6 +304,19 @@ export const kHidrolisisAnh = (t: number) => arrhenius(P.kHidAnh, P.eaHidAnh, 60
 
 /** Constante de la hidrólisis del AAS disuelto (s⁻¹ por unidad de fracción de agua). */
 export const kHidrolisisAAS = (t: number) => arrhenius(P.kHidAAS, P.eaHidAAS, P.tHidAAS, t);
+
+/** Constante de la acetilación del 4-aminofenol (s⁻¹) con Arrhenius (VE). */
+export const kReaccionPcm = (t: number) => arrhenius(P.kRefPcm, P.eaPcm, P.tRefPcm, t);
+
+/** Solubilidad del paracetamol (kg por kg de disolvente: agua con el ácido acético que se forma; provisional). */
+export function solubilidadPcm(t: number) {
+  return P.solPcm0 * Math.exp((t - 30) / P.solPcmA);
+}
+
+/** Solubilidad del 4-aminofenol (kg por kg de disolvente; provisional). */
+export function solubilidadAmf(t: number) {
+  return P.solAmf0 * Math.exp((t - 20) / P.solAmfA);
+}
 
 /** Solubilidad del AAS (kg por kg de disolvente) con w = fracción de agua del disolvente (VE, ver P). */
 export function solubilidad(t: number, w: number) {

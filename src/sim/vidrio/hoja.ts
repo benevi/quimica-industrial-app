@@ -1,13 +1,15 @@
-// Planta de vidrio (simulador v3): hoja de producción (batch record) de 18 pasos y revisión de calidad.
+// Planta de vidrio (simulador v3): hoja de producción (batch record) y revisión de calidad. El lote de AAS tiene 18 pasos;
+// el de paracetamol, 16 (sin destilación ni antidisolvente).
 // Cada casilla guarda lo que se escribió, la hora y lo que marcaba la planta al escribirlo: así se comprueba la
 // exactitud, que sea contemporáneo y que no se anote algo que no ha pasado (ALCOA+).
 
 import { fmt, fmtHora, kg } from "./materia";
 import { P } from "./parametros";
 import { infoAveria } from "./averias";
-import { PASOS } from "./pasos";
+import { pasosDe } from "./pasos";
 import { o2FN, o2R, vol } from "./nucleo";
-import type { PasoId, State } from "./tipos";
+import { PRODUCTOS, producto, teorico } from "./productos";
+import type { PasoId, ProductoId, State } from "./tipos";
 
 export type Campo = {
   id: string;
@@ -33,14 +35,15 @@ export type Campo = {
   opcional?: boolean;
 };
 
-/** Rendimiento teórico: 220 kg de ácido salicílico (1593 mol) → 287,0 kg de AAS. */
-export const TEORICO = ((P.saco * P.sacos) / P.mmSalicilico) * P.mmAAS;
+/** Rendimiento teórico del lote de AAS: 220 kg de ácido salicílico (1593 mol) → 287,0 kg de AAS. El del lote de
+ * paracetamol (200 kg de 4-aminofenol, 1833 mol → 277,0 kg) lo da `teorico(s)`. */
+export const TEORICO = teorico({ producto: "aas" });
 
 const SI_NO = ["Sí", "No"];
 /** Límites de la SOP ficticia ajustados con el lote bueno del operador automático (VE). */
 const DEST_NIVEL = [665, 705] as const;
 const ANTI_LITROS = [15, 45] as const;
-const REND_MIN = 85;
+const REND_MIN = PRODUCTOS.aas.rendMin;
 const muestra = (s: State, que: "ipc" | "lod") => [...s.muestras].reverse().find((m) => m.que === que && m.listo <= s.t) ?? null;
 const r = (s: State) => s.registros;
 
@@ -62,7 +65,7 @@ export const CAMPOS: readonly Campo[] = [
   { id: "acetico.pinza", paso: "cargaAcetico", label: "Pinza de tierra del PPV conectada", tipo: "opcion", opciones: SI_NO, conforme: "Sí", real: (s) => (r(s).sinPinza > 0 ? "No" : "Sí") },
   // 4
   { id: "solido.sacos", paso: "cargaSolido", label: "Sacos de ácido salicílico cargados", tipo: "numero", min: 11, max: 11, spec: "11", real: (s) => r(s).sacos, tol: 0 },
-  { id: "solido.kg", paso: "cargaSolido", label: "Ácido salicílico cargado", unidad: "kg", tipo: "numero", min: 220, max: 220, spec: "220", real: (s) => r(s).sacos * P.saco, tol: 0.5 },
+  { id: "solido.kg", paso: "cargaSolido", label: "Ácido salicílico cargado", unidad: "kg", tipo: "numero", min: 220, max: 220, spec: "220", real: (s) => r(s).sacos * producto(s).mp.saco, tol: 0.5 },
   { id: "solido.lote", paso: "cargaSolido", label: "Lote del ácido salicílico (etiqueta del saco)", tipo: "texto", real: () => "SAL-2611-04" },
   { id: "solido.o2max", paso: "cargaSolido", label: "O₂ máximo con la boca abierta", unidad: "%", tipo: "numero", max: P.o2MaxBoca, spec: "≤ 8", real: (s) => r(s).o2MaxBoca, tol: 0.5, donde: "AI-501" },
   { id: "solido.o2", paso: "cargaSolido", label: "O₂ tras reinertizar", unidad: "%", tipo: "numero", max: P.o2Max, spec: "< 2,0", real: (s) => o2R(s), tol: 0.3, donde: "AI-501" },
@@ -116,7 +119,7 @@ export const CAMPOS: readonly Campo[] = [
   // 17
   { id: "env.kg", paso: "envasado", label: "Producto envasado", unidad: "kg", tipo: "numero", real: (s) => s.envasado.kg, tol: 0.5, donde: "Báscula" },
   { id: "env.bidones", paso: "envasado", label: "Bidones", tipo: "numero", real: (s) => s.envasado.bidones.length, tol: 0 },
-  { id: "env.rend", paso: "envasado", label: "Rendimiento", unidad: "%", tipo: "numero", min: REND_MIN, spec: `≥ ${REND_MIN}`, real: (s) => (s.envasado.kg / TEORICO) * 100, tol: 0.5 },
+  { id: "env.rend", paso: "envasado", label: "Rendimiento", unidad: "%", tipo: "numero", min: REND_MIN, spec: `≥ ${REND_MIN}`, real: (s) => (s.envasado.kg / teorico(s)) * 100, tol: 0.5 },
   // 18
   { id: "limp.litros", paso: "limpieza", label: "Ácido acético de limpieza (FQ-503)", unidad: "L", tipo: "numero", min: 790, max: 810, spec: "790–810", real: (s) => r(s).limpiezaL, tol: 5, donde: "FQ-503" },
   { id: "limp.reflujo", paso: "limpieza", label: "Reflujo de limpieza", unidad: "min", tipo: "numero", min: 30, spec: "≥ 30", real: (s) => r(s).reflujoLimpieza / 60, tol: 3 },
@@ -125,10 +128,38 @@ export const CAMPOS: readonly Campo[] = [
   { id: "incidencias", paso: "limpieza", label: "Incidencias del lote", tipo: "texto", opcional: true },
 ];
 
+/** Casillas del lote de paracetamol que cambian respecto a las del AAS (el resto, igual; VE salvo lo que se dice). */
+const CAMBIOS_PCM: Record<string, Partial<Campo>> = {
+  "acetico.ini": { label: "Hora de inicio de la carga de agua" },
+  "acetico.fin": { label: "Hora de fin de la carga de agua" },
+  "acetico.litros": { label: "Agua purificada cargada (FQ-503)", min: 795, max: 805, spec: "795–805" },
+  "solido.sacos": { label: "Sacos de 4-aminofenol cargados", min: P.sacosAminofenol, max: P.sacosAminofenol, spec: String(P.sacosAminofenol) },
+  "solido.kg": { label: "4-Aminofenol cargado", min: 200, max: 200, spec: "200" },
+  "solido.lote": { label: "Lote del 4-aminofenol (etiqueta del saco)", real: () => PRODUCTOS.paracetamol.mp.loteEtiqueta },
+  "cal.hora60": { label: "Hora a 50 °C" },
+  "hv511.litros": { min: 186, max: 194, spec: "186–194" },
+  "ad.tmax": { min: 55, max: 60, spec: "55–60" },
+  "post.t": { label: "Temperatura máxima del mantenimiento", min: 55, max: 60, spec: "55–60" },
+  "post.min": { label: "Tiempo a 55 °C o más" },
+  "ipc.salicilico": { label: "4-Aminofenol (HPLC, % de área)", max: P.ipcAminofenolMax, spec: `≤ ${fmt(P.ipcAminofenolMax, 1)}` },
+  "hv512.litros": { label: "Graduación de HV-512 (agua de aclarado y lavado)" },
+  "limp.litros": { label: "Agua purificada de limpieza (FQ-503)" },
+};
+/** Casillas que no tiene el lote de paracetamol: el agua no necesita pinza de tierra y el 4-aminofenol no se disuelve
+ * entero al calentar (se queda en suspensión y se va disolviendo al reaccionar). */
+const SIN_PCM = new Set(["acetico.pinza", "cal.disuelto"]);
+
+const CAMPOS_PCM: readonly Campo[] = CAMPOS.filter((c) => PRODUCTOS.paracetamol.pasos.includes(c.paso) && !SIN_PCM.has(c.id)).map((c) => ({ ...c, ...(CAMBIOS_PCM[c.id] ?? {}) }));
+
+/** Casillas de la hoja del lote. */
+export const camposLote = (prod: ProductoId | Pick<State, "producto">): readonly Campo[] =>
+  (typeof prod === "string" ? prod : producto(prod).id) === "paracetamol" ? CAMPOS_PCM : CAMPOS;
+
 /** Pasos que necesitan la verificación de un segundo operador. */
 export const VERIFICACION: readonly PasoId[] = ["cargaAcetico", "cargaSolido", "prepararHV511", "adicion", "lavadoSecado", "envasado"];
 
-export const camposDe = (paso: PasoId) => CAMPOS.filter((c) => c.paso === paso);
+/** Casillas de un paso (del lote de AAS si no se dice el producto). */
+export const camposDe = (paso: PasoId, prod: ProductoId | Pick<State, "producto"> = "aas") => camposLote(prod).filter((c) => c.paso === paso);
 
 export function parseNum(v: string): number | null {
   const n = Number(v.replace(/\s/g, "").replace(/[−–]/g, "-").replace(",", "."));
@@ -148,7 +179,7 @@ export function parseHora(v: string, cerca = 0): number | null {
 
 /** Anota una casilla (la guarda con la hora y lo que marcaba la planta). */
 export function anotar(s: State, id: string, valor: string): string | null {
-  const c = CAMPOS.find((x) => x.id === id);
+  const c = camposLote(s).find((x) => x.id === id);
   if (!c) return `No hay ninguna casilla «${id}» en la hoja.`;
   if (s.hoja.firmas[c.paso] !== undefined) return "Ese paso ya está firmado: una corrección se hace con una nota de incidencia, no reescribiendo.";
   s.hoja.entradas[id] = { valor, t: s.t, real: c.real ? c.real(s) : null, cuando: c.cuando ? c.cuando(s) : null };
@@ -157,7 +188,7 @@ export function anotar(s: State, id: string, valor: string): string | null {
 
 /** Lo que anotaría un operador cuidadoso ahora (el valor real con el formato de la hoja). */
 export function valorParaAnotar(s: State, id: string): string {
-  const c = CAMPOS.find((x) => x.id === id);
+  const c = camposLote(s).find((x) => x.id === id);
   if (!c || !c.real) return "";
   const v = c.real(s);
   if (v === null) return "";
@@ -177,18 +208,19 @@ export function fueraDeSpec(c: Campo, v: string): boolean {
 
 /** Firma un paso: solo el paso en curso y con todas sus casillas escritas. */
 export function firmar(s: State, paso: PasoId): string | null {
-  const orden = PASOS.map((p) => p.id);
+  const orden = pasosDe(s).map((p) => p.id);
   const i = orden.indexOf(paso);
+  if (i < 0) return "Este lote no tiene ese paso.";
   for (let k = 0; k < i; k++) if (s.hoja.firmas[orden[k]] === undefined) return `Antes hay que firmar el paso ${k + 1}.`;
   if (s.hoja.firmas[paso] !== undefined) return "Ese paso ya está firmado.";
-  const faltan = camposDe(paso).filter((c) => !c.opcional && !(s.hoja.entradas[c.id]?.valor ?? "").trim());
+  const faltan = camposDe(paso, s).filter((c) => !c.opcional && !(s.hoja.entradas[c.id]?.valor ?? "").trim());
   if (faltan.length) return `Faltan casillas por anotar: ${faltan.map((c) => c.label).join(", ")}.`;
   s.hoja.firmas[paso] = s.t;
   return null;
 }
 
 export function verificar(s: State, paso: PasoId): string | null {
-  if (!VERIFICACION.includes(paso)) return "Este paso no lleva verificación de un segundo operador.";
+  if (!VERIFICACION.includes(paso) || !producto(s).pasos.includes(paso)) return "Este paso no lleva verificación de un segundo operador.";
   if (s.hoja.firmas[paso] === undefined) return "Primero firma el paso; luego lo verifica el segundo operador.";
   s.hoja.verificaciones[paso] = s.t;
   return null;
@@ -199,7 +231,11 @@ export function verificar(s: State, paso: PasoId): string | null {
 export type Gravedad = "crítica" | "mayor" | "menor";
 export type Hallazgo = { grav: Gravedad; texto: string; porque?: string; leccion?: string };
 
-/** Ácido salicílico libre en el producto envasado (% en masa), o null si no se ha envasado nada. */
+/** % en masa → «12 ppm». */
+const fmtPpm = (pct: number) => `${fmt(pct * 1e4, 0)} ppm`;
+
+/** Materia prima libre en el producto envasado (% en masa): ácido salicílico en el AAS, 4-aminofenol en el paracetamol.
+ * null si no se ha envasado nada. */
 export function salicilicoProducto(s: State) {
   return s.envasado.kg > 1 ? (s.registros.salicilicoEnvasado / s.envasado.kg) * 100 : null;
 }
@@ -229,6 +265,11 @@ export function revisar(s: State): { hallazgos: Hallazgo[]; veredicto: string; r
   const add = (grav: Gravedad, texto: string, porque?: string, leccion?: string) => out.push({ grav, texto, porque, leccion });
   const g = s.registros;
   const h = s.hoja;
+  const pr = producto(s);
+  const pcm = pr.id === "paracetamol";
+  const campos = camposLote(s);
+  const pasos = pasosDe(s);
+  const nPaso = (id: PasoId) => pasos.findIndex((p) => p.id === id) + 1;
 
   // Vidrio, choque térmico, golpe de ariete y estática
   for (const c of g.choqueDisparo) add("crítica", `Choque térmico fuera de la gráfica del vidrio a las ${fmtHora(c.t)}: ${c.texto} El reactor queda pendiente de inspección del vidrio.`, "El vidrio aguanta poca tracción: un salto de temperatura más allá de la gráfica del fabricante lo puede agrietar o saltar.", "reactor-y-servicios");
@@ -237,33 +278,35 @@ export function revisar(s: State): { hallazgos: Hallazgo[]; veredicto: string; r
   if (g.estatica.length) add("mayor", `Electricidad estática: ${g.estatica.map((x) => x.texto).join(" ")}`, "El vidrio no deja escapar la carga: con caída libre, polvo seco o agitación rápida se acumula hasta perforar el vitrificado o dar una chispa.", "incendio-y-atex");
   for (const p of g.psvEsfera) add("crítica", `La esfera ${p.id} llegó a ${fmt(p.p, 2)} bar g y abrió su válvula de seguridad (límite de la SOP: 0,5 bar g).`, "Las esferas de vidrio aguantan vacío pero muy poca presión: el N₂ solo se usa para romper el vacío o empujar un poco.");
   // Inertización y oxígeno
+  if ((s.interno.o2Aminofenol ?? 0) > 60) add("mayor", `El 4-aminofenol estuvo ${fmt((s.interno.o2Aminofenol ?? 0) / 60, 0)} min en caliente con más del ${fmt(P.o2Max, 0)} % de O₂ en la cabeza.`, "El 4-aminofenol se oxida con el aire y da productos de color rosa a violeta que tiñen el paracetamol: por eso se carga y se calienta inertizado.", "carga-e-inertizacion");
   if (g.aireConDisolvente > 0) add("crítica", `Entró aire en el reactor con ácido acético dentro (${g.aireConDisolvente} vez o veces).`, "El ácido acético es inflamable (H226): con su vapor y aire la mezcla puede arder; el vacío se rompe con N₂, nunca por el venteo, y la lanza no se deja aspirar aire.", "carga-e-inertizacion");
   if (g.minPresionCiclos.length < 3 && h.firmas.inertizacion !== undefined) add("mayor", `Solo ${g.minPresionCiclos.length} ciclos de inertización (la hoja pide 3).`, undefined, "carga-e-inertizacion");
   if (g.o2MaxBoca > P.o2MaxBoca) add("mayor", `O₂ del ${fmt(g.o2MaxBoca)} % con la boca abierta (máximo ${P.o2MaxBoca}).`, "Sin barrido de N₂ entra aire por la boca.", "incendio-y-atex");
   if (g.bocaSinBarrido > 60) add("mayor", `Boca de carga abierta ${fmt(g.bocaSinBarrido / 60, 0)} min sin barrido de N₂.`, undefined, "incendio-y-atex");
   // Cargas
-  if (g.litrosAcetico > 0 && (g.litrosAcetico < 645 || g.litrosAcetico > 655)) add("mayor", `Ácido acético cargado: ${fmt(g.litrosAcetico, 0)} L (645–655).`);
-  if (g.sacos !== P.sacos && h.firmas.cargaSolido !== undefined) add("mayor", `Sacos de ácido salicílico: ${g.sacos} (la hoja pide ${P.sacos}).`);
+  const [lMin, lMax] = pr.liquido.rango;
+  if (g.litrosAcetico > 0 && (g.litrosAcetico < lMin || g.litrosAcetico > lMax)) add("mayor", `${pr.liquido.nombre[0].toUpperCase()}${pr.liquido.nombre.slice(1)} cargado: ${fmt(g.litrosAcetico, 0)} L (${lMin}–${lMax}).`);
+  if (g.sacos !== pr.mp.sacos && h.firmas.cargaSolido !== undefined) add("mayor", `Sacos de ${pr.mp.nombre}: ${g.sacos} (la hoja pide ${pr.mp.sacos}).`);
   // Reacción
   if (g.iniAdicion === null) add("crítica", "No se hizo la adición de anhídrido acético.");
   else {
     const dur = ((g.finAdicion ?? s.t) - g.iniAdicion) / 60;
     if (g.finAdicion !== null && dur < 59.5) add("mayor", `Adición en ${fmt(dur, 0)} min (mínimo 60).`, "Dosificar deprisa libera el calor de reacción más rápido de lo que la camisa puede quitarlo.", "calor-de-reaccion");
-    if (g.tMaxAdicion !== null && g.tMaxAdicion > 65.5) add("mayor", `La masa llegó a ${fmt(g.tMaxAdicion)} °C en la adición (máximo 65).`, undefined, "calor-de-reaccion");
-    if (g.tMinAdicion !== null && g.tMinAdicion < 59.5) add("mayor", `La masa bajó a ${fmt(g.tMinAdicion)} °C en la adición: riesgo de acumulación.`, "En frío el anhídrido entra pero reacciona despacio: se acumula y luego reacciona de golpe.", "calor-de-reaccion");
+    if (g.tMaxAdicion !== null && g.tMaxAdicion > pr.adicion.tMax + 0.5) add("mayor", `La masa llegó a ${fmt(g.tMaxAdicion)} °C en la adición (máximo ${pr.adicion.tMax}).`, undefined, "calor-de-reaccion");
+    if (g.tMinAdicion !== null && g.tMinAdicion < pr.adicion.tMin - 0.5) add("mayor", `La masa bajó a ${fmt(g.tMinAdicion)} °C en la adición: riesgo de acumulación.`, "En frío el anhídrido entra pero reacciona más despacio: se acumula y luego reacciona de golpe.", "calor-de-reaccion");
   }
   if (g.disparos.some((d) => d.id === "TAHH-501")) add("crítica", `Fuga térmica: la masa llegó a ${fmt(g.tMaxReaccion)} °C con anhídrido sin reaccionar y disparó el enclavamiento.`, "La acumulación de reactivo sin reaccionar convierte un calor que se iba a soltar en una hora en un calor que se suelta en minutos.", "calor-de-reaccion");
-  if (g.finAdicion !== null && h.firmas.postreaccion !== undefined && g.tiempoPost < 59 * 60) add("mayor", `Postreacción de ${fmt(g.tiempoPost / 60, 0)} min a 78 °C o más (mínimo 60).`, "Sin ese tiempo queda ácido salicílico sin acetilar: el IPC puede salir fuera.", "velocidad-y-catalisis");
+  if (g.finAdicion !== null && h.firmas.postreaccion !== undefined && g.tiempoPost < 59 * 60) add("mayor", `Postreacción de ${fmt(g.tiempoPost / 60, 0)} min a ${pr.post.tMin} °C o más (mínimo 60).`, `Sin ese tiempo puede quedar ${pr.mp.nombre} sin acetilar: el IPC puede salir fuera.`, "velocidad-y-catalisis");
   const ipc = s.muestras.find((m) => m.que === "ipc");
   if (h.firmas.ipc !== undefined && !ipc) add("mayor", "No consta la muestra de control en proceso.");
-  if (ipc && ipc.listo <= s.t && ipc.valor > 0.5) add("crítica", `IPC fuera de especificación: ácido salicílico ${fmt(ipc.valor, 2)} % (máximo 0,5).`);
+  if (ipc && ipc.listo <= s.t && ipc.valor > pr.ipc.max) add("crítica", `IPC fuera de especificación: ${pr.mp.nombre} ${fmt(ipc.valor, 2)} % (máximo ${fmt(pr.ipc.max, 1)}).`);
   if (ipc && h.firmas.ipc !== undefined && h.firmas.ipc < ipc.listo) add("mayor", "Se firmó el IPC antes de tener el resultado del laboratorio.", "Seguir sin el resultado es trabajar a ciegas.", "toma-de-muestras");
   // Destilación
   if (g.perdidaCondensador > 20) add("mayor", `Salieron ${fmt(g.perdidaCondensador, 0)} kg de vapor de ácido acético sin condensar por el venteo.`, "Sin agua en el condensador (o con más vapor del que puede condensar) el disolvente se va a la atmósfera.", "destilacion");
   if (g.volFinalDest !== null && (g.volFinalDest < DEST_NIVEL[0] || g.volFinalDest > DEST_NIVEL[1])) add("mayor", `Nivel final de la destilación ${fmt(g.volFinalDest, 0)} L (${DEST_NIVEL[0]}–${DEST_NIVEL[1]}).`, "El volumen fija cuánto producto queda disuelto al cristalizar.", "destilacion");
   if (g.tMaxDest !== null && g.tMaxDest > 75.5) add("mayor", `La masa llegó a ${fmt(g.tMaxDest)} °C destilando (máximo 75).`, "Con poco vacío el ácido acético hierve más caliente: el producto pasa más tiempo caliente y puede degradarse.", "destilacion");
   // Cristalización
-  if (s.interno.finos) add("mayor", "Nucleación espontánea o secundaria: cristal fino.", "Añadir el agua deprisa o sin sembrar saca el producto de golpe como cristal fino, que filtra y se lava mal.", "cristalizacion");
+  if (s.interno.finos) add("mayor", "Nucleación espontánea o secundaria: cristal fino.", pcm ? "Con la sobresaturación muy alta (al enfriar deprisa) el producto sale de golpe como cristal fino, que filtra y se lava mal." : "Añadir el agua deprisa o sin sembrar saca el producto de golpe como cristal fino, que filtra y se lava mal.", "cristalizacion");
   if (g.tMaxAgua !== null && g.tMaxAgua > 62.5) add("mayor", `La masa estaba a ${fmt(g.tMaxAgua)} °C con la primera agua (máximo 62).`, "Con agua y calor el AAS se hidroliza y vuelve a ácido salicílico, que es su impureza principal.", "cristalizacion");
   if (g.siembra && (g.siembra.T < 55 || g.siembra.T > 62)) add("mayor", `Siembra a ${fmt(g.siembra.T)} °C (55–62).`, undefined, "cristalizacion");
   if (g.rampaMax > 10.5) add("mayor", `Enfriamiento a ${fmt(g.rampaMax)} °C/h (máximo 10).`, "Enfriar deprisa da finos.", "cristalizacion");
@@ -277,11 +320,14 @@ export function revisar(s: State): { hallazgos: Hallazgo[]; veredicto: string; r
   const lod = [...s.muestras].reverse().find((m) => m.que === "lod" && m.listo <= s.t);
   if (s.envasado.kg > 0 && (!lod || lod.valor > 0.5)) add("crítica", lod ? `Se envasó con LOD ${fmt(lod.valor, 2)} % (máximo 0,5).` : "Se envasó sin resultado de LOD.", undefined, "secaderos");
   if (h.firmas.envasado !== undefined) {
-    const rend = (s.envasado.kg / TEORICO) * 100;
-    if (rend < REND_MIN) add("mayor", `Rendimiento del ${fmt(rend, 1)} % (mínimo ${REND_MIN}).`, undefined, "rendimiento-y-balance");
+    const rend = (s.envasado.kg / teorico(s)) * 100;
+    if (rend < pr.rendMin) add("mayor", `Rendimiento del ${fmt(rend, 1)} % (mínimo ${pr.rendMin}).`, undefined, "rendimiento-y-balance");
   }
   const sal = salicilicoProducto(s);
-  if (sal !== null && sal > P.salicilicoMax) add("crítica", `Ácido salicílico libre en el producto: ${fmt(sal, 2)} % (máximo ${fmt(P.salicilicoMax, 2)} de la SOP ficticia).`, "El AAS se hidroliza con agua y calor y vuelve a ácido salicílico; si pasa del límite, precipita con el producto y el lote no se puede liberar.", "impurezas-ich");
+  if (sal !== null && sal > pr.impurezaMax) {
+    if (pcm) add("crítica", `4-Aminofenol libre en el producto: ${fmtPpm(sal)} (máximo ${fmtPpm(pr.impurezaMax)} de la SOP ficticia).`, "El 4-aminofenol que no reacciona se queda en las aguas madres que mojan la torta; si el lavado no lo quita, sale con el producto. Es tóxico y se vigila en partes por millón: el lote no se puede liberar.", "impurezas-ich");
+    else add("crítica", `Ácido salicílico libre en el producto: ${fmt(sal, 2)} % (máximo ${fmt(P.salicilicoMax, 2)} de la SOP ficticia).`, "El AAS se hidroliza con agua y calor y vuelve a ácido salicílico; si pasa del límite, precipita con el producto y el lote no se puede liberar.", "impurezas-ich");
+  }
   // Balance
   const cierre = cierreBalance(s);
   if (Math.abs(cierre) > 0.5) add("mayor", `El balance de materia no cuadra: ${fmt(cierre, 2)} % (±0,5).`, undefined, "rendimiento-y-balance");
@@ -301,11 +347,11 @@ export function revisar(s: State): { hallazgos: Hallazgo[]; veredicto: string; r
   }
   if ((ocurridas.length > 0 || g.golpes.length > 0 || g.choqueSOP.length > 0) && incid === "") add("mayor", "Las averías y desviaciones del lote no aparecen en las incidencias de la hoja.", "Lo que no está escrito no ha pasado.", "desviaciones");
   // Hoja (ALCOA+)
-  for (const c of CAMPOS) {
+  for (const c of campos) {
     const e = h.entradas[c.id];
     const firmado = h.firmas[c.paso] !== undefined;
     if (!e) {
-      if (firmado && !c.opcional) add("mayor", `Paso ${PASOS.findIndex((p) => p.id === c.paso) + 1}: «${c.label}» sin anotar.`, undefined, "alcoa-plus");
+      if (firmado && !c.opcional) add("mayor", `Paso ${nPaso(c.paso)}: «${c.label}» sin anotar.`, undefined, "alcoa-plus");
       continue;
     }
     if (c.real && (e.real === null || e.real === undefined) && c.tipo !== "texto") {
@@ -323,18 +369,19 @@ export function revisar(s: State): { hallazgos: Hallazgo[]; veredicto: string; r
     if (e.cuando !== null && e.t - e.cuando > 30 * 60) add("menor", `«${c.label}» se anotó ${fmt((e.t - e.cuando) / 60, 0)} min después de que pasara.`, "Contemporáneo: se escribe en el momento.", "alcoa-plus");
     if (fueraDeSpec(c, e.valor) && incid === "") add("mayor", `«${c.label}» fuera de especificación (${e.valor}; ${c.spec ?? ""}) sin explicación en las incidencias.`, undefined, "desviaciones");
   }
-  for (const p of VERIFICACION) if (h.firmas[p] !== undefined && h.verificaciones[p] === undefined) add("mayor", `Paso ${PASOS.findIndex((x) => x.id === p) + 1}: falta la verificación del segundo operador.`, undefined, "alcoa-plus");
+  for (const p of VERIFICACION) if (h.firmas[p] !== undefined && h.verificaciones[p] === undefined) add("mayor", `Paso ${nPaso(p)}: falta la verificación del segundo operador.`, undefined, "alcoa-plus");
   if (h.firmas.limpieza === undefined && s.envasado.kg > 0) add("menor", "La hoja no está cerrada (falta la firma del último paso).");
 
   const crit = out.filter((x) => x.grav === "crítica").length;
   const may = out.filter((x) => x.grav === "mayor").length;
   const men = out.filter((x) => x.grav === "menor").length;
   const veredicto = crit > 0 ? "Lote rechazado o en investigación: hay hallazgos críticos." : may > 0 ? "Lote en espera: hay que cerrar las desviaciones mayores antes de liberarlo." : "Lote conforme: se puede liberar.";
-  const rend = (s.envasado.kg / TEORICO) * 100;
+  const rend = (s.envasado.kg / teorico(s)) * 100;
+  const imp = salicilicoProducto(s);
   const resumen = [
     `Hallazgos: ${crit} críticos, ${may} mayores, ${men} menores.`,
-    `Producto envasado: ${fmt(s.envasado.kg, 1)} kg en ${s.envasado.bidones.length} bidones; rendimiento ${fmt(rend, 1)} % sobre ${fmt(TEORICO, 1)} kg teóricos.`,
-    ...(salicilicoProducto(s) !== null ? [`Ácido salicílico libre en el producto: ${fmt(salicilicoProducto(s) as number, 3)} % (máximo ${fmt(P.salicilicoMax, 2)}).`] : []),
+    `Producto envasado: ${fmt(s.envasado.kg, 1)} kg de ${pr.nombre} en ${s.envasado.bidones.length} bidones; rendimiento ${fmt(rend, 1)} % sobre ${fmt(teorico(s), 1)} kg teóricos.`,
+    ...(imp !== null ? [pcm ? `4-Aminofenol libre en el producto: ${fmtPpm(imp)} (máximo ${fmtPpm(pr.impurezaMax)}).` : `Ácido salicílico libre en el producto: ${fmt(imp, 3)} % (máximo ${fmt(P.salicilicoMax, 2)}).`] : []),
     `Balance de materia: entran ${fmt(entradas(s), 1)} kg y se encuentran ${fmt(encontrado(s), 1)} kg (${fmt(cierreBalance(s), 2)} %).`,
     `Duración del lote: ${fmt(s.t / 3600, 1)} h.`,
   ];

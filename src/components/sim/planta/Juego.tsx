@@ -10,7 +10,7 @@ import { VALVULAS, infoPaso, pasoActual, type PasoId, type State } from "@/sim/v
 import { BarraSuperior } from "./BarraSuperior";
 import { Ficha } from "./Ficha";
 import { INSTRUMENTO_EQUIPO, fichaDe } from "./fichas";
-import { GUIA, avanzarGuia, urgente } from "./guia";
+import { avanzarGuia, guiaPaso, urgente } from "./guia";
 import { HojaLateral } from "./HojaLateral";
 import { Lecturas } from "./Lecturas";
 import { ListaEquipos } from "./ListaEquipos";
@@ -114,7 +114,7 @@ export function Juego({ lote, s, debeParar, onSalir, onRevisar }: { lote: Lote; 
   useEffect(() => {
     if (paso && (idx !== idxGuardado || prefs.guia?.paso !== paso || prefs.guia?.lote !== s.lote)) cambiarPrefs({ guia: { lote: s.lote, paso, idx } });
   }, [paso, idx, idxGuardado, prefs.guia, s.lote, cambiarPrefs]);
-  const items = useMemo(() => (paso ? GUIA[paso] : []), [paso]);
+  const items = useMemo(() => (paso ? guiaPaso(s, paso) : []), [paso, s]);
   const urg = urgente(s, paso);
   const item = urg ?? items[idx] ?? null;
   const objetivo = prefs.guiado && item ? item.objetivo : null;
@@ -172,7 +172,7 @@ export function Juego({ lote, s, debeParar, onSalir, onRevisar }: { lote: Lote; 
     [prefs.camaraAuto, mover],
   );
 
-  const equiposPaso = useMemo(() => new Set(paso ? infoPaso(paso).equipos : []), [paso]);
+  const equiposPaso = useMemo(() => new Set(paso ? infoPaso(paso, s).equipos : []), [paso, s]);
   // Equipos que importan en el paso: los de la hoja y los que señala la guía (un instrumento cuenta como su equipo).
   const focoPaso = useMemo(() => {
     const f = new Set<string>(equiposPaso);

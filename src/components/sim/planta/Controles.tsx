@@ -5,11 +5,10 @@
 // con borde azul y «abierta»; cerrada = círculo rojo relleno y «cerrada».
 
 import { useEffect, useState } from "react";
-import { lecturas, type Accion, type Lectura, type Resultado, type State } from "@/sim/vidrio";
+import { lecturas, producto, type Accion, type Lectura, type Resultado, type State } from "@/sim/vidrio";
 import type { ReguladoraId, ValvulaId } from "@/sim/vidrio";
 import { infoValvula, type AccionCampo } from "./fichas";
 import { num } from "./formato";
-import { P } from "@/sim/vidrio/parametros";
 
 type Hacer = (a: Accion) => Resultado;
 
@@ -196,13 +195,13 @@ export function AccionCtl({ que, s, hacer, destacado = false }: { que: AccionCam
       );
     case "saco":
       return (
-        <Fila titulo={`Sacos de ácido salicílico cargados: ${s.registros.sacos} de ${P.sacos}${tarea("saco") ? " (cargando uno…)" : ""}`} destacado={destacado}>
-          <Btn onClick={() => hacer({ tipo: "cargarSaco" })} disabled={tarea("saco")}>Cargar un saco de 20 kg</Btn>
+        <Fila titulo={`Sacos de ${producto(s).mp.nombre} cargados: ${s.registros.sacos} de ${producto(s).mp.sacos}${tarea("saco") ? " (cargando uno…)" : ""}`} destacado={destacado}>
+          <Btn onClick={() => hacer({ tipo: "cargarSaco" })} disabled={tarea("saco")}>Cargar un saco de {producto(s).mp.saco} kg</Btn>
         </Fila>
       );
     case "sembrar":
       return (
-        <Fila titulo={s.registros.siembra ? `Sembrado: ${num(s.registros.siembra.kg, 1)} kg` : "Semilla de AAS (1,5 kg)"} destacado={destacado}>
+        <Fila titulo={s.registros.siembra ? `Sembrado: ${num(s.registros.siembra.kg, 1)} kg` : `Semilla de ${producto(s).corto} (1,5 kg)`} destacado={destacado}>
           <Btn onClick={() => hacer({ tipo: "sembrar", kg: 1.5 })} disabled={!!s.registros.siembra}>Echar la semilla</Btn>
         </Fila>
       );

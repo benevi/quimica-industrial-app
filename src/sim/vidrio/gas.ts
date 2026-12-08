@@ -2,7 +2,7 @@
 // nitrógeno, venteos, colector de vacío con P-531, boca de carga, esferas de vidrio y filtro-secador.
 // Método de v2 (`src/sim/reactor/v2/fisica.ts`): P = (n_N₂ + n_O₂)·R·T/V_gas + p_vapor(Raoult).
 
-import { fraccionAceticoVapor, hVap, capCalor } from "./materia";
+import { fraccionAceticoVapor, hVap, capCalor, solidos } from "./materia";
 import { P, pSatAcetico } from "./parametros";
 import {
   activa, alarma, ap, nuevoEvento, o2R, pEsfera, pFN, pIncondR, pR, pVaporR, sinCorriente, volGasEsfera,
@@ -242,7 +242,7 @@ export function gases(s: State, dt: number) {
     }
   }
   // Soplado: con la torta sin líquido encima y el filtrado abierto, el N₂ atraviesa la torta
-  if (ap(s, "HV-551F") > 0.05 && (s.interno.fnLibre ?? 0) < 1 && s.rec["FN-551"].m.aasS > 1) {
+  if (ap(s, "HV-551F") > 0.05 && (s.interno.fnLibre ?? 0) < 1 && solidos(s.rec["FN-551"].m) > 1) {
     const dp = pFN(s) - P.pAtm;
     if (dp > 0) sacar(gf, Math.min(2 * dp * dt, molesPara(dp, Vf, Tf) * 0.5));
   }

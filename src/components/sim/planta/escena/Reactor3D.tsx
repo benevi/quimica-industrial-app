@@ -7,7 +7,7 @@ import { RoundedBox } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { niveles, type State } from "@/sim/vidrio";
+import { claves, niveles, producto, type State } from "@/sim/vidrio";
 import { P } from "@/sim/vidrio/parametros";
 import { ACERO, ACERO_OSCURO, AZUL_EQUIPO, BLANCO, ESMALTE, ESMALTE_PIEZA, PINTURA, azar, texturaPunto, torno } from "./comun";
 import { EQ, R, Y_ENTREPLANTA, nivelR, radioR, yTapa } from "./disposicion";
@@ -235,7 +235,7 @@ export function Reactor3D({ s, vivo, animar, pulsar, luz }: { s: State; vivo: Re
   matCamisa.color.set(tinte);
 
   // Líquido
-  const cristal = s.rec["R-501"].m.aasS;
+  const cristal = s.rec["R-501"].m[claves(s).prS];
   const fCristal = Math.min(1, cristal / KG_LECHOSO);
   const { color, opacidad } = colorLiquido(nv.aspecto, fCristal);
   const matLiq = useMemo(() => new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.15, metalness: 0, side: THREE.DoubleSide, depthWrite: false }), []);
@@ -336,7 +336,7 @@ export function Reactor3D({ s, vivo, animar, pulsar, luz }: { s: State; vivo: Re
 
   // Sacos: los que quedan en el palé y el que se está cargando
   const cargando = s.tareas.find((x) => x.tipo === "saco");
-  const quedan = Math.max(0, P.sacos - s.registros.sacos - (cargando ? 1 : 0));
+  const quedan = Math.max(0, producto(s).mp.sacos - s.registros.sacos - (cargando ? 1 : 0));
   const sembrando = s.tareas.find((x) => x.tipo === "sembrar");
   const bc = EQ.bocaCarga;
 

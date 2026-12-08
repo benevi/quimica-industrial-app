@@ -6,13 +6,14 @@
 import { libreCesta, libreFN } from "./aislamiento";
 import { infoAveria } from "./averias";
 import { tCamisa } from "./camisa";
-import { CAMPOS, VERIFICACION, camposDe, valorParaAnotar } from "./hoja";
+import { VERIFICACION, camposDe, camposLote, valorParaAnotar } from "./hoja";
 import { actuarEn, nuevoLote, paso } from "./motor";
 import { sobresaturacion } from "./materia";
 import { pEsfera, pFN, pR, tMasaSonda, vol } from "./nucleo";
 import { P } from "./parametros";
 import { pasoActual } from "./pasos";
-import type { Accion, OpcionesLote, PasoId, Resultado, State, ValvulaId } from "./tipos";
+import { producto } from "./productos";
+import type { Accion, OpcionesLote, PasoId, ProductoId, Resultado, State, ValvulaId } from "./tipos";
 
 export type Operador = {
   s: State;
@@ -33,6 +34,8 @@ export type Operador = {
 };
 
 const ATM = P.pAtm;
+/** Caudal de la adición (L/h): que dure algo más de una hora. */
+const caudalAdicion = (s: State) => (producto(s).id === "paracetamol" ? 180 : 165);
 /** Litros de ácido acético que se destilan (centro de la casilla de la hoja). */
 const DESTILADO = 300;
 /** Litros de ácido acético de la limpieza. */
@@ -76,7 +79,7 @@ export function crearOperador(s: State, responder = true): Operador {
       else op.hacer({ tipo: "anotar", campo, valor: v });
     },
     firma(p) {
-      for (const c of camposDe(p)) {
+      for (const c of camposDe(p, s)) {
         if (c.opcional || s.hoja.entradas[c.id]) continue;
         op.anota(c.id);
       }
@@ -90,7 +93,7 @@ export function crearOperador(s: State, responder = true): Operador {
 const fmtT = (t: number) => `${(t / 3600).toFixed(2)} h`;
 
 /** Casillas de hora que se anotan en el momento (contemporáneo). La hora de fin de la carga de ácido acético, al final. */
-const AL_MOMENTO = CAMPOS.filter((c) => c.cuando && c.id !== "acetico.fin");
+const alMomento = (s: State) => camposLote(s).filter((c) => c.cuando && c.id !== "acetico.fin");
 
 /** Lo que hace el operador cada segundo además del guion: manta de N₂, horas al momento y averías. */
 function vigilar(op: Operador) {
@@ -104,7 +107,7 @@ function vigilar(op: Operador) {
   // Horas y resultados en cuanto pasan
   const pa = pasoActual(s);
   if (pa) {
-    for (const c of AL_MOMENTO) {
+    for (const c of alMomento(s)) {
       if (c.paso !== pa || s.hoja.entradas[c.id] || !c.cuando || c.cuando(s) === null) continue;
       if (c.real && c.real(s) === null) continue;
       op.anota(c.id);
@@ -116,10 +119,11 @@ function vigilar(op: Operador) {
 function averias(op: Operador) {
   const s = op.s;
   if (s.interno.opReanudar && s.camisa.agua >= P.volCamisa - 5) {
-    if (s.reguladoras["TV-501"].modo === "MAN") op.hacer({ tipo: "reguladora", id: "TV-501", modo: "AUTO", consigna: 63 });
-    if (tMasaSonda(s) <= 63.5) {
+    const ad = producto(s).adicion;
+    if (s.reguladoras["TV-501"].modo === "MAN") op.hacer({ tipo: "reguladora", id: "TV-501", modo: "AUTO", consigna: ad.consigna });
+    if (tMasaSonda(s) <= ad.consigna + 0.5) {
       s.interno.opReanudar = 0;
-      op.hacer({ tipo: "reguladora", id: "FV-511", modo: "AUTO", consigna: 165 });
+      op.hacer({ tipo: "reguladora", id: "FV-511", modo: "AUTO", consigna: caudalAdicion(s) });
       op.v("HV-511F", 100);
     }
   }
@@ -280,7 +284,8 @@ function ciclosReactor(op: Operador, n: number, pMax: number) {
 /** Carga ácido acético del PPV por vacío hasta `litros` en FQ-503 (empieza despacio hasta cubrir el tubo buzo). */
 function cargarAcetico(op: Operador, litros: number) {
   const s = op.s;
-  op.hacer({ tipo: "pinza", id: "ibc", conectada: true });
+  // El agua purificada viene de la red: no hay PPV que poner a tierra
+  if (producto(s).liquido.inflamable) op.hacer({ tipo: "pinza", id: "ibc", conectada: true });
   op.hacer({ tipo: "ponerACeroFQ503" });
   op.v("HV-532", 0);
   op.hacer({ tipo: "bombaVacio", marcha: true });
@@ -379,7 +384,7 @@ export const GUION: Record<PasoId, (op: Operador) => void> = {
     op.firma("inertizacion");
   },
   cargaAcetico(op) {
-    cargarAcetico(op, P.aceticoLote);
+    cargarAcetico(op, producto(op.s).liquido.litros);
     op.anota("acetico.fin");
     romperVacioR(op);
     op.firma("cargaAcetico");
@@ -389,7 +394,7 @@ export const GUION: Record<PasoId, (op: Operador) => void> = {
     abrirBoca(op);
     op.v("HV-532", 0);
     op.hacer({ tipo: "agitador", marcha: true, rpm: 25 });
-    for (let i = 0; i < P.sacos; i++) {
+    for (let i = 0; i < producto(s).mp.sacos; i++) {
       op.hacer({ tipo: "cargarSaco" });
       op.hasta(() => !s.tareas.some((x) => x.tipo === "saco"), 600, "saco");
     }
@@ -408,12 +413,15 @@ export const GUION: Record<PasoId, (op: Operador) => void> = {
     op.hasta(() => tMasaSonda(s) >= 25, 3 * 3600, "masa a 25 °C");
     op.hacer({ tipo: "reguladora", id: "PCV-501", consigna: 2 });
     op.hasta(() => tMasaSonda(s) >= 40, 3 * 3600, "masa a 40 °C");
-    op.hacer({ tipo: "reguladora", id: "PCV-501", consigna: 3 });
-    op.hasta(() => tMasaSonda(s) >= 50, 3 * 3600, "masa a 50 °C");
+    const pr = producto(s);
+    if (pr.tCalentar >= 55) {
+      op.hacer({ tipo: "reguladora", id: "PCV-501", consigna: 3 });
+      op.hasta(() => tMasaSonda(s) >= pr.tCalentar - 10, 3 * 3600, `masa a ${pr.tCalentar - 10} °C`);
+    }
     op.hacer({ tipo: "reguladora", id: "PCV-501", consigna: 1 });
-    op.hasta(() => tMasaSonda(s) >= 59.5, 3 * 3600, "masa a 60 °C");
+    op.hasta(() => tMasaSonda(s) >= pr.tCalentar - 0.5, 3 * 3600, `masa a ${pr.tCalentar} °C`);
     cerrarVapor(op);
-    op.hasta(() => s.rec["R-501"].m.salicilicoS < 1, 4 * 3600, "sólido disuelto");
+    if (pr.disuelveAlCalentar) op.hasta(() => s.rec["R-501"].m[pr.claves.mpS] < 1, 4 * 3600, "sólido disuelto");
     op.firma("calentar");
   },
   prepararHV511(op) {
@@ -423,8 +431,9 @@ export const GUION: Record<PasoId, (op: Operador) => void> = {
   },
   adicion(op) {
     const s = op.s;
-    camisaAgua(op, 63);
-    op.hacer({ tipo: "reguladora", id: "FV-511", modo: "AUTO", consigna: 165 });
+    const pr = producto(s);
+    camisaAgua(op, pr.adicion.consigna);
+    op.hacer({ tipo: "reguladora", id: "FV-511", modo: "AUTO", consigna: caudalAdicion(s) });
     op.v("HV-511F", 100);
     op.hasta(() => s.registros.finAdicion !== null, 6 * 3600, "fin de la adición");
     op.v("HV-511F", 0);
@@ -434,17 +443,19 @@ export const GUION: Record<PasoId, (op: Operador) => void> = {
   },
   postreaccion(op) {
     const s = op.s;
-    // Vapor a 0,5 bar g hasta 79 °C; luego se cierra: la masa apenas se enfría en una hora
+    // Vapor a 0,5 bar g hasta 1 °C por encima del mínimo (79 °C el AAS, 56 °C el paracetamol); luego se cierra: la masa
+    // apenas se enfría en una hora
+    const tMin = producto(s).post.tMin;
     camisaVapor(op, 0.5);
-    op.hasta(() => tMasaSonda(s) >= 79, 3 * 3600, "masa a 79 °C");
+    op.hasta(() => tMasaSonda(s) >= tMin + 1, 3 * 3600, `masa a ${tMin + 1} °C`);
     cerrarVapor(op);
-    op.hasta(() => s.registros.tiempoPost >= 61 * 60 || tMasaSonda(s) < 78.3, 2 * 3600, "una hora a 78 °C o más");
+    op.hasta(() => s.registros.tiempoPost >= 61 * 60 || tMasaSonda(s) < tMin + 0.3, 2 * 3600, `una hora a ${tMin} °C o más`);
     if (s.registros.tiempoPost < 61 * 60) {
       // Se ha enfriado antes de la hora: un toque de vapor
       camisaVapor(op, 0.5);
-      op.hasta(() => tMasaSonda(s) >= 79.5, 3600, "masa a 79,5 °C");
+      op.hasta(() => tMasaSonda(s) >= tMin + 1.5, 3600, `masa a ${tMin + 1.5} °C`);
       cerrarVapor(op);
-      op.hasta(() => s.registros.tiempoPost >= 61 * 60, 2 * 3600, "una hora a 78 °C o más");
+      op.hasta(() => s.registros.tiempoPost >= 61 * 60, 2 * 3600, `una hora a ${tMin} °C o más`);
     }
     op.firma("postreaccion");
   },
@@ -498,6 +509,17 @@ export const GUION: Record<PasoId, (op: Operador) => void> = {
   },
   cristalizacion(op) {
     const s = op.s;
+    if (producto(s).id === "paracetamol") {
+      // La camisa se llena despacio de agua de torre (sin golpe de frío) y luego baja en rampa
+      camisaAgua(op, tMasaSonda(s));
+      op.hacer({ tipo: "reguladora", id: "TV-501", modo: "MAN", salida: 3 });
+      op.hasta(() => s.camisa.agua >= P.volCamisa - 5, 3 * 3600, "camisa llena de agua");
+      op.hacer({ tipo: "reguladora", id: "TV-501", modo: "AUTO", consigna: 30, rampa: 8 });
+      op.hasta(() => s.registros.hora30 !== null, 10 * 3600, "masa a 30 °C");
+      op.hasta(() => s.t >= (s.registros.finMantenimiento ?? 0), 3 * 3600, "hora de mantenimiento a 30 °C");
+      op.firma("cristalizacion");
+      return;
+    }
     aguaAlReactor(op, 200, 17);
     llenarEsfera(op, "HV-512", 190);
     // La camisa se llena despacio de agua de torre mientras entra el resto del agua: sin golpe de frío
@@ -561,7 +583,7 @@ export const GUION: Record<PasoId, (op: Operador) => void> = {
     op.hacer({ tipo: "palasFN", giro: true, abajo: true });
     op.v("HV-551D", 100);
     op.espera(10);
-    while (s.rec["FN-551"].m.aasS > P.talonFN + 0.5) {
+    while (s.rec["FN-551"].m[producto(s).claves.prS] > P.talonFN + 0.5) {
       const r = op.hacer({ tipo: "envasarBidon" }, true);
       if (!r.ok) {
         op.fallos.push(`envasado: ${r.mensaje}`);
@@ -585,16 +607,16 @@ export const GUION: Record<PasoId, (op: Operador) => void> = {
     op.v("HV-522", 100);
     op.v("HV-532", 100);
     camisaVapor(op, 1);
-    op.hasta(() => tMasaSonda(s) >= 25, 3 * 3600, "ácido acético de limpieza a 25 °C");
+    op.hasta(() => tMasaSonda(s) >= 25, 3 * 3600, "líquido de limpieza a 25 °C");
     op.hacer({ tipo: "reguladora", id: "PCV-501", consigna: 2 });
-    op.hasta(() => tMasaSonda(s) >= 40, 3 * 3600, "ácido acético de limpieza a 40 °C");
+    op.hasta(() => tMasaSonda(s) >= 40, 3 * 3600, "líquido de limpieza a 40 °C");
     op.hacer({ tipo: "reguladora", id: "PCV-501", consigna: 3 });
     op.hasta(() => s.registros.reflujoLimpieza >= 31 * 60, 4 * 3600, "30 min de reflujo de limpieza");
     vaciarCamisa(op);
     op.v("HV-522", 0);
     op.v("HV-541", 100);
     op.v("HV-506", 100);
-    op.hasta(() => vol(s, "R-501") < 50, 3600, "vaciar el ácido acético de limpieza");
+    op.hasta(() => vol(s, "R-501") < 50, 3600, "vaciar el líquido de limpieza");
     op.hacer({ tipo: "agitador", marcha: false });
     op.hasta(() => vol(s, "R-501") < 0.05, 3600, "reactor vacío");
     op.v("HV-506", 0);
@@ -738,7 +760,7 @@ function descargaCentrifuga(op: Operador) {
       const obj = libre > 200 ? 0 : libre < 120 ? 60 : s.valvulas["HV-552"].obj;
       if (obj !== s.valvulas["HV-552"].obj) op.v("HV-552", obj);
       if (vol(s, "R-501") < 60 && s.agitador.marcha) op.hacer({ tipo: "agitador", marcha: false });
-      return C.m.aasS >= P.cestaCap - 8 || s.registros.finDescarga !== null;
+      return C.m[producto(s).claves.prS] >= P.cestaCap - 8 || s.registros.finDescarga !== null;
     }, 4 * 3600, "carga de la cesta");
     op.v("HV-552", 0);
     op.v("HV-501N", 0);
@@ -832,6 +854,8 @@ export type ErrorClasico = {
   titulo: string;
   /** Paso al que hay que llegar con el lote bueno antes de cometer el error. */
   desde: PasoId;
+  /** Lotes en los que tiene sentido (por defecto, los dos). */
+  productos?: readonly ProductoId[];
   /** Comete el error y deja pasar el tiempo que haga falta para ver el efecto. Devuelve el resultado de la acción clave. */
   hacer: (op: Operador) => Resultado | null;
 };
@@ -867,7 +891,7 @@ export const ERRORES: readonly ErrorClasico[] = [
     },
   },
   {
-    id: "cargaFria", titulo: "Agua a 15 °C con la camisa a 5 bar g", desde: "destilacion",
+    id: "cargaFria", titulo: "Agua a 15 °C con la camisa a 5 bar g", desde: "destilacion", productos: ["aas"],
     hacer(op) {
       const s = op.s;
       llenarEsfera(op, "HV-512", 50);
@@ -914,7 +938,8 @@ export const ERRORES: readonly ErrorClasico[] = [
     },
   },
   {
-    id: "sinPostreaccion", titulo: "Saltarse la hora a 80 °C y tomar el IPC enseguida", desde: "postreaccion",
+    // En el paracetamol la acetilación es casi instantánea: el IPC saldría bien igual
+    id: "sinPostreaccion", titulo: "Saltarse la hora a 80 °C y tomar el IPC enseguida", desde: "postreaccion", productos: ["aas"],
     hacer(op) {
       const s = op.s;
       op.firma("postreaccion");
@@ -924,7 +949,7 @@ export const ERRORES: readonly ErrorClasico[] = [
     },
   },
   {
-    id: "aguaEnCaliente", titulo: "Echar la primera agua con la masa a 80 °C y dejarla caliente", desde: "antidisolvente",
+    id: "aguaEnCaliente", titulo: "Echar la primera agua con la masa a 80 °C y dejarla caliente", desde: "antidisolvente", productos: ["aas"],
     hacer(op) {
       const s = op.s;
       op.hacer({ tipo: "agitador", marcha: true, rpm: 60 });
@@ -938,7 +963,7 @@ export const ERRORES: readonly ErrorClasico[] = [
     },
   },
   {
-    id: "sinPinza", titulo: "Carga de ácido acético sin la pinza de tierra", desde: "cargaAcetico",
+    id: "sinPinza", titulo: "Carga de ácido acético sin la pinza de tierra", desde: "cargaAcetico", productos: ["aas"],
     hacer(op) {
       const s = op.s;
       op.hacer({ tipo: "bombaVacio", marcha: true });
@@ -986,6 +1011,7 @@ export const ERRORES: readonly ErrorClasico[] = [
 export function cometerError(id: string, opciones: OpcionesLote = {}) {
   const e = ERRORES.find((x) => x.id === id);
   if (!e) throw new Error(`No existe el error ${id}`);
+  if (e.productos && !e.productos.includes(opciones.producto ?? "aas")) throw new Error(`El error ${id} no es de este lote`);
   const s = nuevoLote(opciones);
   const op = crearOperador(s);
   correrHasta(op, e.desde);

@@ -9,26 +9,28 @@
 import { P } from "./parametros";
 import { capCalor } from "./materia";
 import { alarma, nuevoEvento, sinCorriente, tMasaSonda, vol } from "./nucleo";
+import { producto } from "./productos";
 import type { State } from "./tipos";
 
 /** Mensaje de cada enclavamiento, para explicar por qué no deja hacer algo. */
 export const ENCLAVAMIENTOS = {
   vapor: "Sin agitación, o con menos de 600 L en el reactor, el vapor calentaría una pared sin líquido que la moje: el vidrio sufre y la masa se quema en la pared.",
-  boca: "Con vacío la boca aspiraría aire y lo de fuera; con presión saldrían vapores de ácido acético a la cara del operador. Primero lleva el reactor a presión atmosférica con N₂.",
+  boca: "Con vacío la boca aspiraría aire y lo de fuera; con presión saldrían vapores del reactor a la cara del operador. Primero lleva el reactor a presión atmosférica con N₂.",
   fondo: "Con vapor en la camisa, el producto que sale por la válvula de fondo puede hervir en la línea y el vidrio del fondo se calienta sin líquido. Cierra el vapor y quita la presión de la camisa.",
-  reaccion: "La masa pasó de 71 °C durante la reacción: se corta la dosificación y el vapor para que el anhídrido acumulado no la caliente más.",
+  reaccion: "La masa pasó del límite de temperatura muy alta durante la reacción: se corta la dosificación y el vapor para que el anhídrido acumulado no la caliente más.",
   choque: "Lo que entraba estaba fuera de la gráfica del vidrio: se cierran las reguladoras de la camisa. El vidrio queda pendiente de inspección.",
   agitador: "El agitador no arranca con menos de 600 L: las palas cortarían la superficie y el vidrio se daña.",
 } as const;
 
-/** Subida adiabática (K) que daría lo que queda por reaccionar: anhídrido con ácido salicílico, o anhídrido con agua. */
+/** Subida adiabática (K) que daría lo que queda por reaccionar: anhídrido con la materia prima, o anhídrido con agua. */
 export function potencialAdiabatico(s: State) {
   const R = s.rec["R-501"];
   const m = R.m;
+  const pr = producto(s);
   const nAn = m.anhidrido / P.mmAnhidrido;
-  const nS = (m.salicilico + m.salicilicoS) / P.mmSalicilico;
+  const nS = (m[pr.claves.mp] + m[pr.claves.mpS]) / pr.mp.mm;
   const nW = m.agua / P.mmAgua;
-  const q = Math.min(nAn, nS) * P.dHr + Math.min(Math.max(0, nAn - nS), nW) * P.dHh;
+  const q = Math.min(nAn, nS) * pr.dHr + Math.min(Math.max(0, nAn - nS), nW) * P.dHh;
   return q / (capCalor(m) + P.cParedR);
 }
 
@@ -44,10 +46,11 @@ export function permisoVapor(s: State) {
 export function seguridad(s: State) {
   const T = s.rec["R-501"].T;
   const reac = enReaccion(s);
-  // En reacción, límites cerca de la ventana de 60–65 °C (la subida adiabática de toda la carga es de unos 13 K: VE);
-  // fuera de reacción, por encima del reflujo del ácido acético de la limpieza (unos 118 °C)
-  const tah = reac ? 67 : 122;
-  const tahh = reac ? 71 : 128;
+  // En reacción, límites cerca de la ventana de la adición (AAS: 60–65 °C, TAH 67 y TAHH 71; paracetamol: 50–60 °C, TAH 65
+  // y TAHH 72; VE); fuera de reacción, por encima del reflujo de la limpieza (unos 118 °C el ácido acético, 100 °C el agua)
+  const pr = producto(s);
+  const tah = reac ? pr.tah : pr.limpieza.tReflujo + 4;
+  const tahh = reac ? pr.tahh : pr.limpieza.tReflujo + 10;
   const tSonda = tMasaSonda(s);
   alarma(s, "TAH-501", tSonda > tah || T > tah + 3);
   const muyAlta = T > tahh;

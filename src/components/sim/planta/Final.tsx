@@ -7,7 +7,7 @@ import Link from "next/link";
 import { MisionesAviso } from "@/components/certs/MisionesAviso";
 import { Card, PageHeader, btn } from "@/components/ui";
 import { misionesLoteVidrio } from "@/sim/misiones";
-import { TEORICO, cierreBalance, encontrado, entradas, revisar, type Gravedad, type State } from "@/sim/vidrio";
+import { cierreBalance, producto, teorico, encontrado, entradas, revisar, type Gravedad, type State } from "@/sim/vidrio";
 import { num } from "./formato";
 
 const GRAV: Record<Gravedad, { forma: string; titulo: string; cls: string }> = {
@@ -21,7 +21,8 @@ export function Final({ s, onVolver, onNuevo }: { s: State; onVolver: () => void
   const e = entradas(s);
   const f = encontrado(s);
   const cierre = cierreBalance(s);
-  const rend = (s.envasado.kg / TEORICO) * 100;
+  const teo = teorico(s);
+  const rend = (s.envasado.kg / teo) * 100;
   const crit = r.hallazgos.some((h) => h.grav === "crítica");
   const may = r.hallazgos.some((h) => h.grav === "mayor");
   return (
@@ -65,7 +66,7 @@ export function Final({ s, onVolver, onNuevo }: { s: State; onVolver: () => void
           ))}
         </div>
         <p className="-mt-2 text-sm text-muted">
-          Rendimiento teórico: <span className="font-mono">{num(TEORICO, 1)} kg</span> de AAS. Encontrado (lo que queda en los equipos más lo que ha salido):{" "}
+          Rendimiento teórico: <span className="font-mono">{num(teo, 1)} kg</span> de {producto(s).corto}. Encontrado (lo que queda en los equipos más lo que ha salido):{" "}
           <span className="font-mono">{num(f, 0)} kg</span>.
         </p>
 

@@ -4,10 +4,11 @@
 // del condensado (SG-522 al reactor, SG-523 al receptor).
 
 import {
-  CP, RHO, aasSoluble, capCalor, disolvente, fraccionAceticoVapor, hVap, kg, litros, masa, mezclar, sacarKg,
-  sacarLitros, salicilicoSoluble, sobresaturacion, tEbullicion,
+  CP, RHO, capCalor, disolvente, fraccionAceticoVapor, hVap, kg, litros, masa, mezclar, mpSoluble, productoSoluble,
+  sacarKg, sacarLitros, sobresaturacion, tEbullicion,
 } from "./materia";
-import { P, kHidrolisisAAS, kHidrolisisAnh, kReaccion } from "./parametros";
+import { P, kHidrolisisAAS, kHidrolisisAnh, kReaccion, kReaccionPcm } from "./parametros";
+import { producto } from "./productos";
 import { pUltimoBomba } from "./gas";
 import { tAguaTorre } from "./camisa";
 import {
@@ -60,34 +61,38 @@ export function trasvases(s: State, dt: number) {
   const pRe = pR(s);
   const ocupado = (tipo: string) => s.tareas.some((x) => x.tipo === tipo);
 
-  // 1. Ácido acético del PPV (el IBC de otras plantas) al reactor por vacío, con la lanza y el contador FQ-503
+  // 1. Líquido de la carga al reactor por vacío, con el contador FQ-503: ácido acético del PPV (el IBC de otras plantas),
+  // con la lanza, o agua purificada de la red en el lote de paracetamol
+  const pr = producto(s);
+  const liq = pr.claves.liq;
   const aAc = ap(s, "HV-503");
   if (aAc > 0) {
-    const H = metros(P.pAtm - pRe, RHO.acetico) - P.zAcetico;
+    const H = metros(P.pAtm - pRe, RHO[liq]) - P.zAcetico;
     const Q = Math.min(caudal(P.cvAcetico, aAc, H), s.ibcLitros / dt);
     if (Q > 0 && !ocupado("ibc")) {
       const L = Q * dt;
-      s.ibcLitros -= L;
+      if (pr.liquido.recipiente !== null) s.ibcLitros -= L;
       s.fq503 += L;
-      const m = masa({ acetico: L * RHO.acetico });
-      reg.entradaAcetico += m.acetico;
+      const m = masa({ [liq]: L * RHO[liq] });
+      reg.entradaAcetico += m[liq];
       const sinBuzo = vol(s, "R-501") < P.tuboBuzo;
-      mezclar(R, m, P.tPPV, P.cParedR);
+      mezclar(R, m, pr.liquido.T, P.cParedR);
       cau["IBC-R501"] = Q * 60; // L/min
       if (reg.iniCargaAcetico === null) reg.iniCargaAcetico = s.t;
       if (sinBuzo) reg.caudalMaxSinBuzo = Math.max(reg.caudalMaxSinBuzo, Q * 60);
-      if (!s.pinzas.ibc) {
+      // El agua no arde: la pinza de tierra y el tubo buzo solo cuentan con el ácido acético
+      if (pr.liquido.inflamable && !s.pinzas.ibc) {
         reg.sinPinza += dt;
         estatica(s, "Carga de ácido acético sin la pinza de tierra del PPV conectada.");
       }
-      if (sinBuzo && Q * 60 > 30) estatica(s, `Carga de ácido acético a ${Math.round(Q * 60)} L/min con el tubo buzo sin cubrir (máximo 30 de la SOP).`);
+      if (pr.liquido.inflamable && sinBuzo && Q * 60 > 30) estatica(s, `Carga de ácido acético a ${Math.round(Q * 60)} L/min con el tubo buzo sin cubrir (máximo 30 de la SOP).`);
       s.interno.cargandoAcetico = 1;
     } else if (H > 0 && s.ibcLitros <= 0.01 && !ocupado("ibc")) {
       // PPV vacío con la válvula abierta: el vacío aspira aire por la lanza
       const n = 2 * aAc * dt;
       s.gasR.nO2 += n * P.o2Aire;
       s.gasR.nN2 += n * (1 - P.o2Aire);
-      if (!s.interno.aireIBC && R.m.acetico > 50) {
+      if (!s.interno.aireIBC && R.m.acetico > 50 && pr.liquido.inflamable) {
         reg.aireConDisolvente++;
         nuevoEvento(s, "El PPV se ha vaciado con la válvula abierta: entra aire por la lanza.", "aviso");
       }
@@ -208,9 +213,10 @@ export function trasvases(s: State, dt: number) {
         const agitado = s.agitador.rpm > 5;
         const m = sacarLitros(R.m, Q * dt);
         if (!agitado && VR > 100) {
-          const queda = m.aasS * 0.7;
-          m.aasS -= queda;
-          R.m.aasS += queda;
+          const prS = producto(s).claves.prS;
+          const queda = m[prS] * 0.7;
+          m[prS] -= queda;
+          R.m[prS] += queda;
         }
         mezclar(s.rec[dest], m, R.T);
         cau["R501-FONDO"] = Q * 3600;
@@ -259,13 +265,18 @@ export function estaticaAgitacion(s: State, dt: number) {
     s.registros.agitacionAltaCarga += dt;
     estatica(s, `Carga de sólido con el agitador a ${Math.round(rpm)} rpm (máximo 30 de la SOP).`);
   }
-  const cristalizando = R.m.aasS > 5 && s.registros.siembra !== null && s.registros.finDescarga === null;
+  const cristalizando = R.m[producto(s).claves.prS] > 5 && enCristalizacion(s) && s.registros.finDescarga === null;
   if (cristalizando && rpm > 80) {
     s.registros.agitacionAltaCrist += dt;
     estatica(s, `Cristalización con el agitador a ${Math.round(rpm)} rpm (máximo 80 de la SOP).`);
   }
   alarma(s, "ESD-501", s.t - (s.interno.estaticaT ?? -1e9) < 30);
 }
+
+/** Desde cuándo hay cristal en el reactor a propósito: tras la siembra (AAS) o desde la adición, porque el paracetamol
+ * cristaliza en el agua al formarse. */
+export const enCristalizacion = (s: State) =>
+  producto(s).id === "paracetamol" ? s.registros.iniAdicion !== null : s.registros.siembra !== null;
 
 /* ───────────────────────────── Química ───────────────────────────── */
 
@@ -280,35 +291,48 @@ export function quimica(s: State, dt: number): number {
 
 /** La misma química en cualquier recipiente (el agua y el anhídrido también se encuentran en el FN-551 y en T-541). */
 export function quimicaEn(s: State, rec: { m: Masa; T: number }, dt: number, rpm: number): number {
+  const prod = producto(s);
+  const pid = prod.id;
+  const { mpS, mp, pr, prS } = prod.claves;
   const m = rec.m;
   const T = rec.T;
   const esR = rec === s.rec["R-501"];
   const agit = rpm > 5 ? Math.min(1, 0.3 + rpm / 60) : 0.1;
   const { d, w } = disolvente(m);
-  // Disolución del ácido salicílico sólido mientras quepa (VE)
-  if (m.salicilicoS > 0 && d > 10) {
-    const cabe = salicilicoSoluble(m, T) - m.salicilico;
+  // Disolución de la materia prima sólida mientras quepa (VE): el ácido salicílico, más deprisa cuanto más caliente; el
+  // 4-aminofenol se disuelve poco en agua y se va disolviendo a medida que reacciona
+  if (m[mpS] > 0 && d > 10) {
+    const cabe = mpSoluble(m, T, pid) - m[mp];
     if (cabe > 0) {
-      const f = Math.max(0, Math.min(1, (T - 25) / 35));
-      const di = Math.min(m.salicilicoS, cabe, Math.max(m.salicilicoS * P.kDisolSal * f * agit * dt, 0.002 * dt * f));
-      m.salicilicoS -= di;
-      m.salicilico += di;
+      const f = pid === "paracetamol" ? 1 : Math.max(0, Math.min(1, (T - 25) / 35));
+      const kDis = pid === "paracetamol" ? P.kDisolAmf : P.kDisolSal;
+      const di = Math.min(m[mpS], cabe, Math.max(m[mpS] * kDis * f * agit * dt, 0.002 * dt * f));
+      m[mpS] -= di;
+      m[mp] += di;
     }
   }
   let q = 0;
-  // Acetilación: r = k · n(anhídrido) · x(salicílico sin acetilar); sin agitación, el anhídrido se queda en la zona de
-  // adición (VE)
-  if (m.anhidrido > 1e-6 && m.salicilico > 1e-6) {
+  // Acetilación: r = k · n(anhídrido) · x(materia prima sin acetilar); sin agitación, el anhídrido se queda en la zona de
+  // adición (VE). El ácido salicílico reacciona disuelto; el 4-aminofenol, disuelto o en suspensión (se disuelve a medida
+  // que se gasta)
+  const mmMp = prod.mp.mm;
+  const mmPr = prod.pr.mm;
+  const mpDisp = pid === "paracetamol" ? m[mp] + m[mpS] : m[mp];
+  if (m.anhidrido > 1e-6 && mpDisp > 1e-6) {
     const nAn = m.anhidrido / P.mmAnhidrido;
-    const nS = m.salicilico / P.mmSalicilico;
-    const nP = (m.aas + m.aasS) / P.mmAAS;
+    const nS = mpDisp / mmMp;
+    const nP = (m[pr] + m[prS]) / mmPr;
     const x = nS / (nS + nP);
-    const r = Math.min(kReaccion(T) * agit * nAn * x * dt, nAn, nS);
+    const k = pid === "paracetamol" ? kReaccionPcm(T) : kReaccion(T);
+    const r = Math.min(k * agit * nAn * x * dt, nAn, nS);
     m.anhidrido -= r * P.mmAnhidrido;
-    m.salicilico -= r * P.mmSalicilico;
-    m.aas += r * P.mmAAS;
+    const gasta = r * mmMp;
+    const deDisuelto = Math.min(m[mp], gasta);
+    m[mp] -= deDisuelto;
+    m[mpS] = Math.max(0, m[mpS] - (gasta - deDisuelto));
+    m[pr] += r * mmPr;
     m.acetico += r * P.mmAcetico;
-    q += r * P.dHr;
+    q += r * prod.dHr;
   }
   // Hidrólisis del anhídrido con el agua (desprende calor)
   if (m.anhidrido > 1e-6 && m.agua > 1e-6) {
@@ -319,10 +343,11 @@ export function quimicaEn(s: State, rec: { m: Masa; T: number }, dt: number, rpm
     m.agua -= r * P.mmAgua;
     m.acetico += 2 * r * P.mmAcetico;
     q += r * P.dHh;
-    if (esR && s.registros.anhidridoAlAgua === null) s.registros.anhidridoAlAgua = m.anhidrido + r * P.mmAnhidrido;
+    if (esR && s.registros.anhidridoAlAgua === null && pid === "aas") s.registros.anhidridoAlAgua = m.anhidrido + r * P.mmAnhidrido;
   }
-  // Hidrólisis del AAS disuelto: vuelve a ácido salicílico (calor despreciable)
-  if (m.aas > 1e-6 && m.agua > 1e-6 && w > 0) {
+  // Hidrólisis del AAS disuelto: vuelve a ácido salicílico (calor despreciable). El paracetamol es estable en estas
+  // condiciones (no se modela su hidrólisis)
+  if (pid === "aas" && m.aas > 1e-6 && m.agua > 1e-6 && w > 0) {
     const nP = m.aas / P.mmAAS;
     const r = Math.min(kHidrolisisAAS(T) * w * nP * dt, nP, m.agua / P.mmAgua);
     m.aas -= r * P.mmAAS;
@@ -330,46 +355,55 @@ export function quimicaEn(s: State, rec: { m: Masa; T: number }, dt: number, rpm
     m.salicilico += r * P.mmSalicilico;
     m.acetico += r * P.mmAcetico;
   }
-  // El ácido salicílico que no cabe disuelto precipita (con el AAS, impureza en la torta)
-  if (d > 5 && m.salicilico > 0) {
-    const sobra = m.salicilico - salicilicoSoluble(m, T);
+  // La materia prima que no cabe disuelta precipita (con el producto, impureza en la torta)
+  if (d > 5 && m[mp] > 0) {
+    const sobra = m[mp] - mpSoluble(m, T, pid);
     if (sobra > 0) {
       const k = Math.min(sobra, Math.max(0.01 * sobra * dt, 0.001 * dt));
-      m.salicilico -= k;
-      m.salicilicoS += k;
+      m[mp] -= k;
+      m[mpS] += k;
     }
   }
   // Cristalización (VE): crecimiento ∝ m^(2/3)·σ, disolución ∝ m·σ, nucleación espontánea por encima de la zona metaestable
   if (d > 5) {
-    const sigma = sobresaturacion(m, T);
+    const sigma = sobresaturacion(m, T, pid);
     const reg = s.registros;
-    if (m.aasS < 0.5 && sigma > P.nucleacion) {
-      const k = Math.min(m.aas, 2);
-      m.aas -= k;
-      m.aasS += k;
-      if (esR && !s.interno.finos) nuevoEvento(s, "Nucleación espontánea: aparecen cristales finos de golpe.", "aviso");
-      if (esR) s.interno.finos = 1;
-    } else if (esR && m.aasS > 0.01 && sigma > P.nucleacionSec) {
+    if (m[prS] < 0.5 && sigma > P.nucleacion) {
+      if (pid === "paracetamol") {
+        // En el lote de paracetamol es lo esperado: al formarse en el agua pasa de su solubilidad y cristaliza solo
+        const k = Math.max(Math.min(m[pr], 2), m[pr] - productoSoluble(m, T, pid) * (1 + P.turbidez));
+        m[pr] -= k;
+        m[prS] += k;
+        if (esR && !s.interno.nucleoPcm) nuevoEvento(s, "Empieza a cristalizar el paracetamol: la masa se vuelve blanca.");
+        if (esR) s.interno.nucleoPcm = 1;
+      } else {
+        const k = Math.min(m[pr], 2);
+        m[pr] -= k;
+        m[prS] += k;
+        if (esR && !s.interno.finos) nuevoEvento(s, "Nucleación espontánea: aparecen cristales finos de golpe.", "aviso");
+        if (esR) s.interno.finos = 1;
+      }
+    } else if (esR && m[prS] > 0.01 && sigma > P.nucleacionSec) {
       if (!s.interno.finos) nuevoEvento(s, "Nucleación secundaria: la sobresaturación es tan alta que salen finos.", "aviso");
       s.interno.finos = 1;
     }
-    if (m.aasS > 0.01) {
-      const eq = aasSoluble(m, T);
+    if (m[prS] > 0.01) {
+      const eq = productoSoluble(m, T, pid);
       if (sigma > 0) {
-        const g = Math.min(m.aas - eq, P.kCrec * Math.cbrt(m.aasS * m.aasS) * sigma * dt);
+        const g = Math.min(m[pr] - eq, P.kCrec * Math.cbrt(m[prS] * m[prS]) * sigma * dt);
         if (g > 0) {
-          m.aas -= g;
-          m.aasS += g;
+          m[pr] -= g;
+          m[prS] += g;
         }
       } else if (sigma < 0) {
-        const di = Math.min(m.aasS, eq - m.aas, P.kDisol * m.aasS * -sigma * dt);
+        const di = Math.min(m[prS], eq - m[pr], P.kDisol * m[prS] * -sigma * dt);
         if (di > 0) {
-          m.aasS -= di;
-          m.aas += di;
+          m[prS] -= di;
+          m[pr] += di;
         }
       }
     }
-    if (esR && reg.siembra !== null && reg.finDescarga === null) reg.sobresaturacionMax = Math.max(reg.sobresaturacionMax, sobresaturacion(m, T));
+    if (esR && enCristalizacion(s) && reg.finDescarga === null) reg.sobresaturacionMax = Math.max(reg.sobresaturacionMax, sobresaturacion(m, T, pid));
   }
   return q / dt;
 }
