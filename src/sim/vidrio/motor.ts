@@ -94,8 +94,8 @@ export function nuevoLote(opciones: OpcionesLote = {}): State {
     bombaVacio: false,
     boca: false,
     pinzas: { ibc: false, anhidrido: false },
-    // Sin recipiente (agua de la red), el contador de lo que queda no se gasta
-    ibcLitros: pr.liquido.recipiente ?? 1e6,
+    // Sin recipiente (agua de la red) no hay PPV: el límite lo da liquidoDisponible()
+    ibcLitros: pr.liquido.recipiente ?? 0,
     ibcUsados: 1,
     anhidridoContenedor: pr.anhidridoBidon,
     fq503: 0,

@@ -590,6 +590,13 @@ for (const grupo of GRUPOS) {
     UL.completarMovimiento(x);
     pieza(x.t - t1 < 5, n(`con PCV-501 forzada cerrada el reloj no sigue corriendo (${x.t - t1} s)`));
   }
+  // Ningún contador enseña ni guarda un número de relleno (el lote de paracetamol guardaba 1.000.000 L en un PPV que no usa)
+  {
+    const x = V.nuevoLote({ producto: "paracetamol" });
+    pieza(x.ibcLitros === 0, `paracetamol: el PPV no se usa y queda a 0 L (${x.ibcLitros})`);
+    pieza(!("LI-PPV" in V.lecturas(x)), "paracetamol: no hay lectura LI-PPV");
+    for (const l of Object.values(V.lecturas(x))) if (typeof l.valor === "number") pieza(Math.abs(l.valor) < 1e5, `paracetamol: ${l.tag} con un valor creíble (${l.valor})`);
+  }
   console.log(`Piezas por separado: ${piezas} comprobaciones en los dos lotes (40 válvulas, 3 reguladoras, bomba, agitador, centrífuga, filtro-secador, palé, PPV y las 25 acciones)`);
 }
 

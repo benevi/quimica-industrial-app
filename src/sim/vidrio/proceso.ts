@@ -8,7 +8,7 @@ import {
   sacarKg, sacarLitros, sobresaturacion, tEbullicion,
 } from "./materia";
 import { P, kHidrolisisAAS, kHidrolisisAnh, kReaccion, kReaccionPcm } from "./parametros";
-import { producto } from "./productos";
+import { liquidoDisponible, producto } from "./productos";
 import { pUltimoBomba } from "./gas";
 import { tAguaTorre } from "./camisa";
 import {
@@ -68,7 +68,7 @@ export function trasvases(s: State, dt: number) {
   const aAc = ap(s, "HV-503");
   if (aAc > 0) {
     const H = metros(P.pAtm - pRe, RHO[liq]) - P.zAcetico;
-    const Q = Math.min(caudal(P.cvAcetico, aAc, H), s.ibcLitros / dt);
+    const Q = Math.min(caudal(P.cvAcetico, aAc, H), liquidoDisponible(s) / dt);
     if (Q > 0 && !ocupado("ibc")) {
       const L = Q * dt;
       if (pr.liquido.recipiente !== null) s.ibcLitros -= L;
@@ -87,7 +87,7 @@ export function trasvases(s: State, dt: number) {
       }
       if (pr.liquido.inflamable && sinBuzo && Q * 60 > 30) estatica(s, `Carga de ácido acético a ${Math.round(Q * 60)} L/min con el tubo buzo sin cubrir (máximo 30 de la SOP).`);
       s.interno.cargandoAcetico = 1;
-    } else if (H > 0 && s.ibcLitros <= 0.01 && !ocupado("ibc")) {
+    } else if (H > 0 && liquidoDisponible(s) <= 0.01 && !ocupado("ibc")) {
       // PPV vacío con la válvula abierta: el vacío aspira aire por la lanza
       const n = 2 * aAc * dt;
       s.gasR.nO2 += n * P.o2Aire;
@@ -103,7 +103,7 @@ export function trasvases(s: State, dt: number) {
     if (s.interno.cargandoAcetico) reg.finCargaAcetico = s.t;
     s.interno.cargandoAcetico = 0;
   }
-  if (aAc <= 0 || s.ibcLitros > 0.01) s.interno.aireIBC = 0;
+  if (aAc <= 0 || liquidoDisponible(s) > 0.01) s.interno.aireIBC = 0;
 
   // 2. Llenado de las esferas por vacío
   const e511 = s.rec["HV-511"];

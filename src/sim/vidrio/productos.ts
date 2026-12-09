@@ -147,3 +147,8 @@ export function teorico(s: Pick<State, "producto">) {
   const p = producto(s);
   return ((p.mp.saco * p.mp.sacos) / p.mp.mm) * p.pr.mm;
 }
+
+/** Litros que quedan para cargar por HV-503: lo que queda en el PPV, o sin límite si el líquido llega de una línea (agua de la red). */
+export function liquidoDisponible(s: State): number {
+  return producto(s).liquido.recipiente === null ? Infinity : s.ibcLitros;
+}

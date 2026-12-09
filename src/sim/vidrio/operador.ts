@@ -12,7 +12,7 @@ import { sobresaturacion } from "./materia";
 import { pEsfera, pFN, pR, tMasaSonda, vol } from "./nucleo";
 import { P } from "./parametros";
 import { pasoActual } from "./pasos";
-import { producto } from "./productos";
+import { liquidoDisponible, producto } from "./productos";
 import type { Accion, OpcionesLote, PasoId, ProductoId, Resultado, State, ValvulaId } from "./tipos";
 
 export type Operador = {
@@ -297,13 +297,13 @@ function cargarAcetico(op: Operador, litros: number) {
   abrir();
   let vueltas = 0;
   while (s.fq503 < litros - 3 && vueltas++ < 20) {
-    op.hasta(() => s.ibcLitros < 15 || s.fq503 >= litros - (s.fq503 > litros - 30 ? 3 : 30) || (vol(s, "R-501") > P.tuboBuzo + 10 && s.valvulas["HV-503"].obj < 100), 7200, "carga de ácido acético");
+    op.hasta(() => liquidoDisponible(s) < 15 || s.fq503 >= litros - (s.fq503 > litros - 30 ? 3 : 30) || (vol(s, "R-501") > P.tuboBuzo + 10 && s.valvulas["HV-503"].obj < 100), 7200, "carga de ácido acético");
     if (s.fq503 >= litros - 30 && s.fq503 < litros - 3) {
       op.v("HV-503", 20);
-      op.hasta(() => s.fq503 >= litros - 1.5 || s.ibcLitros < 5, 3600, "final de la carga de ácido acético");
+      op.hasta(() => s.fq503 >= litros - 1.5 || liquidoDisponible(s) < 5, 3600, "final de la carga de ácido acético");
       if (s.fq503 >= litros - 1.5) break;
     }
-    if (s.ibcLitros < 15) {
+    if (liquidoDisponible(s) < 15) {
       op.v("HV-503", 0);
       op.espera(10);
       op.hacer({ tipo: "cambiarIBC" });

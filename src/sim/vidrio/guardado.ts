@@ -32,6 +32,8 @@ function migrar(s: State) {
   for (const r of Object.values(s.rec)) completar(r.m);
   completar(s.fn?.retenido);
   completar(s.cf?.retenido);
+  // Las partidas de paracetamol del 8 y 9/12/2026 guardaban 1.000.000 L en un PPV que ese lote no usa
+  if (s.producto === "paracetamol") s.ibcLitros = 0;
 }
 
 /** Lee una partida de un texto (copia de seguridad o almacenamiento). Devuelve null si no vale. */
