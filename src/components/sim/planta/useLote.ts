@@ -32,6 +32,13 @@ export type Lote = {
   repintar: () => void;
 };
 
+/** Hay una válvula que no ha llegado a su posición o un agitador que no ha llegado a su velocidad. */
+export function hayMovimiento(s: State): boolean {
+  for (const v of Object.values(s.valvulas)) if (Math.abs(v.pos - v.obj) > 1e-6) return true;
+  const a = s.agitador;
+  return Math.abs(a.rpm - (a.marcha ? a.consigna : 0)) > 1e-6;
+}
+
 /** `debeParar` se consulta mientras se corre «hasta el próximo evento» (p. ej. cuando la guía pide tocar algo). */
 export function useLote(debeParar: React.RefObject<((s: State) => boolean) | null>): Lote {
   const sRef = useRef<State | null>(null);
@@ -43,6 +50,8 @@ export function useLote(debeParar: React.RefObject<((s: State) => boolean) | nul
   const [aviso, setAviso] = useState<Aviso | null>(null);
   const nAviso = useRef(0);
   const limite = useRef(8 * 3600);
+  const enMarcha = useRef(false);
+  enMarcha.current = corriendo || hastaEvento;
 
   const repintar = useCallback(() => setTick((t) => t + 1), []);
 
@@ -143,6 +152,12 @@ export function useLote(debeParar: React.RefObject<((s: State) => boolean) | nul
     if (!s) return { ok: false, mensaje: "No hay lote en marcha." };
     const r = actuarEn(s, a);
     if (!r.ok && r.mensaje) setAviso({ texto: r.mensaje, ok: false, n: ++nAviso.current });
+    // Con el reloj parado, una válvula o el agitador se quedarían a medio camino («abriendo…») para siempre: el
+    // operador tarda esos segundos en girar el volante, así que el reloj corre solo lo que dura el movimiento.
+    if (r.ok && !enMarcha.current) {
+      for (let n = 0; n < 30 && hayMovimiento(s); n++) avanzarEn(s, 1, true);
+      if (s.pausa) setPausa(tomarPausa(s)?.texto ?? null);
+    }
     setTick((t) => t + 1);
     return r;
   }, []);
