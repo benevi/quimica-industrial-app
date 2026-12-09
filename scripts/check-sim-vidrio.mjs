@@ -18,6 +18,7 @@ const log = (...a) => { if (VERBOSE) console.log(...a); };
 const t00 = Date.now();
 const h = (t) => (t / 3600).toFixed(1);
 const graves = (r) => r.hallazgos.filter((x) => x.grav !== "menor");
+const vol0 = (s, id) => V.niveles(s)[id].litros < 0.5;
 /** Lleva un lote bueno hasta media destilación a vacío (para mirar lecturas y medir el rendimiento). */
 function destilando(op) {
   OP.correrHasta(op, "destilacion");
@@ -259,6 +260,77 @@ for (const grupo of GRUPOS) {
   expect(V.leerPartida() === null && V.guardarPartida(s) === false, "8: sin almacenamiento no falla");
   V.borrarPartida();
   delete globalThis.localStorage;
+}
+
+/* ───────────────────────────── 10. Lote de paracetamol (16 pasos) ───────────────────────────── */
+{
+  expect(V.PASOS_PCM.length === 16 && V.PASOS_PCM.every((p, i) => p.n === i + 1), "10: el lote de paracetamol tiene 16 pasos numerados");
+  expect(!V.PASOS_PCM.some((p) => p.id === "destilacion" || p.id === "antidisolvente"), "10: sin destilación ni antidisolvente");
+  expect(Math.abs(V.teorico({ producto: "paracetamol" }) - 277.0) < 0.1, `10: rendimiento teórico 277,0 kg (${V.teorico({ producto: "paracetamol" }).toFixed(2)})`);
+  for (const destino of ["FN-551", "C-552"]) {
+    const t0 = Date.now();
+    const { s, op } = OP.loteBueno({ destino, producto: "paracetamol" });
+    const r = V.revisar(s);
+    const g = s.registros;
+    const rend = (s.envasado.kg / V.teorico(s)) * 100;
+    expect(s.lote.startsWith("PCM-") && s.producto === "paracetamol", `10 ${destino}: lote PCM (${s.lote})`);
+    expect(op.fallos.length === 0, `10 ${destino}: el operador automático no tiene fallos (${op.fallos.slice(0, 3).join(" | ")})`);
+    expect(V.pasoActual(s) === null && Object.keys(s.hoja.firmas).length === 16, `10 ${destino}: los 16 pasos firmados`);
+    expect(graves(r).length === 0, `10 ${destino}: sin hallazgos críticos ni mayores (${graves(r).map((x) => x.texto).join(" | ")})`);
+    expect(Math.abs(V.cierreBalance(s)) <= 0.5, `10 ${destino}: balance dentro de ±0,5 % (${V.cierreBalance(s).toFixed(3)} %)`);
+    expect(rend >= 85 && rend <= 96, `10 ${destino}: rendimiento entre 85 y 96 % (${rend.toFixed(1)} %)`);
+    const imp = V.salicilicoProducto(s);
+    expect(imp !== null && imp <= 0.005, `10 ${destino}: 4-aminofenol libre ≤ 50 ppm (${imp === null ? null : (imp * 1e4).toFixed(1)} ppm)`);
+    expect(g.tMaxAdicion >= 55 && g.tMaxAdicion <= 60, `10 ${destino}: adición a 55–60 °C como máximo (${g.tMaxAdicion?.toFixed(1)})`);
+    expect(g.tiempoPost >= 3600 && g.tPost <= 60, `10 ${destino}: mantenimiento de 1 h a 55–60 °C (${g.tPost?.toFixed(1)} °C)`);
+    expect(s.interno.nucleoPcm === 1 && !s.interno.finos, `10 ${destino}: el paracetamol cristaliza solo en la adición, sin finos`);
+    expect(g.destilado === 0 && g.siembra === null && vol0(s, "D-524"), `10 ${destino}: no destila ni se siembra`);
+    expect(Object.values(s.alarmas).every((a) => a.veces === 0), `10 ${destino}: ninguna alarma (${Object.entries(s.alarmas).filter(([, a]) => a.veces).map(([k]) => k)})`);
+    expect(g.estatica.length === 0 && g.choqueSOP.length === 0 && g.golpes.length === 0, `10 ${destino}: sin estática, choque térmico ni golpes`);
+    console.log(`Lote de paracetamol a ${destino}: ${h(s.t)} h, ${s.envasado.kg.toFixed(1)} kg, rendimiento ${rend.toFixed(1)} %, 4-aminofenol ${(imp * 1e4).toFixed(1)} ppm, LOD ${g.lodFinal?.toFixed(2)} %; simulado en ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  }
+  // Errores que tienen sentido en el lote de paracetamol
+  const ESPERADO_PCM = {
+    vaporSinEscalones: { alarma: "TSA-501", grav: "mayor", texto: /margen de choque térmico/ },
+    bypassVapor: { alarma: "TSAHH-501", grav: "crítica", texto: /Choque térmico fuera de la gráfica/ },
+    aguaConVapor: { alarma: "JHA-501", grav: "mayor", texto: /Golpe de ariete/ },
+    dosisRapida: { grav: "mayor", texto: /Adición en|llegó a .* en la adición/ },
+    sobrepresionEsfera: { alarma: "PSV-511", grav: "crítica", texto: /HV-511 llegó a/ },
+  };
+  for (const e of OP.ERRORES) {
+    if (e.productos && !e.productos.includes("paracetamol")) continue;
+    const { s, resultado } = OP.cometerError(e.id, { producto: "paracetamol" });
+    if (e.id === "bocaConVacio") {
+      expect(resultado && !resultado.ok, `10 ${e.id}: el enclavamiento no deja abrir la boca con vacío`);
+      continue;
+    }
+    const x = ESPERADO_PCM[e.id];
+    expect(!!x, `10 ${e.id}: hay resultado esperado en el lote de paracetamol`);
+    if (!x) continue;
+    if (x.alarma) expect(s.alarmas[x.alarma].veces > 0, `10 ${e.id}: salta ${x.alarma}`);
+    const r = V.revisar(s);
+    expect(r.hallazgos.some((y) => y.grav === x.grav && x.texto.test(y.texto)), `10 ${e.id}: hallazgo ${x.grav} «${x.texto}» (${r.hallazgos.map((y) => y.grav + ": " + y.texto).slice(0, 4).join(" | ")})`);
+  }
+  // Averías del lote (sin la de SG-523, que solo sale destilando)
+  const ids = V.averiasDe("paracetamol").map((a) => a.id);
+  expect(ids.length === 11 && !ids.includes("sg523Empanado"), "10: el lote de paracetamol tiene 11 averías posibles");
+  expect(V.cuandoAveria("poroVidrio", "paracetamol").includes("paso 16") && V.cuandoAveria("corte", "paracetamol").includes("paso 11"), "10: las averías dicen el paso del lote de paracetamol");
+  for (const grupo of [["vacioBomba", "faltaVapor", "sondaCongelada", "corte", "poroVidrio"], ["fugaN2", "purgador", "agitadorParado", "aguaCaliente", "laboratorio"], ["fv511Pegada"]]) {
+    const { s, op } = OP.loteBueno({ averias: grupo, destino: grupo.includes("corte") ? "C-552" : "FN-551", producto: "paracetamol" });
+    const r = V.revisar(s);
+    expect(op.fallos.length === 0, `10 ${grupo}: el lote termina (${op.fallos.slice(0, 2).join(" | ")})`);
+    expect(!r.hallazgos.some((x) => x.grav === "crítica"), `10 ${grupo}: sin hallazgos críticos (${r.hallazgos.filter((x) => x.grav === "crítica").map((x) => x.texto)})`);
+    for (const id of grupo) {
+      const a = s.averias.find((y) => y.id === id);
+      expect(a && a.desde !== null && a.estado === "resuelta" && a.respuesta !== null, `10 ${id}: aparece, se responde y se resuelve (${a?.estado})`);
+    }
+  }
+  // Una partida guardada antes del paracetamol (sin producto ni componentes nuevos) se lee como AAS
+  const viejo = JSON.parse(V.serializar(lotes["FN-551"].s));
+  delete viejo.s.producto;
+  for (const r of Object.values(viejo.s.rec)) for (const c of ["aminofenolS", "aminofenol", "pcm", "pcmS"]) delete r.m[c];
+  const p = V.deserializar(JSON.stringify(viejo));
+  expect(p && p.s.producto === "aas" && p.s.rec["R-501"].m.pcmS === 0 && Number.isFinite(V.lecturas(p.s)["LI-501"].valor), "10: una partida anterior se lee como lote de AAS");
 }
 
 /* ───────────────────────────── 9. Rendimiento ───────────────────────────── */

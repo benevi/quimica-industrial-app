@@ -2,8 +2,9 @@
 
 Especificación y decisiones: `docs/plan/reactor-vidrio.md` (manda el código si no coinciden; las diferencias están en el
 apartado «Cambios respecto al plan» de este documento). Fuentes leídas, afirmación por afirmación:
-`docs/fuentes/simulador-vidrio.fuentes.md` (equipos, camisa, vidrio) y `docs/fuentes/simulador-aspirina.fuentes.md` (química
-del lote de AAS, desde el 7/12/2026).
+`docs/fuentes/simulador-vidrio.fuentes.md` (equipos, camisa, vidrio), `docs/fuentes/simulador-aspirina.fuentes.md` (química
+del lote de AAS, desde el 7/12/2026) y `docs/fuentes/simulador-paracetamol.fuentes.md` (lote de paracetamol, desde el
+8/12/2026).
 
 Código del motor (fase 1, sin pantalla): `src/sim/vidrio/`.
 
@@ -17,7 +18,8 @@ Código del motor (fase 1, sin pantalla): `src/sim/vidrio/`.
 | `aislamiento.ts` | FN-551, C-552, secado y envasado |
 | `seguridad.ts` | Enclavamientos, permisivos, alarmas y choque térmico |
 | `averias.ts` | Las 12 averías |
-| `hoja.ts`, `pasos.ts` | Hoja de 18 pasos, revisión de calidad y textos de guía |
+| `productos.ts` | Los dos lotes (AAS y paracetamol): claves de la masa, cantidades, límites y pasos |
+| `hoja.ts`, `pasos.ts` | Hoja de 18 pasos (16 en el paracetamol), revisión de calidad y textos de guía |
 | `motor.ts` | Paso de 1 s, acciones del operador, lecturas y alarmas |
 | `operador.ts` | Operador automático (lote bueno por los dos caminos) y errores clásicos |
 | `guardado.ts` | Partida en `quimica-app:planta-vidrio:v2` (la v1, del producto ficticio, ya no se lee) |
@@ -80,6 +82,67 @@ El rendimiento teórico (`TEORICO`, 287,0 kg) sale del reactivo limitante, el á
 - AAS = 1593 mol × 180,16 g/mol = 287,0 kg.
 
 Se juega con aceleración (×1 a ×300) y con pausas en los momentos que hay que mirar (`tomarPausa`).
+
+## El lote de paracetamol (16 pasos, unas 20 a 22 h de planta)
+
+Desde el 8/12/2026 (petición de Victor) se puede elegir al empezar un segundo lote: **paracetamol**, por acetilación del
+4-aminofenol con anhídrido acético en agua (propuesta en `docs/plan/simulador-paracetamol.md`, fuentes en
+`docs/fuentes/simulador-paracetamol.fuentes.md`). La pantalla de inicio dice: «Proceso didáctico inspirado en la síntesis
+publicada del paracetamol. No es un procedimiento de fabricación». La empresa de Victor no fabrica paracetamol ni
+4-aminofenol.
+
+Cómo está hecho en el código:
+
+- `productos.ts` describe los dos lotes (`PRODUCTOS`): materia prima, líquido de carga, limpieza, temperaturas de la
+  adición y la postreacción, TAH y TAHH, IPC, límite de impureza, rendimiento mínimo y la lista de pasos. `claves(s)` dice
+  qué componente de la masa es cada papel (`mpS`, `mp`, `pr`, `prS`, `liq`); el motor, la hoja y la pantalla usan siempre
+  esas claves, nunca `aasS` a pelo.
+- La masa tiene cuatro componentes nuevos: `aminofenolS`, `aminofenol`, `pcm` y `pcmS`. El estado guarda `producto`. Una
+  partida guardada antes (sin `producto` ni esos componentes) se lee como lote de AAS (`migrar` en `guardado.ts`).
+- Los pasos conservan sus ids: `cargaAcetico` es la carga de líquido (agua purificada en el paracetamol). `pasosDe(s)` da
+  los 16 pasos del paracetamol, sin `destilacion` ni `antidisolvente`; `camposLote(s)` y `camposDe(paso, s)`, sus casillas.
+- `averiasDe(producto)` quita la de SG-523 empañado, que solo sale destilando (quedan 11); `cuandoAveria` renumera el paso.
+- Los errores clásicos que no tienen sentido sin ácido acético o sin antidisolvente llevan `productos: ["aas"]`.
+
+| # | Paso | Tiempo (FN-551; entre paréntesis, C-552) |
+|---|---|---|
+| 1 | Comprobaciones previas | 1 min |
+| 2 | Inertización | 32 min |
+| 3 | Carga de 800 L de agua purificada por HV-503 (de la red: sin PPV ni pinza de tierra) | 40 min |
+| 4 | Carga de 200 kg de 4-aminofenol (8 sacos de 25 kg) con barrido de N₂ y EPI contra el polvo (H341) | 36 min |
+| 5 | Agitar y calentar a 50 °C: el 4-aminofenol queda en suspensión, no hace falta disolverlo | 21 min |
+| 6 | Preparar HV-511 (206 kg de anhídrido acético, unos 190 L) | 7 min |
+| 7 | Adición a 180 L/h con la camisa de agua a 55 °C, masa a 55–60 °C; el paracetamol cristaliza mientras se forma | 1,3 h |
+| 8 | Mantenimiento de 1 h a 55 °C o más | 1,1 h |
+| 9 | IPC (4-aminofenol ≤ 0,5 %) | 31 min |
+| 10 | Preparar HV-512 (agua de lavado y aclarado) | 7 min |
+| 11 | Cristalización: rampa a 30 °C y 1 h de mantenimiento | 4,5 h |
+| 12 | Preparar el aislamiento | 5 min |
+| 13 | Descarga y aclarado (100 L de agua) | 34 min (1,2 h) |
+| 14 | Lavado y secado | 8,4 h (5,9 h) |
+| 15 | Envasado | 30 min |
+| 16 | Limpieza y cierre (reflujo de 800 L de agua purificada, unos 100 °C) | 2,4 h |
+
+Química (detalle y estado de cada número en el archivo de fuentes):
+
+- Acetilación con `kReaccionPcm` (50 s⁻¹ a 55 °C, Ea 50 kJ/mol, VE): reacciona primero el 4-aminofenol disuelto y luego el
+  sólido, mucho más deprisa de lo que el agua hidroliza el anhídrido. Calor de reacción 72 kJ/mol (ley de Hess con NIST
+  y un dato de buscador; valor intermedio VE).
+- Solubilidad del paracetamol en agua `solubilidadPcm`: pasa por 14 g/L a 20 °C (ICSC 1330, leído) y 17,39 g/kg a 30 °C
+  (buscador); por encima de 30 °C es extrapolación (VE). Del 4-aminofenol, unos 15 g/L a 20 °C (buscador).
+- Nucleación espontánea: cuando la sobresaturación pasa de la turbidez, el paracetamol cae hasta la saturación y el motor
+  avisa «Empieza a cristalizar el paracetamol: la masa se vuelve blanca». No hay siembra ni finos.
+- El 4-aminofenol se oxida con el aire: con más de 1 kg sin reaccionar, la masa por encima de 40 °C y oxígeno por encima
+  del límite en la cabeza más de 60 s, la revisión de calidad da un hallazgo mayor (producto coloreado).
+- Límites de la «SOP» ficticia: IPC ≤ 0,5 % de 4-aminofenol; producto seco ≤ 50 ppm de 4-aminofenol libre (como la
+  impureza K de la Ph. Eur. 0049, vista en el buscador; si se pasa, hallazgo crítico); rendimiento ≥ 85 %.
+
+Resultados del lote bueno con el operador automático (`check:sim-vidrio`, apartado 10):
+
+- **FN-551:** 21,8 h; 256,0 kg; rendimiento 92,4 %; LOD 0,25 %; 0 ppm de 4-aminofenol; balance de materia 0,00 %.
+- **C-552:** 20,0 h; 258,3 kg; rendimiento 93,2 %; LOD 0,24 %.
+
+El rendimiento teórico es 200 kg / 109,128 g/mol × 151,165 g/mol = 277,0 kg (`teorico(s)`).
 
 ## Qué calcula, segundo a segundo
 

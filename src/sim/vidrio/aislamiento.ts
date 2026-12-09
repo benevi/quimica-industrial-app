@@ -12,14 +12,15 @@ import {
 } from "./materia";
 import { P } from "./parametros";
 import { alarma, ap, nuevoEvento, pFN, sinCorriente } from "./nucleo";
-import { COMPONENTES, type Masa, type State } from "./tipos";
+import { producto } from "./productos";
+import { COMPONENTES, SOLIDOS, type Masa, type State } from "./tipos";
 
 const volatiles = (m: Masa) => m.acetico + m.agua;
 
 /** Líquido libre = líquido total − retenido. */
 export function libreDe(m: Masa, ret: Masa): Masa {
   const l = masaVacia();
-  for (const c of COMPONENTES) if (c !== "aasS" && c !== "salicilicoS") l[c] = Math.max(0, m[c] - ret[c]);
+  for (const c of COMPONENTES) if (!SOLIDOS.includes(c)) l[c] = Math.max(0, m[c] - ret[c]);
   return l;
 }
 
@@ -59,9 +60,9 @@ function saturar(m: Masa, ret: Masa, cap: number) {
   if (k > 1e-9) sumar(ret, sacarKg(libre, k));
 }
 
-/** Pérdida por secado (LOD, % base húmeda) de una torta. */
+/** Pérdida por secado (LOD, % base húmeda) de una torta: el cristal es el producto del lote. */
 export function lodTorta(m: Masa, ret: Masa) {
-  const tot = m.aasS + kg(ret);
+  const tot = m.aasS + m.pcmS + kg(ret);
   return tot > 0.01 ? (volatiles(ret) / tot) * 100 : 0;
 }
 
@@ -75,7 +76,7 @@ function filtroSecador(s: State, dt: number) {
   const f = s.fn;
   const rec = s.rec["FN-551"];
   const m = rec.m;
-  const solido = m.aasS;
+  const solido = m[producto(s).claves.prS];
   const fin = f.finos ? P.fFinos : 1;
   if (s.interno.finos && solido > 0) f.finos = true;
   saturar(m, f.retenido, P.retSat * solido);
@@ -163,7 +164,7 @@ function centrifuga(s: State, dt: number) {
   const m = rec.m;
   const obj = sinCorriente(s) ? 0 : c.consigna;
   c.rpm += Math.max(-10 * dt, Math.min(10 * dt, obj - c.rpm));
-  const solido = m.aasS;
+  const solido = m[producto(s).claves.prS];
   const fin = s.interno.finos ? P.fFinos : 1;
   saturar(m, c.retenido, P.retSat * solido);
   const libre = libreCesta(s);
@@ -206,7 +207,7 @@ function centrifuga(s: State, dt: number) {
     sumar(s.fn.retenido, ret);
     c.cargas++;
     s.caudales["C552-FN551"] = kg(torta);
-    nuevoEvento(s, `Rasqueteo de la carga ${c.cargas}: ${Math.round(torta.aasS)} kg de cristal al FN-551.`);
+    nuevoEvento(s, `Rasqueteo de la carga ${c.cargas}: ${Math.round(torta[producto(s).claves.prS])} kg de cristal al FN-551.`);
   }
 }
 
@@ -219,7 +220,8 @@ export function aislamiento(s: State, dt: number) {
 /** Termina un bidón: saca hasta 50 kg de producto del FN-551 (deja el talón). */
 export function llenarBidon(s: State) {
   const m = s.rec["FN-551"].m;
-  const total = m.aasS + kg(s.fn.retenido);
+  const { mp, mpS, prS } = producto(s).claves;
+  const total = m[prS] + kg(s.fn.retenido);
   const disp = Math.max(0, total - P.talonFN);
   const k = Math.min(P.bidon, disp);
   if (k <= 0) return 0;
@@ -227,7 +229,7 @@ export function llenarBidon(s: State) {
   const sale = sacarFraccion(m, fr);
   sacarFraccion(s.fn.retenido, fr); // el retenido sale con el producto (ya está contado en `m`)
   const kgSale = kg(sale);
-  s.registros.salicilicoEnvasado += sale.salicilico + sale.salicilicoS;
+  s.registros.salicilicoEnvasado += sale[mp] + sale[mpS];
   s.envasado.bidones.push(Math.round(kgSale * 10) / 10);
   s.envasado.kg += kgSale;
   s.fn.descargado += kgSale;

@@ -11,6 +11,7 @@ import { pEsfera, pFN, pR, tMasaSonda, vol } from "@/sim/vidrio/nucleo";
 import { P } from "@/sim/vidrio/parametros";
 import { VERIFICACION } from "@/sim/vidrio/hoja";
 import { ALARMAS } from "@/sim/vidrio/planta";
+import { claves, producto } from "@/sim/vidrio/productos";
 import type { PasoId, ReguladoraId, State, ValvulaId } from "@/sim/vidrio/tipos";
 
 export type ItemGuia = {
@@ -130,6 +131,22 @@ function llenarEsfera(id: "HV-511" | "HV-512", litros: number, que: string, hast
 
 const tm = (s: State) => tMasaSonda(s);
 
+/** Carga de sólido por la boca con barrido de N₂ (igual en los dos lotes; cambia el texto de los sacos). */
+function guiaCargaSolido(textoSacos: string, sacos: number): ItemGuia[] {
+  return [
+    abre("HV-532", "Abre el venteo HV-532: la cabeza a presión atmosférica."),
+    abre("HV-501B", "Abre el barrido de N₂ de la boca HV-501B (unos 30 %)."),
+    { texto: "Abre la boca de carga.", objetivo: "boca", hecho: (s) => s.boca },
+    cierra("HV-532", "Cierra el venteo HV-532: el N₂ sale por la boca."),
+    { texto: "Agitador M-501 en marcha a 30 rpm o menos.", objetivo: "M-501", hecho: (s) => s.agitador.marcha && s.agitador.consigna <= 30 },
+    { texto: textoSacos, objetivo: "boca", hecho: (s) => s.registros.sacos >= sacos },
+    { texto: "Cierra la boca de carga.", objetivo: "boca", hecho: (s) => !s.boca },
+    cierra("HV-501B", "Cierra el barrido HV-501B."),
+    ...ciclos(3, 0.19),
+    firma("cargaSolido"),
+  ];
+}
+
 export const GUIA: Record<PasoId, ItemGuia[]> = {
   previas: [
     {
@@ -159,18 +176,7 @@ export const GUIA: Record<PasoId, ItemGuia[]> = {
     cierra("HV-501N", "Cierra HV-501N."),
     firma("cargaAcetico"),
   ],
-  cargaSolido: [
-    abre("HV-532", "Abre el venteo HV-532: la cabeza a presión atmosférica."),
-    abre("HV-501B", "Abre el barrido de N₂ de la boca HV-501B (unos 30 %)."),
-    { texto: "Abre la boca de carga.", objetivo: "boca", hecho: (s) => s.boca },
-    cierra("HV-532", "Cierra el venteo HV-532: el N₂ sale por la boca."),
-    { texto: "Agitador M-501 en marcha a 30 rpm o menos.", objetivo: "M-501", hecho: (s) => s.agitador.marcha && s.agitador.consigna <= 30 },
-    { texto: `Carga los ${P.sacos} sacos de ácido salicílico (uno a uno, con EPI contra el polvo).`, objetivo: "boca", hecho: (s) => s.registros.sacos >= P.sacos },
-    { texto: "Cierra la boca de carga.", objetivo: "boca", hecho: (s) => !s.boca },
-    cierra("HV-501B", "Cierra el barrido HV-501B."),
-    ...ciclos(3, 0.19),
-    firma("cargaSolido"),
-  ],
+  cargaSolido: guiaCargaSolido(`Carga los ${P.sacos} sacos de ácido salicílico (uno a uno, con EPI contra el polvo).`, P.sacos),
   calentar: [
     { texto: "Agitador M-501 a 60 rpm.", objetivo: "M-501", hecho: (s) => s.agitador.marcha && s.agitador.consigna >= 55 },
     abre("HV-521", "Abre el agua de torre al condensador HV-521."),
@@ -316,14 +322,14 @@ export const GUIA: Record<PasoId, ItemGuia[]> = {
     { texto: "Abre la línea al destino de la hoja: HV-551 (FN-551) o HV-552 (C-552).", objetivo: "fondo", hecho: (s) => ob(s, s.destinoHoja === "FN-551" ? "HV-551" : "HV-552") > 0 },
     abre("HV-506", "Abre la válvula de fondo HV-506: sale la suspensión."),
     espera("Vacía el reactor (para el agitador por debajo de 60 L). Con C-552, para entre cargas de 180 kg.", "R-501", (s) => s.registros.finDescarga !== null),
-    { texto: "Aclara el reactor con 100 L de agua de HV-512 (llénala, fondo cerrado, HV-512F y luego al destino).", objetivo: "HV-512", hecho: (s) => s.hoja.firmas.descarga !== undefined || (s.registros.finDescarga !== null && vol(s, "R-501") < 0.05 && (s.interno.aguaAlReactor ?? 0) > 475) },
+    { texto: "Aclara el reactor con 100 L de agua de HV-512 (llénala, fondo cerrado, HV-512F y luego al destino).", objetivo: "HV-512", hecho: (s) => s.hoja.firmas.descarga !== undefined || (s.registros.finDescarga !== null && vol(s, "R-501") < 0.05 && (s.interno.aguaAlReactor ?? 0) > (s.producto === "paracetamol" ? 95 : 475)) },
     { texto: "FN-551: filtra las aguas madres con N₂ a 1 bar g (HV-551N y HV-551F) hasta que no quede líquido.", objetivo: "FN-551", hecho: (s) => s.destinoHoja === "C-552" || libreFN(s) < 0.5 },
     abre("HV-532", "Ventea el reactor: abre HV-532."),
     firma("descarga"),
   ],
   lavadoSecado: [
     { texto: "Lava la torta con 2 × 150 kg de agua de HV-512 por HV-512L (FN-551: HV-551L; C-552: HV-552L).", objetivo: "HV-512", hecho: (s) => s.registros.lavadoKg >= 290 },
-    { texto: "FN-551: filtra el lavado y sopla con N₂ 30 min. C-552: escurre, baja a 100 rpm y rasquetea al FN-551.", objetivo: "FN-551", hecho: (s) => (s.destinoHoja === "FN-551" ? libreFN(s) < 0.5 : libreCesta(s) < 0.5 && s.cf.rasqueteoFin === null && s.rec["C-552"].m.aasS <= 5) },
+    { texto: "FN-551: filtra el lavado y sopla con N₂ 30 min. C-552: escurre, baja a 100 rpm y rasquetea al FN-551.", objetivo: "FN-551", hecho: (s) => (s.destinoHoja === "FN-551" ? libreFN(s) < 0.5 : libreCesta(s) < 0.5 && s.cf.rasqueteoFin === null && s.rec["C-552"].m[claves(s).prS] <= 5) },
     { texto: "Seca: palas girando abajo, camisa del FN-551 a 60 °C, P-531 en marcha y HV-551P abierta.", objetivo: "FN-551", hecho: (s) => s.fn.camisaOn && ob(s, "HV-551P") > 0 && s.bombaVacio },
     espera("Seca hasta que el producto deje de evaporar (TI-551 sube). Producto ≤ 55 °C.", "FN-551", (s) => s.rec["FN-551"].T >= 49 && s.fn.evaporado < 1e-4),
     { texto: "Rompe el vacío con N₂ y toma la muestra de LOD.", objetivo: "FN-551", hecho: (s) => s.muestras.some((m) => m.que === "lod") },
@@ -333,7 +339,7 @@ export const GUIA: Record<PasoId, ItemGuia[]> = {
   envasado: [
     { texto: "FN-551 a presión atmosférica: venteo HV-551V abierto y palas girando abajo.", objetivo: "FN-551", hecho: (s) => s.fn.palas && Math.abs(pFN(s) - ATM) < 0.05 },
     abre("HV-551D", "Abre la descarga de producto HV-551D."),
-    { texto: "Llena bidones de 50 kg hasta vaciar el FN-551.", objetivo: "FN-551", hecho: (s) => s.rec["FN-551"].m.aasS <= P.talonFN + 0.5 && !s.tareas.some((x) => x.tipo === "bidon") },
+    { texto: "Llena bidones de 50 kg hasta vaciar el FN-551.", objetivo: "FN-551", hecho: (s) => s.rec["FN-551"].m[claves(s).prS] <= P.talonFN + 0.5 && !s.tareas.some((x) => x.tipo === "bidon") },
     cierra("HV-551D", "Cierra HV-551D."),
     firma("envasado"),
   ],
@@ -349,24 +355,125 @@ export const GUIA: Record<PasoId, ItemGuia[]> = {
   ],
 };
 
+/** Carga de agua purificada desde la red por HV-503 (lote de paracetamol): sin PPV ni pinza, el agua no es inflamable. */
+function cargaAgua(litros: number): ItemGuia[] {
+  return [
+    { texto: "Pon a cero el contador FQ-503 (el agua purificada viene de la red: no hay PPV ni pinza de tierra).", objetivo: "IBC", hecho: (s) => s.fq503 < 1 || vol(s, "R-501") > 1 },
+    { texto: "Arranca la bomba de vacío P-531.", objetivo: "P-531", hecho: (s) => s.bombaVacio || pR(s) < 0.22 },
+    abre("HV-531", "Abre el vacío HV-531 para aspirar el agua."),
+    espera("Espera a unos −0,80 bar g en PI-501.", "PI-501", (s) => pR(s) < 0.2),
+    cierra("HV-531", "Cierra HV-531."),
+    { texto: "Para la bomba de vacío P-531.", objetivo: "P-531", hecho: (s) => !s.bombaVacio },
+    abre("HV-503", "Abre HV-503 poco (25 %) hasta cubrir el tubo buzo: así se hace siempre."),
+    espera("Espera a tener 200 L en el reactor (LI-501).", "R-501", (s) => vol(s, "R-501") > P.tuboBuzo + 10),
+    abre("HV-503", "Ahora abre HV-503 del todo.", 90),
+    espera(`Carga hasta unos ${litros - 30} L en FQ-503.`, "IBC", (s) => s.fq503 >= litros - 30),
+    { texto: "Cierra HV-503 casi del todo (20 %) para el final.", objetivo: "HV-503", hecho: (s) => ob(s, "HV-503") <= 30 || s.fq503 >= litros - 2 },
+    espera(`Para justo en ${litros} L de FQ-503.`, "IBC", (s) => s.fq503 >= litros - 1.5),
+    cierra("HV-503", "Cierra HV-503."),
+  ];
+}
+
+/** Lote de paracetamol: los pasos que cambian (los demás son los del AAS). No tiene destilación ni antidisolvente. */
+const GUIA_PCM: Partial<Record<PasoId, ItemGuia[]>> = {
+  cargaAcetico: [
+    ...cargaAgua(800),
+    abre("HV-501N", "Rompe el vacío con N₂: abre HV-501N."),
+    espera("Espera a la presión atmosférica en PI-501.", "PI-501", (s) => pR(s) >= ATM - 0.005),
+    cierra("HV-501N", "Cierra HV-501N."),
+    firma("cargaAcetico"),
+  ],
+  cargaSolido: guiaCargaSolido("Carga los 8 sacos de 4-aminofenol (uno a uno, con mascarilla FFP3, guantes y gafas: es mutágeno de categoría 2, H341).", 8),
+  calentar: [
+    { texto: "Agitador M-501 a 60 rpm: el 4-aminofenol no se disuelve del todo, queda en suspensión.", objetivo: "M-501", hecho: (s) => s.agitador.marcha && s.agitador.consigna >= 55 },
+    abre("HV-521", "Abre el agua de torre al condensador HV-521."),
+    abre("HV-532", "Abre el venteo HV-532 (la manta de N₂ con HV-501N un poco abierta: el 4-aminofenol se oxida con el aire)."),
+    ...camisaVapor(1),
+    espera("Espera a que la masa pase de 25 °C (TI-501).", "TI-501", (s) => tm(s) >= 25),
+    reg("PCV-501", "Sube PCV-501 a 2 bar g.", (s) => auto("PCV-501", s, 1.95, 2.05)),
+    espera("Espera a que la masa pase de 40 °C.", "TI-501", (s) => tm(s) >= 40),
+    reg("PCV-501", "Baja PCV-501 a 1 bar g: la inercia del acero sigue calentando.", (s) => auto("PCV-501", s, 0.95, 1.05)),
+    espera("Espera a 50 °C en TI-501.", "TI-501", (s) => tm(s) >= 49.5),
+    cierra("HV-505S", "Cierra el vapor HV-505S."),
+    reg("PCV-501", "Pon PCV-501 en manual al 0 %.", (s) => manCero("PCV-501", s)),
+    abre("HV-505E", "Abre el venteo de la camisa HV-505E: se va el vapor que queda."),
+    firma("calentar"),
+  ],
+  prepararHV511: [
+    { texto: "Conecta la pinza de tierra al bidón de anhídrido acético.", objetivo: "ANH", hecho: (s) => s.pinzas.anhidrido },
+    ...llenarEsfera("HV-511", 199, "el anhídrido acético", "aspira todo el bidón (unos 190 L)"),
+    firma("prepararHV511"),
+  ],
+  adicion: [
+    ...vaciarCamisa("vapor"),
+    cierra("HV-505E", "Cierra el venteo de la camisa HV-505E…"),
+    cierra("HV-505T", "…y el purgador HV-505T: con agua no hace falta."),
+    ...camisaAgua(55),
+    reg("FV-511", "Dosificadora FV-511 en automático a 180 L/h.", (s) => auto("FV-511", s, 120, 200)),
+    abre("HV-511F", "Abre el bloqueo HV-511F: empieza la adición. Mira el goteo bajo la esfera y la mirilla: la masa se vuelve blanca al cristalizar el paracetamol."),
+    espera("Dosifica mirando TI-501 (55–60 °C). Si pasa de 60 °C, cierra FV-511. Espera a que HV-511 se vacíe.", "TI-501", (s) => s.registros.finAdicion !== null),
+    cierra("HV-511F", "Cierra el bloqueo HV-511F."),
+    reg("FV-511", "Pon FV-511 en manual al 0 %.", (s) => manCero("FV-511", s)),
+    espera("Mantén 15 min a 55–60 °C para que reaccione lo que queda.", "TI-501", (s) => s.registros.finAdicion !== null && s.t >= s.registros.finAdicion + 15 * 60),
+    firma("adicion"),
+  ],
+  postreaccion: [
+    ...vaciarCamisa("agua"),
+    cierra("HV-505E", "Cierra el venteo de la camisa HV-505E."),
+    ...camisaVapor(0.5),
+    espera("Espera a que la masa llegue a 56 °C (TI-501).", "TI-501", (s) => tm(s) >= 56),
+    cierra("HV-505S", "Cierra el vapor HV-505S."),
+    reg("PCV-501", "Pon PCV-501 en manual al 0 %.", (s) => manCero("PCV-501", s)),
+    abre("HV-505E", "Abre el venteo de la camisa HV-505E: se va el vapor que queda."),
+    espera("Mantén una hora a 55 °C o más mirando TI-501 (si baja de 55 °C, un toque de vapor).", "TI-501", (s) => s.registros.tiempoPost >= 61 * 60),
+    firma("postreaccion"),
+  ],
+  cristalizacion: [
+    ...vaciarCamisa("vapor"),
+    cierra("HV-505T", "Cierra el purgador HV-505T: con agua no hace falta."),
+    ...camisaAgua(30, 3),
+    espera(`Espera a que se llene la camisa de agua (LI-505J, ${P.volCamisa} L).`, "camisa", (s) => s.camisa.agua >= P.volCamisa - 5),
+    reg("TV-501", "TV-501 en automático: consigna 30 °C y rampa de 8 °C/h.", (s) => auto("TV-501", s, 29, 31) && s.reguladoras["TV-501"].rampa > 0 && s.reguladoras["TV-501"].rampa <= 10),
+    espera("Enfría hasta 30 °C mirando TI-501: sale más paracetamol del agua.", "TI-501", (s) => s.registros.hora30 !== null),
+    espera("Mantén 1 h a 30 °C o menos.", "TI-501", (s) => s.registros.finMantenimiento !== null && s.t >= s.registros.finMantenimiento),
+    firma("cristalizacion"),
+  ],
+  limpieza: [
+    cierra("HV-506", "Cierra la válvula de fondo HV-506 y las líneas del aislamiento."),
+    { texto: "Carga 800 L de agua purificada por HV-503 (vacío y HV-503 despacio hasta el tubo buzo).", objetivo: "IBC", hecho: (s) => s.registros.limpiezaL >= 790 },
+    { texto: "Calienta a reflujo (unos 100 °C): agitador, condensador, HV-522 abierta y vapor por escalones a 1, 2 y 3 bar g (cambia a 25 y 40 °C).", objetivo: "camisa", hecho: (s) => s.registros.reflujoLimpieza > 0 },
+    espera("30 min de reflujo de limpieza.", "SG-522", (s) => s.registros.reflujoLimpieza >= 31 * 60),
+    { texto: "Cierra el vapor, vacía la camisa, cierra HV-522 y manda el agua a T-541 (HV-541 y HV-506).", objetivo: "HV-541", hecho: (s) => vol(s, "R-501") < 0.05 },
+    { texto: "Enciende la luz de la mirilla e inspecciona el vidrio desde la vista de la mirilla (reactor vacío).", objetivo: "mirilla", hecho: (s) => s.registros.inspeccionVidrio !== null },
+    { texto: "Pon la etiqueta del reactor («Limpio» o «Fuera de servicio»).", objetivo: "R-501", hecho: (s) => s.etiqueta === "Limpio" || s.etiqueta === "Fuera de servicio" },
+    firma("limpieza"),
+  ],
+};
+
+/** La lista de mandos del paso para el lote en curso. */
+export function guiaPaso(s: Pick<State, "producto">, paso: PasoId): ItemGuia[] {
+  return (s.producto === "paracetamol" ? GUIA_PCM[paso] : undefined) ?? GUIA[paso];
+}
+
 /** Algo que corre prisa y va antes que el siguiente punto de la lista. */
 export function urgente(s: State, paso: PasoId | null): ItemGuia | null {
   const al = ALARMAS.find((a) => s.alarmas[a.id].activa && !s.alarmas[a.id].reconocida && a.prio === "alta");
   if (al) return { texto: `Alarma ${al.id}: ${al.texto}. ${al.queHacer}`, objetivo: "alarmas", hecho: () => false };
-  if ((paso === "cargaAcetico" || paso === "limpieza") && s.ibcLitros < 15 && !s.tareas.some((x) => x.tipo === "ibc")) {
+  if (producto(s).liquido.recipiente !== null && (paso === "cargaAcetico" || paso === "limpieza") && s.ibcLitros < 15 && !s.tareas.some((x) => x.tipo === "ibc")) {
     if (ob(s, "HV-503") > 0) return { texto: "El PPV está vacío: cierra HV-503 antes de cambiarlo.", objetivo: "HV-503", hecho: () => false };
-    if ((paso === "cargaAcetico" && s.fq503 < P.aceticoLote - 10) || (paso === "limpieza" && s.registros.limpiezaL < 790)) return { texto: "Cambia el PPV por uno lleno.", objetivo: "IBC", hecho: () => false };
+    if ((paso === "cargaAcetico" && s.fq503 < producto(s).liquido.litros - 10) || (paso === "limpieza" && s.registros.limpiezaL < 790)) return { texto: "Cambia el PPV por uno lleno.", objetivo: "IBC", hecho: () => false };
   }
   if (paso === "destilacion" && vol(s, "D-524") > 400 && ob(s, "HV-524F") === 0) return { texto: "D-524 pasa de 400 L: vacíalo a disolvente recuperado (abre HV-524F).", objetivo: "HV-524F", hecho: () => false };
   if (paso === "destilacion" && vol(s, "D-524") < 5 && ob(s, "HV-524F") > 0 && s.registros.finDestilacion === null) return { texto: "D-524 ya está vacío: cierra HV-524F.", objetivo: "HV-524F", hecho: () => false };
-  if (paso === "adicion" && s.registros.iniAdicion !== null && s.registros.finAdicion === null && tm(s) > 65 && ob(s, "HV-511F") > 0 && s.reguladoras["FV-511"].pos > 1)
-    return { texto: "La masa pasa de 65 °C: cierra FV-511 (manual al 0 %) hasta que baje.", objetivo: "FV-511", hecho: () => false };
+  const tMax = producto(s).adicion.tMax;
+  if (paso === "adicion" && s.registros.iniAdicion !== null && s.registros.finAdicion === null && tm(s) > tMax && ob(s, "HV-511F") > 0 && s.reguladoras["FV-511"].pos > 1)
+    return { texto: `La masa pasa de ${tMax} °C: cierra FV-511 (manual al 0 %) hasta que baje.`, objetivo: "FV-511", hecho: () => false };
   return null;
 }
 
 /** Avanza el índice mientras el punto en curso esté hecho (nunca retrocede). */
 export function avanzarGuia(s: State, paso: PasoId, idx: number): number {
-  const lista = GUIA[paso];
+  const lista = guiaPaso(s, paso);
   let i = Math.max(0, idx);
   while (i < lista.length - 1 && lista[i].hecho(s)) i++;
   return i;

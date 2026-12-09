@@ -7,14 +7,20 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Card, Disclosure, PageHeader, btn } from "@/components/ui";
 import { leerPartida as leerPartidaR204 } from "@/sim/reactor/v2/guardado";
-import { AVERIAS, PASOS, infoPaso, pasoActual, type AveriaId, type Destino, type State } from "@/sim/vidrio";
+import { averiasDe, cuandoAveria, infoPaso, pasoActual, pasosDe, type AveriaId, type Destino, type ProductoId, type State } from "@/sim/vidrio";
 import { dia, hora } from "./formato";
 
-export type OpcionesInicio = { destino: Destino; averias: AveriaId[]; guiado: boolean };
+export type OpcionesInicio = { producto: ProductoId; destino: Destino; averias: AveriaId[]; guiado: boolean };
+
+const PRODUCTOS_INICIO = [
+  ["aas", "Ácido acetilsalicílico (AAS)", "El principio activo de la aspirina: ácido salicílico y anhídrido acético en ácido acético. 18 pasos, con destilación y cristalización con antidisolvente y siembra."],
+  ["paracetamol", "Paracetamol", "4-Aminofenol y anhídrido acético en agua. 16 pasos: el paracetamol cristaliza solo en el agua al formarse, sin destilar ni antidisolvente."],
+] as const;
 
 type ModoAverias = "ninguna" | "azar" | "elegir";
 
 export function Inicio({ guardada, guiadoInicial, onSeguir, onEmpezar }: { guardada: State | null; guiadoInicial: boolean; onSeguir: () => void; onEmpezar: (o: OpcionesInicio) => void }) {
+  const [producto, setProducto] = useState<ProductoId>("aas");
   const [destino, setDestino] = useState<Destino>("FN-551");
   const [modo, setModo] = useState<ModoAverias>("ninguna");
   const [elegidas, setElegidas] = useState<AveriaId[]>([]);
@@ -25,12 +31,12 @@ export function Inicio({ guardada, guiadoInicial, onSeguir, onEmpezar }: { guard
   const empezar = () => {
     let averias: AveriaId[] = [];
     if (modo === "azar") {
-      const ids = AVERIAS.map((a) => a.id);
+      const ids = averiasDe(producto).map((a) => a.id);
       const a = ids.splice(Math.floor(Math.random() * ids.length), 1)[0];
       const b = ids[Math.floor(Math.random() * ids.length)];
       averias = [a, b];
-    } else if (modo === "elegir") averias = elegidas;
-    onEmpezar({ destino, averias, guiado });
+    } else if (modo === "elegir") averias = elegidas.filter((id) => averiasDe(producto).some((a) => a.id === id));
+    onEmpezar({ producto, destino, averias, guiado });
   };
 
   const pasoG = guardada ? pasoActual(guardada) : null;
@@ -46,14 +52,14 @@ export function Inicio({ guardada, guiadoInicial, onSeguir, onEmpezar }: { guard
           <>
             Una planta de vidrio en 3D: el reactor vitrificado <span className="font-mono">R-501</span> con sus esferas de vidrio, el condensador, las
             mirillas y el receptor, y abajo el filtro-secador <span className="font-mono">FN-551</span> y la centrífuga <span className="font-mono">C-552</span>.
-            Fabricas un lote de ácido acetilsalicílico (AAS, el principio activo de la aspirina) de principio a fin: ácido salicílico y anhídrido
-            acético en ácido acético, con la hoja de producción (<span lang="en">batch record</span>) siempre a la vista, y al final calidad la revisa.
+            Fabricas un lote de principio a fin, de ácido acetilsalicílico (AAS, el principio activo de la aspirina) o de paracetamol, con la hoja de
+            producción (<span lang="en">batch record</span>) siempre a la vista, y al final calidad la revisa.
           </>
         }
       >
         <p className="pt-2 text-sm text-muted">
-          Proceso didáctico inspirado en la síntesis publicada del ácido acetilsalicílico. No es un procedimiento de fabricación: las cantidades, los
-          límites, los tiempos y los equipos son inventados para el simulador.
+          Proceso didáctico inspirado en la síntesis publicada del ácido acetilsalicílico y en la del paracetamol. No es un procedimiento de
+          fabricación: las cantidades, los límites, los tiempos y los equipos son inventados para el simulador.
         </p>
         <p className="pt-2 text-sm text-muted">
           Para entrenar el ojo de calidad sin fabricar:{" "}
@@ -83,7 +89,7 @@ export function Inicio({ guardada, guiadoInicial, onSeguir, onEmpezar }: { guard
           <Card className="p-5">
             <h2 className="t-h3 text-ink">Tienes un lote a medias</h2>
             <p className="mt-1 text-sm text-muted">
-              Lote <span className="font-mono text-ink">{guardada.lote}</span> · {pasoG ? `paso ${infoPaso(pasoG).n} de 18: ${infoPaso(pasoG).titulo}` : "hoja completa"} · día {dia(guardada.t)},{" "}
+              Lote <span className="font-mono text-ink">{guardada.lote}</span> · {guardada.producto === "paracetamol" ? "paracetamol" : "AAS"} · {pasoG ? `paso ${infoPaso(pasoG, guardada).n} de ${pasosDe(guardada).length}: ${infoPaso(pasoG, guardada).titulo}` : "hoja completa"} · día {dia(guardada.t)},{" "}
               <span className="font-mono">{hora(guardada.t)}</span> de planta
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -104,6 +110,26 @@ export function Inicio({ guardada, guiadoInicial, onSeguir, onEmpezar }: { guard
               empezar();
             }}
           >
+            <fieldset>
+              <legend className="text-sm font-semibold text-ink">Qué fabricas</legend>
+              <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                {PRODUCTOS_INICIO.map(([v, t, d]) => (
+                  <label key={v} className={`flex cursor-pointer gap-3 rounded-[12px] border px-3.5 py-3 ${producto === v ? "border-accent bg-accent-soft" : "border-line hover:bg-soft"}`}>
+                    <input type="radio" name="producto" value={v} checked={producto === v} onChange={() => setProducto(v)} className="mt-1 h-4 w-4 accent-[var(--accent)]" />
+                    <span>
+                      <span className="block font-medium text-ink">{t}</span>
+                      <span className="block text-sm text-muted">{d}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+              <p className="mt-2 text-sm text-muted">
+                {producto === "aas"
+                  ? "Proceso didáctico inspirado en la síntesis publicada del ácido acetilsalicílico. No es un procedimiento de fabricación."
+                  : "Proceso didáctico inspirado en la síntesis publicada del paracetamol. No es un procedimiento de fabricación."}
+              </p>
+            </fieldset>
+
             <fieldset>
               <legend className="text-sm font-semibold text-ink">Adónde va la suspensión al final (lo dice la hoja del lote)</legend>
               <div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -142,7 +168,7 @@ export function Inicio({ guardada, guiadoInicial, onSeguir, onEmpezar }: { guard
               </div>
               {modo === "elegir" && (
                 <ul className="mt-3 grid gap-1.5 sm:grid-cols-2">
-                  {AVERIAS.map((a) => (
+                  {averiasDe(producto).map((a) => (
                     <li key={a.id}>
                       <label className="flex cursor-pointer gap-2.5 rounded-[10px] border border-line px-3 py-2 text-sm hover:bg-soft">
                         <input
@@ -153,7 +179,7 @@ export function Inicio({ guardada, guiadoInicial, onSeguir, onEmpezar }: { guard
                         />
                         <span>
                           <span className="font-medium text-ink">{a.titulo}</span>
-                          <span className="block text-muted">{a.cuando}</span>
+                          <span className="block text-muted">{cuandoAveria(a.id, producto)}</span>
                         </span>
                       </label>
                     </li>
@@ -170,7 +196,7 @@ export function Inicio({ guardada, guiadoInicial, onSeguir, onEmpezar }: { guard
               </span>
             </label>
 
-            <button type="submit" className={btn.primary} disabled={modo === "elegir" && elegidas.length === 0}>
+            <button type="submit" className={btn.primary} disabled={modo === "elegir" && !elegidas.some((id) => averiasDe(producto).some((a) => a.id === id))}>
               Empezar el lote
             </button>
           </form>
@@ -187,9 +213,9 @@ export function Inicio({ guardada, guiadoInicial, onSeguir, onEmpezar }: { guard
           <p className="mt-3 text-xs text-muted">Modelo didáctico. Proceso, producto, equipos y límites son ficticios; en planta manda el procedimiento vigente (SOP) y la hoja de cada lote.</p>
         </Disclosure>
 
-        <Disclosure summary={<span className="font-medium">La hoja del lote entera (18 pasos)</span>}>
+        <Disclosure summary={<span className="font-medium">La hoja del lote entera ({producto === "aas" ? "AAS, 18 pasos" : "paracetamol, 16 pasos"})</span>}>
           <ol className="max-w-[72ch] space-y-4">
-            {PASOS.map((p) => (
+            {pasosDe(producto).map((p) => (
               <li key={p.id}>
                 <p className="font-semibold text-ink">
                   {p.n}. {p.titulo}

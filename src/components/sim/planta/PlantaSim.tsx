@@ -3,7 +3,7 @@
 // Simulador de planta (planta de vidrio en 3D): inicio, juego y revisión final. El motor está en `src/sim/vidrio`.
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { borrarPartida, leerPartida, nuevoLote, type State } from "@/sim/vidrio";
+import { PRODUCTOS, borrarPartida, leerPartida, nuevoLote, type State } from "@/sim/vidrio";
 import { Final } from "./Final";
 import { Inicio, type OpcionesInicio } from "./Inicio";
 import { Juego, guardarPrefs, leerPrefs } from "./Juego";
@@ -11,10 +11,10 @@ import { useLote } from "./useLote";
 
 type Fase = "inicio" | "juego" | "final";
 
-function nombreLote() {
+function nombreLote(prefijo: string) {
   const d = new Date();
   const n = Math.floor(Math.random() * 900) + 100;
-  return `AAS-${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, "0")}-${n}`;
+  return `${prefijo}-${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, "0")}-${n}`;
 }
 
 export function PlantaSim() {
@@ -43,9 +43,10 @@ export function PlantaSim() {
     (o: OpcionesInicio) => {
       borrarPartida();
       const s = nuevoLote({
+        producto: o.producto,
         destino: o.destino,
         averias: o.averias,
-        lote: nombreLote(),
+        lote: nombreLote(PRODUCTOS[o.producto].prefijoLote),
       });
       guardarPrefs({ ...leerPrefs(), guiado: o.guiado, guia: undefined });
       cargar(s);

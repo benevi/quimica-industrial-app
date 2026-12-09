@@ -1,33 +1,42 @@
 // Planta de vidrio (simulador v3): masa por componentes, volumen, calor, presión de vapor (Raoult) y solubilidad.
 
-import { P, pSatAcetico, pSatAgua, solubilidad } from "./parametros";
-import { COMPONENTES, type Componente, type Masa } from "./tipos";
+import { P, pSatAcetico, pSatAgua, solubilidad, solubilidadAmf, solubilidadPcm } from "./parametros";
+import { COMPONENTES, SOLIDOS, type Componente, type Masa, type ProductoId } from "./tipos";
 
-/** Densidad de cada componente (kg/L). Ácido acético 1,049 y anhídrido 1,082 a 20 °C (buscador); el resto VE. */
+/** Densidad de cada componente (kg/L). Ácido acético 1,049 y anhídrido 1,082 a 20 °C (buscador); cristal de paracetamol
+ * 1,3 (ICSC 1330, leído) y 4-aminofenol 1,29 (buscador); el resto VE. */
 export const RHO: Record<Componente, number> = {
   acetico: 1.049, agua: 1.0, salicilicoS: 1.44, salicilico: 1.25, anhidrido: 1.082, aas: 1.25, aasS: 1.4,
+  aminofenolS: 1.29, aminofenol: 1.2, pcm: 1.2, pcmS: 1.3,
 };
 
 /** Calor específico (J/(kg·K)). Ácido acético 123,1 J/(mol·K) y anhídrido 168,2 J/(mol·K) (NIST, leído; recalculados
  * a 2050 y 1648 J/(kg·K)); agua 4,18 (NIST); los sólidos y solutos, VE. */
 export const CP: Record<Componente, number> = {
   acetico: 2050, agua: 4180, salicilicoS: 1150, salicilico: 1150, anhidrido: 1648, aas: 1200, aasS: 1200,
+  aminofenolS: 1200, aminofenol: 1200, pcm: 1200, pcmS: 1200,
 };
 
 /** Masa molar (kg/mol) para Raoult (IUPAC, recalculadas). */
 const MM: Record<Componente, number> = {
   acetico: P.mmAcetico, agua: P.mmAgua, salicilicoS: P.mmSalicilico, salicilico: P.mmSalicilico, anhidrido: P.mmAnhidrido,
-  aas: P.mmAAS, aasS: P.mmAAS,
+  aas: P.mmAAS, aasS: P.mmAAS, aminofenolS: P.mmAminofenol, aminofenol: P.mmAminofenol, pcm: P.mmParacetamol,
+  pcmS: P.mmParacetamol,
 };
 
-export const masaVacia = (): Masa => ({ acetico: 0, agua: 0, salicilicoS: 0, salicilico: 0, anhidrido: 0, aas: 0, aasS: 0 });
+export const masaVacia = (): Masa => ({
+  acetico: 0, agua: 0, salicilicoS: 0, salicilico: 0, anhidrido: 0, aas: 0, aasS: 0, aminofenolS: 0, aminofenol: 0, pcm: 0,
+  pcmS: 0,
+});
 
 export function masa(p: Partial<Masa>): Masa {
   return { ...masaVacia(), ...p };
 }
 
 export function kg(m: Masa) {
-  return m.acetico + m.agua + m.salicilicoS + m.salicilico + m.anhidrido + m.aas + m.aasS;
+  let k = 0;
+  for (const c of COMPONENTES) k += m[c];
+  return k;
 }
 
 export function litros(m: Masa) {
@@ -75,10 +84,12 @@ export function sacarKg(m: Masa, k: number): Masa {
 
 /** Líquido de una mezcla: todo menos los sólidos. */
 export function liquidoDe(m: Masa): Masa {
-  return { ...m, salicilicoS: 0, aasS: 0 };
+  const l = { ...m };
+  for (const c of SOLIDOS) l[c] = 0;
+  return l;
 }
 
-export const solidos = (m: Masa) => m.salicilicoS + m.aasS;
+export const solidos = (m: Masa) => m.salicilicoS + m.aasS + m.aminofenolS + m.pcmS;
 
 /** Mezcla un recipiente con lo que entra (masa y temperatura) conservando la energía. */
 export function mezclar(dest: { m: Masa; T: number }, entra: Masa, T: number, cExtra = 0) {
@@ -92,7 +103,7 @@ export function mezclar(dest: { m: Masa; T: number }, entra: Masa, T: number, cE
  * hierve a unos 140 °C, también; simplificación). */
 export function fraccionesMolares(m: Masa) {
   let n = 0;
-  for (const c of COMPONENTES) if (c !== "salicilicoS" && c !== "aasS") n += m[c] / MM[c];
+  for (const c of COMPONENTES) if (!SOLIDOS.includes(c)) n += m[c] / MM[c];
   if (n <= 1e-9) return { xAc: 0, xAgua: 0 };
   return { xAc: m.acetico / P.mmAcetico / n, xAgua: m.agua / P.mmAgua / n };
 }
@@ -135,22 +146,29 @@ export function disolvente(m: Masa) {
   return { d, w: d > 0 ? m.agua / d : 0 };
 }
 
-/** Sobresaturación relativa del AAS: c/S − 1. */
-export function sobresaturacion(m: Masa, T: number) {
+/** Solubilidad del producto (kg por kg de disolvente). */
+const solProducto = (prod: ProductoId, T: number, w: number) => (prod === "paracetamol" ? solubilidadPcm(T) : solubilidad(T, w));
+
+/** Sobresaturación relativa del producto disuelto (AAS o paracetamol): c/S − 1. */
+export function sobresaturacion(m: Masa, T: number, prod: ProductoId = "aas") {
   const { d, w } = disolvente(m);
   if (d < 1) return 0;
-  return m.aas / d / solubilidad(T, w) - 1;
+  return (prod === "paracetamol" ? m.pcm : m.aas) / d / solProducto(prod, T, w) - 1;
 }
 
-/** Cuántos kg de AAS caben disueltos. */
-export function aasSoluble(m: Masa, T: number) {
+/** Cuántos kg de producto caben disueltos. */
+export function productoSoluble(m: Masa, T: number, prod: ProductoId = "aas") {
   const { d, w } = disolvente(m);
-  return d * solubilidad(T, w);
+  return d * solProducto(prod, T, w);
 }
 
-/** Cuántos kg de ácido salicílico caben disueltos (VE: una fracción de lo que cabe de AAS). */
-export function salicilicoSoluble(m: Masa, T: number) {
-  return aasSoluble(m, T) * P.solSalF;
+/** Cuántos kg de materia prima caben disueltos: el ácido salicílico, una fracción de lo que cabe de AAS (VE); el
+ * 4-aminofenol, su solubilidad en agua. */
+export function mpSoluble(m: Masa, T: number, prod: ProductoId = "aas") {
+  if (prod === "paracetamol") {
+    return disolvente(m).d * solubilidadAmf(T);
+  }
+  return productoSoluble(m, T, "aas") * P.solSalF;
 }
 
 export const redondea = (x: number, d = 1) => Math.round(x * 10 ** d) / 10 ** d;

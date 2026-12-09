@@ -19,7 +19,7 @@
  */
 
 export type {
-  Accion, AlarmaId, AveriaId, Componente, Destino, Etiqueta, Masa, OpcionesLote, PasoId, Prioridad, RecipienteId,
+  Accion, AlarmaId, AveriaId, Componente, Destino, Etiqueta, Masa, OpcionesLote, PasoId, Prioridad, ProductoId, RecipienteId,
   ReguladoraId, Resultado, State, ValvulaId,
 } from "./tipos";
 
@@ -77,8 +77,24 @@ export {
   /** Los 18 pasos con «qué hacer», «por qué», equipos que se tocan y lección del Aula. */
   PASOS,
   PASO_IDS,
+  /** Los 16 pasos del lote de paracetamol (sin destilación ni antidisolvente). */
+  PASOS_PCM,
+  /** Pasos de la hoja de un lote (por producto o por estado). */
+  pasosDe,
   infoPaso,
 } from "./pasos";
+
+/* ── Productos ── */
+
+export {
+  /** Los dos lotes: ácido acetilsalicílico (AAS) y paracetamol. */
+  PRODUCTOS,
+  claves,
+  producto,
+  /** Rendimiento teórico del lote (kg de producto). */
+  teorico,
+} from "./productos";
+export type { Producto } from "./productos";
 export type { Paso } from "./pasos";
 
 /* ── Hoja de producción y revisión de calidad ── */
@@ -87,6 +103,8 @@ export {
   /** Casillas de la hoja (18 pasos): especificación, dónde se lee y cómo se comprueba. */
   CAMPOS,
   camposDe,
+  /** Casillas de la hoja de un lote. */
+  camposLote,
   /** Pasos que verifica un segundo operador. */
   VERIFICACION,
   /** Rendimiento teórico (kg de AAS). */
@@ -120,7 +138,7 @@ export {
   RECIPIENTES,
 } from "./planta";
 export type { Equipo, InfoAlarma, InfoValvula, LineaId } from "./planta";
-export { AVERIAS, infoAveria } from "./averias";
+export { AVERIAS, averiasDe, cuandoAveria, infoAveria } from "./averias";
 export type { InfoAveria } from "./averias";
 export { ENCLAVAMIENTOS } from "./seguridad";
 export { P as PARAMETROS } from "./parametros";

@@ -2,7 +2,7 @@
 // lecturas para la pantalla. Todo es determinista: el mismo lote con las mismas acciones da lo mismo.
 
 import { aislamiento, libreCesta, libreFN, llenarBidon, lodFN } from "./aislamiento";
-import { avisar, averias } from "./averias";
+import { averiasDe, avisar, averias } from "./averias";
 import { camisa, choqueTermico, pVaporEntrada, pVaporRed, reguladoras, tAguaTorre, tCamisa } from "./camisa";
 import { gases, pN2, tAguaCondSalida } from "./gas";
 import { anotar, firmar, verificar } from "./hoja";
@@ -10,6 +10,7 @@ import { RHO, fmt, kg, litros, masa, masaVacia, mezclar, sacarKg, sobresaturacio
 import { P } from "./parametros";
 import { ALARMAS, LINEAS, PRIO_ALARMA, RECIPIENTES, type LineaId } from "./planta";
 import { pasoActual } from "./pasos";
+import { PRODUCTOS, producto } from "./productos";
 import { ambiente, energia, estaticaAgitacion, quimica, quimicaEn, trasvases } from "./proceso";
 import { ENCLAVAMIENTOS, seguridad } from "./seguridad";
 import {
@@ -65,6 +66,8 @@ function registrosIniciales(): Registros {
  */
 export function nuevoLote(opciones: OpcionesLote = {}): State {
   const T = P.tAmb;
+  const pr = PRODUCTOS[opciones.producto ?? "aas"];
+  const lote = opciones.lote ?? `${pr.prefijoLote}-L001`;
   const rec = {} as Record<RecipienteId, { m: Masa; T: number }>;
   for (const id of RECIPIENTES) rec[id] = { m: masaVacia(), T };
   const valvulas = {} as Record<ValvulaId, Valvula>;
@@ -75,7 +78,8 @@ export function nuevoLote(opciones: OpcionesLote = {}): State {
   return {
     version: 1,
     t: 0,
-    lote: opciones.lote ?? "AAS-L001",
+    lote,
+    producto: pr.id,
     destinoHoja: opciones.destino ?? "FN-551",
     rec,
     gasR: aire((P.volTotalR + P.volCondensador + P.capD524) / 1000, T),
@@ -90,9 +94,10 @@ export function nuevoLote(opciones: OpcionesLote = {}): State {
     bombaVacio: false,
     boca: false,
     pinzas: { ibc: false, anhidrido: false },
-    ibcLitros: P.ibc,
+    // Sin recipiente (agua de la red), el contador de lo que queda no se gasta
+    ibcLitros: pr.liquido.recipiente ?? 1e6,
     ibcUsados: 1,
-    anhidridoContenedor: P.anhidridoBidon,
+    anhidridoContenedor: pr.anhidridoBidon,
     fq503: 0,
     sonda: "A",
     sondaCongelada: null,
@@ -103,13 +108,14 @@ export function nuevoLote(opciones: OpcionesLote = {}): State {
     alarmas,
     disparo: { choque: false, reaccion: false },
     vidrioPendiente: false,
-    averias: (opciones.averias ?? []).map((id) => ({ id, estado: "pendiente", desde: null, aviso: null, respuesta: null, reparada: null, dato: 0 })),
+    // Solo las averías que pueden salir en este lote (el de paracetamol no destila)
+    averias: (opciones.averias ?? []).filter((id) => averiasDe(pr.id).some((x) => x.id === id)).map((id) => ({ id, estado: "pendiente", desde: null, aviso: null, respuesta: null, reparada: null, dato: 0 })),
     tareas: [],
     etiqueta: "Limpio",
     caudales: {},
     registros: registrosIniciales(),
     hoja: { entradas: {}, firmas: {}, verificaciones: {} },
-    eventos: [{ t: 0, texto: `Empieza el lote ${opciones.lote ?? "AAS-L001"} a las 06:00.`, tipo: "info" }],
+    eventos: [{ t: 0, texto: `Empieza el lote ${lote} (${pr.nombre}) a las 06:00.`, tipo: "info" }],
     pausa: null,
     interno: {},
   };
@@ -140,11 +146,12 @@ function tareas(s: State) {
       continue;
     }
     if (x.tipo === "saco") {
-      const m = masa({ salicilicoS: P.saco });
+      const pr = producto(s);
+      const m = masa({ [pr.claves.mpS]: pr.mp.saco });
       mezclar(s.rec["R-501"], m, P.tAmb, P.cParedR);
-      s.registros.entradaSalicilico += P.saco;
+      s.registros.entradaSalicilico += pr.mp.saco;
       s.registros.sacos++;
-      nuevoEvento(s, `Saco ${s.registros.sacos} de ácido salicílico cargado.`);
+      nuevoEvento(s, `Saco ${s.registros.sacos} de ${pr.mp.nombre} cargado.`);
     } else if (x.tipo === "ibc") {
       s.ibcLitros = P.ibc;
       s.ibcUsados++;
@@ -161,7 +168,7 @@ function resultados(s: State) {
   for (const m of s.muestras) {
     if (m.listo <= s.t && !s.interno[`res${m.t}`]) {
       s.interno[`res${m.t}`] = 1;
-      const txt = m.que === "ipc" ? `Resultado del IPC: ácido salicílico ${m.valor.toFixed(2).replace(".", ",")} %.` : `Resultado de LOD: ${m.valor.toFixed(2).replace(".", ",")} %.`;
+      const txt = m.que === "ipc" ? `Resultado del IPC: ${producto(s).mp.nombre} ${m.valor.toFixed(2).replace(".", ",")} %.` : `Resultado de LOD: ${m.valor.toFixed(2).replace(".", ",")} %.`;
       nuevoEvento(s, txt, "aviso");
       if (m.que === "lod") s.registros.lodFinal = m.valor;
       if (!s.pausa) s.pausa = { t: s.t, texto: txt };
@@ -173,6 +180,7 @@ function resultados(s: State) {
 function registrar(s: State, dt: number) {
   const g = s.registros;
   const paso = pasoActual(s);
+  const pr = producto(s);
   const T = s.rec["R-501"].T;
   const p = pR(s) * 1000;
   // Ciclos de inertización (paso 2)
@@ -188,16 +196,19 @@ function registrar(s: State, dt: number) {
     }
   }
   if (s.boca) g.o2MaxBoca = Math.max(g.o2MaxBoca, o2R(s));
+  // El 4-aminofenol se oxida con el aire y da color: cuenta el tiempo en caliente con oxígeno en la cabeza (VE: 40 °C)
+  const R = s.rec["R-501"].m;
+  if (pr.id === "paracetamol" && R.aminofenol + R.aminofenolS > 1 && T > 40 && o2R(s) > P.o2Max) s.interno.o2Aminofenol = (s.interno.o2Aminofenol ?? 0) + dt;
   if (paso === "cargaAcetico") g.litrosAcetico = s.fq503;
-  if (paso === "calentar" && g.hora60 === null && T >= 59.5) g.hora60 = s.t;
+  if (paso === "calentar" && g.hora60 === null && T >= pr.tCalentar - 0.5) g.hora60 = s.t;
   if (s.camisa.gas === "vapor" && s.camisa.vaporKgs > 0) g.presVaporMax = Math.max(g.presVaporMax, s.camisa.p);
   // La mínima cuenta mientras entra el anhídrido (en frío entra sin reaccionar); con la dosificación parada no se acumula
   if (g.iniAdicion !== null && g.finAdicion === null && s.t - g.iniAdicion > 300 && (s.caudales["HV511-R501"] ?? 0) > 1) {
     g.tMinAdicion = Math.min(g.tMinAdicion ?? 1e9, T);
   }
   if (g.iniAdicion !== null && g.finAdicion === null) g.tMaxAdicion = Math.max(g.tMaxAdicion ?? -1e9, T);
-  // Postreacción: cuenta el tiempo con la masa a 78 °C o más
-  if (paso === "postreaccion" && T >= 78) {
+  // Postreacción: cuenta el tiempo con la masa a 78 °C o más (AAS) o a 55 °C o más (paracetamol)
+  if (paso === "postreaccion" && T >= pr.post.tMin) {
     g.tiempoPost += dt;
     if (g.iniPost === null) g.iniPost = s.t;
     g.tPost = Math.max(g.tPost ?? 0, T);
@@ -347,7 +358,8 @@ export function actuarEn(s: State, a: Accion): Resultado {
       if (!s.boca) return no("Abre primero la boca de carga.");
       if (s.tareas.some((x) => x.tipo === "saco")) return no("Espera a terminar el saco que estás cargando.");
       const pedidos = s.registros.sacos + s.tareas.filter((x) => x.tipo === "saco").length;
-      if (pedidos >= P.sacos) return no(`Ya no quedan sacos en el palé (la hoja pide ${P.sacos}).`);
+      const sacos = producto(s).mp.sacos;
+      if (pedidos >= sacos) return no(`Ya no quedan sacos en el palé (la hoja pide ${sacos}).`);
       s.tareas.push({ tipo: "saco", fin: s.t + P.cargaSaco });
       return ok;
     }
@@ -362,23 +374,24 @@ export function actuarEn(s: State, a: Accion): Resultado {
     case "sembrar": {
       if (!s.boca) return no("La semilla se echa por la boca de carga: ábrela con el barrido de N₂.");
       const k = cl(a.kg, 0, 5);
-      const m = masa({ aasS: k });
+      const m = masa({ [producto(s).claves.prS]: k });
       mezclar(s.rec["R-501"], m, P.tAmb, P.cParedR);
       s.registros.entradaSemilla += k;
       if (s.registros.siembra === null) {
         s.registros.siembra = { t: s.t, T: s.rec["R-501"].T, kg: k };
         s.registros.litrosAguaTurbidez = s.interno.aguaAlReactor ?? 0;
       }
-      nuevoEvento(s, `Siembra de ${k.toFixed(2).replace(".", ",")} kg de AAS.`);
+      nuevoEvento(s, `Siembra de ${k.toFixed(2).replace(".", ",")} kg de ${producto(s).corto}.`);
       return ok;
     }
     case "muestra": {
       if (a.que === "ipc") {
         const R = s.rec["R-501"];
         if (vol(s, "R-501") < 50) return no("No hay masa en el reactor.");
-        // Área de ácido salicílico frente a la de AAS (simplificación: moles)
-        const nS = (R.m.salicilico + R.m.salicilicoS) / P.mmSalicilico;
-        const nP = (R.m.aas + R.m.aasS) / P.mmAAS;
+        // Área de la materia prima frente a la del producto (simplificación: moles)
+        const { mp, mpS, pr, prS } = producto(s).claves;
+        const nS = (R.m[mp] + R.m[mpS]) / producto(s).mp.mm;
+        const nP = (R.m[pr] + R.m[prS]) / producto(s).pr.mm;
         const valor = nS + nP > 0 ? (100 * nS) / (nS + nP) : 0;
         const sale = sacarKg(R.m, P.muestraKg);
         s.registros.salidaMuestras += kg(sale);
@@ -388,10 +401,11 @@ export function actuarEn(s: State, a: Accion): Resultado {
         return ok;
       }
       const F = s.rec["FN-551"];
-      if (F.m.aasS < 1) return no("No hay torta en el FN-551.");
+      const prS = producto(s).claves.prS;
+      if (F.m[prS] < 1) return no("No hay torta en el FN-551.");
       if (Math.abs(pFN(s) - P.pAtm) > 0.05) return no("Rompe el vacío con N₂ hasta la presión atmosférica antes de abrir el tomamuestras.");
       const valor = lodFN(s);
-      const fr = 0.1 / (F.m.aasS + kg(s.fn.retenido));
+      const fr = 0.1 / (F.m[prS] + kg(s.fn.retenido));
       const sale = sacarKg(F.m, kg(F.m) * fr);
       sacarKg(s.fn.retenido, kg(s.fn.retenido) * fr);
       s.registros.salidaMuestras += kg(sale);
@@ -409,7 +423,7 @@ export function actuarEn(s: State, a: Accion): Resultado {
       return ok;
     case "rasquetear":
       if (s.cf.rpm > 100) return no("La rasqueta solo entra con la cesta a 100 rpm o menos.");
-      if (s.rec["C-552"].m.aasS <= P.talonCesta + 0.5) return no("No hay torta en la cesta.");
+      if (s.rec["C-552"].m[producto(s).claves.prS] <= P.talonCesta + 0.5) return no("No hay torta en la cesta.");
       if (s.cf.rasqueteoFin !== null) return no("Ya se está rasqueteando.");
       s.cf.rasqueteoFin = s.t + P.rasqueteo;
       return ok;
@@ -426,7 +440,7 @@ export function actuarEn(s: State, a: Accion): Resultado {
       if (!s.fn.palas) return no("Las palas tienen que girar para empujar el producto.");
       if (Math.abs(pFN(s) - P.pAtm) > 0.05) return no("El FN-551 tiene que estar a presión atmosférica.");
       if (s.tareas.some((x) => x.tipo === "bidon")) return no("Termina el bidón que estás llenando.");
-      if (s.rec["FN-551"].m.aasS <= P.talonFN + 0.5) return no("No queda producto en el FN-551.");
+      if (s.rec["FN-551"].m[producto(s).claves.prS] <= P.talonFN + 0.5) return no("No queda producto en el FN-551.");
       s.tareas.push({ tipo: "bidon", fin: s.t + P.envasarSeg });
       return ok;
     case "inspeccionarVidrio": {
@@ -454,12 +468,14 @@ export function actuarEn(s: State, a: Accion): Resultado {
       nuevoEvento(s, `Aviso a ${a.a === "jefe" ? "jefe de turno" : "mantenimiento"}${a.texto ? `: ${a.texto}` : ""}${n ? "" : " (no había averías nuevas)"}.`);
       return ok;
     }
-    case "rearmar":
-      if (s.disparo.reaccion && s.rec["R-501"].T > 67) return no("La masa sigue por encima de 67 °C: no se puede rearmar todavía.");
+    case "rearmar": {
+      const tah = producto(s).tah;
+      if (s.disparo.reaccion && s.rec["R-501"].T > tah) return no(`La masa sigue por encima de ${tah} °C: no se puede rearmar todavía.`);
       s.disparo.choque = false;
       s.disparo.reaccion = false;
       nuevoEvento(s, "Enclavamientos rearmados.");
       return ok;
+    }
     case "reconocer":
       for (const [id, x] of Object.entries(s.alarmas)) if (!a.alarma || a.alarma === id) x.reconocida = true;
       return ok;
@@ -531,8 +547,9 @@ export function lecturas(s: State): Record<string, Lectura> {
   L("ZI-511", "Abertura de FV-511", s.reguladoras["FV-511"].pos, "%", 0);
   L("ZI-501S", "Abertura de PCV-501", s.reguladoras["PCV-501"].pos, "%", 0);
   L("ZI-501W", "Abertura de TV-501", s.reguladoras["TV-501"].pos, "%", 0);
-  L("FQ-503", "Contador de carga de ácido acético", s.fq503, "L", 0);
-  L("LI-PPV", "Ácido acético que queda en el PPV", s.ibcLitros, "L", 0);
+  const pr = producto(s);
+  L("FQ-503", `Contador de carga de ${pr.liquido.nombre}`, s.fq503, "L", 0);
+  if (pr.liquido.recipiente !== null) L("LI-PPV", `${pr.liquido.nombre[0].toUpperCase()}${pr.liquido.nombre.slice(1)} que queda en el PPV`, s.ibcLitros, "L", 0);
   L("FI-521", "Agua de torre al condensador (rotámetro)", (s.interno.aguaCond ?? 0) * 3.6, "m³/h", 1);
   L("TI-521", "Agua de salida del condensador", tAguaCondSalida(s), "°C");
   L("LI-524", "Graduación de D-524", vol(s, "D-524"), "L", 0);
@@ -607,17 +624,18 @@ const CAPACIDAD: Record<RecipienteId, number> = {
 /** Nivel, sólidos y aspecto de cada recipiente. */
 export function niveles(s: State): Record<RecipienteId, Nivel> {
   const out = {} as Record<RecipienteId, Nivel>;
+  const { mpS, prS } = producto(s).claves;
   for (const id of RECIPIENTES) {
     const r = s.rec[id];
     const L = litros(r.m);
     const sol = solidos(r.m);
     let asp: Nivel["aspecto"] = L < 0.5 ? "vacío" : "transparente";
     if (L >= 0.5) {
-      if (r.m.salicilicoS > 1 && r.m.salicilicoS >= r.m.aasS) asp = "sólido sin disolver";
-      else if (r.m.aasS > 5) asp = id === "FN-551" || id === "C-552" ? "torta" : "suspensión";
-      else if (r.m.aasS > 0.05 || (id === "R-501" && sobresaturacion(r.m, r.T) >= P.turbidez)) asp = "turbidez incipiente";
+      if (r.m[mpS] > 1 && r.m[mpS] >= r.m[prS]) asp = "sólido sin disolver";
+      else if (r.m[prS] > 5) asp = id === "FN-551" || id === "C-552" ? "torta" : "suspensión";
+      else if (r.m[prS] > 0.05 || (id === "R-501" && sobresaturacion(r.m, r.T, s.producto) >= P.turbidez)) asp = "turbidez incipiente";
     }
-    if ((id === "FN-551" || id === "C-552") && r.m.aasS > 5 && litros(r.m) - r.m.aasS / RHO.aasS < 1) asp = "torta";
+    if ((id === "FN-551" || id === "C-552") && r.m[prS] > 5 && litros(r.m) - r.m[prS] / RHO[prS] < 1) asp = "torta";
     out[id] = { litros: L, capacidad: CAPACIDAD[id], fraccion: Math.min(1, L / CAPACIDAD[id]), kg: kg(r.m), solidoKg: sol, temperatura: r.T, aspecto: asp };
   }
   return out;

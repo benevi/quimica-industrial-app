@@ -2,7 +2,7 @@
 // guarda tal cual, con su número de versión. Toda lectura y escritura va con try/catch (navegación privada, almacenamiento
 // lleno o bloqueado): sin almacenamiento la partida sigue en memoria.
 
-import type { State } from "./tipos";
+import { COMPONENTES, type Masa, type State } from "./tipos";
 
 export const CLAVE_VIDRIO = "quimica-app:planta-vidrio:v2";
 
@@ -22,11 +22,25 @@ export function esPartida(x: unknown): x is PartidaVidrio {
 /** Convierte un estado en texto para guardarlo. */
 export const serializar = (s: State): string => JSON.stringify({ version: 1, guardado: Date.now(), s } satisfies PartidaVidrio);
 
+/** Partidas guardadas antes del lote de paracetamol (8/12/2026): son de AAS y sus masas no tienen los componentes nuevos
+ * (4-aminofenol y paracetamol), que se ponen a cero. */
+function migrar(s: State) {
+  if (!s.producto) s.producto = "aas";
+  const completar = (m: Masa | undefined) => {
+    if (m) for (const c of COMPONENTES) if (typeof m[c] !== "number") m[c] = 0;
+  };
+  for (const r of Object.values(s.rec)) completar(r.m);
+  completar(s.fn?.retenido);
+  completar(s.cf?.retenido);
+}
+
 /** Lee una partida de un texto (copia de seguridad o almacenamiento). Devuelve null si no vale. */
 export function deserializar(texto: string): PartidaVidrio | null {
   try {
     const p = JSON.parse(texto);
-    return esPartida(p) ? p : null;
+    if (!esPartida(p)) return null;
+    migrar(p.s);
+    return p;
   } catch {
     return null;
   }

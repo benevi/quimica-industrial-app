@@ -6,7 +6,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { PASOS, VERIFICACION, camposDe, fueraDeSpec, infoPaso, lecturas, type Accion, type Campo, type PasoId, type Resultado, type State } from "@/sim/vidrio";
+import { VERIFICACION, camposDe, pasosDe, fueraDeSpec, infoPaso, lecturas, type Accion, type Campo, type PasoId, type Resultado, type State } from "@/sim/vidrio";
 import { Icon } from "@/components/icons";
 import { valorLectura } from "./Controles";
 import { hora } from "./formato";
@@ -127,9 +127,11 @@ export function HojaLateral({
   onRevisar: () => void;
 }) {
   const [error, setError] = useState<string | null>(null);
-  const i = paso ? infoPaso(paso) : null;
-  const n = i?.n ?? 18;
-  const firmados = PASOS.filter((p) => s.hoja.firmas[p.id] !== undefined);
+  const pasos = pasosDe(s);
+  const total = pasos.length;
+  const i = paso ? infoPaso(paso, s) : null;
+  const n = i?.n ?? total;
+  const firmados = pasos.filter((p) => s.hoja.firmas[p.id] !== undefined);
   const sinVerificar = firmados.filter((p) => VERIFICACION.includes(p.id) && s.hoja.verificaciones[p.id] === undefined);
   const actual = urgente ?? items[idx] ?? null;
   useEffect(() => setError(null), [paso]);
@@ -216,7 +218,7 @@ export function HojaLateral({
             <div className="space-y-2">
               <h3 className="text-[0.95rem] font-semibold text-ink">Datos que anotar</h3>
               <p className="text-[0.84rem] leading-snug text-muted">Anota cada dato cuando lo lees en la planta, no antes ni de memoria: calidad lo compara con lo que pasó.</p>
-              {camposDe(paso).map((c) => (
+              {camposDe(paso, s).map((c) => (
                 <CampoHoja key={c.id} c={c} s={s} hacer={hacer} guiado={guiado} />
               ))}
             </div>
@@ -237,17 +239,17 @@ export function HojaLateral({
         ) : (
           <section className="space-y-3">
             <h2 className="t-h3 text-ink">Hoja completa</h2>
-            <p className="text-[0.92rem] text-ink">Los 18 pasos están firmados. Calidad revisa ahora la hoja y lo que guardó la planta.</p>
+            <p className="text-[0.92rem] text-ink">Los {total} pasos están firmados. Calidad revisa ahora la hoja y lo que guardó la planta.</p>
             <button type="button" className="w-full rounded-[9px] bg-accent px-4 py-2.5 text-[0.95rem] font-medium text-[var(--on-accent)] hover:bg-accent-ink" onClick={onRevisar}>
               Ver la revisión de calidad
             </button>
           </section>
         )}
-        {paso && n < 18 && (
+        {paso && n < total && (
           <details className="rounded-[10px] border border-line bg-surface">
-            <summary className="cursor-pointer px-3 py-2 text-[0.9rem] font-medium text-ink">Pasos siguientes ({18 - n})</summary>
+            <summary className="cursor-pointer px-3 py-2 text-[0.9rem] font-medium text-ink">Pasos siguientes ({total - n})</summary>
             <ol className="space-y-0.5 border-t border-line px-3 py-2 text-[0.88rem] text-muted">
-              {PASOS.filter((p) => p.n > n).map((p) => (
+              {pasos.filter((p) => p.n > n).map((p) => (
                 <li key={p.id}>
                   <span className="tabular-nums">{p.n}.</span> {p.titulo}
                 </li>
@@ -267,7 +269,7 @@ export function HojaLateral({
                     <span className="ml-auto text-muted">firmado {hora(s.hoja.firmas[p.id] ?? 0)}</span>
                   </p>
                   <ul className="mt-1 space-y-0.5 pl-5 text-muted">
-                    {camposDe(p.id).map((c) => (
+                    {camposDe(p.id, s).map((c) => (
                       <li key={c.id}>
                         {c.label}: <span className="font-mono text-ink">{s.hoja.entradas[c.id]?.valor ?? "—"}</span>
                       </li>

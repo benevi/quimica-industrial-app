@@ -16,7 +16,7 @@ import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { Lectura, State } from "@/sim/vidrio";
-import { lecturas, niveles } from "@/sim/vidrio";
+import { claves, lecturas, niveles } from "@/sim/vidrio";
 import { valorLectura } from "../Controles";
 import { fichaDe } from "../fichas";
 import { capasFN } from "./Equipos3D";
@@ -290,10 +290,10 @@ export function Etiquetas({ s, equipoVisible, valvulaVisible, redes, seleccion, 
   const verContenido = equipoVisible("R-501") && (nR.aspecto === "suspensión" || nR.aspecto === "turbidez incipiente" || nR.aspecto === "sólido sin disolver") && yLiqR > R.y0 + 0.2;
   const textoContenido =
     nR.aspecto === "suspensión"
-      ? `Suspensión: ${fmtKg(s.rec["R-501"].m.aasS)} kg de cristal`
+      ? `Suspensión: ${fmtKg(s.rec["R-501"].m[claves(s).prS])} kg de cristal`
       : nR.aspecto === "turbidez incipiente"
         ? "Primera turbidez: empieza a salir cristal"
-        : `Sólido sin disolver: ${fmtKg(s.rec["R-501"].m.salicilicoS)} kg`;
+        : `Sólido sin disolver: ${fmtKg(s.rec["R-501"].m[claves(s).mpS])} kg`;
   return (
     <>
       {EQUIPOS_ETIQUETA.map((e) => {

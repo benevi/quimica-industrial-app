@@ -8,7 +8,7 @@
 
 import { useEffect, useRef } from "react";
 import { Icon } from "@/components/icons";
-import { flujos, niveles, pasoActual, type Accion, type Resultado, type State } from "@/sim/vidrio";
+import { claves, flujos, niveles, pasoActual, type Accion, type Resultado, type State } from "@/sim/vidrio";
 import { num } from "./formato";
 
 type Hacer = (a: Accion) => Resultado;
@@ -33,7 +33,7 @@ export function vistaInterior(s: State) {
   // El poro está ahí aunque nadie lo haya visto: aparece en la limpieza (paso 18), que es cuando el motor lo pone.
   const poro = !!poroAv && (poroAv.estado !== "pendiente" || paso === "limpieza" || paso === null);
   const marca = s.vidrioPendiente;
-  return { nv, rpm, litros, vacio, reflujo, hierve, entrada, poro, marca, cristal: s.rec["R-501"].m.aasS };
+  return { nv, rpm, litros, vacio, reflujo, hierve, entrada, poro, marca, cristal: s.rec["R-501"].m[claves(s).prS] };
 }
 
 /** Descripción en palabras de lo que se ve (el estado nunca va solo por el dibujo). */
