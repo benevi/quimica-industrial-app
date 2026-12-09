@@ -32,11 +32,48 @@ export type Lote = {
   repintar: () => void;
 };
 
-/** Hay una válvula que no ha llegado a su posición o un agitador que no ha llegado a su velocidad. */
+/**
+ * Algo que el operador ha puesto en marcha y aún no ha terminado: una válvula, una reguladora en manual, el agitador o la
+ * centrífuga que no han llegado a su posición o velocidad, o una tarea de campo (saco, cambio de PPV, bidón, rasqueteo).
+ */
 export function hayMovimiento(s: State): boolean {
-  for (const v of Object.values(s.valvulas)) if (Math.abs(v.pos - v.obj) > 1e-6) return true;
+  return pendientes(s) || firmaMovimiento(s) !== null;
+}
+
+/** Tareas de campo en curso: terminan a su hora (`fin`), así que hay que dejar correr el reloj hasta entonces. */
+function pendientes(s: State): boolean {
+  return s.tareas.length > 0 || s.cf.rasqueteoFin !== null;
+}
+
+/** Posiciones y velocidades que aún no han llegado a su objetivo (null si todo ha llegado). */
+function firmaMovimiento(s: State): string | null {
+  const x: number[] = [];
+  for (const v of Object.values(s.valvulas)) if (Math.abs(v.pos - v.obj) > 1e-6) x.push(v.pos);
+  for (const r of Object.values(s.reguladoras)) if (r.modo === "MAN" && Math.abs(r.pos - r.salida) > 1e-6) x.push(r.pos);
   const a = s.agitador;
-  return Math.abs(a.rpm - (a.marcha ? a.consigna : 0)) > 1e-6;
+  if (Math.abs(a.rpm - (a.marcha ? a.consigna : 0)) > 1e-6) x.push(a.rpm);
+  if (Math.abs(s.cf.rpm - s.cf.consigna) > 1e-6) x.push(s.cf.rpm);
+  return x.length ? x.join(",") : null;
+}
+
+/** Lo más largo que corre el reloj solo tras una acción con el tiempo parado (el bidón y el cambio de PPV, 5 min). */
+const MAX_MOVIMIENTO = 6 * 60;
+
+/**
+ * Con el reloj parado, deja correr el tiempo justo lo que tarda en terminar lo que se acaba de mandar (el operador tarda
+ * esos segundos en girar el volante o en vaciar el saco). Si el motor pide mirar algo, deja las tareas largas a medias;
+ * para también si algo no puede llegar a su objetivo (p. ej. la centrífuga sin corriente).
+ */
+export function completarMovimiento(s: State, conTareas = true) {
+  const sigue = () => (conTareas ? hayMovimiento(s) : firmaMovimiento(s) !== null);
+  for (let n = 0; n < MAX_MOVIMIENTO && sigue(); n++) {
+    const antes = firmaMovimiento(s);
+    avanzarEn(s, 1, true);
+    // Si el motor pide mirar algo, las tareas largas esperan, pero la válvula o el agitador acaban su carrera (unos
+    // segundos): si no, se quedarían «abriendo…» con el reloj parado. La pausa queda guardada para enseñarla.
+    if (s.pausa && conTareas) conTareas = false;
+    if ((!conTareas || !pendientes(s)) && antes !== null && firmaMovimiento(s) === antes) return;
+  }
 }
 
 /** `debeParar` se consulta mientras se corre «hasta el próximo evento» (p. ej. cuando la guía pide tocar algo). */
@@ -54,6 +91,13 @@ export function useLote(debeParar: React.RefObject<((s: State) => boolean) | nul
   enMarcha.current = corriendo || hastaEvento;
 
   const repintar = useCallback(() => setTick((t) => t + 1), []);
+
+  /** Al pararse el reloj, lo que se movía termina su carrera (y si eso trae algo que mirar, se enseña). */
+  const acabarCarrera = useCallback((s: State) => {
+    completarMovimiento(s, false);
+    const p = s.pausa ? tomarPausa(s) : null;
+    if (p) setPausa((x) => x ?? p.texto);
+  }, []);
 
   const cargar = useCallback((s: State | null) => {
     sRef.current = s;
@@ -113,6 +157,9 @@ export function useLote(debeParar: React.RefObject<((s: State) => boolean) | nul
       if (hastaEvento && sr > sinReconocer) parar = true;
       sinReconocer = sr;
       if (parar) {
+        // Lo que ya se movía (una válvula a medio abrir, el agitador) termina su carrera aunque el reloj se pare, como
+        // pasa con el reloj parado; las tareas largas (un saco, un bidón) esperan a que vuelva a correr.
+        acabarCarrera(s);
         setHastaEvento(false);
         setCorriendo(false);
         setTick((t) => t + 1);
@@ -126,7 +173,7 @@ export function useLote(debeParar: React.RefObject<((s: State) => boolean) | nul
     };
     raf = requestAnimationFrame(bucle);
     return () => cancelAnimationFrame(raf);
-  }, [corriendo, hastaEvento, velocidad, debeParar]);
+  }, [corriendo, hastaEvento, velocidad, debeParar, acabarCarrera]);
 
   // Guardado cada 5 s y al salir
   useEffect(() => {
@@ -152,10 +199,10 @@ export function useLote(debeParar: React.RefObject<((s: State) => boolean) | nul
     if (!s) return { ok: false, mensaje: "No hay lote en marcha." };
     const r = actuarEn(s, a);
     if (!r.ok && r.mensaje) setAviso({ texto: r.mensaje, ok: false, n: ++nAviso.current });
-    // Con el reloj parado, una válvula o el agitador se quedarían a medio camino («abriendo…») para siempre: el
-    // operador tarda esos segundos en girar el volante, así que el reloj corre solo lo que dura el movimiento.
+    // Con el reloj parado, una válvula, el agitador, la centrífuga o un saco se quedarían a medio camino («abriendo…»,
+    // «cargando uno…») para siempre: el reloj corre solo lo que dura lo que se ha mandado.
     if (r.ok && !enMarcha.current) {
-      for (let n = 0; n < 30 && hayMovimiento(s); n++) avanzarEn(s, 1, true);
+      completarMovimiento(s);
       if (s.pausa) setPausa(tomarPausa(s)?.texto ?? null);
     }
     setTick((t) => t + 1);
@@ -171,9 +218,10 @@ export function useLote(debeParar: React.RefObject<((s: State) => boolean) | nul
 
   const setCorr = useCallback((v: boolean) => {
     if (v) setPausa(null);
+    else if (sRef.current) acabarCarrera(sRef.current);
     setHastaEvento(false);
     setCorriendo(v);
-  }, []);
+  }, [acabarCarrera]);
 
   return {
     s: sRef.current,

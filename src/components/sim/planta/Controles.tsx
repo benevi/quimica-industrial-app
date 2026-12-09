@@ -109,6 +109,23 @@ export function ReguladoraCtl({ id, s, hacer, destacado = false }: { id: Regulad
   const r = s.reguladoras[id];
   const u = UNIDAD_REG[id];
   const info = infoValvula(id);
+  // Un enclavamiento disparado o un corte de corriente mandan sobre lo que se le pida (camisa.ts): se dice, para que no
+  // parezca que el mando no hace nada.
+  const corte = s.alarmas.CORTE.activa;
+  const forzada =
+    id === "FV-511"
+      ? s.disparo.reaccion
+        ? "Cerrada por el enclavamiento de temperatura de reacción: rearma en la ficha del R-501 cuando la masa baje."
+        : corte
+          ? "Cerrada: sin corriente falla cerrada."
+          : null
+      : s.disparo.choque
+        ? "Cerrada por el enclavamiento de choque térmico: inspecciona el vidrio y rearma en la ficha del R-501."
+        : corte
+          ? id === "TV-501"
+            ? "Abierta del todo: sin corriente falla abierta."
+            : "Cerrada: sin corriente falla cerrada."
+          : null;
   return (
     <div className={`rounded-[10px] border p-2.5 ${destacado ? "border-accent bg-accent-soft ring-2 ring-accent/40" : "border-line bg-surface"}`}>
       <div className="flex items-baseline justify-between gap-2">
@@ -118,6 +135,11 @@ export function ReguladoraCtl({ id, s, hacer, destacado = false }: { id: Regulad
         </span>
       </div>
       {info && <p className="mt-0.5 text-[0.84rem] leading-snug text-muted">{info.nombre}</p>}
+      {forzada && (
+        <p data-forzada className="mt-1.5 rounded-[8px] border border-bad/40 bg-bad-soft px-2 py-1 text-[0.84rem] leading-snug text-ink">
+          {forzada}
+        </p>
+      )}
       <div className="mt-2 flex gap-1.5" role="radiogroup" aria-label={`Modo de ${id}`}>
         {(["MAN", "AUTO"] as const).map((m) => (
           <button key={m} type="button" role="radio" aria-checked={r.modo === m} className={r.modo === m ? bOn : bOff} onClick={() => hacer({ tipo: "reguladora", id, modo: m })}>
@@ -200,6 +222,8 @@ export function AccionCtl({ que, s, hacer, destacado = false }: { que: AccionCam
         </Fila>
       );
     case "sembrar":
+      // El lote de paracetamol no se siembra: cristaliza solo en el agua al formarse.
+      if (producto(s).id !== "aas") return null;
       return (
         <Fila titulo={s.registros.siembra ? `Sembrado: ${num(s.registros.siembra.kg, 1)} kg` : `Semilla de ${producto(s).corto} (1,5 kg)`} destacado={destacado}>
           <Btn onClick={() => hacer({ tipo: "sembrar", kg: 1.5 })} disabled={!!s.registros.siembra}>Echar la semilla</Btn>
@@ -211,8 +235,9 @@ export function AccionCtl({ que, s, hacer, destacado = false }: { que: AccionCam
       const ms = s.muestras.filter((m) => m.que === q);
       const ult = ms[ms.length - 1];
       const txt = !ult ? "sin muestra" : ult.listo > s.t ? "en el laboratorio…" : `resultado ${num(ult.valor, 2)} %`;
+      const ipc = producto(s).ipc;
       return (
-        <Fila titulo={`${q === "ipc" ? "Muestra de IPC (ácido salicílico ≤ 0,5 %)" : "Muestra de LOD (≤ 0,5 %)"}: ${txt}`} destacado={destacado}>
+        <Fila titulo={`${q === "ipc" ? `Muestra de IPC (${ipc.nombre.toLowerCase()} ≤ ${num(ipc.max, 1)} %)` : "Muestra de LOD (≤ 0,5 %)"}: ${txt}`} destacado={destacado}>
           <Btn onClick={() => hacer({ tipo: "muestra", que: q })}>Tomar la muestra</Btn>
         </Fila>
       );
@@ -251,6 +276,8 @@ export function AccionCtl({ que, s, hacer, destacado = false }: { que: AccionCam
     case "pinzaIBC":
     case "pinzaAnhidrido": {
       const id = que === "pinzaIBC" ? "ibc" : "anhidrido";
+      // Sin PPV (agua purificada de la red) no hay pinza que poner
+      if (id === "ibc" && producto(s).liquido.recipiente === null) return null;
       const on = s.pinzas[id];
       return (
         <Fila titulo={`Pinza de tierra ${id === "ibc" ? "del PPV" : "del bidón de anhídrido acético"}: ${on ? "conectada" : "sin conectar"}`} destacado={destacado}>
@@ -260,6 +287,7 @@ export function AccionCtl({ que, s, hacer, destacado = false }: { que: AccionCam
       );
     }
     case "cambiarIBC":
+      if (producto(s).liquido.recipiente === null) return null;
       return (
         <Fila titulo={`PPV n.º ${s.ibcUsados}: quedan ${num(s.ibcLitros, 0)} L${tarea("ibc") ? " (cambiando…)" : ""}`} destacado={destacado}>
           <Btn onClick={() => hacer({ tipo: "cambiarIBC" })} disabled={tarea("ibc")}>Cambiar por uno lleno</Btn>

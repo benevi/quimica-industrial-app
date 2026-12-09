@@ -270,6 +270,7 @@ for (const grupo of GRUPOS) {
   for (const destino of ["FN-551", "C-552"]) {
     const t0 = Date.now();
     const { s, op } = OP.loteBueno({ destino, producto: "paracetamol" });
+    lotes[`paracetamol ${destino}`] = { s, op };
     const r = V.revisar(s);
     const g = s.registros;
     const rend = (s.envasado.kg / V.teorico(s)) * 100;
@@ -331,6 +332,265 @@ for (const grupo of GRUPOS) {
   for (const r of Object.values(viejo.s.rec)) for (const c of ["aminofenolS", "aminofenol", "pcm", "pcmS"]) delete r.m[c];
   const p = V.deserializar(JSON.stringify(viejo));
   expect(p && p.s.producto === "aas" && p.s.rec["R-501"].m.pcmS === 0 && Number.isFinite(V.lecturas(p.s)["LI-501"].valor), "10: una partida anterior se lee como lote de AAS");
+}
+
+/* ───────────────────────────── 11. Cada pieza por separado (los dos lotes) ───────────────────────────── */
+// Cada mando que da la pantalla (todas las válvulas, las tres reguladoras, la bomba, el agitador, la centrífuga, el
+// filtro-secador, el palé, el PPV y el resto de acciones) se prueba solo: que la acepta en un estado con sentido y
+// cambia lo que debe, o que la rechaza con el mensaje del enclavamiento que toca.
+{
+  const L = (s, tag) => V.lecturas(s)[tag].valor;
+  const A = (s, a) => V.actuarEn(s, a);
+  const P = V.PARAMETROS;
+  let piezas = 0;
+  const pieza = (cond, msg) => { piezas++; expect(cond, msg); };
+  const rechazo = (r, texto, msg) => pieza(!r.ok && (texto instanceof RegExp ? texto.test(r.mensaje ?? "") : r.mensaje === texto), `${msg} (${JSON.stringify(r)})`);
+  for (const pr of ["aas", "paracetamol"]) {
+    const n = (m) => `11 ${pr}: ${m}`;
+    const f = V.nuevoLote({ producto: pr });
+    const prod = V.producto(f);
+    const tipos = new Set();
+    const A2 = (s, a) => { tipos.add(a.tipo); return A(s, a); };
+
+    // Válvulas manuales: abren, se quedan a medias y cierran a 20 %/s
+    const ids = Object.keys(f.valvulas);
+    const manuales = V.VALVULAS.filter((v) => v.tipo === "manual").map((v) => v.id);
+    pieza(ids.length === 40 && manuales.length === ids.length && manuales.every((id) => ids.includes(id)), n(`las 40 válvulas manuales del estado son las de VALVULAS (${ids.length})`));
+    for (const id of ids) {
+      const x = V.clonar(f);
+      const r = A2(x, { tipo: "valvula", id, abrir: 100 });
+      V.avanzarEn(x, 6);
+      const abierta = x.valvulas[id].pos;
+      A2(x, { tipo: "valvula", id, abrir: 50 });
+      V.avanzarEn(x, 3);
+      const media = x.valvulas[id].pos;
+      A2(x, { tipo: "valvula", id, abrir: 0 });
+      V.avanzarEn(x, 3);
+      pieza(r.ok && abierta === 100 && media === 50 && x.valvulas[id].pos === 0, n(`${id} abre (${abierta} %), se queda al 50 % (${media} %) y cierra (${x.valvulas[id].pos} %)`));
+    }
+    pieza(!A2(V.clonar(f), { tipo: "valvula", id: "HV-999", abrir: 100 }).ok, n("una válvula que no existe se rechaza"));
+
+    // Lo que hace cada línea de servicio
+    const con = (acciones, seg) => { const x = V.clonar(f); for (const a of acciones) A2(x, a); V.avanzarEn(x, seg); return x; };
+    const va = (id, abrir = 100) => ({ tipo: "valvula", id, abrir });
+    const bomba = { tipo: "bombaVacio", marcha: true };
+    let x = con([bomba, va("HV-531")], 300);
+    pieza(x.bombaVacio && L(x, "PI-501") < -0.7 && L(x, "PI-531") < -0.7, n(`P-531 con HV-531 hace vacío en el reactor (PI-501 ${L(x, "PI-501")}, PI-531 ${L(x, "PI-531")} bar g)`));
+    rechazo(A2(x, { tipo: "boca", abrir: true }), V.ENCLAVAMIENTOS.boca, n("con vacío la boca no se abre"));
+    A2(x, { tipo: "bombaVacio", marcha: false });
+    pieza(!x.bombaVacio, n("P-531 se para"));
+    for (const [v, tag] of [["HV-511P", "PI-511"], ["HV-512P", "PI-512"], ["HV-551P", "PI-551"]]) {
+      x = con([bomba, va(v)], 300);
+      pieza(L(x, tag) < -0.9, n(`P-531 con ${v} hace vacío (${tag} ${L(x, tag)} bar g)`));
+    }
+    x = con([va("HV-501N")], 120);
+    pieza(L(x, "PI-501") > 0.02, n(`HV-501N mete N₂ en la cabeza (PI-501 ${L(x, "PI-501")} bar g)`));
+    rechazo(A2(x, { tipo: "boca", abrir: true }), V.ENCLAVAMIENTOS.boca, n("con presión la boca no se abre"));
+    A2(x, va("HV-501N", 0));
+    A2(x, va("HV-532"));
+    V.avanzarEn(x, 120);
+    pieza(Math.abs(L(x, "PI-501")) < 0.02 && A2(x, { tipo: "boca", abrir: true }).ok, n(`HV-532 ventea hasta la atmósfera y la boca se abre (PI-501 ${L(x, "PI-501")})`));
+    x = con([va("HV-551N")], 60);
+    pieza(L(x, "PI-551") > 0.3, n(`HV-551N presuriza el FN-551 (PI-551 ${L(x, "PI-551")} bar g)`));
+    x = con([va("HV-521")], 10);
+    pieza(L(x, "FI-521") > 5, n(`HV-521 manda agua de torre al condensador (FI-521 ${L(x, "FI-521")} m³/h)`));
+    x = con([va("HV-505W"), va("HV-505R"), va("HV-505E"), { tipo: "reguladora", id: "TV-501", modo: "MAN", salida: 100 }], 600);
+    pieza(x.reguladoras["TV-501"].pos === 100 && L(x, "LI-505J") > 500, n(`TV-501 en manual al 100 % llena la camisa de agua de torre (${L(x, "LI-505J")} L)`));
+
+    // Reguladoras: modo, salida en manual (10 %/s), consigna con su tope y rampa de TV-501
+    for (const id of ["PCV-501", "TV-501", "FV-511"]) {
+      x = V.clonar(f);
+      const r = A2(x, { tipo: "reguladora", id, modo: "MAN", salida: 40 });
+      V.avanzarEn(x, 5);
+      pieza(r.ok && x.reguladoras[id].modo === "MAN" && x.reguladoras[id].pos === 40, n(`${id} en manual va al 40 % (${x.reguladoras[id].pos} %)`));
+      A2(x, { tipo: "reguladora", id, modo: "AUTO" });
+      const tope = id === "PCV-501" ? P.pcvMax : id === "TV-501" ? 120 : 2000;
+      A2(x, { tipo: "reguladora", id, consigna: 99999 });
+      pieza(x.reguladoras[id].modo === "AUTO" && x.reguladoras[id].consigna === tope, n(`${id} en automático, consigna con tope ${tope} (${x.reguladoras[id].consigna})`));
+      A2(x, { tipo: "reguladora", id, modo: "MAN" });
+      pieza(x.reguladoras[id].salida === x.reguladoras[id].pos, n(`${id}: al pasar a manual se queda donde estaba`));
+    }
+    pieza(!A2(V.clonar(f), { tipo: "reguladora", id: "XV-1", modo: "MAN" }).ok, n("una reguladora que no existe se rechaza"));
+    x = V.clonar(f);
+    A2(x, { tipo: "reguladora", id: "TV-501", modo: "AUTO", consigna: 50 });
+    A2(x, { tipo: "reguladora", id: "TV-501", rampa: 10 });
+    const ca0 = x.reguladoras["TV-501"].consignaActiva;
+    V.avanzarEn(x, 360);
+    pieza(Math.abs(ca0 - L(x, "TI-501")) < 1.5 && Math.abs(x.reguladoras["TV-501"].consignaActiva - (ca0 + 1)) < 0.01, n(`la rampa de TV-501 sale de la masa y sube 10 °C/h (${ca0.toFixed(1)} a ${x.reguladoras["TV-501"].consignaActiva.toFixed(2)} °C)`));
+
+    // Agitador: no arranca con el reactor vacío (y no cambia la consigna)
+    x = V.clonar(f);
+    rechazo(A2(x, { tipo: "agitador", marcha: true, rpm: 60 }), V.ENCLAVAMIENTOS.agitador, n("el agitador no arranca con el reactor vacío"));
+    pieza(!x.agitador.marcha && x.agitador.consigna === f.agitador.consigna, n("el rechazo no cambia la consigna del agitador"));
+
+    // Boca, palé y semilla
+    x = V.clonar(f);
+    rechazo(A2(x, { tipo: "cargarSaco" }), "Abre primero la boca de carga.", n("sin boca no se carga un saco"));
+    rechazo(A2(x, { tipo: "sembrar", kg: 1.5 }), /se echa por la boca de carga/, n("sin boca no se siembra"));
+    pieza(A2(x, { tipo: "boca", abrir: true }).ok && L(x, "XI-BOCA") === "abierta", n("la boca se abre a presión atmosférica"));
+    const w0 = L(x, "WI-501");
+    pieza(A2(x, { tipo: "cargarSaco" }).ok, n("se empieza a cargar un saco"));
+    rechazo(A2(x, { tipo: "cargarSaco" }), /Espera a terminar el saco/, n("no se carga otro saco a la vez"));
+    V.avanzarEn(x, P.cargaSaco + 1);
+    pieza(x.registros.sacos === 1 && Math.abs(L(x, "WI-501") - w0 - prod.mp.saco) < 1.01, n(`el saco cae al reactor en ${P.cargaSaco} s (${L(x, "WI-501")} kg)`));
+    for (let k = 1; k < prod.mp.sacos; k++) { A2(x, { tipo: "cargarSaco" }); V.avanzarEn(x, P.cargaSaco + 1); }
+    pieza(x.registros.sacos === prod.mp.sacos && Math.abs(x.registros.entradaSalicilico - prod.mp.saco * prod.mp.sacos) < 1e-9, n(`el palé entero: ${prod.mp.sacos} sacos de ${prod.mp.saco} kg`));
+    rechazo(A2(x, { tipo: "cargarSaco" }), /Ya no quedan sacos/, n("con el palé vacío no hay más sacos"));
+    if (pr === "aas") {
+      const s0 = x.rec["R-501"].m.aasS;
+      pieza(A2(x, { tipo: "sembrar", kg: 1.5 }).ok && Math.abs(x.rec["R-501"].m.aasS - s0 - 1.5) < 1e-9 && x.registros.entradaSemilla === 1.5, n("la semilla entra por la boca"));
+    }
+    pieza(A2(x, { tipo: "boca", abrir: false }).ok && L(x, "XI-BOCA") === "cerrada", n("la boca se cierra"));
+
+    // Pinzas, PPV y contador FQ-503
+    x = V.clonar(f);
+    for (const id of ["ibc", "anhidrido"]) {
+      A2(x, { tipo: "pinza", id, conectada: true });
+      const on = x.pinzas[id];
+      A2(x, { tipo: "pinza", id, conectada: false });
+      pieza(on && !x.pinzas[id], n(`pinza de tierra ${id}: se conecta y se quita`));
+    }
+    if (prod.liquido.recipiente !== null) {
+      A2(x, va("HV-503"));
+      V.avanzarEn(x, 1);
+      rechazo(A2(x, { tipo: "cambiarIBC" }), /Cierra HV-503/, n("con HV-503 abierta no se cambia el PPV"));
+      A2(x, va("HV-503", 0));
+      V.avanzarEn(x, 6);
+      x.ibcLitros = 3;
+      pieza(A2(x, { tipo: "cambiarIBC" }).ok, n("se cambia el PPV"));
+      rechazo(A2(x, va("HV-503")), /Estás cambiando el PPV/, n("mientras se cambia el PPV no se abre HV-503"));
+      rechazo(A2(x, { tipo: "cambiarIBC" }), /Ya estás cambiando/, n("no se cambian dos PPV a la vez"));
+      V.avanzarEn(x, P.cambioIBC + 1);
+      pieza(x.ibcLitros === P.ibc && x.ibcUsados === f.ibcUsados + 1 && L(x, "LI-PPV") === P.ibc, n(`el PPV nuevo está lleno en ${P.cambioIBC} s (${x.ibcLitros} L)`));
+    } else {
+      rechazo(A2(x, { tipo: "cambiarIBC" }), /no hay PPV que cambiar/, n("sin PPV (agua de la red) no se cambia nada"));
+      pieza(x.ibcLitros === f.ibcLitros && !x.tareas.length, n("el agua de la red sigue sin límite"));
+    }
+    x.fq503 = 12;
+    pieza(A2(x, { tipo: "ponerACeroFQ503" }).ok && L(x, "FQ-503") === 0, n("FQ-503 se pone a cero"));
+
+    // Muestras con el equipo vacío
+    rechazo(A2(V.clonar(f), { tipo: "muestra", que: "ipc" }), "No hay masa en el reactor.", n("sin masa no hay IPC"));
+    rechazo(A2(V.clonar(f), { tipo: "muestra", que: "lod" }), "No hay torta en el FN-551.", n("sin torta no hay LOD"));
+
+    // Sonda, etiqueta, inspección, avisos, rearme y reconocer
+    x = V.clonar(f);
+    A2(x, { tipo: "sonda", usar: "B" });
+    pieza(x.sonda === "B" && L(x, "TI-501") === L(x, "TI-501B"), n("TI-501 pasa a la sonda B"));
+    A2(x, { tipo: "sonda", usar: "A" });
+    pieza(x.sonda === "A", n("y vuelve a la A"));
+    for (const e of ["En uso", "Sucio", "Fuera de servicio", "Limpio"]) { A2(x, { tipo: "etiqueta", valor: e }); pieza(x.etiqueta === e, n(`etiqueta «${e}»`)); }
+    pieza(A2(x, { tipo: "inspeccionarVidrio" }).ok && x.interno.inspeccionInicial === x.t && /vidrio/.test(x.eventos.at(-1).texto), n("se inspecciona el vidrio"));
+    pieza(A2(x, { tipo: "avisar", a: "mantenimiento" }).ok && /mantenimiento/.test(x.eventos.at(-1).texto), n("se avisa a mantenimiento"));
+    pieza(A2(x, { tipo: "avisar", a: "jefe" }).ok && /jefe de turno/.test(x.eventos.at(-1).texto), n("se avisa al jefe de turno"));
+    pieza(A2(x, { tipo: "rearmar" }).ok && !x.disparo.choque && !x.disparo.reaccion, n("rearmar sin disparo no cambia nada"));
+    x.alarmas["PAL-N2"].activa = true;
+    pieza(A2(x, { tipo: "reconocer" }).ok && x.alarmas["PAL-N2"].reconocida, n("se reconocen las alarmas"));
+
+    // Centrífuga y rasqueta
+    x = V.clonar(f);
+    pieza(A2(x, { tipo: "centrifuga", rpm: 800 }).ok, n("la centrífuga arranca"));
+    V.avanzarEn(x, 81);
+    pieza(L(x, "SI-552") === 800, n(`C-552 llega a 800 rpm en 80 s (${L(x, "SI-552")})`));
+    rechazo(A2(x, { tipo: "rasquetear" }), /solo entra con la cesta a 100 rpm/, n("la rasqueta no entra a 800 rpm"));
+    A2(x, { tipo: "centrifuga", rpm: 100 });
+    V.avanzarEn(x, 71);
+    pieza(L(x, "SI-552") === 100, n(`C-552 baja a 100 rpm (${L(x, "SI-552")})`));
+    rechazo(A2(x, { tipo: "rasquetear" }), "No hay torta en la cesta.", n("sin torta no se rasquetea"));
+    A2(x, { tipo: "centrifuga", rpm: 0 });
+    V.avanzarEn(x, 11);
+    pieza(L(x, "SI-552") === 0, n("C-552 se para"));
+
+    // Filtro-secador: palas, camisa y envasado
+    x = V.clonar(f);
+    rechazo(A2(x, { tipo: "envasarBidon" }), /HV-551D/, n("sin HV-551D abierta no se envasa"));
+    A2(x, va("HV-551D"));
+    V.avanzarEn(x, 6);
+    rechazo(A2(x, { tipo: "envasarBidon" }), /palas tienen que girar/, n("sin palas no se envasa"));
+    A2(x, { tipo: "palasFN", giro: true, abajo: true });
+    pieza(x.fn.palas && x.fn.palasAbajo, n("las palas giran abajo"));
+    rechazo(A2(x, { tipo: "envasarBidon" }), /No queda producto/, n("sin producto no se envasa"));
+    A2(x, { tipo: "palasFN", giro: true, abajo: false });
+    pieza(x.fn.palas && !x.fn.palasAbajo, n("las palas giran arriba"));
+    A2(x, { tipo: "palasFN", giro: false, abajo: false });
+    pieza(!x.fn.palas, n("las palas se paran"));
+    const tj0 = L(x, "TI-551J");
+    A2(x, { tipo: "camisaFN", encendida: true, consigna: 60 });
+    V.avanzarEn(x, 1800);
+    pieza(x.fn.camisaOn && x.fn.consignaCamisa === 60 && L(x, "TI-551J") > tj0 + 15, n(`la camisa del FN-551 calienta hacia 60 °C (${tj0} a ${L(x, "TI-551J")} °C)`));
+    A2(x, { tipo: "camisaFN", encendida: false });
+    pieza(!x.fn.camisaOn, n("la camisa del FN-551 se apaga"));
+
+    // Con el reactor cargado (paso «calentar»): agitador, vapor y enclavamiento de la válvula de fondo
+    const op = OP.crearOperador(V.nuevoLote({ producto: pr }));
+    OP.correrHasta(op, "calentar");
+    const c = op.s;
+    x = V.clonar(c);
+    pieza(A2(x, { tipo: "agitador", marcha: true, rpm: 60 }).ok, n("con el reactor cargado el agitador arranca"));
+    V.avanzarEn(x, 3);
+    pieza(L(x, "SI-501") === 60 && L(x, "JI-501") > 0, n(`M-501 llega a 60 rpm (${L(x, "SI-501")} rpm, ${L(x, "JI-501")} kW)`));
+    A2(x, { tipo: "agitador", marcha: false });
+    V.avanzarEn(x, 3);
+    pieza(L(x, "SI-501") === 0, n("M-501 se para"));
+    x = V.clonar(c);
+    A2(x, va("HV-505T"));
+    A2(x, { tipo: "reguladora", id: "PCV-501", modo: "AUTO", consigna: 1 });
+    A2(x, va("HV-505S"));
+    V.avanzarEn(x, 300);
+    pieza(Math.abs(L(x, "PI-501J") - 1) < 0.3 && L(x, "TI-501J") > 90, n(`PCV-501 a 1 bar g calienta la camisa con vapor (PI-501J ${L(x, "PI-501J")} bar g, TI-501J ${L(x, "TI-501J")} °C)`));
+    rechazo(A2(x, va("HV-506")), V.ENCLAVAMIENTOS.fondo, n("con vapor en la camisa la válvula de fondo no se abre"));
+    x = V.clonar(c);
+    pieza(A2(x, { tipo: "muestra", que: "ipc" }).ok && x.muestras.length === 1 && x.registros.salidaMuestras > 0, n("con masa se toma la muestra de IPC"));
+
+    // Anotar, firmar y verificar, y lo que solo se ve en el lote entero
+    const fin = lotes[pr === "aas" ? "C-552" : "paracetamol C-552"].s;
+    const finFN = lotes[pr === "aas" ? "FN-551" : "paracetamol FN-551"].s;
+    pieza(fin.cf.cargas > 0 && fin.registros.destinoUsado === "C-552", n(`la rasqueta pasa la torta de C-552 al FN-551 en el lote entero (${fin.cf.cargas} cargas)`));
+    for (const s of [fin, finFN]) pieza(s.envasado.bidones.length > 0 && s.muestras.some((m) => m.que === "lod") && Object.keys(s.hoja.firmas).length === V.pasosDe(s).length, n(`lote entero a ${s.registros.destinoUsado}: envasado, LOD y hoja firmada`));
+    pieza(Object.keys(finFN.hoja.verificaciones).length > 0, n("el segundo operador verifica los pasos que lo piden"));
+    for (const t of ["anotar", "firmar", "verificar"]) tipos.add(t);
+    // Cobertura: todas las acciones del motor tienen su prueba
+    const TODAS = ["valvula", "reguladora", "agitador", "bombaVacio", "pinza", "boca", "cargarSaco", "cambiarIBC", "ponerACeroFQ503", "sembrar", "muestra", "sonda", "centrifuga", "rasquetear", "palasFN", "camisaFN", "envasarBidon", "inspeccionarVidrio", "etiqueta", "avisar", "rearmar", "reconocer", "anotar", "firmar", "verificar"];
+    pieza(TODAS.every((t) => tipos.has(t)), n(`todas las acciones probadas (faltan ${TODAS.filter((t) => !tipos.has(t))})`));
+  }
+  // Con el reloj de la pantalla parado (fallo «no abre las válvulas»: se quedaban «abriendo…»), la pantalla deja correr
+  // el tiempo justo lo que tarda lo que se ha mandado (src/components/sim/planta/useLote.ts).
+  const UL = await jiti.import(root + "/components/sim/planta/useLote.ts");
+  for (const pr of ["aas", "paracetamol"]) {
+    const n = (m) => `11 ${pr} reloj parado: ${m}`;
+    const x = V.nuevoLote({ producto: pr });
+    const t0 = x.t;
+    A(x, { tipo: "valvula", id: "HV-531", abrir: 100 });
+    UL.completarMovimiento(x);
+    pieza(x.valvulas["HV-531"].pos === 100 && !UL.hayMovimiento(x) && x.t - t0 === 5, n(`HV-531 se abre del todo en 5 s de planta (${x.valvulas["HV-531"].pos} %, ${x.t - t0} s)`));
+    A(x, { tipo: "valvula", id: "HV-531", abrir: 0 });
+    A(x, { tipo: "valvula", id: "HV-501N", abrir: 50 });
+    UL.completarMovimiento(x);
+    pieza(x.valvulas["HV-531"].pos === 0 && x.valvulas["HV-501N"].pos === 50, n("dos válvulas a la vez llegan a su sitio"));
+    A(x, { tipo: "valvula", id: "HV-501N", abrir: 0 });
+    A(x, { tipo: "valvula", id: "HV-532", abrir: 100 });
+    UL.completarMovimiento(x);
+    V.avanzarEn(x, 120);
+    A(x, { tipo: "boca", abrir: true });
+    A(x, { tipo: "cargarSaco" });
+    UL.completarMovimiento(x);
+    pieza(x.registros.sacos === 1 && !x.tareas.length, n("el saco se termina de cargar"));
+    A(x, { tipo: "centrifuga", rpm: 800 });
+    UL.completarMovimiento(x);
+    pieza(x.cf.rpm === 800, n(`la centrífuga llega a 800 rpm (${x.cf.rpm})`));
+    A(x, { tipo: "reguladora", id: "TV-501", modo: "MAN", salida: 60 });
+    UL.completarMovimiento(x);
+    pieza(x.reguladoras["TV-501"].pos === 60, n(`TV-501 llega al 60 % (${x.reguladoras["TV-501"].pos})`));
+    // Una reguladora forzada por un enclavamiento no deja el reloj corriendo para siempre
+    A(x, { tipo: "reguladora", id: "TV-501", salida: 0 });
+    UL.completarMovimiento(x);
+    x.disparo.choque = true;
+    const t1 = x.t;
+    A(x, { tipo: "reguladora", id: "PCV-501", modo: "MAN", salida: 50 });
+    UL.completarMovimiento(x);
+    pieza(x.t - t1 < 5, n(`con PCV-501 forzada cerrada el reloj no sigue corriendo (${x.t - t1} s)`));
+  }
+  console.log(`Piezas por separado: ${piezas} comprobaciones en los dos lotes (40 válvulas, 3 reguladoras, bomba, agitador, centrífuga, filtro-secador, palé, PPV y las 25 acciones)`);
 }
 
 /* ───────────────────────────── 9. Rendimiento ───────────────────────────── */

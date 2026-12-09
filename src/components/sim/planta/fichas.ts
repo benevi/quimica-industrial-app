@@ -1,7 +1,7 @@
 // Fichas de la planta de vidrio: qué se puede pulsar (en 3D o en la lista de equipos) y qué mandos, lecturas y
 // acciones de campo tiene cada cosa. Todo sale de los datos del motor (EQUIPOS, VALVULAS); aquí solo se agrupa.
 
-import { EQUIPOS, VALVULAS, type InfoValvula } from "@/sim/vidrio";
+import { EQUIPOS, PRODUCTOS, VALVULAS, type InfoValvula, type ProductoId } from "@/sim/vidrio";
 import { TUBOS, type Servicio } from "./escena/disposicion";
 import type { ReguladoraId, ValvulaId } from "@/sim/vidrio";
 
@@ -218,9 +218,40 @@ function fichaTubo(id: string): Ficha | null {
   };
 }
 
-/** Ficha de una válvula suelta: la propia válvula y el equipo al que pertenece. */
-export function fichaDe(id: string): Ficha | null {
-  if (FICHA_POR_ID[id]) return FICHA_POR_ID[id];
+const num0 = (n: number) => n.toLocaleString("es-ES", { maximumFractionDigits: 0 });
+
+/**
+ * Textos de las fichas que dependen del lote. Las fichas fijas están escritas para el lote de AAS; en el de paracetamol el
+ * palé es de 4-aminofenol, el bidón de anhídrido lleva otra cantidad y no hay PPV (el agua purificada llega de la red).
+ */
+function ajustarAlLote(f: Ficha, pid: ProductoId): Ficha {
+  if (pid === "aas") return f;
+  const pr = PRODUCTOS[pid];
+  const mp = pr.mp;
+  if (f.id === "palet")
+    return {
+      ...f,
+      nombre: `Palé de sacos de ${mp.nombre}`,
+      queEs: `Un palé de madera con ${mp.sacos} sacos de ${mp.saco} kg de ${mp.nombre}, el sólido de partida (${num0(mp.saco * mp.sacos)} kg en total). Espera en el suelo, en la zona de materias primas, aparte de la planta.`,
+    };
+  if (f.id === "ANH")
+    return {
+      ...f,
+      paraQue: `De aquí aspira la esfera HV-511 el anhídrido acético (${num0(pr.anhidridoBidon)} kg, unos ${num0((pr.hv511[0] + pr.hv511[1]) / 2)} L). Es inflamable, corrosivo y nocivo: va en circuito cerrado. Antes, la pinza de tierra.`,
+    };
+  if (f.id === "IBC" && pr.liquido.recipiente === null)
+    return {
+      ...f,
+      paraQue: `En el lote de ${pr.nombre} el PPV no se usa: por la toma HV-503 entra ${pr.liquido.nombre} ${pr.liquido.origen}, aspirada con el vacío del reactor, y el contador FQ-503 mide lo que entra. No es inflamable: no hace falta pinza de tierra.`,
+      lecturas: f.lecturas.filter((l) => l !== "LI-PPV"),
+      acciones: ["ceroFQ"],
+    };
+  return f;
+}
+
+/** Ficha de una válvula suelta: la propia válvula y el equipo al que pertenece. Con `producto`, los textos de ese lote. */
+export function fichaDe(id: string, producto?: ProductoId): Ficha | null {
+  if (FICHA_POR_ID[id]) return producto ? ajustarAlLote(FICHA_POR_ID[id], producto) : FICHA_POR_ID[id];
   if (id.startsWith("tubo:")) return fichaTubo(id);
   const v = infoValvula(id);
   if (!v) return null;

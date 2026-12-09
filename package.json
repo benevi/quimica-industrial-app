@@ -23,6 +23,7 @@
     "check:sim": "node scripts/check-sim.mjs",
     "check:sim-v2": "node scripts/check-sim-reactor-v2.mjs",
     "check:sim-vidrio": "node scripts/check-sim-vidrio.mjs",
+    "check:planta-ui": "node scripts/check-planta-ui.mjs",
     "check:problemas": "node scripts/check-problemas.mjs",
     "check:operador": "node scripts/check-operador.mjs",
     "gen:catalog": "node scripts/gen-catalog.mjs"

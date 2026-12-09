@@ -47,7 +47,7 @@ export function Ficha({
   /** Abre la vista por la mirilla. */
   onMirar?: () => void;
 }) {
-  const f = fichaDe(id);
+  const f = fichaDe(id, s.producto);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     ref.current?.focus();
@@ -132,7 +132,7 @@ export function Ficha({
         <TablaLecturas tags={f.lecturas} s={s} />
         {padre && padre !== id && (
           <button type="button" className="text-sm font-medium text-accent underline underline-offset-2" onClick={() => onIr(padre)}>
-            Ver el equipo: {fichaDe(padre)?.titulo}
+            Ver el equipo: {fichaDe(padre, s.producto)?.titulo}
           </button>
         )}
       </div>

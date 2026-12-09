@@ -333,12 +333,13 @@ export function actuarEn(s: State, a: Accion): Resultado {
       return ok;
     }
     case "agitador": {
-      if (a.rpm !== undefined) s.agitador.consigna = cl(a.rpm, 0, P.rpmMax);
+      // Si no arranca, tampoco cambia la consigna (la pantalla seguiría mostrando la anterior)
       if (a.marcha) {
         if (sinCorriente(s)) return no("No hay corriente.");
         if (activa(s, "agitadorParado")) return no("El agitador ha disparado: no arranca hasta que lo revise mantenimiento.");
         if (vol(s, "R-501") < P.cargaMinima) return no(ENCLAVAMIENTOS.agitador);
       }
+      if (a.rpm !== undefined) s.agitador.consigna = cl(a.rpm, 0, P.rpmMax);
       s.agitador.marcha = a.marcha;
       return ok;
     }
@@ -364,6 +365,7 @@ export function actuarEn(s: State, a: Accion): Resultado {
       return ok;
     }
     case "cambiarIBC":
+      if (producto(s).liquido.recipiente === null) return no(`En este lote el ${producto(s).liquido.nombre} llega ${producto(s).liquido.origen}: no hay PPV que cambiar.`);
       if (s.valvulas["HV-503"].pos > 0.5) return no("Cierra HV-503 antes de sacar la lanza del PPV.");
       if (s.tareas.some((x) => x.tipo === "ibc")) return no("Ya estás cambiando el PPV.");
       s.tareas.push({ tipo: "ibc", fin: s.t + P.cambioIBC });

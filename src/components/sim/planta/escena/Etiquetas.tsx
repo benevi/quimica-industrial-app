@@ -15,7 +15,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
-import type { Lectura, State } from "@/sim/vidrio";
+import type { Lectura, ProductoId, State } from "@/sim/vidrio";
 import { claves, lecturas, niveles } from "@/sim/vidrio";
 import { valorLectura } from "../Controles";
 import { fichaDe } from "../fichas";
@@ -208,7 +208,7 @@ export const EQUIPOS_ETIQUETA: { id: string; nombre: string; lectura: (L: Record
   { id: "SG-523", nombre: "Mirilla destilado", lectura: () => "", dy: 0.55 },
   { id: "D-524", nombre: "Receptor", lectura: (L) => `${valorLectura(L["LI-524"])} L`, dy: 0.9 },
   { id: "P-531", nombre: "Bomba de vacío", lectura: (_, s) => (s.bombaVacio ? "en marcha" : "parada"), dy: 0.45 },
-  { id: "IBC", titulo: "PPV", nombre: "Ácido acético", lectura: (L) => `${valorLectura(L["LI-PPV"])} L`, dy: 0.85 },
+  { id: "IBC", titulo: "PPV", nombre: "Ácido acético", lectura: (L) => (L["LI-PPV"] ? `${valorLectura(L["LI-PPV"])} L` : "no se usa en este lote"), dy: 0.85 },
   { id: "ANH", nombre: "Anhídrido acético", lectura: (_, s) => `${Math.round(s.anhidridoContenedor)} kg`, dy: 0.6 },
   { id: "T-541", nombre: "Aguas madres", lectura: (L) => `${valorLectura(L["LI-541"])} L`, dy: 1.15 },
   { id: "FN-551", nombre: "Filtro-secador", lectura: (L) => `${valorLectura(L["TI-551"])} °C`, dy: 0.55 },
@@ -260,8 +260,8 @@ function Rotulo({ texto, oscuro = false }: { texto: string; oscuro?: boolean }) 
 const CON_ETIQUETA = new Set<string>([...EQUIPOS_ETIQUETA.map((e) => e.id), ...VALVULAS_3D.map((v) => v.id)]);
 
 /** Nombre al pasar el ratón (o al elegir) de lo que no tiene etiqueta propia: palé, plataforma, tuberías, boca, camisa… */
-function Nombre({ id, p, elegido, onElegir }: { id: string; p: V3; elegido: boolean; onElegir: (id: string) => void }) {
-  const f = fichaDe(id);
+function Nombre({ id, p, elegido, onElegir, producto }: { id: string; p: V3; elegido: boolean; onElegir: (id: string) => void; producto: ProductoId }) {
+  const f = fichaDe(id, producto);
   if (!f) return null;
   // El nombre largo manda; debajo, el código si lo tiene (HV-505E, M-501…).
   const titulo = f.nombre;
@@ -381,8 +381,8 @@ export function Etiquetas({ s, equipoVisible, valvulaVisible, redes, seleccion, 
         </>
       )}
       {/* Nombre de lo que está bajo el ratón o elegido, si no tiene etiqueta propia */}
-      {sobre && sobre.p && !CON_ETIQUETA.has(sobre.id) && sobre.id !== seleccion && <Nombre id={sobre.id} p={sobre.p} elegido={false} onElegir={onElegir} />}
-      {seleccion && !CON_ETIQUETA.has(seleccion) && (puntoSel ?? POS[seleccion]) && <Nombre id={seleccion} p={(puntoSel ?? POS[seleccion]) as V3} elegido onElegir={onElegir} />}
+      {sobre && sobre.p && !CON_ETIQUETA.has(sobre.id) && sobre.id !== seleccion && <Nombre id={sobre.id} p={sobre.p} elegido={false} onElegir={onElegir} producto={s.producto} />}
+      {seleccion && !CON_ETIQUETA.has(seleccion) && (puntoSel ?? POS[seleccion]) && <Nombre id={seleccion} p={(puntoSel ?? POS[seleccion]) as V3} elegido onElegir={onElegir} producto={s.producto} />}
       <Senal p={(objetivo && POS[objetivo]) || null} animar={animar} mirar={mirar} />
     </>
   );
