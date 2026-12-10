@@ -32,6 +32,9 @@ const PRIO = { senal: 100, activo: 90, valvula: 55, equipo: 50, contenido: 45, c
 /** Altura de la etiqueta sobre la válvula (m). La de fondo va debajo: encima la tapa el propio reactor. */
 const DY_VALVULA: Record<string, number> = { "HV-506": -0.32 };
 
+/** Sitio que se deja libre alrededor de cada volante (px). */
+const RADIO_VOLANTE = 12;
+
 type Caja = { x0: number; y0: number; x1: number; y1: number };
 const pisa = (a: Caja, b: Caja) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
 
@@ -101,6 +104,16 @@ export function Proyector({ capa }: { capa: React.RefObject<HTMLDivElement | nul
       items.push({ el, x: px, y: py, prio: Number(el.dataset.prio ?? 0), fija });
     });
     items.sort((a, b) => b.prio - a.prio);
+    // Ninguna etiqueta tapa el volante de una válvula: si no, al pulsar el volante se abriría la ficha de la etiqueta
+    for (const it of items) {
+      const punta = it.el.dataset.punta;
+      if (!punta) continue;
+      const [a, b2, c2] = punta.split(",").map(Number);
+      v.set(a, b2, c2).project(camera);
+      const px = ((v.x + 1) / 2) * size.width;
+      const py = ((1 - v.y) / 2) * size.height;
+      ocupado.push({ x0: px - RADIO_VOLANTE, y0: py - RADIO_VOLANTE, x1: px + RADIO_VOLANTE, y1: py + RADIO_VOLANTE });
+    }
     for (const it of items) {
       const caja = it.el.dataset.caja?.split(",").map(Number);
       if (caja) {

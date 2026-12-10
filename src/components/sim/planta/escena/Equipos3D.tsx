@@ -92,7 +92,7 @@ function Estructura({ pulsar, chapa: verChapa }: { pulsar: Pulsar; chapa: boolea
         <planeGeometry args={[16, 13]} />
       </mesh>
       {/* Entreplanta de chapa lagrimada (se pulsa como la entreplanta y tapa lo que hay debajo) con sus vigas */}
-      <group {...pulsar("entreplanta")}>
+      <group userData={{ noTapaValvulas: true }} {...pulsar("entreplanta")}>
         {/* Oculta, ni se ve ni se pulsa: se pulsa lo que hay debajo */}
         <mesh name="chapa" geometry={chapa} material={CHAPA} position={[0, Y_ENTREPLANTA, 0]} visible={verChapa} raycast={verChapa ? THREE.Mesh.prototype.raycast : () => null} />
         {vigas.map((v, i) => (
@@ -102,7 +102,7 @@ function Estructura({ pulsar, chapa: verChapa }: { pulsar: Pulsar; chapa: boolea
         ))}
       </group>
       {/* Pilares y barandillas: también se pulsan como la entreplanta */}
-      <group {...pulsar("entreplanta")}>
+      <group userData={{ noTapaValvulas: true }} {...pulsar("entreplanta")}>
       {pilares.map(([x, z]) => (
         <mesh key={`${x},${z}`} material={ESTRUCTURA} position={[x, Y_ENTREPLANTA / 2, z]}>
           <boxGeometry args={[0.14, Y_ENTREPLANTA, 0.14]} />

@@ -15,7 +15,7 @@ import { Reactor3D } from "./Reactor3D";
 import { Tuberias3D } from "./Tuberias3D";
 import { Valvulas3D } from "./Valvulas3D";
 import { Vidrio3D } from "./Vidrio3D";
-import { VISTA_GENERAL, type V3, type Vista } from "./disposicion";
+import { VALVULAS_3D, VISTA_GENERAL, type V3, type Vista } from "./disposicion";
 import { alCargar, cargarEntorno } from "./texturas";
 import type { PropsPulsar } from "./tipos";
 
@@ -163,6 +163,62 @@ function Camara({ vista, animar }: { vista: PropsEscena["vista"]; animar: boolea
   );
 }
 
+
+/** Píxeles alrededor del volante en los que un clic cuenta como pulsar esa válvula. */
+const RADIO_VALVULA_PX = 22;
+const _v = new THREE.Vector3();
+const _rayo = new THREE.Raycaster();
+const VALVULA_IDS = new Set<string>(VALVULAS_3D.map((v) => v.id));
+
+/**
+ * Las válvulas son pequeñas y suelen estar pegadas a una tubería, a la chapa de la entreplanta o a otra válvula: si el
+ * clic cae sobre el volante en la pantalla, gana la válvula aunque haya otra pieza justo delante. Si hay varias cerca,
+ * la que esté más cerca del punto pulsado. Devuelve null si no hay ninguna.
+ */
+function valvulaBajoPuntero(e: ThreeEvent<MouseEvent | PointerEvent>): { id: string; p: V3 } | null {
+  const lienzo = e.nativeEvent.target as HTMLElement | null;
+  if (!lienzo?.getBoundingClientRect) return null;
+  const r = lienzo.getBoundingClientRect();
+  const x = e.nativeEvent.clientX - r.left;
+  const y = e.nativeEvent.clientY - r.top;
+  const cerca: { id: string; p: V3; d: number }[] = [];
+  for (const v of VALVULAS_3D) {
+    _v.set(...v.p).project(e.camera);
+    if (_v.z > 1) continue; // detrás de la cámara
+    const d = Math.hypot(((_v.x + 1) / 2) * r.width - x, ((1 - _v.y) / 2) * r.height - y);
+    if (d < RADIO_VALVULA_PX) cerca.push({ id: v.id, p: v.p, d });
+  }
+  if (!cerca.length) return null;
+  cerca.sort((a, b) => a.d - b.d);
+  // Una válvula detrás de un equipo opaco no se pulsa a través de él. No cuentan como tapa las demás válvulas (gana la
+  // más cercana al clic en la pantalla) ni la entreplanta (su línea guía señala la de fondo HV-506 por debajo de la chapa).
+  let escena: THREE.Object3D = e.object;
+  while (escena.parent) escena = escena.parent;
+  for (const c of cerca) if (!tapadaPorEquipo(escena, e.camera, new THREE.Vector3(...c.p))) return { id: c.id, p: c.p };
+  return null;
+}
+
+function noTapa(o: THREE.Object3D | null): boolean {
+  for (; o; o = o.parent) if (o.userData.noTapaValvulas) return true;
+  return false;
+}
+
+function tapadaPorEquipo(escena: THREE.Object3D, camara: THREE.Camera, p: THREE.Vector3): boolean {
+  const dir = p.clone().sub(camara.position);
+  const dist = dir.length();
+  _rayo.set(camara.position, dir.normalize());
+  _rayo.far = dist;
+  for (const h of _rayo.intersectObject(escena, true)) {
+    if (h.distance > dist - 0.3) return false; // lo pegado a la válvula es su propia tubería
+    const o = h.object as THREE.Mesh;
+    if (!o.isMesh || !o.visible || noTapa(o)) continue;
+    const m = Array.isArray(o.material) ? o.material[0] : o.material;
+    if (!m || (m.transparent && m.opacity < 0.95)) continue; // vidrio y líquidos: se ve a través
+    return true;
+  }
+  return false;
+}
+
 export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, equipoVisible, valvulaVisible, redes, detalle, onElegir, animar, mirar, luz, chapa }: PropsEscena) {
   const [sobre, setSobre] = useState<string | null>(null);
   // Punto 3D donde está el ratón (o donde se pulsó): ahí sale el nombre de lo que no tiene etiqueta propia.
@@ -182,15 +238,32 @@ export default function Escena({ s, vivo, tick, vista, seleccion, objetivo, equi
       onClick: (e: ThreeEvent<MouseEvent>) => {
         e.stopPropagation();
         if (e.delta > 6) return; // era un arrastre de cámara
+        const v = valvulaBajoPuntero(e);
+        if (v) {
+          setPuntoSel({ id: v.id, p: v.p });
+          onElegir(v.id);
+          return;
+        }
         setPuntoSel({ id, p: [e.point.x, e.point.y, e.point.z] });
         onElegir(id);
       },
       onPointerOver: (e: ThreeEvent<PointerEvent>) => {
         e.stopPropagation();
-        setSobre(id);
-        setPuntoSobre([e.point.x, e.point.y, e.point.z]);
+        const v = valvulaBajoPuntero(e);
+        setSobre(v ? v.id : id);
+        setPuntoSobre(v ? v.p : [e.point.x, e.point.y, e.point.z]);
       },
-      onPointerOut: () => setSobre((x) => (x === id ? null : x)),
+      // Al mover el ratón por encima de una pieza, el nombre cambia a la válvula en cuanto se pasa por su volante
+      onPointerMove: (e: ThreeEvent<PointerEvent>) => {
+        e.stopPropagation();
+        const v = valvulaBajoPuntero(e);
+        const nuevo = v ? v.id : id;
+        setSobre((x) => {
+          if (x !== nuevo) setPuntoSobre(v ? v.p : [e.point.x, e.point.y, e.point.z]);
+          return nuevo;
+        });
+      },
+      onPointerOut: () => setSobre((x) => (x === id || VALVULA_IDS.has(x ?? "") ? null : x)),
     }),
     [onElegir],
   );

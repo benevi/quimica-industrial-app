@@ -407,7 +407,7 @@ async function probarLote(producto, conGL) {
   let aciertos = 0;
   const otras = [];
   for (const p of puntas) {
-    if (pulsadas >= 12) break;
+    if (pulsadas >= 40) break;
     if (p.x < caja3d.x + 10 || p.y < caja3d.y + 60 || p.x > caja3d.x + caja3d.width - 380 || p.y > caja3d.y + caja3d.height - 30) continue;
     pulsadas++;
     await page.mouse.move(p.x, p.y);
@@ -425,11 +425,10 @@ async function probarLote(producto, conGL) {
       fallo(`${P}: el clic 3D en ${p.id} no abre ninguna ficha`);
     }
   }
-  // Desde la cámara de la vista algunas válvulas quedan detrás de otra pieza (la chapa de la entreplanta, el FN-551 o la
-  // válvula de al lado): entonces se abre la ficha de lo que está delante, que es lo esperable. Lo que no puede pasar es
-  // que un clic no abra nada o que casi ninguna se pueda pulsar.
-  if (pulsadas >= 3 && aciertos < Math.ceil(pulsadas / 3)) fallo(`${P}: al pulsar las válvulas en el lienzo 3D solo ${aciertos} de ${pulsadas} abren su ficha`);
-  console.log(`${P}: escena 3D, ${aciertos} de ${pulsadas} válvulas pulsadas en el lienzo abren su propia ficha${otras.length ? ` (las demás, lo que tienen delante desde esta cámara: ${otras.join(", ")})` : ""}`);
+  // Cada volante señalado por su línea guía abre su propia ficha: ninguna etiqueta lo tapa y la válvula gana a la tubería,
+  // a la entreplanta o a la válvula de al lado que tenga delante.
+  for (const o of otras) fallo(`${P}: clic 3D en el volante de ${o}`);
+  console.log(`${P}: escena 3D, ${aciertos} de ${pulsadas} válvulas pulsadas en el lienzo abren su propia ficha`);
 
   /* ── Barra de tiempo ── */
   for (const v of ["×1", "×10", "×60", "×300"]) await pulsar(page.getByRole("radio", { name: v, exact: true }), `velocidad ${v}`, async () => (await page.getByRole("radio", { name: v, exact: true }).getAttribute("aria-checked")) === "true");

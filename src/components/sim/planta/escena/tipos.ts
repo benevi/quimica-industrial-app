@@ -5,6 +5,7 @@ import type { ThreeEvent } from "@react-three/fiber";
 export type PropsPulsar = {
   onClick: (e: ThreeEvent<MouseEvent>) => void;
   onPointerOver: (e: ThreeEvent<PointerEvent>) => void;
+  onPointerMove: (e: ThreeEvent<PointerEvent>) => void;
   onPointerOut: (e: ThreeEvent<PointerEvent>) => void;
 };
 

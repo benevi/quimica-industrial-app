@@ -12,7 +12,7 @@ import { VALVULAS_3D, type Valvula3D } from "./disposicion";
 import type { Pulsar } from "./tipos";
 
 const Y = new THREE.Vector3(0, 1, 0);
-const matInvisible = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
+export const MAT_INVISIBLE = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
 
 function Valvula({ v, pos, obj, realce, pulsar }: { v: Valvula3D; pos: number; obj: number; realce: boolean; pulsar: Pulsar }) {
   const q = useMemo(() => new THREE.Quaternion().setFromUnitVectors(Y, new THREE.Vector3(...v.v).normalize()), [v.v]);
@@ -30,8 +30,8 @@ function Valvula({ v, pos, obj, realce, pulsar }: { v: Valvula3D; pos: number; o
   });
   const reg = v.tipo === "reguladora";
   return (
-    <group position={v.p} {...pulsar(v.id)}>
-      <mesh material={matInvisible}>
+    <group position={v.p} userData={{ noTapaValvulas: true }} {...pulsar(v.id)}>
+      <mesh material={MAT_INVISIBLE}>
         <sphereGeometry args={[0.2, 8, 6]} />
       </mesh>
       {/* Cuerpo */}
