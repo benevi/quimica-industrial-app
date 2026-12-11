@@ -143,9 +143,9 @@ export function HojaLateral({
         </p>
         <div className="mt-1.5 flex items-center gap-3">
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-track" aria-hidden>
-            <div className="h-full rounded-full bg-accent" style={{ width: `${(firmados.length / 18) * 100}%` }} />
+            <div className="h-full rounded-full bg-accent" style={{ width: `${(firmados.length / total) * 100}%` }} />
           </div>
-          <span className="text-sm tabular-nums text-muted">{firmados.length} de 18 firmados</span>
+          <span className="text-sm tabular-nums text-muted">{firmados.length} de {total} firmados</span>
         </div>
       </div>
       <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4">

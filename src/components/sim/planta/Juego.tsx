@@ -202,7 +202,7 @@ export function Juego({ lote, s, debeParar, onSalir, onRevisar }: { lote: Lote; 
   const redes = todas || paso === "previas" || seleccion === "servicios";
 
   /* ── Avisos (acciones que no se pueden hacer) ── */
-  const [aviso, setAviso] = useState<{ texto: string; n: number } | null>(null);
+  const [aviso, setAviso] = useState<{ texto: string; n: number; ok: boolean } | null>(null);
   useEffect(() => {
     if (!lote.aviso) return;
     setAviso(lote.aviso);
@@ -368,9 +368,14 @@ export function Juego({ lote, s, debeParar, onSalir, onRevisar }: { lote: Lote; 
             </button>
           </div>
         )}
-        {aviso && (
+        {aviso && !aviso.ok && (
           <div role="alert" data-aviso={aviso.n} className="absolute bottom-10 left-1/2 z-[70] max-w-[520px] -translate-x-1/2 rounded-[12px] border border-bad/50 bg-surface px-4 py-2.5 text-sm text-ink shadow-[var(--shadow-lift)]">
             <span className="font-semibold text-bad">No se puede: </span>
+            {aviso.texto}
+          </div>
+        )}
+        {aviso?.ok && (
+          <div role="status" className="absolute bottom-10 left-1/2 z-[70] max-w-[520px] -translate-x-1/2 rounded-[12px] border border-accent/50 bg-surface px-4 py-2.5 text-sm text-ink shadow-[var(--shadow-lift)]">
             {aviso.texto}
           </div>
         )}

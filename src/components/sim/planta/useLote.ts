@@ -197,8 +197,17 @@ export function useLote(debeParar: React.RefObject<((s: State) => boolean) | nul
   const hacer = useCallback((a: Accion): Resultado => {
     const s = sRef.current;
     if (!s) return { ok: false, mensaje: "No hay lote en marcha." };
+    const primeraFirma = a.tipo === "firmar" && Object.keys(s.hoja.firmas).length === 0;
     const r = actuarEn(s, a);
     if (!r.ok && r.mensaje) setAviso({ texto: r.mensaje, ok: false, n: ++nAviso.current });
+    // Con la primera firma de la hoja empieza el lote: la hora de planta corre sola desde ese momento (luego se puede pausar)
+    if (r.ok && primeraFirma && !enMarcha.current) {
+      setPausa(null);
+      setCorriendo(true);
+      setAviso({ texto: "Primer paso firmado: la hora de planta corre desde ahora. Puedes pausarla o cambiar la velocidad arriba.", ok: true, n: ++nAviso.current });
+      setTick((t) => t + 1);
+      return r;
+    }
     // Con el reloj parado, una válvula, el agitador, la centrífuga o un saco se quedarían a medio camino («abriendo…»,
     // «cargando uno…») para siempre: el reloj corre solo lo que dura lo que se ha mandado.
     if (r.ok && !enMarcha.current) {

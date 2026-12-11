@@ -207,7 +207,7 @@ export function Inicio({ guardada, guiadoInicial, onSeguir, onEmpezar }: { guard
             <li>La hoja de producción está siempre a la derecha: el paso en el que vas, qué hacer y por qué, los datos que hay que anotar y el botón de firmar.</li>
             <li>Pulsa un equipo o una válvula en la planta para abrir su ficha con los mandos y las lecturas. Todo se maneja también con el teclado desde «Lista de equipos».</li>
             <li>Válvula cerrada: volante rojo y «cerrada». Abierta: azul y «abierta». Por las tuberías que llevan algo corren rayas del color del fluido.</li>
-            <li>El tiempo es el de planta (un lote dura muchas horas): córrelo a ×10, ×60 o ×300, o «hasta el próximo evento». Se para solo cuando hay algo que mirar.</li>
+            <li>El tiempo es el de planta (un lote dura muchas horas). Empieza a correr solo al firmar el primer paso; córrelo a ×10, ×60 o ×300, páusalo o ve «hasta el próximo evento». Se para solo cuando hay algo que mirar.</li>
             <li>El lote se guarda en este navegador: puedes dejarlo a medias y seguir otro día.</li>
           </ul>
           <p className="mt-3 text-xs text-muted">Modelo didáctico. Proceso, producto, equipos y límites son ficticios; en planta manda el procedimiento vigente (SOP) y la hoja de cada lote.</p>
