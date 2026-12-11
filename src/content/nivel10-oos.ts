@@ -1,16 +1,37 @@
 import type { Lesson } from "./types";
 
-export const oosAFondo: Lesson = {
-  slug: "oos-a-fondo",
+export const oosYOot: Lesson = {
+  slug: "oos-y-oot",
   level: 10,
-  order: 6,
-  title: "Resultados fuera de especificación (OOS) a fondo",
-  titleEn: "Out-of-specification results in depth",
-  minutes: 38,
-  summary:
-    "Qué es un resultado fuera de especificación, uno fuera de tendencia y uno atípico; cómo se investiga según la guía de la FDA de 2022 (fase de laboratorio y fase completa con producción); por qué no se repite el análisis hasta que cumpla; cuándo vale un promedio y cuándo engaña; cómo se vigila una tendencia con un gráfico de control; qué te preguntarán como operador y qué se decide con el lote.",
+  order: 3,
+  title: "Resultados OOS y OOT: cómo se investigan",
+  titleEn: "OOS and OOT investigations",
+  minutes: 44,
+  summary: "Qué es un resultado fuera de especificación, uno fuera de tendencia y uno atípico; cómo se investiga según la guía de la FDA de 2022 (fase de laboratorio y fase completa con producción); por qué no se repite el análisis hasta que cumpla; cuándo vale un promedio y cuándo engaña; cómo se vigila una tendencia con un gráfico de control; qué te preguntarán como operador y qué se decide con el lote.",
   body: `
-En «Resultados OOS y OOT: cómo se investigan» viste la idea general. Aquí lees de cerca las guías, con cuentas resueltas, y ves dónde entras tú.
+### Definiciones
+- **OOS** (*Out of Specification*): resultado de un análisis fuera de la especificación.
+- Un **control en proceso** (*IPC, in-process control*) que todavía no cumple **no siempre es un OOS**. Si el control sirve para vigilar o ajustar el proceso (por ejemplo, la humedad de un secado que aún no ha terminado), se actúa como diga la hoja: seguir secando y repetir el control. ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*; apartado 8.36) dice que en esos casos normalmente no hace falta una investigación OOS. Sí se trata como OOS cuando la hoja no prevé qué hacer o el control es un criterio de aceptación del intermedio.
+- **OOT** (*Out of Trend*): dentro de especificación pero diferente de lo habitual (por ejemplo, una impureza que siempre sale 0,02 % y hoy sale 0,09 %).
+
+### Investigación de un OOS (guía de la FDA, la agencia del medicamento de EE. UU., y procedimientos internos)
+**Fase I: laboratorio**
+- El analista y su supervisor revisan **sin destruir nada**: cálculos, pesadas, diluciones, idoneidad del sistema, equipo, patrones, reactivos.
+- Si se encuentra un **error de laboratorio demostrable** (por ejemplo, se usó el patrón equivocado), el resultado se invalida y se repite el análisis.
+
+**Fase II: investigación completa**
+- Si no hay error de laboratorio, el resultado se considera **válido** y se investiga el **proceso de fabricación**: hoja de producción, desviaciones, equipos, materias primas.
+- Puede haber **reanálisis** de la misma muestra o un **nuevo muestreo**, pero solo si lo prevé el procedimiento y con justificación. Nunca para "buscar un resultado que cumpla".
+
+### Resultado
+El lote se **rechaza**, se **reprocesa** (si está autorizado) o se libera solo si la investigación demuestra de forma sólida que el resultado no era válido.
+
+### Tu papel como operador
+Puede que te pregunten por el lote: qué pasó en cada paso, si hubo algo raro. Por eso los registros completos y los comentarios en la hoja son tan valiosos.
+
+---
+
+**A fondo.** En «Resultados OOS y OOT: cómo se investigan» (OOS: resultado fuera de especificación, *out of specification*; OOT: resultado fuera de tendencia, *out of trend*) viste la idea general. Aquí lees de cerca las guías, con cuentas resueltas, y ves dónde entras tú.
 
 Piensa en un termómetro que marca 39 °C. Antes de tratar la fiebre se comprueba el termómetro. Si está bien, el problema está en el paciente. Una investigación de un resultado fuera de especificación sigue ese orden: primero la medida (el laboratorio) y después el proceso (la planta).
 
@@ -25,8 +46,8 @@ La **especificación** (*specification*) es la lista de ensayos con sus criterio
 
 Las definiciones vienen de guías que puedes leer gratis:
 
-- La guía de la FDA (la agencia del medicamento de Estados Unidos) llama OOS a todo resultado fuera de las especificaciones del registro, la farmacopea o el fabricante, también en ensayos de laboratorio en proceso. Deja fuera los controles que solo sirven para ajustar el equipo en tiempo real. ICH Q7 dice algo parecido en su apartado 8.36: normalmente no hace falta investigar como OOS un control hecho para vigilar o ajustar el proceso.
-- La guía de la OMS para laboratorios de control (serie de informes técnicos 1052, de 2024, anexo 4) separa el **OOS sospechoso** (el primer resultado, todavía sin investigar) del **OOS confirmado** (el que ya se ha investigado a fondo y sigue fuera). Y define el OOT como un resultado de una serie que cumple los criterios de aceptación pero cae fuera del intervalo esperado o de los criterios de control estadístico del proceso.
+- La guía de la FDA (la agencia del medicamento de Estados Unidos) llama OOS a todo resultado fuera de las especificaciones del registro, la farmacopea o el fabricante, también en ensayos de laboratorio en proceso. Deja fuera los controles que solo sirven para ajustar el equipo en tiempo real. ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*) dice algo parecido en su apartado 8.36: normalmente no hace falta investigar como OOS un control hecho para vigilar o ajustar el proceso.
+- La guía de la OMS (Organización Mundial de la Salud) para laboratorios de control (serie de informes técnicos 1052, de 2024, anexo 4) separa el **OOS sospechoso** (el primer resultado, todavía sin investigar) del **OOS confirmado** (el que ya se ha investigado a fondo y sigue fuera). Y define el OOT como un resultado de una serie que cumple los criterios de aceptación pero cae fuera del intervalo esperado o de los criterios de control estadístico del proceso.
 - Para la FDA, un *outlier* puede venir de un fallo al aplicar el método **o de la variabilidad real de la muestra**. Nunca se supone que la culpa es del ensayo.
 
 Un OOT no incumple, pero avisa de que algo ha cambiado; la FDA dice que buena parte de su guía sirve para ellos.
@@ -42,14 +63,14 @@ Un OOT no incumple, pero avisa de que algo ha cambiado; la FDA dice que buena pa
 | El laboratorio tiene un procedimiento para investigar resultados OOS y OOT; ciertos datos se registran de forma que permitan ver tendencias | EudraLex vol. 4, parte I, capítulo 6, 6.7 (iv) y 6.9 |
 | Los OOS y las tendencias atípicas importantes del programa de estabilidad se investigan; si afectan a lotes ya en el mercado, se comunican a las autoridades | EudraLex, capítulo 6, 6.35 |
 
-Ojo con el alcance. ICH Q7 es la guía de GMP para principios activos; el capítulo 6 de EudraLex es para medicamentos, aunque sus ideas sobre OOS y tendencias son las mismas. La guía de la FDA (*Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production*, revisión 1, mayo de 2022) es una recomendación, no una ley, y dice que se aplica también a los principios activos.
+Ojo con el alcance. ICH Q7 es la guía de GMP (buenas prácticas de fabricación, *Good Manufacturing Practice*) para principios activos; el capítulo 6 de EudraLex es para medicamentos, aunque sus ideas sobre OOS y tendencias son las mismas. La guía de la FDA (*Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production*, revisión 1, mayo de 2022) es una recomendación, no una ley, y dice que se aplica también a los principios activos.
 
 ### Fase I: la investigación en el laboratorio
 La FDA pide una investigación completa, a tiempo, imparcial, documentada y científica, que diga si el fallo está en **la medida** o en **la fabricación**.
 
 **Lo que hace el analista**
 
-- Usa solo instrumentos calibrados y no usa un sistema que no pasa la idoneidad («HPLC a fondo»).
+- Usa solo instrumentos calibrados y no usa un sistema que no pasa la idoneidad («HPLC: cromatografía líquida»).
 - Compara sus datos con la especificación **antes de tirar** nada. Si el resultado es inesperado y sin explicación evidente, **guarda las preparaciones** (si son estables) y **avisa al supervisor**.
 - Si el error es evidente (se derramó la disolución, no se pasó toda la muestra), lo anota en el momento. Y no termina un análisis que sabe que no valdrá «a ver qué sale».
 
@@ -83,11 +104,11 @@ Aunque el lote se rechace, la investigación sigue: hay que saber si afecta a **
 ### Qué te preguntará el investigador
 Aquí entras tú. Lo que sigue es buena práctica, no texto de la guía. Te pueden preguntar:
 
-- **La muestra**: de qué punto la tomaste, a qué hora, con qué recipiente, si el equipo estaba en marcha o parado, si la etiqueta era la correcta («Muestreo en planta a fondo»).
+- **La muestra**: de qué punto la tomaste, a qué hora, con qué recipiente, si el equipo estaba en marcha o parado, si la etiqueta era la correcta («Toma de muestras de sólidos y líquidos»).
 - **El proceso**: horas de cada carga y adición, temperaturas, presiones, tiempos de agitación, alarmas que saltaron y qué se hizo.
 - **Lo que no está en ningún campo y lo que cambió**: un ruido raro, un filtro que tardó más, una pieza nueva, otro lote de materia prima.
 
-El investigador compara tu lote con los anteriores. Si la hoja dice «adición: 13:05 a 13:37», puede ver que este lote fue más rápido. Si dice solo «hecho», no ve nada. Por eso una hoja completa, con valores reales y horas, es la mejor herramienta de una investigación («La hoja de producción a fondo»). Y en la entrevista, hechos: separa lo que viste de lo que supones («Desviaciones y CAPA a fondo»).
+El investigador compara tu lote con los anteriores. Si la hoja dice «adición: 13:05 a 13:37», puede ver que este lote fue más rápido. Si dice solo «hecho», no ve nada. Por eso una hoja completa, con valores reales y horas, es la mejor herramienta de una investigación («Buenas prácticas de documentación»). Y en la entrevista, hechos: separa lo que viste de lo que supones («Desviaciones, investigaciones y CAPA»).
 
 ### Repetir el ensayo o tomar otra muestra
 Son dos cosas distintas y la guía las separa:
@@ -137,13 +158,6 @@ El mismo promedio cuenta dos historias: se miran los resultados individuales.
 
 En los ensayos que miden **cómo de homogéneo** es un producto (uniformidad de una mezcla o de contenido), el promedio no vale: esconde justo lo que se quiere ver.
 
-### Resultados atípicos y pruebas estadísticas
-Hay pruebas estadísticas que señalan valores extremos (*outlier tests*). La guía de la FDA pone límites:
-
-- Se decide **de antemano** si se usan, cuál y con cuántos datos como mínimo, y se escribe en el procedimiento.
-- En ensayos químicos validados con poca variación y muestra homogénea, la prueba **no sirve para invalidar** un resultado: no dice la causa. Solo informa de cuánto se aleja el dato de la media.
-- En ensayos que miden la variabilidad del producto, como la uniformidad de contenido o la disolución, no se aplica: el valor «raro» puede ser real y decir que el producto no es uniforme.
-
 ### Cómo termina: confirmado, invalidado o no concluyente
 Decide QA. Un primer OOS no significa que el lote falle, sino que hay que investigar.
 
@@ -180,7 +194,7 @@ El lote siguiente da 98,9 %. Cumple la especificación (98,0–102,0 %), pero es
 En los estudios de estabilidad (lo viste en «Estudios de estabilidad») se analiza el mismo lote durante años, y el producto puede estar ya en uso. EudraLex (capítulo 6, 6.35) pide investigar los OOS y las tendencias atípicas importantes. Si se confirma un OOS o una tendencia negativa importante en lotes ya liberados al mercado, se comunica a las autoridades competentes y se valora el impacto en esos lotes según el capítulo 8 (reclamaciones y retiradas). ICH Q7 (11.50) pide para los principios activos un programa continuo de estabilidad cuyos resultados confirmen las condiciones de almacenamiento y la fecha de reanálisis.
 
 ### Causa raíz, CAPA y decisión sobre el lote
-Un OOS confirmado se trata con las herramientas de una desviación: causa raíz (5 porqués, Ishikawa), corrección, acción correctiva y preventiva, y verificación de eficacia. Están en «Desviaciones y CAPA a fondo».
+Un OOS confirmado se trata con las herramientas de una desviación: causa raíz (5 porqués, Ishikawa), corrección, acción correctiva y preventiva, y verificación de eficacia. Están en «Desviaciones, investigaciones y CAPA».
 
 Mientras, el lote espera en **cuarentena** hasta que QA revise el informe OOS con la hoja (ICH Q7, 6.72). Las salidas posibles:
 
@@ -189,23 +203,35 @@ Mientras, el lote espera en **cuarentena** hasta que QA revise el informe OOS co
 - **Retrabajar** con un paso distinto, solo tras investigar por qué no cumple y demostrar que el producto queda equivalente (14.30 y 14.31).
 - **Nunca** mezclarlo con lotes buenos para que el conjunto cumpla (8.41).
 
-Ninguna de estas decisiones es tuya («Desviaciones e investigaciones»); lo tuyo es que la hoja cuente la verdad del lote.
+Ninguna de estas decisiones es tuya («Desviaciones, investigaciones y CAPA»); lo tuyo es que la hoja cuente la verdad del lote.
 
 ### En planta manda el procedimiento
 El número de repeticiones, quién hace cada fase, los plazos, las reglas de los gráficos de control y cómo se anota un nuevo muestreo los fija el procedimiento vigente (SOP) de tu empresa. En planta manda siempre ese procedimiento.
 `,
   plant: `
+El ensayo final de un lote da 97,1 % de contenido (especificación 98,0–102,0 %). El laboratorio no encuentra error analítico. Garantía de calidad (QA) abre una investigación y revisa contigo la hoja: en el secado hubo un corte de vacío de 2 horas que se anotó en comentarios. Ese dato ayuda a encontrar la causa.
+
+---
+
+**A fondo.**
+
 Lote 0512 de FX-101, un producto ficticio. La especificación pide la impureza B en 0,15 % como máximo, y el laboratorio da 0,19 %.
 
 La analista guarda las disoluciones y avisa a su supervisor. Repasan cálculos, patrones, idoneidad del sistema y cromatogramas; reinyectan la misma disolución y sale igual. No hay error de laboratorio: el OOS pasa a fase II y el lote sigue en cuarentena.
 
-Andrés, de QA, reúne a Producción, Mantenimiento y Desarrollo, y lee la hoja de producción del reactor R-101. Victor había anotado la adición del reactivo de 13:05 a 13:37, dentro del intervalo de la hoja (30 a 90 minutos). En los diez lotes anteriores la adición había durado entre 55 y 65 minutos. Victor, en la entrevista, recuerda que la bomba dosificadora P-104 era nueva y que la pantalla mostraba más caudal que la anterior. En este proceso ficticio, la impureza B se forma más cuanto más deprisa entra el reactivo.
+Andrés, de QA, reúne a Producción, Mantenimiento y Desarrollo, y lee la hoja de producción del reactor R-101. Raúl había anotado la adición del reactivo de 13:05 a 13:37, dentro del intervalo de la hoja (30 a 90 minutos). En los diez lotes anteriores la adición había durado entre 55 y 65 minutos. Raúl, en la entrevista, recuerda que la bomba dosificadora P-104 era nueva y que la pantalla mostraba más caudal que la anterior. En este proceso ficticio, la impureza B se forma más cuanto más deprisa entra el reactivo.
 
 Mantenimiento confirma que la P-104 se cambió el mes anterior y que nadie revisó el caudal en la hoja. La investigación se extiende a los dos lotes fabricados desde el cambio: uno dio 0,12 %, dentro pero fuera de tendencia.
 
-QA decide reprocesar el lote 0512 con la recristalización que ya forma parte del proceso, y volver a analizarlo. La hoja pasa a pedir un caudal y una duración de adición más estrechos, con la lectura del caudalímetro anotada. Se revisan las hojas de los demás equipos con bomba nueva. Sin las horas que Victor escribió, nadie habría visto que esa adición fue la más rápida de todas.
+QA decide reprocesar el lote 0512 con la recristalización que ya forma parte del proceso, y volver a analizarlo. La hoja pasa a pedir un caudal y una duración de adición más estrechos, con la lectura del caudalímetro anotada. Se revisan las hojas de los demás equipos con bomba nueva. Sin las horas que Raúl escribió, nadie habría visto que esa adición fue la más rápida de todas.
 `,
   batchRecord: `
+Comentarios y anomalías anotados en la hoja: son clave en las investigaciones.
+
+---
+
+**A fondo.**
+
 En la **hoja de producción** (*batch record*):
 
 - Los datos que usará una investigación: horas reales de inicio y fin de cada carga y adición, temperaturas y presiones, alarmas y lo que se hizo, cambios de turno.
@@ -218,7 +244,13 @@ Lo que nunca verás ni harás: corregir un dato para que «cuadre» con el anál
 
 Al revisar el lote, QA junta la hoja con el informe OOS, como pide ICH Q7 (6.72), antes de decidir.
 `,
+  esencial: { minutes: 12, quiz: 3, summary: "Qué ocurre cuando un análisis no cumple y por qué no basta con repetirlo." },
   terms: [
+    { es: "Fuera de especificación", en: "Out of Specification (OOS)", def: "Resultado que no cumple su límite." },
+    { es: "Fuera de tendencia", en: "Out of Trend (OOT)", def: "Resultado que cumple pero se aparta de lo habitual." },
+    { es: "Error de laboratorio", en: "Laboratory error", def: "Error demostrable en el análisis que invalida el resultado." },
+    { es: "Reanálisis", en: "Retest", def: "Nuevo análisis de la misma muestra, solo si lo justifica la investigación." },
+    { es: "Reprocesado", en: "Reprocessing", def: "Repetir un paso del proceso aprobado (por ejemplo, recristalizar) para que el lote cumpla." },
     { es: "Resultado fuera de especificación", en: "Out-of-specification (OOS) result", def: "Resultado que no cumple el criterio de aceptación de la especificación. Se investiga y se documenta según un procedimiento (ICH Q7, 11.15)." },
     { es: "OOS sospechoso", en: "Suspected OOS result", def: "El primer resultado fuera de especificación, todavía sin investigar (OMS, TRS 1052, anexo 4)." },
     { es: "OOS confirmado", en: "Confirmed OOS result", def: "Resultado que, tras una investigación completa, sigue fuera de especificación." },
@@ -236,13 +268,29 @@ Al revisar el lote, QA junta la hoja con el informe OOS, como pide ICH Q7 (6.72)
   quiz: [
     {
       kind: "choice",
+      q: "¿Qué se revisa primero en una investigación OOS?",
+      options: ["Si hubo un error en el laboratorio","El precio del lote","Se repite el análisis directamente hasta que cumpla","Se libera el lote"],
+      answer: 0,
+      explain: "La fase I busca errores de laboratorio demostrables.",
+    },
+    {
+      kind: "choice",
+      q: "Una impureza que siempre sale 0,02 % hoy sale 0,09 % (límite 0,15 %). Es…",
+      options: ["OOS","OOT","Normal","Un error seguro"],
+      answer: 1,
+      explain: "Cumple el límite pero rompe la tendencia: es un OOT y se evalúa.",
+    },
+    {
+      kind: "choice",
+      q: "En la fase I de un OOS se comprueba que el analista usó el patrón equivocado. ¿Qué pasa con el resultado?",
+      options: ["Se queda como válido","Se invalida por error de laboratorio demostrado y se repite el análisis según el procedimiento","Se promedia con otro resultado","Se borra del sistema"],
+      answer: 1,
+      explain: "Solo un error de laboratorio demostrable y documentado permite invalidar un resultado. Nunca se borra: queda registrado.",
+    },
+    {
+      kind: "choice",
       q: "La especificación de una impureza es 0,15 % como máximo. En los últimos lotes salió entre 0,04 y 0,06 %, y hoy sale 0,11 %. ¿Qué es?",
-      options: [
-        "Un OOS, porque ha subido mucho",
-        "Un resultado normal, porque cumple",
-        "Un OOT: cumple, pero rompe la tendencia",
-        "Un error de laboratorio seguro",
-      ],
+      options: ["Un OOS, porque ha subido mucho","Un resultado normal, porque cumple","Un OOT: cumple, pero rompe la tendencia","Un error de laboratorio seguro"],
       answer: 2,
       explain: "Está por debajo del límite, así que no es OOS, pero se sale de lo esperado por la serie anterior: es un resultado fuera de tendencia y se evalúa.",
     },
@@ -257,36 +305,21 @@ Al revisar el lote, QA junta la hoja con el informe OOS, como pide ICH Q7 (6.72)
     {
       kind: "choice",
       q: "Una analista obtiene un resultado inesperado y no ve ninguna explicación. ¿Qué debe hacer primero, según la guía de la FDA?",
-      options: [
-        "Guardar las disoluciones, si son estables, y avisar al supervisor",
-        "Tirar las disoluciones y empezar el análisis desde cero",
-        "Repetir el análisis tres veces y quedarse con la media",
-        "Pedir al operador de planta una muestra nueva del lote",
-      ],
+      options: ["Guardar las disoluciones, si son estables, y avisar al supervisor","Tirar las disoluciones y empezar el análisis desde cero","Repetir el análisis tres veces y quedarse con la media","Pedir al operador de planta una muestra nueva del lote"],
       answer: 0,
       explain: "La guía pide conservar las preparaciones para poner a prueba las hipótesis de error y avisar al supervisor, que empieza la evaluación de inmediato.",
     },
     {
       kind: "choice",
       q: "¿Qué es una repetición del ensayo (retest) según la guía de la FDA?",
-      options: [
-        "Analizar una muestra nueva tomada otra vez del secadero",
-        "Repetir la fabricación del lote con el mismo procedimiento",
-        "Volver a calcular el resultado con otra fórmula distinta",
-        "Analizar otra porción de la misma muestra original homogénea",
-      ],
+      options: ["Analizar una muestra nueva tomada otra vez del secadero","Repetir la fabricación del lote con el mismo procedimiento","Volver a calcular el resultado con otra fórmula distinta","Analizar otra porción de la misma muestra original homogénea"],
       answer: 3,
       explain: "El retest usa el mismo material homogéneo que dio el OOS. Tomar una muestra nueva del lote es un nuevo muestreo (resample), y solo se hace según un procedimiento.",
     },
     {
       kind: "choice",
       q: "Un laboratorio repite un análisis cinco veces hasta que uno cumple y descarta los otros cuatro sin encontrar error. ¿Qué es?",
-      options: [
-        "Una práctica correcta si el último resultado cumple",
-        "Analizar hasta que cumpla, inaceptable según la FDA",
-        "Una prueba estadística de resultados atípicos",
-        "Un nuevo muestreo autorizado por la unidad de calidad",
-      ],
+      options: ["Una práctica correcta si el último resultado cumple","Analizar hasta que cumpla, inaceptable según la FDA","Una prueba estadística de resultados atípicos","Un nuevo muestreo autorizado por la unidad de calidad"],
       answer: 1,
       explain: "La FDA lo llama «testing into compliance»: el número de repeticiones se fija de antemano y, si no hay error demostrado, todos los resultados se informan y cuentan.",
     },
@@ -301,50 +334,23 @@ Al revisar el lote, QA junta la hoja con el informe OOS, como pide ICH Q7 (6.72)
     {
       kind: "choice",
       q: "Especificación 90–110 %. Resultados: 80, 85 y 105 %, con promedio 90 %. ¿Qué dice la guía de la FDA de este caso?",
-      options: [
-        "Que el lote cumple porque el promedio está dentro",
-        "Que confirma el OOS porque todos están por debajo",
-        "Que hay mucha variación y el dato no es fiable",
-        "Que basta con descartar el 80 % por ser atípico",
-      ],
+      options: ["Que el lote cumple porque el promedio está dentro","Que confirma el OOS porque todos están por debajo","Que hay mucha variación y el dato no es fiable","Que basta con descartar el 80 % por ser atípico"],
       answer: 2,
       explain: "Con el mismo promedio, 89, 90 y 91 % tienden a confirmar el OOS, mientras que 80, 85 y 105 % muestran mucha variación. Se juzga con los resultados individuales, no con el promedio.",
     },
     {
       kind: "choice",
       q: "En la investigación de un OOS te preguntan a qué hora terminó la adición del reactivo. En la hoja anotaste «13:37». ¿Por qué importa ese dato?",
-      options: [
-        "Permite comparar este lote con los anteriores y ver qué cambió",
-        "Solo sirve para calcular las horas extra del turno de tarde",
-        "No importa: la investigación OOS es solo del laboratorio",
-        "Sirve para decidir qué analista repite el análisis",
-      ],
+      options: ["Permite comparar este lote con los anteriores y ver qué cambió","Solo sirve para calcular las horas extra del turno de tarde","No importa: la investigación OOS es solo del laboratorio","Sirve para decidir qué analista repite el análisis"],
       answer: 0,
       explain: "En la fase II se revisan por completo los registros de fabricación. Las horas y los valores reales permiten ver si el lote se fabricó distinto de los demás.",
     },
     {
       kind: "choice",
       q: "Según EudraLex (capítulo 6, 6.35), ¿qué se hace si en el programa de estabilidad se confirma un OOS en lotes ya en el mercado?",
-      options: [
-        "Se espera al siguiente punto de análisis por si mejora",
-        "Se promedia con los resultados anteriores del lote",
-        "Se anota en el informe anual y no se hace nada más",
-        "Se comunica a las autoridades competentes y se valora el impacto",
-      ],
+      options: ["Se espera al siguiente punto de análisis por si mejora","Se promedia con los resultados anteriores del lote","Se anota en el informe anual y no se hace nada más","Se comunica a las autoridades competentes y se valora el impacto"],
       answer: 3,
       explain: "El apartado 6.35 pide investigar y comunicar a las autoridades todo OOS confirmado o tendencia negativa importante que afecte a lotes liberados, y valorar el impacto según el capítulo 8.",
-    },
-    {
-      kind: "choice",
-      q: "En una valoración química validada y muy precisa, una prueba estadística señala un resultado OOS como atípico. ¿Puede invalidarse por eso?",
-      options: [
-        "Sí, la prueba estadística demuestra que fue un error",
-        "No: la prueba no dice la causa y solo sirve como información",
-        "Sí, siempre que el promedio de los demás cumpla",
-        "No, salvo que lo pida el jefe de producción",
-      ],
-      answer: 1,
-      explain: "La guía de la FDA dice que en ensayos químicos validados con poca variación la prueba de atípicos no identifica la causa y no debe usarse para invalidar el resultado.",
     },
   ],
 };

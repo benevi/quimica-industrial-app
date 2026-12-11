@@ -1,29 +1,54 @@
 import type { Lesson } from "./types";
 
-export const auditAFondo: Lesson = {
-  slug: "audit-trail-a-fondo",
+export const auditTrailYFirmaElectronica: Lesson = {
+  slug: "audit-trail-y-firma-electronica",
   level: 20,
-  order: 6,
-  title: "Audit trail y firma electrónica a fondo",
-  titleEn: "Audit trails and electronic signatures in depth",
-  minutes: 38,
-  summary:
-    "Qué es un audit trail y qué debe guardar según Part 11, el anexo 11, PIC/S y la OMS, qué no lo es, cómo se configura (con una cuenta de relojes y zonas horarias), quién lo revisa, cuándo y qué busca, con un extracto ficticio analizado paso a paso; y la firma electrónica: componentes, significado, firmas en serie, firma frente a clic, firma híbrida y lo que haces tú en el turno y ante un inspector.",
+  order: 3,
+  title: "Audit trail y firma electrónica",
+  titleEn: "Audit trail and electronic signatures",
+  minutes: 40,
+  summary: "Qué es un audit trail y qué debe guardar según Part 11, el anexo 11, PIC/S y la OMS, qué no lo es, cómo se configura (con una cuenta de relojes y zonas horarias), quién lo revisa, cuándo y qué busca, con un extracto ficticio analizado paso a paso; y la firma electrónica: componentes, significado, firmas en serie, firma frente a clic, firma híbrida y lo que haces tú en el turno y ante un inspector.",
   body: `
-En [Audit trail y firma electrónica](/leccion/audit-trail-y-firma-electronica) viste las reglas básicas, y en [Las normas: 21 CFR Part 11, Anexo 11 y guías de integridad de datos](/leccion/part-11-y-anexo-11), el mapa de normas. Aquí vas más abajo: qué guarda el registro de auditoría (*audit trail*), cómo se configura y revisa, y qué significa de verdad teclear tu contraseña para firmar.
+Los registros electrónicos deben ser tan fiables como el papel. Las dos normas de referencia son:
+- **21 CFR Part 11** (FDA, EE. UU.): registros y firmas electrónicas.
+- **Anexo 11** de las GMP europeas (normas de correcta fabricación): sistemas informatizados.
+
+### Audit trail (registro de auditoría)
+Un registro **automático, seguro y con fecha y hora** que guarda **quién** hizo **qué**, **cuándo** y, en los cambios GMP, **por qué**. Ejemplo:
+
+| Fecha y hora | Usuario | Acción | Valor anterior | Valor nuevo | Motivo |
+|---|---|---|---|---|---|
+| 18/11/2026 10:42 | jlopez | Modificar T reacción | 61,5 | 60,5 | Error de lectura |
+
+El usuario **no puede** desactivarlo ni borrarlo. QA (garantía de calidad) lo revisa antes de liberar el lote.
+
+### Firma electrónica
+- Es **personal e intransferible**, igual que la manuscrita.
+- Suele tener **dos componentes**: usuario y contraseña.
+- Al firmar quedan el **nombre**, la **fecha y hora** y el **significado** (realizado, revisado, aprobado).
+
+### Buenas prácticas
+- **No compartir** usuario ni contraseña. No dejarla apuntada.
+- **Bloquear la sesión** (o cerrar) al alejarte del puesto.
+- No usar la sesión de otra persona aunque esté abierta.
+- Los relojes de los sistemas los controla informática: no se cambian.
+
+---
+
+**A fondo.** En Audit trail y firma electrónica viste las reglas básicas, y en [Las normas: 21 CFR Part 11, Anexo 11 y guías de integridad de datos](/leccion/part-11-y-anexo-11), el mapa de normas. Aquí vas más abajo: qué guarda el registro de auditoría (*audit trail*), cómo se configura y revisa, y qué significa de verdad teclear tu contraseña para firmar.
 
 ### Qué es un audit trail, con tus analogías
-La guía de la FDA sobre integridad de datos de 2018 (*Data Integrity and Compliance With Drug CGMP*; escrita para medicamentos, la FDA dice que es coherente con su guía para API) lo define, en su apartado 1.c, como un registro electrónico seguro, generado por el ordenador y con fecha y hora, que permite **reconstruir el curso de los hechos** de la creación, modificación o borrado de un registro electrónico. La guía de la Organización Mundial de la Salud (OMS) sobre integridad de datos (informe técnico 1033, anexo 4, de 2021) lo resume en cuatro preguntas: quién, qué, cuándo y por qué.
+La guía de la FDA (la agencia del medicamento de Estados Unidos) sobre integridad de datos de 2018 (*Data Integrity and Compliance With Drug CGMP*; escrita para medicamentos, la FDA dice que es coherente con su guía para API, los principios activos) lo define, en su apartado 1.c, como un registro electrónico seguro, generado por el ordenador y con fecha y hora, que permite **reconstruir el curso de los hechos** de la creación, modificación o borrado de un registro electrónico. La guía de la Organización Mundial de la Salud (OMS) sobre integridad de datos (informe técnico 1033, anexo 4, de 2021) lo resume en cuatro preguntas: quién, qué, cuándo y por qué.
 
 Dos analogías de tu oficio:
 
-- **Una tabla de solo inserción.** Imagina una tabla de base de datos en la que la aplicación solo puede añadir filas, nunca modificarlas ni borrarlas (en SQL, solo *insert*; nunca *update* ni *delete*). Cada cambio de un dato GMP añade una fila nueva con el valor anterior y el nuevo. El dato «vivo» puede cambiar; su historia, no.
+- **Una tabla de solo inserción.** Imagina una tabla de base de datos en la que la aplicación solo puede añadir filas, nunca modificarlas ni borrarlas (en SQL, solo *insert*; nunca *update* ni *delete*). Cada cambio de un dato GMP (sujeto a las normas de correcta fabricación) añade una fila nueva con el valor anterior y el nuevo. El dato «vivo» puede cambiar; su historia, no.
 - **El historial de git, pero sin reescritura.** Cada cambio es un *commit* con autor, fecha y mensaje. Pero sin *force push* ni *rebase*: nadie reescribe la historia, y el mensaje (el motivo) es obligatorio y tiene que servir.
 
 El audit trail es un **metadato**: el dato es «consigna 60,0 °C»; los metadatos dicen quién la puso, cuándo, cuál había antes y por qué.
 
 ### Qué debe registrar
-La guía PIC/S PI 041-1 (2021), apartado 9.6, es la más concreta. Cada entrada debe incluir:
+La guía PIC/S PI 041-1 (2021; PIC/S es la cooperación internacional de inspecciones farmacéuticas), apartado 9.6, es la más concreta. Cada entrada debe incluir:
 
 | Pregunta | Qué guarda | Ejemplo |
 |---|---|---|
@@ -37,10 +62,10 @@ Cómo encaja cada norma:
 
 - **21 CFR Part 11, 11.10(e)**: audit trail seguro, generado por el ordenador y con fecha y hora, de las entradas y acciones que crean, modifican o borran registros. Los cambios **no ocultan** lo anterior y el audit trail se conserva **al menos tanto** como el registro. Fíjate: Part 11 no habla del motivo.
 - **Anexo 11 de las GMP europeas (2011), apartado 9**: según el riesgo, registro de los cambios y borrados relevantes para GMP, con **el motivo** documentado; disponible, legible y **revisado con regularidad**.
-- **ICH Q7, 5.43** (la GMP de los API): registro de cada cambio de un dato, con la entrada anterior, quién lo cambió y cuándo.
+- **ICH Q7, 5.43** (la guía del Consejo Internacional de Armonización con las GMP de los API): registro de cada cambio de un dato, con la entrada anterior, quién lo cambió y cuándo.
 - **PIC/S 9.6**, además: las entradas se registran **en tiempo real**. No vale poner la misma hora a varias acciones ni escribir todo al final. Su ejemplo: si el orden de adición de cuatro materias primas a un tanque es un parámetro crítico, cada adición se registra por separado y con su hora.
 
-La guía de la FDA de 2003 sobre el alcance de Part 11 (*Scope and Application*) relajó la exigencia de 11.10(e), pero no la de las normas de base (*predicate rules*) sobre fechas, horas, secuencia y correcciones, y añade que el audit trail es especialmente adecuado cuando los usuarios crean, cambian o borran registros en el trabajo normal: justo lo que pasa en un MES, un DCS o un laboratorio.
+La guía de la FDA de 2003 sobre el alcance de Part 11 (*Scope and Application*) relajó la exigencia de 11.10(e), pero no la de las normas de base (*predicate rules*) sobre fechas, horas, secuencia y correcciones, y añade que el audit trail es especialmente adecuado cuando los usuarios crean, cambian o borran registros en el trabajo normal: justo lo que pasa en un MES (sistema de ejecución de fabricación), un DCS (sistema de control distribuido) o un laboratorio.
 
 Verás citado a menudo el **borrador de 2025 del anexo 11**. Es un borrador sometido a consulta, no una norma: a noviembre de 2026, la página de EudraLex sigue mostrando como vigente el anexo 11 de enero de 2011. Tómalo como pista de hacia dónde van las inspecciones.
 
@@ -54,24 +79,6 @@ No todo lo que se parece a un log es un audit trail GMP. La pregunta clave es: *
 | Tendencias del histórico (temperatura cada segundo) | No | Son datos del proceso, no cambios hechos por personas |
 | Control de cambios del sistema | No | PIC/S (9.6) avisa de no confundirlos: uno aprueba antes; el otro registra lo hecho |
 | Registro de accesos e intentos fallidos | Sí, a nivel de sistema | La FDA (1.c) distingue audit trails de datos y de sistema, como intentos de acceso o borrado de archivos |
-
-### Cómo se configura
-**Siempre activo y bloqueado.** PIC/S (9.6) pide que la función esté activada y bloqueada en todo momento y que no se pueda desactivar, borrar ni modificar. Si un administrador puede hacerlo, debe quedar una entrada automática que lo diga. La OMS (11.11) pide activarlo al instalar el programa y comprobar periódicamente que sigue activo. Tú solo puedes leerlo.
-
-**El reloj no es tuyo.** PIC/S (9.5) pide que los usuarios normales no tengan acceso a los relojes ni a las funciones de borrado de archivos y que el reloj del sistema operativo esté **sincronizado** con el de los sistemas conectados. La OMS (4.15) pide configurar y verificar la zona horaria y la sincronización y restringir quién puede cambiarlas.
-
-**La zona horaria.** PIC/S (9.8) avisa: en sistemas globales puede hacer falta guardar la zona horaria para demostrar que el registro fue contemporáneo. El borrador del anexo 11 (12.2) la pide en el audit trail cuando aplique.
-
-**Cuenta resuelta: comparar dos sistemas.** Con valores de ejemplo: el sistema de control (DCS) del reactor guarda la hora en tiempo universal coordinado (UTC); el MES, en hora local, que ese día va una hora por delante de UTC. Un inspector compara dos entradas:
-
-| Sistema | Hora registrada | Acción |
-|---|---|---|
-| DCS | 09:41:20 (UTC) | m.ruiz cambia la consigna TIC-204 |
-| MES | 10:47:50 (local) | m.ruiz confirma «consigna ajustada» en el paso 7.3 |
-
-1. Se pasan las dos a la misma escala: 09:41:20 UTC + 1 h = 10:41:20 hora local.
-2. Se restan: 10:47:50 − 10:41:20 = 6 min 30 s = 390 s = 6,5 min.
-3. Se interpreta: o el operador confirmó en el MES seis minutos y medio después (¿era contemporáneo?), o los relojes no estaban sincronizados. Lo aclara el registro de sincronización de los relojes. Sin saber qué escala usa cada sistema, la diferencia parecería de 1 h 6 min 30 s: la zona horaria es parte del dato.
 
 ### La revisión del audit trail
 **Quién.** La FDA (pregunta 7) lo compara con mirar los tachones de una hoja en papel: quien revisa el registro revisa también su audit trail, y la unidad de calidad aprueba todos los registros de producción y control, audit trails incluidos. PIC/S (9.6) pide que los críticos los revise de forma independiente el departamento que los genera, con el resto de registros, y que calidad lo verifique cuando haga falta. El borrador del anexo 11 (12.6) quiere que los revise alguien no implicado en la actividad.
@@ -167,7 +174,7 @@ Los riesgos:
 |---|---|
 | Error | Corrección de error de tecleo: 52,0 por 25,0 |
 | Ajuste | Consigna a 62,0 °C según paso 7.3, aviso del supervisor de turno |
-| Prueba | Lazo en manual por oscilación de TIC-204, aviso a instrumentación, OT de ejemplo 4471 |
+| Prueba | Lazo en manual por oscilación de TIC-204, aviso a instrumentación, orden de trabajo (OT) de ejemplo 4471 |
 | Ok | Alarma reconocida: subida por adición rápida, caudal devuelto a receta |
 
 - **Si ves algo raro en un audit trail**, lo comunicas; no lo «arreglas» tú.
@@ -184,6 +191,12 @@ La FDA (pregunta 17) recuerda que todos los registros GMP, también los electró
 La forma de comportarse ante un inspector la fija tu empresa (quién acompaña, quién responde). En planta manda siempre el procedimiento vigente (SOP).
 `,
   plant: `
+Te levantas a tomar una muestra y dejas el terminal del MES (sistema de ejecución de fabricación) abierto. Un compañero introduce un dato con tu sesión. El audit trail dirá que fuiste tú. Por eso: **bloquear siempre** la sesión al irte.
+
+---
+
+**A fondo.**
+
 Planta ficticia de intermedios, reactor R-204 de esmalte, lote LT-2611-04 del intermedio IX-55. Durante una inspección, la inspectora pide el audit trail del DCS de la noche del 18 de noviembre y lo filtra por usuario. Aparece una línea a las 03:14:05 UTC: lazo TIC-204 de automático a manual, motivo «Prueba». La entrada es de Marta, operadora del turno de noche.
 
 Marta pide ver la línea en pantalla. Abre la hoja de producción del lote: en el paso 7.3 había anotado a las 04:15 hora local «TIC-204 oscila ±3 °C en automático, paso a manual, aviso a instrumentación (OT de ejemplo 4471)», con sus iniciales. Explica qué hizo, cuánto tiempo estuvo el lazo en manual y quién lo volvió a poner en automático, y reconoce que el motivo que escribió en el DCS no decía nada.
@@ -191,22 +204,32 @@ Marta pide ver la línea en pantalla. Abre la hoja de producción del lote: en e
 La inspectora anota que el motivo del DCS no es útil, pero la hoja de producción, la orden de trabajo y la explicación cuadran entre sí. Calidad abre una acción: lista de motivos predefinidos en el DCS y formación sobre motivos útiles. En la revisión del lote siguiente, el revisor encuentra motivos como «lazo en manual por oscilación, OT 4502» y ya no tiene que buscar a nadie.
 `,
   batchRecord: `
+- Firmas electrónicas con su significado.
+- Informe de audit trail revisado por QA como parte de la liberación.
+
+---
+
+**A fondo.**
+
 - **Firmas electrónicas** en cada paso con tu nombre, fecha y hora y significado (realizado, verificado, revisado).
 - En los cambios hechos en el DCS o el MES: el **motivo** queda en el audit trail; si la hoja pide anotarlo también en papel, el mismo motivo, útil y concreto, y la hora con su referencia (local o UTC) si el procedimiento lo indica.
-- **Correcciones** en el EBR hechas con la función de corrección, nunca borrando: valor anterior, nuevo, quién, cuándo y por qué.
+- **Correcciones** en el EBR (hoja de producción electrónica) hechas con la función de corrección, nunca borrando: valor anterior, nuevo, quién, cuándo y por qué.
 - **Reconocimientos de alarmas** con comentario cuando el sistema lo pide.
 - En registros híbridos: el impreso firmado y fechado, con la referencia del registro electrónico al que corresponde.
 - Al final del lote, el **informe de revisión del audit trail** firmado por quien lo revisó, antes de la liberación.
 `,
+  esencial: { minutes: 12, quiz: 3, summary: "Las reglas de 21 CFR Part 11 y del Anexo 11 europeo que hacen que un dato electrónico sea fiable." },
   terms: [
-    { es: "Registro de auditoría", en: "Audit trail", def: "Registro seguro, generado por el sistema y con fecha y hora, que permite reconstruir quién creó, cambió o borró un dato, cuándo y por qué." },
+    { es: "Registro de auditoría", en: "Audit trail", def: "Historial automático e inalterable de creación, cambio y borrado de datos." },
+    { es: "Firma electrónica", en: "Electronic signature", def: "Firma en un sistema informático, legalmente equivalente a la manuscrita." },
+    { es: "21 CFR Part 11", en: "21 CFR Part 11", def: "Norma de la FDA sobre registros y firmas electrónicas." },
+    { es: "Anexo 11", en: "EU GMP Annex 11", def: "Anexo de las GMP europeas sobre sistemas informatizados." },
+    { es: "Control de acceso", en: "Access control", def: "Gestión de quién puede entrar en un sistema y qué puede hacer." },
     { es: "Metadatos", en: "Metadata", def: "Información que da contexto a un dato: quién, cuándo, con qué equipo, en qué unidad." },
     { es: "Revisión del audit trail", en: "Audit trail review", def: "Comprobación documentada, por una persona autorizada, de los cambios, borrados y anomalías del audit trail antes de usar los datos." },
     { es: "Revisión por excepción", en: "Review by exception", def: "Revisión centrada en lo anómalo o no autorizado que marca el sistema, en lugar de en cada entrada." },
-    { es: "Tiempo universal coordinado", en: "Coordinated Universal Time (UTC)", def: "Escala de tiempo de referencia mundial; muchos sistemas guardan la hora en ella y la muestran en hora local." },
     { es: "Integración manual", en: "Manual integration", def: "Cambio a mano de cómo el programa mide el área de un pico de un cromatograma; solo se hace de forma controlada y queda en el audit trail." },
     { es: "Ensayar hasta que cumpla", en: "Testing into compliance", def: "Repetir análisis o inyecciones hasta obtener el resultado deseado; práctica inaceptable." },
-    { es: "Firma electrónica", en: "Electronic signature", def: "Símbolos que una persona ejecuta o autoriza como equivalente legal de su firma manuscrita." },
     { es: "Biometría", en: "Biometrics", def: "Identificación por un rasgo físico o una acción repetible únicos y medibles, como la huella dactilar." },
     { es: "Significado de la firma", en: "Signature meaning", def: "Lo que declara quien firma: autoría, revisión, aprobación o responsabilidad." },
     { es: "Firma híbrida", en: "Hybrid signature", def: "Firma manuscrita sobre la impresión de un registro electrónico." },
@@ -216,13 +239,29 @@ La inspectora anota que el motivo del DCS no es útil, pero la hoja de producci�
   quiz: [
     {
       kind: "choice",
+      q: "¿Qué cuatro cosas registra un buen audit trail en un cambio GMP?",
+      options: ["Quién, qué, cuándo y por qué","Solo el valor final","El nombre del ordenador","La opinión del usuario"],
+      answer: 0,
+      explain: "Además suele guardar el valor anterior y el nuevo.",
+    },
+    {
+      kind: "choice",
+      q: "Vas a alejarte del terminal 5 minutos. ¿Qué haces?",
+      options: ["Nada, vuelvo enseguida","Bloqueo o cierro la sesión","Le digo a un compañero que vigile","Apago la pantalla"],
+      answer: 1,
+      explain: "Todo lo que se haga con tu sesión quedará a tu nombre.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué datos quedan unidos a una firma electrónica según 21 CFR Part 11?",
+      options: ["Usuario, color de pantalla y equipo","Nombre de quien firma, fecha y hora, y significado de la firma (realizado, revisado, aprobado)","Solo la contraseña","El nombre del ordenador"],
+      answer: 1,
+      explain: "Así cualquiera que lea el registro sabe quién firmó, cuándo y con qué responsabilidad.",
+    },
+    {
+      kind: "choice",
       q: "¿Qué pide el anexo 11 (apartado 9) que Part 11, 11.10(e), no menciona?",
-      options: [
-        "Que el audit trail tenga fecha y hora",
-        "Que se conserve tanto como el registro",
-        "Que se documente el motivo del cambio o borrado",
-        "Que lo genere el propio ordenador",
-      ],
+      options: ["Que el audit trail tenga fecha y hora","Que se conserve tanto como el registro","Que se documente el motivo del cambio o borrado","Que lo genere el propio ordenador"],
       answer: 2,
       explain: "11.10(e) pide audit trail seguro, con fecha y hora, sin ocultar lo anterior y conservado como el registro; el motivo lo exige el anexo 11, apartado 9, y PIC/S 9.6.",
     },
@@ -237,12 +276,7 @@ La inspectora anota que el motivo del DCS no es útil, pero la hoja de producci�
     {
       kind: "choice",
       q: "En el CDS, el resultado automático de una impureza es 0,16 % (límite de ejemplo 0,15 %) y una integración manual posterior lo deja en 0,14 % con motivo «Ajuste». ¿Qué hace el revisor?",
-      options: [
-        "No lo aprueba y lo investiga según el procedimiento",
-        "Lo aprueba, porque el último valor cumple",
-        "Borra la entrada automática para dejar el informe limpio",
-        "Pide repetir la inyección hasta que salga 0,14 %",
-      ],
+      options: ["No lo aprueba y lo investiga según el procedimiento","Lo aprueba, porque el último valor cumple","Borra la entrada automática para dejar el informe limpio","Pide repetir la inyección hasta que salga 0,14 %"],
       answer: 0,
       explain: "PIC/S 9.7 exige integraciones controladas y conservar el original, y la FDA (preguntas 13 y 14) rechaza ensayar hasta que cumpla y guardar solo el resultado final.",
     },
@@ -257,36 +291,21 @@ La inspectora anota que el motivo del DCS no es útil, pero la hoja de producci�
     {
       kind: "choice",
       q: "¿Cuál de estos registros es un audit trail GMP en el sentido de PIC/S 9.6?",
-      options: [
-        "El log de errores del sistema operativo del DCS",
-        "La tendencia de temperatura del histórico",
-        "La solicitud aprobada en el control de cambios",
-        "«TIC-204: 60,0 a 62,0 °C, m.ruiz, con motivo»",
-      ],
+      options: ["El log de errores del sistema operativo del DCS","La tendencia de temperatura del histórico","La solicitud aprobada en el control de cambios","«TIC-204: 60,0 a 62,0 °C, m.ruiz, con motivo»"],
       answer: 3,
       explain: "El audit trail registra lo que una persona hizo a un dato GMP: quién, qué con valor anterior y nuevo, cuándo y por qué.",
     },
     {
       kind: "choice",
       q: "Según la FDA (pregunta 8), si la norma pide revisar los datos de fabricación antes de liberar el lote, ¿cuándo se revisa su audit trail?",
-      options: [
-        "Una vez al año, en la evaluación periódica",
-        "Con la misma frecuencia: antes de liberar el lote",
-        "Solo si hay una auditoría externa",
-        "Cuando el sistema avise de un error",
-      ],
+      options: ["Una vez al año, en la evaluación periódica","Con la misma frecuencia: antes de liberar el lote","Solo si hay una auditoría externa","Cuando el sistema avise de un error"],
       answer: 1,
       explain: "Si la frecuencia de revisión del dato está fijada, el audit trail se revisa con esa misma frecuencia; si no, se decide por riesgo.",
     },
     {
       kind: "choice",
       q: "Un analista hace una inyección «de prueba» con la muestra real del lote antes de la secuencia. ¿Qué dice la FDA (pregunta 13)?",
-      options: [
-        "Es correcto si después se borra del sistema",
-        "Es correcto si la hace el supervisor del laboratorio",
-        "Es contraria a las GMP si disimula ensayar hasta que cumpla",
-        "Es obligatoria para la idoneidad del sistema",
-      ],
+      options: ["Es correcto si después se borra del sistema","Es correcto si la hace el supervisor del laboratorio","Es contraria a las GMP si disimula ensayar hasta que cumpla","Es obligatoria para la idoneidad del sistema"],
       answer: 2,
       explain: "La idoneidad se hace con patrones según procedimiento; usar muestra real en pruebas o equilibrados para disimular el resultado es una práctica que la FDA cita en sus cartas de advertencia.",
     },
@@ -301,24 +320,14 @@ La inspectora anota que el motivo del DCS no es útil, pero la hoja de producci�
     {
       kind: "choice",
       q: "Se imprime un cromatograma, el analista lo firma a mano y después alguien reprocesa el dato electrónico. ¿Cuál es el riesgo principal de esa firma híbrida?",
-      options: [
-        "Que la firma en papel siga aunque el dato haya cambiado",
-        "Que el papel ocupe demasiado sitio en el archivo",
-        "Que la tinta del bolígrafo no sea indeleble",
-        "Que el inspector no pueda leer la firma a mano",
-      ],
+      options: ["Que la firma en papel siga aunque el dato haya cambiado","Que el papel ocupe demasiado sitio en el archivo","Que la tinta del bolígrafo no sea indeleble","Que el inspector no pueda leer la firma a mano"],
       answer: 0,
       explain: "La firma manuscrita no está unida al registro electrónico; el borrador del anexo 11 (13.9) propone imprimir una huella del registro para que cualquier cambio la invalide.",
     },
     {
       kind: "choice",
       q: "Un inspector te pregunta por una entrada tuya del audit trail de hace tres semanas que no recuerdas. ¿Qué respondes?",
-      options: [
-        "Lo que creo que probablemente pasó, para no quedar mal",
-        "Que eso lo hizo seguramente otro compañero con mi sesión",
-        "Que no hablo sin que esté delante mi jefe de turno",
-        "Que no lo recuerdo y lo compruebo en la hoja del turno",
-      ],
+      options: ["Lo que creo que probablemente pasó, para no quedar mal","Que eso lo hizo seguramente otro compañero con mi sesión","Que no hablo sin que esté delante mi jefe de turno","Que no lo recuerdo y lo compruebo en la hoja del turno"],
       answer: 3,
       explain: "Se cuenta solo lo que se sabe y se apoya en los registros; inventar o culpar a otro sin pruebas es peor que reconocer que no se recuerda.",
     },

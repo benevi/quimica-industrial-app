@@ -1,0 +1,198 @@
+// Planta de vidrio (simulador v3): las 12 averías del plan (apartado 4). Cada una aparece en su momento del lote
+// si se eligió al empezar; el operador la detecta por las lecturas y las alarmas, avisa y hace lo que pide la
+// situación; mantenimiento la deja resuelta un tiempo después del aviso (VE).
+
+import { abierta, ap, nuevoEvento, pausar } from "./nucleo";
+import { PASOS, pasoActual, pasosDe } from "./pasos";
+import { producto } from "./productos";
+import type { AveriaId, AveriaEstado, ProductoId, State } from "./tipos";
+
+export type InfoAveria = {
+  id: AveriaId;
+  titulo: string;
+  /** Cuándo aparece. */
+  cuando: string;
+  /** Cómo se nota. */
+  sintoma: string;
+  /** Qué hay que hacer (lo que cuenta como respuesta, además de avisar). */
+  clave: string;
+  /** Minutos que tarda mantenimiento desde el aviso (VE). */
+  reparacion: number;
+  /** Si hace falta avisar a alguien. */
+  avisar: boolean;
+  /** Lotes en los que puede salir (por defecto, los dos). */
+  productos?: readonly ProductoId[];
+};
+
+export const AVERIAS: readonly InfoAveria[] = [
+  { id: "faltaVapor", titulo: "Falta de vapor", cuando: "Al calentar (paso 5).", sintoma: "PI-VAP baja a 0,3 bar g y la masa apenas se calienta (PAL-VAP).", clave: "avisar al jefe de turno y no forzar el bypass", reparacion: 30, avisar: true },
+  { id: "purgador", titulo: "Purgador atascado", cuando: "Al calentar con vapor en la postreacción (paso 8).", sintoma: "El condensado se queda en la camisa: TI-501J baja, la masa deja de calentarse y no sale nada por el purgador.", clave: "abrir un poco el bypass del purgador HV-505C", reparacion: 45, avisar: true },
+  { id: "aguaCaliente", titulo: "Agua de torre caliente", cuando: "Al enfriar en la cristalización (paso 13).", sintoma: "TI-CW sube a 33 °C: la masa deja de bajar antes de 30 °C.", clave: "avisar y esperar con la masa agitada; no dar por buena la temperatura final", reparacion: 60, avisar: true },
+  { id: "vacioBomba", titulo: "La bomba de vacío no llega", cuando: "En la inertización (paso 2).", sintoma: "PI-531 se queda en unos −0,7 bar g (PAL-531).", clave: "avisar a mantenimiento y no contar ciclos que no bajen de −0,90 bar g", reparacion: 30, avisar: true },
+  { id: "fugaN2", titulo: "Presión baja de nitrógeno", cuando: "Al reinertizar tras la carga de sólido (paso 4).", sintoma: "PI-N2 baja a 0,8 bar g (PAL-N2): los ciclos tardan mucho.", clave: "avisar y no abrir nada hasta tener O₂ < 2 %", reparacion: 20, avisar: true },
+  { id: "sondaCongelada", titulo: "Sonda de temperatura congelada", cuando: "En la adición (paso 7).", sintoma: "TI-501A no se mueve y no coincide con TI-501B (TDA-501).", clave: "pasar el control a la sonda B", reparacion: 30, avisar: true },
+  { id: "agitadorParado", titulo: "El agitador se para", cuando: "En la adición (paso 7).", sintoma: "SI-501 a 0 rpm y SAL-501: sin agitar, el anhídrido acético se acumula sin reaccionar.", clave: "cerrar la dosificación (FV-511 o HV-511F) en menos de 5 min", reparacion: 20, avisar: true },
+  { id: "fv511Pegada", titulo: "FV-511 pegada", cuando: "En la adición (paso 7).", sintoma: "FI-511 no sigue la consigna: la reguladora se queda al 40 % y la masa se calienta.", clave: "cortar con la válvula de bloqueo HV-511F", reparacion: 30, avisar: true },
+  { id: "sg523Empanado", titulo: "SG-523 empañado", cuando: "En la destilación (paso 10).", sintoma: "No se ve si corre el destilado por el tubo de vidrio.", clave: "seguir el destilado por la graduación de D-524 y avisar para limpiarlo", reparacion: 20, avisar: true, productos: ["aas"] },
+  { id: "poroVidrio", titulo: "Poro en el vitrificado", cuando: "En la inspección del vidrio de la limpieza (paso 18).", sintoma: "La inspección por la mirilla encuentra un punto oscuro con aureola en el vidrio.", clave: "etiquetar el reactor «Fuera de servicio» y avisar (prueba de chispa antes del siguiente lote)", reparacion: 0, avisar: true },
+  { id: "corte", titulo: "Corte de corriente", cuando: "En el enfriamiento de la cristalización (paso 13), 10 min.", sintoma: "Se paran el agitador y la bomba de vacío; las reguladoras van a su posición de fallo.", clave: "al volver la corriente, arrancar otra vez el agitador", reparacion: 0, avisar: true },
+  { id: "laboratorio", titulo: "El laboratorio tarda", cuando: "En el IPC (paso 9).", sintoma: "El resultado tarda 2 h en vez de 30 min.", clave: "esperar al resultado con la masa caliente y agitada; no seguir sin él", reparacion: 0, avisar: false },
+];
+
+export const infoAveria = (id: AveriaId) => AVERIAS.find((a) => a.id === id) as InfoAveria;
+
+/** Averías que pueden salir en un lote (el de paracetamol no destila: no tiene la de SG-523). */
+export const averiasDe = (prod: ProductoId): readonly InfoAveria[] => AVERIAS.filter((a) => !a.productos || a.productos.includes(prod));
+
+/** «Cuándo aparece» con el número de paso del lote (los textos de AVERIAS llevan los del lote de AAS). */
+export function cuandoAveria(id: AveriaId, prod: ProductoId) {
+  const pasos = pasosDe(prod);
+  return infoAveria(id).cuando.replace(/\(paso (\d+)/, (_m, n: string) => {
+    const pid = PASOS[Number(n) - 1]?.id;
+    const k = pasos.findIndex((p) => p.id === pid);
+    return `(paso ${k >= 0 ? k + 1 : n}`;
+  });
+}
+
+function empezar(s: State, a: AveriaEstado, dato = 0) {
+  a.estado = "activa";
+  a.desde = s.t;
+  a.dato = dato;
+  nuevoEvento(s, `Avería: ${infoAveria(a.id).titulo}.`, "averia");
+  pausar(s, infoAveria(a.id).titulo);
+}
+
+function responder(s: State, a: AveriaEstado) {
+  if (a.respuesta === null) {
+    a.respuesta = s.t;
+    nuevoEvento(s, `${infoAveria(a.id).titulo}: respuesta correcta (${infoAveria(a.id).clave}).`);
+  }
+}
+
+/** Avisar: todas las averías activas sin aviso quedan avisadas y mantenimiento llega a su tiempo. */
+export function avisar(s: State) {
+  let n = 0;
+  for (const a of s.averias) {
+    if (a.estado !== "activa" || a.aviso !== null) continue;
+    a.aviso = s.t;
+    a.reparada = s.t + infoAveria(a.id).reparacion * 60;
+    n++;
+  }
+  return n;
+}
+
+/** Un paso de las averías: aparecen, se detecta la respuesta y se resuelven. */
+export function averias(s: State) {
+  const paso = pasoActual(s);
+  const reg = s.registros;
+  for (const a of s.averias) {
+    if (a.estado === "pendiente") {
+      switch (a.id) {
+        case "vacioBomba":
+          if (paso === "inertizacion" && s.bombaVacio) empezar(s, a);
+          break;
+        case "fugaN2":
+          if (paso === "cargaSolido" && reg.sacos >= producto(s).mp.sacos && !s.boca) empezar(s, a);
+          break;
+        case "faltaVapor":
+          if (paso === "calentar" && s.camisa.vaporKgs > 0) empezar(s, a);
+          break;
+        case "sondaCongelada":
+          if (paso === "adicion" && reg.iniAdicion !== null && s.t - reg.iniAdicion > 600) {
+            empezar(s, a, s.rec["R-501"].T);
+            s.sondaCongelada = s.rec["R-501"].T;
+          }
+          break;
+        case "agitadorParado":
+          if (paso === "adicion" && reg.iniAdicion !== null && s.t - reg.iniAdicion > 1200) {
+            empezar(s, a);
+            s.agitador.marcha = false;
+            s.interno.agitadorDisparado = 1;
+          }
+          break;
+        case "fv511Pegada":
+          if (paso === "adicion" && reg.iniAdicion !== null && s.t - reg.iniAdicion > 900) empezar(s, a);
+          break;
+        case "purgador":
+          if (paso === "postreaccion" && s.camisa.vaporKgs > 0) empezar(s, a);
+          break;
+        case "sg523Empanado":
+          if (paso === "destilacion" && reg.destilado > 20) empezar(s, a);
+          break;
+        case "aguaCaliente":
+          if (paso === "cristalizacion" && reg.iniEnfriamiento !== null) empezar(s, a);
+          break;
+        case "corte":
+          if (paso === "cristalizacion" && reg.iniEnfriamiento !== null && s.t - reg.iniEnfriamiento > 3600) {
+            empezar(s, a);
+            s.interno.corteFin = s.t + 600;
+            s.agitador.marcha = false;
+            s.bombaVacio = false;
+          }
+          break;
+        case "laboratorio":
+          if (s.muestras.some((m) => m.que === "ipc")) empezar(s, a);
+          break;
+        case "poroVidrio":
+          break; // aparece al inspeccionar en la limpieza (motor.ts)
+      }
+      continue;
+    }
+    if (a.estado !== "activa") continue;
+    // Respuesta
+    switch (a.id) {
+      case "purgador":
+        if (ap(s, "HV-505C") > 0.05) responder(s, a);
+        break;
+      case "sondaCongelada":
+        if (s.sonda === "B") responder(s, a);
+        break;
+      case "agitadorParado":
+        if (a.desde !== null && s.t - a.desde <= 300 && (s.reguladoras["FV-511"].pos < 1 || !abierta(s, "HV-511F") || s.rec["HV-511"].m.anhidrido < 0.1)) responder(s, a);
+        break;
+      case "fv511Pegada":
+        if (!abierta(s, "HV-511F")) responder(s, a);
+        break;
+      case "sg523Empanado":
+        if (a.aviso !== null) responder(s, a);
+        break;
+      case "poroVidrio":
+        if (s.etiqueta === "Fuera de servicio" && a.aviso !== null) responder(s, a);
+        break;
+      case "corte":
+        if ((s.interno.corteFin ?? 0) <= s.t && s.agitador.marcha) responder(s, a);
+        break;
+      case "laboratorio":
+        break;
+      default:
+        if (a.aviso !== null) responder(s, a);
+    }
+    // Resolución
+    const fin = (() => {
+      switch (a.id) {
+        case "corte":
+          return a.respuesta !== null;
+        case "laboratorio": {
+          const m = s.muestras.find((x) => x.que === "ipc");
+          if (m && m.listo <= s.t) {
+            if (s.hoja.firmas.ipc === undefined || s.hoja.firmas.ipc >= m.listo) responder(s, a);
+            return true;
+          }
+          return false;
+        }
+        case "poroVidrio":
+          return a.respuesta !== null;
+        case "agitadorParado":
+          return a.reparada !== null && s.t >= a.reparada;
+        default:
+          return a.reparada !== null && s.t >= a.reparada;
+      }
+    })();
+    if (fin) {
+      a.estado = "resuelta";
+      if (a.id === "sondaCongelada") s.sondaCongelada = null;
+      if (a.id === "agitadorParado") s.interno.agitadorDisparado = 0;
+      nuevoEvento(s, `${infoAveria(a.id).titulo}: resuelta.`);
+    }
+  }
+}

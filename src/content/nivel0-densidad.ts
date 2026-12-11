@@ -1,16 +1,36 @@
 import type { Lesson } from "./types";
 
-export const densidadAFondo: Lesson = {
-  slug: "densidad-a-fondo",
+export const densidad: Lesson = {
+  slug: "densidad",
   level: 0,
-  order: 6,
-  title: "Densidad a fondo: pasar de litros a kilos sin equivocarse",
-  titleEn: "Density in depth: converting litres to kilograms without mistakes",
+  order: 4,
+  title: "Densidad: de litros a kilos",
+  titleEn: "Density",
   minutes: 38,
-  summary:
-    "Qué es la densidad, sus unidades y equivalencias, la densidad relativa, por qué cambia con la temperatura, por qué una disolución pesa más que el agua, ocho cuentas de litros a kilos en planta, cómo se mide, qué flota y qué se hunde, y por qué los vapores de disolvente bajan al suelo.",
+  summary: "Qué es la densidad, sus unidades y equivalencias, la densidad relativa, por qué cambia con la temperatura, por qué una disolución pesa más que el agua, ocho cuentas de litros a kilos en planta, cómo se mide, qué flota y qué se hunde, y por qué los vapores de disolvente bajan al suelo.",
   body: `
-En «Densidad: de litros a kilos» viste la fórmula y una tabla corta. Aquí verás de dónde salen esos números, por qué cambian y cómo usarlos sin errores.
+La **densidad** (*density*) dice cuánto pesa un volumen de una sustancia:
+
+> densidad = masa / volumen  (normalmente en kg/L o g/mL, que es lo mismo)
+
+Despejando:
+- **masa = volumen × densidad**
+- **volumen = masa / densidad**
+
+| Sustancia | Densidad aprox. (20 °C) |
+|---|---|
+| Agua | 1,00 kg/L |
+| Metanol | 0,79 kg/L |
+| Acetona | 0,79 kg/L |
+| Tolueno | 0,87 kg/L |
+| Diclorometano | 1,33 kg/L |
+| Ácido sulfúrico 98 % | 1,84 kg/L |
+
+La densidad **cambia con la temperatura**: los líquidos se dilatan al calentarse. Por eso las cargas exactas se hacen por peso.
+
+---
+
+**A fondo.** Arriba viste la fórmula y una tabla corta. Aquí verás de dónde salen esos números, por qué cambian y cómo usarlos sin errores.
 
 ### Una maleta llena de plumas o de libros
 Llena una maleta de plumas y otra igual de libros. Ocupan lo mismo, pero la de libros cuesta levantarla: has metido mucha más materia en el mismo sitio. Eso es la **densidad** (*density*): cuánta masa cabe en un volumen. Con los líquidos pasa igual: un bidón de diclorometano pesa bastante más que el mismo bidón lleno de metanol.
@@ -116,7 +136,7 @@ Por eso un depósito al sol sube de nivel sin que nadie cargue nada, y por eso n
 
 Un litro de sosa al 50 % lleva 0,76 kg de hidróxido de sodio y 0,76 kg de agua; solo el agua, en un litro, pesaría 1 kg. El hidróxido de sodio mete mucha masa en poco sitio, como la arena que se cuela entre las piedras de un cubo lleno: el litro pesa un 52 % más. Un bidón de 200 L de sosa al 50 % pesa más de 300 kg, y un contenedor de 1000 L de ácido sulfúrico concentrado, más de 1800 kg.
 
-**Los volúmenes no siempre se suman.** Si mezclas 50 mL de etanol con 50 mL de agua, obtienes algo menos de 100 mL. Las moléculas de los dos se atraen y se colocan más apretadas que por separado (lo verás en «Enlaces y fuerzas entre moléculas a fondo»). Es la **contracción de volumen** (*volume contraction*). La masa sí se suma siempre, así que la densidad de la mezcla no es la media de las dos densidades. Por eso las mezclas en planta se hacen y se calculan **en masa**, y la densidad de una mezcla se mide o se busca en una tabla, nunca se promedia.
+**Los volúmenes no siempre se suman.** Si mezclas 50 mL de etanol con 50 mL de agua, obtienes algo menos de 100 mL. Las moléculas de los dos se atraen y se colocan más apretadas que por separado (lo verás en «Enlaces, moléculas y polaridad»). Es la **contracción de volumen** (*volume contraction*). La masa sí se suma siempre, así que la densidad de la mezcla no es la media de las dos densidades. Por eso las mezclas en planta se hacen y se calculan **en masa**, y la densidad de una mezcla se mide o se busca en una tabla, nunca se promedia.
 
 **La densidad como chivato de la concentración.** Como la densidad de una disolución cambia con su concentración, hay **tablas de densidad y concentración** (*density-concentration tables*) para cada producto: mides la densidad a una temperatura dada y lees el porcentaje. Sirve como comprobación rápida; el dato oficial lo da el laboratorio. Aquí no damos valores: cada producto tiene su tabla.
 
@@ -129,7 +149,7 @@ Densidades de las fichas y lecciones de la app, a 20 °C, salvo los valores de e
 
 **3. Reactivo en disolución al 30 % en peso.** La receta pide 45 kg de reactivo puro, que llega en disolución al 30 % en peso con densidad 1,20 kg/L (valores de ejemplo). Primero la disolución que hace falta: 45 / 0,30 = 150 kg. Después el volumen: 150 / 1,20 = **125 L**. Si olvidas el 30 %, saldrían 37,5 L: menos de un tercio.
 
-**4. Cuánta sosa pura hay en una carga.** Cargas 80 L de sosa al 50 % (1,52 kg/L). Masa de disolución: 80 × 1,52 = 121,6 kg. Hidróxido de sodio puro: 121,6 × 0,50 = **60,8 kg**. El resto es agua. En «El mol a fondo» verás cómo pasar esos kilos a moles.
+**4. Cuánta sosa pura hay en una carga.** Cargas 80 L de sosa al 50 % (1,52 kg/L). Masa de disolución: 80 × 1,52 = 121,6 kg. Hidróxido de sodio puro: 121,6 × 0,50 = **60,8 kg**. El resto es agua. En «El mol: contar moléculas pesando» verás cómo pasar esos kilos a moles.
 
 **5. Lo que cabe en un bidón o un depósito.** Un bidón de 200 L se llena como máximo a 180 L (valores de ejemplo, para dejar sitio a la dilatación). Con diclorometano (1,33 kg/L): 180 × 1,33 = **239,4 kg**. Con metanol (0,79 kg/L): 180 × 0,79 = 142,2 kg. El mismo bidón, casi 100 kg de diferencia.
 
@@ -154,17 +174,17 @@ Si te piden medir con un areómetro, lo general es:
 
 **Densímetro electrónico de tubo vibrante** (*oscillating U-tube density meter*). Un tubo fino en forma de U se llena con unos mililitros de muestra y se hace vibrar. Cuanta más masa dentro, más despacio vibra, como una cuerda de guitarra gruesa suena más grave. El aparato mide la frecuencia, controla la temperatura y da la densidad. Su enemigo son las burbujas.
 
-**En línea, con el Coriolis.** Usa tubos que vibran y da a la vez la masa que pasa y la densidad («Instrumentos de medida a fondo»).
+**En línea, con el Coriolis.** Usa tubos que vibran y da a la vez la masa que pasa y la densidad («Medidas de proceso: temperatura, presión, nivel y caudal»).
 
 ### Qué flota y qué se hunde
-**Líquidos que no se mezclan.** Cuando dos líquidos son **inmiscibles** (*immiscible*), forman dos capas y el menos denso queda arriba. Tolueno (0,87) sobre agua (1,00); agua sobre diclorometano (1,33). Por qué no se mezclan está en «Enlaces y fuerzas entre moléculas a fondo» y cómo se separan, en «Extracción líquido-líquido y separación de fases». Una fase acuosa con mucha sal pesa más que el agua pura.
+**Líquidos que no se mezclan.** Cuando dos líquidos son **inmiscibles** (*immiscible*), forman dos capas y el menos denso queda arriba. Tolueno (0,87) sobre agua (1,00); agua sobre diclorometano (1,33). Por qué no se mezclan está en «Enlaces, moléculas y polaridad» y cómo se separan, en «Extracción líquido-líquido y separación de fases». Una fase acuosa con mucha sal pesa más que el agua pura.
 
 **Sólidos.** Se hunde si es más denso que el líquido; si no, flota. Tras una cristalización, los cristales suelen ser más densos que el disolvente y se van al fondo si paras el agitador: por eso se agita al descargar la suspensión a la centrífuga o al filtro.
 
 **El hielo, la excepción.** Casi todo es más denso en sólido que en líquido; el agua no. Con la formulación de la IAPWS (*International Association for the Properties of Water and Steam*, la asociación internacional que fija las propiedades del agua y del vapor) para el hielo, el hielo a 0 °C tiene 916,7 kg/m³, frente a 999,8 kg/m³ del agua líquida a esa temperatura: al congelarse, el agua ocupa un 9 % más. Por eso el hielo flota y por eso una tubería de agua que se congela puede reventar.
 
 ### Densidad de los gases
-Un gas tiene una densidad unas mil veces menor y muy sensible a presión y temperatura. Esta parte usa la masa molar y la constante de los gases, que todavía no has visto. Si te pierdes, quédate con la conclusión de cada ejemplo (qué gas pesa más que el aire y por qué importa) y vuelve aquí después de «El mol a fondo: contar moléculas pesando, paso a paso», donde sale la ecuación de los gases ideales. De esa ecuación se despeja:
+Un gas tiene una densidad unas mil veces menor y muy sensible a presión y temperatura. Esta parte usa la masa molar y la constante de los gases, que todavía no has visto. Si te pierdes, quédate con la conclusión de cada ejemplo (qué gas pesa más que el aire y por qué importa) y vuelve aquí después de «El mol: contar moléculas pesando», donde sale la ecuación de los gases ideales. De esa ecuación se despeja:
 
 > ρ = P × M / (R × T)
 
@@ -176,23 +196,33 @@ Un gas tiene una densidad unas mil veces menor y muy sensible a presión y tempe
 **Aire a 20 °C y 1 atmósfera** (101325 Pa; masa molar media del aire, 28,96 g/mol, dato de libro de texto):
 ρ = 101325 × 0,02896 / (8,314 × 293,15) = **1,20 kg/m³**. Un metro cúbico de aire pesa algo más de un kilo.
 
-**Vapor de tolueno puro a 20 °C.** El tolueno es C₇H₈. Con las masas atómicas de la IUPAC, M = 7 × 12,011 + 8 × 1,008 = 92,14 g/mol.
+**Vapor de tolueno puro a 20 °C.** El tolueno es C₇H₈. Con las masas atómicas de la IUPAC (Unión Internacional de Química Pura y Aplicada, *International Union of Pure and Applied Chemistry*), M = 7 × 12,011 + 8 × 1,008 = 92,14 g/mol.
 ρ = 101325 × 0,09214 / (8,314 × 293,15) = **3,83 kg/m³**. Más de tres veces el aire: 92,14 / 28,96 = 3,2. La ficha de la app da 3,1; la diferencia está en el redondeo y en los datos de partida, pero el mensaje es el mismo.
 
-En planta: el vapor de una boca de carga o de un derrame **baja**, se arrastra por el suelo hacia fosos y desagües y puede encontrar una chispa lejos de donde salió. Ya diluido pesa menos (con un 2,86 % de tolueno en aire, la mezcla solo pesa un 6 % más que el aire), pero cerca del derrame está concentrado. Cómo se controla está en «Atmósferas explosivas a fondo».
+En planta: el vapor de una boca de carga o de un derrame **baja**, se arrastra por el suelo hacia fosos y desagües y puede encontrar una chispa lejos de donde salió. Ya diluido pesa menos (con un 2,86 % de tolueno en aire, la mezcla solo pesa un 6 % más que el aire), pero cerca del derrame está concentrado. Cómo se controla está en «Incendio, explosión y zonas ATEX».
 
-**Nitrógeno.** M = 2 × 14,007 = 28,01 g/mol. A 20 °C pesa 28,01 / 28,96 = 0,97 veces el aire, como dice su ficha: casi igual, y se mezcla. Pero el nitrógeno recién evaporado de un tanque criogénico está muy frío. A −100 °C (valor de ejemplo): ρ = 101325 × 0,02801 / (8,314 × 173,15) = **1,97 kg/m³**, un 64 % más que el aire a 20 °C. Ese gas frío también baja a los puntos bajos, como avisa «Nitrógeno, aire comprimido y vacío a fondo».
+**Nitrógeno.** M = 2 × 14,007 = 28,01 g/mol. A 20 °C pesa 28,01 / 28,96 = 0,97 veces el aire, como dice su ficha: casi igual, y se mezcla. Pero el nitrógeno recién evaporado de un tanque criogénico está muy frío. A −100 °C (valor de ejemplo): ρ = 101325 × 0,02801 / (8,314 × 173,15) = **1,97 kg/m³**, un 64 % más que el aire a 20 °C. Ese gas frío también baja a los puntos bajos, como avisa «Aire comprimido, nitrógeno y vacío».
 
 ### Errores típicos
 - **Confundir g/mL con kg/m³.** 0,87 g/mL son 870 kg/m³, no 0,87. Con el número equivocado, la cuenta sale mil veces mal.
 - **Olvidar la temperatura.** Si el producto está caliente o frío, la densidad a 20 °C ya no vale.
 - **Olvidar la riqueza.** La densidad da la masa de disolución, no la de reactivo puro.
 - **Usar la densidad de otra concentración.** El ácido clorhídrico al 35 % no pesa lo mismo que uno al 37 %.
-- **Confundir la densidad aparente de un polvo con la de su sólido.** El polvo lleva aire entre los granos, así que su **densidad aparente** (*bulk density*) es mucho menor que la de sus cristales. Solo sirve para saber qué volumen ocupa («Manejo de sólidos a fondo»).
+- **Confundir la densidad aparente de un polvo con la de su sólido.** El polvo lleva aire entre los granos, así que su **densidad aparente** (*bulk density*) es mucho menor que la de sus cristales. Solo sirve para saber qué volumen ocupa («Manejo de sólidos y balance de materia»).
 
 Todo lo anterior es para entender los números. En planta, la densidad que se usa, la temperatura a la que vale y cómo se mide los fija siempre el procedimiento vigente (SOP) y la hoja de producción.
 `,
   plant: `
+Hay que cargar 300 kg de metanol y el caudalímetro mide litros.
+
+volumen = 300 / 0,79 ≈ **380 L**
+
+Si te equivocas y cargas 300 L pensando que son 300 kg, en realidad cargas 300 × 0,79 = 237 kg: un 21 % menos.
+
+---
+
+**A fondo.**
+
 Turno de noche. En el reactor ficticio R-305 hay que preparar la etapa de neutralización del intermedio QX-12 (producto ficticio). La hoja pide cargar 360 kg de tolueno y 48 kg de sosa al 50 % (1,52 kg/L según su ficha).
 
 El tolueno se carga desde el depósito D-12 por un caudalímetro de volumen. La hoja da la densidad de cálculo, 0,87 kg/L, a 20 °C: 360 / 0,87 = 413,8 L. Pero el depósito está en el exterior y la sonda marca 31 °C. No calculas por tu cuenta otra densidad: lo comunicas al supervisor, porque a esa temperatura cada litro pesa algo menos y la hoja dice qué hacer cuando el disolvente está fuera de rango. Esta vez la indicación es cargar contra la báscula del reactor, que da los kilos sin depender de la temperatura.
@@ -202,6 +232,14 @@ La sosa se carga desde un bidón sobre báscula. 48 kg son 48 / 1,52 = 31,6 L: m
 Al acabar, la báscula del reactor marca el tolueno más la sosa. Ves dos capas al parar el agitador para la toma de muestra: arriba el tolueno, más ligero; abajo la fase acuosa. Todo cuadra con las densidades. Anotas las pesadas, las temperaturas y la incidencia de la temperatura del D-12 en la hoja.
 `,
   batchRecord: `
+- Cantidades de disolvente en kg y, a veces, su equivalente en L.
+- Densidad usada para el cálculo (si la carga es por volumen).
+- Peso de báscula o lectura de caudalímetro, y verificación.
+
+---
+
+**A fondo.**
+
 - **Cantidad pedida y unidad**: kg o L, tal como la pide la receta. Nunca cambies la unidad sin que lo diga la hoja.
 - **Densidad de cálculo** usada para pasar de litros a kilos, con su temperatura de referencia.
 - **Temperatura del líquido** en el momento de la carga, si la hoja la pide.
@@ -211,8 +249,11 @@ Al acabar, la báscula del reactor marca el tolueno más la sosa. Ves dos capas 
 - **Fases observadas** en decantaciones: cuál queda arriba y cuál abajo.
 - **Verificación** de la carga por una segunda persona cuando la hoja lo exija, y cualquier incidencia (temperatura fuera de rango, nivel que no cuadra).
 `,
+  esencial: { minutes: 10, quiz: 2, summary: "Cómo pasar de volumen a masa y por qué en planta muchos líquidos se cargan por peso." },
   terms: [
-    { es: "Densidad", en: "Density", def: "Masa por unidad de volumen: ρ = m / V. Unidad oficial, kg/m³; en planta, kg/L." },
+    { es: "Densidad", en: "Density", def: "Masa por unidad de volumen." },
+    { es: "Caudalímetro", en: "Flow meter", def: "Instrumento que mide cuánto líquido pasa por una tubería." },
+    { es: "Báscula", en: "Scale / balance", def: "Equipo de pesada. Debe estar verificado antes de usarse." },
     { es: "Densidad relativa", en: "Relative density", def: "Cociente entre la densidad de una sustancia y la de una referencia (agua para líquidos, aire para gases). No tiene unidades." },
     { es: "Peso específico", en: "Specific weight", def: "Peso por unidad de volumen, densidad por gravedad, en N/m³. En planta a veces se usa mal como sinónimo de densidad." },
     { es: "Dilatación térmica", en: "Thermal expansion", def: "Aumento de volumen de una sustancia al calentarse, que hace bajar su densidad." },
@@ -227,6 +268,21 @@ Al acabar, la báscula del reactor marca el tolueno más la sosa. Ves dos capas 
     { es: "Densidad aparente", en: "Bulk density", def: "Masa de un polvo dividida entre el volumen que ocupa con el aire entre granos. Mucho menor que la del sólido." },
   ],
   quiz: [
+    {
+      kind: "number",
+      q: "¿Cuántos kg son 200 L de tolueno (densidad 0,87 kg/L)?",
+      answer: 174,
+      tolerance: 0.01,
+      unit: "kg",
+      explain: "200 × 0,87 = 174 kg.",
+    },
+    {
+      kind: "choice",
+      q: "¿Por qué las cargas exactas suelen hacerse por peso y no por volumen?",
+      options: ["Porque los litros no existen en GMP (buenas prácticas de fabricación, *Good Manufacturing Practice*)","Porque el volumen cambia con la temperatura y la masa no","Porque es más rápido","Porque lo dice el proveedor"],
+      answer: 1,
+      explain: "Los líquidos se dilatan con el calor; la masa es la misma a cualquier temperatura.",
+    },
     {
       kind: "number",
       q: "La hoja pide cargar 250 L de metanol, cuya densidad es 0,79 kg/L. ¿Cuántos kilos entran?",
@@ -286,36 +342,21 @@ Al acabar, la báscula del reactor marca el tolueno más la sosa. Ves dos capas 
     {
       kind: "choice",
       q: "Te piden medir la densidad de una muestra con un areómetro. ¿Qué haces?",
-      options: [
-        "Leo la escala en cuanto lo meto y anoto solo el número que marca",
-        "Lo empujo hasta el fondo de la probeta para que la lectura sea estable",
-        "Mido y anoto la temperatura, espero a que flote quieto y leo con el ojo a la altura",
-        "Agito la muestra con el areómetro dentro para quitarle las burbujas",
-      ],
+      options: ["Leo la escala en cuanto lo meto y anoto solo el número que marca","Lo empujo hasta el fondo de la probeta para que la lectura sea estable","Mido y anoto la temperatura, espero a que flote quieto y leo con el ojo a la altura","Agito la muestra con el areómetro dentro para quitarle las burbujas"],
       answer: 2,
       explain: "Sin temperatura la lectura no vale; el areómetro debe flotar libre, sin tocar paredes ni fondo, y se lee con el ojo al nivel de la superficie, donde diga el procedimiento.",
     },
     {
       kind: "choice",
       q: "Una hoja de cálculo de ingeniería pide la densidad del tolueno en kg/m³ y alguien ha escrito 0,87. ¿Qué pasa?",
-      options: [
-        "Está mal: son 870 kg/m³ y el resultado saldrá mil veces equivocado",
-        "Está bien: kg/m³ y kg/L dan siempre el mismo número",
-        "Está mal: son 87 kg/m³ porque hay que multiplicar por cien",
-        "Da igual, porque la densidad de un líquido no tiene unidades",
-      ],
+      options: ["Está mal: son 870 kg/m³ y el resultado saldrá mil veces equivocado","Está bien: kg/m³ y kg/L dan siempre el mismo número","Está mal: son 87 kg/m³ porque hay que multiplicar por cien","Da igual, porque la densidad de un líquido no tiene unidades"],
       answer: 0,
       explain: "Un metro cúbico son 1000 litros, así que 0,87 kg/L son 870 kg/m³. g/mL, g/cm³ y kg/L dan el mismo número; kg/m³ da mil veces más.",
     },
     {
       kind: "choice",
       q: "En el foso de una bomba de trasvase de tolueno hay un pequeño derrame. Un compañero dice que no pasa nada porque el vapor «se va por arriba». ¿Qué le contestas?",
-      options: [
-        "Tiene razón: los vapores calientes siempre suben y se ventilan solos",
-        "Tiene razón: el tolueno pesa menos que el agua, así que su vapor flota",
-        "Solo es peligroso si la temperatura de la sala supera los 40 °C",
-        "No: el vapor de tolueno pesa unas tres veces más que el aire y se queda abajo",
-      ],
+      options: ["Tiene razón: los vapores calientes siempre suben y se ventilan solos","Tiene razón: el tolueno pesa menos que el agua, así que su vapor flota","Solo es peligroso si la temperatura de la sala supera los 40 °C","No: el vapor de tolueno pesa unas tres veces más que el aire y se queda abajo"],
       answer: 3,
       explain: "El vapor de tolueno tiene densidad de vapor 3,1 frente al aire: se acumula en fosos y zonas bajas. Que el líquido sea más ligero que el agua no dice nada del vapor.",
     },

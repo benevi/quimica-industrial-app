@@ -1,16 +1,39 @@
 import type { Lesson } from "./types";
 
-export const particulaAFondo: Lesson = {
-  slug: "tamano-de-particula-a-fondo",
+export const tamanoDeParticula: Lesson = {
+  slug: "tamano-de-particula",
   level: 8,
-  order: 6,
-  title: "Tamaño de partícula a fondo",
-  titleEn: "Particle size analysis in depth",
-  minutes: 40,
-  summary:
-    "Qué significa el tamaño de un grano que no es una bola, cómo se lee una distribución (D10, D50, D90 y span), por qué no es lo mismo contar por número que por volumen, cómo trabajan el tamizado analítico, la difracción láser y el microscopio, por qué ICH Q6A puede meter el tamaño en la especificación del principio activo, qué etapas de planta lo deciden y cómo una mala muestra de polvo lo falsea.",
+  order: 4,
+  title: "Tamaño de partícula y tamizado",
+  titleEn: "Particle size",
+  minutes: 38,
+  summary: "Qué significa el tamaño de un grano que no es una bola, cómo se lee una distribución (D10, D50, D90 y span), por qué no es lo mismo contar por número que por volumen, cómo trabajan el tamizado analítico, la difracción láser y el microscopio, por qué ICH Q6A puede meter el tamaño en la especificación del principio activo, qué etapas de planta lo deciden y cómo una mala muestra de polvo lo falsea.",
   body: `
-En «Tamaño de partícula y tamizado» viste qué son el d10, el d50 y el d90, y en «Molienda, micronización y tamizado», con qué máquinas se ajusta el tamaño. Aquí verás de dónde salen esos números, qué puede engañar al laboratorio y qué depende de ti. Cómo fluye un polvo está en «Manejo de sólidos a fondo».
+### Por qué importa
+- **Disolución** del fármaco en el cuerpo: partículas más pequeñas se disuelven más rápido.
+- **Fabricación del medicamento**: flujo del polvo, mezclado uniforme, compresión.
+- **Proceso**: cristales muy finos filtran y lavan mal.
+
+### Cómo se mide
+- **Tamizado** (*sieve analysis*): se pasa el polvo por una torre de tamices de malla decreciente y se pesa lo que queda en cada uno.
+- **Difracción láser** (*laser diffraction*): el método más usado; la luz se desvía distinto según el tamaño.
+- **Microscopía**: para ver la forma de los cristales.
+
+### d10, d50 y d90
+El resultado se da como **distribución**:
+- **d10**: el 10 % de las partículas (en volumen) es más pequeño que este tamaño.
+- **d50** (mediana): la mitad es más pequeña.
+- **d90**: el 90 % es más pequeño.
+
+Ejemplo: d90 ≤ 50 µm significa que el 90 % de las partículas mide menos de 50 micras.
+
+### Cómo se controla en planta
+- Con la **cristalización** (velocidad de enfriamiento, siembra, agitación).
+- Con la **molienda** y el **tamizado** posterior.
+
+---
+
+**A fondo.** Arriba viste qué son el d10, el d50 y el d90, y en «Molienda, micronización y tamizado», con qué máquinas se ajusta el tamaño. Aquí verás de dónde salen esos números, qué puede engañar al laboratorio y qué depende de ti. Cómo fluye un polvo está en «Manejo de sólidos y balance de materia».
 
 Una micra o micrómetro (µm) es la milésima parte de un milímetro: 1000 µm son 1 mm.
 
@@ -24,7 +47,7 @@ Por eso se usa el **diámetro equivalente** (*equivalent diameter*): el diámetr
 1. **Un cubo de 10 µm de lado.** Su volumen es 10 × 10 × 10 = 1000 µm³. La esfera del mismo volumen tiene un diámetro d = (6 × V / π)^(1/3) = (6 × 1000 / 3,1416)^(1/3) = (1909,9)^(1/3) = **12,4 µm**. El mismo cubo «mide» 10 µm de lado y 12,4 µm como esfera equivalente.
 2. **Una aguja de 50 × 5 × 5 µm.** Vista desde arriba, su sombra es un rectángulo de 50 × 5 = 250 µm². El círculo de la misma área tiene d = raíz de (4 × A / π) = raíz de (4 × 250 / 3,1416) = raíz de 318,3 = **17,8 µm**. La esfera del mismo volumen (50 × 5 × 5 = 1250 µm³) da (6 × 1250 / 3,1416)^(1/3) = **13,4 µm**. Y su longitud son 50 µm.
 
-Misma aguja, tres números: 50, 17,8 y 13,4 µm. Ninguno es falso. La guía de la FDA sobre medicamentos con nanomateriales (2022) avisa de que instrumentos distintos pueden dar resultados distintos para el mismo atributo. La consecuencia: **un resultado de tamaño solo se compara con otro medido por el mismo método.**
+Misma aguja, tres números: 50, 17,8 y 13,4 µm. Ninguno es falso. La guía de la FDA (agencia de medicamentos de Estados Unidos, *Food and Drug Administration*) sobre medicamentos con nanomateriales (2022) avisa de que instrumentos distintos pueden dar resultados distintos para el mismo atributo. La consecuencia: **un resultado de tamaño solo se compara con otro medido por el mismo método.**
 
 ### De una partícula a millones: la distribución
 Un polvo tiene muchísimas partículas de tamaños distintos. El resultado es una **distribución de tamaños de partícula** (*particle size distribution*, PSD): cuánto material hay de cada tamaño. Se dibuja como **histograma** (*histogram*), una barra por intervalo de tamaño, o como **curva acumulada** (*cumulative curve*): para cada tamaño, el porcentaje de material más pequeño que él, de 0 a 100 %.
@@ -126,18 +149,6 @@ La muestra se presenta al láser de dos maneras:
 
 Lo de no disolver la muestra lo dice el texto armonizado de microscopía para su ensayo: el medio se elige pensando en la solubilidad del producto. La guía de la FDA de nanomateriales añade que diluir o secar una muestra puede cambiarla, y la de 2002 pide definir con detalle el equipo, la teoría de cálculo, la versión del programa y el rango de medida. Por eso los ajustes están fijados en el método validado.
 
-### Método 3: el microscopio
-El microscopio óptico enseña la forma de cada partícula. Según el texto armonizado sirve, en general, para partículas de **1 µm o más**, es especialmente útil con partículas no esféricas y sirve de base para calibrar métodos más rápidos.
-
-Enseña lo que el láser no ve: agujas donde siempre hay prismas, cristales rotos, racimos. El texto armonizado nombra formas como **acicular** (aguja), **placa** y **equidimensional** (*equant*, parecida en sus tres dimensiones). Con un **microscopio de luz polarizada** (*polarizing microscope*) se comprueba si las partículas son cristalinas: brillan con colores y se apagan al girar la platina.
-
-**Cuenta resuelta: medir con la escala del ocular.** El microscopio lleva una regla grabada en el ocular, sin unidades: solo divisiones. Se calibra con un **micrómetro de platina** (*stage micrometer*), un portaobjetos con una regla de longitud conocida. Valores de ejemplo: 100 µm del micrómetro ocupan 40 divisiones del ocular.
-
-1. Cada división vale 100 / 40 = **2,5 µm**.
-2. Una partícula ocupa 18 divisiones: 18 × 2,5 = **45 µm**.
-
-Se calibra cada objetivo por separado.
-
 ### Por qué la especificación de un principio activo puede incluir el tamaño
 La guía ICH Q6A fija qué ensayos lleva la especificación de un principio activo nuevo. En su apartado 3.3.1 b dice que, en algunos principios activos destinados a medicamentos sólidos o suspensiones, el tamaño de partícula puede afectar mucho a la velocidad de disolución, a la biodisponibilidad (cuánto fármaco llega a la sangre) o a la estabilidad, y que en esos casos se mide con un procedimiento adecuado y con criterios de aceptación.
 
@@ -161,9 +172,9 @@ El laboratorio mide el tamaño, pero lo fabrica la planta:
 | Etapa | Cómo influye | Qué haces tú |
 |---|---|---|
 | **Cristalización** | Enfriar o añadir antidisolvente despacio da cristales grandes; de golpe, muchos finos (lección «Cristalización») | Seguir la rampa de temperatura, el tiempo de adición y la siembra tal cual |
-| **Agitación** | Mantiene los cristales en suspensión; las agujas finas se rompen al agitar («Polimorfismo, sales y solvatos a fondo») | Velocidad de la hoja; no subirla «para que vaya mejor» |
+| **Agitación** | Mantiene los cristales en suspensión; las agujas finas se rompen al agitar («Polimorfismo, sales y solvatos») | Velocidad de la hoja; no subirla «para que vaya mejor» |
 | **Centrífuga** | Los finos filtran y lavan mal; unir varias cargas de una misma cristalización es parte del proceso, no una mezcla de lotes (ICH Q7, 8.40) | Anotar tiempos de carga y centrifugado y cualquier torta que filtra peor |
-| **Secado** | El volteo o las paletas pueden romper o desgastar cristales; la humedad desigual forma grumos («El secado a fondo») | Respetar la velocidad del agitador y los tiempos; avisar de bolas o grumos |
+| **Secado** | El volteo o las paletas pueden romper o desgastar cristales; la humedad desigual forma grumos («Secaderos») | Respetar la velocidad del agitador y los tiempos; avisar de bolas o grumos |
 | **Molienda** | La velocidad, la malla, la presión de aire y la alimentación fijan el tamaño final | Parámetros exactos y registrados; integridad de la malla antes y después |
 
 La guía de la FDA de 2002 da como controles de un micronizador la velocidad de alimentación, la presión y el caudal de aire, el tamaño del producto que entra, cuántas veces se microniza y si se reutilizan restos de lotes anteriores.
@@ -178,7 +189,7 @@ Lo que dice la guía de muestreo de la OMS (informe técnico n.º 929, anexo 4):
 - La cucharada se toma de un solo movimiento. No se dan golpecitos a la cuchara para vaciarla: eso segrega la muestra.
 - Una sonda (*thief*) metida en vertical puede sacar granos de distinto tamaño que metida en ángulo.
 
-Los puntos, los útiles y los envases están en «Muestreo en planta a fondo».
+Los puntos, los útiles y los envases están en «Toma de muestras de sólidos y líquidos».
 
 ### Si el resultado no cumple
 Un D90 fuera de especificación no se arregla por tu cuenta. Se investiga: el laboratorio revisa su análisis y producción, el lote. Tu hoja (rampas, velocidades, tiempos, parámetros del molino, estado de la malla, cualquier cosa rara) es media investigación. Si se decide volver a moler, se hace como permita el proceso aprobado y queda registrado.
@@ -186,6 +197,12 @@ Un D90 fuera de especificación no se arregla por tu cuenta. Se investiga: el la
 En planta manda siempre el procedimiento vigente (SOP): los métodos, los límites y los parámetros de tu producto son los suyos, no los de los ejemplos de esta lección.
 `,
   plant: `
+La especificación del cliente pide d90 ≤ 100 µm. Tras secar, el producto da d90 = 180 µm. Se muele siguiendo la hoja (molino de pines a cierta velocidad) y se repite el análisis: d90 = 85 µm, que cumple.
+
+---
+
+**A fondo.**
+
 Lote ficticio AX-52, principio activo para comprimidos. La especificación del ejemplo pide, por difracción láser en volumen, D90 ≤ 150 µm.
 
 Turno de noche. En el cristalizador R-305 la hoja dice: enfriar de 60 a 5 °C en 6 horas y agitar a 80 rpm. A las dos horas salta una alarma del agua glicolada y la temperatura baja más rápido de lo previsto durante 20 minutos. Lo corriges, lo anotas con hora y avisas a la jefa de turno.
@@ -197,6 +214,12 @@ Tomas la muestra del bidón según el procedimiento: con la sonda en el ángulo 
 Calidad cruza el informe con tu hoja: el enfriamiento brusco explica los finos, y los finos, la centrífuga lenta. El lote cumple su especificación, pero tu anotación de la noche ha servido para abrir una acción y revisar la alarma del glicol.
 `,
   batchRecord: `
+Parámetros del molino (velocidad, tamiz) y resultado del tamaño de partícula.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) el tamaño de partícula aparece por dos lados: los parámetros que lo fabrican y la muestra que lo mide.
 
 - **Cristalización**: temperatura inicial y final, rampa de enfriamiento real (gráfico del sistema de control si se adjunta), tiempo de adición del antidisolvente, siembra (lote, cantidad, temperatura) y velocidad del agitador.
@@ -208,7 +231,13 @@ En la hoja de producción (*batch record*) el tamaño de partícula aparece por 
 
 Se anota el valor real, nunca el esperado.
 `,
+  esencial: { minutes: 12, quiz: 3, summary: "Por qué el tamaño de los cristales importa y cómo se expresa con d10, d50 y d90." },
   terms: [
+    { es: "Tamaño de partícula", en: "Particle size distribution (PSD)", def: "Reparto de tamaños de las partículas de un polvo." },
+    { es: "Tamiz", en: "Sieve / screen", def: "Malla que separa partículas por tamaño." },
+    { es: "Difracción láser", en: "Laser diffraction", def: "Técnica que mide el tamaño de partícula por cómo dispersan la luz." },
+    { es: "Micra", en: "Micrometre (µm)", def: "Milésima de milímetro." },
+    { es: "d50", en: "d50 / median particle size", def: "Tamaño por debajo del cual está la mitad de las partículas." },
     { es: "Distribución de tamaños de partícula", en: "Particle size distribution (PSD)", def: "Cuánto material hay de cada tamaño en un polvo. Se da como histograma o como curva acumulada." },
     { es: "Diámetro equivalente", en: "Equivalent diameter", def: "Diámetro de una esfera que se parece a una partícula irregular en una propiedad concreta: su volumen, el área de su sombra, etc." },
     { es: "Curva acumulada", en: "Cumulative curve", def: "Gráfica que da, para cada tamaño, el porcentaje de material más pequeño que ese tamaño." },
@@ -218,13 +247,32 @@ Se anota el valor real, nunca el esperado.
     { es: "Distribución en volumen", en: "Volume-weighted distribution", def: "Reparto que cuenta cuánto volumen de material hay en cada tamaño. Es la que da la difracción láser." },
     { es: "Distribución en número", en: "Number-weighted distribution", def: "Reparto que cuenta cuántas partículas hay de cada tamaño, como hace el microscopio." },
     { es: "Tamizado analítico", en: "Analytical sieving", def: "Ensayo que separa el polvo con una torre de tamices y pesa lo retenido en cada uno." },
-    { es: "Difracción láser", en: "Laser diffraction", def: "Método que calcula el tamaño a partir de cómo desvían las partículas un rayo láser: las grandes lo desvían poco y las pequeñas en ángulos más abiertos." },
     { es: "Dispersante", en: "Dispersant", def: "Líquido en el que se suspende el polvo para medirlo por vía húmeda. No debe disolver la muestra." },
     { es: "Aglomerado", en: "Agglomerate", def: "Grupo de partículas unidas que se comporta como una sola más grande. Las guías no usan siempre la palabra igual: el método de tu laboratorio dice cómo tratarlos." },
     { es: "Segregación", en: "Segregation", def: "Separación de los granos finos y gruesos de un polvo al moverlo, transportarlo o muestrearlo." },
-    { es: "Micrómetro de platina", en: "Stage micrometer", def: "Portaobjetos con una regla de longitud conocida que sirve para calibrar la escala del ocular del microscopio." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "d90 = 40 µm significa…",
+      options: ["Todas las partículas miden 40 µm","El 90 % de las partículas es menor de 40 µm","Hay 90 partículas de 40 µm","El 10 % es menor de 40 µm"],
+      answer: 1,
+      explain: "d90 es el tamaño por debajo del cual está el 90 % del material.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué problema de planta dan los cristales muy finos?",
+      options: ["Ninguno","Filtran y lavan mal","Se disuelven peor","Pesan más"],
+      answer: 1,
+      explain: "Forman tortas compactas que dejan pasar mal el líquido.",
+    },
+    {
+      kind: "choice",
+      q: "Un API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) seco no cumple el d90. ¿Qué operación se usa para bajar el tamaño de partícula?",
+      options: ["Destilación","Molienda (y tamizado)","Extracción","Inertización"],
+      answer: 1,
+      explain: "Se muele con los parámetros aprobados y se vuelve a analizar el tamaño.",
+    },
     {
       kind: "number",
       q: "El laboratorio da D10 = 20 µm, D50 = 80 µm y D90 = 180 µm. ¿Cuál es el span?",
@@ -259,14 +307,6 @@ Se anota el valor real, nunca el esperado.
     },
     {
       kind: "number",
-      q: "Al calibrar un microscopio, 100 µm del micrómetro de platina ocupan 50 divisiones del ocular. Una partícula ocupa 18 divisiones. ¿Cuánto mide?",
-      answer: 36,
-      tolerance: 0.01,
-      unit: "µm",
-      explain: "Cada división vale 100 / 50 = 2 µm. La partícula mide 18 × 2 = 36 µm.",
-    },
-    {
-      kind: "number",
       q: "El volumen de una esfera va con el cubo de su diámetro. ¿Cuántas partículas esféricas de 10 µm hacen falta para tener el mismo volumen que una sola de 50 µm?",
       answer: 125,
       tolerance: 0.001,
@@ -276,48 +316,28 @@ Se anota el valor real, nunca el esperado.
     {
       kind: "choice",
       q: "Según el árbol de decisión n.º 3 de ICH Q6A, ¿en qué caso no hace falta un criterio de tamaño de partícula para el principio activo?",
-      options: [
-        "Cuando el medicamento es una disolución y el activo va disuelto",
-        "Cuando el medicamento es un comprimido de liberación inmediata",
-        "Cuando el tamaño afecta a la uniformidad de contenido",
-        "Cuando el medicamento es una suspensión oral con activo sin disolver",
-      ],
+      options: ["Cuando el medicamento es una disolución y el activo va disuelto","Cuando el medicamento es un comprimido de liberación inmediata","Cuando el tamaño afecta a la uniformidad de contenido","Cuando el medicamento es una suspensión oral con activo sin disolver"],
       answer: 0,
       explain: "La primera pregunta del árbol es si el medicamento es sólido o un líquido con el activo sin disolver. Si es una disolución, no se requiere criterio de tamaño.",
     },
     {
       kind: "choice",
       q: "En la difracción láser por vía húmeda, el resultado sale cada vez más fino cuanto más tiempo circula la muestra por la celda. ¿Cuál es la explicación más probable?",
-      options: [
-        "El láser se calienta y mide las partículas más grandes",
-        "Los aglomerados se juntan más con el tiempo en la celda",
-        "El dispersante está disolviendo parte del principio activo",
-        "La muestra se ha tomado con una sonda metida en ángulo",
-      ],
+      options: ["El láser se calienta y mide las partículas más grandes","Los aglomerados se juntan más con el tiempo en la celda","El dispersante está disolviendo parte del principio activo","La muestra se ha tomado con una sonda metida en ángulo"],
       answer: 2,
       explain: "Si el líquido disuelve el producto, los finos desaparecen y el resto encoge. El medio se elige pensando en la solubilidad del producto.",
     },
     {
       kind: "choice",
       q: "Vas a tomar una muestra de polvo seco de un bidón para el ensayo de tamaño. ¿Qué haces?",
-      options: [
-        "Golpear la cuchara contra el bote para vaciarla del todo",
-        "Usar el útil del procedimiento y tomar cada porción de un solo movimiento",
-        "Coger solo de la superficie, que es lo más cómodo y rápido",
-        "Agitar el bote de muestra abierto para que se mezcle bien",
-      ],
+      options: ["Golpear la cuchara contra el bote para vaciarla del todo","Usar el útil del procedimiento y tomar cada porción de un solo movimiento","Coger solo de la superficie, que es lo más cómodo y rápido","Agitar el bote de muestra abierto para que se mezcle bien"],
       answer: 1,
       explain: "La guía de muestreo de la OMS pide tomar la cucharada de un solo movimiento y no dar golpecitos a la cuchara, porque eso segrega la muestra.",
     },
     {
       kind: "choice",
       q: "Un lote da D90 = 170 µm con un límite de 150 µm. Un compañero propone mezclarlo con otro lote más fino para que el conjunto cumpla. ¿Qué dice ICH Q7?",
-      options: [
-        "Es correcto si la mezcla final se analiza y cumple el límite",
-        "Es correcto si los dos lotes son del mismo producto y del mismo mes",
-        "Es correcto si lo firma el jefe de turno en la hoja de producción",
-        "No se mezcla un lote fuera de especificación para que cumpla",
-      ],
+      options: ["Es correcto si la mezcla final se analiza y cumple el límite","Es correcto si los dos lotes son del mismo producto y del mismo mes","Es correcto si lo firma el jefe de turno en la hoja de producción","No se mezcla un lote fuera de especificación para que cumpla"],
       answer: 3,
       explain: "ICH Q7 (8.41) prohíbe mezclar lotes fuera de especificación con otros para cumplir la especificación. Se investiga y se decide según el proceso aprobado.",
     },

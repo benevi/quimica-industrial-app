@@ -1,16 +1,37 @@
 import type { Lesson } from "./types";
 
-export const calculoDeResultadosAFondo: Lesson = {
-  slug: "calculo-de-resultados-a-fondo",
+export const calculoYExpresionDeResultados: Lesson = {
+  slug: "calculo-y-expresion-de-resultados",
   level: 6,
-  order: 9.5,
-  title: "Cálculo y expresión de resultados a fondo: cifras significativas, redondeo, base seca y comparación con la especificación",
-  titleEn: "Calculating and reporting results in depth",
-  minutes: 36,
-  summary:
-    "Por qué un resultado no puede saber más que su dato peor medido, cómo y cuándo se redondea (con los casos frontera), en qué se expresa un resultado (% m/m, ppm, tal cual, base seca o anhidra), la cadena completa de un análisis con patrón, réplicas y RSD, qué significa «cumple» frente a un límite, la incertidumbre en sencillo y qué anota el operador cuando recibe un control en proceso.",
+  order: 5,
+  title: "Cálculo y expresión de resultados",
+  titleEn: "Calculating and reporting results",
+  minutes: 44,
+  summary: "Por qué un resultado no puede saber más que su dato peor medido, cómo y cuándo se redondea (con los casos frontera), en qué se expresa un resultado (% m/m, ppm, tal cual, base seca o anhidra), la cadena completa de un análisis con patrón, réplicas y RSD, qué significa «cumple» frente a un límite, la incertidumbre en sencillo y qué anota el operador cuando recibe un control en proceso.",
   body: `
-En «Cálculo y expresión de resultados» viste la media, la RSD, el redondeo y las unidades. Aquí verás por qué esas reglas son así, dónde está la trampa de cada una y cómo se juntan en un resultado.
+### Media y dispersión
+Con varias réplicas de un análisis:
+- **Media** (*mean*): suma de valores / número de valores.
+- **Desviación estándar** (*standard deviation, SD*): cuánto se separan los valores de la media.
+- **Desviación estándar relativa** (*RSD*, a veces CV): SD / media × 100. Permite comparar precisiones. Se usa mucho en la **idoneidad del sistema** (por ejemplo, RSD de 5 inyecciones del patrón ≤ 2,0 %).
+
+Ejemplo: 99,2 · 99,6 · 99,4 %: media 99,4 %, SD 0,20, RSD ≈ **0,20 %**.
+
+### Redondeo (*rounding*)
+- Se calcula con todos los decimales y se **redondea solo el resultado final**.
+- Se redondea al **mismo número de decimales que la especificación**. Si el límite es "≤ 0,5 %", el resultado se expresa con un decimal.
+- Regla habitual: si la cifra siguiente es 5 o mayor, se sube.
+
+Ejemplo: especificación ≤ 0,5 %, resultado calculado 0,54 %, que se expresa **0,5 %**: **cumple**. Resultado 0,55 %, que se expresa **0,6 %**: no cumple.
+
+### Unidades habituales
+- **%** (p/p): partes por cien.
+- **ppm**: partes por millón (1 ppm = 0,0001 %). Se usa para disolventes residuales y metales.
+- **% área** en cromatografía: proporción de cada pico respecto al total.
+
+---
+
+**A fondo.** Arriba viste la media, la RSD (desviación estándar relativa), el redondeo y las unidades. Aquí verás por qué esas reglas son así, dónde está la trampa de cada una y cómo se juntan en un resultado.
 
 ### Del número de la pantalla al número del certificado
 Un resultado de laboratorio casi nunca sale directo de un aparato. Es una cadena: se **miden** masas, volúmenes y áreas; se **calcula** con ellos; se **corrige** si el método lo pide (agua, pureza del patrón, diluciones); se **redondea** una sola vez y se **compara** con el límite. Si un paso falla, el número final puede pasar de «cumple» a «no cumple», o al revés.
@@ -50,7 +71,7 @@ La regla de redondeo (*rounding*) del manual de la FDA tiene dos partes:
 1. Durante el cálculo se guarda **una cifra de más** y solo se redondea el resultado final. Si la cuenta la hace un programa validado, guarda todas; lo que no se hace es redondear a mano a mitad de la cuenta.
 2. Al redondear se mira la cifra que sobra: si es **menor que 5, se quita**; si es **5 o mayor, se quita y la anterior sube uno**.
 
-¿A cuántos decimales? A **los mismos que tiene el límite**. Si el límite es 90,0–110,0 %, con un decimal. Para impurezas, la guía ICH Q3A(R2) pide dos decimales por debajo del 1,0 % y uno desde el 1,0 %, con las reglas convencionales. Lo viste en [Especificaciones a fondo](/leccion/especificaciones-a-fondo).
+¿A cuántos decimales? A **los mismos que tiene el límite**. Si el límite es 90,0–110,0 %, con un decimal. Para impurezas, la guía ICH Q3A(R2) (del Consejo Internacional de Armonización, *International Council for Harmonisation*) pide dos decimales por debajo del 1,0 % y uno desde el 1,0 %, con las reglas convencionales. Lo viste en [Especificaciones y métodos analíticos](/leccion/especificaciones-y-metodos).
 
 **Cuenta 2. El caso frontera (valores de ejemplo).** El secado de un producto tiene un límite de pérdida por secado de «no más de 0,5 %». Mira qué pasa con varios resultados calculados y, al lado, con el mismo límite escrito como 0,50 %:
 
@@ -101,10 +122,10 @@ La fórmula es la misma, una regla de tres: **corregido = tal cual × 100 / (100
 - Base seca: 97,9 × 100 / 98,8 = 99,089, que se expresa **99,1 %**.
 - Base anhidra: 97,9 × 100 / 99,7 = 98,195, que se expresa **98,2 %**.
 
-La diferencia entre LOD y Karl Fischer es disolvente: el LOD lo cuenta y el Karl Fischer no ([El agua en la muestra a fondo](/leccion/karl-fischer-a-fondo)). Usar una corrección en lugar de la otra da un resultado que no se compara con la especificación. Y la corrección sube también las impurezas: 0,144 % tal cual con un LOD del 3,0 % son 0,148 % en base seca, que se expresa 0,15 %.
+La diferencia entre LOD y Karl Fischer es disolvente: el LOD lo cuenta y el Karl Fischer no ([Valoración Karl Fischer: medir el agua](/leccion/karl-fischer)). Usar una corrección en lugar de la otra da un resultado que no se compara con la especificación. Y la corrección sube también las impurezas: 0,144 % tal cual con un LOD del 3,0 % son 0,148 % en base seca, que se expresa 0,15 %.
 
 ### La cadena completa: un análisis con patrón
-Todo junto, en una riqueza por HPLC con **patrón externo** (*external standard*) y valores de ejemplo. La fórmula está en [Cromatografía a fondo](/leccion/cromatografia-a-fondo); aquí interesa cada dato.
+Todo junto, en una riqueza por HPLC (cromatografía de líquidos de alta resolución, *high-performance liquid chromatography*) con **patrón externo** (*external standard*) y valores de ejemplo. La fórmula está en [Cromatografía: cómo se separan las mezclas](/leccion/cromatografia-principios); aquí interesa cada dato.
 
 **Paso 1. ¿El sistema repite?** Se inyecta el patrón seis veces. Áreas: 1204310 · 1201870 · 1206540 · 1203120 · 1199980 · 1205260.
 
@@ -113,7 +134,7 @@ Todo junto, en una riqueza por HPLC con **patrón externo** (*external standard*
 - Entre n − 1 = 5: 5637187. Raíz cuadrada: desviación estándar **s = 2374,3**.
 - RSD = 2374,3 / 1203513,3 × 100 = 0,197, que se expresa **0,20 %**.
 
-Si dividieras entre n (6) en lugar de n − 1, saldría 0,18 %. El manual de la FDA explica que con una muestra de medidas se divide entre n − 1; entre n solo si se ha medido la población entera, algo raro en un laboratorio. Una hoja de cálculo puede usar una u otra: el método dice cuál. La forma de calcular s la tienes paso a paso en [Metrología a fondo](/leccion/metrologia-a-fondo).
+Si dividieras entre n (6) en lugar de n − 1, saldría 0,18 %. El manual de la FDA explica que con una muestra de medidas se divide entre n − 1; entre n solo si se ha medido la población entera, algo raro en un laboratorio. Una hoja de cálculo puede usar una u otra: el método dice cuál. La forma de calcular s la tienes paso a paso en [Metrología: calibración, exactitud y precisión](/leccion/metrologia-calibracion).
 
 **Paso 2. La riqueza del patrón.** El patrón no es puro al 100 %: su certificado le asigna una riqueza, aquí **99,6 %**, y dice cómo usarla. Ese número entra multiplicando. Olvidarlo sube el resultado unas cuatro décimas.
 
@@ -137,7 +158,7 @@ El primero es pequeño y pasa desapercibido. Por eso ICH Q7 (6.60) pide que el r
 ### Las réplicas: cuándo su media es el resultado
 La guía ICH Q2(R2) define el **resultado notificable** (*reportable result*): el que da el procedimiento analítico después del cálculo y de aplicar las réplicas que el propio procedimiento describe. La guía de la FDA sobre resultados fuera de especificación (2022) pone el ejemplo: en un HPLC se promedian las áreas de dos o tres inyecciones seguidas del mismo vial, y eso es un ensayo y un resultado. El método escrito dice cuántas réplicas y cuánto pueden diferir; si difieren más, los resultados no se usan.
 
-Lo que no vale es promediar para tapar: juntar un resultado fuera de especificación con sus repeticiones para que la media cumpla. Lo tienes con sus cuentas en [Resultados fuera de especificación (OOS) a fondo](/leccion/oos-a-fondo).
+Lo que no vale es promediar para tapar: juntar un resultado fuera de especificación con sus repeticiones para que la media cumpla. Lo tienes con sus cuentas en [Resultados OOS y OOT: cómo se investigan](/leccion/oos-y-oot).
 
 ### Comparar con la especificación
 La guía ICH Q6A define la **especificación** (*specification*) como una lista de ensayos, referencias a los procedimientos analíticos y **criterios de aceptación** (*acceptance criteria*) apropiados, que son límites numéricos, intervalos u otros criterios. **Cumplir la especificación** quiere decir que el producto, analizado con esos procedimientos, cumple esos criterios.
@@ -155,7 +176,7 @@ El vocabulario internacional de metrología (VIM, JCGM 200) define la **incertid
 
 Valores de ejemplo: riqueza 98,1 %, límite 98,0–102,0 %, y el laboratorio sabe que su método tiene una incertidumbre de ± 0,6 %. El valor verdadero podría estar entre 97,5 y 98,7 %. ¿Qué se hace?
 
-- **Se informa 98,1 % y cumple.** Los límites ya tienen en cuenta la variación normal del método; cómo se calcula la incertidumbre y por qué está en [Metrología a fondo](/leccion/metrologia-a-fondo).
+- **Se informa 98,1 % y cumple.** Los límites ya tienen en cuenta la variación normal del método; cómo se calcula la incertidumbre y por qué está en [Metrología: calibración, exactitud y precisión](/leccion/metrologia-calibracion).
 - **No se repite para «mejorarlo».** Repetir hasta que salga mejor es lo que la FDA llama analizar hasta que cumpla (*testing into compliance*), y no se acepta.
 - **Pero no se ignora.** La guía de la FDA dice que un resultado de riqueza bajo, aunque dentro de especificación, también debe preocupar y pide prudencia al decidir sobre el lote. Calidad lo mira y puede investigar la tendencia.
 
@@ -187,8 +208,30 @@ Cuando te llega un IPC, como la pérdida por secado de tu secadero:
 ICH Q7 añade que un IPC hecho para vigilar o ajustar el proceso normalmente no necesita una investigación de resultado fuera de especificación: la hoja ya dice qué hacer. El análisis final del lote sí sigue todas las reglas de esta lección.
 
 En planta manda siempre el procedimiento vigente (SOP): él dice qué decimales, qué base y qué regla de redondeo valen para cada ensayo.
+
+### Gráficos de control del laboratorio
+En [Resultados OOS y OOT: cómo se investigan](/leccion/oos-y-oot) verás el gráfico de control de los resultados de los lotes. El laboratorio usa además otro para **vigilarse a sí mismo**: en cada serie analiza una **muestra de control** (*control sample*) estable y homogénea. Si el método cambia, se ve ahí antes que en los lotes. La guía de la Organización Mundial de la Salud (OMS) para laboratorios de control (TRS 1052, anexo 4, 6.71) cita los gráficos de control entre las formas de asegurar la validez de los resultados.
+
+El manual de estadística de la FDA lo construye así:
+
+- **Línea central**: media de al menos 10 resultados previos, mejor 20.
+- **Límites interiores**, de aviso: media ± 2s. Ahí caen el 95 % de los resultados; salir es un aviso de posible sesgo.
+- **Límites exteriores**, de acción: media ± 3s. Salir indica sesgo y pide acción correctora.
+- Aunque todo esté dentro, un patrón no aleatorio también avisa: por ejemplo, **ocho puntos seguidos** por encima o por debajo de la media.
+
+**Ejercicio resuelto 8.** Veinte resultados de la muestra de control, con media 99,565 % y s = 0,080 %. Aviso: de 99,41 a 99,73 %. Acción: de 99,33 a 99,81 %.
+
+- Sale 99,76 %: entre aviso y acción. Se mira con atención la serie.
+- Sale 99,85 %: fuera del límite de acción. Pide acción correctora: se busca la causa antes de seguir.
+- Ocho series seguidas entre 99,58 y 99,70 %: dentro, pero todas sobre la media. Algo ha cambiado (un patrón nuevo, una columna) y se investiga.
 `,
   plant: `
+Disolvente residual metanol: límite ICH Q3C (del Consejo Internacional de Armonización, *International Council for Harmonisation*) 3000 ppm. Resultado 2450 ppm = 0,245 %: cumple.
+
+---
+
+**A fondo.**
+
 Lote ficticio FX-101, etapa de secado en el secadero de vacío SD-301 a 55–60 °C. La hoja de producción dice: *«Secar hasta LOD no más de 0,5 %. Tomar muestra y enviar a control en proceso. Si cumple, enfriar y descargar. Si no cumple, seguir secando 2 h y repetir.»*
 
 A las tres horas tomas la primera muestra con el muestreador cerrado, la etiquetas y la llevas al laboratorio. El informe llega en el sistema: **LOD 1,84 %, no cumple** (valores de ejemplo). Lo anotas tal cual, con la hora y el número de informe, y sigues secando.
@@ -202,6 +245,12 @@ Enfrías, descargas el SD-301 a los bidones identificados y pesas el producto se
 El laboratorio analizará después el lote final con su especificación completa: riqueza en base seca, impurezas con dos decimales, disolventes en ppm.
 `,
   batchRecord: `
+Resultados en el CoA (certificado de análisis, *Certificate of Analysis*) con los decimales de la especificación y la palabra "cumple" o "no cumple".
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*), en cada control en proceso verás y rellenarás:
 
 - **Ensayo y límite**, ya impresos, con su unidad y sus decimales (p. ej. «LOD no más de 0,5 %»). El número de decimales del límite es parte de la instrucción.
@@ -216,7 +265,13 @@ En la hoja de producción (*batch record*), en cada control en proceso verás y 
 
 Lo que nunca verás bien hecho en una hoja: un número redondeado por el operador, un resultado sin unidad o un «cumple» sin el valor.
 `,
+  esencial: { minutes: 12, quiz: 1, summary: "Media, desviación estándar, RSD, redondeo y cómo se compara un resultado con su especificación." },
   terms: [
+    { es: "Media", en: "Mean / average", def: "Suma de los valores dividida por su número." },
+    { es: "Desviación estándar", en: "Standard deviation (SD)", def: "Medida de la dispersión de los valores." },
+    { es: "Desviación estándar relativa", en: "Relative standard deviation (RSD)", def: "SD dividida por la media, en %." },
+    { es: "Partes por millón", en: "Parts per million (ppm)", def: "Unidad de concentración: 1 ppm = 0,0001 %." },
+    { es: "Réplica", en: "Replicate", def: "Repetición del mismo análisis sobre la misma muestra." },
     { es: "Cifras significativas", en: "Significant figures", def: "Cifras de un número que llevan información real de la medida; los ceros de la izquierda no cuentan." },
     { es: "Redondeo", en: "Rounding", def: "Quitar cifras al final de un número: si la que sobra es menor que 5 se quita; si es 5 o mayor, sube la anterior." },
     { es: "Doble redondeo", en: "Double rounding", def: "Error de redondear por etapas (0,546 a 0,55 y luego a 0,6) en lugar de una sola vez." },
@@ -224,24 +279,25 @@ Lo que nunca verás bien hecho en una hoja: un número redondeado por el operado
     { es: "Tal cual", en: "As is", def: "Resultado expresado sobre la muestra como llega, con su agua y sus volátiles." },
     { es: "Base seca", en: "Dried basis", def: "Resultado corregido como si la muestra no tuviera volátiles; se corrige con la pérdida por secado." },
     { es: "Base anhidra", en: "Anhydrous basis", def: "Resultado corregido como si la muestra no tuviera agua; se corrige con el agua por Karl Fischer." },
-    { es: "Partes por millón", en: "Parts per million (ppm)", def: "Gramos por millón de gramos: igual a µg/g o mg/kg; 1 % son 10000 ppm." },
     { es: "Factor de dilución", en: "Dilution factor", def: "Volumen final entre volumen tomado; deshace la dilución para volver a la muestra." },
     { es: "Riqueza del patrón", en: "Reference standard assigned content", def: "Contenido que el certificado asigna al patrón; entra multiplicando en el cálculo." },
-    { es: "Desviación estándar relativa", en: "Relative standard deviation (RSD)", def: "Desviación estándar entre la media, por 100; mide cuánto repiten las réplicas." },
     { es: "Criterio de aceptación", en: "Acceptance criterion", def: "Límite numérico, intervalo u otro criterio que debe cumplir el resultado de un ensayo." },
     { es: "No más de", en: "Not more than (NMT)", def: "Límite superior que incluye su valor: el resultado redondeado debe ser igual o menor." },
     { es: "Incertidumbre de medida", en: "Measurement uncertainty", def: "Parámetro que describe la duda razonable sobre el valor medido." },
+    { es: "Gráfico de control", en: "Control chart", def: "Gráfico de resultados con una línea central y límites de aviso (2s) y de acción (3s)." },
   ],
   quiz: [
     {
       kind: "choice",
+      q: "Especificación ≤ 0,5 %. Resultado calculado 0,46 %. ¿Cómo se expresa y cumple?",
+      options: ["0,46 %, cumple","0,5 %, cumple","0,5 %, no cumple","0 %, cumple"],
+      answer: 1,
+      explain: "Se redondea a un decimal como la especificación: 0,5 %, que es ≤ 0,5 %.",
+    },
+    {
+      kind: "choice",
       q: "¿Cuántas cifras significativas tiene una pesada anotada como 0,0250 g?",
-      options: [
-        "Cinco, porque se cuentan todos los ceros",
-        "Dos, porque el cero final no cuenta",
-        "Tres: el 2, el 5 y el cero final",
-        "Cuatro, porque cuenta el cero de delante",
-      ],
+      options: ["Cinco, porque se cuentan todos los ceros","Dos, porque el cero final no cuenta","Tres: el 2, el 5 y el cero final","Cuatro, porque cuenta el cero de delante"],
       answer: 2,
       explain: "Los ceros de la izquierda solo colocan la coma. El cero final tras la coma sí cuenta: dice que se conoce la diezmilésima de gramo.",
     },
@@ -280,24 +336,14 @@ Lo que nunca verás bien hecho en una hoja: un número redondeado por el operado
     {
       kind: "choice",
       q: "Límite: no más de 0,5 %. El resultado calculado es 0,546 %. ¿Cómo se expresa y qué se concluye?",
-      options: [
-        "0,5 %: cumple, redondeando una sola vez",
-        "0,55 %: no cumple, porque pasa de 0,5",
-        "0,6 %: no cumple, tras redondear dos veces",
-        "0,546 %: no cumple, sin redondear nada",
-      ],
+      options: ["0,5 %: cumple, redondeando una sola vez","0,55 %: no cumple, porque pasa de 0,5","0,6 %: no cumple, tras redondear dos veces","0,546 %: no cumple, sin redondear nada"],
       answer: 0,
       explain: "Se redondea una vez a los decimales del límite: 0,546 a un decimal es 0,5, que no supera 0,5. Pasar por 0,55 y luego a 0,6 es el error del doble redondeo.",
     },
     {
       kind: "choice",
       q: "El mismo resultado calculado, 0,54 %, se compara con un límite escrito como «no más de 0,50 %». ¿Qué pasa?",
-      options: [
-        "Se expresa 0,5 % y cumple, como con el otro",
-        "Se expresa 0,54 % y cumple por poco margen",
-        "Se repite el análisis hasta que cumpla",
-        "Se expresa 0,54 % y no cumple, al pasar de 0,50",
-      ],
+      options: ["Se expresa 0,5 % y cumple, como con el otro","Se expresa 0,54 % y cumple por poco margen","Se repite el análisis hasta que cumpla","Se expresa 0,54 % y no cumple, al pasar de 0,50"],
       answer: 3,
       explain: "El límite tiene dos decimales, así que el resultado también: 0,54 % es mayor que 0,50 %. Los decimales del límite cambian la decisión.",
     },
@@ -312,26 +358,23 @@ Lo que nunca verás bien hecho en una hoja: un número redondeado por el operado
     {
       kind: "choice",
       q: "Te llega el control en proceso del secadero: «LOD 0,47 %, cumple». La hoja dice «LOD no más de 0,5 %». ¿Qué anotas?",
-      options: [
-        "0,5 %, redondeando como el límite",
-        "0,47 %, cumple, con hora y número de informe",
-        "Solo «cumple», porque es lo que importa",
-        "0,470 %, para dar más precisión",
-      ],
+      options: ["0,5 %, redondeando como el límite","0,47 %, cumple, con hora y número de informe","Solo «cumple», porque es lo que importa","0,470 %, para dar más precisión"],
       answer: 1,
       explain: "Copias el resultado tal cual lo da el informe, con su unidad, la conclusión al lado y la referencia. No redondeas ni añades cifras: eso lo decide el método del laboratorio.",
     },
     {
       kind: "choice",
       q: "Riqueza 98,1 %, especificación 98,0–102,0 %, incertidumbre del método ± 0,6 %. ¿Qué es lo correcto?",
-      options: [
-        "Repetir hasta tener un valor más lejos del límite",
-        "Informarlo como no cumple por la incertidumbre",
-        "Informar 98,1 %, cumple, y que calidad valore el margen",
-        "Promediarlo con el lote anterior para subirlo",
-      ],
+      options: ["Repetir hasta tener un valor más lejos del límite","Informarlo como no cumple por la incertidumbre","Informar 98,1 %, cumple, y que calidad valore el margen","Promediarlo con el lote anterior para subirlo"],
       answer: 2,
       explain: "Los límites ya cuentan con la variación normal del método: cumple. Pero no se repite para mejorarlo, y la FDA pide prudencia con resultados bajos aunque estén dentro.",
+    },
+    {
+      kind: "choice",
+      q: "El gráfico de control de la muestra de control tiene media 99,57 %, aviso a ± 2s (99,41 a 99,73 %) y acción a ± 3s (99,33 a 99,81 %). Hoy sale 99,76 %. ¿Qué es?",
+      options: ["Un resultado fuera de especificación del lote","Un resultado fuera de control: se para todo","Un resultado normal que no merece atención","Un aviso: entre los límites de 2s y 3s, se vigila la serie"],
+      answer: 3,
+      explain: "Está fuera de los límites de aviso (2s) pero dentro de los de acción (3s). El manual de la FDA lo trata como aviso de posible sesgo; salir de 3s pide acción correctora.",
     },
   ],
 };

@@ -1,0 +1,203 @@
+/*
+ * Sinóptico del reactor R-204 v2 (docs/plan/reactor-v2.md, 8.2 y 8.3).
+ * Colores del proceso como variables, en claro y en oscuro. El estado nunca va solo por color: cada válvula, motor y
+ * línea con caudal lleva su texto. Sin verde (docs/diseno.md); el agua de servicio va en violeta.
+ */
+.lienzo {
+  --pipe: #9aa3b2;
+  --equipo: #5d6678;
+  --equipo-fondo: #f7f8fa;
+  --vidrio: #eef4fb;
+  --valv-cerrada: #3d4554;
+  --texto: var(--ink);
+  --texto-suave: var(--muted);
+  --f-organica: #8a5300;
+  --f-acuosa: #1f5fa8;
+  --f-suspension: #6b6155;
+  --f-vapor-proceso: #8f4a12;
+  --f-condensado: #855400;
+  --f-vapor: #9b1c1c;
+  --f-agua: #5b2fc0;
+  --f-glicol: #08697a;
+  --f-aceite: #7a4a1a;
+  --f-n2: #555d6e;
+  --f-gases: #555d6e;
+  --f-vacio: #555d6e;
+  --f-solido: #6b6155;
+  --liq-organica: #f6d690;
+  --liq-acuosa: #b9dbf7;
+  --liq-banda: #e4dccb;
+  --liq-intermedia: #c9ccd3;
+  --liq-suspension: #ece6dc;
+  --liq-puntos: #8b7f70;
+  --torta-humeda: #d8cdb8;
+  --torta-seca: #f4efe6;
+  --lectura-fondo: #ffffff;
+  --alarma: var(--bad);
+  --sel: var(--accent);
+  background: var(--surface);
+}
+
+@media (prefers-color-scheme: dark) {
+  .lienzo {
+    --pipe: #5b6476;
+    --equipo: #aab2c3;
+    --equipo-fondo: #1b202b;
+    --vidrio: #1a2533;
+    --valv-cerrada: #c9cfdb;
+    --f-organica: #f2be35;
+    --f-acuosa: #7cbcff;
+    --f-suspension: #d5ccbf;
+    --f-vapor-proceso: #f0a060;
+    --f-condensado: #f2be35;
+    --f-vapor: #ff8f8f;
+    --f-agua: #b79cff;
+    --f-glicol: #5fd6ea;
+    --f-aceite: #e0aa70;
+    --f-n2: #aab2c3;
+    --f-gases: #aab2c3;
+    --f-vacio: #aab2c3;
+    --f-solido: #d5ccbf;
+    --liq-organica: #6b5214;
+    --liq-acuosa: #1d4a73;
+    --liq-banda: #4a4538;
+    --liq-intermedia: #4a4f5a;
+    --liq-suspension: #4f4a42;
+    --liq-puntos: #d5ccbf;
+    --torta-humeda: #5a5244;
+    --torta-seca: #3a362f;
+    --lectura-fondo: #11151d;
+  }
+}
+
+.lienzo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+}
+
+.texto {
+  fill: var(--texto);
+}
+.suave {
+  fill: var(--texto-suave);
+}
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tubo {
+  pointer-events: none;
+  fill: none;
+  stroke: var(--pipe);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.flujo {
+  pointer-events: none;
+  fill: none;
+  stroke-width: 4;
+  stroke-dasharray: 10 7;
+  stroke-linejoin: round;
+  animation: correr 0.9s linear infinite;
+}
+
+@keyframes correr {
+  to {
+    stroke-dashoffset: -17;
+  }
+}
+
+/* Palas del filtro-secador que giran (se ven estrecharse y ensancharse) y flecha de giro de la centrífuga */
+.palas {
+  transform-box: view-box;
+  animation: palas 1.6s ease-in-out infinite;
+}
+@keyframes palas {
+  50% {
+    transform: scaleX(0.25);
+  }
+}
+.gira {
+  transform-box: view-box;
+  animation: gira 1.2s linear infinite;
+}
+@keyframes gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flujo,
+  .palas,
+  .gira {
+    animation: none;
+  }
+  .nivel {
+    transition: none !important;
+  }
+}
+
+.nivel {
+  transition: y 0.6s ease, height 0.6s ease;
+}
+
+/* Elementos que se pulsan dentro del SVG: foco visible y marca al pasar el ratón */
+.pulsable {
+  cursor: pointer;
+  outline: none;
+}
+.pulsable .marco {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2;
+}
+.pulsable:hover .marco {
+  stroke: var(--line-strong);
+}
+.pulsable:focus-visible .marco {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.pulsable[aria-pressed="true"] .marco,
+.elegido .marco {
+  stroke: var(--sel);
+  stroke-dasharray: 4 3;
+}
+
+.area {
+  fill: transparent;
+  stroke: var(--line);
+  stroke-dasharray: 2 4;
+}
+
+.zona {
+  cursor: pointer;
+  outline: none;
+}
+.zona .zonaMarco {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2;
+}
+.zona:hover .zonaMarco {
+  stroke: var(--line-strong);
+}
+.zona:focus-visible .zonaMarco {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+/* Halo del color del fondo detrás de los textos: se leen aunque crucen una línea */
+.texto,
+.suave {
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}

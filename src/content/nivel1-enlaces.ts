@@ -1,16 +1,33 @@
 import type { Lesson } from "./types";
 
-export const enlacesAFondo: Lesson = {
-  slug: "enlaces-a-fondo",
+export const enlacesYPolaridad: Lesson = {
+  slug: "enlaces-y-polaridad",
   level: 1,
-  order: 6,
-  title: "Enlaces y fuerzas entre moléculas a fondo: por qué unas cosas se disuelven y otras no",
-  titleEn: "Chemical bonds and intermolecular forces in depth: why some things dissolve and others do not",
-  minutes: 38,
-  summary:
-    "Por qué se unen los átomos, cómo son los enlaces iónico, covalente y metálico, qué es la electronegatividad, por qué una molécula es polar o apolar, qué fuerzas mantienen juntas a las moléculas y cómo todo eso explica lo que ves en planta: qué hierve antes, qué capa queda arriba, qué disolvente limpia un residuo y por qué un antidisolvente hace cristalizar.",
+  order: 4,
+  title: "Enlaces, moléculas y polaridad",
+  titleEn: "Bonds, molecules and polarity",
+  minutes: 44,
+  summary: "Por qué se unen los átomos, cómo son los enlaces iónico, covalente y metálico, qué es la electronegatividad, por qué una molécula es polar o apolar, qué fuerzas mantienen juntas a las moléculas y cómo todo eso explica lo que ves en planta: qué hierve antes, qué capa queda arriba, qué disolvente limpia un residuo y por qué un antidisolvente hace cristalizar.",
   body: `
-En la lección «Enlaces, moléculas y polaridad» viste la regla de oro: lo semejante disuelve a lo semejante. Aquí vas a entender por qué funciona, empezando dentro de la molécula y acabando entre moléculas.
+### Molécula (*molecule*)
+Grupo de átomos unidos. Se escribe con una **fórmula** (*formula*):
+- H₂O: 2 hidrógenos y 1 oxígeno.
+- CH₃OH (metanol): 1 C, 4 H, 1 O.
+
+### Tipos de enlace (*bond*)
+- **Covalente** (*covalent*): los átomos **comparten** electrones. Típico de moléculas orgánicas (casi todos los API).
+- **Iónico** (*ionic*): un átomo **cede** electrones a otro y quedan iones + y − que se atraen. Ejemplo: sal común, NaCl. Muchos API se venden como **sal** (clorhidrato, sodio…) para que sean más solubles o estables.
+
+### Polaridad (*polarity*)
+Si los electrones se reparten de forma desigual, la molécula tiene un lado algo positivo y otro algo negativo: es **polar**.
+- Polares: agua, metanol, etanol, acetona.
+- Apolares (*non-polar*): heptano, hexano, tolueno.
+
+**Regla de oro: "lo semejante disuelve a lo semejante"** (*like dissolves like*). Lo polar se mezcla con lo polar; lo apolar con lo apolar. Agua y tolueno no se mezclan: forman **dos fases**.
+
+---
+
+**A fondo.** Arriba viste la regla de oro: lo semejante disuelve a lo semejante. Aquí vas a entender por qué funciona, empezando dentro de la molécula y acabando entre moléculas.
 
 ### Por qué se unen los átomos
 Los electrones de la capa más externa del átomo, los **electrones de valencia** (*valence electrons*), son los que forman los enlaces.
@@ -129,7 +146,7 @@ Fíjate en cuatro cosas:
 - **El diclorometano y la acetona son muy volátiles.** Son polares, pero sin hidrógenos unidos a oxígeno no forman puentes de hidrógeno entre ellos. Se evaporan deprisa de un charco, de una torta húmeda o por una junta mal cerrada: olor, exposición y, en la acetona, vapores inflamables.
 - **El heptano y el tolueno no tienen dipolos y hierven alto**: son moléculas grandes y la dispersión, sumada a lo largo de toda la molécula, pesa.
 
-Qué pasa con el punto de ebullición al bajar la presión lo tienes en «Bombas a fondo» y «El secado a fondo».
+Qué pasa con el punto de ebullición al bajar la presión lo tienes en «Bombas» y «Secaderos».
 
 ### Consecuencia 2: viscosidad
 La **viscosidad** (*viscosity*) es lo que le cuesta a un líquido fluir: la miel es viscosa; el agua, poco. Si las moléculas se enganchan mucho, al moverse tienen que despegarse todo el rato y el líquido fluye peor. La sosa al 50 % de las fichas de la app se describe como viscosa. En planta lo notas en que baja más despacio por una línea, la bomba trabaja más y el reactor tarda más en vaciarse. Casi todos los líquidos se vuelven más viscosos al enfriarse.
@@ -164,7 +181,7 @@ En «Cristalización» (nivel 12) verás que se puede cristalizar añadiendo un 
 Un producto con parte polar está disuelto en isopropanol, que lo sujeta con puentes de hidrógeno. Añades heptano poco a poco. El heptano solo ofrece dispersión y no puede sujetar la parte polar. Cada molécula de producto tiene cada vez menos disolvente que la sujete y le compensa más pegarse a otras moléculas de producto. Se juntan, se ordenan y forman cristales. Con un producto poco polar en un orgánico pasa lo mismo al añadir agua: el agua prefiere engancharse consigo misma. La velocidad, la temperatura y la siembra deciden el tamaño y la forma: eso es cosa de «Cristalización».
 
 ### En el secado: disolvente atrapado y solvatos
-El disolvente que moja la superficie de los cristales se va con calor y vacío, como explica «El secado a fondo». Hay dos casos más difíciles:
+El disolvente que moja la superficie de los cristales se va con calor y vacío, como explica «Secaderos». Hay dos casos más difíciles:
 
 - **Disolvente atrapado dentro del cristal.** Un cristal que creció deprisa puede encerrar gotitas de aguas madres, rodeadas de sólido, que no llegan a la superficie para evaporarse.
 - **Solvatos e hidratos.** Las moléculas de disolvente o de agua forman parte de la red cristalina, sujetas al producto por fuerzas intermoleculares, a menudo puentes de hidrógeno. Es un **solvato** (*solvate*) o un **hidrato** (*hydrate*). Sacarlas deshace esa red y el producto puede pasar a ser otra forma sólida (lo tienes en «Polimorfismo, sales y solvatos»).
@@ -177,6 +194,16 @@ La misma regla decide qué limpia qué. Un residuo de sales se va con agua. Un r
 En planta manda siempre el procedimiento vigente (SOP): qué disolvente se usa, en qué orden y cuánto.
 `,
   plant: `
+En una **extracción** (*extraction*) se añade agua a una disolución del producto en tolueno, se agita y se deja reposar. Se forman dos capas:
+- Arriba, la menos densa (tolueno, 0,87 kg/L) con el producto.
+- Abajo, el agua (1,00 kg/L) con las sales e impurezas polares.
+
+Se descarga la fase inferior por la válvula de fondo vigilando el visor hasta ver la **interfase**.
+
+---
+
+**A fondo.**
+
 Turno de tarde. En el reactor R-214 está terminando la reacción del intermedio ficticio TQ-38, disuelto en tolueno. La hoja pide lavar con 400 L de agua (valor de ejemplo), agitar 20 minutos y decantar. Al parar el agitador, ves en la mirilla dos capas: la de arriba es el tolueno con el producto; la de abajo, el agua con el cloruro de sodio que formó la reacción. Bajas la fase acuosa por la válvula de fondo mirando la interfase y la mandas al recipiente que indica la hoja, etiquetada, sin tirarla hasta que el laboratorio confirme que no lleva producto.
 
 Después se destila el tolueno a vacío, se cambia a isopropanol y la hoja pide añadir heptano en 2 horas a 40 °C (valores de ejemplo). Entiendes lo que pasa: el isopropanol sujetaba al producto por su parte polar; el heptano no puede, y el producto empieza a cristalizar. A la media hora ves la suspensión volverse turbia. Anotas la hora.
@@ -186,6 +213,14 @@ La suspensión pasa a la centrífuga C-305, se lava la torta con heptano frío y
 Para limpiar R-214 la hoja pide primero isopropanol, que disuelve los restos del producto, y después agua para las sales. Lo anotas paso a paso.
 `,
   batchRecord: `
+- "Agitar 15 min, dejar decantar 30 min".
+- "Separar fase inferior (acuosa) a residuo / a recipiente X".
+- Identificación de qué fase se guarda y cuál se desecha (¡error típico y grave!).
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) estas ideas aparecen en instrucciones concretas, y tú anotas lo que pasa de verdad:
 
 - **Lavados y separaciones**: volumen de agua o salmuera añadido, tiempo de agitación y de decantación, qué fase se conserva (arriba o abajo) y a qué recipiente va cada una, con su etiqueta.
@@ -197,7 +232,16 @@ En la hoja de producción (*batch record*) estas ideas aparecen en instrucciones
 - **Limpieza**: disolventes usados en cada paso, en el orden que marca el procedimiento, con volúmenes y horas.
 - **Incidencias**: espuma, emulsión que no rompe, olor fuerte de disolvente en la sala.
 `,
+  esencial: { minutes: 12, quiz: 3, summary: "Cómo se unen los átomos y por qué el agua y el aceite no se mezclan." },
   terms: [
+    { es: "Molécula", en: "Molecule", def: "Conjunto de átomos unidos por enlaces." },
+    { es: "Enlace covalente", en: "Covalent bond", def: "Unión en la que los átomos comparten electrones." },
+    { es: "Enlace iónico", en: "Ionic bond", def: "Unión por atracción entre iones de carga opuesta." },
+    { es: "Polar / apolar", en: "Polar / non-polar", def: "Con o sin reparto desigual de cargas en la molécula." },
+    { es: "Fase", en: "Phase / layer", def: "Cada una de las capas que se forman con líquidos que no se mezclan." },
+    { es: "Interfase", en: "Interface", def: "Frontera entre dos fases." },
+    { es: "Decantar", en: "Settle / decant", def: "Dejar reposar para que las fases se separen." },
+    { es: "Sal (de un API)", en: "Salt form", def: "API combinado con un ácido o base para mejorar su solubilidad o estabilidad." },
     { es: "Electrones de valencia", en: "Valence electrons", def: "Electrones de la capa más externa del átomo; son los que forman los enlaces." },
     { es: "Regla del octeto", en: "Octet rule", def: "Tendencia de muchos átomos a rodearse de ocho electrones en su capa externa al formar enlaces." },
     { es: "Ion", en: "Ion", def: "Átomo o grupo de átomos con carga eléctrica por haber ganado o perdido electrones." },
@@ -214,6 +258,27 @@ En la hoja de producción (*batch record*) estas ideas aparecen en instrucciones
     { es: "Volátil", en: "Volatile", def: "Que se evapora con facilidad a temperatura ambiente." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "¿Cuál de estos disolventes se mezcla bien con el agua?",
+      options: ["Heptano","Tolueno","Metanol","Aceite"],
+      answer: 2,
+      explain: "El metanol es polar, como el agua.",
+    },
+    {
+      kind: "choice",
+      q: "Mezclas diclorometano (1,33 kg/L) y agua. ¿Qué fase queda abajo?",
+      options: ["El agua","El diclorometano","Ninguna, se mezclan","Depende del color"],
+      answer: 1,
+      explain: "La fase más densa queda abajo. El diclorometano es más denso que el agua.",
+    },
+    {
+      kind: "choice",
+      q: "Extraes con tolueno (0,87 kg/L) y agua. ¿Dónde queda la fase orgánica?",
+      options: ["Abajo","Arriba, porque es menos densa que el agua","Mezclada con el agua","Depende de la velocidad del agitador"],
+      answer: 1,
+      explain: "El tolueno no se mezcla con el agua y es menos denso: forma la capa superior.",
+    },
     {
       kind: "number",
       q: "En un enlace doble C=O se comparten dos pares de electrones. El CO₂ (O=C=O) tiene dos enlaces dobles. ¿Cuántos electrones comparten en total sus dos enlaces?",
@@ -233,96 +298,56 @@ En la hoja de producción (*batch record*) estas ideas aparecen en instrucciones
     {
       kind: "choice",
       q: "Al vaciar el reactor queda en las paredes una costra de cloruro de sodio. ¿Con qué se disuelve mejor?",
-      options: [
-        "Con agua, que rodea los iones",
-        "Con heptano, que es muy volátil",
-        "Con tolueno caliente a reflujo",
-        "Con nitrógeno seco a presión",
-      ],
+      options: ["Con agua, que rodea los iones","Con heptano, que es muy volátil","Con tolueno caliente a reflujo","Con nitrógeno seco a presión"],
       answer: 0,
       explain: "La sal es una red de iones; el agua, polar, los saca uno a uno con atracciones ion-dipolo. El heptano y el tolueno no tienen dipolos con los que sujetarlos.",
     },
     {
       kind: "choice",
       q: "Una mezcla de tolueno (0,87 kg/L) y agua (1,00 kg/L) reposa en el reactor. ¿Qué ves en la mirilla?",
-      options: [
-        "Una sola fase turbia y uniforme",
-        "Dos fases, con el agua arriba",
-        "Dos fases, con el tolueno arriba",
-        "Tres fases, por la densidad media",
-      ],
+      options: ["Una sola fase turbia y uniforme","Dos fases, con el agua arriba","Dos fases, con el tolueno arriba","Tres fases, por la densidad media"],
       answer: 2,
       explain: "Agua y tolueno son inmiscibles porque no comparten el mismo tipo de fuerzas; forman dos fases y la menos densa, el tolueno, queda arriba.",
     },
     {
       kind: "choice",
       q: "Tres bandejas abiertas, una con agua, otra con metanol y otra con acetona, a la misma temperatura. ¿Cuál se queda vacía antes?",
-      options: [
-        "La de agua, por ser la más ligera",
-        "La de acetona, sin puentes de hidrógeno",
-        "La de metanol, por ser alcohol",
-        "Las tres a la vez, por la temperatura",
-      ],
+      options: ["La de agua, por ser la más ligera","La de acetona, sin puentes de hidrógeno","La de metanol, por ser alcohol","Las tres a la vez, por la temperatura"],
       answer: 1,
       explain: "La acetona solo tiene dipolo-dipolo y dispersión entre sus moléculas: es la más volátil (hierve a 56 °C). El agua, con muchos puentes de hidrógeno, es la que más tarda.",
     },
     {
       kind: "choice",
       q: "¿Qué ocurre con las moléculas de agua cuando el agua hierve en la camisa del reactor?",
-      options: [
-        "Se rompen en hidrógeno y oxígeno",
-        "Se convierten en iones H⁺ y OH⁻",
-        "Pierden sus enlaces covalentes O–H",
-        "Se separan entre sí pero siguen enteras",
-      ],
+      options: ["Se rompen en hidrógeno y oxígeno","Se convierten en iones H⁺ y OH⁻","Pierden sus enlaces covalentes O–H","Se separan entre sí pero siguen enteras"],
       answer: 3,
       explain: "Hervir vence las fuerzas intermoleculares (el velcro), no los enlaces (los imanes): el vapor sigue siendo H₂O.",
     },
     {
       kind: "choice",
       q: "El producto está disuelto en isopropanol y la hoja pide añadir heptano poco a poco. ¿Para qué?",
-      options: [
-        "Para que el producto cristalice",
-        "Para que el producto se disuelva más",
-        "Para bajar el punto de ebullición",
-        "Para separar dos fases y decantar",
-      ],
+      options: ["Para que el producto cristalice","Para que el producto se disuelva más","Para bajar el punto de ebullición","Para separar dos fases y decantar"],
       answer: 0,
       explain: "El heptano es un antidisolvente: solo ofrece dispersión y no sujeta la parte polar del producto, que prefiere pegarse a otras moléculas de producto y cristaliza.",
     },
     {
       kind: "choice",
       q: "El CO₂ tiene dos enlaces C=O polares. ¿Por qué la molécula es apolar?",
-      options: [
-        "Porque el carbono tira más que el oxígeno",
-        "Porque es recta y los tirones se anulan",
-        "Porque sus enlaces son iónicos y no polares",
-        "Porque no tiene ningún par solitario",
-      ],
+      options: ["Porque el carbono tira más que el oxígeno","Porque es recta y los tirones se anulan","Porque sus enlaces son iónicos y no polares","Porque no tiene ningún par solitario"],
       answer: 1,
       explain: "Los dos oxígenos tiran con la misma fuerza en sentidos opuestos, como dos personas en los extremos de una cuerda: el efecto se anula. El agua, doblada en V, no los anula y es polar.",
     },
     {
       kind: "choice",
       q: "Tras limpiar con agua, en el reactor sigue una película pegajosa de un intermedio apolar. ¿Qué es lo razonable?",
-      options: [
-        "Repetir el lavado con más agua caliente",
-        "Dejarlo, el agua ya ha hecho lo posible",
-        "Seguir la hoja: un disolvente orgánico",
-        "Usar el disolvente que haya más a mano",
-      ],
+      options: ["Repetir el lavado con más agua caliente","Dejarlo, el agua ya ha hecho lo posible","Seguir la hoja: un disolvente orgánico","Usar el disolvente que haya más a mano"],
       answer: 2,
       explain: "Un residuo apolar no se disuelve en agua por mucha que eches; necesita un disolvente orgánico que ofrezca dispersión, y cuál se usa lo fija el procedimiento de limpieza validado.",
     },
     {
       kind: "choice",
       q: "El agua (18 g/mol) hierve a 100 °C y el nitrógeno (28 g/mol) a −196 °C. ¿Qué lo explica?",
-      options: [
-        "Que el nitrógeno es más pesado",
-        "Que el agua tiene enlaces iónicos",
-        "Que el nitrógeno tiene un enlace triple",
-        "Los puentes de hidrógeno del agua",
-      ],
+      options: ["Que el nitrógeno es más pesado","Que el agua tiene enlaces iónicos","Que el nitrógeno tiene un enlace triple","Los puentes de hidrógeno del agua"],
       answer: 3,
       explain: "Entre moléculas de N₂ solo hay dispersión débil; las de agua se enganchan con puentes de hidrógeno y hace falta mucha más energía para separarlas. El enlace triple está dentro de la molécula y no cuenta al hervir.",
     },

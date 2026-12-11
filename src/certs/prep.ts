@@ -68,7 +68,7 @@ export const preps: ExamPrep[] = [
         hours: 70,
         topics: [
           { title: "Elementos, compuestos, tabla periódica y enlace", lessons: ["la-materia", "atomos-y-tabla-periodica", "enlaces-y-polaridad"] },
-          { title: "Estequiometría: mol, ecuaciones, reactivo limitante, rendimiento", lessons: ["el-mol", "ecuaciones-y-estequiometria", "reactivo-limitante", "rendimiento-y-balance"] },
+          { title: "Estequiometría: mol, ecuaciones, reactivo limitante, rendimiento", lessons: ["el-mol", "ecuaciones-y-estequiometria", "rendimiento-y-balance"] },
           { title: "Equilibrio químico", lessons: ["equilibrio-quimico"] },
           { title: "Disoluciones, concentración, ácido-base y pH", lessons: ["disoluciones", "acidos-bases-ph"] },
           { title: "Química orgánica: carbono y grupos funcionales", lessons: ["carbono-y-formulas", "grupos-funcionales", "disolventes-organicos"] },
@@ -123,7 +123,7 @@ export const preps: ExamPrep[] = [
         name: "Toma de muestras y análisis in situ",
         hours: 50,
         topics: [
-          { title: "Plan de muestreo, técnicas, conservación y transporte", lessons: ["plan-de-muestreo", "toma-de-muestras", "conservacion-y-custodia"] },
+          { title: "Plan de muestreo, técnicas, conservación y transporte", lessons: ["toma-de-muestras", "conservacion-y-custodia"] },
           { title: "Ensayos fisicoquímicos en planta (pH, densidad, agua)", lessons: ["acidos-bases-ph", "densidad-viscosidad", "karl-fischer", "potenciometria-conductimetria"] },
           { title: "Planes de control, registro y tratamiento de resultados", lessons: ["calculo-y-expresion-de-resultados", "especificaciones-y-metodos", "alcoa-plus"] },
         ],
@@ -163,7 +163,7 @@ export const preps: ExamPrep[] = [
       { id: "quie-mf0048", title: "Prueba final MF0048_2", units: ["mf0048"], questions: 25, minutes: 50, pass: 0.5, scale: "0-10", cases: 1, note: "25 preguntas tipo test + 1 supuesto práctico." },
     ],
     practice: [
-      { label: "Hacer un lote completo en el simulador de planta", href: "/simulador" },
+      { label: "Hacer un lote de principio a fin en el simulador de planta", href: "/simulador" },
       { label: "Autoevaluación de las 4 unidades de competencia", href: "/autoevaluacion/uc0045" },
     ],
   },
@@ -182,21 +182,21 @@ export const preps: ExamPrep[] = [
       { label: "EudraLex vol. 4: GMP de la UE (Comisión Europea)", url: "https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en" },
     ],
     units: [
-      { key: "gmp1", code: "Cap. 1", name: "Sistema de calidad farmacéutico", topics: [{ title: "Gestión de calidad, revisión de calidad del producto, gestión de riesgos", lessons: ["gmp-e-ich-q7", "gestion-de-riesgos", "capa-y-control-de-cambios"] }] },
+      { key: "gmp1", code: "Cap. 1", name: "Sistema de calidad farmacéutico", topics: [{ title: "Gestión de calidad, revisión de calidad del producto, gestión de riesgos", lessons: ["gmp-e-ich-q7", "gestion-de-riesgos", "desviaciones"] }] },
       { key: "gmp2", code: "Cap. 2", name: "Personal", topics: [{ title: "Responsabilidades, formación e higiene", lessons: ["gmp-e-ich-q7", "vestimenta-y-comportamiento"] }] },
       { key: "gmp3", code: "Cap. 3", name: "Locales y equipos", topics: [{ title: "Diseño, contaminación cruzada, cualificación, mantenimiento y calibración", lessons: ["salas-limpias", "hvac-y-presiones", "cualificacion-y-validacion", "mantenimiento-gmp", "limpieza-de-equipos"] }] },
       { key: "gmp4", code: "Cap. 4", name: "Documentación", topics: [{ title: "Buenas prácticas de documentación, registros de lote, integridad de datos", lessons: ["buenas-practicas-documentacion", "alcoa-plus", "audit-trail-y-firma-electronica"] }] },
       { key: "gmp5", code: "Cap. 5", name: "Producción", topics: [{ title: "Materiales, operaciones, contaminación cruzada, validación de procesos", lessons: ["recepcion-y-cuarentena", "carga-e-inertizacion", "cualificacion-y-validacion", "desviaciones"] }] },
-      { key: "gmp6", code: "Cap. 6", name: "Control de calidad", topics: [{ title: "Muestreo, ensayos, OOS, estabilidad y liberación", lessons: ["plan-de-muestreo", "especificaciones-y-metodos", "oos-y-oot", "estabilidad", "certificado-de-analisis"] }] },
+      { key: "gmp6", code: "Cap. 6", name: "Control de calidad", topics: [{ title: "Muestreo, ensayos, OOS, estabilidad y liberación", lessons: ["toma-de-muestras", "especificaciones-y-metodos", "oos-y-oot", "estabilidad", "certificado-de-analisis"] }] },
       { key: "gmp7", code: "Cap. 7", name: "Actividades subcontratadas", topics: [{ title: "Contratos y responsabilidades del contratante y el contratado", lessons: ["gmp-e-ich-q7"] }] },
       { key: "gmp8", code: "Cap. 8", name: "Reclamaciones, defectos de calidad y retiradas", topics: [{ title: "Gestión de reclamaciones y retirada de producto", lessons: ["trazabilidad-y-distribucion", "desviaciones"] }] },
-      { key: "gmp9", code: "Cap. 9", name: "Autoinspección", topics: [{ title: "Programa de autoinspecciones y CAPA", lessons: ["capa-y-control-de-cambios"] }] },
+      { key: "gmp9", code: "Cap. 9", name: "Autoinspección", topics: [{ title: "Programa de autoinspecciones y CAPA", lessons: ["desviaciones"] }] },
       { key: "gdp", code: "GDP", name: "Buenas prácticas de distribución", topics: [{ title: "Almacenamiento, transporte, temperatura y trazabilidad", lessons: ["almacenamiento", "trazabilidad-y-distribucion", "envasado-y-etiquetado"] }] },
     ],
     mocks: [
       { id: "gmp-final", title: "Examen final GMP + GDP", units: ["gmp1", "gmp2", "gmp3", "gmp4", "gmp5", "gmp6", "gmp7", "gmp8", "gmp9", "gdp"], questions: 40, minutes: 50, pass: 0.7, scale: "%", cases: 1, note: "40 preguntas de todo el temario + 1 caso práctico." },
     ],
-    practice: [{ label: "Revisar un lote en el simulador de planta (informe de QA)", href: "/simulador" }],
+    practice: [{ label: "Terminar un lote en el simulador de planta y leer la revisión de calidad", href: "/simulador" }],
   },
   {
     certId: "sap-pp",
@@ -210,21 +210,21 @@ export const preps: ExamPrep[] = [
       { label: "Validez", value: "12 meses; se renueva con Stay Certified (requiere Learning Hub)" },
     ],
     formatNote:
-      "El examen real se hace en SAP. La app te prepara con teoría en inglés y un examen práctico cronometrado en el simulador ERP con el mismo aprobado (64 %). El customizing (configuración del sistema) no se puede practicar aquí: para eso está el sistema de práctica que incluye la compra del examen.",
+      "El examen real se hace dentro de un sistema SAP. La app solo prepara la teoría (conceptos y transacciones, en inglés y español): la parte práctica, incluido el customizing (configuración del sistema), se practica en el sistema que incluye la compra del examen y en las rutas gratuitas de SAP Learning.",
     sources: [
       { label: "Ficha oficial C_TS422 (SAP Learning)", url: "https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-production-planning-and-manufacturing" },
       { label: "Exámenes prácticos: FAQ (SAP Learning)", url: "https://learning.sap.com/helpcenter/certification-support/system-based-assessments-faq" },
     ],
     units: [
-      { key: "sap-md", code: "Master data", name: "Datos maestros de fabricación", topics: [{ title: "Material, lista de materiales, receta maestra, puesto de trabajo, versión de fabricación", lessons: ["erp-y-trazabilidad", "sap-en-planta"] }] },
-      { key: "sap-plan", code: "Planning", name: "Planificación: necesidades, MRP y capacidad", topics: [{ title: "Planificación de necesidades, MRP y situación de stock", lessons: ["erp-y-trazabilidad"] }] },
-      { key: "sap-exec", code: "Execution", name: "Ejecución de fabricación (60 %)", topics: [{ title: "Orden de proceso: crear, liberar, consumir, notificar, entrada y cierre", lessons: ["erp-y-trazabilidad", "sap-en-planta", "mes-y-ebr", "recepcion-y-cuarentena"] }, { title: "Lotes, stock de calidad y decisión de empleo", lessons: ["certificado-de-analisis", "recepcion-y-cuarentena"] }] },
+      { key: "sap-md", code: "Master data", name: "Datos maestros de fabricación", topics: [{ title: "Material, lista de materiales, receta maestra, puesto de trabajo, versión de fabricación", lessons: ["sap-en-planta"] }] },
+      { key: "sap-plan", code: "Planning", name: "Planificación: necesidades, MRP y capacidad", topics: [{ title: "Planificación de necesidades, MRP y situación de stock", lessons: ["sap-en-planta"] }] },
+      { key: "sap-exec", code: "Execution", name: "Ejecución de fabricación (60 %)", topics: [{ title: "Orden de proceso: crear, liberar, consumir, notificar, entrada y cierre", lessons: ["sap-en-planta", "mes-y-ebr", "recepcion-y-cuarentena"] }, { title: "Lotes, stock de calidad y decisión de empleo", lessons: ["certificado-de-analisis", "recepcion-y-cuarentena"] }] },
       { key: "sap-gmp", code: "GMP", name: "SAP en entorno GMP", topics: [{ title: "Audit trail, firma electrónica y validación", lessons: ["audit-trail-y-firma-electronica", "validacion-de-sistemas", "alcoa-plus"] }] },
     ],
     mocks: [
       { id: "sap-teoria", title: "Teoría SAP PP-PI / MM / QM (en inglés y español)", units: ["sap-md", "sap-plan", "sap-exec", "sap-gmp"], questions: 25, minutes: 30, pass: 0.64, scale: "%", weights: { "sap-md": 0.16, "sap-plan": 0.08, "sap-exec": 0.6, "sap-gmp": 0.16 }, note: "25 preguntas de conceptos y transacciones." },
     ],
-    practice: [{ label: "Examen práctico cronometrado en el simulador ERP", href: "/sap/examen" }],
+    practice: [{ label: "Rutas de aprendizaje gratuitas en SAP Learning", href: "https://learning.sap.com" }],
   },
 ];
 

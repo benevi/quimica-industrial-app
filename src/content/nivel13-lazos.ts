@@ -1,16 +1,47 @@
 import type { Lesson } from "./types";
 
-export const lazosAFondo: Lesson = {
-  slug: "lazos-a-fondo",
+export const lazosDeControl: Lesson = {
+  slug: "lazos-de-control",
   level: 13,
-  order: 6,
-  title: "Lazos de control a fondo: consigna, PID, manual y automático",
-  titleEn: "Control loops in depth: setpoint, PID, manual and automatic",
-  minutes: 40,
-  summary:
-    "Cómo piensa un controlador: error, acción proporcional, integral y derivativa con sus cuentas, por qué un reactor responde despacio, qué mandas tú en manual, en automático y en cascada, el rango partido, las rampas y las señales de un lazo o una válvula que van mal.",
+  order: 3,
+  title: "Lazos de control y controladores PID",
+  titleEn: "Control loops and PID controllers",
+  minutes: 43,
+  summary: "Cómo piensa un controlador: error, acción proporcional, integral y derivativa con sus cuentas, por qué un reactor responde despacio, qué mandas tú en manual, en automático y en cascada, el rango partido, las rampas y las señales de un lazo o una válvula que van mal.",
   body: `
-En la lección anterior viste qué es un lazo de control. Aquí vas a entender cómo decide el controlador cuánto abrir la válvula, por qué a veces se pasa o tarda, y qué mandas tú en cada modo.
+### El lazo de control (*control loop*)
+1. El **sensor** mide la variable: **PV** (*Process Variable*, valor real).
+2. El **controlador** la compara con la **consigna**: **SP** (*Setpoint*).
+3. Calcula una **salida**: **OP** o **OUT** (*Output*, en %), que mueve el **elemento final** (una válvula de vapor, de agua fría, un variador).
+4. El proceso cambia, el sensor lo mide… y así continuamente: es un **lazo cerrado** (*closed loop*, *feedback*).
+
+**Error** = SP − PV.
+
+### Tipos de control
+- **Todo/nada** (*on/off*): la válvula está abierta o cerrada. La variable oscila alrededor de la consigna.
+- **PID**: el más habitual. Tres acciones:
+  - **P, proporcional**: corrige más cuanto mayor es el error.
+  - **I, integral**: corrige el error que se mantiene en el tiempo, hasta que desaparece.
+  - **D, derivativa**: se anticipa si el error cambia rápido.
+  Los parámetros los ajusta un especialista (*tuning*). El operador **no** los cambia.
+
+### Modos de un controlador
+| Modo | En inglés | Qué pasa |
+|---|---|---|
+| Automático | *Auto* | El controlador mueve la salida para seguir el SP |
+| Manual | *Manual* | El operador fija la salida (%) directamente |
+| Cascada | *Cascade* | El SP lo da otro controlador (por ejemplo, el de producto fija el de camisa) |
+
+**Control en cascada en un reactor**: el controlador de temperatura del producto (maestro) le dice al de la camisa (esclavo) a qué temperatura debe ir la camisa. Responde mejor que un lazo simple.
+
+### Señales de que algo va mal
+- PV muy lejos del SP durante mucho tiempo con la salida al 100 % o al 0 %: falta capacidad de calor o frío, válvula atascada o sensor averiado.
+- Oscilaciones fuertes: lazo mal ajustado o válvula con problemas.
+- Un lazo en **manual** cuando debería estar en automático: nadie está corrigiendo.
+
+---
+
+**A fondo.** Arriba viste qué es un lazo de control. Aquí vas a entender cómo decide el controlador cuánto abrir la válvula, por qué a veces se pasa o tarda, y qué mandas tú en cada modo.
 
 ### Medir, comparar, actuar
 Piensa en la ducha. Notas el agua con la piel (mides). La comparas con cómo la quieres (comparas). Giras el grifo (actúas). Y repites. Eso es un **lazo cerrado** (*closed loop*): el resultado vuelve al principio y corrige la siguiente actuación.
@@ -103,7 +134,7 @@ Su ajuste es el **tiempo derivativo** (*derivative time*, Td). Aporte = ganancia
 Su problema es el ruido. Una señal que tiembla un 0,5 % de un segundo al siguiente «cambia» a 0,5 × 60 = 30 % por minuto, y la derivativa respondería con 2 × 1 × 30 = 60 % de golpe. Por eso se usa poco en caudal y presión, que son señales nerviosas, y sí en temperatura, que es lenta y limpia.
 
 ### El PID junto
-El controlador **PID** suma las tres acciones:
+El controlador **PID** (proporcional, integral y derivativo) suma las tres acciones:
 
 > Salida = ganancia × [ error + (suma del error en el tiempo) / Ti + Td × (velocidad de cambio del error) ] + sesgo
 
@@ -133,7 +164,7 @@ Un lazo de caudal o de presión es **rápido**: responde en segundos. La tempera
 | Perezoso (poca ganancia o integral lenta) | Tarda mucho en llegar y en corregir una perturbación |
 | Bien sintonizado | Llega sin tardar, se pasa poco o nada y se queda quieto |
 
-La sintonía la hace instrumentación y control, no el operador. En una planta farmacéutica, además, es un cambio en un sistema informatizado validado. ICH Q7 pide un sistema formal de control de cambios, y que los cambios en sistemas informatizados se autoricen, documenten y prueben. El Anexo 11 de las normas europeas pide lo mismo para la configuración. Tu parte es ver el síntoma, avisar y dejarlo registrado.
+La sintonía la hace instrumentación y control, no el operador. En una planta farmacéutica, además, es un cambio en un sistema informatizado validado. ICH Q7 (la guía de buenas prácticas para principios activos del Consejo Internacional de Armonización, *International Council for Harmonisation*) pide un sistema formal de control de cambios, y que los cambios en sistemas informatizados se autoricen, documenten y prueben. El Anexo 11 de las normas europeas pide lo mismo para la configuración. Tu parte es ver el síntoma, avisar y dejarlo registrado.
 
 ### Manual y automático
 | Modo | Qué fijas tú | Qué hace el controlador |
@@ -218,6 +249,12 @@ Una válvula puede **quedarse pegada** (*stiction*): el vástago no se mueve con
 Esta lección explica cómo funcionan los lazos en general. Los modos permitidos, las consignas y las rampas de tu planta están en sus documentos: allí manda siempre el procedimiento vigente (SOP).
 `,
   plant: `
+TIC-101 en cascada: SP de producto 60 °C, PV 52 °C y la salida de la camisa al 100 % desde hace 40 min. El vapor no llega a la camisa. El operador avisa y comprueba la válvula manual de entrada de vapor: estaba cerrada tras un mantenimiento.
+
+---
+
+**A fondo.**
+
 Reactor ficticio R-301, vitrificado. El lazo TIC-301 mide la temperatura de la masa y es el maestro. El lazo TIC-302 mide la temperatura de la camisa, es el esclavo y trabaja en rango partido: del 0 al 50 % la válvula de frío TV-302A, del 50 al 100 % la de calor TV-302B.
 
 La hoja pide enfriar de 65 a 5 °C con una rampa de 0,4 °C/min para cristalizar el producto ficticio FX-301. Calculas la duración: 60 / 0,4 = 150 minutos. Si empiezas a las 14:10, la rampa termina a las 16:40.
@@ -229,6 +266,14 @@ No tocas nada por tu cuenta. Avisas al jefe de turno. Con su autorización y sig
 Queda anotado: hora, lazo encontrado en automático local, temperatura de masa 4 °C por encima de la rampa, aviso y vuelta a cascada. Calidad decidirá si ese retraso afecta a la cristalización.
 `,
   batchRecord: `
+- Consignas fijadas por el operador (SP) con hora, cuando la hoja lo pide.
+- Cambios de modo (manual/automático) con motivo, si están permitidos.
+- Gráficos de tendencia (*trends*) adjuntos de etapas críticas.
+
+---
+
+**A fondo.**
+
 - **Consignas** (*set points*) que fijas tú, con su hora: temperatura de masa, velocidad de la rampa, consigna final.
 - **Hora de inicio y de fin de cada rampa**, y si la duración real coincide con la calculada.
 - **Temperatura de masa y de camisa** a los intervalos que marque la hoja, y la diferencia entre ambas cuando hay un límite.
@@ -238,7 +283,15 @@ Queda anotado: hora, lazo encontrado en automático local, temperatura de masa 4
 - **Tendencias** (*trends*) impresas o adjuntas de las etapas críticas, cuando la hoja las pide.
 - Lo que no verás nunca como tarea tuya: cambiar la ganancia, el tiempo integral o el derivativo. Eso va por control de cambios.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Cómo el sistema mantiene sola una temperatura o una presión y qué significan SP, PV y OP." },
   terms: [
+    { es: "Variable de proceso", en: "Process variable (PV)", def: "Valor real medido." },
+    { es: "Consigna", en: "Setpoint (SP)", def: "Valor que se quiere mantener." },
+    { es: "Salida", en: "Output (OP)", def: "Señal del controlador al elemento final, en %." },
+    { es: "Controlador PID", en: "PID controller", def: "Controlador con acción proporcional, integral y derivativa." },
+    { es: "Lazo cerrado", en: "Closed loop / feedback", def: "Control que mide el resultado y corrige continuamente." },
+    { es: "Control en cascada", en: "Cascade control", def: "Un controlador da la consigna a otro." },
+    { es: "Ajuste de lazo", en: "Loop tuning", def: "Ajuste de los parámetros PID por un especialista." },
     { es: "Error", en: "Error", def: "Diferencia entre la consigna y la variable de proceso: SP − PV." },
     { es: "Acción inversa / acción directa", en: "Reverse action / direct action", def: "Sentido del controlador: en inversa la salida baja cuando la PV sube; en directa la salida sube cuando la PV sube." },
     { es: "Histéresis", en: "Hysteresis", def: "Margen entre el punto de encendido y el de apagado en un control todo o nada." },
@@ -256,6 +309,27 @@ Queda anotado: hora, lazo encontrado en automático local, temperatura de masa 4
   ],
   quiz: [
     {
+      kind: "choice",
+      q: "SP = 60 °C, PV = 52 °C y OP = 100 % desde hace mucho. ¿Qué sugiere?",
+      options: ["Todo correcto","Falta energía en la camisa: válvula cerrada o atascada, falta de vapor o sensor averiado","El controlador está apagado","El SP está mal escrito"],
+      answer: 1,
+      explain: "El controlador pide el máximo pero la temperatura no llega: algo limita el calor.",
+    },
+    {
+      kind: "choice",
+      q: "¿Quién cambia los parámetros P, I y D de un lazo?",
+      options: ["Cualquier operador","Un especialista de control, con control de cambios","Nadie nunca","El laboratorio"],
+      answer: 1,
+      explain: "El ajuste afecta al comportamiento del proceso validado.",
+    },
+    {
+      kind: "choice",
+      q: "En modo manual…",
+      options: ["El controlador sigue la consigna solo","El operador fija directamente la salida y nadie corrige automáticamente","El lazo está en cascada","La válvula se cierra siempre"],
+      answer: 1,
+      explain: "En manual el controlador no corrige: hay que vigilar la variable.",
+    },
+    {
       kind: "number",
       q: "Un controlador de temperatura tiene la consigna en 85 °C y el sensor marca 78,5 °C. ¿Cuánto vale el error (SP − PV)?",
       answer: 6.5,
@@ -266,12 +340,7 @@ Queda anotado: hora, lazo encontrado en automático local, temperatura de masa 4
     {
       kind: "choice",
       q: "Un lazo enfría un reactor con agua fría. Su válvula abre más cuanta más señal recibe. Si la temperatura sube por encima de la consigna, ¿qué debe hacer la salida y cómo se llama esa acción?",
-      options: [
-        "Debe bajar, para dar menos agua: es acción inversa",
-        "Debe quedarse quieta hasta que actúe la integral",
-        "Debe subir, para dar más agua fría: es acción directa",
-        "Debe subir, para dar más agua fría: es acción inversa",
-      ],
+      options: ["Debe bajar, para dar menos agua: es acción inversa","Debe quedarse quieta hasta que actúe la integral","Debe subir, para dar más agua fría: es acción directa","Debe subir, para dar más agua fría: es acción inversa"],
       answer: 2,
       explain: "Si la temperatura sube hace falta más agua fría, así que la salida debe subir. PV sube y salida sube: eso es acción directa. Para calentar con vapor es al revés, acción inversa.",
     },
@@ -302,12 +371,7 @@ Queda anotado: hora, lazo encontrado en automático local, temperatura de masa 4
     {
       kind: "choice",
       q: "Calientas un reactor frío. La salida lleva 40 minutos al 100 % y la masa por fin llega a la consigna, pero la válvula sigue muy abierta y la temperatura se pasa varios grados. ¿Cuál es la explicación más probable?",
-      options: [
-        "La integral ha acumulado error con la salida en el tope y tarda en deshacerlo",
-        "La acción derivativa ha amplificado el ruido del sensor de temperatura",
-        "El controlador está configurado en acción directa en lugar de inversa",
-        "La válvula de calor se ha quedado pegada y se mueve dando saltos",
-      ],
+      options: ["La integral ha acumulado error con la salida en el tope y tarda en deshacerlo","La acción derivativa ha amplificado el ruido del sensor de temperatura","El controlador está configurado en acción directa en lugar de inversa","La válvula de calor se ha quedado pegada y se mueve dando saltos"],
       answer: 0,
       explain: "Es la saturación de la integral: con la salida ya al 100 %, la integral sigue sumando error y luego solo lo deshace con error de signo contrario, es decir, pasándose de la consigna. Tú lo anotas y avisas; la protección y la sintonía son cosa de instrumentación.",
     },
@@ -330,24 +394,14 @@ Queda anotado: hora, lazo encontrado en automático local, temperatura de masa 4
     {
       kind: "choice",
       q: "En un reactor con cascada, el esclavo (temperatura de camisa) está en automático local con consigna de 45 °C. Cambias la consigna de masa en el maestro de 60 a 50 °C. ¿Qué ocurre?",
-      options: [
-        "El esclavo baja su consigna enseguida, porque el maestro siempre tiene prioridad",
-        "El maestro pasa a manual por sí solo y abre del todo la válvula de frío",
-        "Las dos válvulas se cierran hasta que alguien devuelva el lazo a cascada",
-        "Nada en la camisa: sigue a 45 °C, porque el esclavo no escucha al maestro",
-      ],
+      options: ["El esclavo baja su consigna enseguida, porque el maestro siempre tiene prioridad","El maestro pasa a manual por sí solo y abre del todo la válvula de frío","Las dos válvulas se cierran hasta que alguien devuelva el lazo a cascada","Nada en la camisa: sigue a 45 °C, porque el esclavo no escucha al maestro"],
       answer: 3,
       explain: "En automático local la consigna del esclavo la pone el operador y el maestro queda fuera de juego. Solo en modo cascada la salida del maestro es la consigna del esclavo. Por eso hay que comprobar el modo de los dos lazos.",
     },
     {
       kind: "choice",
       q: "La tendencia de un lazo de caudal muestra la salida en diente de sierra y el caudal a saltos, sin asentarse, desde hace una hora. ¿Qué haces?",
-      options: [
-        "Bajo yo mismo la ganancia del controlador hasta que deje de oscilar",
-        "Lo anoto, aviso al responsable y a mantenimiento, y sigo el procedimiento",
-        "Paso el lazo a manual y lo dejo así sin registrarlo hasta el relevo",
-        "Fuerzo la válvula desde campo para ayudar al lazo a encontrar su sitio",
-      ],
+      options: ["Bajo yo mismo la ganancia del controlador hasta que deje de oscilar","Lo anoto, aviso al responsable y a mantenimiento, y sigo el procedimiento","Paso el lazo a manual y lo dejo así sin registrarlo hasta el relevo","Fuerzo la válvula desde campo para ayudar al lazo a encontrar su sitio"],
       answer: 1,
       explain: "Ese dibujo apunta a una válvula pegada, que es una avería mecánica. El operador no cambia la sintonía ni fuerza equipos: registra lo que ve, avisa y actúa según el procedimiento. Los parámetros solo se cambian por control de cambios.",
     },

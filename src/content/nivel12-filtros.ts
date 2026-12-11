@@ -1,16 +1,34 @@
 import type { Lesson } from "./types";
 
-export const filtrosAFondo: Lesson = {
-  slug: "filtros-a-fondo",
+export const filtros: Lesson = {
+  slug: "filtros",
   level: 12,
-  order: 11,
-  title: "Filtros a fondo: el filtro Nutsche y el filtro-secador agitado, paso a paso",
-  titleEn: "Filters in depth: the Nutsche filter and the agitated filter dryer, step by step",
-  minutes: 32,
-  summary:
-    "Qué empuja el líquido a través de la torta, qué tipos de filtro hay en una planta de API y la secuencia completa del filtro-secador agitado, con el porqué de cada paso, sus riesgos y lo que anota el operador.",
+  order: 10,
+  title: "Filtros: Nutsche y filtro-secador",
+  titleEn: "Filters: Nutsche and filter-dryer",
+  minutes: 37,
+  summary: "Qué empuja el líquido a través de la torta, qué tipos de filtro hay en una planta de API y la secuencia completa del filtro-secador agitado, con el porqué de cada paso, sus riesgos y lo que anota el operador.",
   body: `
-En la lección anterior viste qué es un filtro y qué es la presión diferencial. Aquí entramos dentro del equipo: qué mueve el líquido, por qué la filtración se va frenando y qué se hace en cada paso, uno por uno.
+Un **filtro** (*filter*) separa sólido y líquido sin girar: empuja el líquido a través de una tela o placa con **presión** de nitrógeno o lo aspira con **vacío**.
+
+### Filtro Nutsche (*Nutsche filter*)
+Recipiente con un fondo perforado y una tela. Se carga la suspensión, se aplica presión de N₂ por arriba y el líquido sale por abajo.
+
+### Filtro-secador agitado (*agitated filter dryer, AFD*)
+Un Nutsche con **agitador** que sube y baja y **camisa** calefactora. En el mismo equipo se **filtra, lava, seca y descarga**, sin exponer el producto. Muy usado en la fabricación de principios activos farmacéuticos (API, *Active Pharmaceutical Ingredients*) porque reduce manipulaciones y contaminación.
+
+### Filtros de pulido (*polish filters*)
+Filtros de cartucho (*cartridge filters*) que quitan partículas finas de una disolución **antes de cristalizar** el producto final. Suelen ser de 0,2–1 µm.
+
+### Lo que se vigila
+- **Presión diferencial** (*differential pressure, ΔP*): la diferencia de presión entre antes y después del filtro. Si sube mucho, el filtro se está **colmatando** (*clogging*). Esto se ve sobre todo en los filtros de cartucho con bomba, a caudal constante; en un Nutsche a presión de N₂ constante lo que baja es el caudal.
+- **Tiempo de filtración**: un filtrado muy lento puede indicar cristales demasiado finos.
+- **Integridad del filtro**: en filtros de pulido se hace a veces un **test de integridad** (*integrity test*).
+- La torta no debe **agrietarse** (*crack*) antes del lavado: el disolvente se iría por las grietas sin lavar.
+
+---
+
+**A fondo.** Arriba viste qué es un filtro y qué es la presión diferencial. Aquí entramos dentro del equipo: qué mueve el líquido, por qué la filtración se va frenando y qué se hace en cada paso, uno por uno.
 
 ### Qué empuja el líquido: la diferencia de presión
 
@@ -49,7 +67,7 @@ Un ejemplo de proporción: con todo lo demás igual, y si casi toda la resistenc
 
 El operador no cambia la superficie del filtro ni el tipo de cristal. Lo que tiene en su mano es la presión que fija la hoja y avisar cuando la filtración va más lenta de lo habitual.
 
-### Tipos de filtro en una planta de API
+### Tipos de filtro en una planta de principios activos (API)
 
 | Filtro | En inglés | Cómo es | Para qué se usa |
 |---|---|---|---|
@@ -115,7 +133,7 @@ Ya tienes las piezas. Si entre un lavado y el siguiente se sigue pasando gas, la
 - Cada lavado: 1,5 × 300 L = 450 L.
 - Total: 2 × 450 L = 900 L.
 
-**Cálculo 2: balance de lo que entra y lo que sale.** Entran 1200 kg de suspensión y 480 kg de disolvente de lavado: 1680 kg. Por la línea de filtrado se recogen 1430 kg entre aguas madres y lavados.
+**Cálculo 2: balance de lo que entra y lo que sale.** Otro ejemplo, con un lavado distinto del cálculo 1. Entran 1200 kg de suspensión y 480 kg de disolvente de lavado: 1680 kg. Por la línea de filtrado se recogen 1430 kg entre aguas madres y lavados.
 
 - Torta húmeda que queda dentro: 1680 − 1430 = 250 kg.
 - En el secado se recogen 50 kg de disolvente. Producto seco esperado: 250 − 50 = 200 kg.
@@ -132,7 +150,7 @@ El **punto de burbuja** (*bubble point*) funciona así. Se moja la membrana del 
 
 La clave: cuanto más grande es el agujero, menos presión hace falta para vaciarlo. Si el gas pasa a una presión menor que el mínimo que da el fabricante, hay poros demasiado grandes o un defecto. El filtro no es íntegro y no vale. El valor depende del líquido con el que se moja, así que el ensayo se hace siempre como dice el procedimiento.
 
-Las normas europeas de fabricación de medicamentos estériles (Anexo 1 de las GMP de la Unión Europea) citan el punto de burbuja como uno de los ensayos de integridad, junto con el de flujo difusivo (*diffusive flow*), el de intrusión de agua (*water intrusion*) y el de mantenimiento de presión (*pressure hold*).
+Las normas europeas de fabricación de medicamentos estériles (Anexo 1 de las GMP de la Unión Europea, las normas de correcta fabricación, *Good Manufacturing Practice*) citan el punto de burbuja como uno de los ensayos de integridad, junto con el de flujo difusivo (*diffusive flow*), el de intrusión de agua (*water intrusion*) y el de mantenimiento de presión (*pressure hold*).
 
 ### Riesgos
 
@@ -156,6 +174,12 @@ Las normas europeas de fabricación de medicamentos estériles (Anexo 1 de las G
 En planta manda siempre el procedimiento vigente (SOP) y la hoja de producción de tu lote. Los números de esta lección son ejemplos inventados para aprender, no parámetros de ningún proceso real.
 `,
   plant: `
+Filtras en un filtro-secador a 1,5 barg de N₂ con la salida de filtrado a presión atmosférica: la diferencia de presión es de unos 1,5 bar desde el principio. Es normal que el caudal baje a medida que crece la torta, pero hoy, a la mitad, casi se para, mucho antes que en otros lotes. Lo anotas y avisas: puede ser tela colmatada o cristales demasiado finos.
+
+---
+
+**A fondo.**
+
 Turno de mañana. En el filtro-secador ficticio FD-402 toca el lote de un intermedio inventado, KR-17, cristalizado en isopropanol. Todos los valores son de ejemplo.
 
 Empiezas por lo que no se ve: etiqueta de limpio, tela revisada, válvula de descarga cerrada y oxígeno por debajo del límite de la hoja. Cargas la suspensión desde el cristalizador con el agitador arriba. Aplicas 1,5 bar de nitrógeno. Al principio el filtrado sale a chorro; a los veinte minutos es un hilo. Es lo esperado: la torta ha crecido.
@@ -169,6 +193,14 @@ Secado: vacío, camisa a 50 °C y agitador lento. A las ocho horas la muestra cu
 Descargas por la válvula lateral a un contenedor acoplado: 196 kg. Sobre la placa queda el talón. Haces con él lo que marca la hoja y lo dejas escrito para el relevo.
 `,
   batchRecord: `
+- Presión de filtración y ΔP, hora de inicio y fin.
+- Volúmenes de lavado y si la torta se mantuvo cubierta de líquido.
+- Identificación del cartucho de pulido y resultado del test de integridad.
+
+---
+
+**A fondo.**
+
 - **Antes de cargar**: comprobación de limpieza y de la tela, válvula de descarga cerrada, lectura de oxígeno con hora y firma.
 - **Filtración**: presión de nitrógeno o vacío aplicado, presión diferencial (ΔP), hora de inicio y de fin, volumen o peso de aguas madres.
 - **Alisado**: si se hizo, cuántas veces y por qué (por ejemplo, «grietas visibles por la mirilla»).
@@ -180,7 +212,14 @@ Descargas por la válvula lateral a un contenedor acoplado: 196 kg. Sobre la pla
 - **Filtros de cartucho**: identificación del cartucho y resultado del ensayo de integridad frente al mínimo del fabricante.
 - Cualquier cosa fuera de lo habitual (filtración lenta, torta agrietada, balance que no cuadra) se anota en el momento y se comunica; puede abrirse una desviación.
 `,
+  esencial: { minutes: 12, quiz: 3, summary: "Separar sólidos por presión o vacío, y los filtros de pulido que quitan partículas." },
   terms: [
+    { es: "Filtro Nutsche", en: "Nutsche filter", def: "Filtro cerrado con fondo perforado que filtra por presión o vacío." },
+    { es: "Filtro-secador agitado", en: "Agitated filter dryer (AFD)", def: "Equipo que filtra, lava y seca en el mismo recipiente." },
+    { es: "Presión diferencial", en: "Differential pressure (ΔP)", def: "Diferencia de presión a ambos lados de un filtro." },
+    { es: "Colmatación", en: "Clogging / blinding", def: "Obstrucción progresiva del filtro." },
+    { es: "Filtro de pulido", en: "Polish filter", def: "Filtro fino que quita partículas de una disolución." },
+    { es: "Test de integridad", en: "Integrity test", def: "Prueba que confirma que un filtro no está dañado." },
     { es: "Diferencia de presión", en: "Pressure difference", def: "Más presión a un lado del filtro que al otro; es lo que empuja el líquido a través de la torta." },
     { es: "Ley de Darcy", en: "Darcy's law", def: "Regla que dice que el caudal a través de una capa porosa crece con la superficie y la diferencia de presión, y baja con la viscosidad y el espesor." },
     { es: "Permeabilidad", en: "Permeability", def: "Facilidad con la que una capa porosa, como la torta, deja pasar un fluido." },
@@ -197,25 +236,36 @@ Descargas por la válvula lateral a un contenedor acoplado: 196 kg. Sobre la pla
   quiz: [
     {
       kind: "choice",
+      q: "La presión diferencial del filtro sube mucho. ¿Qué indica normalmente?",
+      options: ["Que filtra mejor","Que el filtro se está colmatando","Que el producto está seco","Nada importante"],
+      answer: 1,
+      explain: "Más ΔP significa más resistencia al paso del líquido: el filtro se está obstruyendo.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué ventaja tiene el filtro-secador agitado?",
+      options: ["Es más barato que un reactor","Filtra, lava y seca sin sacar el producto del equipo","No necesita nitrógeno","No hace falta limpiarlo"],
+      answer: 1,
+      explain: "Menos manipulaciones significa menos riesgo de contaminación y de exposición.",
+    },
+    {
+      kind: "choice",
+      q: "Durante el lavado en el filtro-secador la torta se agrieta. ¿Qué problema hay?",
+      options: ["Ninguno","El disolvente de lavado se escapa por las grietas y la torta queda mal lavada","Se seca antes y es mejor","Aumenta el rendimiento"],
+      answer: 1,
+      explain: "Por las grietas el líquido encuentra un atajo: las aguas madres con impurezas se quedan en el resto de la torta. Se avisa y se sigue el procedimiento.",
+    },
+    {
+      kind: "choice",
       q: "Filtras a presión constante de nitrógeno y el caudal de filtrado va bajando poco a poco. ¿Cuál es la explicación más probable?",
-      options: [
-        "El nitrógeno se está disolviendo en las aguas madres",
-        "La tela se ha roto y deja pasar parte del sólido",
-        "La torta crece y el líquido tiene más camino que cruzar",
-        "El líquido se ha enfriado y ya no puede fluir más",
-      ],
+      options: ["El nitrógeno se está disolviendo en las aguas madres","La tela se ha roto y deja pasar parte del sólido","La torta crece y el líquido tiene más camino que cruzar","El líquido se ha enfriado y ya no puede fluir más"],
       answer: 2,
       explain: "A presión constante el caudal baja porque la torta es cada vez más gruesa y opone más resistencia. Es el comportamiento normal de una filtración con torta.",
     },
     {
       kind: "choice",
       q: "¿Cuál es la diferencia de presión máxima, aproximada, que se puede conseguir filtrando solo con vacío?",
-      options: [
-        "Alrededor de 1 bar, la presión atmosférica",
-        "Alrededor de 3 bar, según la bomba de vacío",
-        "Alrededor de 6 bar, como con el nitrógeno",
-        "No hay límite si la bomba es muy potente",
-      ],
+      options: ["Alrededor de 1 bar, la presión atmosférica","Alrededor de 3 bar, según la bomba de vacío","Alrededor de 6 bar, como con el nitrógeno","No hay límite si la bomba es muy potente"],
       answer: 0,
       explain: "Con vacío, arriba queda la presión atmosférica (1 bar, más o menos) y abajo, como mucho, nada. La diferencia no puede pasar de 1 bar, aproximadamente.",
     },
@@ -230,24 +280,14 @@ Descargas por la válvula lateral a un contenedor acoplado: 196 kg. Sobre la pla
     {
       kind: "choice",
       q: "Antes del lavado ves por la mirilla que la torta tiene grietas. ¿Qué paso sirve para cerrarlas?",
-      options: [
-        "Subir la presión de nitrógeno para apretar la torta",
-        "Empezar el secado para que la torta se asiente sola",
-        "Abrir la válvula de descarga y vaciar una parte",
-        "Alisar la torta con el agitador, como diga la hoja",
-      ],
+      options: ["Subir la presión de nitrógeno para apretar la torta","Empezar el secado para que la torta se asiente sola","Abrir la válvula de descarga y vaciar una parte","Alisar la torta con el agitador, como diga la hoja"],
       answer: 3,
       explain: "En el alisado el agitador se apoya en la torta y gira para cerrar las grietas. Si no se cierran, el lavado se escapa por ellas. Se anota y se comunica.",
     },
     {
       kind: "choice",
       q: "¿En qué se diferencia el lavado por resuspensión del lavado por desplazamiento?",
-      options: [
-        "En la resuspensión el disolvente entra por debajo de la placa",
-        "En la resuspensión la torta se deshace en el disolvente y se filtra otra vez",
-        "En la resuspensión se lava con las aguas madres del lote anterior",
-        "En la resuspensión no se usa disolvente, solo nitrógeno a presión",
-      ],
+      options: ["En la resuspensión el disolvente entra por debajo de la placa","En la resuspensión la torta se deshace en el disolvente y se filtra otra vez","En la resuspensión se lava con las aguas madres del lote anterior","En la resuspensión no se usa disolvente, solo nitrógeno a presión"],
       answer: 1,
       explain: "En la resuspensión el agitador mezcla la torta con disolvente limpio hasta formar una suspensión, y luego se vuelve a filtrar. En el desplazamiento el disolvente atraviesa la torta sin deshacerla.",
     },
@@ -262,24 +302,14 @@ Descargas por la válvula lateral a un contenedor acoplado: 196 kg. Sobre la pla
     {
       kind: "choice",
       q: "¿Por qué, si la hoja no dice otra cosa, no se deja secar la torta entre un lavado y el siguiente?",
-      options: [
-        "Porque el producto seco reacciona con el disolvente de lavado",
-        "Porque una torta seca pesa menos y el balance ya no cuadra",
-        "Porque el nitrógeno del soplado ensucia la torta con impurezas",
-        "Porque al perder líquido se agrieta y el lavado se va por las grietas",
-      ],
+      options: ["Porque el producto seco reacciona con el disolvente de lavado","Porque una torta seca pesa menos y el balance ya no cuadra","Porque el nitrógeno del soplado ensucia la torta con impurezas","Porque al perder líquido se agrieta y el lavado se va por las grietas"],
       answer: 3,
       explain: "Al perder líquido la torta se encoge y se raja. Las grietas son un atajo para el disolvente, que sale sin lavar el resto de la torta.",
     },
     {
       kind: "choice",
       q: "En el ensayo de punto de burbuja, el gas atraviesa el cartucho a una presión menor que el mínimo del fabricante. ¿Qué significa?",
-      options: [
-        "Que el filtro retiene mejor de lo que se esperaba",
-        "Que hay poros demasiado grandes o un defecto: no es íntegro",
-        "Que el filtro está colmatado y hay que lavarlo antes",
-        "Que la membrana estaba demasiado mojada al ensayar",
-      ],
+      options: ["Que el filtro retiene mejor de lo que se esperaba","Que hay poros demasiado grandes o un defecto: no es íntegro","Que el filtro está colmatado y hay que lavarlo antes","Que la membrana estaba demasiado mojada al ensayar"],
       answer: 1,
       explain: "Cuanto mayor es el agujero, menos presión hace falta para que pase el gas. Un valor por debajo del mínimo indica un filtro no íntegro; no se usa y se comunica.",
     },
@@ -294,12 +324,7 @@ Descargas por la válvula lateral a un contenedor acoplado: 196 kg. Sobre la pla
     {
       kind: "choice",
       q: "Termina el secado en el filtro-secador, que ha trabajado con un disolvente inflamable. ¿Cómo se rompe el vacío?",
-      options: [
-        "Con nitrógeno, hasta llegar a la presión atmosférica",
-        "Con aire de la sala, que es lo más rápido y sencillo",
-        "Con vapor de la camisa, para que no se enfríe nada",
-        "Abriendo despacio la válvula de descarga lateral",
-      ],
+      options: ["Con nitrógeno, hasta llegar a la presión atmosférica","Con aire de la sala, que es lo más rápido y sencillo","Con vapor de la camisa, para que no se enfríe nada","Abriendo despacio la válvula de descarga lateral"],
       answer: 0,
       explain: "Dentro hay vapores de disolvente y superficies calientes. Si entrara aire, aportaría el oxígeno que falta para que pudieran arder. Por eso el vacío se rompe con nitrógeno.",
     },

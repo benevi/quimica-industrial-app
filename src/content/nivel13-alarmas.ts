@@ -1,18 +1,47 @@
 import type { Lesson } from "./types";
 
-export const alarmasYSeguridadAFondo: Lesson = {
-  slug: "alarmas-y-seguridad-a-fondo",
+export const alarmasYEnclavamientos: Lesson = {
+  slug: "alarmas-y-enclavamientos",
   level: 13,
-  order: 10,
-  title: "Alarmas, enclavamientos y sistemas de seguridad a fondo",
-  titleEn: "Alarms, interlocks and safety systems in depth",
-  minutes: 42,
-  summary:
-    "Qué es de verdad una alarma, cómo se leen sus tipos, prioridades y estados en pantalla, en qué se diferencian un permisivo y un disparo, por qué nunca se puentea una protección y cómo encajan las capas que protegen la planta, desde el lazo de control hasta la seta de emergencia.",
+  order: 5,
+  title: "Alarmas, enclavamientos y sistemas de seguridad",
+  titleEn: "Alarms, interlocks and safety instrumented systems",
+  minutes: 47,
+  summary: "Qué es de verdad una alarma, cómo se leen sus tipos, prioridades y estados en pantalla, en qué se diferencian un permisivo y un disparo, por qué nunca se puentea una protección y cómo encajan las capas que protegen la planta, desde el lazo de control hasta la seta de emergencia.",
   body: `
-En la lección «Alarmas, enclavamientos y sistemas de seguridad» viste el mapa general. Aquí lo recorremos despacio. La idea central: la planta se protege por **capas**, y tú eres una de ellas.
+### Alarmas (*alarms*)
+Avisan al operador de que una variable está fuera de lo normal y **requiere una acción**.
+- **Prioridad** (*priority*): alta, media, baja. Atiende primero las de mayor prioridad.
+- Pasos: **reconocer** (*acknowledge*) la alarma, **diagnosticar**, **actuar** según el procedimiento de respuesta, y comprobar que vuelve a la normalidad.
+- Reconocer no es resolver: una alarma reconocida pero activa sigue indicando un problema.
+- Demasiadas alarmas a la vez (*alarm flood*) y alarmas que saltan constantemente son peligrosas porque hacen que se ignoren. La norma **ISA-18.2** trata de cómo gestionarlas.
 
-Todos los códigos y valores de esta lección son **valores de ejemplo**, inventados para el reactor ficticio R-401 que ya conoces de la lección sobre los planos P&ID.
+### Enclavamientos (*interlocks*)
+Lógica automática que **impide** una acción o **lleva el equipo a estado seguro** sin esperar al operador. Ejemplos:
+- No se puede arrancar la centrífuga si la tapa está abierta.
+- Si el O₂ en el reactor supera el límite, se bloquea la carga de sólidos.
+- Si la temperatura supera el máximo, se cierra la válvula de adición.
+- No se puede abrir la válvula de fondo si el reactor está a presión.
+
+### Sistemas instrumentados de seguridad (*SIS, Safety Instrumented System*)
+Protección independiente del control normal, diseñada según **IEC 61511** con un nivel de integridad **SIL** (*Safety Integrity Level*). Actúa como última barrera instrumentada antes de las protecciones mecánicas (válvulas de seguridad o PSV, discos de ruptura).
+
+### Capas de protección
+1. Diseño del proceso.
+2. Control básico (DCS).
+3. Alarmas y respuesta del operador.
+4. Enclavamientos / SIS.
+5. Protección mecánica (PSV, disco de ruptura).
+6. Contención y respuesta a emergencias.
+
+### Puentes (*bypass / override*)
+Anular un enclavamiento o una alarma **solo** está permitido con un **permiso** formal, autorizado, con medidas alternativas y tiempo limitado. Puentear por comodidad elimina una capa de protección: es la causa de muchos accidentes graves.
+
+---
+
+**A fondo.** Arriba viste el mapa general. Aquí lo recorremos despacio. La idea central: la planta se protege por **capas**, y tú eres una de ellas.
+
+Todos los códigos y valores de esta lección son **valores de ejemplo**, inventados para el reactor ficticio R-401 que ya conoces de la lección sobre los planos P&ID (diagramas de tuberías e instrumentación).
 
 ### Qué es una alarma y qué no
 Una **alarma** (*alarm*) es una señal sonora y visual de que algo se ha salido de lo normal **y exige una acción tuya en un tiempo limitado**. Si no hay nada que hacer, no es una alarma.
@@ -25,7 +54,7 @@ Tener demasiadas alarmas es peligroso. Hay tres males típicos:
 - **Alarmas molestas** (*nuisance alarms*): saltan sin que haya nada que hacer, o entran y salen sin parar. Enseñan a no mirar.
 - **Alarmas permanentes** (*stale alarms*): llevan días activas y se vuelven parte del paisaje.
 
-El final de ese camino está documentado. La NTP 238 del INSST cita, entre los errores humanos y de organización, la «desconexión de sistemas de seguridad a causa de frecuentes falsas alarmas». Y la NTP 529, al analizar el accidente de Bhopal, recoge entre las deficiencias que la alarma de temperatura del depósito estaba desconectada.
+El final de ese camino está documentado. La NTP 238 del INSST (Instituto Nacional de Seguridad y Salud en el Trabajo) cita, entre los errores humanos y de organización, la «desconexión de sistemas de seguridad a causa de frecuentes falsas alarmas». Y la NTP 529, al analizar el accidente de Bhopal, recoge entre las deficiencias que la alarma de temperatura del depósito estaba desconectada.
 
 Por eso una alarma que salta sin motivo ni se aguanta ni se apaga: se comunica para que la corrijan.
 
@@ -78,7 +107,7 @@ Cuatro botones que no hacen lo mismo:
 - **Inhibir temporalmente** (*shelve*): sacar una alarma de la lista un tiempo, con motivo y temporizador.
 - **Fuera de servicio** (*out of service*): alarma anulada por mantenimiento, con el instrumento en reparación.
 
-Las dos últimas quitan una capa de protección. Por eso exigen autorización, motivo escrito, plazo y registro, y se repasan en cada relevo. El anexo 1 de las normas GMP europeas dice de la señal de aviso de presión diferencial de una sala que no debe anularse sin una evaluación.
+Las dos últimas quitan una capa de protección. Por eso exigen autorización, motivo escrito, plazo y registro, y se repasan en cada relevo. El anexo 1 de las normas GMP (de correcta fabricación, *Good Manufacturing Practice*) europeas dice de la señal de aviso de presión diferencial de una sala que no debe anularse sin una evaluación.
 
 **Banda muerta y retardo.** Si la medida oscila justo en el límite, la alarma entra y sale sin parar. Es el **traqueteo** (*chattering*). Tiene dos remedios:
 
@@ -131,7 +160,7 @@ Cada fila tiene su razón. Sin agitación, o con la masa fría, el reactivo se a
 
 La NTP 529 cuenta un caso. En un reactor de óxido de etileno, el indicador de flujo y su alarma habían sido desconectados. Un día el operario olvidó abrir una válvula manual y nada lo detectó. El reactor explotó, con dos heridos graves. La nota señala la negligencia de tener esa alarma fuera de servicio.
 
-Lo habitual, y lo que concretará tu SOP:
+Lo habitual, y lo que concretará tu SOP (procedimiento normalizado de trabajo, *Standard Operating Procedure*):
 
 - Lo autoriza por escrito quien diga el procedimiento, nunca el operador solo.
 - Lleva una **medida compensatoria** (*compensating measure*): por ejemplo, una persona vigilando esa variable en un instrumento local.
@@ -178,7 +207,7 @@ La **prueba periódica** (*proof test*) simula la condición y comprueba la cade
 Durante una prueba la protección puede estar anulada: va con su permiso y su medida compensatoria. Si la prueba falla, no se arranca.
 
 ### Dispositivos de alivio
-El disco de ruptura y la válvula de seguridad están explicados en «El reactor a fondo». Son mecánicos: no miden ni regulan. **No son sistemas de control** y no se cuenta con ellos para trabajar. Descargan por una línea propia hacia un lugar seguro; en R-401, al depósito TK-490. La NTP 342 pide una descarga segura, donde no cause riesgos, y evitar toda válvula de cierre entre el equipo y su válvula de seguridad. Si un alivio actúa, es que todas las capas anteriores han fallado: se para, se avisa y se abre desviación.
+El disco de ruptura y la válvula de seguridad están explicados en «El reactor y sus servicios». Son mecánicos: no miden ni regulan. **No son sistemas de control** y no se cuenta con ellos para trabajar. Descargan por una línea propia hacia un lugar seguro; en R-401, al depósito TK-490. La NTP 342 pide una descarga segura, donde no cause riesgos, y evitar toda válvula de cierre entre el equipo y su válvula de seguridad. Si un alivio actúa, es que todas las capas anteriores han fallado: se para, se avisa y se abre desviación.
 
 ### Parada de emergencia y fallo de servicios
 La **seta de emergencia** (*emergency stop*) es el pulsador rojo sobre fondo amarillo. Según la NTP 86 queda enclavada al pulsarla. El Real Decreto 1644/2008 pide que pare el proceso peligroso en el menor tiempo posible **sin crear nuevos riesgos**, que al desbloquearla la máquina no rearranque sola, y que sirva para apoyar otras protecciones, no para sustituirlas.
@@ -211,7 +240,7 @@ Al volver el servicio no se rearranca a ciegas: según la NTP 527, una masa sin 
 ### Alarmas en un entorno GMP
 Algunas alarmas protegen el producto: la temperatura de una reacción, la de una cámara, la presión diferencial de una sala.
 
-- La guía **ICH Q7** no usa la palabra alarma, pero pide que el registro del lote incluya los resultados reales de los parámetros críticos y toda desviación observada (6.52), que toda desviación se documente y se explique, y la crítica se investigue (8.15), y que los incidentes de los sistemas informatizados que puedan afectar a la calidad se registren e investiguen (5.46).
+- La guía **ICH Q7** (del Consejo Internacional de Armonización, *International Council for Harmonisation*) no usa la palabra alarma, pero pide que el registro del lote incluya los resultados reales de los parámetros críticos y toda desviación observada (6.52), que toda desviación se documente y se explique, y la crítica se investigue (8.15), y que los incidentes de los sistemas informatizados que puedan afectar a la calidad se registren e investiguen (5.46).
 - El **anexo 11** pide que todos los incidentes se comuniquen y se evalúen (punto 13).
 - El **anexo 1**, para estériles, muestra el criterio: las alarmas se reconocen y se evalúan por tendencias, y las críticas se revisan de inmediato (5.2).
 
@@ -227,6 +256,12 @@ Algunas alarmas protegen el producto: la temperatura de una reacción, la de una
 En planta manda siempre el procedimiento vigente (SOP): los límites, las prioridades y las respuestas son los de tu instalación, no los de estos ejemplos.
 `,
   plant: `
+Salta "TAHH-101: temperatura muy alta en R-101". El enclavamiento cierra la válvula de adición automáticamente. El operador reconoce la alarma, comprueba que el frío está al máximo, avisa al jefe de turno y registra la hora. No se reanuda la adición hasta que la temperatura vuelve al rango y el responsable lo autoriza.
+
+---
+
+**A fondo.**
+
 Turno de noche. Estás en la adición del reactivo B sobre el intermedio ficticio LK-31 en el reactor R-401. La hoja dice: *«Adicionar 400 kg de reactivo B en no menos de 90 min, con la masa entre 57 y 63 °C. Consigna 60 °C.»* Todos los valores son de ejemplo.
 
 A las 02:10 la masa está a 60,5 °C. A las 02:14 salta una alarma de prioridad alta: velocidad de cambio en TIC-401. Abres la tendencia: de 60,5 a 62,9 °C en un minuto. La alarma de desviación (63 °C) aún no ha saltado.
@@ -244,6 +279,14 @@ Anotas las horas y los valores reales, y se abre una desviación: la masa ha est
 En ningún momento has cambiado un límite ni has inhibido una alarma para que dejara de sonar.
 `,
   batchRecord: `
+- Alarmas ocurridas durante el lote (del informe del DCS) y acciones tomadas.
+- Desviaciones abiertas por alarmas críticas.
+- Si hubo un puente autorizado: número de permiso.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) y en sus anexos verás:
 
 - **Parámetros críticos con su rango**: por ejemplo, temperatura de adición entre 57 y 63 °C. Tú anotas el valor real, con hora y firma.
@@ -256,23 +299,48 @@ En la hoja de producción (*batch record*) y en sus anexos verás:
 
 Se anota lo que pasó, no lo que debería haber pasado. Una alarma que no consta en la hoja pero sí en el registro del sistema es un problema de integridad de datos.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Cómo responde la planta cuando algo se sale de lo normal y por qué nunca se puentea una protección." },
   terms: [
-    { es: "Alarma", en: "Alarm", def: "Señal de que algo se ha salido de lo normal y exige una acción del operador en un tiempo limitado." },
-    { es: "Avalancha de alarmas", en: "Alarm flood", def: "Entrada de muchas alarmas en muy poco tiempo, de modo que la importante se pierde entre las demás." },
+    { es: "Alarma", en: "Alarm", def: "Aviso de que una variable está fuera de lo normal y requiere acción." },
+    { es: "Reconocer", en: "Acknowledge", def: "Indicar al sistema que has visto la alarma; no la resuelve." },
+    { es: "Enclavamiento", en: "Interlock", def: "Lógica automática que impide una acción o lleva al estado seguro." },
+    { es: "Sistema instrumentado de seguridad", en: "Safety Instrumented System (SIS)", def: "Sistema independiente que protege contra peligros graves." },
+    { es: "Nivel de integridad de seguridad", en: "Safety Integrity Level (SIL)", def: "Medida de la fiabilidad exigida a una función de seguridad." },
+    { es: "Puente / anulación", en: "Bypass / override", def: "Desactivación temporal de una protección; solo con permiso formal." },
+    { es: "Avalancha de alarmas", en: "Alarm flood", def: "Muchas alarmas a la vez que saturan al operador." },
     { es: "Alarma de desviación", en: "Deviation alarm", def: "Alarma que salta cuando la medida se aleja de la consigna más de un margen; se mueve con la consigna." },
     { es: "Alarma de velocidad de cambio", en: "Rate-of-change alarm", def: "Alarma que salta cuando la medida sube o baja más deprisa de lo permitido." },
-    { es: "Reconocer", en: "Acknowledge", def: "Indicar al sistema que has visto la alarma. No la resuelve ni la quita si la causa sigue." },
     { es: "Inhibir temporalmente", en: "Shelve", def: "Sacar una alarma de la lista durante un tiempo, con motivo, plazo y registro. Exige autorización." },
     { es: "Banda muerta", en: "Deadband (hysteresis)", def: "Margen que la medida debe recorrer de vuelta para que la alarma se retire; evita que entre y salga sin parar." },
     { es: "Permisivo", en: "Permissive", def: "Condición que debe cumplirse para que una orden de arranque o apertura tenga efecto." },
     { es: "Disparo", en: "Trip", def: "Acción automática de un enclavamiento cuando una variable cruza su límite con el equipo en marcha." },
     { es: "Matriz de causa y efecto", en: "Cause and effect matrix", def: "Tabla que indica qué causa provoca qué acción automática en cada equipo." },
-    { es: "Puente", en: "Bypass (override)", def: "Anulación temporal de un enclavamiento. Solo con autorización escrita, plazo y medida compensatoria." },
     { es: "Función instrumentada de seguridad", en: "Safety instrumented function (SIF)", def: "Protección automática formada por sensor, lógica y elemento final, separada del control básico." },
     { es: "Probabilidad de fallo en demanda", en: "Probability of failure on demand (PFD)", def: "Fracción de las veces que una protección no actúa cuando se la necesita. Su inverso es el factor de reducción del riesgo." },
     { es: "Prueba periódica", en: "Proof test", def: "Comprobación programada de que una protección funciona de principio a fin, para descubrir fallos ocultos." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "Reconocer una alarma significa que…",
+      options: ["El problema está resuelto","Has visto la alarma; aún debes diagnosticar y actuar","La alarma se elimina para siempre","Se para la planta"],
+      answer: 1,
+      explain: "Reconocer solo confirma que la has visto.",
+    },
+    {
+      kind: "choice",
+      q: "Un enclavamiento impide arrancar la centrífuga y tienes prisa. ¿Qué haces?",
+      options: ["Puentearlo","Averiguar la causa y avisar; solo se anula con permiso formal autorizado","Desconectar el sensor","Pedir a un compañero que lo puentee"],
+      answer: 1,
+      explain: "Puentear por comodidad elimina una protección y es causa de accidentes graves.",
+    },
+    {
+      kind: "choice",
+      q: "¿Cuál es la última barrera mecánica contra una sobrepresión?",
+      options: ["La alarma","La PSV o el disco de ruptura","El P&ID","El historiador"],
+      answer: 1,
+      explain: "Las protecciones mecánicas actúan aunque fallen el control y los enclavamientos.",
+    },
     {
       kind: "number",
       q: "La consigna de temperatura de un reactor es 70 °C y la alarma de desviación está ajustada en ±4 °C. ¿A qué temperatura salta la alarma de desviación alta?",
@@ -316,60 +384,35 @@ Se anota lo que pasó, no lo que debería haber pasado. Una alarma que no consta
     {
       kind: "choice",
       q: "Salta la alarma de temperatura alta del reactor. La reconoces y deja de parpadear, pero sigue en la lista con el valor por encima del límite. ¿Qué significa?",
-      options: [
-        "Que el sistema ya ha corregido la temperatura por su cuenta",
-        "Que el problema continúa: falta entender la causa y actuar",
-        "Que la alarma era falsa y se puede seguir con la adición",
-        "Que hay que inhibirla para que no moleste en la pantalla",
-      ],
+      options: ["Que el sistema ya ha corregido la temperatura por su cuenta","Que el problema continúa: falta entender la causa y actuar","Que la alarma era falsa y se puede seguir con la adición","Que hay que inhibirla para que no moleste en la pantalla"],
       answer: 1,
       explain: "Reconocer solo le dice al sistema que la has visto. La alarma sigue activa mientras la causa siga: toca mirar la tendencia, comprobar con otro instrumento, actuar según la respuesta escrita, avisar y anotar.",
     },
     {
       kind: "choice",
       q: "Das la orden de arrancar la centrífuga y no arranca: en pantalla aparece que el oxígeno está por encima del límite. ¿Qué tipo de enclavamiento es y qué haces?",
-      options: [
-        "Un disparo; se rearma y se vuelve a intentar hasta que arranque",
-        "Una alarma molesta; se silencia y se arranca en modo manual",
-        "Un fallo de la pantalla; se pide a un compañero que lo fuerce",
-        "Un permisivo; se inertiza de nuevo y se mide antes de arrancar",
-      ],
+      options: ["Un disparo; se rearma y se vuelve a intentar hasta que arranque","Una alarma molesta; se silencia y se arranca en modo manual","Un fallo de la pantalla; se pide a un compañero que lo fuerce","Un permisivo; se inertiza de nuevo y se mide antes de arrancar"],
       answer: 3,
       explain: "Es un permisivo: una condición para poder empezar. No se fuerza ni se rodea; se cumple la condición (inertizar y medir el oxígeno) y, si no se consigue, se avisa.",
     },
     {
       kind: "choice",
       q: "El enclavamiento de nivel muy alto de un reactor salta en falso por tercera vez en el turno y retrasa la carga. Un compañero propone puentearlo «hasta acabar el lote». ¿Qué corresponde?",
-      options: [
-        "Parar, avisar y pedir que se revise; un puente solo va con autorización escrita",
-        "Puentearlo entre los dos y anotarlo al final del turno en la hoja de relevo",
-        "Desconectar el cable del interruptor, que es más rápido que usar la pantalla",
-        "Seguir cargando a ojo por la mirilla y reconocer la alarma cada vez que salte",
-      ],
+      options: ["Parar, avisar y pedir que se revise; un puente solo va con autorización escrita","Puentearlo entre los dos y anotarlo al final del turno en la hoja de relevo","Desconectar el cable del interruptor, que es más rápido que usar la pantalla","Seguir cargando a ojo por la mirilla y reconocer la alarma cada vez que salte"],
       answer: 0,
       explain: "Un enclavamiento que salta en falso se comunica para que lo reparen. Puentear exige autorización escrita de quien diga el procedimiento, tiempo limitado, medida compensatoria y registro: el operador nunca lo hace por su cuenta.",
     },
     {
       kind: "choice",
       q: "Se corta el aire de instrumentos en la planta. La válvula de vapor de la camisa es «cerrada al fallo» y la de agua de refrigeración es «abierta al fallo». ¿Qué ocurre en el reactor?",
-      options: [
-        "Las dos válvulas se quedan quietas en la posición que tenían antes",
-        "Las dos se abren del todo y la camisa recibe vapor y agua a la vez",
-        "El vapor se cierra y el agua se abre: el reactor queda enfriando",
-        "El vapor se abre y el agua se cierra: el reactor queda calentando",
-      ],
+      options: ["Las dos válvulas se quedan quietas en la posición que tenían antes","Las dos se abren del todo y la camisa recibe vapor y agua a la vez","El vapor se cierra y el agua se abre: el reactor queda enfriando","El vapor se abre y el agua se cierra: el reactor queda calentando"],
       answer: 2,
       explain: "Sin aire, el muelle lleva cada válvula a su posición de fallo: la de vapor cierra y la de agua abre. Por eso esas posiciones se eligen en el diseño: el fallo deja el equipo en su estado seguro.",
     },
     {
       kind: "choice",
       q: "Durante un paso crítico, la sonda de temperatura da alarma de fallo de instrumento y durante 20 minutos no hay lectura fiable. Después la sonda vuelve y marca un valor dentro del rango. ¿Qué haces?",
-      options: [
-        "Nada: la temperatura final está en rango y el lote es conforme",
-        "Rellenar los 20 minutos con el último valor bueno que se conocía",
-        "Borrar la alarma del registro, porque fue un fallo del instrumento",
-        "Anotarlo y avisar: no se puede demostrar el rango y puede ser desviación",
-      ],
+      options: ["Nada: la temperatura final está en rango y el lote es conforme","Rellenar los 20 minutos con el último valor bueno que se conocía","Borrar la alarma del registro, porque fue un fallo del instrumento","Anotarlo y avisar: no se puede demostrar el rango y puede ser desviación"],
       answer: 3,
       explain: "Si no puedes demostrar que el parámetro crítico estuvo dentro del rango, hay un hueco en los datos. Se anota lo ocurrido con sus horas, se avisa y la unidad de calidad decide si es desviación. Nunca se rellenan ni se borran datos.",
     },

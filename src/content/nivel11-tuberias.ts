@@ -1,16 +1,67 @@
 import type { Lesson } from "./types";
 
-export const tuberiasYValvulasAFondo: Lesson = {
-  slug: "tuberias-y-valvulas-a-fondo",
+export const tuberiasYValvulas: Lesson = {
+  slug: "tuberias-y-valvulas",
   level: 11,
-  order: 2.5,
-  title: "Tuberías y válvulas a fondo: materiales, uniones, tipos de válvula y alineación de líneas",
-  titleEn: "Piping and valves in depth",
-  minutes: 38,
-  summary:
-    "Qué significan DN y PN, por qué se elige cada material, cómo sellan las bridas, las soldaduras y los clamps y por qué fallan las juntas, qué hace cada válvula y en qué posición está abierta, por qué una válvula automática falla abierta o cerrada, cómo se rotulan las tuberías y cómo se alinea una línea antes de un trasvase sin mandar el producto al sitio equivocado.",
+  order: 2,
+  title: "Tuberías, válvulas y conexiones",
+  titleEn: "Piping, valves and fittings",
+  minutes: 52,
+  summary: "Qué significan DN y PN, por qué se elige cada material, cómo sellan las bridas, las soldaduras y los clamps y por qué fallan las juntas, qué hace cada válvula y en qué posición está abierta, por qué una válvula automática falla abierta o cerrada, cómo se rotulan las tuberías y cómo se alinea una línea antes de un trasvase sin mandar el producto al sitio equivocado.",
   body: `
-Esta lección amplía «Tuberías, válvulas y conexiones». El golpe de ariete está en «Fluidos a fondo» y la lista de válvulas de un alineamiento en «Leer un P&ID a fondo». Aquí verás de qué está hecho el tubo, por dónde fuga, cómo funciona cada válvula por dentro y qué haces con las manos al mover producto. Códigos y cifras de los ejemplos son **valores de ejemplo**, salvo que se diga de dónde salen.
+### Tuberías (*piping*)
+- **Diámetro nominal** (*DN, nominal diameter*): tamaño de referencia en mm (DN25, DN50…). En planos americanos se usan pulgadas (1", 2").
+- **Presión nominal** (*PN*): presión máxima de diseño a temperatura de referencia (PN10, PN16…).
+- **Materiales**: acero inoxidable **AISI 316L** (numeración del *American Iron and Steel Institute*; el más común en farma), acero **vitrificado** (*glass-lined*) para ácidos, **Hastelloy** para corrosivos fuertes, tuberías con **revestimiento de PTFE** (politetrafluoroetileno, el teflón; *PTFE-lined*).
+- **Identificación**: cada línea lleva una etiqueta o código de colores con el **fluido** y una **flecha** con el sentido del flujo. Aprende el código de tu planta.
+
+### Conexiones
+- **Bridas** (*flanges*) con **juntas** (*gaskets*): uniones desmontables. Una junta mal elegida o mal apretada es una fuga.
+- **Brida ciega** (*blind flange*) y **disco ciego / figura de ocho** (*spectacle blind*): para aislar una línea de forma segura antes de un mantenimiento.
+- **Mangueras** (*hoses*) y **paneles de conexión** (*transfer panels*): unen distintas líneas con codos móviles. Conectar el codo equivocado manda el producto al sitio equivocado. Por eso se comprueba y se registra.
+- **Tri-clamp**: conexión sanitaria rápida, típica en zonas de producto final.
+
+### Válvulas (*valves*)
+| Válvula | En inglés | Uso típico |
+|---|---|---|
+| De bola | *Ball valve* | Abrir/cerrar rápido (¼ de vuelta) |
+| De mariposa | *Butterfly valve* | Abrir/cerrar en diámetros grandes |
+| De asiento / globo | *Globe valve* | Regular caudal |
+| De diafragma | *Diaphragm valve* | Fluidos limpios o corrosivos, zona estéril |
+| De retención | *Check valve* | Impide el retroceso del fluido |
+| De fondo de reactor | *Bottom outlet valve* | Descargar el reactor |
+| Válvula de control | *Control valve* | La mueve el sistema de control distribuido (DCS, *Distributed Control System*) para regular |
+| Válvula de seguridad | *Safety / relief valve (PSV)* | Se abre sola si la presión supera el tarado |
+| Disco de ruptura | *Rupture disc* | Se rompe a una presión fija; protege el equipo |
+
+### Válvulas manuales y automáticas: abrir y cerrar
+- **Manual**: la mueve el operador con una **palanca** (bola, mariposa: ¼ de vuelta) o un **volante** (asiento, diafragma: varias vueltas). En las de palanca, **palanca paralela a la tubería = abierta**; perpendicular = cerrada.
+- **Automática todo/nada** (*on/off valve*, en el P&ID, el diagrama de tuberías e instrumentación (*Piping and Instrumentation Diagram*), suele llamarse **XV**): la abre o la cierra el sistema de control con un **actuador neumático** (*pneumatic actuator*) que recibe aire de instrumentos a través de una **electroválvula** (*solenoid valve*).
+- **Válvula de control** (*control valve*; en los planos, **FV**, **TV**, **LV**… según la variable que controla, y en muchas plantas **FCV**, **TCV**…): no solo abre o cierra, sino que se queda en cualquier posición intermedia (0–100 %) que le pide el controlador.
+
+**Posición de fallo** (*fail-safe position*): qué hace la válvula si se corta el aire o la electricidad. Se elige para que el proceso quede **seguro**:
+| Posición de fallo | Abreviatura | Ejemplo |
+|---|---|---|
+| Falla cerrada | **FC** (*fail closed*) | Entrada de vapor a la camisa, adición de un reactivo |
+| Falla abierta | **FO** (*fail open*) | Agua de refrigeración de la camisa, venteo a scrubber |
+| Se queda donde está | **FL** (*fail last / fail locked*) | Algunas válvulas de proceso |
+
+**¿Cómo sabes si está realmente abierta o cerrada?** Que el DCS haya **mandado** abrir no garantiza que la válvula se haya **movido**. Las automáticas llevan **finales de carrera** (*limit switches*, en el P&ID **ZSO** = abierta y **ZSC** = cerrada) que confirman la posición. Si la orden y la posición no coinciden, salta una **alarma de discrepancia** (*valve discrepancy / feedback alarm*). En campo, mira el **indicador mecánico** del actuador.
+
+**Buenas prácticas al abrir y cerrar**
+- Abre **despacio** las líneas de vapor, de presión o calientes (golpe de ariete, proyecciones).
+- **Nunca fuerces** una válvula atascada con barras o "palancas" improvisadas: avisa a mantenimiento.
+- Válvula en **mando local** (*local/manual override*) = el sistema ya no la controla: solo según procedimiento y dejándolo anotado.
+- Al terminar, deja cada válvula en la **posición que indica la hoja** (normalmente cerrada) y compruébalo.
+
+### Reglas de oro
+- Comprueba la **ruta completa** antes de transferir: origen, válvulas abiertas, destino, sin otras salidas abiertas.
+- Nunca manipules una **PSV** ni un **disco de ruptura**: son la última protección contra una explosión.
+- Las válvulas manuales críticas pueden ir **bloqueadas con candado** o con precinto: solo se abren según procedimiento.
+
+---
+
+**A fondo.** Esta lección amplía «Tuberías, válvulas y conexiones». El golpe de ariete está en «Fluidos a fondo» y la lista de válvulas de un alineamiento en «Diagramas P&ID y nomenclatura de instrumentos». Aquí verás de qué está hecho el tubo, por dónde fuga, cómo funciona cada válvula por dentro y qué haces con las manos al mover producto. Códigos y cifras de los ejemplos son **valores de ejemplo**, salvo que se diga de dónde salen.
 
 ### DN y PN: dos números que verás en todas partes
 **Diámetro nominal** (*nominal size*, **DN**). La Directiva europea de equipos a presión (2014/68/UE, artículo 2) lo define como una cifra de identificación del tamaño, común a todos los elementos de un sistema de tuberías. Y añade algo importante: es **un número redondeado de referencia, sin relación estricta con las dimensiones de fabricación**. Se escribe DN seguido de un número: DN25, DN50, DN80.
@@ -25,14 +76,14 @@ Traducido: DN50 es una «talla», como la 42 de un zapato, para que tubo, válvu
 En la placa de un equipo verás otras dos siglas que define la misma Directiva: **PS**, la presión máxima admisible para la que está diseñado, y **TS**, las temperaturas máxima y mínima admisibles. La Directiva aclara además que la presión de la que habla es **manométrica** y que el vacío se expresa con número negativo.
 
 ### Materiales: por qué cada uno
-La guía ICH Q7 pide que las superficies en contacto con materias primas, intermedios o principios activos **no alteren su calidad** (apartado 5.11). Por eso el material se elige por el líquido que va a llevar.
+La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*) pide que las superficies en contacto con materias primas, intermedios o principios activos **no alteren su calidad** (apartado 5.11). Por eso el material se elige por el líquido que va a llevar.
 
 | Material | Por qué se usa | Lo que tienes que respetar |
 |---|---|---|
-| Acero inoxidable 316L | Resiste la corrosión gracias al cromo, que forma una capa protectora | Los cloruros y los ácidos pueden atacarlo (lección «Oxidación y reducción a fondo») |
+| Acero inoxidable 316L | Resiste la corrosión gracias al cromo, que forma una capa protectora | Los cloruros y los ácidos pueden atacarlo (lección «Oxidación y reducción») |
 | Acero al carbono | Es el acero corriente, sin esa capa | Se oxida; con ácidos se disuelve (misma lección) |
 | Tubería revestida de PTFE (politetrafluoroetileno, el teflón; *PTFE-lined*) | Tubo de acero por fuera para aguantar la presión y una funda de PTFE por dentro que aguanta productos muy corrosivos | No se usa fuera de sus límites de vacío y temperatura: los da el fabricante |
-| Acero vitrificado (*glass-lined*) | Capa de vidrio sobre acero: resiste casi todos los ácidos | Choque térmico y golpes (lección «El reactor a fondo») |
+| Acero vitrificado (*glass-lined*) | Capa de vidrio sobre acero: resiste casi todos los ácidos | Choque térmico y golpes (lección «El reactor y sus servicios») |
 | Vidrio | Resiste muchos productos y deja ver el líquido | Es frágil: no se golpea ni se aprieta de más |
 
 La guía de la Organización Mundial de la Salud sobre agua para uso farmacéutico (TRS 1033, anexo 3, 2021) pide materiales que no cedan ni absorban sustancias y que resistan la corrosión, y recomienda en general el inoxidable 316L. De las tuberías revestidas de PTFE solo hay aquí información de fabricantes vista en un buscador (la funda es el punto débil en vacío): por eso no se dan cifras.
@@ -59,18 +110,18 @@ Hay dos grandes familias. Las de **cuarto de vuelta** (*rotary*) giran un elemen
 
 | Válvula | Cómo funciona (Kuphaldt) | Para qué sirve | Cómo sabes si está abierta |
 |---|---|---|---|
-| Bola (*ball*) | Una esfera con un agujero; abierta cuando el agujero va en línea con el tubo | Abrir y cerrar; la de paso total no es buena para regular | Palanca paralela al tubo (lección corta) |
+| Bola (*ball*) | Una esfera con un agujero; abierta cuando el agujero va en línea con el tubo | Abrir y cerrar; la de paso total no es buena para regular | Palanca paralela al tubo (más arriba) |
 | Mariposa (*butterfly*) | Un disco que gira dentro del tubo | Abrir y cerrar en tamaños grandes; cierra mal si el asiento no es blando | Indicador de posición del actuador o de la palanca |
 | Compuerta (*gate*) | Una placa que baja como una puerta corredera | Abrir y cerrar, no regular | En las de vástago ascendente, vástago fuera es abierta y vástago escondido es cerrada |
 | Globo o asiento (*globe*) | Un tapón que se acerca o se aleja de un asiento | Regular el caudal | Volante; el indicador del actuador si es automática |
 | Diafragma (*diaphragm*) | Una lámina flexible que se aprieta contra un resalte, como pellizcar una manguera | Suspensiones y servicios limpios; la guía de la OMS la prefiere para el agua farmacéutica | Indicador del volante o del actuador |
-| Tres vías (*three-way*) | Tres bocas: une una de ellas con una u otra de las dos restantes | Desviar un caudal hacia dos destinos o mezclar dos | La flecha o la marca del cuerpo; míralo en el P&ID |
+| Tres vías (*three-way*) | Tres bocas: une una de ellas con una u otra de las dos restantes | Desviar un caudal hacia dos destinos o mezclar dos | La flecha o la marca del cuerpo; míralo en el P&ID (diagrama de tuberías e instrumentación) |
 
 **Retención** (*check valve*). Se abre sola con el flujo en un sentido y se cierra sola si el flujo se invierte. Nadie la maneja y no tiene posición que elegir. No la cuentes como aislamiento: para separar un equipo se usan válvulas cerradas, bloqueos y bridas ciegas, como explica la lección de permisos.
 
-**Válvula de fondo del reactor** (*bottom outlet valve*). En el punto más bajo; por ella sale todo. «El reactor a fondo» la pone en las comprobaciones previas: cerrada antes de cargar.
+**Válvula de fondo del reactor** (*bottom outlet valve*). En el punto más bajo; por ella sale todo. «El reactor y sus servicios» la pone en las comprobaciones previas: cerrada antes de cargar.
 
-**Válvula de seguridad y disco de ruptura.** Están en «El reactor a fondo» y en «Alarmas, enclavamientos y sistemas de seguridad a fondo». La Directiva de equipos a presión los llama **accesorios de seguridad**. Tú no los ajustas, no los aíslas y no los tapas.
+**Válvula de seguridad y disco de ruptura.** Están en «El reactor y sus servicios» y en «Alarmas, enclavamientos y sistemas de seguridad». La Directiva de equipos a presión los llama **accesorios de seguridad**. Tú no los ajustas, no los aíslas y no los tapas.
 
 **Una válvula cerrada no siempre es estanca.** Kuphaldt explica que muchas válvulas de control no están pensadas para cortar del todo, y que por eso llevan válvulas manuales de bloqueo antes y después.
 
@@ -82,7 +133,7 @@ Una válvula automática lleva un **actuador**. El más común es neumático: ai
 - Una válvula que **necesita aire para abrir** (*air-to-open*) **falla cerrada** (FC).
 - Una válvula que **necesita aire para cerrar** (*air-to-close*) **falla abierta** (FO).
 
-**Cómo se elige.** La regla de Kuphaldt: primero se decide **qué posición es la más segura para el proceso** si todo falla, y después se elige el tipo de válvula. No por costumbre ni por comodidad. Su ejemplo es la refrigeración de un motor grande: si la válvula fallara cerrada, el motor se recalentaría; si falla abierta, solo trabajaría más frío. La única elección sensata es fallo abierto. En un reactor pasa igual con el agua de la camisa, y al revés con el vapor o con un reactivo que se dosifica: la tabla de casos está en «Leer un P&ID a fondo».
+**Cómo se elige.** La regla de Kuphaldt: primero se decide **qué posición es la más segura para el proceso** si todo falla, y después se elige el tipo de válvula. No por costumbre ni por comodidad. Su ejemplo es la refrigeración de un motor grande: si la válvula fallara cerrada, el motor se recalentaría; si falla abierta, solo trabajaría más frío. La única elección sensata es fallo abierto. En un reactor pasa igual con el agua de la camisa, y al revés con el vapor o con un reactivo que se dosifica: la tabla de casos está en «Diagramas P&ID y nomenclatura de instrumentos».
 
 Dos detalles más:
 
@@ -92,14 +143,14 @@ Dos detalles más:
 ### Rótulos y colores
 ICH Q7 pide que las tuberías instaladas de forma permanente estén **identificadas** (apartado 4.23) y nombra en concreto las líneas de proceso fijas (5.13). Admite rotular cada línea, la documentación, el sistema de control u otros medios.
 
-En España, el Real Decreto 485/1997 sobre señalización (anexo VII, apartado 4) obliga a etiquetar las tuberías visibles que contengan o puedan contener productos peligrosos. Las etiquetas van **a lo largo de la tubería**, en número suficiente y siempre **cerca de los puntos de especial riesgo, como válvulas y conexiones**. Se pueden sustituir por las señales de advertencia del propio decreto o por los pictogramas de peligro del reglamento CLP.
+En España, el Real Decreto 485/1997 sobre señalización (anexo VII, apartado 4) obliga a etiquetar las tuberías visibles que contengan o puedan contener productos peligrosos. Las etiquetas van **a lo largo de la tubería**, en número suficiente y siempre **cerca de los puntos de especial riesgo, como válvulas y conexiones**. Se pueden sustituir por las señales de advertencia del propio decreto o por los pictogramas de peligro del reglamento CLP (de clasificación, etiquetado y envasado de sustancias y mezclas, *Classification, Labelling and Packaging*).
 
-Los **colores** no los fija ese decreto: los recoge una norma de pago (UNE 1063). La nota técnica NTP 566 del INSST, del año 2000, reproduce su tabla de grupos, y en ella se leen, entre otros: verde para el agua, rojo para el vapor de agua, amarillo para los gases combustibles, naranja para los ácidos, violeta para las lejías y sepia para los líquidos combustibles. En su ejemplo, el aire de instrumentos va en azul, y la nota usa además la norma alemana DIN 2403. Es decir, **no hay un único código**: aprende el de tu planta. El color orienta; el rótulo, la flecha y el número de línea mandan.
+Los **colores** no los fija ese decreto: los recoge una norma de pago (UNE 1063). La nota técnica NTP 566 del INSST (Instituto Nacional de Seguridad y Salud en el Trabajo), del año 2000, reproduce su tabla de grupos, y en ella se leen, entre otros: verde para el agua, rojo para el vapor de agua, amarillo para los gases combustibles, naranja para los ácidos, violeta para las lejías y sepia para los líquidos combustibles. En su ejemplo, el aire de instrumentos va en azul, y la nota usa además la norma alemana DIN 2403. Es decir, **no hay un único código**: aprende el de tu planta. El color orienta; el rótulo, la flecha y el número de línea mandan.
 
 ### Purgas, venteos y drenajes
 - **Venteo** (*vent*): válvula pequeña en un punto alto. Deja salir gas o aire. Se ventea antes de llenar una línea o una bomba.
 - **Drenaje** (*drain*): válvula en un punto bajo para vaciar el líquido. La guía de la OMS pide que las tuberías de agua farmacéutica se puedan drenar, con una pendiente mínima recomendada de 1/100: 1 cm de caída por cada metro.
-- **Purga** (*bleed*): en planta se llama así a la pequeña válvula que vacía o despresuriza el tramo que queda entre dos válvulas cerradas. Es la que se usa en el doble bloqueo y purga de «Leer un P&ID a fondo».
+- **Purga** (*bleed*): en planta se llama así a la pequeña válvula que vacía o despresuriza el tramo que queda entre dos válvulas cerradas. Es la que se usa en el doble bloqueo y purga de «Diagramas P&ID y nomenclatura de instrumentos».
 
 Dos riesgos de estos puntos:
 
@@ -107,7 +158,7 @@ Dos riesgos de estos puntos:
 - **Lo que queda dentro.** La línea guarda producto. Un tubo de 50 mm de diámetro interior (valor de ejemplo) y 30 m de largo contiene 3,1416 × 0,025 × 0,025 × 30 = 0,0589 m³: unos 59 L. Si se purga a un cubo, eso es residuo o pérdida de rendimiento, y hay que anotarlo.
 
 ### Alinear una línea antes de un trasvase
-El alineamiento (*line-up*) es dejar cada válvula en su sitio para que el producto vaya de un origen a un destino, y solo ahí. La lista de válvulas y el recorrido andando están en «Leer un P&ID a fondo». Lo que añade esta lección es el orden y el porqué.
+El alineamiento (*line-up*) es dejar cada válvula en su sitio para que el producto vaya de un origen a un destino, y solo ahí. La lista de válvulas y el recorrido andando están en «Diagramas P&ID y nomenclatura de instrumentos». Lo que añade esta lección es el orden y el porqué.
 
 1. **Origen y destino.** Comprueba el código de los dos equipos en su placa, no solo en pantalla, su etiqueta de estado y que cabe lo que va a entrar. Para los materiales recibidos, ICH Q7 pide procedimientos que eviten descargarlos por error en las existencias que no son (apartado 7.21).
 2. **Cerradas primero.** Todas las ramas que salen de la ruta: drenajes, tomas de muestra, retornos, ramas a otros equipos.
@@ -116,7 +167,7 @@ El alineamiento (*line-up*) es dejar cada válvula en su sitio para que el produ
 5. **Segunda persona.** ICH Q7 pide que las actividades críticas se hagan **presenciadas o con un control equivalente** (8.12 y 8.13) y que la hoja recoja la firma de quien hace y de quien comprueba cada paso crítico (6.52). Si la hoja pide verificación de ruta, la otra persona recorre la línea por su cuenta; no firma lo que tú le cuentas.
 6. **Durante y al final.** Lo que baja en el origen tiene que subir en el destino («Fluidos a fondo»). Al terminar, cada válvula vuelve a la posición que dice la hoja y se comprueba.
 
-Para cualquier trabajo de mantenimiento en una línea, el aislamiento con candados y etiquetas, las bridas ciegas y quién firma qué están en «Permisos de trabajo, consignación y espacios confinados a fondo». Kuphaldt describe una pieza útil para esos aislamientos: la **figura de ocho** (*spectacle blind*), un disco ciego unido a un anillo del mismo grosor. Montada con el anillo entre las bridas, la línea pasa; montada con el disco, queda cerrada, y la separación entre bridas no cambia.
+Para cualquier trabajo de mantenimiento en una línea, el aislamiento con candados y etiquetas, las bridas ciegas y quién firma qué están en «Permisos de trabajo y consignación». Kuphaldt describe una pieza útil para esos aislamientos: la **figura de ocho** (*spectacle blind*), un disco ciego unido a un anillo del mismo grosor. Montada con el anillo entre las bridas, la línea pasa; montada con el disco, queda cerrada, y la separación entre bridas no cambia.
 
 ### Fugas: qué haces
 Una fuga de disolvente es riesgo de incendio, de exposición y de pérdida. Kuphaldt llama **emisión fugitiva** (*fugitive emission*) a cualquier escape no deseado al ambiente, sobre todo por vástagos de válvulas y ejes de bombas.
@@ -136,6 +187,12 @@ En la hoja anotas, en el momento, la ruta, quién la hizo y quién la verificó,
 Las cifras, colores y códigos de esta lección sirven para entender. En planta manda siempre el procedimiento vigente (SOP), junto con los planos y el código de colores de tu instalación.
 `,
   plant: `
+Transferencia del reactor R-101 al R-102. El operador revisa en el panel de conexión que el codo une la salida de R-101 con la entrada de R-102, comprueba que la válvula hacia el tanque de residuos está cerrada y lo marca en la hoja. Un segundo operador lo verifica (*second-person verification*) antes de arrancar la bomba.
+
+---
+
+**A fondo.**
+
 Lote FX-101. Toca pasar la solución caliente del reactor R-101 al cristalizador R-102 a través del filtro de línea F-301. La ruta es: válvula de fondo XV-105, filtro F-301 y entrada XV-106 a R-102. En el filtro hay un drenaje manual, V-305, y una toma de muestra, V-306, que deben estar cerradas (códigos de ejemplo).
 
 Con tu compañera recorres la línea andando. Ves el rótulo de la tubería con su flecha hacia R-102. V-305 está cerrada. V-306, cerrada. R-102 tiene su etiqueta de estado de limpio y su nivel a cero. Anotáis la ruta y firmáis: tú como «realizado», ella como «verificado».
@@ -147,6 +204,14 @@ A los pocos minutos ves gotear la brida de salida del F-301. Paras el trasvase c
 Antes de reanudar, la jefa de turno hace que repitáis la verificación de ruta, porque la línea se ha abierto. Termináis el trasvase, cerráis XV-105 y XV-106 y anotáis la parada, la junta cambiada, el número del permiso y las horas.
 `,
   batchRecord: `
+- "Verificar ruta de transferencia de R-101 a R-102: realizado por / verificado por".
+- Identificación de mangueras o codos usados.
+- Comprobaciones de estanqueidad (prueba de fugas con N₂).
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) un trasvase o una carga por tubería suele llevar:
 
 - **Ruta**: origen, destino y códigos de las válvulas, mangueras o paneles usados.
@@ -160,8 +225,20 @@ En la hoja de producción (*batch record*) un trasvase o una carga por tubería 
 
 Se anota lo que pasó y cuando pasó. Una válvula que estaba mal no se arregla sin decir nada: se avisa y queda escrito.
 `,
+  esencial: { minutes: 15, quiz: 5, summary: "Cómo se mueven los fluidos por la planta y qué hace cada tipo de válvula." },
   terms: [
-    { es: "Diámetro nominal (DN)", en: "Nominal size (DN)", def: "Número redondeado que identifica el tamaño común de tubos, válvulas y bridas que encajan entre sí. No es el diámetro interior exacto." },
+    { es: "Diámetro nominal", en: "Nominal diameter (DN)", def: "Tamaño de referencia de una tubería." },
+    { es: "Brida", en: "Flange", def: "Unión atornillada entre tuberías o equipos." },
+    { es: "Junta", en: "Gasket", def: "Pieza que sella una unión entre bridas." },
+    { es: "Brida ciega", en: "Blind flange", def: "Brida sin agujero que cierra una línea." },
+    { es: "Válvula de retención", en: "Check valve", def: "Válvula que solo deja pasar el fluido en un sentido." },
+    { es: "Válvula de seguridad", en: "Pressure safety valve (PSV)", def: "Válvula que se abre sola para aliviar sobrepresión." },
+    { es: "Disco de ruptura", en: "Rupture disc", def: "Membrana que se rompe a una presión fijada para proteger el equipo." },
+    { es: "Panel de conexión", en: "Transfer panel", def: "Panel con codos móviles para unir líneas distintas." },
+    { es: "Válvula automática todo/nada", en: "On/off valve (XV)", def: "Válvula que el sistema de control abre o cierra mediante un actuador." },
+    { es: "Actuador neumático", en: "Pneumatic actuator", def: "Mecanismo que mueve una válvula con aire comprimido." },
+    { es: "Posición de fallo", en: "Fail-safe position (FC / FO)", def: "Posición que toma la válvula si se pierde el aire o la señal: cerrada, abierta o quieta." },
+    { es: "Final de carrera", en: "Limit switch (ZSO / ZSC)", def: "Sensor que confirma que la válvula ha llegado a abierta o a cerrada." },
     { es: "Presión nominal (PN)", en: "Nominal pressure (PN)", def: "Referencia de la presión que aguanta una brida o un accesorio. La presión admisible real baja al subir la temperatura." },
     { es: "Presión máxima admisible (PS)", en: "Maximum allowable pressure (PS)", def: "Presión máxima para la que está diseñado un equipo, según su fabricante. Va en la placa." },
     { es: "Unión permanente", en: "Permanent joint", def: "Unión que solo se separa rompiéndola, como una soldadura." },
@@ -179,61 +256,71 @@ Se anota lo que pasó y cuando pasó. Una válvula que estaba mal no se arregla 
   quiz: [
     {
       kind: "choice",
+      q: "¿Qué válvula impide que el fluido vuelva hacia atrás?",
+      options: ["Bola","Mariposa","Retención","Globo"],
+      answer: 2,
+      explain: "La válvula de retención (check valve) solo permite el paso en un sentido.",
+    },
+    {
+      kind: "choice",
+      q: "Una válvula de seguridad (PSV) gotea un poco. ¿Qué haces?",
+      options: ["Apretarla tú mismo","Avisar a tu responsable y a mantenimiento; no manipularla","Taparla","Ignorarlo"],
+      answer: 1,
+      explain: "Las PSV son elementos de seguridad: solo las tocan personas autorizadas con permiso de trabajo.",
+    },
+    {
+      kind: "choice",
+      q: "La válvula de entrada de vapor a la camisa es FC (falla cerrada). ¿Qué pasa si se corta el aire de instrumentos?",
+      options: ["Se abre del todo y sigue calentando","Se cierra y deja de entrar vapor: el reactor queda en posición segura","Se queda a medias","Depende del operador"],
+      answer: 1,
+      explain: "FC significa que sin aire el muelle del actuador la cierra. Para calefacción, lo seguro es cortar el calor.",
+    },
+    {
+      kind: "choice",
+      q: "El DCS muestra que ha mandado abrir la XV-205, pero el final de carrera ZSO no se activa y salta una alarma de discrepancia. ¿Qué haces?",
+      options: ["Doy por abierta la válvula porque el sistema la ha mandado abrir","No continúo la transferencia: compruebo en campo el indicador de la válvula y aviso; puede estar atascada o sin aire","Puenteo el final de carrera","Golpeo la válvula hasta que se mueva"],
+      answer: 1,
+      explain: "La orden no garantiza el movimiento. El final de carrera confirma la posición real; si no coincide, se investiga antes de seguir.",
+    },
+    {
+      kind: "choice",
+      q: "Antes de una transferencia, ¿qué compruebas?",
+      options: ["Solo que la bomba funciona","La ruta completa: origen, válvulas, conexiones y destino","El color de la tubería","Nada si tienes prisa"],
+      answer: 1,
+      explain: "Un error de ruta envía producto al sitio equivocado o provoca un derrame.",
+    },
+    {
+      kind: "choice",
       q: "En una tubería pone DN50. ¿Qué significa?",
-      options: [
-        "Que el diámetro interior mide exactamente 50 mm",
-        "Que es una talla de referencia para que encajen las piezas",
-        "Que la tubería aguanta 50 bar de presión",
-        "Que la pared de la tubería tiene 50 mm de grosor",
-      ],
+      options: ["Que el diámetro interior mide exactamente 50 mm","Que es una talla de referencia para que encajen las piezas","Que la tubería aguanta 50 bar de presión","Que la pared de la tubería tiene 50 mm de grosor"],
       answer: 1,
       explain: "La Directiva de equipos a presión define el DN como un número redondeado de referencia, sin relación estricta con las dimensiones de fabricación. El diámetro interior real sale de las tablas del tubo.",
     },
     {
       kind: "choice",
       q: "Una válvula automática de agua de refrigeración de la camisa es de aire para cerrar. ¿Qué hace si se corta el aire de instrumentos?",
-      options: [
-        "Se abre, y el agua sigue pasando por la camisa",
-        "Se cierra, y deja de entrar agua a la camisa",
-        "Se queda en la última posición en que estaba",
-        "Se mueve sola hasta la mitad de su recorrido",
-      ],
+      options: ["Se abre, y el agua sigue pasando por la camisa","Se cierra, y deja de entrar agua a la camisa","Se queda en la última posición en que estaba","Se mueve sola hasta la mitad de su recorrido"],
       answer: 0,
       explain: "Si necesita aire para cerrar, al perderlo el muelle la abre: falla abierta (FO). Para la refrigeración es lo más seguro, como en el ejemplo del motor de Kuphaldt.",
     },
     {
       kind: "choice",
       q: "Según Kuphaldt, ¿cómo se decide si una válvula automática debe fallar abierta o cerrada?",
-      options: [
-        "Por costumbre: casi todas las plantas las montan cerradas",
-        "Por la que sea más barata de comprar y de mantener",
-        "Por la que el operador entienda más fácil en pantalla",
-        "Por la posición más segura para el proceso si todo falla",
-      ],
+      options: ["Por costumbre: casi todas las plantas las montan cerradas","Por la que sea más barata de comprar y de mantener","Por la que el operador entienda más fácil en pantalla","Por la posición más segura para el proceso si todo falla"],
       answer: 3,
       explain: "La regla es decidir primero cuál es la posición más segura del proceso ante un fallo y elegir después el tipo de válvula, no por costumbre ni comodidad.",
     },
     {
       kind: "choice",
       q: "Durante un trasvase ves que gotea una brida. ¿Qué haces?",
-      options: [
-        "Aprieto los tornillos de la brida para cortar el goteo",
-        "Pongo un cubo debajo y sigo con el trasvase",
-        "Paro según el procedimiento, aíslo, aviso y no la toco",
-        "Abro la brida para ver si la junta está bien",
-      ],
+      options: ["Aprieto los tornillos de la brida para cortar el goteo","Pongo un cubo debajo y sigo con el trasvase","Paro según el procedimiento, aíslo, aviso y no la toco","Abro la brida para ver si la junta está bien"],
       answer: 2,
       explain: "Una brida no se aprieta ni se abre en servicio. Se para, se aísla el tramo, se avisa y mantenimiento la repara con su permiso, tras despresurizar y vaciar.",
     },
     {
       kind: "choice",
       q: "Una empaquetadura de válvula, bien apretada, sigue perdiendo un poco. ¿Qué dice Kuphaldt que es lo correcto?",
-      options: [
-        "Cambiar la empaquetadura, no apretarla todavía más",
-        "Apretar las tuercas hasta que deje de gotear del todo",
-        "Echar grasa por fuera del vástago para sellarlo",
-        "Dejarla así, porque todas las empaquetaduras gotean",
-      ],
+      options: ["Cambiar la empaquetadura, no apretarla todavía más","Apretar las tuercas hasta que deje de gotear del todo","Echar grasa por fuera del vástago para sellarlo","Dejarla así, porque todas las empaquetaduras gotean"],
       answer: 0,
       explain: "Apretar de más aumenta el rozamiento y la desgasta antes. Si bien apretada sigue perdiendo, se sustituye, y es trabajo de mantenimiento.",
     },
@@ -272,12 +359,7 @@ Se anota lo que pasó y cuando pasó. Una válvula que estaba mal no se arregla 
     {
       kind: "choice",
       q: "Vas a alinear un trasvase del reactor al cristalizador. ¿Qué orden es el correcto?",
-      options: [
-        "Abro primero la válvula de fondo del reactor y luego las demás",
-        "Compruebo ramas cerradas y abro del destino hacia el origen",
-        "Abro todas a la vez desde el panel para ganar tiempo",
-        "Abro las válvulas y después compruebo dónde está el destino",
-      ],
+      options: ["Abro primero la válvula de fondo del reactor y luego las demás","Compruebo ramas cerradas y abro del destino hacia el origen","Abro todas a la vez desde el panel para ganar tiempo","Abro las válvulas y después compruebo dónde está el destino"],
       answer: 1,
       explain: "Primero se comprueba que las ramas están cerradas; luego, como práctica habitual, se abre desde el destino, de modo que al abrir la salida del origen el camino ya está completo. El orden exacto lo fija el procedimiento.",
     },

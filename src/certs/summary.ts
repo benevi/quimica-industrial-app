@@ -56,7 +56,7 @@ export function prepSummary(p: ExamPrep): PrepSummary {
     mocks: p.mocks.map((m) => ({ id: m.id, title: m.title, pass: m.pass, scale: m.scale })),
     cases: cases.filter((c) => p.units.some((u) => u.key === c.unit)).map((c) => c.id),
     ids: [...prepIds(p)],
-    practice: p.certId === "sap-pp" ? "sap" : "plant",
+    practice: p.certId === "sap-pp" ? "none" : "plant",
   };
 }
 

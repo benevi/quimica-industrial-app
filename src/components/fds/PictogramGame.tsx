@@ -32,7 +32,7 @@ export function PictogramGame() {
 
   if (!code)
     return (
-      <div className="rounded-[var(--radius)] border border-line bg-surface p-5 sm:p-6" role="status">
+      <div className="rounded-[var(--radius-lg)] border border-line bg-surface p-5 shadow-[var(--shadow)] sm:p-7" role="status">
         <p className="t-h3">
           {right} de {codes.length} pictogramas reconocidos
         </p>
@@ -52,7 +52,7 @@ export function PictogramGame() {
     );
 
   return (
-    <div className="rounded-[var(--radius)] border border-line bg-surface p-5 sm:p-6">
+    <div className="rounded-[var(--radius-lg)] border border-line bg-surface p-5 shadow-[var(--shadow)] sm:p-7">
       <p className="text-sm text-muted">
         Pictograma {i + 1} de {codes.length} · {right} aciertos
       </p>
@@ -75,7 +75,7 @@ export function PictogramGame() {
                   setPick(c);
                   if (c === code) setRight((x) => x + 1);
                 }}
-                className={`flex items-start justify-between gap-2 rounded-md border px-3 py-2.5 text-left text-sm ${cls}`}
+                className={`flex items-start justify-between gap-2 rounded-[var(--radius)] border px-3 py-2.5 text-left text-sm ${cls}`}
               >
                 <span>{pictograms[c].means}</span>
                 {/* Además del color, una palabra: la respuesta correcta y la tuya se distinguen sin ver colores */}
@@ -85,7 +85,7 @@ export function PictogramGame() {
             );
           })}
           {pick && (
-            <div className="mt-1 rounded-md bg-soft px-3 py-2.5 text-sm" role="status">
+            <div className="mt-1 rounded-[var(--radius)] bg-soft px-3 py-2.5 text-sm" role="status">
               <strong>
                 <span className="font-mono">{code}</span> · {pictograms[code].name}
               </strong>{" "}

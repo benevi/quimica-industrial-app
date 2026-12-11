@@ -63,7 +63,6 @@ export const blocks: Block[] = [
     question: "¿Dónde viven los datos del lote y cómo se demuestra que son fiables?",
     description: "SAP/ERP, LIMS, MES, SCADA, integridad de datos ALCOA+, Part 11, Anexo 11 y validación GAMP 5.",
     levels: [18, 19, 20, 21],
-    practice: [{ href: "/sap", label: "Simulador ERP tipo SAP" }],
   },
 ];
 

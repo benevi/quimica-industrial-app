@@ -1,16 +1,45 @@
 import type { Lesson } from "./types";
 
-export const emergenciasYResiduosAFondo: Lesson = {
-  slug: "emergencias-y-residuos-a-fondo",
+export const emergenciasYResiduos: Lesson = {
+  slug: "emergencias-y-residuos",
   level: 15,
-  order: 11,
-  title: "Almacenamiento, emergencias y residuos a fondo: del bidón que llega al residuo que sale",
-  titleEn: "Storage, emergencies and waste in depth: from the incoming drum to the outgoing waste",
-  minutes: 40,
-  summary:
-    "Por qué no se guarda todo junto, qué exige el Reglamento de almacenamiento, cómo se leen las señales, qué extintor sirve para cada fuego, cómo se actúa en un vertido o una salpicadura y qué obliga la ley de residuos, con sus cuentas.",
+  order: 6,
+  title: "Emergencias, vertidos y residuos",
+  titleEn: "Emergencies, spills and waste management",
+  minutes: 47,
+  summary: "Por qué no se guarda todo junto, qué exige el Reglamento de almacenamiento, cómo se leen las señales, qué extintor sirve para cada fuego, cómo se actúa en un vertido o una salpicadura y qué obliga la ley de residuos, con sus cuentas.",
   body: `
-En las lecciones anteriores viste la etiqueta, la ficha de datos de seguridad (FDS) y los pasos básicos ante un vertido. Aquí seguimos el camino completo de un producto: llega en un bidón, se guarda, puede dar un susto y sale como residuo. Casi todo lo que ves por el camino (el cubeto, la ducha, la etiqueta del residuo) sale de una norma.
+### Plan de emergencia
+Cada planta tiene un **plan de autoprotección** con alarmas, rutas de evacuación, **puntos de reunión** y equipos de intervención. Las plantas con grandes cantidades de sustancias peligrosas están además afectadas por la normativa **Seveso** (en España, RD 840/2015). Lo que debes saber desde el primer día:
+- Dónde están las **salidas**, el **punto de reunión**, los **extintores**, las **duchas de emergencia** y los **lavaojos**.
+- Cómo suena cada **alarma** y a quién llamar.
+
+### Salpicaduras en ojos o piel
+- **Lavaojos** o **ducha de emergencia** inmediatamente, al menos **15 minutos** (el INSST, Instituto Nacional de Seguridad y Salud en el Trabajo, habla de 15 a 20 como mínimo; en los ojos, a menudo 20), quitándose la ropa contaminada.
+- Pedir ayuda y atención médica con la FDS (ficha de datos de seguridad) del producto.
+
+### Vertidos (*spills*)
+1. **Avisar** y alejar a las personas; si es grande, inflamable o tóxico, activar la emergencia.
+2. Si el producto es **inflamable**: quitar las **fuentes de ignición** (nada de chispas, equipos no aptos ni superficies calientes) y **ventilar**.
+3. **EPI** (equipo de protección individual) adecuado antes de acercarse: el que indique la sección 8 de la FDS para ese producto, también el tipo de guante y la protección respiratoria.
+4. **Contener**: cerrar la fuente si es seguro, rodear con material absorbente o barreras, proteger los **sumideros** (desagües).
+5. **Absorber** con el material indicado (no usar serrín con oxidantes).
+6. Recoger como **residuo peligroso** y limpiar.
+7. Registrar el incidente.
+
+### Residuos (*waste*)
+Regulados por la **Ley 7/2022** de residuos y codificados con la **Lista Europea de Residuos** (*LER*). Reglas básicas:
+- **Segregar**: disolventes **halogenados** (con cloro, como el diclorometano) separados de los **no halogenados**; ácidos separados de bases; oxidantes separados de orgánicos.
+- **Nunca mezclar** residuos incompatibles: pueden reaccionar, calentarse o liberar gases tóxicos.
+- Envases **etiquetados** con el contenido y el pictograma; cerrados.
+- **Aguas madre** y residuos acuosos a la planta de tratamiento o al gestor autorizado, nunca al desagüe sin autorización.
+
+### Emisiones
+Los disolventes que escapan al aire (**COV**, compuestos orgánicos volátiles) están limitados (RD 117/2003). Por eso se condensan los venteos, se usan lavadores de gases (*scrubbers*) y oxidadores térmicos.
+
+---
+
+**A fondo.** En las lecciones anteriores viste la etiqueta, la ficha de datos de seguridad (FDS) y los pasos básicos ante un vertido. Aquí seguimos el camino completo de un producto: llega en un bidón, se guarda, puede dar un susto y sale como residuo. Casi todo lo que ves por el camino (el cubeto, la ducha, la etiqueta del residuo) sale de una norma.
 
 ### Parte 1. Por qué no se guarda todo junto
 En casa no mezclas lejía con salfumán: sale un gas que ahoga. En un almacén pasa lo mismo, a lo grande. El Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) da la norma general en su guía de buenas prácticas de almacenamiento (2023): solo se guardan juntos productos de la misma clase de peligro, y solo si no pueden reaccionar entre sí de forma peligrosa.
@@ -29,12 +58,12 @@ Dos productos son **incompatibles** (*incompatible*) cuando su mezcla provoca un
 Los productos que reaccionan con el agua se guardan lejos de los inflamables: un incendio se suele apagar con agua (NTP 237).
 
 ### Qué regula el Reglamento de almacenamiento
-El Real Decreto 656/2017 aprueba el Reglamento de almacenamiento de productos químicos. Su artículo 1 dice que fija las condiciones de seguridad de las instalaciones de almacenamiento, carga, descarga y trasiego de productos químicos peligrosos, es decir, los que el Reglamento CLP considera peligrosos. Dos matices del artículo 2:
+El Real Decreto 656/2017 aprueba el Reglamento de almacenamiento de productos químicos. Su artículo 1 dice que fija las condiciones de seguridad de las instalaciones de almacenamiento, carga, descarga y trasiego de productos químicos peligrosos, es decir, los que el Reglamento CLP (de clasificación, etiquetado y envasado, *Classification, Labelling and Packaging*) considera peligrosos. Dos matices del artículo 2:
 
 - No se aplica a las instalaciones integradas en las unidades de proceso. La nave de reactores no es un almacén.
 - No se aplica por debajo de ciertas cantidades.
 
-El detalle está en las instrucciones técnicas complementarias (ITC), llamadas MIE APQ. Las que tocan a una planta de principios activos:
+El detalle está en las instrucciones técnicas complementarias (ITC), llamadas MIE APQ (de almacenamiento de productos químicos). Las que tocan a una planta de principios activos:
 
 | ITC | Título en el BOE | Dónde la notas |
 |---|---|---|
@@ -202,6 +231,12 @@ Ese decreto solo trata del aire. Para el agua, la Ley de Aguas (artículo 100) p
 Esta lección sirve para entender por qué las cosas están como están. En planta mandan siempre el procedimiento vigente (SOP), el plan de emergencia de tu empresa y la ficha de datos de seguridad de cada producto.
 `,
   plant: `
+Al desconectar una manguera caen unos 2 L de metanol al suelo. El metanol es inflamable y tóxico, también a través de la piel. El operador avisa, comprueba que no hay fuentes de ignición cerca y que la extracción funciona, se pone el EPI que indica la ficha (gafas de montura integral y guantes de caucho butilo; el nitrilo fino solo aguanta salpicaduras breves), coloca un tapón sobre el sumidero cercano, absorbe con el kit de derrames, deposita el material en el contenedor de residuos sólidos contaminados con disolvente y comunica el incidente.
+
+---
+
+**A fondo.**
+
 Turno de tarde en el almacén de una planta ficticia de principios activos. Marta, operadora, recibe un palé con cuatro bidones de 200 L de tolueno para el intermedio ficticio KV-22. Mira la etiqueta (llama, H225) y los lleva al sector de inflamables, sobre un palé-cubeto. La placa del cubeto dice 250 L: cubre el bidón mayor (200 L) y supera el 10 % del total (80 L). Quedaba un hueco junto al agua oxigenada concentrada. No lo usa: es un comburente y va en otra zona.
 
 Al subir el último bidón, la horquilla de la carretilla perfora la chapa. Sale un hilo de tolueno que cae al cubeto. Marta sigue el orden PAS. Proteger: se aparta, para la carretilla y comprueba que no hay nada encendido cerca. Avisar: llama al jefe de turno, Íker, y dice dónde, qué producto y que no hay heridos. Es un conato: se puede dominar con los medios del sitio.
@@ -211,6 +246,13 @@ Con el equipo de la sección 8 de la ficha, Íker y ella meten el bidón dañado
 El absorbente va a un bidón de sólidos contaminados, con su etiqueta: código LER 15 02 02*, pictograma de llama y fecha de inicio de hoy. Íker abre el parte de incidente. El bidón dañado queda apartado e identificado hasta que el responsable decida su destino.
 `,
   batchRecord: `
+- Destino de aguas madre, lavados y destilados ("a residuo halogenado R-H", "a recuperación").
+- Incidentes durante el lote.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) y en los registros que la acompañan verás y anotarás:
 
 - **Materiales**: código, lote y cantidad de cada bidón que sacas del almacén. Si un envase llega dañado o sin etiqueta, no se usa: se anota y se avisa.
@@ -223,7 +265,15 @@ En la hoja de producción (*batch record*) y en los registros que la acompañan 
 
 Nunca se anota «sin incidencias» por costumbre. Si hubo un goteo, se escribe.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Qué hacer si algo sale mal y cómo se gestionan los residuos químicos." },
   terms: [
+    { es: "Plan de autoprotección", en: "Emergency response plan", def: "Documento con la organización y actuaciones ante emergencias." },
+    { es: "Punto de reunión", en: "Assembly point", def: "Lugar donde se concentra el personal tras evacuar." },
+    { es: "Lavaojos", en: "Eyewash station", def: "Equipo para lavar los ojos tras una salpicadura." },
+    { es: "Vertido / derrame", en: "Spill", def: "Escape accidental de un producto." },
+    { es: "Residuo peligroso", en: "Hazardous waste", def: "Residuo con propiedades peligrosas que requiere gestión especial." },
+    { es: "Disolvente halogenado", en: "Halogenated solvent", def: "Disolvente que contiene cloro, bromo o flúor." },
+    { es: "COV", en: "Volatile organic compounds (VOC)", def: "Sustancias orgánicas que se evaporan fácilmente al aire." },
     { es: "Incompatibilidad", en: "Incompatibility", def: "Situación en la que dos productos, al mezclarse, reaccionan de forma violenta, con calor o con gases inflamables o tóxicos. Obliga a guardarlos separados." },
     { es: "Instrucción técnica complementaria (ITC MIE APQ)", en: "Complementary technical instruction", def: "Cada una de las normas de detalle del Reglamento de almacenamiento de productos químicos; por ejemplo, la APQ-10 para recipientes móviles." },
     { es: "Cubeto de retención", en: "Bund / spill containment", def: "Cavidad capaz de retener el producto de los recipientes si hay un vertido o una fuga." },
@@ -231,15 +281,34 @@ Nunca se anota «sin incidencias» por costumbre. Si hubo un goteo, se escribe.
     { es: "Comburente", en: "Oxidiser", def: "Producto que aporta oxígeno y aviva un fuego. No se almacena junto a líquidos inflamables." },
     { es: "Agente extintor", en: "Extinguishing agent", def: "Sustancia que apaga el fuego: agua, espuma, polvo o dióxido de carbono. Cada uno sirve para unas clases de fuego." },
     { es: "Conato de emergencia", en: "Incipient emergency", def: "Situación de poca gravedad que se neutraliza con los medios y las personas del propio lugar de trabajo." },
-    { es: "Plan de autoprotección", en: "Emergency plan / self-protection plan", def: "Documento con la organización, los medios y los procedimientos para prevenir y responder a las emergencias." },
-    { es: "Punto de reunión", en: "Assembly point", def: "Lugar señalizado donde se concentra el personal al evacuar y donde se hace el recuento." },
     { es: "Proteger, avisar, socorrer (PAS)", en: "Protect, alert, assist", def: "Orden de actuación ante un accidentado: primero la seguridad, después la llamada y por último el auxilio." },
-    { es: "Residuo peligroso", en: "Hazardous waste", def: "Residuo con alguna característica de peligrosidad del anexo I de la Ley 7/2022; incluye los envases con restos de sustancias peligrosas." },
     { es: "Jerarquía de residuos", en: "Waste hierarchy", def: "Orden de prioridad legal: prevención, preparación para la reutilización, reciclado, otro tipo de valorización y eliminación." },
     { es: "Lista Europea de Residuos (LER)", en: "European List of Waste (LoW)", def: "Lista que da a cada residuo un código de seis cifras; el asterisco marca los peligrosos." },
     { es: "Compuestos orgánicos volátiles (COV)", en: "Volatile organic compounds (VOC)", def: "Compuestos orgánicos que se evaporan con facilidad, como los disolventes. Sus emisiones al aire están limitadas." },
   ],
   quiz: [
+    {
+      kind: "number",
+      q: "¿Cuántos minutos como mínimo debes lavar los ojos tras una salpicadura química?",
+      answer: 15,
+      tolerance: 0.001,
+      unit: "min",
+      explain: "Al menos 15 minutos de lavado continuo, y después atención médica.",
+    },
+    {
+      kind: "choice",
+      q: "¿Dónde va un residuo con diclorometano?",
+      options: ["Con los disolventes no halogenados","Con los disolventes halogenados","Al desagüe","A la basura normal"],
+      answer: 1,
+      explain: "El diclorometano contiene cloro: es un disolvente halogenado.",
+    },
+    {
+      kind: "choice",
+      q: "Ante un vertido, ¿qué proteges enseguida para que no llegue al medio ambiente?",
+      options: ["Las ventanas","Los sumideros y desagües","Los extintores","El techo"],
+      answer: 1,
+      explain: "Un vertido al desagüe contamina el agua y puede crear atmósferas inflamables en la red.",
+    },
     {
       kind: "number",
       q: "Un cubeto recoge 6 bidones de 200 L y 1 contenedor de 1000 L. Según la MIE APQ-10, ¿qué capacidad mínima de retención necesita?",
@@ -259,60 +328,35 @@ Nunca se anota «sin incidencias» por costumbre. Si hubo un goteo, se escribe.
     {
       kind: "choice",
       q: "Tienes que colocar un bidón de ácido clorhídrico. Queda un hueco en el cubeto de la sosa cáustica. ¿Qué haces?",
-      options: [
-        "Lo coloco ahí: los dos son corrosivos y comparten pictograma",
-        "Lo coloco ahí si el cubeto tiene capacidad para los dos",
-        "Lo llevo a otro cubeto: ácido y base reaccionan con violencia",
-        "Lo dejo en el pasillo hasta que alguien decida dónde va",
-      ],
+      options: ["Lo coloco ahí: los dos son corrosivos y comparten pictograma","Lo coloco ahí si el cubeto tiene capacidad para los dos","Lo llevo a otro cubeto: ácido y base reaccionan con violencia","Lo dejo en el pasillo hasta que alguien decida dónde va"],
       answer: 2,
       explain: "Ácidos fuertes y bases fuertes son incompatibles. La MIE APQ-10 exige, como mínimo, cubetos de retención separados; y nada se almacena en zonas de tránsito.",
     },
     {
       kind: "choice",
       q: "Ves una señal redonda, con fondo azul y un pictograma blanco de unas gafas. ¿Qué significa?",
-      options: [
-        "Es una obligación: hay que usar gafas en esa zona",
-        "Es una advertencia: hay riesgo de salpicaduras",
-        "Es una prohibición: no se puede entrar con gafas",
-        "Es de salvamento: indica dónde está el lavaojos",
-      ],
+      options: ["Es una obligación: hay que usar gafas en esa zona","Es una advertencia: hay riesgo de salpicaduras","Es una prohibición: no se puede entrar con gafas","Es de salvamento: indica dónde está el lavaojos"],
       answer: 0,
       explain: "Según el Real Decreto 485/1997, redonda con pictograma blanco sobre fondo azul es señal de obligación. La advertencia es triangular y amarilla; el salvamento, verde.",
     },
     {
       kind: "choice",
       q: "Arde un pequeño charco de disolvente junto a un cuadro eléctrico con tensión. ¿Qué agente extintor no debes usar?",
-      options: [
-        "Polvo ABC de un extintor apto para tensión eléctrica",
-        "Agua a chorro de la manguera más cercana al cuadro",
-        "Dióxido de carbono de un extintor con boquilla aislada",
-        "Polvo BC de un extintor apto para tensión eléctrica",
-      ],
+      options: ["Polvo ABC de un extintor apto para tensión eléctrica","Agua a chorro de la manguera más cercana al cuadro","Dióxido de carbono de un extintor con boquilla aislada","Polvo BC de un extintor apto para tensión eléctrica"],
       answer: 1,
       explain: "La tabla de la NTP 536 no recoge el agua a chorro para fuegos de líquidos (el chorro puede derramar el líquido ardiendo) y, con corriente eléctrica, no acepta ni el agua a chorro ni la espuma.",
     },
     {
       kind: "choice",
       q: "Vas a usar un extintor de polvo sobre un conato. ¿Hacia dónde diriges el chorro?",
-      options: [
-        "A la parte alta de las llamas, que es donde más calor hay",
-        "Al humo, para poder ver bien dónde está el fuego",
-        "Al techo, para que el polvo caiga sobre toda la zona",
-        "A la base de las llamas, con un movimiento de barrido",
-      ],
+      options: ["A la parte alta de las llamas, que es donde más calor hay","Al humo, para poder ver bien dónde está el fuego","Al techo, para que el polvo caiga sobre toda la zona","A la base de las llamas, con un movimiento de barrido"],
       answer: 3,
       explain: "La NTP 536 indica dirigir el chorro a la base de las llamas con movimiento de barrido, acercándose hasta dejar como mínimo un metro.",
     },
     {
       kind: "choice",
       q: "Un compañero recibe una salpicadura de sosa en la cara. Aplicando el orden PAS, ¿qué va primero?",
-      options: [
-        "Buscar la ficha de datos de seguridad en el ordenador",
-        "Llamar al 112 y esperar instrucciones sin tocarlo",
-        "Asegurarme de que ni él ni yo seguimos en peligro",
-        "Darle agua para beber y sentarlo lejos de la zona",
-      ],
+      options: ["Buscar la ficha de datos de seguridad en el ordenador","Llamar al 112 y esperar instrucciones sin tocarlo","Asegurarme de que ni él ni yo seguimos en peligro","Darle agua para beber y sentarlo lejos de la zona"],
       answer: 2,
       explain: "PAS es proteger, avisar y socorrer, en ese orden. Una vez sin peligro y dado el aviso, se lava con abundante agua 15 o 20 minutos como mínimo, usando la ducha o el lavaojos.",
     },
@@ -327,12 +371,7 @@ Nunca se anota «sin incidencias» por costumbre. Si hubo un goteo, se escribe.
     {
       kind: "choice",
       q: "Tras un lavado te sobran 30 L de diclorometano sucio. El bidón de «disolvente no halogenado» está al lado y casi vacío. ¿Qué haces?",
-      options: [
-        "Lo echo ahí: los dos son disolventes orgánicos usados",
-        "Lo llevo al envase de residuo halogenado y lo anoto",
-        "Lo diluyo con agua y lo vierto poco a poco al sumidero",
-        "Lo dejo en un cubo abierto para que se evapore solo",
-      ],
+      options: ["Lo echo ahí: los dos son disolventes orgánicos usados","Lo llevo al envase de residuo halogenado y lo anoto","Lo diluyo con agua y lo vierto poco a poco al sumidero","Lo dejo en un cubo abierto para que se evapore solo"],
       answer: 1,
       explain: "El diclorometano lleva cloro: es organohalogenado (LER 07 05 03*). La ley prohíbe mezclar o diluir residuos peligrosos, verter sin autorización y dejarlo evaporar es emitir compuestos orgánicos volátiles.",
     },

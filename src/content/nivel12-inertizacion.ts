@@ -1,16 +1,46 @@
 import type { Lesson } from "./types";
 
-export const inertizacionAFondo: Lesson = {
-  slug: "inertizacion-a-fondo",
+export const cargaEInertizacion: Lesson = {
+  slug: "carga-e-inertizacion",
   level: 12,
   order: 4,
-  title: "Inertización a fondo: por qué, cuánto y cómo se calcula",
-  titleEn: "Inerting in depth: why, how much and how to calculate it",
-  minutes: 30,
-  summary:
-    "Qué es la concentración límite de oxígeno, los tres métodos de inertización, la cuenta de los ciclos en presión absoluta, qué la estropea y por qué el nitrógeno también es un riesgo para ti.",
+  title: "Carga de materiales e inertización",
+  titleEn: "Charging and inerting",
+  minutes: 37,
+  summary: "Qué es la concentración límite de oxígeno, los tres métodos de inertización, la cuenta de los ciclos en presión absoluta, qué la estropea y por qué el nitrógeno también es un riesgo para ti.",
   body: `
-En la lección anterior viste que un reactor se llena de nitrógeno antes de cargar disolvente. Aquí vas a entender cuánto oxígeno queda después, cómo se calcula y qué puede echarlo a perder.
+### Antes de cargar
+1. Comprobar que el equipo está **limpio y liberado** (*clean, released*) y que la etiqueta de estado es correcta.
+2. Verificar que el material es el **correcto**: código, nombre, **lote** y estado **aprobado**.
+3. Comprobar la **báscula** (verificación diaria).
+4. Comprobar válvulas: que el fondo está cerrado y las líneas abiertas al sitio correcto.
+
+### Inertización (*inerting*)
+Muchos disolventes son **inflamables**. Para que haya fuego hacen falta tres cosas: **combustible + oxígeno + fuente de ignición** (el triángulo del fuego).
+Como no podemos quitar el combustible (el disolvente), **quitamos el oxígeno** llenando el reactor de **nitrógeno**.
+
+Métodos habituales:
+- **Barrido** (*sweep*): pasar nitrógeno de forma continua.
+- **Ciclos de vacío y nitrógeno** (*vacuum/N₂ purge cycles*): hacer vacío y romperlo con nitrógeno, varias veces.
+- **Ciclos de presión** (*pressure purge*): presurizar con N₂ y despresurizar.
+
+Se comprueba con un **medidor de oxígeno**. El límite lo fija cada procedimiento (son habituales valores como O₂ < 5 % o < 2 %) y sale de la **concentración límite de oxígeno** (*LOC, limiting oxygen concentration*): el porcentaje de oxígeno por debajo del cual esa sustancia ya no puede arder, haya la cantidad de vapor que haya. El LOC es distinto para cada sustancia, y la planta trabaja con un margen por debajo.
+
+**Cuánto baja el oxígeno en cada ciclo.** En un ciclo de vacío y nitrógeno, el oxígeno queda multiplicado por el cociente entre la presión baja y la presión alta, las dos en presión **absoluta**:
+
+> O₂ final = O₂ inicial × (P baja / P alta)ⁿ, con n el número de ciclos
+
+Ejemplo: se parte de aire (21 % de O₂), se hace vacío hasta 200 mbar absolutos y se rompe con nitrógeno hasta 1000 mbar. Cada ciclo multiplica por 200 / 1000 = 0,2. Tras un ciclo queda 4,2 %; tras dos, 0,84 %. Si el vacío es peor (por ejemplo 500 mbar), cada ciclo solo multiplica por 0,5 y hacen falta más ciclos. Al abrir la boca de hombre entra aire y parte de la inertización se pierde.
+
+### Electricidad estática (*static electricity*)
+Al verter líquidos o polvos se generan cargas que pueden dar una chispa. Por eso: **pinzas de puesta a tierra** (*earthing / grounding clamps*) en bidones y contenedores, y cargas de sólidos inflamables con sistemas cerrados.
+
+### Orden de carga
+El orden importa: no es lo mismo echar ácido sobre agua que agua sobre ácido. Sigue **exactamente** el orden de la hoja.
+
+---
+
+**A fondo.** Arriba viste que un reactor se llena de nitrógeno antes de cargar disolvente. Aquí vas a entender cuánto oxígeno queda después, cómo se calcula y qué puede echarlo a perder.
 
 ### El punto de partida, en dos líneas
 Para que haya fuego hacen falta tres cosas a la vez: combustible, oxígeno y una fuente de ignición. La inertización quita el lado del oxígeno: se cambia el aire del equipo por nitrógeno, un gas que en las condiciones de uso no reacciona con nada.
@@ -183,21 +213,37 @@ Reglas para ti:
 Los números de esta lección sirven para entender. En planta manda siempre el procedimiento vigente (SOP): el método, las presiones, el número de ciclos y el límite de oxígeno son los que diga tu hoja.
 `,
   plant: `
-Turno de mañana. Vas a preparar el reactor R-204 para cargar tolueno en el lote del intermedio ficticio AX-22. La hoja dice: *«Inertizar R-204 con 3 ciclos de vacío hasta 150 mbar abs, rompiendo con nitrógeno hasta 1000 mbar abs. Verificar O₂ ≤ 2,0 % con el analizador AI-204. Mantener con nitrógeno.»*
+La hoja dice: *"Inertizar R-102 con 3 ciclos vacío/N₂. Verificar O₂ < 5 %. Cargar 450 kg de tolueno."*
 
-Haces la cuenta de cabeza para saber qué esperar: el factor es 150 / 1000 = 0,15. Del 21 % pasarías a 3,15 %, luego a 0,47 % y al final a 0,07 %.
+Haces los tres ciclos, el medidor marca 2,1 % O₂. Lo anotas con hora y firma. Conectas la pinza de tierra al contenedor de tolueno antes de bombear.
 
-Cierras boca de hombre y válvula de fondo, arrancas el vacío y llegas a 150 mbar abs. Rompes con nitrógeno. Repites dos veces más y anotas la presión alcanzada en cada ciclo. Mides: el AI-204 marca 3,8 %.
+---
 
-No cuadra. Esperabas en torno al 0,07 % y tienes unas cincuenta veces más. No cargas. Haces vacío otra vez, aíslas el reactor y miras el vacuómetro: la presión sube sola, poco a poco. Está entrando aire.
+**A fondo.**
+
+Turno de mañana. Vas a preparar el reactor R-204 para cargar tolueno en el lote del intermedio ficticio AX-22. La hoja dice: *«Inertizar R-204 con 3 ciclos de vacío hasta 200 mbar abs, rompiendo con nitrógeno hasta 1000 mbar abs. Verificar O₂ ≤ 2,0 % con el analizador AI-204. Mantener con nitrógeno.»*
+
+Haces la cuenta de cabeza para saber qué esperar: el factor es 200 / 1000 = 0,2. Del 21 % pasarías a 4,2 %, luego a 0,84 % y al final a 0,17 %.
+
+Cierras boca de hombre y válvula de fondo, arrancas el vacío y llegas a 200 mbar abs. Rompes con nitrógeno. Repites dos veces más y anotas la presión alcanzada en cada ciclo. Mides: el AI-204 marca 3,8 %.
+
+No cuadra. Esperabas en torno al 0,17 % y tienes unas veinte veces más. No cargas. Haces vacío otra vez, aíslas el reactor y miras el vacuómetro: la presión sube sola, poco a poco. Está entrando aire.
 
 Avisas a la jefa de turno. Mantenimiento encuentra la junta de la boca de hombre mal asentada y la recoloca. Repites los tres ciclos: ahora la presión se mantiene con el reactor aislado y el analizador marca 0,2 %. Cumple.
 
-Anotas las dos medidas, la primera también, con su hora, y la incidencia. Dejas el reactor con nitrógeno, conectas la pinza de tierra y empiezas la carga de tolueno.
+Anotas las dos medidas, la primera también, con su hora, y la incidencia. Dejas el reactor con nitrógeno, compruebas la puesta a tierra de la línea y empiezas la carga de tolueno, que baja por gravedad desde el tanque de cabeza HT-211.
 
 En ningún momento te has asomado a la boca de hombre para «ver qué pasa».
 `,
   batchRecord: `
+- Número de ciclos de inertización y % O₂ medido.
+- Material: código, lote, cantidad teórica y real, quién carga y quién verifica.
+- Comprobación de puesta a tierra.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) verás una instrucción con cuatro datos: método, número de ciclos, presiones (fíjate en si son absolutas o manométricas) y límite de oxígeno. Y casillas para anotar:
 
 - **Equipo**: código del reactor (p. ej. R-204) y del analizador de oxígeno usado (p. ej. AI-204), con su calibración vigente.
@@ -211,7 +257,13 @@ En la hoja de producción (*batch record*) verás una instrucción con cuatro da
 
 Nunca se anota el valor esperado por el cálculo: se anota lo que marca el instrumento.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Cómo se cargan sólidos y líquidos de forma segura y por qué se trabaja con nitrógeno." },
   terms: [
+    { es: "Inertizar", en: "Inert / purge", def: "Sustituir el aire de un equipo por un gas inerte (nitrógeno) para evitar incendios." },
+    { es: "Triángulo del fuego", en: "Fire triangle", def: "Combustible, oxígeno y fuente de ignición: los tres elementos necesarios para el fuego." },
+    { es: "Puesta a tierra", en: "Earthing / grounding", def: "Conexión eléctrica que descarga la electricidad estática." },
+    { es: "Equipo liberado", en: "Released equipment", def: "Equipo limpio y autorizado para usarse en el siguiente lote." },
+    { es: "Atmósfera explosiva", en: "Explosive atmosphere (ATEX)", def: "Mezcla de aire con gases, vapores o polvos que puede explotar." },
     { es: "Concentración límite de oxígeno", en: "Limiting oxygen concentration (LOC)", def: "Porcentaje de oxígeno por debajo del cual una mezcla con una sustancia inflamable ya no puede arder. Es distinto para cada sustancia y situación." },
     { es: "Margen de seguridad", en: "Safety margin", def: "Diferencia entre el límite de oxígeno con el que trabaja la planta y la concentración límite de la sustancia. Cubre errores de medida, mala mezcla y entradas de aire." },
     { es: "Presión absoluta", en: "Absolute pressure (bar a, mbar abs)", def: "Presión contada desde el vacío total. Es la que se usa en la cuenta de los ciclos." },
@@ -228,13 +280,29 @@ Nunca se anota el valor esperado por el cálculo: se anota lo que marca el instr
   quiz: [
     {
       kind: "choice",
+      q: "¿Para qué se inertiza un reactor con nitrógeno?",
+      options: ["Para enfriarlo","Para quitar el oxígeno y evitar incendios","Para limpiarlo","Para que pese menos"],
+      answer: 1,
+      explain: "Sin oxígeno suficiente, el disolvente no puede arder aunque haya una chispa.",
+    },
+    {
+      kind: "choice",
+      q: "Después de inertizar, el medidor marca 7 % O₂ y el límite es 5 %. ¿Qué haces?",
+      options: ["Cargo igualmente, es casi lo mismo","Anoto 5 %","No cargo; repito la inertización según el procedimiento y, si no baja, aviso","Abro la boca de hombre para ventilar"],
+      answer: 2,
+      explain: "No se continúa fuera de límite. Se repite lo que diga el procedimiento y se comunica si no se consigue.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué tres elementos forman el triángulo del fuego?",
+      options: ["Agua, aire y calor","Combustible, oxígeno y fuente de ignición","Nitrógeno, oxígeno y vapor","Presión, temperatura y tiempo"],
+      answer: 1,
+      explain: "Si falta uno de los tres, no hay fuego.",
+    },
+    {
+      kind: "choice",
       q: "¿Qué es la concentración límite de oxígeno de un disolvente?",
-      options: [
-        "El oxígeno que tiene el aire normal de la sala, un 21 %",
-        "El oxígeno mínimo que necesita una persona para respirar",
-        "El oxígeno por debajo del cual su vapor ya no puede arder",
-        "El oxígeno que lleva disuelto el disolvente en el bidón",
-      ],
+      options: ["El oxígeno que tiene el aire normal de la sala, un 21 %","El oxígeno mínimo que necesita una persona para respirar","El oxígeno por debajo del cual su vapor ya no puede arder","El oxígeno que lleva disuelto el disolvente en el bidón"],
       answer: 2,
       explain: "Por debajo de ese porcentaje de oxígeno la mezcla no arde, haya el vapor que haya. La planta trabaja con un margen de seguridad por debajo.",
     },
@@ -265,12 +333,7 @@ Nunca se anota el valor esperado por el cálculo: se anota lo que marca el instr
     {
       kind: "choice",
       q: "Has hecho los ciclos y el manómetro marca la presión de nitrógeno correcta. ¿Qué te dice eso del oxígeno?",
-      options: [
-        "Nada: la presión no distingue oxígeno de nitrógeno; hay que medirlo",
-        "Que está por debajo del límite, porque la presión es la de la hoja",
-        "Que está al 21 %, porque el manómetro mide siempre el aire que hay",
-        "Que el reactor ya no tiene nada de oxígeno y se puede cargar ya",
-      ],
+      options: ["Nada: la presión no distingue oxígeno de nitrógeno; hay que medirlo","Que está por debajo del límite, porque la presión es la de la hoja","Que está al 21 %, porque el manómetro mide siempre el aire que hay","Que el reactor ya no tiene nada de oxígeno y se puede cargar ya"],
       answer: 0,
       explain: "Un manómetro no distingue entre oxígeno, vapores y nitrógeno. La prueba de la inertización es la lectura del medidor de oxígeno.",
     },
@@ -293,12 +356,7 @@ Nunca se anota el valor esperado por el cálculo: se anota lo que marca el instr
     {
       kind: "choice",
       q: "Tras inertizar, el medidor marcaba 0,8 % de O₂. Después se abre la boca de hombre para cargar un sólido. ¿Qué haces antes de cargar el disolvente?",
-      options: [
-        "Nada más: el 0,8 % ya está anotado y sigue siendo válido",
-        "Inertizo y mido de nuevo según el procedimiento, y lo anoto",
-        "Anoto el valor que da el cálculo de los ciclos, sin medir",
-        "Me asomo a la boca de hombre para ver si ha entrado aire",
-      ],
+      options: ["Nada más: el 0,8 % ya está anotado y sigue siendo válido","Inertizo y mido de nuevo según el procedimiento, y lo anoto","Anoto el valor que da el cálculo de los ciclos, sin medir","Me asomo a la boca de hombre para ver si ha entrado aire"],
       answer: 1,
       explain: "Al abrir entra aire y el sólido arrastra más. La medida anterior ya no vale: se vuelve a inertizar y a medir según el procedimiento, y se anota el valor real.",
     },
@@ -313,12 +371,7 @@ Nunca se anota el valor esperado por el cálculo: se anota lo que marca el instr
     {
       kind: "choice",
       q: "Ves a un compañero desplomado junto a la boca de hombre abierta de un reactor inertizado. ¿Qué haces?",
-      options: [
-        "Entro deprisa aguantando la respiración y lo saco yo mismo",
-        "Meto la cabeza por la boca de hombre para ver si respira",
-        "Espero unos minutos a que el nitrógeno se vaya por sí solo",
-        "Doy la alarma y no entro sin equipo de respiración autónomo",
-      ],
+      options: ["Entro deprisa aguantando la respiración y lo saco yo mismo","Meto la cabeza por la boca de hombre para ver si respira","Espero unos minutos a que el nitrógeno se vaya por sí solo","Doy la alarma y no entro sin equipo de respiración autónomo"],
       answer: 3,
       explain: "El nitrógeno no avisa y bastan dos bocanadas para perder el conocimiento. Quien entra sin equipo de respiración autónomo se convierte en la segunda víctima: primero se da la alarma.",
     },

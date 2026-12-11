@@ -44,6 +44,7 @@ Documentos leídos:
 | 1 m/s en 50 mm = 7,07 m³/h, unos 118 L/min | Cálculo (7,0686; 117,8) | Cálculo |
 | A más velocidad, más carga estática; máximo 7 m/s con líquidos de elevada resistividad; menos de 1 m/s con suspensiones de sólidos en líquidos inflamables | NTP 225, apartado «Control de la velocidad de flujo» | Leído |
 | Viscosidad: resistencia a fluir; unidad Pa·s | RD 2032/2009 («viscosidad dinámica: pascal segundo, Pa s») | Leído (unidad). La definición es de libro de texto |
+| Corrección 02/12/2026 (revisión técnica niveles 8 a 11): la unidad se nombra «pascal segundo» (producto), no «pascales por segundo» | RD 2032/2009 («viscosidad dinámica: pascal segundo, Pa s»); coherente con `densidad-y-viscosidad-a-fondo` | Leído (unidad); el texto anterior decía «pascales por segundo», que sería Pa/s |
 | 1 mPa·s = 1 cP | Libro de texto (1 P = 0,1 Pa·s) | No leído en fuente; conversión estándar |
 | La viscosidad de los líquidos baja al calentar | Libro de texto | Cualitativo, sin cifra |
 | Un líquido más viscoso filtra y se bombea peor | Libro de texto; coherente con `filtros-a-fondo` (ley de Darcy: caudal inversamente proporcional a la viscosidad) | Repo |

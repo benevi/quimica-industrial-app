@@ -1,16 +1,44 @@
 import type { Lesson } from "./types";
 
-export const atomosAFondo: Lesson = {
-  slug: "atomos-a-fondo",
+export const atomosYTablaPeriodica: Lesson = {
+  slug: "atomos-y-tabla-periodica",
   level: 1,
-  order: 4,
-  title: "Átomos y tabla periódica a fondo: de qué está hecho todo",
-  titleEn: "Atoms and the periodic table in depth: what everything is made of",
-  minutes: 36,
-  summary:
-    "Qué hay dentro de un átomo, cómo se leen sus números, qué son los isótopos y los iones, por qué la tabla periódica es un mapa del comportamiento de los elementos, cómo se cuentan los átomos de una fórmula y por qué el paladio de un catalizador acaba siendo una impureza vigilada.",
+  order: 3,
+  title: "Átomos y tabla periódica",
+  titleEn: "Atoms and the periodic table",
+  minutes: 46,
+  summary: "Qué hay dentro de un átomo, cómo se leen sus números, qué son los isótopos y los iones, por qué la tabla periódica es un mapa del comportamiento de los elementos, cómo se cuentan los átomos de una fórmula y por qué el paladio de un catalizador acaba siendo una impureza vigilada.",
   body: `
-En la lección «Átomos y tabla periódica» viste que la materia está hecha de átomos, que cada elemento tiene un símbolo y que la tabla da la masa atómica. Aquí vas a abrir el átomo, leer sus números y entender por qué el sodio, el cloro o el paladio se comportan como lo hacen en la planta.
+### El átomo (*atom*)
+La pieza más pequeña de un elemento. Tiene:
+- **Núcleo** con **protones** (+) y **neutrones** (sin carga).
+- **Electrones** (−) alrededor. Son los que participan en las reacciones.
+
+### Elemento (*element*)
+Tipo de átomo definido por su número de protones (**número atómico**, Z). Hay 118; en farmacia se usan pocos:
+
+| Símbolo | Elemento | Z | Masa atómica (u) |
+|---|---|---|---|
+| H | Hidrógeno (*hydrogen*) | 1 | 1,008 |
+| C | Carbono (*carbon*) | 6 | 12,011 |
+| N | Nitrógeno (*nitrogen*) | 7 | 14,007 |
+| O | Oxígeno (*oxygen*) | 8 | 15,999 |
+| Na | Sodio (*sodium*) | 11 | 22,990 |
+| S | Azufre (*sulfur*) | 16 | 32,06 |
+| Cl | Cloro (*chlorine*) | 17 | 35,45 |
+| K | Potasio (*potassium*) | 19 | 39,098 |
+| Pd | Paladio (*palladium*) | 46 | 106,42 |
+
+El paladio aparece como **catalizador** (*catalyst*: una sustancia que acelera una reacción sin gastarse) en las hidrogenaciones, reacciones que añaden hidrógeno a una molécula. La masa atómica, en gramos, es también lo que pesa un mol de átomos: lo verás en «El mol: contar moléculas pesando».
+
+### La tabla periódica (*periodic table*)
+- **Filas** (periodos) y **columnas** (grupos). Los de una misma columna se comportan parecido.
+- Izquierda: **metales** (Na, K reaccionan con agua). Derecha: **no metales** (O, N, Cl). Última columna: **gases nobles**, casi no reaccionan.
+- En cada casilla, el número decimal es la **masa atómica**: la usarás para calcular masas molares.
+
+---
+
+**A fondo.** Arriba viste que la materia está hecha de átomos, que cada elemento tiene un símbolo y que la tabla da la masa atómica. Aquí vas a abrir el átomo, leer sus números y entender por qué el sodio, el cloro o el paladio se comportan como lo hacen en la planta.
 
 ### Parte 1. El átomo por dentro
 El acero del reactor, el disolvente o el producto del secadero están hechos de **átomos** (*atoms*). Un átomo tiene dos zonas:
@@ -122,7 +150,7 @@ Al formar un ion **cambian los electrones, nunca los protones**. Na⁺ sigue sie
 Tres situaciones donde mandan los iones:
 
 - **Aguas madres** (*mother liquors*). Si se neutraliza ácido clorhídrico con sosa, HCl + NaOH da NaCl + H₂O. La sal queda disuelta como Na⁺ y Cl⁻ en las aguas madres y en el filtrado de la centrífuga; por eso la torta se lava.
-- **Agua dura** (*hard water*). El calcio y el magnesio del agua de red dejan cal al calentar. «Agua farmacéutica a fondo» explica cómo el descalcificador los cambia por sodio.
+- **Agua dura** (*hard water*). El calcio y el magnesio del agua de red dejan cal al calentar. «Agua: potable, purificada y para inyectables» explica cómo el descalcificador los cambia por sodio.
 - **Conductividad** (*conductivity*). El agua pura casi no conduce la electricidad; la conducen los iones. Si sube la conductividad del agua purificada, hay sales donde no debería (misma lección).
 
 H⁺ y OH⁻ tienen su propia lección: «Ácidos, bases y pH».
@@ -171,10 +199,10 @@ El hidrógeno va arriba del grupo 1 por su único electrón, pero es un gas y no
 - **Metales alcalinos con agua.** La nota técnica NTP 237 del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) explica que litio, sodio y potasio descomponen el agua con rapidez: forman el hidróxido y liberan hidrógeno, un gas inflamable, con mucho calor. Con el potasio, ese calor basta para inflamar el hidrógeno, y si el metal está troceado el peligro aumenta. El potasio, más abajo en el grupo, reacciona con más violencia. Según la misma nota, magnesio y calcio hacen algo parecido con menos vigor.
 - **Halógenos.** Con 7 electrones de valencia, tienden mucho a ganar uno. La misma NTP recoge, por ejemplo, que el flúor reacciona violentamente con el agua y forma ácido fluorhídrico.
 
-Lo peligroso es el elemento libre o ciertos compuestos, no el elemento en cualquier forma: el sodio metálico reacciona con el agua; el Na⁺ de la sal común, no. Cómo se almacenan estos productos lo verás en «Almacenamiento, emergencias y residuos a fondo», y cómo leer sus peligros en «Pictogramas, frases H y P y fichas de datos de seguridad».
+Lo peligroso es el elemento libre o ciertos compuestos, no el elemento en cualquier forma: el sodio metálico reacciona con el agua; el Na⁺ de la sal común, no. Cómo se almacenan estos productos lo verás en «Emergencias, vertidos y residuos», y cómo leer sus peligros en «Pictogramas, frases H y P y fichas de datos de seguridad».
 
 ### Parte 8. Metales que no deben quedarse en el producto
-El paladio o el platino aceleran una reacción y, en principio, no se consumen, pero un poco de metal puede quedarse en el producto, y el paciente no gana nada con él. De eso trata la guía **ICH Q3D** de impurezas elementales (*elemental impurities*). En «Impurezas en el API» (nivel 3) volverás a encontrarla; aquí miramos dentro de su revisión 2, de 2022, con el ojo de la tabla periódica.
+El paladio o el platino aceleran una reacción y, en principio, no se consumen, pero un poco de metal puede quedarse en el producto, y el paciente no gana nada con él. De eso trata la guía **ICH Q3D** (del Consejo Internacional de Armonización, *International Council for Harmonisation*) de impurezas elementales (*elemental impurities*). En «Impurezas en el API» (nivel 3; API es el principio activo farmacéutico, *Active Pharmaceutical Ingredient*) volverás a encontrarla; aquí miramos dentro de su revisión 2, de 2022, con el ojo de la tabla periódica.
 
 **De dónde vienen.** La guía nombra cuatro fuentes: elementos añadidos a propósito, como los catalizadores; los que traen el principio activo, el agua o los excipientes; lo que aportan los equipos de fabricación; y lo que pasa desde el envase.
 
@@ -220,6 +248,12 @@ Cómo se pasa de una fórmula a los kilos del reactor es el tema de «El mol: co
 En planta manda siempre el procedimiento vigente (SOP): las fórmulas, cargas, límites y precauciones de tu producto son las que figuran en él y en la hoja de producción.
 `,
   plant: `
+En una ficha de seguridad lees "hidruro de sodio (NaH)". Es un **hidruro**: lleva hidrógeno en una forma muy reactiva (H⁻) que, al tocar el agua, la descompone con violencia y desprende hidrógeno inflamable. El peligro viene de esa parte del compuesto, no solo de que lleve sodio: la sal común (NaCl) también lleva sodio y es inofensiva. El sodio metálico, que está a la izquierda de la tabla, sí reacciona con el agua por su cuenta. Por eso se maneja en atmósfera de nitrógeno y sin humedad.
+
+---
+
+**A fondo.**
+
 Lote de ejemplo del intermedio ficticio INT-27 en la planta ficticia de la lección. En el reactor RX-305 se hace una hidrogenación con paladio sobre carbón (Pd/C) como catalizador. Al terminar, la hoja manda pasar la mezcla por el filtro de cartucho FL-306 para retener el catalizador. Lucía, la operadora, comprueba el número de cartucho, anota la presión diferencial al inicio y al final y guarda la muestra del filtrado para el laboratorio. El análisis de paladio no lo hace ella, pero sabe por qué existe: el paladio es un elemento de la clase 2B de ICH Q3D, añadido a propósito, y un cartucho roto lo dejaría pasar al producto.
 
 En el paso siguiente, en el reactor RX-310, se neutraliza el exceso de ácido clorhídrico con sosa. La hoja indica añadirla despacio controlando la temperatura. Al terminar se forma cloruro de sodio, que queda disuelto como iones Na⁺ y Cl⁻. El producto cristaliza y se separa en la centrífuga CF-312. Las aguas madres, cargadas de sal, van al depósito de residuos que marca la hoja, y la torta se lava con agua purificada para arrastrar la sal que queda. Al final del lavado, Lucía toma una muestra del líquido de lavado para comprobar la conductividad (control de ejemplo): si sigue alta, quedan iones en la torta y hay que seguir lavando según el procedimiento.
@@ -227,6 +261,14 @@ En el paso siguiente, en el reactor RX-310, se neutraliza el exceso de ácido cl
 Al revisar la lista de materiales encuentra «(NH₄)₂SO₄». Cuenta: 2 nitrógenos, 8 hidrógenos, 1 azufre y 4 oxígenos. Coincide con la etiqueta del saco. Todo el proceso, los equipos y el producto son ficticios.
 `,
   batchRecord: `
+- Fórmulas de reactivos (NaOH, HCl, Pd/C…) en la lista de materiales.
+- Masas molares en el cálculo de cargas.
+- Avisos de seguridad ligados al elemento (metales reactivos, halógenos).
+
+---
+
+**A fondo.**
+
 - **Lista de materiales**: nombre, fórmula y código interno de cada reactivo (por ejemplo, NaOH, HCl, Pd/C, (NH₄)₂SO₄). Comprueba que la fórmula de la etiqueta coincide con la de la hoja antes de cargar.
 - **Masas y cantidades**: las cargas se han calculado con masas atómicas y fórmulas; tú anotas lo pesado o dosificado real, con unidad, y la verificación por segunda persona si la pide la hoja.
 - **Catalizador**: lote del catalizador, cantidad cargada, cómo se retiró (filtro y número de cartucho), presiones del filtro y muestra para análisis de metal residual.
@@ -235,7 +277,13 @@ Al revisar la lista de materiales encuentra «(NH₄)₂SO₄». Cuenta: 2 nitr�
 - **Seguridad**: avisos ligados al elemento (metales reactivos con el agua, halógenos, catalizador que no debe secarse), con la referencia a la ficha de datos de seguridad.
 - **Anomalías**: cualquier fórmula que no coincida, etiqueta dudosa o resultado fuera de rango se anota y se comunica antes de seguir.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "De qué está hecha la materia y cómo leer la tabla periódica para sacar la masa atómica." },
   terms: [
+    { es: "Átomo", en: "Atom", def: "Unidad más pequeña de un elemento." },
+    { es: "Elemento", en: "Element", def: "Sustancia formada por un solo tipo de átomo." },
+    { es: "Número atómico", en: "Atomic number (Z)", def: "Número de protones del núcleo." },
+    { es: "Masa atómica", en: "Atomic mass", def: "Masa media de un átomo del elemento, en unidades de masa atómica (u). El mismo número, en gramos, es lo que pesa un mol de esos átomos (g/mol)." },
+    { es: "Catalizador", en: "Catalyst", def: "Sustancia que acelera una reacción sin consumirse." },
     { es: "Protón", en: "Proton", def: "Partícula del núcleo con carga positiva +1. Su número (Z) identifica al elemento." },
     { es: "Neutrón", en: "Neutron", def: "Partícula del núcleo sin carga, con una masa parecida a la del protón." },
     { es: "Electrón", en: "Electron", def: "Partícula de la corteza con carga negativa −1 y muy poca masa. Interviene en las reacciones." },
@@ -252,6 +300,28 @@ Al revisar la lista de materiales encuentra «(NH₄)₂SO₄». Cuenta: 2 nitr�
     { es: "Exposición diaria permitida", en: "Permitted daily exposure (PDE)", def: "Según ICH Q3D, cantidad máxima aceptable de una impureza elemental que se puede tomar al día con un medicamento." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "¿Qué partículas del átomo participan en las reacciones químicas?",
+      options: ["Protones","Neutrones","Electrones","Ninguna"],
+      answer: 2,
+      explain: "Las reacciones consisten en cambios en cómo se reparten los electrones.",
+    },
+    {
+      kind: "choice",
+      q: "¿Cuál es el símbolo del cloro?",
+      options: ["C","Cl","Co","Ch"],
+      answer: 1,
+      explain: "Cl. C es carbono y Co es cobalto.",
+    },
+    {
+      kind: "number",
+      q: "Calcula la masa molar del cloruro de sodio, NaCl (Na = 22,99; Cl = 35,45).",
+      answer: 58.44,
+      tolerance: 0.005,
+      unit: "g/mol",
+      explain: "22,99 + 35,45 = 58,44 g/mol.",
+    },
     {
       kind: "number",
       q: "El cloro tiene número atómico Z = 17. ¿Cuántos neutrones tiene un átomo de cloro-37?",
@@ -303,48 +373,28 @@ Al revisar la lista de materiales encuentra «(NH₄)₂SO₄». Cuenta: 2 nitr�
     {
       kind: "choice",
       q: "En el almacén hay un frasco de potasio metálico y una manguera de agua cerca. Sabes que el sodio reacciona con el agua. ¿Qué esperas del potasio?",
-      options: [
-        "Que reaccione con el agua, y con más violencia que el sodio",
-        "Que no reaccione, porque es un metal distinto del sodio",
-        "Que reaccione solo si el agua está muy caliente",
-        "Que se disuelva sin más, como la sal común",
-      ],
+      options: ["Que reaccione con el agua, y con más violencia que el sodio","Que no reaccione, porque es un metal distinto del sodio","Que reaccione solo si el agua está muy caliente","Que se disuelva sin más, como la sal común"],
       answer: 0,
       explain: "Está en el mismo grupo que el sodio, el de los alcalinos, y más abajo: suelta su electrón con más facilidad. La NTP 237 del INSST indica que con el potasio el calor de la reacción basta para inflamar el hidrógeno.",
     },
     {
       kind: "choice",
       q: "Un compañero dice que el cloro del cloruro de sodio de las aguas madres «no es el mismo» porque en el análisis aparecen átomos de cloro de masa 35 y de masa 37. ¿Qué le contestas?",
-      options: [
-        "Que hay dos elementos distintos mezclados con el mismo símbolo",
-        "Que son isótopos: el mismo elemento, con distinto número de neutrones",
-        "Que el de masa 37 es un ion y el de masa 35 un átomo neutro",
-        "Que el de masa 37 es una impureza elemental de la ICH Q3D",
-      ],
+      options: ["Que hay dos elementos distintos mezclados con el mismo símbolo","Que son isótopos: el mismo elemento, con distinto número de neutrones","Que el de masa 37 es un ion y el de masa 35 un átomo neutro","Que el de masa 37 es una impureza elemental de la ICH Q3D"],
       answer: 1,
       explain: "Los dos tienen 17 protones, así que son cloro. Cambian los neutrones (18 y 20). Los isótopos se comportan igual en las reacciones.",
     },
     {
       kind: "choice",
       q: "Tras una hidrogenación con Pd/C, la hoja exige filtrar por cartucho y enviar una muestra para analizar paladio. ¿Por qué?",
-      options: [
-        "Porque el paladio es un ion de agua dura que sube la conductividad",
-        "Porque el paladio cambia el número atómico del producto",
-        "Porque el paladio es un catalizador añadido a propósito y la ICH Q3D lo limita como impureza elemental",
-        "Porque el paladio es un gas noble que se escapa al filtrar",
-      ],
+      options: ["Porque el paladio es un ion de agua dura que sube la conductividad","Porque el paladio cambia el número atómico del producto","Porque el paladio es un catalizador añadido a propósito y la ICH Q3D lo limita como impureza elemental","Porque el paladio es un gas noble que se escapa al filtrar"],
       answer: 2,
       explain: "La guía ICH Q3D pone el paladio en la clase 2B y pide evaluarlo cuando se añade a propósito, como un catalizador. Su exposición diaria permitida por vía oral es de 100 µg al día.",
     },
     {
       kind: "choice",
       q: "Tras lavar la torta en la centrífuga, la conductividad del líquido de lavado sigue alta. ¿Qué indica?",
-      options: [
-        "Que la torta está seca y se puede descargar",
-        "Que el agua ya no tiene iones y el conductímetro falla",
-        "Que hay demasiados neutrones en el producto",
-        "Que aún quedan sales disueltas, como Na⁺ y Cl⁻, en la torta",
-      ],
+      options: ["Que la torta está seca y se puede descargar","Que el agua ya no tiene iones y el conductímetro falla","Que hay demasiados neutrones en el producto","Que aún quedan sales disueltas, como Na⁺ y Cl⁻, en la torta"],
       answer: 3,
       explain: "La conductividad la dan los iones disueltos. Si sigue alta, el lavado no ha arrastrado toda la sal: se actúa como diga el procedimiento.",
     },

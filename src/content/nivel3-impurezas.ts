@@ -1,19 +1,54 @@
 import type { Lesson } from "./types";
 
-export const impurezasAFondo: Lesson = {
-  slug: "impurezas-a-fondo",
+export const impurezasIch: Lesson = {
+  slug: "impurezas-ich",
   level: 3,
-  order: 12,
-  title: "Impurezas a fondo: de dónde vienen, cuánto se permite y cómo las evita el operador",
-  titleEn: "Impurities in depth: where they come from, how much is allowed and how the operator prevents them",
-  minutes: 40,
-  summary:
-    "La definición de impureza de ICH Q3A y sus tres familias, de dónde salen las impurezas orgánicas en una síntesis, los umbrales de notificación, identificación y cualificación con sus cuentas, el perfil de impurezas de ICH Q7, las impurezas mutagénicas y el umbral de 1,5 µg al día de ICH M7, las nitrosaminas según la EMA, el factor de purga y lo que hace el operador para no crear impurezas.",
+  order: 8,
+  title: "Impurezas en el API",
+  titleEn: "Impurities in drug substances (ICH Q3A, Q3C, Q3D, M7)",
+  minutes: 51,
+  summary: "La definición de impureza de ICH Q3A y sus tres familias, de dónde salen las impurezas orgánicas en una síntesis, los umbrales de notificación, identificación y cualificación con sus cuentas, el perfil de impurezas de ICH Q7, las impurezas mutagénicas y el umbral de 1,5 µg al día de ICH M7, las nitrosaminas según la EMA, el factor de purga y lo que hace el operador para no crear impurezas.",
   body: `
-En «Impurezas en el API» viste las familias de impurezas y la tabla de umbrales. Aquí vas más despacio: qué dice cada guía, de dónde sale cada impureza en una síntesis, cómo se hacen las cuentas y qué puedes hacer tú en el turno para que no aparezcan.
+### Qué es una impureza (*impurity*)
+Cualquier componente del API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) que **no es el API**. Ninguna síntesis es perfecta, así que siempre hay impurezas: la clave es que estén **identificadas, controladas y por debajo de su límite**.
+
+### Tipos (ICH Q3A)
+1. **Orgánicas**: materiales de partida, intermedios, **subproductos** de reacciones secundarias, productos de **degradación**, reactivos.
+2. **Inorgánicas**: sales, catalizadores metálicos (Pd, Ni), cenizas (*residue on ignition / sulphated ash*).
+3. **Disolventes residuales**: los de ICH Q3C («Disolventes orgánicos y disolventes residuales»).
+
+### Umbrales de ICH Q3A (dosis máxima diaria ≤ 2 g/día)
+| Umbral | Valor | Qué significa |
+|---|---|---|
+| Notificación (*reporting*) | 0,05 % | Por encima, se informa el resultado |
+| Identificación (*identification*) | 0,10 % o 1,0 mg/día (el menor) | Hay que saber qué estructura tiene |
+| Cualificación (*qualification*) | 0,15 % o 1,0 mg/día (el menor) | Hay que demostrar que es segura a ese nivel |
+
+Para dosis mayores de 2 g/día los umbrales bajan a 0,03 %, 0,05 % y 0,05 %.
+
+Una impureza **especificada** tiene su propio límite en la especificación; las demás entran como "impureza no especificada, cada una ≤ 0,10 %" y en "impurezas totales".
+
+### Impurezas elementales (ICH Q3D)
+Metales que pueden venir de **catalizadores** (paladio, platino, níquel), de los reactivos o de los equipos. Se clasifican por toxicidad (clase 1: Cd, Pb, As, Hg) y tienen una exposición diaria permitida (PDE, *Permitted Daily Exposure*) en µg/día. Ejemplo: paladio por vía oral, 100 µg/día. Se analizan por **ICP-MS** (plasma acoplado inductivamente con espectrometría de masas).
+
+### Impurezas mutagénicas (ICH M7)
+Algunas impurezas pueden dañar el ADN (*mutagenic*), como ciertos agentes alquilantes o **nitrosaminas**. Se controlan a niveles muchísimo más bajos: para un tratamiento de por vida, el umbral general (*TTC, Threshold of Toxicological Concern*) es **1,5 µg/día**, y algunas nitrosaminas tienen límites aún más bajos.
+
+### De dónde salen en planta y cómo las evitas
+- Temperatura demasiado alta: subproductos y degradación.
+- Adición rápida o en orden incorrecto: reacciones secundarias.
+- Equipo mal limpiado: **contaminación cruzada** con otro producto.
+- Agua o aire donde no deben: hidrólisis u oxidación.
+- Lavado insuficiente de la torta: aguas madres (con impurezas) retenidas.
+
+Seguir las instrucciones de la hoja (temperaturas, tiempos, orden y velocidad de adición) es **la principal herramienta** para controlar impurezas.
+
+---
+
+**A fondo.** En «Impurezas en el API» (API: principio activo farmacéutico, *Active Pharmaceutical Ingredient*) viste las familias de impurezas y la tabla de umbrales. Aquí vas más despacio: qué dice cada guía, de dónde sale cada impureza en una síntesis, cómo se hacen las cuentas y qué puedes hacer tú en el turno para que no aparezcan.
 
 ### Qué es una impureza, con las palabras de la guía
-La guía **ICH Q3A(R2)**, sobre impurezas en principios activos nuevos (*impurities in new drug substances*), la define así: **cualquier componente del principio activo que no es la entidad química definida como principio activo**.
+La guía **ICH Q3A(R2)** (del Consejo Internacional de Armonización, *International Council for Harmonisation*), sobre impurezas en principios activos nuevos (*impurities in new drug substances*), la define así: **cualquier componente del principio activo que no es la entidad química definida como principio activo**.
 
 Piensa en un saco de arroz: una piedrecita no es arroz, aunque venga en el saco. En un principio activo las impurezas son moléculas invisibles que el laboratorio encuentra, casi siempre con un cromatógrafo de líquidos (HPLC), como picos en un gráfico.
 
@@ -22,10 +57,10 @@ ICH Q3A las clasifica en tres familias:
 | Familia | Qué son | Dónde se estudian a fondo |
 |---|---|---|
 | **Orgánicas** (*organic impurities*) | Moléculas con carbono que vienen del proceso o del propio producto | En esta lección |
-| **Inorgánicas** (*inorganic impurities*) | Reactivos, ligandos y catalizadores, metales, sales inorgánicas, ayudas de filtración, carbón | Los metales, en «Átomos y tabla periódica a fondo» (ICH Q3D) |
-| **Disolventes residuales** (*residual solvents*) | Restos de los líquidos de la síntesis | En la lección «a fondo» de disolventes residuales (ICH Q3C) |
+| **Inorgánicas** (*inorganic impurities*) | Reactivos, ligandos y catalizadores, metales, sales inorgánicas, ayudas de filtración, carbón | Los metales, en «Átomos y tabla periódica» (ICH Q3D) |
+| **Disolventes residuales** (*residual solvents*) | Restos de los líquidos de la síntesis | En la lección «Disolventes orgánicos» (ICH Q3C) |
 
-La guía deja fuera los contaminantes ajenos al proceso, que trata como asunto de buenas prácticas de fabricación (GMP), los polimorfos y las impurezas enantioméricas, que tienes en la lección «a fondo» de quiralidad.
+La guía deja fuera los contaminantes ajenos al proceso, que trata como asunto de buenas prácticas de fabricación (GMP), los polimorfos y las impurezas enantioméricas, que tienes en la lección «Isómeros y quiralidad».
 
 ### De dónde salen las impurezas orgánicas: un proceso ficticio
 ICH Q3A dice que las impurezas orgánicas pueden aparecer durante la fabricación o el almacenamiento, y enumera de dónde: **materiales de partida, subproductos, intermedios, productos de degradación, y reactivos, ligandos y catalizadores**. Síguelo en un proceso **inventado para la lección**:
@@ -38,7 +73,7 @@ Ahora busca las impurezas:
 
 - **Lo que trae el material de partida.** MP-20 llega de un proveedor y nunca es 100 % puro. Si trae una molécula «hermana», puede reaccionar igual que MP-20 y dar una hermana de LX-310. Entra por la puerta de recepción.
 - **Material de partida o intermedio sin reaccionar.** Si la etapa 1 no llega al final, queda MP-20; si la 2 no llega, queda INT-21. Ambos se arrastran.
-- **Subproductos** (*by-products*): moléculas de reacciones secundarias. Por ejemplo, INT-21 puede seguir reaccionando con RA-3 y dar un producto «doble». Las reacciones en serie y en paralelo que los forman están en «Velocidad de reacción a fondo».
+- **Subproductos** (*by-products*): moléculas de reacciones secundarias. Por ejemplo, INT-21 puede seguir reaccionando con RA-3 y dar un producto «doble». Las reacciones en serie y en paralelo que los forman están en «Velocidad de reacción y catalizadores».
 - **Productos de degradación** (*degradation products*). ICH M7 los define como moléculas que resultan de un cambio químico del principio activo con el tiempo o por la luz, la temperatura, el pH, el agua o la reacción con un excipiente o con el envase. LX-310 húmedo y caliente demasiado tiempo puede romperse en trozos.
 - **Reactivos, ligandos y catalizadores.** Restos de RA-3 o del ligando del paladio. El metal en sí es una impureza inorgánica.
 
@@ -100,7 +135,7 @@ ICH Q7 lo trata en su apartado 11.2:
 
 Además, el **12.52** pide que la validación confirme que el perfil está dentro de límites y es comparable o mejor que el histórico, y el **8.50**, que los restos que pasan de un lote al siguiente, como los cristales que quedan en la cesta de una centrífuga, no alteren el perfil establecido.
 
-¿Por qué una impureza nueva o un aumento se investigan aunque estén dentro de límite? Porque el perfil es la prueba de que el proceso se comporta como cuando se demostró seguro. Si sale un pico nunca visto, o uno conocido pasa del 0,04 % habitual al 0,09 %, **algo ha cambiado**: una materia prima, una temperatura, un tiempo, una limpieza. Y una impureza nueva no está cualificada. Q7 (8.15) pide documentar y explicar toda desviación e investigar las críticas; cómo se sigue lo tienes en «Desviaciones y CAPA a fondo».
+¿Por qué una impureza nueva o un aumento se investigan aunque estén dentro de límite? Porque el perfil es la prueba de que el proceso se comporta como cuando se demostró seguro. Si sale un pico nunca visto, o uno conocido pasa del 0,04 % habitual al 0,09 %, **algo ha cambiado**: una materia prima, una temperatura, un tiempo, una limpieza. Y una impureza nueva no está cualificada. Q7 (8.15) pide documentar y explicar toda desviación e investigar las críticas; cómo se sigue lo tienes en «Desviaciones, investigaciones y CAPA» (CAPA: acciones correctivas y preventivas, *Corrective And Preventive Actions*).
 
 ### Impurezas mutagénicas: las que pueden dañar el ADN
 En cada célula hay **ADN** (*DNA*), una molécula larguísima que guarda las instrucciones del cuerpo como una receta de millones de letras. Una **mutación** es una errata en esa receta; la mayoría no tiene consecuencias o la célula la repara, pero algunas pueden hacer que una célula se multiplique sin control: un cáncer (conocimiento de libro de texto).
@@ -182,8 +217,26 @@ M7 incluye en la estrategia de control las **condiciones de operación** de inst
 - **Anota cualquier desviación.** Un grado de más, una hora de retraso, un bidón distinto pueden cambiar el perfil de impurezas, y solo si está escrito podrá calidad relacionarlo con un pico nuevo.
 
 Los números de esta lección son de ejemplo y sirven para entender. En planta manda siempre el procedimiento vigente (SOP): los límites, tiempos y condiciones son los de tu hoja y tu especificación.
+
+### De la reacción a la impureza
+| Si la reacción es... | La impureza típica es... | Lo que controla el operador |
+|---|---|---|
+| Sustitución | El alqueno de la eliminación; la otra forma quiral (SN1) | Temperatura máxima, base y velocidad de adición |
+| Adición | El producto del otro carbono, o un haluro de alquilo | Equivalentes, temperatura, venteo |
+| Sustitución aromática | Producto disustituido | Equivalentes, temperatura de adición |
+| Condensación | Éster no deseado si hay alcohol donde no toca | Equipos limpios y **secos**, disolvente correcto |
+| Hidrólisis | Ácido y alcohol del éster | pH, temperatura y tiempos de espera |
+| Oxidación | Sobreoxidación | Cantidad de oxidante, tiempo, aire |
+
+Los números de esta lección son para entender. En planta manda siempre el procedimiento vigente (SOP) y la hoja de producción de cada lote.
 `,
   plant: `
+Un API de 500 mg/día da una impureza desconocida a 0,12 %. Supera el umbral de identificación (0,10 %) pero no el de cualificación (0,15 %). Calidad abre una investigación y el laboratorio identifica la estructura: es un subproducto que aparece si la reacción supera 40 °C. Se revisa el registro de temperatura del lote.
+
+---
+
+**A fondo.**
+
 Turno de noche, etapa 3 del principio activo ficticio LX-310. La hoja dice: *«Tras centrifugar en la C-31, lavar la torta con 2 × 60 L de metanol frío. Tiempo máximo de espera de la torta húmeda antes de secar: 12 h, bajo nitrógeno y protegida de la luz.»*
 
 Terminas de centrifugar a las 02:00. El secadero SC-40 tiene una avería y mantenimiento no puede venir hasta la mañana. Sabes por qué existe ese límite de 12 h: la torta húmeda puede degradarse y dar una impureza que ya está en la especificación.
@@ -193,6 +246,14 @@ No esperas a ver qué pasa. A las 02:15 anotas la hora de fin de centrifugación
 Una semana después, el análisis del lote anterior, que no fabricaste tú, da un pico nuevo al 0,07 %: por debajo del umbral de identificación, pero nunca visto en el perfil del producto. Calidad abre una investigación. En la hoja de ese lote hay una anotación del compañero: «metanol del bidón ME-R-17». La etiqueta dice que es metanol recuperado de otro proceso, no autorizado para la etapa 3. Gracias a esa línea escrita, la causa aparece en un día y no en un mes.
 `,
   batchRecord: `
+- Límites de temperatura y tiempos de adición con su justificación ("para evitar la impureza B").
+- IPC (control en proceso, *in-process control*) de impurezas por HPLC (cromatografía de líquidos de alta resolución, *high-performance liquid chromatography*) antes de pasar al siguiente paso.
+- En el certificado de análisis (CoA): impurezas especificadas, no especificadas, totales, disolventes residuales y metales.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) verás instrucciones y casillas que, aunque no hablen de impurezas, existen para controlarlas:
 
 - **Materias primas**: código, lote del proveedor, número de recepción y estado aprobado de cada material, incluido si un disolvente es nuevo o recuperado y si está autorizado para esa etapa.
@@ -206,23 +267,49 @@ En la hoja de producción (*batch record*) verás instrucciones y casillas que, 
 
 Se anota el valor real, nunca «cumple» ni el valor esperado.
 `,
+  esencial: { minutes: 18, quiz: 3, summary: "De dónde salen las impurezas, qué tipos hay y qué límites marcan las guías ICH." },
   terms: [
-    { es: "Impureza", en: "Impurity", def: "Según ICH Q3A, cualquier componente del principio activo que no es la entidad química definida como principio activo." },
-    { es: "Subproducto", en: "By-product", def: "Molécula no deseada que se forma en una reacción secundaria durante la síntesis." },
-    { es: "Producto de degradación", en: "Degradation product", def: "Molécula que resulta de un cambio químico del principio activo con el tiempo o por la luz, la temperatura, el pH o el agua." },
+    { es: "Impureza", en: "Impurity", def: "Cualquier componente del API que no es el propio API." },
+    { es: "Subproducto", en: "By-product", def: "Sustancia no deseada formada en una reacción secundaria." },
+    { es: "Producto de degradación", en: "Degradation product", def: "Impureza que se forma cuando el API se descompone." },
+    { es: "Umbral de identificación", en: "Identification threshold", def: "Nivel por encima del cual hay que conocer la estructura de la impureza." },
+    { es: "Cualificación", en: "Qualification", def: "Demostración de que una impureza es segura al nivel en que aparece." },
+    { es: "Impureza elemental", en: "Elemental impurity", def: "Metal u otro elemento presente como impureza (ICH Q3D)." },
+    { es: "Impureza mutagénica", en: "Mutagenic impurity", def: "Impureza capaz de dañar el ADN; se controla a niveles muy bajos (ICH M7)." },
+    { es: "Contaminación cruzada", en: "Cross-contamination", def: "Paso de restos de un producto a otro." },
     { es: "Umbral de notificación", en: "Reporting threshold", def: "Nivel por encima del cual el resultado de una impureza se informa con su número; 0,05 % para dosis de hasta 2 g al día." },
-    { es: "Umbral de identificación", en: "Identification threshold", def: "Nivel por encima del cual hay que averiguar la estructura de la impureza; 0,10 % o 1,0 mg al día, lo que sea menor, para dosis de hasta 2 g al día." },
-    { es: "Cualificación", en: "Qualification", def: "Obtener y evaluar datos que demuestran la seguridad biológica de una impureza al nivel especificado." },
     { es: "Dosis máxima diaria", en: "Maximum daily dose", def: "Cantidad de principio activo que se administra al día; decide qué fila de la tabla de umbrales se usa." },
     { es: "Perfil de impurezas", en: "Impurity profile", def: "Descripción de las impurezas identificadas y no identificadas de un principio activo, con su rango; la huella del proceso." },
-    { es: "Contaminación cruzada", en: "Cross-contamination", def: "Contaminación de un material o producto con otro material o producto, por ejemplo por un equipo mal limpio." },
-    { es: "Impureza mutagénica", en: "Mutagenic impurity", def: "Impureza que ha resultado capaz de causar mutaciones en un ensayo adecuado; se controla según ICH M7." },
     { es: "Umbral toxicológico de preocupación", en: "Threshold of toxicological concern (TTC)", def: "Ingesta de 1,5 µg al día de una impureza mutagénica, considerada de riesgo despreciable para tratamientos largos." },
     { es: "Alerta estructural", en: "Structural alert", def: "Parte de una molécula que se asocia con la capacidad de causar mutaciones y obliga a evaluarla." },
     { es: "Nitrosamina", en: "N-nitrosamine", def: "Molécula con un grupo nitroso (–N=O) unido al nitrógeno de una amina; puede formarse al juntarse una amina y un agente nitrosante." },
     { es: "Factor de purga", en: "Purge factor", def: "Nivel de una impureza en un punto anterior del proceso dividido entre su nivel en un punto posterior." },
+    { es: "Eliminación", en: "Elimination (E1, E2)", def: "Reacción en la que una molécula pierde dos trozos de carbonos vecinos y se forma un doble enlace; compite con la sustitución y la favorece el calor." },
+    { es: "Condensación", en: "Condensation", def: "Unión de dos moléculas soltando una pequeña, como el agua de una esterificación o el HCl de una amida." },
+    { es: "Hidrólisis", en: "Hydrolysis", def: "Ruptura de un enlace, por ejemplo de un éster o una amida, por el agua, con ayuda de ácido, base o calor." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "Para un API con una dosis máxima de 500 mg al día, una impureza desconocida a 0,12 %…",
+      options: ["No requiere nada","Debe identificarse, pero aún no supera el umbral de cualificación","Debe cualificarse","Es un disolvente residual"],
+      answer: 1,
+      explain: "0,12 % supera el 0,10 % de identificación pero no el 0,15 % de cualificación. Con 500 mg al día mandan los porcentajes, porque 0,10 % y 0,15 % de 500 mg son 0,5 mg y 0,75 mg, menos que el otro límite de 1,0 mg al día. Con dosis mayores (por ejemplo 1,5 g al día) manda el límite de 1,0 mg al día y los umbrales en porcentaje bajan.",
+    },
+    {
+      kind: "choice",
+      q: "El paladio residual de un catalizador es una impureza…",
+      options: ["Orgánica","Elemental (ICH Q3D)","Disolvente residual","Microbiológica"],
+      answer: 1,
+      explain: "Los metales de catalizadores se controlan según ICH Q3D.",
+    },
+    {
+      kind: "choice",
+      q: "¿Cuál es la mejor herramienta del operador para controlar las impurezas?",
+      options: ["Añadir más reactivo","Seguir exactamente las temperaturas, tiempos y orden de adición de la hoja","Secar a más temperatura","Saltarse los IPC"],
+      answer: 1,
+      explain: "Las impurezas se forman al salir de las condiciones validadas: cumplir la hoja las previene.",
+    },
     {
       kind: "number",
       q: "La dosis diaria de un principio activo es 750 mg y una impureza está al 0,06 %. ¿Cuántos miligramos de esa impureza toma el paciente al día?",
@@ -274,48 +361,28 @@ Se anota el valor real, nunca «cumple» ni el valor esperado.
     {
       kind: "choice",
       q: "El análisis de tu lote da un pico nuevo al 0,07 %, que nunca había salido en este producto. Está por debajo del umbral de identificación. ¿Qué es lo correcto?",
-      options: [
-        "Investigarlo: un pico nuevo indica que algo cambió en el proceso",
-        "Ignorarlo, porque está por debajo del umbral de identificación",
-        "Volver a analizar la muestra hasta que el pico desaparezca solo",
-        "Mezclar el lote con otro más puro para bajar el resultado final",
-      ],
+      options: ["Investigarlo: un pico nuevo indica que algo cambió en el proceso","Ignorarlo, porque está por debajo del umbral de identificación","Volver a analizar la muestra hasta que el pico desaparezca solo","Mezclar el lote con otro más puro para bajar el resultado final"],
       answer: 0,
       explain: "ICH Q7 (11.22) pide comparar el perfil de impurezas con el histórico para detectar cambios por materias primas, parámetros o proceso. Un pico nuevo no está cualificado y es motivo de investigación, aunque esté dentro de límite.",
     },
     {
       kind: "choice",
       q: "Falta metanol para la etapa final. Un compañero te ofrece un bidón de metanol recuperado de otro proceso que usó nitrito de sodio. ¿Qué haces?",
-      options: [
-        "Lo uso, porque el metanol es el mismo producto químico",
-        "No lo uso: avisas y solo se carga el material autorizado en la hoja",
-        "Lo uso si lo filtro antes y anoto que es metanol recuperado",
-        "Lo mezclo con metanol nuevo a partes iguales para diluirlo",
-      ],
+      options: ["Lo uso, porque el metanol es el mismo producto químico","No lo uso: avisas y solo se carga el material autorizado en la hoja","Lo uso si lo filtro antes y anoto que es metanol recuperado","Lo mezclo con metanol nuevo a partes iguales para diluirlo"],
       answer: 1,
       explain: "La EMA cita los disolventes recuperados contaminados y los reactivos con nitrito como factores de riesgo de nitrosaminas, y ICH Q7 (14.41) solo permite reutilizar disolventes con recuperación controlada y especificaciones cumplidas.",
     },
     {
       kind: "choice",
       q: "La hoja fija un tiempo máximo de espera de 12 h para la torta húmeda antes de secar. El secadero se avería y la torta lleva 10 h esperando. ¿Qué haces?",
-      options: [
-        "Espero a que lo reparen, porque el tiempo no afecta a la torta",
-        "Seco la torta a más temperatura para recuperar el tiempo perdido",
-        "Aviso ya al responsable, anoto las horas y sigo sus instrucciones",
-        "Dejo la torta en la centrífuga sin anotar nada hasta la mañana",
-      ],
+      options: ["Espero a que lo reparen, porque el tiempo no afecta a la torta","Seco la torta a más temperatura para recuperar el tiempo perdido","Aviso ya al responsable, anoto las horas y sigo sus instrucciones","Dejo la torta en la centrífuga sin anotar nada hasta la mañana"],
       answer: 2,
       explain: "El tiempo de espera existe porque el producto puede degradarse. ICH Q7 (8.20) pide cumplir los límites de tiempo y documentar y evaluar las desviaciones: se avisa antes de pasarse y se anota todo.",
     },
     {
       kind: "choice",
       q: "Vas a cargar un reactor que la semana pasada fabricó otro producto. La etiqueta de limpieza está caducada. ¿Qué haces?",
-      options: [
-        "Cargo, porque a simple vista el reactor parece limpio por dentro",
-        "Cargo y lo anoto como incidencia después de terminar la etapa",
-        "Lo enjuago con un poco de disolvente y cargo sin más trámite",
-        "No cargo: aviso, porque hay riesgo de contaminación cruzada",
-      ],
+      options: ["Cargo, porque a simple vista el reactor parece limpio por dentro","Cargo y lo anoto como incidencia después de terminar la etapa","Lo enjuago con un poco de disolvente y cargo sin más trámite","No cargo: aviso, porque hay riesgo de contaminación cruzada"],
       answer: 3,
       explain: "ICH Q7 pide limpiar el equipo no dedicado entre productos distintos (5.24) e identificar su estado de limpieza (5.26). Sin limpieza vigente puede haber contaminación cruzada, que no se ve a simple vista.",
     },

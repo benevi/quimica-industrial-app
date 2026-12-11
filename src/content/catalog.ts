@@ -4,7 +4,12 @@ import data from "./catalog.generated.json";
 import type { Lesson } from "./types";
 export { levels } from "./levels";
 
-export type LessonMeta = Pick<Lesson, "slug" | "level" | "order" | "title" | "titleEn" | "minutes" | "summary"> & { nTerms: number; nQuiz: number };
+export type LessonMeta = Pick<Lesson, "slug" | "level" | "order" | "title" | "titleEn" | "minutes" | "summary"> & {
+  nTerms: number;
+  nQuiz: number;
+  /** Duración y resumen de lo esencial, en las lecciones de dos partes (la edición de operador solo muestra eso) */
+  esencial?: { minutes: number; summary: string };
+};
 
 export const lessons: LessonMeta[] = data;
 

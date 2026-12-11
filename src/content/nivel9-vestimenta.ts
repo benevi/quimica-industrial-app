@@ -1,16 +1,35 @@
 import type { Lesson } from "./types";
 
-export const vestimentaAFondo: Lesson = {
-  slug: "vestimenta-a-fondo",
+export const vestimentaYComportamiento: Lesson = {
+  slug: "vestimenta-y-comportamiento",
   level: 9,
-  order: 8,
-  title: "Vestimenta, higiene y comportamiento en zonas limpias a fondo",
-  titleEn: "Gowning, hygiene and cleanroom behaviour in depth",
-  minutes: 38,
-  summary:
-    "Por qué la persona es la mayor fuente de contaminación de una sala, qué piden ICH Q7 y las GMP europeas sobre higiene y salud, cómo se lavan las manos según la OMS, qué ropa lleva cada grado del anexo 1, cómo se viste uno en la esclusa, cómo se comporta dentro y qué hacer si se rompe un guante en plena descarga.",
+  order: 5,
+  title: "Vestimenta y comportamiento en zonas limpias",
+  titleEn: "Gowning and clean-room behaviour",
+  minutes: 42,
+  summary: "Por qué la persona es la mayor fuente de contaminación de una sala, qué piden ICH Q7 y las GMP europeas sobre higiene y salud, cómo se lavan las manos según la OMS, qué ropa lleva cada grado del anexo 1, cómo se viste uno en la esclusa, cómo se comporta dentro y qué hacer si se rompe un guante en plena descarga.",
   body: `
-En la lección «Vestimenta y comportamiento en zonas limpias» viste las reglas básicas: sin joyas, de arriba abajo, despacio. Aquí vas a entender de dónde salen esas reglas, qué dice exactamente cada norma, qué cambia entre una sala de producto estéril y la sala de acabado de una planta de principios activos (API) como la tuya, y qué haces cuando algo sale mal con el producto abierto delante.
+### Higiene personal
+- Manos limpias, uñas cortas, **sin joyas**, relojes ni maquillaje.
+- No entrar con enfermedades contagiosas, heridas abiertas o quemaduras solares sin comunicarlo.
+- Nada de comida, bebida, chicle ni tabaco.
+
+### Vestimenta (*gowning*)
+Se sigue el **orden** del procedimiento, normalmente **de arriba abajo** y de "sucio" a "limpio": gorro, mascarilla, buzo o bata, calzas o calzado específico, guantes. Las esclusas tienen un **banco de separación**: un lado "sucio" y otro "limpio". Muchos procedimientos piden **comprobar en el espejo** que todo está bien colocado.
+
+### Comportamiento
+- **Movimientos lentos**: moverse rápido levanta partículas.
+- No hablar innecesariamente cerca del producto expuesto.
+- No tocarse la cara ni la mascarilla con los guantes; si se tocan superficies no limpias, **desinfectar o cambiar** guantes.
+- Puertas: cerrarlas siempre; no abrir dos puertas de una esclusa a la vez (suelen tener **enclavamiento**).
+- No subir nada al área sin limpiarlo según el procedimiento.
+
+### Formación y cualificación
+Para trabajar en algunas zonas hay que estar **cualificado** en vestimenta (a veces con placas de contacto sobre guantes y ropa).
+
+---
+
+**A fondo.** Arriba viste las reglas básicas: sin joyas, de arriba abajo, despacio. Aquí vas a entender de dónde salen esas reglas, qué dice exactamente cada norma, qué cambia entre una sala de producto estéril y la sala de acabado de una planta de principios activos (API) como la tuya, y qué haces cuando algo sale mal con el producto abierto delante.
 
 ### Tú eres la mayor fuente de contaminación
 En una sala limpia (*cleanroom*) el aire, las presiones y las superficies están controlados. Lo único que se mueve, respira, habla y suda es la persona.
@@ -21,14 +40,14 @@ Tu cuerpo suelta sin parar tres cosas:
 - **Pelo**: cabello, barba, cejas; y lo que llevan encima.
 - **Gotas**: al hablar, toser o estornudar salen gotitas de saliva con microorganismos de la boca y la nariz.
 
-El anexo 1 de las GMP europeas (2022) nombra al personal, junto a los materiales y el entorno, entre las fuentes externas de contaminación de las que hay que proteger el producto (apartado 2.1). La guía de la FDA de 2004 sobre fabricación aséptica dice que la ropa debe ser una barrera frente a las partículas que genera el cuerpo y los microorganismos que suelta.
+El anexo 1 de las GMP (buenas prácticas de fabricación, *Good Manufacturing Practice*) europeas (2022) nombra al personal, junto a los materiales y el entorno, entre las fuentes externas de contaminación de las que hay que proteger el producto (apartado 2.1). La guía de la FDA (agencia de medicamentos de Estados Unidos, *Food and Drug Administration*) de 2004 sobre fabricación aséptica dice que la ropa debe ser una barrera frente a las partículas que genera el cuerpo y los microorganismos que suelta.
 
 Una cifra del propio anexo 1 lo enseña bien. Su tabla 1 da el máximo de partículas de 0,5 µm o más por metro cúbico de aire. En un grado B, **en reposo** (*at rest*: la instalación en marcha, sin gente trabajando) el límite es 3520. **En operación** (*in operation*: con el proceso y las personas) sube a 352000. Es 100 veces más. Lo que llena el aire de partículas, sobre todo, es la actividad de la gente.
 
 Habrás oído cifras de «millones de escamas de piel al día» o de «partículas por minuto según te muevas». No las damos aquí porque no hemos podido leerlas en una fuente fiable accesible. La idea basta: cuanto más piel al aire, más movimiento y más charla, más contaminación.
 
 ### Qué norma te aplica a ti
-- **ICH Q7** es la guía de buenas prácticas de fabricación (GMP) de los API. Su apartado 1.3 dice que cubre los API estériles solo hasta justo antes de esterilizarlos; la esterilización y el proceso aséptico quedan fuera.
+- **ICH Q7** (del Consejo Internacional de Armonización, *International Council for Harmonisation*) es la guía de buenas prácticas de fabricación (GMP) de los API. Su apartado 1.3 dice que cubre los API estériles solo hasta justo antes de esterilizarlos; la esterilización y el proceso aséptico quedan fuera.
 - **El anexo 1** de EudraLex volumen 4 es para **medicamentos estériles**. Su apartado 1 admite que sus principios, entre ellos la vestimenta del personal, se usen en productos no estériles; entonces el fabricante debe documentar qué principios aplica.
 - **El capítulo 2 de la parte I** de EudraLex (personal) es para medicamentos. Sirve como referencia porque dice casi lo mismo que Q7 con otras palabras.
 
@@ -106,7 +125,7 @@ Más reglas del anexo 1 sobre la ropa:
 - **API que irá a un medicamento estéril**: más exigencias, que fija el cliente y tu sistema de calidad.
 
 ### La secuencia de la esclusa
-La esclusa de personal (*personnel airlock*) es el cuarto con dos puertas donde te cambias. El anexo 1 (4.12) dice que la última parte de la esclusa debe tener, en reposo, el mismo grado que la sala a la que lleva, y que en general los lavabos van solo en la primera fase del vestuario. También (4.13) que las dos puertas no se abran a la vez: enclavamiento (*interlock*) hacia A y B, y al menos aviso visual o sonoro hacia C y D. Esto lo viste en «Aire, presiones y salas a fondo».
+La esclusa de personal (*personnel airlock*) es el cuarto con dos puertas donde te cambias. El anexo 1 (4.12) dice que la última parte de la esclusa debe tener, en reposo, el mismo grado que la sala a la que lleva, y que en general los lavabos van solo en la primera fase del vestuario. También (4.13) que las dos puertas no se abran a la vez: enclavamiento (*interlock*) hacia A y B, y al menos aviso visual o sonoro hacia C y D. Esto lo viste en «HVAC: aire de las salas y cascada de presiones».
 
 Una secuencia típica para una sala de acabado. Es práctica habitual, no un texto de norma; la tuya está en el procedimiento.
 
@@ -124,7 +143,7 @@ Al **salir**, al revés y en la zona marcada: lo de un solo uso al contenedor, l
 ### Cualificar el vestido
 La **cualificación del vestido** (*gowning qualification*) la define el anexo 1 en su glosario: un programa que demuestra, al principio y de forma periódica, que una persona sabe ponerse la ropa completa.
 
-En estériles (anexo 1, 7.4) se hace con una evaluación visual y otra microbiológica, al menos una vez al año, tomando muestras con placas de contacto en los dedos de los guantes, los antebrazos, el pecho y la capucha. El límite de acción para la impresión de guantes en grado B es de 5 UFC por guante, contando los cinco dedos (tabla 6, apartado 9.30), y en grado A, sin crecimiento. Quien no está cualificado no entra en grado B (7.5), y si los resultados de una persona van mal, se le retira la cualificación hasta que se forme y se vuelva a cualificar (7.6).
+En estériles (anexo 1, 7.4) se hace con una evaluación visual y otra microbiológica, al menos una vez al año, tomando muestras con placas de contacto en los dedos de los guantes, los antebrazos, el pecho y la capucha. El límite de acción para la impresión de guantes en grado B es de 5 UFC (unidades formadoras de colonias, *colony-forming units*) por guante, contando los cinco dedos (tabla 6, apartado 9.30), y en grado A, sin crecimiento. Quien no está cualificado no entra en grado B (7.5), y si los resultados de una persona van mal, se le retira la cualificación hasta que se forme y se vuelva a cualificar (7.6).
 
 Para un API no estéril, Q7 no pide placas en los guantes. Lo que sí pide (3.12) es que la formación se haga con regularidad, que cubra las operaciones de cada uno y que quede registrada.
 
@@ -141,7 +160,7 @@ Y además:
 - **Solo las personas necesarias**: el anexo 1 (7.2) pide que el número de personas en la sala sea el mínimo.
 
 ### Cuando la ropa de sala y el EPI químico se juntan
-En la zona de acabado sueles llevar las dos cosas: la ropa que protege al producto de ti y el EPI que te protege a ti del producto y del disolvente. Lo que cada EPI hace lo tienes en «Los equipos de protección individual a fondo»; aquí solo cómo encajan.
+En la zona de acabado sueles llevar las dos cosas: la ropa que protege al producto de ti y el EPI que te protege a ti del producto y del disolvente. Lo que cada EPI hace lo tienes en «Equipos de protección individual»; aquí solo cómo encajan.
 
 - **Guantes**: a menudo el mismo guante químico, limpio, cumple las dos funciones. Si llevas dos pares, el de protección química es el que el procedimiento diga, y el par exterior se cambia en cuanto se ensucia.
 - **Gafas**: las gafas de montura integral protegen tus ojos y además tapan piel de la cara. Se limpian como dice el procedimiento antes de entrar.
@@ -166,7 +185,7 @@ El anexo 1 (7.16) lo dice sin rodeos para estériles: la ropa y los guantes dañ
 1. **Para** la operación de forma segura: cierra la válvula, deja la pala, tapa el saco o el contenedor.
 2. **Piensa primero en ti**. Si el producto o el disolvente han tocado tu piel, aplica lo del EPI y la ficha de datos de seguridad: quitarte el guante sin tocarte, lavarte y avisar.
 3. **Aléjate del producto abierto** y cambia el guante o la prenda en el punto que diga el procedimiento. Con la piel al aire no vuelves a tocar el producto.
-4. **Avisa** a tu responsable. El RD 773/1997 (artículo 10 c) te obliga a informar de inmediato de cualquier daño en el EPI.
+4. **Avisa** a tu responsable. El Real Decreto 773/1997 (artículo 10 c) te obliga a informar de inmediato de cualquier daño en el EPI.
 5. **Anota** qué pasó, a qué hora, qué producto estaba expuesto y si hubo contacto con la mano o con la piel. Si se rompió el procedimiento, Q7 (2.16) pide documentar y explicar la desviación.
 6. **No decides tú** si el producto vale. Si un trozo de guante ha podido caer dentro, o la mano ha tocado la torta, lo evalúa calidad.
 
@@ -175,6 +194,12 @@ Con una mancha en la ropa, igual: si es producto o disolvente, primero tu seguri
 En planta manda siempre el procedimiento vigente (SOP) de vestido y de la sala. Si lo que tienes delante no coincide con lo que dice, para y pregunta.
 `,
   plant: `
+Sales un momento de la sala de envasado al pasillo. Para volver a entrar repites la secuencia de la esclusa, cambias guantes y no abres la segunda puerta hasta que la primera esté cerrada.
+
+---
+
+**A fondo.**
+
 Sala de acabado SL-02. Vas a descargar la torta húmeda del producto ficticio FX-101 de la centrífuga CF-201 a bolsas dobles dentro de bidones. Todos los códigos y valores son de ejemplo.
 
 En la esclusa dejas el reloj en tu taquilla y el móvil fuera. Te lavas las manos con los once pasos del cartel; tardas unos 50 segundos. Gorro, cubrebarba, buzo de sala, banco de separación con los cubrezapatos, gafas de montura integral y, al final, los guantes de nitrilo del puesto sobre el puño del buzo. Te miras en el espejo: asoma un mechón por la nuca. Lo metes. Esperas a que la luz de la puerta se ponga en verde.
@@ -186,6 +211,12 @@ En el punto de cambio te quitas el guante roto sin tocarte, te desinfectas las m
 Anotas en la hoja la hora de la rotura, qué bolsa estaba abierta, que no hubo contacto con la piel ni con el producto y el cambio de guante. Mantenimiento lima el borde del bidón antes de la siguiente descarga.
 `,
   batchRecord: `
+A veces se registra la entrada a la sala o la comprobación de vestimenta.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) y en los registros de la sala verás:
 
 - **Estado de la sala** antes de abrir producto: sala limpia y liberada, presión diferencial, temperatura y humedad dentro de límites.
@@ -197,16 +228,20 @@ En la hoja de producción (*batch record*) y en los registros de la sala verás:
 
 Se anota lo que pasó de verdad, aunque parezca poco. Un guante roto que no se anota es peor que un guante roto.
 `,
+  esencial: { minutes: 10, quiz: 3, summary: "Cómo vestirse y moverse para no ser tú la fuente de contaminación." },
   terms: [
+    { es: "Vestimenta", en: "Gowning", def: "Ropa específica para entrar en zonas controladas." },
+    { es: "Buzo", en: "Coverall", def: "Prenda de una pieza que cubre todo el cuerpo." },
+    { es: "Banco de separación", en: "Step-over bench", def: "Banco que separa la zona sucia de la limpia en una esclusa." },
+    { es: "Enclavamiento de puertas", en: "Door interlock", def: "Sistema que impide abrir dos puertas a la vez." },
+    { es: "Cualificación de vestimenta", en: "Gowning qualification", def: "Prueba de que una persona se viste correctamente sin contaminar." },
     { es: "Vestido de sala limpia", en: "Cleanroom gowning", def: "Ropa y secuencia para entrar en una sala limpia sin contaminarla." },
     { es: "Cualificación del vestido", en: "Gowning qualification", def: "Programa que demuestra, al principio y periódicamente, que una persona sabe ponerse la ropa completa." },
     { es: "En reposo", en: "At rest", def: "Estado de la sala con la instalación en marcha pero sin personas trabajando." },
     { es: "En operación", en: "In operation", def: "Estado de la sala con el proceso funcionando y el personal presente." },
     { es: "Lavado de manos", en: "Handwash", def: "Lavado con agua y jabón; según la OMS, de 40 a 60 segundos." },
     { es: "Fricción con solución alcohólica", en: "Handrub", def: "Frotado de manos con solución alcohólica hasta que se secan; según la OMS, de 20 a 30 segundos." },
-    { es: "Banco de separación", en: "Step-over bench", def: "Banco de la esclusa que separa el lado sucio del limpio." },
     { es: "Esclusa de personal", en: "Personnel airlock", def: "Cuarto con dos puertas donde el personal se cambia para pasar de una zona a otra más limpia." },
-    { es: "Enclavamiento de puertas", en: "Door interlock", def: "Sistema que impide abrir a la vez las dos puertas de una esclusa." },
     { es: "Impresión de guantes", en: "Glove print", def: "Muestra microbiológica que se toma apoyando los cinco dedos del guante en una placa de cultivo." },
     { es: "Desprendimiento", en: "Shedding", def: "Partículas, fibras y microorganismos que sueltan el cuerpo o la ropa." },
     { es: "Estrategia de control de la contaminación", en: "Contamination control strategy (CCS)", def: "Conjunto planificado de controles frente a microorganismos, endotoxinas y partículas." },
@@ -214,25 +249,36 @@ Se anota lo que pasó de verdad, aunque parezca poco. Un guante roto que no se a
   quiz: [
     {
       kind: "choice",
+      q: "¿Por qué hay que moverse despacio en una sala limpia?",
+      options: ["Por cortesía","Porque moverse rápido levanta partículas","Para no cansarse","No importa"],
+      answer: 1,
+      explain: "Las personas son la principal fuente de partículas.",
+    },
+    {
+      kind: "choice",
+      q: "Tocas con el guante una superficie no limpia. ¿Qué haces?",
+      options: ["Sigo trabajando","Desinfecto o cambio los guantes según el procedimiento","Me limpio en el buzo","Me quito los guantes y sigo sin ellos"],
+      answer: 1,
+      explain: "Los guantes contaminados transfieren la contaminación al producto.",
+    },
+    {
+      kind: "choice",
+      q: "¿En qué orden suele ponerse la vestimenta de una zona limpia?",
+      options: ["De abajo arriba: calzas primero","De arriba abajo: gorro, mascarilla, buzo, calzas y guantes al final","Guantes primero","No hay orden"],
+      answer: 1,
+      explain: "De arriba abajo, para que lo que cae no ensucie lo ya puesto; los guantes, al final. Manda siempre el procedimiento.",
+    },
+    {
+      kind: "choice",
       q: "Te despiertas con fiebre y una herida infectada en el dorso de la mano. Hoy te toca envasar el API en la sala de acabado. ¿Qué haces?",
-      options: [
-        "Te pones dos pares de guantes y entras como siempre",
-        "Entras, pero no te acercas al producto abierto",
-        "Lo comunicas a tu responsable antes de entrar y decide la persona designada",
-        "Esperas a ver si la herida empeora durante el turno",
-      ],
+      options: ["Te pones dos pares de guantes y entras como siempre","Entras, pero no te acercas al producto abierto","Lo comunicas a tu responsable antes de entrar y decide la persona designada","Esperas a ver si la herida empeora durante el turno"],
       answer: 2,
       explain: "ICH Q7 (3.24) aparta de las tareas que pueden afectar al API a quien tiene una enfermedad infecciosa o lesiones abiertas; el capítulo 2 (2.16) pide que la empresa se entere. Tú avisas; decide quien corresponde.",
     },
     {
       kind: "choice",
       q: "¿Qué norma es la referencia directa de GMP para un principio activo químico no estéril?",
-      options: [
-        "ICH Q7, que trata la higiene del personal en su apartado 3.2",
-        "El anexo 1 de EudraLex, obligatorio para toda sala limpia",
-        "El cartel de lavado de manos de la OMS",
-        "La guía de la FDA de 2004 sobre fabricación aséptica",
-      ],
+      options: ["ICH Q7, que trata la higiene del personal en su apartado 3.2","El anexo 1 de EudraLex, obligatorio para toda sala limpia","El cartel de lavado de manos de la OMS","La guía de la FDA de 2004 sobre fabricación aséptica"],
       answer: 0,
       explain: "Q7 es la guía de GMP de los API. El anexo 1 es para medicamentos estériles y sus principios solo se aplican a no estériles si el fabricante lo decide y lo documenta.",
     },
@@ -247,24 +293,14 @@ Se anota lo que pasó de verdad, aunque parezca poco. Un guante roto que no se a
     {
       kind: "choice",
       q: "¿Por qué el cartel de la OMS incluye frotar los pulgares y las yemas por separado?",
-      options: [
-        "Porque así se gasta menos jabón en cada lavado",
-        "Porque así el lavado dura menos de 10 segundos",
-        "Porque así se secan antes las manos con la toalla",
-        "Porque un frotado normal deja sin limpiar dedos, pulgares y yemas",
-      ],
+      options: ["Porque así se gasta menos jabón en cada lavado","Porque así el lavado dura menos de 10 segundos","Porque así se secan antes las manos con la toalla","Porque un frotado normal deja sin limpiar dedos, pulgares y yemas"],
       answer: 3,
       explain: "Los pasos de dedos entrelazados, pulgares y yemas existen porque son las zonas que el frotado simple no alcanza.",
     },
     {
       kind: "choice",
       q: "Según el anexo 1 (7.13), ¿qué ropa es típica de un grado D?",
-      options: [
-        "Capucha estéril, mascarilla estéril y doble par de guantes estériles",
-        "Pelo, barba y bigote cubiertos, traje de protección general y calzado desinfectado",
-        "Solo la ropa de calle, si está limpia",
-        "Un traje de una pieza de cuello alto con gafas estériles obligatorias",
-      ],
+      options: ["Capucha estéril, mascarilla estéril y doble par de guantes estériles","Pelo, barba y bigote cubiertos, traje de protección general y calzado desinfectado","Solo la ropa de calle, si está limpia","Un traje de una pieza de cuello alto con gafas estériles obligatorias"],
       answer: 1,
       explain: "Para el grado D el anexo pide cubrir pelo, barba y bigote, un traje de protección general y calzado o cubrezapatos desinfectados; guantes y mascarilla, si la CCS lo pide.",
     },
@@ -279,26 +315,16 @@ Se anota lo que pasó de verdad, aunque parezca poco. Un guante roto que no se a
     {
       kind: "choice",
       q: "En la esclusa, ¿en qué orden te vistes según la práctica habitual?",
-      options: [
-        "Guantes, buzo, gorro y cubrezapatos, para tener las manos protegidas desde el principio",
-        "Cubrezapatos, buzo, guantes y gorro, de abajo arriba",
-        "Lavado de manos, gorro, buzo, banco con el calzado de sala, guantes al final y espejo",
-        "Buzo, guantes, lavado de manos y gorro, en el orden en que estén colgados",
-      ],
+      options: ["Guantes, buzo, gorro y cubrezapatos, para tener las manos protegidas desde el principio","Cubrezapatos, buzo, guantes y gorro, de abajo arriba","Lavado de manos, gorro, buzo, banco con el calzado de sala, guantes al final y espejo","Buzo, guantes, lavado de manos y gorro, en el orden en que estén colgados"],
       answer: 2,
       explain: "De arriba abajo, el banco separa lado sucio y limpio, los guantes van al final por encima del puño y el espejo comprueba que no asoma pelo. Manda tu procedimiento.",
     },
     {
       kind: "choice",
       q: "Llevas media máscara con filtro por el disolvente y ropa de sala. La capucha no deja ajustar bien la máscara. ¿Qué haces?",
-      options: [
-        "No entras o paras, y avisas para que se resuelva la combinación de equipos",
-        "Te quitas la máscara, porque la capucha protege mejor al producto",
-        "Aflojas las cintas de la máscara para que quepa la capucha",
-        "Te quitas la capucha y entras solo con la máscara",
-      ],
+      options: ["No entras o paras, y avisas para que se resuelva la combinación de equipos","Te quitas la máscara, porque la capucha protege mejor al producto","Aflojas las cintas de la máscara para que quepa la capucha","Te quitas la capucha y entras solo con la máscara"],
       answer: 0,
-      explain: "El RD 773/1997 (5.2) pide EPI compatibles entre sí y el anexo 1 (7.11) que proteger al operador no quite protección al producto. Nunca aflojas un EPI: avisas.",
+      explain: "El Real Decreto 773/1997 (5.2) pide EPI compatibles entre sí y el anexo 1 (7.11) que proteger al operador no quite protección al producto. Nunca aflojas un EPI: avisas.",
     },
     {
       kind: "number",
@@ -311,12 +337,7 @@ Se anota lo que pasó de verdad, aunque parezca poco. Un guante roto que no se a
     {
       kind: "choice",
       q: "Descargando la centrífuga, se te raja el guante. No has tocado la torta. ¿Qué es lo correcto?",
-      options: [
-        "Terminas la bolsa y cambias el guante al final del turno",
-        "Te pones otro guante encima del roto y sigues",
-        "Sigues, porque si no ha habido contacto no hay nada que anotar",
-        "Paras, tapas, te apartas, cambias el guante, avisas y lo anotas",
-      ],
+      options: ["Terminas la bolsa y cambias el guante al final del turno","Te pones otro guante encima del roto y sigues","Sigues, porque si no ha habido contacto no hay nada que anotar","Paras, tapas, te apartas, cambias el guante, avisas y lo anotas"],
       answer: 3,
       explain: "El anexo 1 (7.16) pide cambiar de inmediato la ropa o el guante dañados; el RD 773/1997 (10 c) obliga a avisar del daño, y la incidencia se registra para que calidad la evalúe.",
     },

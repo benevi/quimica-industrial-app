@@ -1,0 +1,12 @@
+# Netlify publica la edición completa como web estática (proyecto aula-quimica-industrial): todas sus páginas se generan
+# en el build y, sin las variables de Supabase, el progreso se guarda en el navegador.
+# `npm run export:completa` deja la web en out/, con las cabeceras de seguridad en out/_headers.
+# La edición de operador (operador/) ya no se publica: su dirección antigua redirige aquí.
+[build]
+  command = "npm run export:completa"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Web estática: sin el adaptador de Next.js para Netlify (no hay páginas de servidor)
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"

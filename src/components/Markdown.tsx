@@ -1,6 +1,13 @@
-import ReactMarkdown from "react-markdown";
+import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { Term } from "@/content/types";
+import { BASE } from "@/lib/ruta";
+
+/** Los enlaces internos del texto llevan el prefijo de publicación (src/lib/ruta.ts). */
+const urlTransform = (url: string) => {
+  const u = defaultUrlTransform(url);
+  return BASE && u.startsWith("/") && !u.startsWith("//") ? `${BASE}${u}` : u;
+};
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type MdNode = { type: string; value?: string; children?: MdNode[]; data?: any };
@@ -98,7 +105,10 @@ export function Markdown({ children, terms }: { children: string; terms?: Term[]
   if (terms?.length) plugins.push(remarkTerms(terms));
   return (
     <div className="prose-app">
-      <ReactMarkdown remarkPlugins={plugins}>{children.trim()}</ReactMarkdown>
+      {/* Las tablas anchas se desplazan en horizontal en el móvil: con tabIndex se pueden desplazar también con el teclado */}
+      <ReactMarkdown remarkPlugins={plugins} urlTransform={urlTransform} components={{ table: (p) => <table tabIndex={0} className={p.className}>{p.children}</table> }}>
+        {children.trim()}
+      </ReactMarkdown>
     </div>
   );
 }

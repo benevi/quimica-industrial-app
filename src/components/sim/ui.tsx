@@ -10,7 +10,7 @@ import type { ReactNode } from "react";
 
 export function Card({ title, children, right }: { title?: ReactNode; children: ReactNode; right?: ReactNode }) {
   return (
-    <section className="rounded-[var(--radius)] border border-line bg-surface p-4">
+    <section className="rounded-[var(--radius-lg)] border border-line bg-surface p-4 shadow-[var(--shadow)] sm:p-5">
       {(title || right) && (
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           {title && <h3 className="t-h3">{title}</h3>}
@@ -43,7 +43,7 @@ export function Btn({
 }) {
   const cls =
     tone === "primary"
-      ? "bg-accent text-[var(--on-accent)] hover:bg-accent-ink"
+      ? "bg-accent text-[var(--on-accent)] shadow-[0_1px_2px_rgb(36_71_201/0.25)] hover:bg-accent-ink"
       : tone === "danger"
         ? "border border-bad bg-surface text-bad hover:bg-bad-soft"
         : pressed
@@ -56,7 +56,7 @@ export function Btn({
       onClick={onClick}
       disabled={disabled}
       aria-pressed={pressed}
-      className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-40 ${cls}`}
+      className={`inline-flex min-h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-[9px] px-3 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${cls}`}
     >
       {children}
     </button>
@@ -70,13 +70,21 @@ export function Badge({ children, tone = "neutral" }: { children: ReactNode; ton
 }
 
 export function Readout({ label, value, unit, alert }: { label: string; value: string; unit?: string; alert?: boolean }) {
-  // Indicador tipo panel de control: fondo oscuro y cifras grandes; rojo si está fuera de límite.
+  // Indicador tipo panel de control: fondo oscuro y cifras grandes; rojo y con texto si está fuera de límite.
   return (
-    <div className={`rounded-md border px-3 py-2 ${alert ? "border-[#f87171] bg-[#3a1a18]" : "border-[#2f3648] bg-[#1b2030]"}`}>
-      <div className={`text-xs ${alert ? "text-[#fecaca]" : "text-[#8fa199]"}`}>{label}</div>
+    <div
+      className={`min-w-0 rounded-[var(--radius)] border px-3 py-2 ${
+        alert ? "border-[#f87171] bg-[#3a1a18]" : "border-[#2f3648] bg-[#1b2030] dark:border-[#2a3142] dark:bg-[#0b0e15]"
+      }`}
+    >
+      <div className={`flex items-baseline justify-between gap-2 text-xs ${alert ? "text-[#fecaca]" : "text-[#9aa5b8]"}`}>
+        <span className="min-w-0">{label}</span>
+        {/* El estado no va solo por color: «fuera de límite» en texto */}
+        {alert && <span className="shrink-0 font-semibold">fuera de límite</span>}
+      </div>
       <div className="font-mono text-xl font-medium tabular-nums text-white">
         {value}
-        {unit && <span className="ml-1 text-sm font-normal text-[#8fa199]">{unit}</span>}
+        {unit && <span className="ml-1 text-sm font-normal text-[#9aa5b8]">{unit}</span>}
       </div>
     </div>
   );

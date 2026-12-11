@@ -1,18 +1,42 @@
 import type { Lesson } from "./types";
 
-export const recepcionAFondo: Lesson = {
-  slug: "recepcion-a-fondo",
+export const recepcionYCuarentena: Lesson = {
+  slug: "recepcion-y-cuarentena",
   level: 17,
-  order: 2,
-  title: "Recepción, muestreo y cuarentena a fondo: ningún material entra sin pasar el control",
-  titleEn: "Receipt, sampling and quarantine in depth: no material gets in without passing control",
-  minutes: 38,
-  summary:
-    "Por qué la recepción es la primera barrera de calidad, qué se comprueba en cada envase según ICH Q7, cuántos envases se muestrean y cómo, por qué el certificado del proveedor no basta solo, cómo funciona la cuarentena, cómo se cuentan las fechas de reanálisis y qué hay que vigilar al descargar una cisterna de disolvente.",
+  order: 1,
+  title: "Recepción de materiales y estados de calidad",
+  titleEn: "Goods receipt and quality status",
+  minutes: 46,
+  summary: "Por qué la recepción es la primera barrera de calidad, qué se comprueba en cada envase según ICH Q7, cuántos envases se muestrean y cómo, por qué el certificado del proveedor no basta solo, cómo funciona la cuarentena, cómo se cuentan las fechas de reanálisis y qué hay que vigilar al descargar una cisterna de disolvente.",
   body: `
-En la lección «Recepción de materiales y estados de calidad» viste el recorrido de un material, desde el camión hasta el almacén. Aquí vas a ver qué mira quien recibe y muestrea, qué dice la norma apartado por apartado y qué hacer cuando algo no cuadra.
+### El recorrido de un material
+1. **Llegada**: se comprueba el albarán (*delivery note*) contra el pedido, que el **proveedor está aprobado** y el estado de los envases (roturas, precintos, etiquetas legibles).
+2. **Registro** en el sistema de gestión de la empresa (ERP, *enterprise resource planning*): se le asigna un **número de lote interno** y queda en **cuarentena** (*quarantine*). Se etiqueta.
+3. **Muestreo** por personal formado, en una zona o cabina adecuada, y análisis según la especificación.
+4. **Decisión de Calidad**: **aprobado** (*released / approved*) o **rechazado** (*rejected*).
+5. Ubicación en el almacén según el estado.
 
-Las citas salen de ICH Q7, las normas de correcta fabricación (*Good Manufacturing Practice*, GMP) para principios activos, sobre todo de su capítulo 7. También de la parte I de las GMP europeas (EudraLex, volumen 4), que está escrita para medicamentos: en tu planta sirve como referencia, no como norma directa. Y de la guía de muestreo de la Organización Mundial de la Salud (OMS) de 2005 (serie de informes técnicos n.º 929, anexo 4).
+ICH Q7 (sección 7) pide que los materiales se mantengan en cuarentena hasta su análisis o examen y su aprobación, y que se puedan identificar los envases con su estado.
+
+### Estados típicos
+| Estado | En inglés | ¿Se puede usar? |
+|---|---|---|
+| Cuarentena | *Quarantine* | No |
+| Muestreado | *Sampled* | No (pendiente de resultado) |
+| Aprobado / liberado | *Released / approved* | Sí |
+| Rechazado | *Rejected* | No; se separa y se devuelve o destruye |
+| Bloqueado | *Blocked / on hold* | No (investigación en curso) |
+
+El estado puede indicarse con **etiquetas de colores**, con **zonas físicas separadas** o, cada vez más, solo en el **sistema informático** (ERP o sistema de gestión del almacén, WMS) con lectura de código de barras. Lo que manda es el procedimiento de tu empresa.
+
+### Proveedores
+Solo se compra a **proveedores aprobados** tras una evaluación (cuestionarios, auditorías, historial). Los materiales críticos se reciben con el **certificado de análisis** del proveedor, que se verifica con análisis propios.
+
+---
+
+**A fondo.** Arriba viste el recorrido de un material, desde el camión hasta el almacén. Aquí vas a ver qué mira quien recibe y muestrea, qué dice la norma apartado por apartado y qué hacer cuando algo no cuadra.
+
+Las citas salen de ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), las normas de correcta fabricación (*Good Manufacturing Practice*, GMP) para principios activos, sobre todo de su capítulo 7. También de la parte I de las GMP europeas (EudraLex, volumen 4), que está escrita para medicamentos: en tu planta sirve como referencia, no como norma directa. Y de la guía de muestreo de la Organización Mundial de la Salud (OMS) de 2005 (serie de informes técnicos n.º 929, anexo 4).
 
 ### La primera barrera: lo que entra mal sale mal
 Si un cocinero usa sal donde la receta pedía azúcar, da igual lo bien que haga lo demás: el pastel sale mal.
@@ -21,7 +45,7 @@ En una planta de principios activos pasa igual. Un reactivo equivocado o contami
 
 Un caso ficticio. Llegan 20 bidones de un disolvente para el reactor R-101. Uno lleva una etiqueta pegada encima de otra; el mozo de almacén tiene prisa y lo coloca con los demás. El laboratorio muestrea 5 bidones, por casualidad no ese, y el lote sale aprobado. Semanas después, el producto final muestra una impureza desconocida: aquel bidón era otro disolvente. Se rechaza todo el lote. Una mirada atenta en el muelle lo habría parado.
 
-### Qué materiales entran en una planta de API
+### Qué materiales entran en una planta de principios activos (API)
 El glosario de ICH Q7 llama **material** (*material*) a todo lo que se usa: materias primas, auxiliares de proceso, intermedios, principios activos, envases y etiquetas. No todos se tratan igual.
 
 | Tipo | Qué es, según ICH Q7 | Ejemplo ficticio |
@@ -87,7 +111,7 @@ El disolvente de una cisterna va a un depósito donde ya hay disolvente de entre
 ### El muestreo
 Según ICH Q7, las muestras deben ser representativas del lote, y el método dice cuántos envases se muestrean, de qué parte y cuánto de cada uno. Ese número sale de un **plan de muestreo** (*sampling plan*) que tiene en cuenta lo crítico que es el material, lo variable que es, el historial del proveedor y la cantidad que necesita el análisis (7.33).
 
-**Cuántos envases: la regla de la raíz cuadrada.** La guía de la OMS describe tres planes. El más conocido es el **plan n** (*n plan*): se muestrean n = 1 + √N envases, donde N es el número de envases del envío, y el resultado se redondea de forma normal, al entero más cercano. Si hay 4 envases o menos, se muestrean todos. Ya la viste en «Por qué y cómo se muestrea». Tres cuentas:
+**Cuántos envases: la regla de la raíz cuadrada.** La guía de la OMS describe tres planes. El más conocido es el **plan n** (*n plan*): se muestrean n = 1 + √N envases, donde N es el número de envases del envío, y el resultado se redondea de forma normal, al entero más cercano. Si hay 4 envases o menos, se muestrean todos. Ya la viste en «Toma de muestras de sólidos y líquidos». Tres cuentas:
 
 | Envases (N) | √N | 1 + √N | Redondeo de la OMS | Si tu procedimiento redondea hacia arriba |
 |---|---|---|---|---|
@@ -146,7 +170,7 @@ Qué pasa con un material pasada su fecha lo decide calidad según su procedimie
 Con disolventes inflamables, ácidos o bases, además de la calidad se mira la seguridad:
 
 - **Etiqueta CLP** (Reglamento europeo 1272/2008). Según su artículo 17 (texto original de 2008), el envase de una sustancia peligrosa lleva el nombre, dirección y teléfono del proveedor, los identificadores del producto y, cuando proceda, pictogramas, palabra de advertencia, indicaciones de peligro (frases H) y consejos de prudencia (frases P), en la lengua del país donde se vende.
-- **Ficha de datos de seguridad** (FDS, *safety data sheet*): tiene 16 secciones fijas (anexo II de REACH, en la versión del Reglamento 2020/878). La sección 7 trata de manipulación y almacenamiento y la 14, del transporte.
+- **Ficha de datos de seguridad** (FDS, *safety data sheet*): tiene 16 secciones fijas (anexo II de REACH, el reglamento europeo de registro, evaluación, autorización y restricción de sustancias químicas, en la versión del Reglamento 2020/878). La sección 7 trata de manipulación y almacenamiento y la 14, del transporte.
 
 **Descarga de cisternas de disolvente.** Al trasvasar un líquido inflamable se puede cargar electricidad estática, y una chispa puede encender sus vapores. El reglamento de almacenamiento de productos químicos (Real Decreto 656/2017, instrucción técnica MIE APQ-1, artículo 35) pide:
 
@@ -164,6 +188,12 @@ Todo cuelga de ese número interno. Cuando la hoja de producción anota «cargad
 En planta manda siempre el procedimiento vigente (SOP): los pasos, los planes de muestreo, los colores y los plazos de tu empresa son los que valen.
 `,
   plant: `
+Llega un lote de 16 bidones de un reactivo. Uno tiene el precinto roto. El almacenero registra la recepción, separa ese bidón, lo etiqueta como bloqueado y avisa a Calidad. Los otros 15 quedan en cuarentena hasta el resultado del laboratorio.
+
+---
+
+**A fondo.**
+
 Lunes, 7:30. Llega un camión con 24 bidones de 180 kg de la base RX-12 (ficticia) para el reactor R-101. Recibe Marta, operaria de almacén.
 
 Primero, los papeles. El albarán dice 24 bidones y 4320 kg de un único lote del proveedor, L-8841. El pedido coincide. El fabricante es el aprobado. Pesa los bidones: cuadra.
@@ -177,6 +207,12 @@ Por la tarde muestrea Javier, del laboratorio, en la cabina de muestreo CM-1. Su
 El miércoles calidad aprueba el lote. El estado cambia en el sistema y los 23 bidones reciben la etiqueta de aprobado. Sobre el bidón 17, calidad abre una investigación con el proveedor.
 `,
   batchRecord: `
+- En la hoja de fabricación se anota el **lote interno** de cada material cargado y se comprueba que está **aprobado** y dentro de su fecha de reanálisis o caducidad.
+
+---
+
+**A fondo.**
+
 En la hoja de producción del lote verías, para cada material cargado:
 
 - **Nombre del material y número interno** (por ejemplo, base RX-12, R-26-0412), que debe coincidir con el que pide la hoja.
@@ -184,14 +220,19 @@ En la hoja de producción del lote verías, para cada material cargado:
 - **Fecha de reanálisis o de caducidad**, comprobada: el material debe estar dentro de plazo el día de la carga.
 - **Cantidad pesada o medida**, con quién la pesa y quién la comprueba.
 
-En el registro de recepción, que es un documento aparte, constan el albarán, el pedido, el número de bidones, el lote del proveedor, el fabricante, la fecha y las incidencias (como el bidón 17). En el registro de muestreo constan los envases muestreados, la cabina, los útiles y quién muestreó. Todo se anota en el momento, con letra legible y firma, siguiendo los principios ALCOA+ de integridad de datos.
+En el registro de recepción, que es un documento aparte, constan el albarán, el pedido, el número de bidones, el lote del proveedor, el fabricante, la fecha y las incidencias (como el bidón 17). En el registro de muestreo constan los envases muestreados, la cabina, los útiles y quién muestreó. Todo se anota en el momento, con letra legible y firma, siguiendo los principios ALCOA+ de integridad de datos (atribuible, legible, contemporáneo, original y exacto, más completo, coherente, duradero y disponible).
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Qué pasa desde que llega un camión hasta que un material se puede usar." },
   terms: [
+    { es: "Cuarentena", en: "Quarantine", def: "Estado de un material que aún no se puede usar porque espera la decisión de Calidad." },
+    { es: "Aprobado / liberado", en: "Released / approved", def: "Material autorizado por Calidad para su uso." },
+    { es: "Rechazado", en: "Rejected", def: "Material que no cumple; no se puede usar." },
+    { es: "Albarán", en: "Delivery note", def: "Documento que acompaña la mercancía." },
+    { es: "Proveedor aprobado", en: "Approved supplier", def: "Proveedor evaluado y autorizado por Calidad." },
+    { es: "Lote interno", en: "Internal batch number", def: "Número que la empresa asigna al lote recibido para su trazabilidad." },
     { es: "Recepción", en: "Receipt / goods receipt", def: "Conjunto de comprobaciones y registros que se hacen al llegar un material, antes de aceptarlo." },
-    { es: "Albarán", en: "Delivery note", def: "Documento que acompaña a la mercancía y dice qué se entrega y cuánto." },
     { es: "Número de recepción o lote interno", en: "Receipt number / internal batch number", def: "Código propio que la planta asigna a cada lote recibido y que sigue al material en todos los registros." },
     { es: "Lote del proveedor", en: "Supplier's batch number", def: "Número de lote que pone el proveedor o fabricante en su etiqueta y en su certificado." },
-    { es: "Cuarentena", en: "Quarantine", def: "Estado de un material aislado física o administrativamente hasta que calidad lo apruebe o lo rechace." },
     { es: "Certificado de análisis", en: "Certificate of analysis (CoA)", def: "Documento del proveedor con los resultados de sus análisis de un lote concreto." },
     { es: "Ensayo de identidad", en: "Identity test", def: "Análisis que confirma que el material es el que dice la etiqueta." },
     { es: "Plan de muestreo", en: "Sampling plan", def: "Documento que fija cuántos envases se muestrean, de qué parte y cuánta cantidad." },
@@ -203,6 +244,27 @@ En el registro de recepción, que es un documento aparte, constan el albarán, e
     { es: "Puesta a tierra", en: "Earthing / grounding", def: "Conexión eléctrica de un equipo a tierra para descargar la electricidad estática." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "Un material en cuarentena…",
+      options: ["Se puede usar si hay prisa","No se puede usar hasta que Calidad lo apruebe","Se puede usar la mitad","Está caducado"],
+      answer: 1,
+      explain: "Solo los materiales aprobados se usan en producción.",
+    },
+    {
+      kind: "choice",
+      q: "Llega un envase con el precinto roto. ¿Qué se hace?",
+      options: ["Usarlo primero","Separarlo, identificarlo como bloqueado y avisar a Calidad","Tirarlo sin decir nada","Volver a precintarlo"],
+      answer: 1,
+      explain: "Un precinto roto puede indicar contaminación o manipulación: Calidad decide.",
+    },
+    {
+      kind: "choice",
+      q: "Llega un camión con materia prima. ¿Qué se comprueba primero?",
+      options: ["El color del camión","El albarán frente al pedido, que el proveedor está aprobado y el estado de envases, precintos y etiquetas","Nada: se descarga y luego se mira","Solo el peso total"],
+      answer: 1,
+      explain: "Antes de dar entrada se verifica documentación, proveedor y estado físico; después el material queda en cuarentena.",
+    },
     {
       kind: "number",
       q: "Llegan 20 bidones de un mismo lote. Tu procedimiento aplica la regla n = 1 + √N con el redondeo de la OMS (al entero más cercano). ¿Cuántos bidones muestreas?",
@@ -246,60 +308,35 @@ En el registro de recepción, que es un documento aparte, constan el albarán, e
     {
       kind: "choice",
       q: "Al recibir 16 bidones, ves que uno tiene el precinto roto y la etiqueta medio despegada. ¿Qué haces?",
-      options: [
-        "Lo vuelvo a precintar y lo coloco en la cuarentena con los demás",
-        "Abro el bidón para comprobar si el contenido parece el correcto",
-        "Lo separo, lo identifico como bloqueado, lo anoto y aviso a calidad",
-        "Lo devuelvo yo mismo al conductor del camión sin decir nada",
-      ],
+      options: ["Lo vuelvo a precintar y lo coloco en la cuarentena con los demás","Abro el bidón para comprobar si el contenido parece el correcto","Lo separo, lo identifico como bloqueado, lo anoto y aviso a calidad","Lo devuelvo yo mismo al conductor del camión sin decir nada"],
       answer: 2,
       explain: "Los daños se investigan, se registran y se comunican a calidad. No se arregla ni se manipula: decide calidad.",
     },
     {
       kind: "choice",
       q: "Un proveedor aprobado manda su certificado de análisis con todo conforme. Según ICH Q7 7.30, ¿qué ensayo hay que hacer de cada lote como mínimo?",
-      options: [
-        "Al menos un ensayo de identidad del lote recibido",
-        "Ninguno, porque el certificado ya demuestra la calidad",
-        "El análisis completo de todos los envases del lote",
-        "Solo el pesado de los envases para cuadrar cantidades",
-      ],
+      options: ["Al menos un ensayo de identidad del lote recibido","Ninguno, porque el certificado ya demuestra la calidad","El análisis completo de todos los envases del lote","Solo el pesado de los envases para cuadrar cantidades"],
       answer: 0,
       explain: "ICH Q7 7.30 pide al menos un ensayo de identidad por lote; el certificado solo puede sustituir a los demás ensayos si hay un sistema de evaluación de proveedores.",
     },
     {
       kind: "choice",
       q: "Producción necesita ya un disolvente que llegó ayer y está en cuarentena. El laboratorio aún no tiene el resultado. ¿Qué es correcto?",
-      options: [
-        "Usarlo si el certificado del proveedor es conforme",
-        "Usar solo la mitad hasta que llegue el resultado",
-        "Usarlo y anotar en la hoja que estaba en cuarentena",
-        "No usarlo: solo se usa material liberado por calidad",
-      ],
+      options: ["Usarlo si el certificado del proveedor es conforme","Usar solo la mitad hasta que llegue el resultado","Usarlo y anotar en la hoja que estaba en cuarentena","No usarlo: solo se usa material liberado por calidad"],
       answer: 3,
       explain: "ICH Q7 7.20: el material se mantiene en cuarentena hasta su análisis y su liberación. Nadie de producción puede saltarse ese paso.",
     },
     {
       kind: "choice",
       q: "Llega una cisterna de disolvente que no es exclusiva para ese producto. ¿Qué pide ICH Q7 antes de descargarla al depósito?",
-      options: [
-        "Nada especial si el conductor dice que está limpia",
-        "Garantía de que no trae contaminación del viaje anterior",
-        "Descargarla rápido para no mezclar con aire del exterior",
-        "Descargarla a cualquier depósito que tenga hueco libre",
-      ],
+      options: ["Nada especial si el conductor dice que está limpia","Garantía de que no trae contaminación del viaje anterior","Descargarla rápido para no mezclar con aire del exterior","Descargarla a cualquier depósito que tenga hueco libre"],
       answer: 1,
       explain: "ICH Q7 7.22 pide asegurar que la cisterna no contamina, por ejemplo con un certificado de limpieza, análisis de trazas o auditoría; y 7.21, identificar y liberar antes de mezclar con las existencias.",
     },
     {
       kind: "choice",
       q: "Vas a empezar la descarga de una cisterna de disolvente inflamable. ¿Qué es lo primero en materia de electricidad estática?",
-      options: [
-        "Arrancar la bomba y conectar la tierra cuando haya caudal",
-        "Conectar la pinza de tierra a la cisterna antes de empezar",
-        "Dejar el motor del camión encendido por si hay que moverlo",
-        "Abrir la boca de la cisterna para que salgan los vapores",
-      ],
+      options: ["Arrancar la bomba y conectar la tierra cuando haya caudal","Conectar la pinza de tierra a la cisterna antes de empezar","Dejar el motor del camión encendido por si hay que moverlo","Abrir la boca de la cisterna para que salgan los vapores"],
       answer: 1,
       explain: "La MIE APQ-1, artículo 35, pide conectar la cisterna a tierra antes y durante la descarga, con alarma o enclavamiento de buen contacto, y con el motor parado.",
     },

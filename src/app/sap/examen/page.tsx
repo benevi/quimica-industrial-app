@@ -1,28 +1,9 @@
-import { PageHeader } from "@/components/ui";
-import { ExamMode } from "@/components/sap/ExamMode";
+import { Redirige } from "@/components/sim/Redirige";
 
-export const metadata = { title: "Examen práctico de SAP · Aula de Química" };
+// El simulador ERP tipo SAP se retiró el 6/12/2026 (no se parecía al SAP real): la preparación de C_TS422 queda en
+// Certificaciones, con la teoría y las rutas oficiales de SAP Learning.
+export const metadata = { title: "Certificaciones · Aula de Química", robots: { index: false } };
 
-export default function SapExamPage() {
-  return (
-    <div>
-      <PageHeader
-        crumbs={[
-          { href: "/certificaciones", label: "Certificaciones" },
-          { href: "/certificaciones/sap-pp", label: "SAP C_TS422" },
-          { label: "Examen práctico" },
-        ]}
-        title="Examen práctico en el simulador ERP"
-        en="Timed practical exam"
-        icon="screen"
-        lead={
-          <>
-            Un sistema limpio, tareas en inglés como en los exámenes de SAP, sin pistas y con reloj. Cada intento cambia la cantidad, el rendimiento y el
-            historial de lotes, así que la decisión de empleo no siempre es la misma. Se aprueba con el 64 %, la nota de corte de <span className="t-tag">C_TS422</span>.
-          </>
-        }
-      />
-      <ExamMode />
-    </div>
-  );
+export default function SapExamenPage() {
+  return <Redirige href="/certificaciones/sap-pp" texto="El simulador ERP se ha retirado. La preparación de SAP C_TS422 está en Certificaciones." />;
 }

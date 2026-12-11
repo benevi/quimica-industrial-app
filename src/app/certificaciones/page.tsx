@@ -7,7 +7,6 @@ import { lessonsForLevels, prepSummary, questionCountForModule } from "@/certs/s
 import { readiness } from "@/certs/readiness";
 import { PASS, useCertState } from "@/certs/useCertState";
 import { useProgress } from "@/lib/progress";
-import { missions } from "@/sap/engine";
 import { preps } from "@/certs/prep";
 import { Icon } from "@/components/icons";
 import { Bar, Card, Disclosure, PageHeader, SectionTitle, btn } from "@/components/ui";
@@ -25,14 +24,9 @@ export default function CertificacionesPage() {
   const { progress, loaded } = useProgress();
   const { state, loaded: cLoaded, toggleStep } = useCertState();
   const ready = loaded && cLoaded;
-  const missionsDone = missions.filter((m) => state.missions[m.id]).length;
 
   /** Preparación de un módulo: media entre lecciones hechas y resultado del simulacro */
   function moduleStatus(m: CertModule) {
-    if (m.id === "sap-flujo") {
-      const pct = Math.round((missionsDone / missions.length) * 100);
-      return { pct, lessonsText: `${missionsDone}/${missions.length} misiones`, exam: undefined as undefined | { score: number; total: number } };
-    }
     const ls = lessonsForLevels(m.levels);
     const done = ls.filter((l) => progress[l.slug]?.done).length;
     const exam = state.exams[m.id]?.best;
@@ -64,9 +58,8 @@ export default function CertificacionesPage() {
 
       {/* tu siguiente paso */}
       <section aria-labelledby="sig-h">
-        <div className="relative overflow-hidden rounded-[var(--radius)] border border-line bg-surface">
-          <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-signal" />
-          <div className="grid gap-5 p-6 pl-8 md:grid-cols-[1fr_auto] md:items-end">
+        <div className="next-step overflow-hidden">
+          <div className="grid gap-5 p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-end">
             <div className="min-w-0">
               <p id="sig-h" className="text-sm text-muted">
                 Tu siguiente paso
@@ -121,9 +114,9 @@ export default function CertificacionesPage() {
         <ul className="grid gap-3 md:grid-cols-3">
           {summaries.map(({ p, summary }) => (
             <li key={p.certId}>
-              <Link href={`/certificaciones/${p.certId}`} className="group flex h-full flex-col rounded-[var(--radius)] border border-line bg-surface p-4 hover:border-accent">
-                <span className="font-medium group-hover:text-accent">{p.title}</span>
-                <div className="mt-3">
+              <Link href={`/certificaciones/${p.certId}`} className="card-link group flex h-full flex-col rounded-[var(--radius-lg)] border border-line bg-surface p-5 shadow-[var(--shadow)]">
+                <h3 className="t-card group-hover:text-accent">{p.title}</h3>
+                <div className="mt-auto pt-4">
                   <Readiness summary={summary} compact />
                 </div>
               </Link>

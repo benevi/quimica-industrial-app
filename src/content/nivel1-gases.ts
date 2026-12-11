@@ -3,14 +3,13 @@ import type { Lesson } from "./types";
 export const gasesAFondo: Lesson = {
   slug: "gases-a-fondo",
   level: 2,
-  order: 11.2,
+  order: 6,
   title: "Los gases a fondo: presión, mezclas y gases licuados",
   titleEn: "Gases in depth",
-  minutes: 38,
-  summary:
-    "El valor exacto de la constante R, las leyes de Boyle, Charles y Gay-Lussac con cuentas de reactor, P·V = n·R·T con bar y litros, los gases reales y el factor Z, las mezclas y las presiones parciales de Dalton (oxígeno tras los ciclos de nitrógeno y vapor de tolueno en el espacio de cabeza), Kp y su relación con Kc, la temperatura crítica, los gases licuados (propano, amoniaco, cloro, CO₂) con su presión de vapor y lo que eso cambia en la seguridad de las botellas.",
+  minutes: 34,
+  summary: "El valor exacto de la constante R, las leyes de Boyle, Charles y Gay-Lussac con cuentas de reactor, P·V = n·R·T con bar y litros, los gases reales y el factor Z, las mezclas y las presiones parciales de Dalton (oxígeno tras los ciclos de nitrógeno y vapor de tolueno en el espacio de cabeza), la temperatura crítica, los gases licuados (propano, amoniaco, cloro, CO₂) con su presión de vapor y lo que eso cambia en la seguridad de las botellas.",
   body: `
-Ya tienes dos piezas: P · V = n · R · T en «El mol a fondo» y K con Le Châtelier en «Equilibrio químico a fondo». Aquí se juntan y se añade lo que falta: las demás leyes, las mezclas, los equilibrios entre gases y los gases licuados. En planta lo volverás a usar en los ciclos de «Inertización a fondo» y con las botellas y la ley de Boyle de «Nitrógeno, aire comprimido y vacío a fondo».
+Ya tienes dos piezas: P · V = n · R · T en «El mol: contar moléculas pesando» y K con Le Châtelier en «Equilibrio químico». Aquí se juntan y se añade lo que falta: las demás leyes, las mezclas, los equilibrios entre gases y los gases licuados. En planta lo volverás a usar en los ciclos de «Carga de materiales e inertización» y con las botellas y la ley de Boyle de «Aire comprimido, nitrógeno y vacío».
 
 ### Qué es la presión de un gas
 Un gas son moléculas muy separadas que vuelan y golpean las paredes. Millones de millones de golpes por segundo, repartidos sobre la pared, son la **presión** (*pressure*). Más moléculas, menos sitio o más temperatura (moléculas más rápidas) dan más golpes y más presión.
@@ -51,7 +50,7 @@ El líquido hace de pistón. Por eso la hoja pide el venteo abierto, o el contro
 2. V₂ = V₁ · T₂ / T₁ = 4000 × 333,15 / 293,15 = **4546 L**.
 3. Como el reactor solo tiene 4000 L de hueco, salen por el venteo **546 L** de gas.
 
-Si lo hubieras hecho en grados Celsius, 4000 × 60 / 20 = 12 000 L: tres veces más, y falso.
+Si lo hubieras hecho en grados Celsius, 4000 × 60 / 20 = 12 000 L: el triple de los 4000 L de partida y unas 2,6 veces los 4546 L correctos. Falso.
 
 **Ejercicio resuelto 3. Pasar a condiciones normales (combinada).** 4000 L de nitrógeno a 1,5 bar a y 40 °C, expresados en las condiciones normales del reglamento de equipos a presión (15 °C y 1,013 bar a).
 
@@ -96,7 +95,7 @@ donde x es la **fracción molar** (*mole fraction*): los moles de ese gas entre 
 
 En el aire, a 1013 mbar, el oxígeno tiene 0,21 × 1013 = 213 mbar.
 
-**Ejercicio resuelto 5. Los ciclos de inertización, vistos con Dalton.** Los del simulador, que verás también en «Inertización a fondo»: vacío a 200 mbar abs y nitrógeno puro hasta 1000 mbar abs.
+**Ejercicio resuelto 5. Los ciclos de inertización, vistos con Dalton.** Los de una hoja de ejemplo, que verás también en «Carga de materiales e inertización»: vacío a 200 mbar abs y nitrógeno puro hasta 1000 mbar abs.
 
 | Momento | Presión total | % de O₂ (fracción) | Presión parcial de O₂ |
 |---|---|---|---|
@@ -108,7 +107,7 @@ En el aire, a 1013 mbar, el oxígeno tiene 0,21 × 1013 = 213 mbar.
 
 **El vacío baja la presión parcial** del oxígeno, no su porcentaje: la bomba se lleva todo por igual. **El nitrógeno no toca la presión parcial**, pero diluye: 42 / 1000 = 4,2 %. El límite de la hoja va en porcentaje, que es lo que mide el analizador.
 
-**Ejercicio resuelto 6. El vapor del disolvente también suma.** El R-204 tiene tolueno a 20 °C con nitrógeno encima, a 1050 mbar abs en total. Con las constantes de Antoine del NIST, el tolueno tiene a 20 °C unos 29 mbar de presión de vapor (las del simulador dan 29,1).
+**Ejercicio resuelto 6. El vapor del disolvente también suma.** El R-204 tiene tolueno a 20 °C con nitrógeno encima, a 1050 mbar abs en total. Con las constantes de Antoine del NIST, el tolueno tiene a 20 °C unos 29 mbar de presión de vapor (con las constantes de la tabla de «Destilación y concentración» sale 29,1).
 
 1. Fracción de tolueno en el gas: 29 / 1050 = **2,8 %** en volumen.
 2. El nitrógeno pone el resto: 1050 − 29 = 1021 mbar.
@@ -119,37 +118,7 @@ Se cierra todo y se calienta a 60 °C:
 - **El tolueno, por su presión de vapor:** a 60 °C, según el NIST, unos 185 mbar. Se ha multiplicado por seis.
 - **Total:** 1160 + 185 = **1345 mbar abs**, unos 0,35 bar g. Si dentro solo hubiera nitrógeno a 1050 mbar abs, llegaría a 1050 × 333,15 / 293,15 = 1193 mbar abs, unos 0,19 bar g.
 
-Con disolvente dentro, al calentar la presión sube más que con el gas solo, y cerca de la ebullición el vapor se dispara (lo verás con números en «Destilación a fondo: reflujo, vacío y cambio de disolvente en el reactor»).
-
-### Equilibrios entre gases: Kp y Kc
-En «Equilibrio químico a fondo» K iba con concentraciones en mol/L. Entre gases es cómodo usar presiones parciales. Para a A ⇌ b B:
-
-> Kc = [B]ᵇ / [A]ᵃ y Kp = (p B)ᵇ / (p A)ᵃ
-
-Kp va con presiones en bar: el real decreto de unidades recuerda que los datos termodinámicos se refieren a la presión normal de 1 bar.
-
-**De una a otra.** Cada presión parcial es p = (n / V) · R · T = c · R · T. Al sustituir en Kp sobra un factor R · T por cada mol de gas de diferencia entre los lados:
-
-> Kp = Kc · (R · T)^Δn, con Δn = moles de gas de productos − moles de gas de reactivos
-
-Con R = 0,083 145 L·bar/(mol·K). Si Δn = 0, Kp = Kc.
-
-**Ejercicio resuelto 7. De Kc a Kp.** Reacción ficticia A(g) ⇌ 2 B(g), con Kc = 0,010 mol/L a 400 K (valores de ejemplo).
-
-1. Δn = 2 − 1 = 1.
-2. R · T = 0,083 145 × 400 = 33,26 L·bar/mol.
-3. Kp = 0,010 × 33,26 = **0,333 bar** (con Δn = 1, Kp lleva unidades de presión).
-
-**Ejercicio resuelto 8. La presión mueve este equilibrio.** Partes de 1 mol de A puro; α es la fracción que se descompone. Quedan (1 − α) de A y 2α de B, de un total de (1 + α). Con Dalton, p A = (1 − α) / (1 + α) × P y p B = 2α / (1 + α) × P. En Kp, simplificando:
-
-> Kp = 4 · α² · P / (1 − α²), y despejando α = raíz de (Kp / (Kp + 4 · P))
-
-| Presión total | α | Qué queda |
-|---|---|---|
-| 1 bar a | raíz de (0,333 / 4,333) = 0,277 | Se descompone un 27,7 % de A |
-| 10 bar a | raíz de (0,333 / 40,33) = 0,091 | Solo un 9,1 % |
-
-Subir la presión empuja hacia el lado con **menos moléculas de gas** (aquí, A), como anunciaba Le Châtelier. Kp no cambia: cambia el reparto de la mezcla. Si Δn = 0, la presión no mueve el equilibrio.
+Con disolvente dentro, al calentar la presión sube más que con el gas solo, y cerca de la ebullición el vapor se dispara (lo verás con números en «Destilación y concentración»).
 
 ### La temperatura crítica: por qué unos gases se licúan y otros no
 Al apretar un gas sus moléculas se acercan y, si no van demasiado rápido, se juntan en líquido. Por encima de la **temperatura crítica** (*critical temperature*) no hay presión que lo licúe. Datos del NIST:
@@ -170,7 +139,7 @@ El nitrógeno, a 200 bar y temperatura ambiente, sigue siendo todo gas; el propa
 - **Gas disuelto** (*dissolved gas*): disuelto en un disolvente dentro del envase.
 
 ### Dentro de una botella de gas licuado
-Una botella de propano tiene líquido abajo y vapor arriba, en equilibrio, como la botella de metanol de «La materia a fondo». La presión dentro **es la presión de vapor del líquido** y solo depende de la temperatura. Datos del NIST, en bar absolutos (el cloro, con sus constantes de Antoine):
+Una botella de propano tiene líquido abajo y vapor arriba, en equilibrio, como la botella de metanol de «La materia y sus estados». La presión dentro **es la presión de vapor del líquido** y solo depende de la temperatura. Datos del NIST, en bar absolutos (el cloro, con sus constantes de Antoine):
 
 | Gas licuado | A 20 °C | A 50 °C | Cuánto sube |
 |---|---|---|---|
@@ -185,12 +154,12 @@ Las fichas internacionales de seguridad química coinciden: 840 kPa el propano y
 
 **2. El calor sube la presión mucho más que en un gas comprimido.** De 20 a 50 °C, una botella de nitrógeno a 200 bar sube por Gay-Lussac a 200 × 323,15 / 293,15 = 220 bar, un 10 %; una de propano, de 8,36 a 17,13 bar, el doble. Y el líquido se dilata: el propano pasa de 500 a 449 kg/m³ (NIST), un 11 % más de volumen. Por eso no se llenan del todo: para el amoniaco, el reglamento pide que el líquido no pase del 95 % del volumen tras dilatarse a la temperatura máxima de servicio; para el cloro, 1250 kg por metro cúbico como máximo. La instrucción técnica complementaria MIE APQ-5 de ese reglamento (APQ: almacenamiento de productos químicos) pide que las zonas de almacenamiento de botellas no pasen de 50 °C.
 
-**3. Sacar gas enfría la botella.** Evaporar un kilo de propano a 20 °C pide unos 344 kJ (NIST), el calor latente de «La materia a fondo». Lo toma del líquido, que se enfría y baja su presión de vapor: el caudal tiene un tope. La instrucción del cloro (MIE APQ-3, artículo 23) dice que el caudal extraíble viene impuesto por la temperatura del cloro y prohíbe calentar el recipiente de forma que la pared pase de 40 °C.
+**3. Sacar gas enfría la botella.** Evaporar un kilo de propano a 20 °C pide unos 344 kJ (NIST), el calor latente de «La materia y sus estados». Lo toma del líquido, que se enfría y baja su presión de vapor: el caudal tiene un tope. La instrucción del cloro (MIE APQ-3, artículo 23) dice que el caudal extraíble viene impuesto por la temperatura del cloro y prohíbe calentar el recipiente de forma que la pared pase de 40 °C.
 
 **4. No es lo mismo que salga gas que que salga líquido.** Un litro de propano líquido pesa 500 g: 500 / 44,1 = 11,3 mol, que a 20 °C y 1,013 bar ocupan 11,3 × 0,083 145 × 293,15 / 1,013 = **273 L** de gas. Por eso la instrucción del cloro manda extraer el gas con la válvula arriba, y las fichas del propano, el amoniaco y el cloro indican, si una botella fuga, girarla para que el escape quede arriba y salga gas, no líquido. El líquido que escapa se evapora de golpe y puede producir congelación.
 
 ### Tres gases licuados, de cerca
-Datos de las fichas internacionales de seguridad química (ICSC) de la OIT y la OMS, en su versión española del INSST:
+Datos de las fichas internacionales de seguridad química (ICSC) de la OIT (Organización Internacional del Trabajo) y la OMS (Organización Mundial de la Salud), en su versión española del INSST (Instituto Nacional de Seguridad y Salud en el Trabajo):
 
 | | Propano | Amoniaco anhidro | Cloro |
 |---|---|---|---|
@@ -198,7 +167,7 @@ Datos de las fichas internacionales de seguridad química (ICSC) de la OIT y la 
 | Peligro principal | Extremadamente inflamable; desplaza el oxígeno en zonas bajas | Tóxico y corrosivo; inflamable | Mortal si se inhala; comburente y corrosivo |
 | Qué dicen sobre el agua | No echar nunca chorros de agua sobre el líquido | No echar nunca chorros de agua sobre el líquido | No echar agua sobre una botella con fuga, para no corroerla |
 
-Ante una fuga, las tres fichas piden evacuar la zona y que actúe personal con equipo de respiración autónomo. Las reglas generales de las botellas están en «Nitrógeno, aire comprimido y vacío a fondo».
+Ante una fuga, las tres fichas piden evacuar la zona y que actúe personal con equipo de respiración autónomo. Las reglas generales de las botellas están en «Aire comprimido, nitrógeno y vacío».
 
 ### Qué hace el operador con todo esto
 1. **Pasa a absoluta y a kelvin** antes de cualquier cuenta de gases.
@@ -288,58 +257,23 @@ En la hoja de producción (*batch record*) los gases aparecen como presiones, te
       explain: "Fracción molar = presión parcial / presión total = 38 / 1200 = 0,0317, es decir, 3,17 % en volumen.",
     },
     {
-      kind: "number",
-      q: "Para una reacción entre gases con Δn = +1, Kc vale 0,050 mol/L a 300 K. Con R = 0,083145 L·bar/(mol·K), ¿cuánto vale Kp?",
-      answer: 1.247,
-      tolerance: 0.01,
-      unit: "bar",
-      explain: "Kp = Kc · (R · T)^Δn = 0,050 × 0,083145 × 300 = 1,247 bar.",
-    },
-    {
-      kind: "choice",
-      q: "Para la reacción entre gases A(g) ⇌ 2 B(g), en equilibrio, se sube la presión total comprimiendo la mezcla. ¿Qué ocurre?",
-      options: [
-        "Se forma más A, el lado con menos moléculas de gas",
-        "Se forma más B, porque más presión siempre da más producto",
-        "No cambia nada, porque la presión nunca mueve un equilibrio",
-        "Kp aumenta en proporción a la nueva presión total",
-      ],
-      answer: 0,
-      explain: "Al comprimir, el equilibrio se desplaza hacia el lado con menos moles de gas, aquí A. Kp no cambia: cambia el reparto de la mezcla.",
-    },
-    {
       kind: "choice",
       q: "¿Cuál de estos gases sigue siendo todo gas en una botella a 200 bar y 20 °C, por mucho que se apriete?",
-      options: [
-        "El propano, porque es un hidrocarburo muy ligero",
-        "El nitrógeno, porque está por encima de su temperatura crítica",
-        "El amoniaco, porque hierve a −33 °C a presión ambiente",
-        "El cloro, porque su vapor pesa más que el aire",
-      ],
+      options: ["El propano, porque es un hidrocarburo muy ligero","El nitrógeno, porque está por encima de su temperatura crítica","El amoniaco, porque hierve a −33 °C a presión ambiente","El cloro, porque su vapor pesa más que el aire"],
       answer: 1,
       explain: "La temperatura crítica del nitrógeno es −147 °C: a 20 °C no hay presión que lo licúe. Propano, amoniaco y cloro tienen la suya por encima de 90 °C y se licúan con pocos bar.",
     },
     {
       kind: "choice",
       q: "El manómetro de una botella de propano marca hoy lo mismo que hace una semana, y se ha estado usando. ¿Qué concluyes?",
-      options: [
-        "Que está llena, porque la presión no ha bajado",
-        "Que el manómetro está averiado y hay que cambiarlo",
-        "Que la presión no dice cuánto queda; el contenido se sabe por peso",
-        "Que se ha calentado y conviene enfriarla con agua",
-      ],
+      options: ["Que está llena, porque la presión no ha bajado","Que el manómetro está averiado y hay que cambiarlo","Que la presión no dice cuánto queda; el contenido se sabe por peso","Que se ha calentado y conviene enfriarla con agua"],
       answer: 2,
       explain: "Mientras quede líquido, la botella marca la presión de vapor del propano, que solo depende de la temperatura. Lo que queda se sabe pesándola.",
     },
     {
       kind: "choice",
       q: "Una botella de gas licuado tumbada empieza a fugar por un punto del cuerpo. Según las fichas internacionales de seguridad química, ¿qué se busca al moverla?",
-      options: [
-        "Echar agua a chorro sobre el líquido para enfriarlo",
-        "Dejar el escape abajo para que se vacíe antes",
-        "Calentarla para que salga todo el gas cuanto antes",
-        "Girarla para que el escape quede arriba y salga gas, no líquido",
-      ],
+      options: ["Echar agua a chorro sobre el líquido para enfriarlo","Dejar el escape abajo para que se vacíe antes","Calentarla para que salga todo el gas cuanto antes","Girarla para que el escape quede arriba y salga gas, no líquido"],
       answer: 3,
       explain: "Las fichas indican girar la botella con el punto de escape arriba: así sale vapor y no líquido, que se evapora de golpe en cientos de litros de gas y puede congelar. Primero se avisa y actúa personal con equipo adecuado.",
     },

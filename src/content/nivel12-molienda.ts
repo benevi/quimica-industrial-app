@@ -1,16 +1,41 @@
 import type { Lesson } from "./types";
 
-export const moliendaAFondo: Lesson = {
-  slug: "molienda-a-fondo",
+export const moliendaYTamizado: Lesson = {
+  slug: "molienda-y-tamizado",
   level: 12,
-  order: 14.5,
-  title: "Molienda y tamizado a fondo: tamaño de partícula, molinos y polvo combustible",
-  titleEn: "Milling and sieving in depth",
-  minutes: 40,
-  summary:
-    "Por qué se muele un principio activo, las cuatro maneras de romper un cristal y los molinos que las usan, cómo se trabaja con un tamiz y por qué se revisa la malla antes y después, qué cambia en el producto al molerlo, por qué el polvo fino explota (pentágono, energía mínima de ignición, Kst y clases St), qué medidas lo evitan, cómo se contiene un activo potente y qué vigila y anota el operador.",
+  order: 12,
+  title: "Molienda, micronización y tamizado",
+  titleEn: "Milling, micronization and sieving",
+  minutes: 41,
+  summary: "Por qué se muele un principio activo, las cuatro maneras de romper un cristal y los molinos que las usan, cómo se trabaja con un tamiz y por qué se revisa la malla antes y después, qué cambia en el producto al molerlo, por qué el polvo fino explota (pentágono, energía mínima de ignición, Kst y clases St), qué medidas lo evitan, cómo se contiene un activo potente y qué vigila y anota el operador.",
   body: `
-En «Molienda, micronización y tamizado» viste qué molinos hay y qué riesgos tienen. En «Tamaño de partícula a fondo», cómo mide el laboratorio el d10, el d50 y el d90. Aquí verás cómo rompe un cristal cada molino, qué le pasa al producto al molerlo, por qué su polvo puede explotar y qué vigilas y anotas tú. Cómo se pesa, se carga y se contiene un polvo está en «Manejo de sólidos a fondo».
+### Para qué
+El cliente (la planta de formulación) pide un **tamaño de partícula** concreto (d50, d90): afecta a la disolución del comprimido y a cómo fluye y se mezcla el polvo.
+
+### Equipos
+| Equipo | En inglés | Resultado |
+|---|---|---|
+| Molino cónico / calibrador | *Cone mill* | Rompe grumos (*delumping*), tamaño medio |
+| Molino de martillos | *Hammer mill* | Partículas medianas |
+| Molino de púas | *Pin mill* | Partículas finas |
+| Molino de chorro de aire | *Jet mill / micronizer* | Partículas de pocos micrómetros (micronizado) |
+| Tamiz vibratorio | *Vibrating sieve / sifter* | Separa por tamaño o quita cuerpos extraños |
+
+### Parámetros
+Velocidad del rotor, tamaño de la **malla o criba** (*screen*), presión de aire (micronizador), velocidad de alimentación. Cambian el tamaño final.
+
+### Riesgos importantes
+- **Explosión de polvo** (*dust explosion*): el polvo fino en el aire puede explotar con una chispa. Se trabaja con **puesta a tierra**, inertización con N₂ y equipos **ATEX** (aptos para atmósferas explosivas).
+- **Exposición** a un principio activo potente: sistemas cerrados, aislador o equipo de protección individual (EPI) respiratorio según la evaluación.
+- **Calor**: la molienda calienta y puede cambiar la forma cristalina.
+- **Contaminación**: la malla rota o desgastada deja trozos de metal. Por eso se **revisa la integridad de la malla** antes y después, y muchas líneas llevan **detector de metales**.
+
+### Control
+Control en proceso (IPC, *in-process control*) o ensayo final de tamaño de partícula por **difracción láser**. Rendimiento de la etapa (lo que se pierde en el equipo y los filtros).
+
+---
+
+**A fondo.** Arriba viste qué molinos hay y qué riesgos tienen. En «Tamaño de partícula y tamizado», cómo mide el laboratorio el d10, el d50 y el d90. Aquí verás cómo rompe un cristal cada molino, qué le pasa al producto al molerlo, por qué su polvo puede explotar y qué vigilas y anotas tú. Cómo se pesa, se carga y se contiene un polvo está en «Manejo de sólidos y balance de materia».
 
 Una micra o micrómetro (µm) es la milésima parte de un milímetro.
 
@@ -23,13 +48,13 @@ Tu planta fabrica el principio activo (*API, active pharmaceutical ingredient*).
 - La superficie va con el cuadrado del diámetro. Una de 100 µm: 100 × 100 = 10 000. Mil de 10 µm: 1000 × 10 × 10 = 100 000.
 - Mismo peso, **diez veces más superficie**.
 
-ICH Q6A (apartado 3.3.1 b) dice que en algunos principios activos el tamaño puede afectar mucho a la velocidad de disolución, a la biodisponibilidad (cuánto fármaco llega a la sangre) o a la estabilidad.
+ICH Q6A (guía del Consejo Internacional de Armonización, ICH, *International Council for Harmonisation*; apartado 3.3.1 b) dice que en algunos principios activos el tamaño puede afectar mucho a la velocidad de disolución, a la biodisponibilidad (cuánto fármaco llega a la sangre) o a la estabilidad.
 
 **2. La uniformidad de contenido** (*content uniformity*): que cada comprimido lleve la misma dosis. Es una de las razones del árbol de decisión n.º 3 de Q6A para fijar un límite de tamaño. Piensa en pasas en una masa: si son enormes, un trozo lleva tres y otro ninguna; picadas, todos llevan casi lo mismo.
 
 **3. La especificación.** Por eso la especificación puede traer un límite, por ejemplo «D90 ≤ 120 µm» (valor de ejemplo). Moler y micronizar entran en las buenas prácticas de ICH Q7 (apartado 1.3).
 
-También se muele o se tamiza para **romper grumos** (*delumping*) del secadero («El secado a fondo»).
+También se muele o se tamiza para **romper grumos** (*delumping*) del secadero («Secaderos»).
 
 ### Cuatro maneras de romper un cristal
 La guía de la FDA (la agencia del medicamento de Estados Unidos) *SUPAC: Manufacturing Equipment Addendum* (2014), sobre cambios de equipos (SUPAC, *scale-up and post-approval changes*), define cuatro mecanismos:
@@ -58,12 +83,12 @@ Lo que añade la guía:
 - **Energía de fluido** (*fluid energy mills*): también se le llama **micronizar** (*micronizing*) y **no tienen piezas móviles**.
 - Hay además molinos de corte, de compresión y de bolas (*tumbling mills*).
 
-Los catálogos dan el tamaño que consigue cada molino. No van aquí porque no los he podido comprobar en una fuente oficial gratuita; manda tu especificación. Los parámetros de un micronizador están en «Tamaño de partícula a fondo».
+Los catálogos dan el tamaño que consigue cada molino. No van aquí porque no los he podido comprobar en una fuente oficial gratuita; manda tu especificación. Los parámetros de un micronizador están en «Tamaño de partícula y tamizado».
 
 ### Tamices y tamizadoras
 Una **tamizadora vibratoria** (*vibratory sifter*) hace vibrar una malla para que el polvo avance y lo fino pase. Sirve para separar por tamaño y para retener lo que no debe estar en el producto: un grumo duro, un cuerpo extraño.
 
-**La malla.** El texto de tamizado armonizado por las farmacopeas europea, japonesa y estadounidense (que reproduce gratis la EMA en el anexo 12 de ICH Q4B) describe los **tamices** (*sieves*) del laboratorio: malla de hilo tejido con agujeros casi cuadrados, de acero inoxidable o, menos recomendable, de latón. La abertura se da en **micrómetros**; el **número de malla** (*mesh number*) sale en su tabla solo para convertir, y cuanto mayor, más fino: malla 20 = 850 µm, malla 60 = 250 µm, malla 100 = 150 µm.
+**La malla.** El texto de tamizado armonizado por las farmacopeas europea, japonesa y estadounidense (que reproduce gratis la EMA, la Agencia Europea de Medicamentos, en el anexo 12 de ICH Q4B) describe los **tamices** (*sieves*) del laboratorio: malla de hilo tejido con agujeros casi cuadrados, de acero inoxidable o, menos recomendable, de latón. La abertura se da en **micrómetros**; el **número de malla** (*mesh number*) sale en su tabla solo para convertir, y cuanto mayor, más fino: malla 20 = 850 µm, malla 60 = 250 µm, malla 100 = 150 µm.
 
 **La integridad.** El mismo texto pide examinar los tamices **antes de usarlos**, buscando deformaciones y roturas, **sobre todo en la unión de la malla con el marco**. En planta, con más motivo: una malla rota deja pasar grumos y suelta hilo metálico al producto. ICH Q7 llama contaminación a la entrada no deseada de impurezas o de **materia extraña** (*foreign matter*). Por eso se comprueba **antes y después**: si al terminar aparece rota, no sabes cuándo se rompió, y todo lo tamizado desde la última comprobación buena queda en investigación.
 
@@ -74,7 +99,7 @@ Cómo se comprueba (a contraluz, contando hilos, con una prueba concreta) no lo 
 ### Qué le cambia al producto la molienda
 1. **Más finos.** Parte se va con el aire al **filtro de mangas** (*bag filter*), mangas de tela que limpian el aire antes de soltarlo. Los finos fluyen peor.
 2. **Calor.** La energía de cada golpe y cada roce acaba en calor. Un molino sobrecargado, o con un cojinete gastado, calienta el producto.
-3. **Otra forma cristalina.** La guía de la FDA sobre polimorfismo (2007) cita la molienda y la micronización entre los procesos que pueden cambiar la forma cristalina de un activo («Polimorfismo, sales y solvatos a fondo»).
+3. **Otra forma cristalina.** La guía de la FDA sobre polimorfismo (2007) cita la molienda y la micronización entre los procesos que pueden cambiar la forma cristalina de un activo («Polimorfismo, sales y solvatos»).
 4. **Carga electrostática.** La NTP 827 del INSST da la carga típica por kilo de polvo:
 
 | Operación | Carga (culombios por kilo) |
@@ -111,7 +136,7 @@ La chispa de una pieza metálica aislada vale E = ½ × C × U², con C su capac
 
 E = 0,5 × 100 × 10⁻¹² × 12 000 × 12 000 = 0,0072 J = **7,2 mJ**
 
-Por eso todo lo metálico va a tierra. La estática a fondo está en «Atmósferas explosivas a fondo».
+Por eso todo lo metálico va a tierra. La estática a fondo está en «Incendio, explosión y zonas ATEX».
 
 **La violencia: el Kst.** La EMI dice lo fácil que es encender el polvo; el **Kst**, lo violenta que es la explosión. En el laboratorio se hace explotar el polvo en un recipiente normalizado (la NTP 427 cita los de 20 litros y 1 m³) y se mide lo más rápido que sube la presión, el **gradiente máximo de presión** (*maximum rate of pressure rise*), en bar/s. En un recipiente grande sube más despacio, así que se corrige con la «ley cúbica» de las NTP 402 y 427:
 
@@ -131,9 +156,9 @@ El ejemplo es St 1. «Débil» no es inofensiva: según la NTP 427, sin venteo l
 **Moler cambia el Kst.** La NTP 403 cuenta un caso real: un sistema de supresión se diseñó con muestras poco representativas, que dieron 72 bar·m/s. Siete meses después hubo una explosión en la molienda de cebada malteada, y el producto ya molido dio 151: el doble. Por eso la NTP 427 pide ensayar muestras con la sequedad y la finura del proceso.
 
 ### Las medidas, aplicadas al molino
-El orden general está en «Atmósferas explosivas a fondo». En la molienda:
+El orden general está en «Incendio, explosión y zonas ATEX». En la molienda:
 
-- **Quitar oxígeno o nube.** Moler con nitrógeno hasta un oxígeno por debajo del límite propio de ese polvo, que se mide en el laboratorio (NTP 29; los ciclos, en «Inertización a fondo»). La NTP 402 añade que por debajo de unos 10 mbar las explosiones de polvo ya no son posibles y que con una humedad del orden del 50 % no se forman mezclas explosivas.
+- **Quitar oxígeno o nube.** Moler con nitrógeno hasta un oxígeno por debajo del límite propio de ese polvo, que se mide en el laboratorio (NTP 29; los ciclos, en «Carga de materiales e inertización»). La NTP 402 añade que por debajo de unos 10 mbar las explosiones de polvo ya no son posibles y que con una humedad del orden del 50 % no se forman mezclas explosivas.
 - **Quitar la ignición** (NTP 29): todas las masas metálicas unidas y a tierra, separadores magnéticos, mantenimiento de cojinetes y piezas que rozan, corte por sobreintensidad en motores que se pueden sobrealimentar y equipos ATEX (para atmósferas explosivas) de la categoría de la zona.
 - **Atenuar** (NTP 396): **venteo** (*explosion venting*), una membrana que se rompe y suelta presión, llamas y polvo ardiendo hacia una zona segura; **supresión** (*explosion suppression*), que detecta la explosión que empieza y descarga un extintor en milisegundos; **aislamiento** (*explosion isolation*), válvulas de cierre rápido o barreras químicas para que la llama no viaje por las tuberías.
 
@@ -148,7 +173,7 @@ Moler y micronizar dan el polvo más fino del proceso, el que más flota. La NTP
 - **Filtros HEPA** (*high efficiency particulate air*, de alta eficacia para partículas) de clase 13 o superior en la salida del aire, de cambio seguro y con **prueba de integridad en cada cambio** en las categorías más altas.
 - Nada de barrer: aspirar con filtro HEPA antes de limpiar en húmedo y, en las categorías 3B y 4, nada de aire ni agua a alta presión.
 
-Cambiar mangas, abrir el molino o desmontar la criba son los momentos de más exposición: ahí van el equipo de protección individual (EPI) y la extracción que fije la evaluación de riesgos («Exposición a productos químicos a fondo» y «Los equipos de protección individual a fondo»).
+Cambiar mangas, abrir el molino o desmontar la criba son los momentos de más exposición: ahí van el equipo de protección individual (EPI) y la extracción que fije la evaluación de riesgos («Exposición a productos y contención» y «Equipos de protección individual»).
 
 ### Limpiar entre lotes
 Un molino tiene muchos rincones: cámara, criba, rotor, juntas, mangas. ICH Q7 pide procedimientos con instrucciones para desmontar y montar cuando haga falta (5.21) y limpiar el equipo no dedicado entre productos distintos (5.24). Admite que pase algo al siguiente lote **del mismo producto** si está controlado, con el ejemplo del **residuo pegado a la pared de un micronizador** (8.50), y reconoce que el frotis (*swab*) puede ser poco práctico en equipos complicados como los micronizadores (12.73). Límites y validación: «Limpieza de equipos y validación de limpieza».
@@ -164,11 +189,17 @@ Un molino tiene muchos rincones: cámara, criba, rotor, juntas, mangas. ICH Q7 p
 | **Ruido o vibración** nuevos | Cuerpo extraño o cojinete gastado: fricción y posible chispa | Parar y avisar; no abrir en marcha |
 | **Oxígeno**, si se muele con nitrógeno | Inertización correcta | El valor real, con hora |
 
-El **rendimiento** (*yield*) es lo que sale entre lo que entra; lo que falta está en el filtro, en las muestras o pegado al equipo. ICH Q7 (8.14) pide compararlo con el esperado e investigar las desviaciones en pasos críticos. El tamaño lo mide el laboratorio como control en proceso (*in-process control*, IPC) o ensayo final, por ejemplo por difracción láser: d10, d50 y d90, en «Tamaño de partícula a fondo».
+El **rendimiento** (*yield*) es lo que sale entre lo que entra; lo que falta está en el filtro, en las muestras o pegado al equipo. ICH Q7 (8.14) pide compararlo con el esperado e investigar las desviaciones en pasos críticos. El tamaño lo mide el laboratorio como control en proceso (*in-process control*, IPC) o ensayo final, por ejemplo por difracción láser: d10, d50 y d90, en «Tamaño de partícula y tamizado».
 
 Los números de esta lección sirven para entender. En planta manda siempre el procedimiento vigente (SOP, *standard operating procedure*): molino, criba, velocidades, límites y comprobación de la malla son los de tu hoja.
 `,
   plant: `
+Antes de micronizar se comprueba que la malla del tamiz de seguridad está íntegra y se registra. Se procesan 50,0 kg y se recogen 48,6 kg: rendimiento 97,2 %. Al terminar se revisa de nuevo la malla: si estuviera rota, todo el lote quedaría en investigación por posibles partículas metálicas.
+
+---
+
+**A fondo.**
+
 Lote ficticio FX-101, ya seco en el secadero SD-301. La hoja pide molerlo en el molino de púas ML-501 con nitrógeno, pasarlo por la tamizadora TZ-502 con malla de 500 µm y dejarlo con D90 ≤ 120 µm (valor de ejemplo).
 
 Antes de empezar compruebas lo que pide la hoja: equipo limpio con su etiqueta, pinzas de tierra puestas, malla de la TZ-502 íntegra según el procedimiento, imán de la tolva limpio. Inertizas el ML-501 y el analizador marca 3,1 % de oxígeno, con un límite de ejemplo del 5 %: lo anotas con la hora.
@@ -180,6 +211,14 @@ Al terminar salen 117,4 kg. Del filtro se recuperan 1,4 kg y las muestras suman 
 Revisas la malla de la TZ-502 otra vez: íntegra. El laboratorio da D10 = 9 µm, D50 = 41 µm y D90 = 108 µm: cumple. Calidad revisa la incidencia del filtro antes de decidir sobre el lote.
 `,
   batchRecord: `
+- Equipo, malla o criba usada (tamaño y número) y comprobación de integridad antes y después.
+- Parámetros (velocidad, presión de aire) y tiempos.
+- Pesos de entrada y salida, rendimiento, resultado del tamaño de partícula.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) de una molienda verás instrucciones y casillas para:
 
 - **Equipos**: código del molino, de la tamizadora y del filtro de mangas, con su estado de limpieza (etiqueta, producto anterior).
@@ -193,8 +232,15 @@ En la hoja de producción (*batch record*) de una molienda verás instrucciones 
 
 Se anota lo que marca el instrumento, no lo esperado.
 `,
+  esencial: { minutes: 12, quiz: 3, summary: "Cómo se ajusta el tamaño de partícula del API seco y cómo se trabaja con polvo de forma segura." },
   terms: [
-    { es: "Molienda", en: "Milling", def: "Reducción del tamaño de partícula de un sólido por impacto, atrición, compresión o corte." },
+    { es: "Molienda", en: "Milling", def: "Reducción del tamaño de partícula de un sólido." },
+    { es: "Micronización", en: "Micronization", def: "Molienda muy fina, hasta pocos micrómetros, normalmente con chorro de aire." },
+    { es: "Tamizado", en: "Sieving", def: "Separación de partículas por tamaño a través de una malla." },
+    { es: "Malla / criba", en: "Screen / mesh", def: "Rejilla que limita el tamaño de partícula que pasa." },
+    { es: "Explosión de polvo", en: "Dust explosion", def: "Combustión rapidísima de polvo fino suspendido en el aire." },
+    { es: "Puesta a tierra", en: "Grounding / earthing", def: "Conexión eléctrica a tierra para evitar chispas de electricidad estática." },
+    { es: "Detector de metales", en: "Metal detector", def: "Equipo que detecta partículas metálicas en el polvo." },
     { es: "Atrición", en: "Attrition", def: "Reducción de tamaño por una fuerza paralela a la superficie de la partícula, como al frotar con una lija." },
     { es: "Molino de impacto", en: "Impact mill", def: "Molino que rompe las partículas por choque mecánico a gran velocidad; los de martillos y los de púas lo son." },
     { es: "Molino de tamiz o cónico", en: "Screening mill / cone mill", def: "Molino que hace pasar el producto a través de una criba con un impulsor; se usa sobre todo para romper grumos." },
@@ -210,6 +256,28 @@ Se anota lo que marca el instrumento, no lo esperado.
     { es: "Supresión de explosiones", en: "Explosion suppression", def: "Sistema que detecta una explosión que empieza y descarga un agente extintor en milisegundos." },
   ],
   quiz: [
+    {
+      kind: "number",
+      q: "Entran 50,0 kg al molino y salen 48,6 kg. ¿Cuál es el rendimiento de la etapa?",
+      answer: 97.2,
+      tolerance: 0.002,
+      unit: "%",
+      explain: "48,6 / 50,0 × 100 = 97,2 %.",
+    },
+    {
+      kind: "choice",
+      q: "¿Por qué se comprueba la integridad de la malla antes y después?",
+      options: ["Para limpiarla","Para asegurar que no han pasado trozos de metal al producto","Por estética","Para pesarla"],
+      answer: 1,
+      explain: "Una malla rota puede contaminar el lote con partículas metálicas.",
+    },
+    {
+      kind: "choice",
+      q: "¿Cuál es un riesgo de seguridad típico de la molienda?",
+      options: ["Congelación","Explosión de polvo","Inundación","Ninguno"],
+      answer: 1,
+      explain: "El polvo fino en el aire es combustible: puesta a tierra, inertización y equipos ATEX.",
+    },
     {
       kind: "number",
       q: "Entran al molino 86,0 kg de producto seco y se envasan 84,6 kg de producto molido. ¿Cuál es el rendimiento de la molienda?",
@@ -253,60 +321,35 @@ Se anota lo que marca el instrumento, no lo esperado.
     {
       kind: "choice",
       q: "El informe de seguridad de un principio activo da un Kst de 230 bar·m/s. ¿En qué clase de explosión de polvo está, según la tabla de la NTP 402?",
-      options: [
-        "St 1, explosividad débil o moderada",
-        "St 0, explosividad nula",
-        "St 3, explosividad muy fuerte",
-        "St 2, explosividad fuerte",
-      ],
+      options: ["St 1, explosividad débil o moderada","St 0, explosividad nula","St 3, explosividad muy fuerte","St 2, explosividad fuerte"],
       answer: 3,
       explain: "St 2 va de 201 a 300 bar·m/s y se califica de fuerte. St 1 llega hasta 200 y St 3 empieza por encima de 300.",
     },
     {
       kind: "choice",
       q: "Terminas de tamizar un lote y, al revisar la malla como pide la hoja, ves un desgarro junto al marco. La revisión del principio estaba bien. ¿Qué haces?",
-      options: [
-        "Lo anoto, aviso al responsable y el producto tamizado queda pendiente de investigación",
-        "Cambio la malla, vuelvo a tamizar el lote entero y no hace falta anotar la rotura",
-        "Lo anoto como correcto, porque al empezar la malla estaba íntegra y se rompió al final",
-        "Saco a mano los trozos de hilo que vea en el producto y sigo con el siguiente lote",
-      ],
+      options: ["Lo anoto, aviso al responsable y el producto tamizado queda pendiente de investigación","Cambio la malla, vuelvo a tamizar el lote entero y no hace falta anotar la rotura","Lo anoto como correcto, porque al empezar la malla estaba íntegra y se rompió al final","Saco a mano los trozos de hilo que vea en el producto y sigo con el siguiente lote"],
       answer: 0,
       explain: "No sabes cuándo se rompió: todo lo tamizado desde la última comprobación buena puede llevar hilo metálico o grumos. Se registra y decide Calidad.",
     },
     {
       kind: "choice",
       q: "Al acabar el turno hay una capa fina de polvo de producto sobre el molino y las bandejas. ¿Cómo se limpia?",
-      options: [
-        "Con aire comprimido, que la quita deprisa y no deja nada en los rincones",
-        "Con aspirador apto para la zona y después en húmedo, como diga el procedimiento",
-        "Barriendo con escoba hacia el sumidero y luego pasando una bayeta seca",
-        "Se deja hasta la limpieza general de la semana, porque es poca cantidad",
-      ],
+      options: ["Con aire comprimido, que la quita deprisa y no deja nada en los rincones","Con aspirador apto para la zona y después en húmedo, como diga el procedimiento","Barriendo con escoba hacia el sumidero y luego pasando una bayeta seca","Se deja hasta la limpieza general de la semana, porque es poca cantidad"],
       answer: 1,
       explain: "Soplar o barrer levanta la nube que alimenta una explosión secundaria y te expone al activo. Se aspira y luego se limpia en húmedo.",
     },
     {
       kind: "choice",
       q: "Durante la micronización, la presión diferencial del filtro de mangas, que iba subiendo poco a poco, cae de golpe casi a cero. ¿Qué es lo más probable?",
-      options: [
-        "Las mangas se han limpiado solas y el filtro funciona mejor que antes",
-        "El producto ha dejado de tener finos y ya no llega polvo al filtro",
-        "Una manga se ha roto o soltado y el polvo está pasando sin filtrar",
-        "El sensor de presión diferencial necesita solo una recalibración",
-      ],
+      options: ["Las mangas se han limpiado solas y el filtro funciona mejor que antes","El producto ha dejado de tener finos y ya no llega polvo al filtro","Una manga se ha roto o soltado y el polvo está pasando sin filtrar","El sensor de presión diferencial necesita solo una recalibración"],
       answer: 2,
       explain: "Si el aire ya no encuentra la resistencia de la tela, pasa sin filtrar. Se avisa y se para según el procedimiento: es exposición y pérdida de producto.",
     },
     {
       kind: "choice",
       q: "Según la guía SUPAC de la FDA, ¿cómo reduce el tamaño un molino de energía de fluido o micronizador?",
-      options: [
-        "Con martillos que giran a gran velocidad dentro de una cámara con criba",
-        "Apretando el producto despacio entre dos rodillos que giran en sentido contrario",
-        "Con un impulsor que frota el producto contra una criba en forma de cono",
-        "Con choques y roces entre partículas lanzadas por gas, sin piezas móviles",
-      ],
+      options: ["Con martillos que giran a gran velocidad dentro de una cámara con criba","Apretando el producto despacio entre dos rodillos que giran en sentido contrario","Con un impulsor que frota el producto contra una criba en forma de cono","Con choques y roces entre partículas lanzadas por gas, sin piezas móviles"],
       answer: 3,
       explain: "La guía dice que reduce el tamaño por impacto y atrición entre partículas a gran velocidad, que también se llama micronizar y que no tiene piezas móviles.",
     },

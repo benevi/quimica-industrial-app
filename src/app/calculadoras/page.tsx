@@ -18,7 +18,7 @@ function Field({ label, value, onChange, unit }: { label: string; value: string;
           inputMode="decimal"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 font-mono tabular-nums"
+          className="w-full rounded-[var(--radius)] border border-line-strong bg-surface px-3 py-2 font-mono tabular-nums"
         />
         {unit && <span className="w-14 shrink-0 font-mono text-muted">{unit}</span>}
       </span>
@@ -33,7 +33,7 @@ function Field({ label, value, onChange, unit }: { label: string; value: string;
 
 function Card({ title, en, children }: { title: string; en: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-[var(--radius)] border border-line bg-surface p-5">
+    <section className="rounded-[var(--radius-lg)] border border-line bg-surface p-5 shadow-[var(--shadow)] sm:p-6">
       <h2 className="t-h3">
         {title}{" "}
         <span lang="en" className="text-sm font-normal text-muted">
@@ -46,7 +46,7 @@ function Card({ title, en, children }: { title: string; en: string; children: Re
 }
 
 function Result({ children }: { children: React.ReactNode }) {
-  return <p className="rounded-md bg-accent-soft px-3 py-2 text-sm tabular-nums" aria-live="polite">
+  return <p className="rounded-[var(--radius)] bg-accent-soft px-3 py-2 text-sm tabular-nums" aria-live="polite">
       {children}
     </p>;
 }
@@ -85,14 +85,14 @@ function UnitConverter() {
         <div className="flex-1"><Field label="Valor" value={val} onChange={setVal} /></div>
         <label className="block text-sm">
           <span className="text-muted">Unidad</span>
-          <select value={f} onChange={(e) => setFrom(e.target.value)} className="mt-1 block rounded-md border border-line-strong bg-surface px-3 py-2">
+          <select value={f} onChange={(e) => setFrom(e.target.value)} className="mt-1 block rounded-[var(--radius)] border border-line-strong bg-surface px-3 py-2">
             {keys.map((k) => <option key={k}>{k}</option>)}
           </select>
         </label>
       </div>
       <ul className="grid grid-cols-2 gap-2 text-sm">
         {keys.filter((k) => k !== f).map((k) => (
-          <li key={k} className="rounded-md bg-soft px-3 py-2 tabular-nums">
+          <li key={k} className="rounded-[var(--radius)] bg-soft px-3 py-2 tabular-nums">
             {v === null ? "—" : fmt((v * table[f]) / table[k], 6)} <span className="text-muted">{k}</span>
           </li>
         ))}
