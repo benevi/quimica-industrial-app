@@ -1,24 +1,48 @@
 import type { Lesson } from "./types";
 
-export const balanceAFondo: Lesson = {
-  slug: "balance-a-fondo",
+export const rendimientoYBalance: Lesson = {
+  slug: "rendimiento-y-balance",
   level: 2,
-  order: 5,
-  title: "Rendimiento y balance de materia a fondo: que cuadren los kilos del lote",
-  titleEn: "Yield and mass balance in depth: making the batch kilos add up",
-  minutes: 38,
-  summary:
-    "Rendimiento en masa frente a rendimiento molar, corrección por riqueza y por humedad, la base seca, lo que pide ICH Q7 sobre rendimientos y rangos esperados, el balance de un lote completo etapa a etapa, el balance del producto y del disolvente, la conciliación y cómo se usa todo esto para investigar un lote que no cuadra.",
+  order: 2,
+  title: "Rendimiento, pureza y balance de materia",
+  titleEn: "Yield, purity and mass balance",
+  minutes: 42,
+  summary: "Rendimiento en masa frente a rendimiento molar, corrección por riqueza y por humedad, la base seca, lo que pide ICH Q7 sobre rendimientos y rangos esperados, el balance de un lote completo etapa a etapa, el balance del producto y del disolvente, la conciliación y cómo se usa todo esto para investigar un lote que no cuadra.",
   body: `
-En «Rendimiento, pureza y balance de materia» viste las fórmulas en una página. Aquí vas a seguir los kilos de un lote entero, del primer saco al último bidón, y a usar esas cuentas como lo hace un investigador. La riqueza de un reactivo, los equivalentes y el cálculo del rendimiento teórico se explican en la lección «Estequiometría a fondo»: aquí se usan sin repetirlos.
+### Rendimiento (*yield*)
+> **Rendimiento (%) = producto obtenido / producto teórico × 100**
+
+El **producto teórico** (*theoretical yield*) es lo máximo que podría salir según la ecuación química si todo el material de partida se convirtiera en producto. Se calcula con moles, como en «Ecuaciones químicas y estequiometría».
+
+Nunca es del 100 %: hay pérdidas en las aguas madres, en los lavados, en los equipos y por reacciones secundarias.
+
+### Rendimiento corregido por pureza
+Si el producto no es 100 % puro, parte de su peso es impureza o disolvente. El rendimiento "real" se calcula con el **contenido** (*assay*):
+
+> producto puro = peso × riqueza (%) / 100
+
+### Rendimiento en peso
+En planta a veces se usa el **rendimiento en peso**: kg de producto por kg de material de partida (p. ej. 1,18 kg/kg). Es más sencillo pero no tiene en cuenta las masas molares.
+
+### Balance de materia (*mass balance*)
+Todo lo que entra tiene que salir por algún sitio: producto + aguas madres + lavados + residuos + pérdidas. Si el balance no cuadra, puede haber un error de pesada, un derrame o una fuga.
+
+### Rendimientos fuera de rango
+Cada hoja tiene un **rango esperado** (p. ej. 80–90 %). Un rendimiento fuera de rango, **alto o bajo**, se investiga:
+- **Bajo**: pérdidas, reacción incompleta.
+- **Alto**: el producto puede estar **húmedo** o con impurezas. ¡Un rendimiento "demasiado bueno" también es sospechoso!
+
+---
+
+**A fondo.** Arriba viste las fórmulas en una página. Aquí vas a seguir los kilos de un lote entero, del primer saco al último bidón, y a usar esas cuentas como lo hace un investigador. La riqueza de un reactivo, los equivalentes y el cálculo del rendimiento teórico se explican en la lección «Ecuaciones químicas y estequiometría»: aquí se usan sin repetirlos.
 
 ### La idea: los kilos no desaparecen
-En «La materia a fondo» viste que la masa se conserva. En un lote eso se convierte en una regla de contable: **cada kilo que entra tiene que estar en algún sitio** cuando acaba. En el producto, en un bidón de aguas madres, en el depósito de destilado, en una muestra o pegado a una pared.
+En «La materia y sus estados» viste que la masa se conserva. En un lote eso se convierte en una regla de contable: **cada kilo que entra tiene que estar en algún sitio** cuando acaba. En el producto, en un bidón de aguas madres, en el depósito de destilado, en una muestra o pegado a una pared.
 
 Es como la caja de un bar al cerrar: si faltan 2 euros, será el redondeo; si faltan 200, algo ha pasado.
 
 ### Rendimiento teórico, real y porcentual
-- **Rendimiento teórico** (*theoretical yield*): lo que saldría si no se perdiera nada. La guía ICH Q7 lo define así: la cantidad que se produciría, según el material que se va a usar, sin ninguna pérdida ni error.
+- **Rendimiento teórico** (*theoretical yield*): lo que saldría si no se perdiera nada. La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*) lo define así: la cantidad que se produciría, según el material que se va a usar, sin ninguna pérdida ni error.
 - **Rendimiento real** (*actual yield*): lo que pesas de verdad.
 - **Rendimiento porcentual**: real / teórico × 100.
 
@@ -57,7 +81,7 @@ La báscula pesa juntos el producto, el líquido que lo moja y sus impurezas. Po
 **Ejemplo 6: las dos cosas.** Con el teórico del ejemplo 1 (138,9 kg) se pesan 140,0 kg. La pérdida por secado es del 3,0 % y la riqueza, del 98,0 % en base seca. Puro: 140,0 × 0,97 × 0,98 = 133,1 kg. Sin corregir sale un imposible 100,8 %; corregido, **95,8 %**. Si un rendimiento pasa del 100 %, lo primero es mirar la humedad y la riqueza.
 
 ### Lo que pide ICH Q7
-La guía ICH Q7 de buenas prácticas de fabricación para principios activos trata el rendimiento en varios apartados. Lo que se anota en cada paso está en «La hoja de producción a fondo»; aquí, lo que toca al rendimiento:
+La guía ICH Q7 de buenas prácticas de fabricación para principios activos trata el rendimiento en varios apartados. Lo que se anota en cada paso está en «Buenas prácticas de documentación»; aquí, lo que toca al rendimiento:
 
 | Apartado | Qué dice |
 |---|---|
@@ -137,7 +161,7 @@ El balance total cuadra, pero no dice si el producto está en el bidón o en el 
 
 El rendimiento corregido del lote es 117,6 / 138,9 = **84,7 %**. Y ahora sabes por qué no es mayor: de cada 100 kg posibles, unos 7 no llegaron a formarse en la reacción y unos 6 se quedaron disueltos en las aguas madres.
 
-**Por qué el laboratorio analiza las aguas madres.** En «Disoluciones y solubilidad a fondo» viste que siempre queda producto disuelto. Analizarlo sirve para:
+**Por qué el laboratorio analiza las aguas madres.** En «Disoluciones y concentración» viste que siempre queda producto disuelto. Analizarlo sirve para:
 - **Ver si la cristalización funcionó.** Con un 3,0 % en vez de un 1,5 %, se perderían 578,0 × 0,030 = 17,3 kg en lugar de 8,7 kg.
 - **Decidir si se recupera.** ICH Q7 (14.40) admite recuperar reactivos, intermedios o principio activo de las aguas madres o los filtrados si hay un procedimiento aprobado y lo recuperado cumple su especificación. Su uso se documenta (14.43).
 - **Investigar**: separa «se perdió al cristalizar» de «no se formó».
@@ -157,10 +181,10 @@ Pérdida por venteos y vacío: 670,0 − 666,5 = **3,5 kg**, un 0,52 %. Se recup
 
 El disolvente recuperado puede volver al proceso: ICH Q7 (14.41 y 14.42) lo admite si la recuperación está controlada, el disolvente cumple su estándar antes de reutilizarse y, si se mezcla con disolvente nuevo, los ensayos demuestran que vale.
 
-**El medio ambiente.** El metanol que se escapa es un **compuesto orgánico volátil** (*volatile organic compound*, COV). El Real Decreto 117/2003, del BOE, limita estas emisiones y en su anexo I incluye la fabricación de productos farmacéuticos; los umbrales y límites están en «Almacenamiento, emergencias y residuos a fondo». Lo nuevo aquí es su anexo IV: la planta hace un **plan de gestión de disolventes**, que es exactamente un balance de masa. Suma las entradas (el disolvente comprado y el recuperado que se reutiliza) y reparte las salidas: gases residuales, disolvente en el agua, en los productos, en los residuos recogidos, recuperado para reutilizar y emisiones no capturadas por ventanas, puertas y respiraderos. Ese plan solo es bueno si cada lote ha anotado bien sus destilados y residuos.
+**El medio ambiente.** El metanol que se escapa es un **compuesto orgánico volátil** (*volatile organic compound*, COV). El Real Decreto 117/2003, del BOE (Boletín Oficial del Estado), limita estas emisiones y en su anexo I incluye la fabricación de productos farmacéuticos; los umbrales y límites están en «Emergencias, vertidos y residuos». Lo nuevo aquí es su anexo IV: la planta hace un **plan de gestión de disolventes**, que es exactamente un balance de masa. Suma las entradas (el disolvente comprado y el recuperado que se reutiliza) y reparte las salidas: gases residuales, disolvente en el agua, en los productos, en los residuos recogidos, recuperado para reutilizar y emisiones no capturadas por ventanas, puertas y respiraderos. Ese plan solo es bueno si cada lote ha anotado bien sus destilados y residuos.
 
 ### Conciliación de materiales y de etiquetas
-El balance cuenta kilos de proceso. La **conciliación** (*reconciliation*) cuenta unidades y cantidades de un material: lo que se recibió = lo usado + lo devuelto + lo desechado. La idea básica está en «Rendimiento, pureza y balance de materia» y el despeje de línea en «Envasado y etiquetado del API».
+El balance cuenta kilos de proceso. La **conciliación** (*reconciliation*) cuenta unidades y cantidades de un material: lo que se recibió = lo usado + lo devuelto + lo desechado. La idea básica está en «Rendimiento, pureza y balance de materia» y el despeje de línea en «Envasado y etiquetado del API» (API: principio activo farmacéutico, *Active Pharmaceutical Ingredient*).
 
 **Un material** (valores de ejemplo). El almacén entrega 100,4 kg de MP-7 en cuatro bidones. Se cargan 100,0 kg, quedan 0,1 kg pegados a las bolsas, que van a residuo, y se devuelven 0,3 kg. 100,0 + 0,1 + 0,3 = 100,4: cuadra.
 
@@ -195,6 +219,14 @@ Si una corriente no se pesó, el balance tiene un agujero que nadie puede rellen
 Los números de esta lección son ejemplos para entender. En planta manda siempre el procedimiento vigente (SOP): qué se pesa, qué rango vale y qué hacer si no cuadra lo fija tu planta.
 `,
   plant: `
+Teórico: 69,26 kg (lo máximo que pueden dar 50,0 kg de 4-aminofenol, calculado en «Ecuaciones químicas y estequiometría»). Obtenido: 58,9 kg de producto seco.
+
+Rendimiento = 58,9 / 69,26 × 100 = **85,0 %**. Rango de la hoja: 80–90 %: cumple.
+
+---
+
+**A fondo.**
+
 Turno de tarde. El lote ficticio KR-40-0412 acaba de salir del secadero S-330 y la hoja pide cerrar el balance antes de entregarla.
 
 Lucía, la responsable de turno, te pasa la hoja con todas las pesadas del lote. Las cargas al reactor R-310 están con la báscula de suelo BS-31 y la doble firma. El destilado se pesó en el depósito de recuperación DR-12: 300,0 kg. Los bidones de aguas madres y de lavados de la centrífuga C-320, en la báscula BS-33: 578,0 y 61,5 kg, con su etiqueta de residuo o de muestra para el laboratorio.
@@ -208,6 +240,14 @@ Sumas en la hoja: entran 1090,0 kg y salen 1084,1 kg. El 0,54 % sin justificar e
 Lucía revisa tus cuentas y firma como verificadora. Las aguas madres quedan etiquetadas a la espera de su análisis.
 `,
   batchRecord: `
+- Peso de producto obtenido, rendimiento calculado y rango esperado.
+- Verificación del cálculo por un segundo operador.
+- Si está fuera de rango: referencia a la desviación.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) del lote verás, al final de cada etapa y del lote:
 
 - **Pesadas de entrada**: material, lote, báscula, bruto, tara y neto, hora, quien pesa y quien verifica.
@@ -221,7 +261,12 @@ En la hoja de producción (*batch record*) del lote verás, al final de cada eta
 - **Verificación** de los cálculos por una segunda persona.
 - Si algo queda fuera: la **referencia de la desviación** abierta.
 `,
+  esencial: { minutes: 12, quiz: 3, summary: "Cómo se calcula el rendimiento de una etapa y por qué no se puede entender sin la pureza." },
   terms: [
+    { es: "Rendimiento", en: "Yield", def: "Producto obtenido frente al teórico, en %." },
+    { es: "Riqueza / contenido", en: "Assay", def: "Porcentaje de sustancia pura en un material." },
+    { es: "Balance de materia", en: "Mass balance", def: "Cuenta de todo lo que entra y sale de una etapa." },
+    { es: "Pérdidas", en: "Losses", def: "Producto que no se recupera (aguas madres, lavados, equipos)." },
     { es: "Rendimiento teórico", en: "Theoretical yield", def: "Cantidad que se obtendría según lo cargado si no hubiera ninguna pérdida ni error." },
     { es: "Rendimiento real", en: "Actual yield", def: "Cantidad de producto obtenida y pesada de verdad." },
     { es: "Rendimiento esperado", en: "Expected yield", def: "Cantidad o porcentaje del teórico que se prevé obtener, según datos anteriores; en la hoja va como un rango." },
@@ -230,7 +275,6 @@ En la hoja de producción (*batch record*) del lote verás, al final de cada eta
     { es: "Pérdida por secado", en: "Loss on drying (LOD)", def: "Porcentaje de peso que pierde una muestra al secarla: sobre todo disolvente o agua." },
     { es: "Base seca", en: "Dry basis", def: "Cantidad referida al material sin su líquido: masa × (1 − pérdida por secado / 100)." },
     { es: "Riqueza o valoración", en: "Assay", def: "Porcentaje del material que es de verdad el producto, tal cual o en base seca." },
-    { es: "Balance de materia", en: "Mass balance", def: "Comparación de todo lo que entra con todo lo que sale de una etapa o de un lote." },
     { es: "No justificado", en: "Unaccounted", def: "Diferencia entre entradas y salidas medidas de un balance, en kilos o en porcentaje de las entradas." },
     { es: "Balance por componentes", en: "Component balance", def: "Balance de una sola sustancia, el producto o un disolvente, siguiéndola en cada corriente." },
     { es: "Aguas madres", en: "Mother liquor", def: "Líquido que queda tras cristalizar o aislar; puede llevar producto, materiales sin reaccionar e impurezas." },
@@ -238,6 +282,29 @@ En la hoja de producción (*batch record*) del lote verás, al final de cada eta
     { es: "Conciliación", en: "Reconciliation", def: "Cuadre entre lo recibido de un material o de etiquetas y lo usado, devuelto y desechado." },
   ],
   quiz: [
+    {
+      kind: "number",
+      q: "Teórico 69,26 kg, obtenido 58,9 kg. ¿Rendimiento?",
+      answer: 85,
+      tolerance: 0.002,
+      unit: "%",
+      explain: "58,9 / 69,26 × 100 = 85,0 %.",
+    },
+    {
+      kind: "choice",
+      q: "El rendimiento sale del 104 %. ¿Qué es lo más probable?",
+      options: ["Una reacción excelente","El producto está húmedo o hay un error de pesada o de cálculo","Se ha creado materia","Nada, se anota y se sigue"],
+      answer: 1,
+      explain: "No se puede obtener más que el teórico. Hay que revisar y comunicar.",
+    },
+    {
+      kind: "number",
+      q: "Obtienes 60,0 kg de producto con una riqueza del 98,5 %. ¿Cuántos kg de producto puro son?",
+      answer: 59.1,
+      tolerance: 0.001,
+      unit: "kg",
+      explain: "60,0 × 98,5 / 100 = 59,1 kg.",
+    },
     {
       kind: "number",
       q: "Se cargan 80,0 kg de un material de partida de 200 g/mol. Cada molécula da una de producto, de 260 g/mol. Se obtienen 92,0 kg de producto puro. ¿Cuál es el rendimiento molar?",
@@ -265,12 +332,7 @@ En la hoja de producción (*batch record*) del lote verás, al final de cada eta
     {
       kind: "choice",
       q: "El rendimiento de tu etapa sale 78,4 % y el rango de la hoja es de 82,0 a 90,0 %. ¿Qué haces?",
-      options: [
-        "Repito la pesada hasta que salga dentro del rango",
-        "Anoto el valor real, reviso las cuentas y aviso",
-        "Corrijo el teórico de la hoja para que cuadre",
-        "Lo anoto como 82,0 % porque la diferencia es poca",
-      ],
+      options: ["Repito la pesada hasta que salga dentro del rango","Anoto el valor real, reviso las cuentas y aviso","Corrijo el teórico de la hoja para que cuadre","Lo anoto como 82,0 % porque la diferencia es poca"],
       answer: 1,
       explain: "ICH Q7 (8.14) pide comparar con el rango e investigar las desviaciones de rendimiento en pasos críticos. Se anota lo real, se revisa con otra persona, se avisa y se sigue el procedimiento de desviaciones.",
     },
@@ -293,12 +355,7 @@ En la hoja de producción (*batch record*) del lote verás, al final de cada eta
     {
       kind: "choice",
       q: "Un lote da un rendimiento sin corregir del 103 %. El laboratorio mide una pérdida por secado del 6 %, cuando lo normal es menos del 0,5 %. ¿Qué es lo más probable?",
-      options: [
-        "Que la reacción ha rendido más de lo previsto",
-        "Que el teórico de la hoja está mal calculado",
-        "Que el producto está húmedo: secado incompleto",
-        "Que ha entrado materia prima de otro lote",
-      ],
+      options: ["Que la reacción ha rendido más de lo previsto","Que el teórico de la hoja está mal calculado","Que el producto está húmedo: secado incompleto","Que ha entrado materia prima de otro lote"],
       answer: 2,
       explain: "La báscula pesa el producto y el líquido que lo moja. Corregido a base seca, el rendimiento baja unos 6 puntos y vuelve a ser posible; el secado incompleto se anota y se comunica.",
     },
@@ -321,12 +378,7 @@ En la hoja de producción (*batch record*) del lote verás, al final de cada eta
     {
       kind: "choice",
       q: "El balance de un lote cuadra en las etapas de reacción y de centrífuga, pero en el secadero faltan 7 kg de sólido y su filtro de polvo está limpio. ¿Qué compruebas primero?",
-      options: [
-        "La báscula de envasado, con una pesa patrón",
-        "La temperatura de la camisa del reactor",
-        "El número de lote del metanol cargado",
-        "La velocidad del agitador al cristalizar",
-      ],
+      options: ["La báscula de envasado, con una pesa patrón","La temperatura de la camisa del reactor","El número de lote del metanol cargado","La velocidad del agitador al cristalizar"],
       answer: 0,
       explain: "La diferencia está en una sola etapa y no está en el equipo: lo siguiente es la medida de salida. Si la báscula falla, ICH Q7 (5.35) pide investigar los lotes afectados desde la última calibración buena.",
     },

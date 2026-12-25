@@ -1,16 +1,37 @@
 import type { Lesson } from "./types";
 
-export const materiaAFondo: Lesson = {
-  slug: "materia-a-fondo",
+export const laMateria: Lesson = {
+  slug: "la-materia",
   level: 1,
-  order: 2,
-  title: "La materia a fondo: estados, cambios de estado y mezclas",
-  titleEn: "Matter in depth: states, changes of state and mixtures",
-  minutes: 38,
-  summary:
-    "El modelo de partículas, qué es de verdad la temperatura, los seis cambios de estado, la presión de vapor y por qué el vacío hace hervir a menos temperatura, mezclas y cómo se separan, pureza en tanto por ciento y la conservación de la masa, con cuentas de planta.",
+  order: 1,
+  title: "La materia y sus estados",
+  titleEn: "Matter and states of matter",
+  minutes: 42,
+  summary: "El modelo de partículas, qué es de verdad la temperatura, los seis cambios de estado, la presión de vapor y por qué el vacío hace hervir a menos temperatura, mezclas y cómo se separan, pureza en tanto por ciento y la conservación de la masa, con cuentas de planta.",
   body: `
-En «La materia y sus estados» viste el vocabulario básico. Aquí vas a entender **por qué** pasan esas cosas, y lo que ocurre en un reactor, una centrífuga, un filtro o un secadero dejará de ser magia.
+Todo lo que ocupa espacio y tiene masa es **materia** (*matter*).
+
+### Estados (*states*)
+- **Sólido** (*solid*): forma fija. Tu API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) al final es un sólido.
+- **Líquido** (*liquid*): toma la forma del recipiente. Disolventes, soluciones.
+- **Gas** (*gas*): ocupa todo el espacio. Nitrógeno, vapores de disolvente.
+
+### Cambios de estado
+- **Fusión** (*melting*): paso de sólido a líquido. El **punto de fusión** sirve para identificar un producto puro.
+- **Ebullición / evaporación** (*boiling / evaporation*): paso de líquido a gas. Con vacío, un líquido hierve a **menor temperatura**; por eso se destila a vacío, para no dañar el producto.
+- **Condensación** (*condensation*): paso de gas a líquido. Ocurre en el condensador del reactor.
+- **Cristalización** (*crystallization*): un sólido aparece ordenado a partir de una disolución.
+
+### Mezclas y sustancias puras
+- **Sustancia pura** (*pure substance*): un solo componente (lo que queremos que sea el API).
+- **Mezcla** (*mixture*): varios componentes. La mezcla de reacción lo es.
+
+### Solubilidad (*solubility*)
+Cuánto sólido se puede disolver en un líquido. Casi siempre **aumenta con la temperatura**: se disuelve en caliente y, al enfriar, el producto cristaliza. Este es el truco de la cristalización.
+
+---
+
+**A fondo.** Arriba viste el vocabulario básico. Aquí vas a entender **por qué** pasan esas cosas, y lo que ocurre en un reactor, una centrífuga, un filtro o un secadero dejará de ser magia.
 
 ### Materia y sustancia
 **Materia** (*matter*) es todo lo que tiene masa y ocupa sitio: el acero del reactor, el metanol del tanque, el nitrógeno de la línea. Hasta el aire pesa.
@@ -99,12 +120,12 @@ Cristalizar no es solidificar. Al solidificar, una sustancia pura pasa entera a 
 ### La meseta: la temperatura que se queda quieta
 Calienta agua en un cazo: el termómetro sube, llega a 100 °C y se para, aunque el fuego siga igual. Un hielo que funde se queda en 0 °C hasta que no queda hielo. Ese tramo plano es la **meseta** (*plateau*).
 
-¿Adónde va el calor? A romper la atracción entre partículas, no a agitarlas más. Ese calor «escondido» es el **calor latente** (*latent heat*); cuánto vale y cómo se calcula lo tienes en «Vapor y calderas a fondo».
+¿Adónde va el calor? A romper la atracción entre partículas, no a agitarlas más. Ese calor «escondido» es el **calor latente** (*latent heat*); cuánto vale y cómo se calcula lo tienes en «Calor, vapor e intercambiadores».
 
 En planta lo verás así:
 
 - Al destilar, la temperatura de masa se queda en el punto de ebullición aunque la camisa esté más caliente.
-- En el secadero, la temperatura de producto se queda plana durante horas mientras se evapora el disolvente y sube cuando queda poco. Es una pista, no el criterio de fin: eso lo da el análisis («El secado a fondo»).
+- En el secadero, la temperatura de producto se queda plana durante horas mientras se evapora el disolvente y sube cuando queda poco. Es una pista, no el criterio de fin: eso lo da el análisis («Secaderos»).
 
 ### Evaporación y ebullición
 - **Evaporación** (*evaporation*): ocurre **solo en la superficie** y a **cualquier temperatura**. Un charco se seca sin hervir. Las partículas de la superficie que van más rápidas escapan al aire.
@@ -155,7 +176,7 @@ Un líquido es más **volátil** (*volatile*) cuanto más alta es su presión de
 
 A 20 °C el metanol tiene una presión de vapor más de cinco veces mayor que el agua: es más volátil, y al destilar una mezcla de los dos el vapor sale más rico en metanol.
 
-La presión de vapor vuelve en «Bombas a fondo» (si la presión en la entrada de la bomba baja hasta ella, el líquido hierve dentro: es la **cavitación**) y en «Atmósferas explosivas a fondo» (un disolvente volátil echa vapores inflamables a temperatura ambiente).
+La presión de vapor vuelve en «Bombas» (si la presión en la entrada de la bomba baja hasta ella, el líquido hierve dentro: es la **cavitación**) y en «Incendio, explosión y zonas ATEX» (un disolvente volátil echa vapores inflamables a temperatura ambiente).
 
 ### Sustancias puras y mezclas
 Una **sustancia pura** (*pure substance*) tiene una sola clase de partícula. Hay dos tipos:
@@ -174,7 +195,7 @@ Una **mezcla** (*mixture*) junta sustancias que conservan sus propiedades y se s
 | La espuma de un reactor que hierve | Heterogénea: **espuma** (*foam*) | Burbujas de gas atrapadas en un líquido |
 | La nube al descargar un secadero | Heterogénea: **polvo en aire** (*dust cloud*) | Partículas sólidas en un gas |
 
-La nube de polvo se respira y, si el polvo es combustible, puede arder de golpe («Atmósferas explosivas a fondo»).
+La nube de polvo se respira y, si el polvo es combustible, puede arder de golpe («Incendio, explosión y zonas ATEX»).
 
 ### Separar mezclas: cada método aprovecha una diferencia
 Separar es gran parte del trabajo de planta; cada método aprovecha una propiedad física en la que los componentes son distintos.
@@ -193,7 +214,7 @@ Separar es gran parte del trabajo de planta; cada método aprovecha una propieda
 Suelen ir encadenados: cristalizas, centrifugas o filtras, y secas.
 
 ### Pureza: por qué nunca es del 100 %
-Un principio activo «puro» es el que casi todo lo que hay en el bidón es el producto, y lo demás está identificado y bajo sus límites. La guía ICH Q7 define **impureza** (*impurity*) como cualquier componente del intermedio o del principio activo que no es la sustancia deseada. Nunca llega al 100 % porque:
+Un principio activo «puro» es el que casi todo lo que hay en el bidón es el producto, y lo demás está identificado y bajo sus límites. La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*) define **impureza** (*impurity*) como cualquier componente del intermedio o del principio activo que no es la sustancia deseada. Nunca llega al 100 % porque:
 
 - La reacción no es perfecta: queda material de partida y salen **subproductos**.
 - Los cristales retienen algo de **aguas madres** (*mother liquor*), que la ICH Q7 define como el líquido que queda tras cristalizar o aislar y que puede contener materiales sin reaccionar, intermedios, algo de principio activo e impurezas.
@@ -209,7 +230,7 @@ Tres cuentas, con valores de ejemplo:
 2. **Pureza de una mezcla.** Un sólido de 50,0 kg contiene 48,5 kg de producto y el resto son impurezas y disolvente. Pureza = 48,5 / 50,0 × 100 = **97,0 %**.
 3. **Sólido seco en una torta húmeda.** De la centrífuga sale una torta de 180 kg con un 22 % de humedad (todo el líquido que la moja, agua o disolvente). Sólido seco = 180 × (1 − 0,22) = **140,4 kg**; los otros 39,6 kg los evaporará el secadero.
 
-Los límites de cada impureza los verás en «Impurezas en el API».
+Los límites de cada impureza los verás en «Impurezas en el API» (API: principio activo farmacéutico, *Active Pharmaceutical Ingredient*).
 
 ### La masa se conserva
 Es la ley más útil para un operador: **en un sistema cerrado la masa total no cambia**, ni en un cambio físico ni en uno químico. Las partículas se reparten o se recombinan, pero no se crean ni se destruyen: es la **conservación de la masa** (*conservation of mass*). En una reacción los átomos solo cambian de pareja. Con las masas molares (lo que pesa un mol de cada sustancia; lo verás en «El mol: contar moléculas pesando»):
@@ -226,6 +247,16 @@ Si «falta» masa, se ha ido por algún sitio: un gas por el venteo, disolvente 
 En planta manda siempre el procedimiento vigente (SOP) y la hoja de producción de tu lote: esta lección explica el porqué, y el cómo y los límites los pone el procedimiento.
 `,
   plant: `
+Etapa típica: *"Calentar a 65 °C hasta disolución completa, filtrar en caliente y enfriar a 0–5 °C en 4 h"*.
+
+1. En caliente, el producto se disuelve.
+2. La filtración en caliente quita partículas insolubles.
+3. Al enfriar, la solubilidad baja y el producto cristaliza; las impurezas se quedan en el líquido (aguas madres).
+
+---
+
+**A fondo.**
+
 En el reactor R-205 preparas la recristalización del intermedio ficticio RX-330. Cargas 120 kg de producto bruto, un sólido amarillento, y 720 kg de metanol: 840 kg dentro (valores de ejemplo).
 
 Calientas con la camisa. La temperatura de masa sube hasta unos 65 °C y ahí se queda, aunque la camisa siga más caliente: el metanol ha llegado a su punto de ebullición a presión ambiente y está a reflujo. El vapor sube al condensador E-205, se hace líquido y vuelve a caer. Ves una disolución transparente: una mezcla homogénea.
@@ -235,6 +266,14 @@ Enfrías en rampa. Aparecen los primeros cristales y la masa se vuelve lechosa: 
 La torta pasa al secadero SD-512, a 100 mbar de vacío. Durante horas, la temperatura de producto se queda plana muy por debajo de la de la camisa mientras el metanol se evapora, y el depósito del condensador recoge el condensado. Al final pesas 103,0 kg de seco. La torta ha perdido 22,0 kg; en el depósito del condensador mides 21,6 kg. La diferencia es pequeña y la anotas tal cual: un poco de vapor que se lleva la bomba de vacío.
 `,
   batchRecord: `
+- "Comprobar visualmente disolución completa" (sí/no, hora, firma).
+- Rampas de enfriamiento: temperatura y hora en varios puntos.
+- Temperatura de ebullición o de destilación a cierto vacío.
+
+---
+
+**A fondo.**
+
 - Pesos reales de cada carga (producto bruto, disolvente), con báscula, hora y firma.
 - Temperatura de masa y de camisa, y la temperatura de reflujo observada.
 - Comprobación visual de «disolución completa» y de aparición de cristales, con hora.
@@ -244,7 +283,14 @@ La torta pasa al secadero SD-512, a 100 mbar de vacío. Durante horas, la temper
 - Volumen o peso de aguas madres y de condensado recogido.
 - Rendimiento de la etapa frente al esperado; si se sale del rango, se avisa y se documenta.
 `,
+  esencial: { minutes: 12, quiz: 3, summary: "Sólido, líquido y gas; fusión, ebullición y solubilidad, la base de casi todas las etapas de planta." },
   terms: [
+    { es: "Punto de fusión", en: "Melting point", def: "Temperatura a la que un sólido se convierte en líquido." },
+    { es: "Punto de ebullición", en: "Boiling point", def: "Temperatura a la que un líquido hierve. Baja con el vacío." },
+    { es: "Solubilidad", en: "Solubility", def: "Cantidad máxima de sustancia que se disuelve en un disolvente a una temperatura." },
+    { es: "Cristalización", en: "Crystallization", def: "Formación de un sólido ordenado a partir de una disolución." },
+    { es: "Aguas madres", en: "Mother liquor", def: "Líquido que queda tras separar los cristales; contiene impurezas y algo de producto." },
+    { es: "Condensador", en: "Condenser", def: "Intercambiador frío que convierte vapores en líquido." },
     { es: "Sustancia", en: "Substance", def: "Clase concreta de materia, con composición y propiedades siempre iguales." },
     { es: "Propiedad física", en: "Physical property", def: "La que se mide sin transformar la sustancia en otra: densidad, punto de ebullición, solubilidad." },
     { es: "Cambio químico", en: "Chemical change", def: "Transformación en la que aparecen sustancias nuevas; es una reacción química." },
@@ -261,6 +307,27 @@ La torta pasa al secadero SD-512, a 100 mbar de vacío. Durante horas, la temper
     { es: "Conservación de la masa", en: "Conservation of mass", def: "En un sistema cerrado la masa total no cambia, ni en cambios físicos ni químicos." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "¿Por qué se destila a vacío?",
+      options: ["Para que el líquido hierva a menor temperatura","Para que pese menos","Para que no haga falta condensador","Para aumentar la presión"],
+      answer: 0,
+      explain: "A menor presión el punto de ebullición baja, así el producto no se calienta tanto.",
+    },
+    {
+      kind: "choice",
+      q: "En una cristalización, ¿dónde quedan mayoritariamente las impurezas?",
+      options: ["En los cristales","En las aguas madres","En el condensador","Se evaporan"],
+      answer: 1,
+      explain: "La idea de cristalizar es que el producto forme cristales y las impurezas se queden disueltas.",
+    },
+    {
+      kind: "choice",
+      q: "Una etapa dice: «calentar hasta disolución completa y enfriar lentamente hasta 0–5 °C». ¿Qué operación es?",
+      options: ["Destilación","Cristalización por enfriamiento","Extracción","Secado"],
+      answer: 1,
+      explain: "Al enfriar baja la solubilidad y el producto cristaliza; las impurezas quedan en las aguas madres.",
+    },
     {
       kind: "number",
       q: "El agua de la camisa está a 37 °C. ¿Cuánto es en kelvin?",
@@ -312,48 +379,28 @@ La torta pasa al secadero SD-512, a 100 mbar de vacío. Durante horas, la temper
     {
       kind: "choice",
       q: "¿Cuál de estas operaciones de planta es un cambio químico?",
-      options: [
-        "Disolver el producto bruto en metanol caliente hasta ver la disolución transparente",
-        "Secar la torta a vacío hasta que el análisis de humedad dé conforme",
-        "Neutralizar ácido clorhídrico con sosa en el reactor, formando sal y agua",
-        "Destilar el metanol y recogerlo en el depósito del condensador",
-      ],
+      options: ["Disolver el producto bruto en metanol caliente hasta ver la disolución transparente","Secar la torta a vacío hasta que el análisis de humedad dé conforme","Neutralizar ácido clorhídrico con sosa en el reactor, formando sal y agua","Destilar el metanol y recogerlo en el depósito del condensador"],
       answer: 2,
       explain: "En la neutralización aparecen sustancias nuevas, sal y agua. Disolver, secar y destilar dejan las sustancias como estaban: son cambios físicos.",
     },
     {
       kind: "choice",
       q: "Destilas agua a 100 mbar y la masa hierve a unos 46 °C. De pronto el vacío empeora y la presión sube a 200 mbar. ¿Qué esperas?",
-      options: [
-        "Que el punto de ebullición suba hacia 60 °C y la destilación se frene",
-        "Que el punto de ebullición baje y la destilación vaya más deprisa",
-        "Que la temperatura de ebullición no cambie, porque solo depende del líquido",
-        "Que el agua deje de evaporarse del todo y se forme hielo en el reactor",
-      ],
+      options: ["Que el punto de ebullición suba hacia 60 °C y la destilación se frene","Que el punto de ebullición baje y la destilación vaya más deprisa","Que la temperatura de ebullición no cambie, porque solo depende del líquido","Que el agua deje de evaporarse del todo y se forme hielo en el reactor"],
       answer: 0,
       explain: "Un líquido hierve cuando su presión de vapor iguala a la de encima. Con más presión hace falta más temperatura: el agua a 200 mbar hierve a unos 60 °C.",
     },
     {
       kind: "choice",
       q: "Calientas metanol a reflujo a presión ambiente. La camisa sube a 80 °C pero la temperatura de masa se queda en unos 65 °C. ¿Qué pasa?",
-      options: [
-        "La sonda de temperatura de masa está averiada y hay que cambiarla",
-        "El agitador se ha parado y el calor no llega a la masa",
-        "Falta metanol y hay que cargar más antes de seguir",
-        "Es normal: el calor se gasta en hervir y la temperatura queda en meseta",
-      ],
+      options: ["La sonda de temperatura de masa está averiada y hay que cambiarla","El agitador se ha parado y el calor no llega a la masa","Falta metanol y hay que cargar más antes de seguir","Es normal: el calor se gasta en hervir y la temperatura queda en meseta"],
       answer: 3,
       explain: "El metanol hierve a 65 °C a presión ambiente. Mientras hierve, el calor que entra se gasta en convertir líquido en vapor y la temperatura no sube.",
     },
     {
       kind: "choice",
       q: "Al acabar la cristalización tienes en el reactor cristales flotando en metanol. ¿Qué mezcla es y con qué se separa?",
-      options: [
-        "Una disolución homogénea, que se separa decantando las dos fases",
-        "Una suspensión heterogénea, que se separa en la centrífuga o el filtro",
-        "Una emulsión de dos líquidos, que se separa con un tamiz vibratorio",
-        "Una sustancia pura, que no necesita ninguna separación posterior",
-      ],
+      options: ["Una disolución homogénea, que se separa decantando las dos fases","Una suspensión heterogénea, que se separa en la centrífuga o el filtro","Una emulsión de dos líquidos, que se separa con un tamiz vibratorio","Una sustancia pura, que no necesita ninguna separación posterior"],
       answer: 1,
       explain: "Sólido en un líquido sin disolver es una suspensión. Se separa por tamaño: la tela de la centrífuga o del filtro retiene los cristales y deja pasar las aguas madres.",
     },

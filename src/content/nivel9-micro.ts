@@ -1,19 +1,38 @@
 import type { Lesson } from "./types";
 
-export const microAFondo: Lesson = {
-  slug: "microbiologia-a-fondo",
+export const microorganismosYContaminacion: Lesson = {
+  slug: "microorganismos-y-contaminacion",
   level: 9,
-  order: 2,
-  title: "Microbiología para el operador a fondo",
-  titleEn: "Microbiology for plant operators in depth",
-  minutes: 38,
-  summary:
-    "Qué son de verdad bacterias, hongos, esporas y virus y cuánto miden, cómo se multiplican, qué es una biopelícula, por qué las endotoxinas sobreviven a la bacteria muerta, de dónde viene la contaminación en una planta de API, qué dice ICH Q7, en qué se diferencian limpiar y desinfectar, y qué haces tú en el turno.",
+  order: 1,
+  title: "Microorganismos y contaminación",
+  titleEn: "Microorganisms and contamination",
+  minutes: 45,
+  summary: "Qué son de verdad bacterias, hongos, esporas y virus y cuánto miden, cómo se multiplican, qué es una biopelícula, por qué las endotoxinas sobreviven a la bacteria muerta, de dónde viene la contaminación en una planta de API, qué dice ICH Q7, en qué se diferencian limpiar y desinfectar, y qué haces tú en el turno.",
   body: `
-En «Microorganismos y contaminación» viste los nombres. Aquí los abrimos uno a uno, desde cero, y los llevamos al reactor, la centrífuga, el filtro, el secadero y la sala de envasado.
+### Tipos de microorganismos
+- **Bacterias** (*bacteria*): seres de una sola célula. Se clasifican en **Gram positivas** (pared gruesa) y **Gram negativas** (con una membrana externa que contiene **endotoxinas**).
+- **Hongos** (*fungi*): **mohos** (*moulds*) y **levaduras** (*yeasts*).
+- **Esporas** (*spores*): formas de resistencia de algunas bacterias y hongos; aguantan calor y desinfectantes.
+
+### Fuentes de contaminación
+1. **Personas**: la principal. Soltamos sin parar escamas de piel, pelo y gotitas con microorganismos.
+2. **Agua**: el agua estancada en tuberías favorece el crecimiento.
+3. **Aire**: polvo y partículas.
+4. **Materias primas**, sobre todo las naturales.
+5. **Equipos** mal limpiados o mal secados.
+
+### ¿Importa en un API (principio activo farmacéutico)?
+Muchos procesos de síntesis química usan disolventes orgánicos y temperaturas que **no favorecen** a los microorganismos. Pero las **etapas finales** (sobre todo si hay agua), el **envasado** y los API destinados a **inyectables** sí requieren control microbiológico. Las especificaciones de API suelen incluir **recuento microbiano** y, a veces, **endotoxinas**.
+
+### Endotoxinas (*endotoxins*)
+Restos de la pared de las bacterias Gram negativas. Aunque las bacterias estén muertas, las endotoxinas producen **fiebre** si llegan a la sangre. **No se destruyen** con la esterilización normal: hacen falta temperaturas muy altas (despirogenación con calor seco a unos 250 °C) o evitarlas desde el principio.
+
+---
+
+**A fondo.** Arriba viste los nombres. Aquí los abrimos uno a uno, desde cero, y los llevamos al reactor, la centrífuga, el filtro, el secadero y la sala de envasado.
 
 ### Lo primero: qué es un microorganismo
-Un **microorganismo** (*microorganism*) es un ser vivo tan pequeño que solo se ve con microscopio. En un medicamento no queremos ni los peligrosos ni demasiados de los demás: según la FDA, pueden infectar al paciente, dejarle toxinas o estropear el producto.
+Un **microorganismo** (*microorganism*) es un ser vivo tan pequeño que solo se ve con microscopio. En un medicamento no queremos ni los peligrosos ni demasiados de los demás: según la FDA (agencia de medicamentos de Estados Unidos, *Food and Drug Administration*), pueden infectar al paciente, dejarle toxinas o estropear el producto.
 
 ### Bacterias
 Una **bacteria** (*bacterium*, en plural *bacteria*) es un ser vivo de **una sola célula**. Piensa en una bolsita cerrada con todo lo necesario para vivir dentro.
@@ -37,7 +56,7 @@ La célula normal, la activa, se llama **forma vegetativa** (*vegetative cell*).
 
 Las esporas aguantan muchos desinfectantes:
 
-- La NTP 429 del INSST dice que el **etanol** es poco eficaz frente a la mayoría de esporas.
+- La NTP 429 (nota técnica de prevención) del INSST dice que el **etanol** es poco eficaz frente a la mayoría de esporas.
 - La guía de la Administración de Alimentos y Medicamentos de Estados Unidos (FDA) sobre fabricación aséptica pone un ejemplo: el **alcohol isopropílico al 70 %** no sirve contra las esporas de *Bacillus*.
 - Existe una palabra propia, **esporicida** (*sporicidal agent*): el anexo 1 de las normas europeas de fabricación (GMP) lo define como un agente que destruye las esporas de bacterias y hongos si se usa a la concentración y con el tiempo de contacto fijados.
 
@@ -90,7 +109,7 @@ Una **biopelícula** (*biofilm*) es una comunidad de microbios pegada a una supe
 
 La Agencia Europea de Medicamentos (EMA) explica por qué preocupa: la capa protege a los microbios del roce del agua y de los desinfectantes, y si no se quita entera vuelve a crecer deprisa. Además suelta trozos de vez en cuando, así que un día la muestra sale limpia y al siguiente no.
 
-Lo tienes desarrollado en «Agua farmacéutica a fondo». Para el turno: **agua parada, agua que se estropea**.
+Lo tienes desarrollado en «Agua: potable, purificada y para inyectables». Para el turno: **agua parada, agua que se estropea**.
 
 ### Endotoxinas: el problema que sobrevive a la bacteria
 Las **endotoxinas** (*endotoxins*) son unas moléculas de la membrana externa de las bacterias gramnegativas. Su nombre químico es **lipopolisacárido** (*lipopolysaccharide*, LPS). Según la guía técnica 40 de la FDA, se sueltan cuando la bacteria **muere y se rompe**. Ejemplos de bacterias que las producen: *Escherichia coli*, *Pseudomonas*, *Klebsiella*.
@@ -104,7 +123,7 @@ Lo que no es intuitivo:
 - **El calor normal no las destruye.** La FDA recoge que algunos textos recomiendan, para destruirlas con calor seco, 250 °C durante 45 minutos. Eso se llama **despirogenación** (*depyrogenation*). Una sanitización a 70–80 °C queda muy lejos.
 - **Bajar el recuento no baja las endotoxinas.** La FDA lo resume: si hubo muchos microbios y luego se eliminan, las endotoxinas que dejaron no se van con ellos.
 
-Conclusión: las endotoxinas **se evitan, no se arreglan**, impidiendo que crezcan bacterias en el agua, las disoluciones y los equipos mojados. Importa sobre todo si tu API acabará en un inyectable.
+Conclusión: las endotoxinas **se evitan, no se arreglan**, impidiendo que crezcan bacterias en el agua, las disoluciones y los equipos mojados. Importa sobre todo si tu API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) acabará en un inyectable.
 
 ### De dónde viene la contaminación en una planta de API
 | Fuente | Cómo llega al producto | Qué la frena |
@@ -193,6 +212,12 @@ El anexo 15 de las GMP europeas (10.8) pide definir ambos tiempos teniendo en cu
 En planta manda siempre el procedimiento vigente (SOP): los tiempos, los desinfectantes y los controles de tu planta son los que diga.
 `,
   plant: `
+El agua purificada que se usa en el último lavado del producto tiene control microbiológico. Si el API se va a usar para fabricar un medicamento estéril (por ejemplo, un inyectable), ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*; apartado 4.34) pide controlar además las **endotoxinas** (restos de bacterias que provocan fiebre) en el agua de las últimas etapas. Si el sistema de agua da un resultado alto, puede afectar a los lotes en los que se usó.
+
+---
+
+**A fondo.**
+
 Lunes, 06:00. El lote ficticio ZT-0418 terminó la cristalización final en el reactor R-510 y se separó en la centrífuga C-520. El último lavado de la torta se hace con agua purificada.
 
 Durante la noche, una avería del motor de la centrífuga dejó la última carga dentro: torta húmeda, a temperatura ambiente, desde las 02:00. Lucía, la operadora de mañana, mira la hoja: «Tiempo máximo de torta húmeda en centrífuga: 8 h» (valor de ejemplo). Han pasado 4 h. No hay disolvente que proteja la torta, porque el último lavado fue con agua. Avisa al jefe de turno y anota la hora en que se detectó.
@@ -204,6 +229,12 @@ Después toca limpiar la centrífuga. El tiempo máximo sucio de C-520 es de 48 
 En la sala de envasado, antes de abrir el secadero, limpia la mesa y luego aplica el desinfectante de la sala, el que indica el procedimiento, de un envase etiquetado y dentro de plazo. Como es alcohol, comprueba que no hay focos de ignición cerca.
 `,
   batchRecord: `
+Identificación del agua usada (punto de uso), cumplimiento de su análisis y tiempos máximos de almacenamiento de soluciones acuosas.
+
+---
+
+**A fondo.**
+
 - **Tiempos del proceso**: hora de fin de cada etapa húmeda (lavado de torta, descarga de centrífuga o filtro) y hora de inicio de la siguiente, comparadas con los tiempos máximos de la hoja.
 - **Agua usada**: calidad, punto de uso, volumen y hora; manguera identificada.
 - **Incidencias que alargan una espera**: averías, paradas o retrasos, con la hora y a quién se avisó.
@@ -213,26 +244,49 @@ En la sala de envasado, antes de abrir el secadero, limpia la mesa y luego aplic
 - **Higiene**: en algunas plantas, confirmación de que el personal cumple los requisitos de entrada.
 - **Resultados que llegan días después**: recuento microbiano y, si el API lo requiere, endotoxinas en el certificado del lote; el lote espera en cuarentena hasta tenerlos.
 `,
+  esencial: { minutes: 12, quiz: 3, summary: "Qué son bacterias, hongos y endotoxinas, de dónde vienen y por qué importan en un API." },
   terms: [
+    { es: "Bacteria Gram negativa", en: "Gram-negative bacteria", def: "Bacteria con membrana externa que contiene endotoxinas." },
+    { es: "Moho / levadura", en: "Mould / yeast", def: "Tipos de hongos." },
+    { es: "Espora", en: "Spore", def: "Forma de resistencia de algunos microorganismos." },
+    { es: "Endotoxina", en: "Endotoxin / pyrogen", def: "Sustancia de la pared bacteriana que provoca fiebre." },
+    { es: "Despirogenación", en: "Depyrogenation", def: "Eliminación de endotoxinas, por ejemplo con calor seco muy alto." },
     { es: "Microorganismo", en: "Microorganism", def: "Ser vivo tan pequeño que solo se ve con microscopio: bacterias, hongos y, en sentido amplio, virus." },
     { es: "Bacteria gramnegativa", en: "Gram-negative bacterium", def: "Bacteria con una membrana externa que contiene endotoxinas; se distingue con la tinción de Gram." },
     { es: "Levadura", en: "Yeast", def: "Hongo de una sola célula." },
-    { es: "Moho", en: "Mould", def: "Hongo de muchas células que forma hilos y suelta esporas al aire." },
-    { es: "Espora", en: "Spore", def: "Forma de resistencia de algunas bacterias y de los hongos; aguanta calor, sequedad y muchos desinfectantes." },
     { es: "Forma vegetativa", en: "Vegetative cell", def: "Célula activa que come y se divide, a diferencia de la espora." },
     { es: "Tiempo de duplicación", en: "Doubling time", def: "Tiempo que tarda una población de microbios en duplicar su número." },
     { es: "Actividad de agua", en: "Water activity (aw)", def: "Medida del agua que los microbios pueden usar en un producto; no es lo mismo que su contenido de agua." },
     { es: "Biopelícula", en: "Biofilm", def: "Comunidad de microbios pegada a una superficie mojada y protegida por una baba que ellos fabrican." },
-    { es: "Endotoxina", en: "Endotoxin (lipopolysaccharide)", def: "Molécula de la pared de las bacterias gramnegativas que se libera al morir la célula y provoca fiebre si se inyecta." },
-    { es: "Despirogenación", en: "Depyrogenation", def: "Proceso que elimina o inactiva pirógenos como las endotoxinas, por ejemplo con calor seco muy alto." },
     { es: "Desinfección", en: "Disinfection", def: "Reducción del número de microorganismos con un producto que daña su estructura o su metabolismo." },
     { es: "Agente esporicida", en: "Sporicidal agent", def: "Producto que destruye esporas de bacterias y hongos a la concentración y con el tiempo de contacto fijados." },
     { es: "Tiempo máximo sucio / limpio", en: "Dirty / clean hold time", def: "Tiempo máximo que un equipo puede esperar sucio antes de limpiarse, o limpio antes de usarse." },
   ],
   quiz: [
     {
+      kind: "choice",
+      q: "¿Cuál es la principal fuente de contaminación microbiana en una sala?",
+      options: ["Los equipos","Las personas","Las paredes","La luz"],
+      answer: 1,
+      explain: "Las personas desprenden continuamente partículas y microorganismos.",
+    },
+    {
+      kind: "choice",
+      q: "¿Se eliminan las endotoxinas al matar las bacterias?",
+      options: ["Sí, siempre","No: siguen ahí y producen fiebre","Solo con alcohol","Solo con frío"],
+      answer: 1,
+      explain: "Las endotoxinas resisten la esterilización habitual.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué etapas de un API de síntesis química necesitan más control microbiológico?",
+      options: ["Las primeras reacciones en disolventes orgánicos","Las etapas finales con agua, el envasado y los API destinados a inyectables","Ninguna","Solo el almacén de disolventes"],
+      answer: 1,
+      explain: "Los disolventes y temperaturas de síntesis no favorecen a los microbios; el agua y la exposición final sí.",
+    },
+    {
       kind: "number",
-      q: "En un agua de lavado olvidada hay 100 UFC. Si los microbios se duplican cada 2 horas (valor de ejemplo), ¿cuántas UFC habrá al cabo de 12 horas?",
+      q: "En un agua de lavado olvidada hay 100 UFC (unidades formadoras de colonias, *colony-forming units*). Si los microbios se duplican cada 2 horas (valor de ejemplo), ¿cuántas UFC habrá al cabo de 12 horas?",
       answer: 6400,
       tolerance: 0.01,
       unit: "UFC",
@@ -241,12 +295,7 @@ En la sala de envasado, antes de abrir el secadero, limpia la mesa y luego aplic
     {
       kind: "choice",
       q: "El agua de un depósito tuvo un recuento muy alto de bacterias gramnegativas. Se sanitiza a 80 °C y el recuento baja a cero. ¿Qué pasa con las endotoxinas?",
-      options: [
-        "Pueden seguir ahí: matar las bacterias no destruye sus endotoxinas",
-        "Desaparecen también, porque mueren con las bacterias que las producen",
-        "Se quedan retenidas en el filtro de 0,2 µm del punto de uso",
-        "Se transforman en esporas y vuelven a crecer al bajar la temperatura",
-      ],
+      options: ["Pueden seguir ahí: matar las bacterias no destruye sus endotoxinas","Desaparecen también, porque mueren con las bacterias que las producen","Se quedan retenidas en el filtro de 0,2 µm del punto de uso","Se transforman en esporas y vuelven a crecer al bajar la temperatura"],
       answer: 0,
       explain: "Las endotoxinas se liberan al morir la bacteria, no pasan por un filtro esterilizante y necesitan calor seco muy alto, por ejemplo 250 °C durante 45 minutos, para destruirse.",
     },
@@ -261,12 +310,7 @@ En la sala de envasado, antes de abrir el secadero, limpia la mesa y luego aplic
     {
       kind: "choice",
       q: "Vas a desinfectar la mesa de envasado, que tiene restos de polvo de producto. ¿Qué haces primero?",
-      options: [
-        "Rociar el desinfectante encima del polvo para que actúe mejor",
-        "Limpiar los restos y después aplicar el desinfectante indicado",
-        "Mezclar dos desinfectantes para cubrir más tipos de microbios",
-        "Rociar alcohol y secar enseguida con un paño cualquiera",
-      ],
+      options: ["Rociar el desinfectante encima del polvo para que actúe mejor","Limpiar los restos y después aplicar el desinfectante indicado","Mezclar dos desinfectantes para cubrir más tipos de microbios","Rociar alcohol y secar enseguida con un paño cualquiera"],
       answer: 1,
       explain: "El anexo 1 (4.33) dice que para que la desinfección sea eficaz antes hay que limpiar: la suciedad protege a los microbios.",
     },
@@ -281,12 +325,7 @@ En la sala de envasado, antes de abrir el secadero, limpia la mesa y luego aplic
     {
       kind: "choice",
       q: "Una sala tiene esporas de Bacillus en la monitorización. Alguien propone desinfectar solo con alcohol isopropílico al 70 %. ¿Qué es lo correcto?",
-      options: [
-        "Usarlo dos veces seguidas, porque así llega a matar las esporas",
-        "Usarlo más concentrado, al 100 %, para que sea esporicida",
-        "Aplicar el esporicida que indique el procedimiento, como pide el anexo 1",
-        "No hacer nada, porque las esporas no crecen en una sala seca",
-      ],
+      options: ["Usarlo dos veces seguidas, porque así llega a matar las esporas","Usarlo más concentrado, al 100 %, para que sea esporicida","Aplicar el esporicida que indique el procedimiento, como pide el anexo 1","No hacer nada, porque las esporas no crecen en una sala seca"],
       answer: 2,
       explain: "La FDA pone como ejemplo que el isopropanol al 70 % no mata esporas de Bacillus; por eso el programa incluye un esporicida, según el anexo 1 (4.33).",
     },
@@ -301,36 +340,21 @@ En la sala de envasado, antes de abrir el secadero, limpia la mesa y luego aplic
     {
       kind: "choice",
       q: "Tu API se fabrica en tolueno a reflujo, pero el último lavado de la torta es con agua y luego se seca y se envasa. ¿Dónde está el mayor riesgo microbiológico?",
-      options: [
-        "En la reacción en tolueno, porque el reflujo hace crecer a las bacterias",
-        "En el almacén de tolueno, porque el disolvente es alimento para los mohos",
-        "En ningún sitio, porque un API químico nunca tiene riesgo microbiológico",
-        "En el lavado con agua, la torta húmeda, el secado y el envasado",
-      ],
+      options: ["En la reacción en tolueno, porque el reflujo hace crecer a las bacterias","En el almacén de tolueno, porque el disolvente es alimento para los mohos","En ningún sitio, porque un API químico nunca tiene riesgo microbiológico","En el lavado con agua, la torta húmeda, el secado y el envasado"],
       answer: 3,
       explain: "Los disolventes y el calor limitan a los microbios; al final hay agua, espera y exposición a personas, aire y equipos, y ya nada protege el producto.",
     },
     {
       kind: "choice",
       q: "Al acabar la limpieza de un filtro-secador ves un charco de agua en el fondo. ¿Qué haces?",
-      options: [
-        "Lo seco como indique el procedimiento antes de dar el equipo por limpio",
-        "Lo dejo, porque el agua de aclarado era agua purificada y está limpia",
-        "Pongo la etiqueta de limpio y que lo seque el turno que lo vaya a usar",
-        "Echo alcohol en el charco para que no crezcan bacterias en el agua",
-      ],
+      options: ["Lo seco como indique el procedimiento antes de dar el equipo por limpio","Lo dejo, porque el agua de aclarado era agua purificada y está limpia","Pongo la etiqueta de limpio y que lo seque el turno que lo vaya a usar","Echo alcohol en el charco para que no crezcan bacterias en el agua"],
       answer: 0,
       explain: "El agua que queda en un equipo guardado favorece el crecimiento de microbios; la FDA pide secar cuanto antes tras limpiar.",
     },
     {
       kind: "choice",
       q: "Un compañero tiene una herida abierta en la mano y fiebre, pero quiere entrar a descargar el secadero. Según ICH Q7 (3.24), ¿qué corresponde?",
-      options: [
-        "Que entre con doble guante, porque así ya no hay ningún riesgo",
-        "Que lo comunique y no haga tareas que puedan afectar al producto",
-        "Que entre solo si la herida está tapada con una tirita normal",
-        "Que entre, porque ICH Q7 solo habla de la higiene en el laboratorio",
-      ],
+      options: ["Que entre con doble guante, porque así ya no hay ningún riesgo","Que lo comunique y no haga tareas que puedan afectar al producto","Que entre solo si la herida está tapada con una tirita normal","Que entre, porque ICH Q7 solo habla de la higiene en el laboratorio"],
       answer: 1,
       explain: "ICH Q7 pide apartar de las tareas que puedan comprometer el API a quien tenga una enfermedad infecciosa o heridas abiertas hasta que se corrija o lo autorice personal médico cualificado.",
     },

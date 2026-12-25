@@ -33,6 +33,12 @@ export type Lesson = {
   plant: string;
   /** ¿Qué verías en la hoja de producción?, en Markdown */
   batchRecord: string;
+  /**
+   * Lecciones con dos partes (desde el 6/12/2026): lo esencial arriba y, tras la marca «**A fondo.**», el tema con calma.
+   * Dice cuánto dura lo esencial, su resumen y cuántas preguntas del principio del test son suyas. La edición de
+   * operador solo muestra esa parte.
+   */
+  esencial?: { minutes: number; quiz: number; summary: string };
   terms: Term[];
   quiz: Question[];
 };

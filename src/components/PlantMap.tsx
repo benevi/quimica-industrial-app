@@ -61,6 +61,7 @@ const flow: Stage[] = [
     what: "Al enfriar o añadir otro disolvente, el producto sale de la disolución como cristales puros.",
     you: "Sigues la rampa de enfriamiento y compruebas que ha cristalizado.",
     lessons: ["la-materia", "cristalizacion", "polimorfismo-y-sales"],
+    practice: { href: "/simulador", label: "Simulador de planta" },
   },
   {
     id: "separacion",
@@ -103,7 +104,6 @@ const flow: Stage[] = [
     what: "El laboratorio analiza el lote; Calidad revisa la hoja de producción y, si todo cumple, lo libera.",
     you: "Tu hoja tiene que estar completa y sin errores: si no, el lote no sale.",
     lessons: ["especificaciones-y-metodos", "hplc", "certificado-de-analisis", "buenas-practicas-documentacion"],
-    practice: { href: "/sap", label: "Simulador ERP" },
   },
 ];
 
@@ -115,7 +115,7 @@ const support: Stage[] = [
     icon: "doc",
     what: "Cada paso queda registrado en la hoja de producción siguiendo ALCOA+. Si algo se sale de lo previsto, se abre una desviación.",
     you: "Escribes lo que haces cuando lo haces, firmas y no corriges con típex.",
-    lessons: ["gmp-e-ich-q7", "alcoa-plus", "buenas-practicas-documentacion", "desviaciones", "capa-y-control-de-cambios"],
+    lessons: ["gmp-e-ich-q7", "alcoa-plus", "buenas-practicas-documentacion", "desviaciones", "gestion-de-riesgos"],
   },
   {
     id: "lab",
@@ -123,7 +123,7 @@ const support: Stage[] = [
     icon: "flask",
     what: "Analiza materias primas, controles en proceso y producto final.",
     you: "Tomas las muestras con la etiqueta correcta y las entregas a tiempo.",
-    lessons: ["plan-de-muestreo", "toma-de-muestras", "hplc", "oos-y-oot"],
+    lessons: ["toma-de-muestras", "hplc", "oos-y-oot"],
   },
   {
     id: "control",
@@ -155,8 +155,7 @@ const support: Stage[] = [
     icon: "screen",
     what: "ERP para materiales, MES para la hoja electrónica, LIMS para el laboratorio. Todo con audit trail.",
     you: "Firmas con tu usuario y nunca compartes contraseña.",
-    lessons: ["erp-y-trazabilidad", "mes-y-ebr", "lims", "audit-trail-y-firma-electronica"],
-    practice: { href: "/sap", label: "Simulador ERP" },
+    lessons: ["sap-en-planta", "mes-y-ebr", "lims", "audit-trail-y-firma-electronica"],
   },
 ];
 
@@ -178,11 +177,11 @@ export function PlantMap() {
       />
 
       <div className="space-y-8">
-        <section aria-labelledby="mapa-proceso" className="rounded-[var(--radius)] border border-line bg-surface p-4 sm:p-6">
+        <section aria-labelledby="mapa-proceso" className="rounded-[var(--radius-lg)] border border-line bg-surface p-4 shadow-[var(--shadow)] sm:p-6">
           <h2 id="mapa-proceso" className="mb-4 text-sm font-medium text-muted">
             Proceso de fabricación, paso a paso
           </h2>
-          <ol className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:grid-cols-5">
+          <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-4 lg:grid-cols-5">
             {flow.map((s, i) => {
               const on = s.id === sel;
               return (
@@ -191,15 +190,15 @@ export function PlantMap() {
                     type="button"
                     onClick={() => setSel(s.id)}
                     aria-pressed={on}
-                    className={`flex h-full w-full flex-col items-center gap-2 rounded-[var(--radius)] border p-3 text-center ${
-                      on ? "border-accent bg-accent-soft" : "border-line bg-surface hover:border-accent"
+                    className={`flex h-full w-full flex-col items-center gap-2 rounded-[var(--radius)] border px-2 py-3 text-center transition-colors ${
+                      on ? "border-accent bg-accent-soft shadow-[inset_0_0_0_1px_var(--accent)]" : "border-line bg-surface hover:border-line-strong hover:bg-soft"
                     }`}
                   >
                     <span className={`grid h-10 w-10 place-items-center rounded-full ${on ? "bg-accent text-[var(--on-accent)]" : "bg-accent-soft text-accent"}`}>
                       <Icon name={s.icon} className="h-5 w-5" />
                     </span>
                     <span className="text-xs text-muted">Etapa {i + 1}</span>
-                    <span className="text-sm font-medium leading-tight">{s.title}</span>
+                    <span className={`text-sm font-medium leading-tight ${on ? "text-accent-ink" : ""}`}>{s.title}</span>
                   </button>
                   {i < flow.length - 1 && (i + 1) % 5 !== 0 && (
                     <span aria-hidden className="absolute -right-5 top-1/2 hidden -translate-y-1/2 lg:block">
@@ -212,7 +211,7 @@ export function PlantMap() {
           </ol>
 
           <h2 className="mb-3 mt-8 text-sm font-medium text-muted">Presente en todas las etapas</h2>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <ul className="grid grid-cols-1 gap-2.5 min-[400px]:grid-cols-2 sm:grid-cols-3 sm:gap-3">
             {support.map((s) => {
               const on = s.id === sel;
               return (
@@ -221,8 +220,8 @@ export function PlantMap() {
                     type="button"
                     onClick={() => setSel(s.id)}
                     aria-pressed={on}
-                    className={`flex h-full w-full items-center gap-2 rounded-md border border-dashed px-3 py-2 text-left text-sm ${
-                      on ? "border-accent bg-accent-soft font-medium" : "border-line-strong hover:border-accent"
+                    className={`flex h-full w-full items-center gap-2.5 rounded-[var(--radius)] border px-3 py-2.5 text-left text-sm leading-snug transition-colors ${
+                      on ? "border-accent bg-accent-soft font-medium text-accent-ink shadow-[inset_0_0_0_1px_var(--accent)]" : "border-line bg-soft hover:border-line-strong"
                     }`}
                   >
                     <Icon name={s.icon} className="h-5 w-5 shrink-0 text-accent" />
@@ -237,15 +236,15 @@ export function PlantMap() {
         <section
           aria-live="polite"
           aria-labelledby="mapa-etapa"
-          className="grid gap-6 rounded-[var(--radius)] border border-line bg-surface p-5 sm:p-6 lg:grid-cols-[1fr_1.1fr]"
+          className="grid grid-cols-1 gap-6 rounded-[var(--radius-lg)] border border-line bg-surface p-5 shadow-[var(--shadow)] sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-8"
         >
-          <div>
+          <div className="min-w-0">
             <p className="text-sm text-muted">{idx >= 0 ? `Etapa ${idx + 1} de ${flow.length}` : "En todas las etapas"}</p>
             <h2 id="mapa-etapa" className="t-h2 mt-0.5 flex items-center gap-2">
               <Icon name={stage.icon} className="h-6 w-6 text-accent" /> {stage.title}
             </h2>
             <p className="mt-3 max-w-[60ch] leading-relaxed">{stage.what}</p>
-            <div className="mt-4 rounded-md border-l-2 border-accent bg-soft p-4 text-sm">
+            <div className="mt-4 rounded-r-[var(--radius)] border-l-[3px] border-accent bg-soft p-4 text-sm">
               <p className="font-medium">Qué haces tú como operador</p>
               <p className="mt-1 leading-relaxed">{stage.you}</p>
             </div>
@@ -269,8 +268,8 @@ export function PlantMap() {
               )}
             </div>
           </div>
-          <div>
-            <h3 className="mb-2 font-medium">Lecciones que lo explican</h3>
+          <div className="min-w-0">
+            <h3 className="t-card mb-2.5">Lecciones que lo explican</h3>
             <ul className="space-y-2">
               {stage.lessons.map((slug) => {
                 const l = getLesson(slug);
@@ -279,16 +278,16 @@ export function PlantMap() {
                 const ok = progress[slug]?.done;
                 return (
                   <li key={slug}>
-                    <Link href={`/leccion/${slug}`} className="group flex items-center gap-3 rounded-md border border-line p-3 hover:border-accent">
+                    <Link href={`/leccion/${slug}`} className="card-link group flex items-center gap-3 rounded-[var(--radius)] border border-line bg-surface p-3">
                       <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md font-mono text-xs" style={{ background: c.soft, color: c.fg }}>
                         {ok ? <Icon name="check" className="h-4 w-4" /> : `N${l.level}`}
                       </span>
-                      <span className="min-w-0">
+                      <span className="min-w-0 flex-1">
                         <span className="block text-sm font-medium group-hover:text-accent">
                           {l.title}
                           {ok && <span className="sr-only"> (hecha)</span>}
                         </span>
-                        <span className="block truncate text-xs text-muted">{l.summary}</span>
+                        <span className="mt-0.5 line-clamp-2 text-xs leading-snug text-muted sm:line-clamp-1">{l.summary}</span>
                       </span>
                     </Link>
                   </li>

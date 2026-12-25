@@ -1,16 +1,47 @@
 import type { Lesson } from "./types";
 
-export const vaporYCalderasAFondo: Lesson = {
-  slug: "vapor-y-calderas-a-fondo",
+export const calorVaporIntercambiadores: Lesson = {
+  slug: "calor-vapor-intercambiadores",
   level: 11,
-  order: 6,
-  title: "Vapor y calderas a fondo: el servicio que calienta la planta",
-  titleEn: "Steam and boilers in depth: the utility that heats the plant",
-  minutes: 38,
-  summary:
-    "Por qué se calienta con vapor, cómo se lee una tabla de vapor, cuánto vapor hace falta, el circuito completo de la caldera al purgador, el golpe de ariete, lo que pide el Reglamento de equipos a presión y qué hace el operador al abrir vapor a un reactor.",
+  order: 5,
+  title: "Calor, vapor e intercambiadores",
+  titleEn: "Heat transfer, steam and heat exchangers",
+  minutes: 43,
+  summary: "Por qué se calienta con vapor, cómo se lee una tabla de vapor, cuánto vapor hace falta, el circuito completo de la caldera al purgador, el golpe de ariete, lo que pide el Reglamento de equipos a presión y qué hace el operador al abrir vapor a un reactor.",
   body: `
-En la lección anterior viste que el vapor es el servicio de calefacción más usado. Aquí vas a entender de dónde sale su calor, cuánto vapor gasta una operación y cómo es el circuito entero, de la caldera al purgador de tu reactor.
+### Formas de transmitir calor
+- **Conducción** (*conduction*): a través de un sólido (la pared del reactor).
+- **Convección** (*convection*): con un fluido en movimiento (el líquido agitado, el aceite de la camisa).
+- **Radiación** (*radiation*): sin contacto (una superficie muy caliente).
+
+### Cuánto calor hace falta
+**Q = m × cp × ΔT**
+- m: masa (kg). cp: calor específico (*specific heat*). Agua: 4,18 kJ/(kg·°C). Muchos disolventes orgánicos: 1,7–2,5.
+- ΔT: subida de temperatura.
+Calentar 1000 kg de agua de 20 a 80 °C: 1000 × 4,18 × 60 = 250 800 kJ ≈ 250,8 MJ.
+
+### Vapor (*steam*)
+El servicio de calefacción más usado. Cede mucha energía al **condensar** (calor latente, *latent heat*, entre 2100 y 2200 kJ/kg a las presiones habituales).
+- La temperatura del vapor saturado depende de su **presión**: a 1 bar g ≈ 120 °C; a 3 bar g ≈ 144 °C.
+- **Condensado** (*condensate*): el agua que resulta. Los **purgadores** (*steam traps*) lo sacan sin dejar escapar vapor. Si fallan, la camisa se inunda y calienta mal.
+- **Golpe de ariete** (*water hammer*): si se mete vapor de golpe en una línea con condensado, se producen golpes violentos. Se abre **despacio** y drenando.
+- Peligro: quemaduras graves. El vapor seco es **invisible**.
+
+### Fluido térmico (*thermal fluid / heat transfer fluid*)
+Aceite especial que circula por la camisa y permite **calentar y enfriar** con el mismo circuito, de unos −30 a +200 °C según el fluido. Muchos reactores multipropósito trabajan así.
+
+### Intercambiadores de calor (*heat exchangers*)
+- **Carcasa y tubos** (*shell and tube*): un fluido por dentro de los tubos y otro por fuera. Típico como condensador.
+- **De placas** (*plate heat exchanger*): placas onduladas, muy eficientes y compactos.
+- **Serpentín** (*coil*) dentro del reactor, y la propia **camisa** (*jacket*).
+- **Contracorriente** (*countercurrent*): los dos fluidos van en sentidos opuestos y se aprovecha mejor la energía.
+
+### Choque térmico en vitrificado
+Los reactores vitrificados (*glass-lined*) no aguantan cambios bruscos de temperatura entre la camisa y el contenido: el vidrio puede **romperse**. Por eso la hoja limita la diferencia de temperatura (ΔT máx.).
+
+---
+
+**A fondo.** Arriba viste que el vapor es el servicio de calefacción más usado. Aquí vas a entender de dónde sale su calor, cuánto vapor gasta una operación y cómo es el circuito entero, de la caldera al purgador de tu reactor.
 
 ### Dos clases de calor: la olla
 Pon una olla con agua al fuego y mete un termómetro. Pasan dos cosas distintas:
@@ -214,6 +245,12 @@ El vapor de la caldera general es **vapor industrial** (*plant steam*). Su agua 
 Los números de esta lección sirven para entender. En planta manda siempre el procedimiento vigente (SOP): las presiones, las temperaturas y el orden de las maniobras son los que diga tu hoja.
 `,
   plant: `
+La hoja dice: "Calentar a reflujo con fluido térmico. ΔT camisa–producto ≤ 60 °C (reactor vitrificado)". El sistema de control limita la temperatura de camisa, pero el operador comprueba el gráfico y anota las temperaturas cada 30 min.
+
+---
+
+**A fondo.**
+
 Turno de tarde. Vas a calentar el reactor R-310, de acero inoxidable, con 1500 kg de disolvente para disolver el intermedio ficticio LM-42. La hoja dice: *«Calentar la masa a 70 °C con vapor en camisa. Presión de vapor en camisa: máximo 3,0 bar g.»*
 
 Miras el manómetro PI-310, después de la reductora: 3,0 bar g. Con la tabla sabes que ese vapor está a unos 144 °C. Abres el drenaje de la línea: sale un buen chorro de agua y luego nada. Lo cierras. Abres la válvula de vapor muy poco, esperas, y sigues abriendo despacio. No hay golpes.
@@ -227,6 +264,14 @@ Vuelves a empezar: purgas, abres despacio. Ahora la masa sube a buen ritmo y lle
 En ningún momento has abierto más vapor «para que caliente de una vez».
 `,
   batchRecord: `
+- Temperatura de producto y de camisa, hora de llegada a la temperatura objetivo.
+- Medio de calefacción o refrigeración usado.
+- Desviaciones de temperatura y duración.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) verás una instrucción con el medio de calefacción, la temperatura objetivo y sus límites, por ejemplo: *«Calentar a 70 °C (68–72 °C) con vapor en camisa, máximo 3,0 bar g»*. Y casillas para anotar:
 
 - **Equipo**: código del reactor (p. ej. R-310) y de los instrumentos usados (p. ej. PI-310 para la presión, TI-310 para la temperatura), con su calibración vigente.
@@ -241,23 +286,42 @@ En la hoja de producción (*batch record*) verás una instrucción con el medio 
 
 Se anota lo que marca el instrumento en el momento, no lo que debería marcar.
 `,
+  esencial: { minutes: 18, quiz: 2, summary: "Cómo se calienta y se enfría en planta, y cuánta energía hace falta." },
   terms: [
+    { es: "Calor específico", en: "Specific heat (cp)", def: "Energía necesaria para subir 1 °C un kilo de sustancia." },
+    { es: "Calor latente", en: "Latent heat", def: "Energía que se absorbe o cede al cambiar de estado sin cambiar la temperatura." },
+    { es: "Vapor saturado", en: "Saturated steam", def: "Vapor de agua en equilibrio con el líquido; su temperatura depende de la presión." },
+    { es: "Condensado", en: "Condensate", def: "Agua formada al condensar el vapor." },
+    { es: "Purgador", en: "Steam trap", def: "Dispositivo que elimina el condensado y retiene el vapor." },
+    { es: "Golpe de ariete", en: "Water hammer", def: "Golpe de presión en una tubería por condensado o cierre brusco." },
+    { es: "Fluido térmico", en: "Thermal fluid", def: "Aceite que circula por la camisa para calentar o enfriar." },
+    { es: "Intercambiador de calor", en: "Heat exchanger", def: "Equipo que pasa calor de un fluido a otro sin mezclarlos." },
     { es: "Calor sensible", en: "Sensible heat", def: "Calor que cambia la temperatura de una sustancia sin cambiar su estado. Se calcula con Q = m × cp × ΔT." },
-    { es: "Calor latente", en: "Latent heat", def: "Calor que se gasta en evaporar un líquido sin cambiar su temperatura, y que el vapor devuelve al condensar. Para el agua a presión ambiente, 2257 kJ/kg." },
-    { es: "Vapor saturado", en: "Saturated steam", def: "Vapor de agua a la temperatura de ebullición que corresponde a su presión. Es el que se usa para calentar." },
     { es: "Vapor sobrecalentado", en: "Superheated steam", def: "Vapor calentado por encima de su temperatura de saturación. Tiene que enfriarse antes de poder condensar." },
     { es: "Título del vapor", en: "Dryness fraction", def: "Parte de la masa de un vapor húmedo que es vapor de verdad. Un título de 0,95 es un 95 % de vapor y un 5 % de gotas de agua." },
     { es: "Temperatura de saturación", en: "Saturation temperature", def: "Temperatura a la que hierve el agua, y a la que condensa el vapor, a una presión dada. Sube al subir la presión." },
     { es: "Tabla de vapor", en: "Steam table", def: "Tabla que da, para cada presión, la temperatura de saturación y el calor latente del vapor de agua." },
-    { es: "Purgador", en: "Steam trap", def: "Válvula automática que deja salir el condensado y el aire y retiene el vapor. Puede ser mecánico, termostático o termodinámico." },
     { es: "Revaporizado", en: "Flash steam", def: "Vapor que se forma al instante cuando un condensado caliente pasa a una presión más baja." },
-    { es: "Golpe de ariete", en: "Water hammer", def: "Golpe violento en una tubería cuando el vapor lanza condensado acumulado contra un codo o una válvula." },
     { es: "Reductora de presión", en: "Pressure reducing valve", def: "Válvula que baja la presión del vapor de la red a la que necesita un equipo." },
     { es: "Caldera pirotubular", en: "Fire-tube boiler", def: "Caldera en la que los gases calientes van por dentro de tubos sumergidos en el agua. En la acuotubular (water-tube boiler) es el agua la que va por dentro de los tubos." },
     { es: "Purga de caldera", en: "Blowdown", def: "Extracción de una parte del agua de la caldera para que no se concentren las sales." },
     { es: "Vapor puro", en: "Pure steam / clean steam", def: "Vapor producido con agua purificada y sin aditivos, para superficies en contacto con el producto. El vapor industrial (plant steam) solo se usa encerrado en camisas e intercambiadores." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "¿Por qué se abre despacio el vapor en una línea fría?",
+      options: ["Para ahorrar","Para evitar el golpe de ariete por el condensado acumulado","Porque lo dice el fabricante sin motivo","Para que suene menos"],
+      answer: 1,
+      explain: "El vapor que choca con condensado provoca golpes violentos que pueden romper tuberías.",
+    },
+    {
+      kind: "choice",
+      q: "¿Por qué se limita la diferencia de temperatura en un reactor vitrificado?",
+      options: ["Para que caliente más rápido","Porque un choque térmico puede romper el vidrio","Para ahorrar vapor","No se limita"],
+      answer: 1,
+      explain: "El vitrificado es frágil ante cambios bruscos de temperatura.",
+    },
     {
       kind: "number",
       q: "¿Cuántos MJ hacen falta para calentar 500 kg de agua de 25 a 85 °C? Calor específico del agua: 4,18 kJ/(kg·K).",
@@ -277,12 +341,7 @@ Se anota lo que marca el instrumento en el momento, no lo que debería marcar.
     {
       kind: "choice",
       q: "Necesitas la camisa a 140 °C. Según la tabla, el vapor saturado está a 111,6 °C con 0,5 bar g, a 120,4 °C con 1 bar g, a 133,7 °C con 2 bar g y a 143,7 °C con 3 bar g. ¿Qué presión mínima necesitas?",
-      options: [
-        "Con 0,5 bar g basta si se espera el tiempo suficiente",
-        "Con 1 bar g, porque la camisa acumula calor y sube",
-        "Con 3 bar g, la primera que supera los 140 grados",
-        "Con 2 bar g, que es la más cercana por debajo",
-      ],
+      options: ["Con 0,5 bar g basta si se espera el tiempo suficiente","Con 1 bar g, porque la camisa acumula calor y sube","Con 3 bar g, la primera que supera los 140 grados","Con 2 bar g, que es la más cercana por debajo"],
       answer: 2,
       explain: "El vapor saturado no puede calentar por encima de su propia temperatura. A 2 bar g está a 133,7 °C y no llega; a 3 bar g está a 143,7 °C.",
     },
@@ -297,12 +356,7 @@ Se anota lo que marca el instrumento en el momento, no lo que debería marcar.
     {
       kind: "choice",
       q: "La camisa del reactor marca 3 bar g de vapor, pero la masa casi no sube de temperatura. La tubería de salida del purgador está tibia. ¿Qué es lo más probable?",
-      options: [
-        "El purgador ha fallado cerrado y la camisa está inundada",
-        "El purgador ha fallado abierto y se escapa vapor vivo",
-        "El vapor está sobrecalentado y calienta demasiado deprisa",
-        "La válvula de seguridad está abierta y pierde presión",
-      ],
+      options: ["El purgador ha fallado cerrado y la camisa está inundada","El purgador ha fallado abierto y se escapa vapor vivo","El vapor está sobrecalentado y calienta demasiado deprisa","La válvula de seguridad está abierta y pierde presión"],
       answer: 0,
       explain: "Si el condensado no sale, llena la camisa y el vapor ya no toca la pared: hay presión pero no calienta. Con el purgador abierto la salida estaría muy caliente y el equipo calentaría.",
     },
@@ -317,12 +371,7 @@ Se anota lo que marca el instrumento en el momento, no lo que debería marcar.
     {
       kind: "choice",
       q: "Vas a meter vapor en una línea que lleva horas parada y fría. ¿Cuál es la forma correcta de hacerlo?",
-      options: [
-        "Abro la válvula de vapor del todo para que el vapor arrastre el agua",
-        "Abro primero el vapor y, cuando haya presión, abro los drenajes",
-        "Abro deprisa y, si oigo golpes en la tubería, abro todavía más",
-        "Purgo el condensado y luego abro la válvula de vapor despacio",
-      ],
+      options: ["Abro la válvula de vapor del todo para que el vapor arrastre el agua","Abro primero el vapor y, cuando haya presión, abro los drenajes","Abro deprisa y, si oigo golpes en la tubería, abro todavía más","Purgo el condensado y luego abro la válvula de vapor despacio"],
       answer: 3,
       explain: "El condensado acumulado, empujado por el vapor, provoca el golpe de ariete. Se saca antes por los drenajes y el vapor se abre despacio para que la línea se caliente poco a poco.",
     },
@@ -337,24 +386,14 @@ Se anota lo que marca el instrumento en el momento, no lo que debería marcar.
     {
       kind: "choice",
       q: "Oyes un silbido fuerte junto a una brida de la línea de vapor, pero no ves ninguna nube. ¿Qué haces?",
-      options: [
-        "Paso la mano cerca de la brida para localizar el punto exacto",
-        "Me alejo, aviso a los compañeros y al responsable de turno",
-        "Aprieto los tornillos de la brida con la línea en servicio",
-        "Sigo trabajando, porque si no hay nube blanca no hay fuga",
-      ],
+      options: ["Paso la mano cerca de la brida para localizar el punto exacto","Me alejo, aviso a los compañeros y al responsable de turno","Aprieto los tornillos de la brida con la línea en servicio","Sigo trabajando, porque si no hay nube blanca no hay fuga"],
       answer: 1,
       explain: "El vapor es invisible: la nube blanca son gotas ya condensadas y junto a la fuga puede no verse nada. No se busca con la mano ni se aprieta una brida con presión: se avisa.",
     },
     {
       kind: "choice",
       q: "Según el artículo 13.3 de la ITC EP-1 del Reglamento de equipos a presión, ¿quién debe conducir una caldera de vapor de clase segunda?",
-      options: [
-        "Cualquier operador de proceso que esté de turno ese día",
-        "El técnico del organismo de control que la inspecciona",
-        "Un operador u operadora industrial de calderas acreditado",
-        "La empresa instaladora, que debe estar siempre presente",
-      ],
+      options: ["Cualquier operador de proceso que esté de turno ese día","El técnico del organismo de control que la inspecciona","Un operador u operadora industrial de calderas acreditado","La empresa instaladora, que debe estar siempre presente"],
       answer: 2,
       explain: "La ITC EP-1 exige que las calderas de clase segunda de vapor o de agua sobrecalentada las conduzca un operador u operadora industrial de calderas, con una de las acreditaciones que enumera el artículo 13.3.",
     },

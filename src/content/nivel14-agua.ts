@@ -1,16 +1,46 @@
 import type { Lesson } from "./types";
 
-export const aguaAFondo: Lesson = {
-  slug: "agua-a-fondo",
+export const aguaFarmaceutica: Lesson = {
+  slug: "agua-farmaceutica",
   level: 14,
-  order: 2,
-  title: "Agua farmacéutica a fondo: cómo se produce, se reparte y se vigila",
-  titleEn: "Pharmaceutical water in depth: how it is produced, distributed and monitored",
-  minutes: 40,
-  summary:
-    "Qué lleva el agua del grifo, qué calidad pide cada etapa de un principio activo, qué quita cada equipo del tren de tratamiento, por qué el anillo nunca se para, qué es el biofilm, cómo se sanitiza y se muestrea, y qué hace el operador en cada toma de agua.",
+  order: 1,
+  title: "Agua: potable, purificada y para inyectables",
+  titleEn: "Water: potable, purified and water for injections",
+  minutes: 44,
+  summary: "Qué lleva el agua del grifo, qué calidad pide cada etapa de un principio activo, qué quita cada equipo del tren de tratamiento, por qué el anillo nunca se para, qué es el biofilm, cómo se sanitiza y se muestrea, y qué hace el operador en cada toma de agua.",
   body: `
-En la lección anterior viste las calidades de agua y los valores de la farmacopea. Aquí vas a entender qué hay detrás: qué se le quita al agua, con qué equipo, cómo se guarda y qué te toca a ti cada vez que abres un punto de uso.
+### Por qué el agua es un "material" más
+El agua que toca el producto (en reacciones, lavados, limpieza final) puede aportarle **impurezas, microorganismos o endotoxinas**. Por eso se trata como una materia prima con especificación.
+
+### Calidades
+| Calidad | En inglés | Uso típico en principios activos (API) |
+|---|---|---|
+| Agua potable | *Potable / drinking water* | Mínimo exigido por la guía ICH Q7 (del Consejo Internacional de Armonización) para el proceso; servicios, limpiezas iniciales |
+| Agua purificada (PW) | *Purified water* | Etapas finales, lavados del API, aclarados finales |
+| Agua para inyectables (WFI) | *Water for injections* | API estériles o destinados a inyectables, cuando el cliente lo exige |
+
+Las monografías de la **Farmacopea Europea** (*Purified water*, *Water for injections*) fijan los requisitos. Valores clave:
+- **Conductividad** (*conductivity*): indica sales disueltas. PW: ≤ 5,1 µS/cm a 25 °C; WFI: ≤ 1,3 µS/cm a 25 °C (ensayo en línea, etapa 1).
+- **TOC** (*Total Organic Carbon*, carbono orgánico total): ≤ 0,5 mg/L.
+- **Microbiología** (límites de acción): PW ≤ 100 UFC/mL (unidades formadoras de colonias); WFI ≤ 10 UFC/100 mL.
+- **Endotoxinas** (solo WFI): < 0,25 UI/mL (unidades internacionales por mililitro).
+
+### Cómo se produce el agua purificada
+1. **Pretratamiento**: filtros, descalcificador (*softener*), carbón activo o bisulfito (quitar el cloro).
+2. **Ósmosis inversa** (*reverse osmosis, RO*): membrana que retiene sales y casi todo lo demás.
+3. **Electrodesionización** (*EDI, electrodeionization*) para pulir.
+4. **Almacenamiento y bucle** (*storage tank and loop*): el agua circula continuamente por un **anillo** de acero inoxidable, sin zonas muertas, con lámpara **UV** u **ozono**, o en caliente, para que no crezcan bacterias.
+
+La WFI se obtiene por **destilación** o por un sistema de membranas equivalente aprobado por la farmacopea, y se mantiene normalmente caliente.
+
+### Qué hace el operador
+- Usar solo los **puntos de uso** (*points of use*) indicados, purgando antes si el procedimiento lo pide.
+- No conectar mangueras sucias ni dejar mangueras sumergidas.
+- Respetar el plan de **muestreo** del agua y avisar de alarmas de conductividad o TOC del sistema.
+
+---
+
+**A fondo.** Arriba viste las calidades de agua y los valores de la farmacopea. Aquí vas a entender qué hay detrás: qué se le quita al agua, con qué equipo, cómo se guarda y qué te toca a ti cada vez que abres un punto de uso.
 
 ### Por qué el agua es una materia prima distinta
 El agua es lo que más se usa en una planta de principios activos: entra en reacciones, lava tortas en la centrífuga y en el filtro, y aclara los equipos tras la limpieza. Pero un bidón de disolvente se analiza y se aprueba antes de usarlo, y el agua no: se saca de un sistema que la da al momento, sin análisis previo ni liberación de lote. Así lo explica la guía de la Organización Mundial de la Salud (OMS) sobre agua de uso farmacéutico. Además, los resultados microbiológicos tardan días, porque hay que dejar crecer las colonias. Cuando llegan, el agua ya está dentro del producto.
@@ -27,10 +57,10 @@ El agua del grifo es limpia para beber, pero no es agua sola. Lleva:
 - **Microorganismos.** Pocos, pero vivos.
 - **Endotoxinas.** Trozos de la pared de ciertas bacterias.
 
-En España la calidad del agua de consumo la fija el Real Decreto 3/2023. Su anexo I admite, por ejemplo, una conductividad de hasta 2500 µS/cm a 20 °C, 50 mg/L de nitrato, 5,0 mg/L de carbono orgánico total y un recuento de colonias a 22 °C de 100 UFC por mililitro. Un agua así es sana, pero cambia con la estación y con el origen, y para un medicamento eso es demasiada variación.
+En España la calidad del agua de consumo la fija el Real Decreto 3/2023. Su anexo I admite, por ejemplo, una conductividad de hasta 2500 µS/cm a 20 °C, 50 mg/L de nitrato, 5,0 mg/L de carbono orgánico total y un recuento de colonias a 22 °C de 100 UFC (unidades formadoras de colonias) por mililitro. Un agua así es sana, pero cambia con la estación y con el origen, y para un medicamento eso es demasiada variación.
 
 ### Qué calidad pide la norma para un principio activo
-La guía ICH Q7, la de las buenas prácticas de fabricación de principios activos, dice en su apartado 4.3:
+La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), la de las buenas prácticas de fabricación de principios activos, dice en su apartado 4.3:
 
 - **4.30:** hay que demostrar que el agua es adecuada para su uso.
 - **4.31:** salvo que se justifique otra cosa, el agua de proceso debe cumplir como mínimo las guías de la OMS para agua de bebida.
@@ -177,6 +207,12 @@ El agua de torre, la de caldera y la de contra incendios no son farmacéuticas (
 En planta manda siempre el procedimiento vigente (SOP): los límites, las frecuencias y las temperaturas de tu sistema son los que diga.
 `,
   plant: `
+La hoja indica "Lavar la torta con 200 L de agua purificada del punto de uso PU-07". La pantalla del sistema de agua muestra una alarma de conductividad alta. El operador no usa el agua, avisa y espera a que Calidad y Mantenimiento confirmen que el sistema está en especificación.
+
+---
+
+**A fondo.**
+
 Turno de mañana en la nave 3. La hoja del lote ficticio KL-2231 dice: «Cargar 800 L de agua purificada al reactor R-301 desde el punto de uso PU-12».
 
 Marta, la operadora, mira antes la pantalla del anillo AP-01: conductividad de retorno estable, TOC sin alarma, bomba en marcha. Coge la manguera marcada «Agua purificada PU-12», comprueba que está vacía y seca y la conecta. Abre primero la válvula del extremo y después la del anillo, y purga al desagüe el tiempo que marca el procedimiento. Pone el totalizador a cero, carga hasta 800 L y anota lectura, punto de uso y hora.
@@ -188,6 +224,14 @@ Calidad abre una desviación. Como en la hoja consta que los 800 L de R-301 se c
 Dos días después llega el recuento microbiano del muestreo semanal de PU-12: 12 UFC/mL, por debajo del límite de alerta de la planta. Se archiva con la tendencia. Al desconectar, Marta vacía la manguera y la cuelga en su soporte, sin dejar agua dentro.
 `,
   batchRecord: `
+- Tipo de agua y punto de uso.
+- Volumen usado.
+- Comprobación de que el sistema no tenía alarmas activas.
+
+---
+
+**A fondo.**
+
 - Calidad de agua usada (potable, purificada o para inyectables) y **código del punto de uso**.
 - Comprobación previa: sistema de agua sin alarmas activas de conductividad ni de TOC, con fecha, hora y firma.
 - Purga realizada antes de la toma, si el procedimiento la pide (tiempo o volumen).
@@ -197,12 +241,18 @@ Dos días después llega el recuento microbiano del muestreo semanal de PU-12: 1
 - Cualquier anomalía: fuga, goteo, alarma durante la carga, y a quién se avisó.
 - Si después aparece un resultado fuera de límite en ese punto, estos datos son los que permiten saber qué lotes usaron esa agua.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Las calidades de agua de una planta farmacéutica, cómo se producen y cómo se controlan." },
   terms: [
+    { es: "Agua purificada", en: "Purified water (PW)", def: "Agua tratada que cumple la monografía de la farmacopea." },
+    { es: "Agua para inyectables", en: "Water for injections (WFI)", def: "Agua de máxima calidad, con límite de endotoxinas." },
+    { es: "Conductividad", en: "Conductivity", def: "Capacidad de conducir electricidad; indica sales disueltas." },
+    { es: "Carbono orgánico total", en: "Total Organic Carbon (TOC)", def: "Medida de la materia orgánica disuelta." },
+    { es: "Ósmosis inversa", en: "Reverse osmosis (RO)", def: "Membrana que retiene sales y contaminantes del agua." },
+    { es: "Bucle de distribución", en: "Distribution loop", def: "Anillo por el que circula el agua continuamente hasta los puntos de uso." },
+    { es: "Punto de uso", en: "Point of use", def: "Toma del bucle de agua donde se usa en planta." },
     { es: "Unidad formadora de colonias (UFC)", en: "Colony forming unit (CFU)", def: "Cada colonia visible que crece en el medio de cultivo a partir de uno o varios microbios; es la unidad del recuento microbiano." },
     { es: "Endotoxina", en: "Endotoxin", def: "Componente de la pared de las bacterias gramnegativas que se libera al morir la célula y provoca fiebre si se inyecta." },
-    { es: "Carbono orgánico total", en: "Total organic carbon (TOC)", def: "Medida de la materia orgánica del agua, expresada como el carbono que contiene." },
     { es: "Descalcificación", en: "Softening", def: "Intercambio del calcio y el magnesio del agua por sodio en una resina, para evitar incrustaciones." },
-    { es: "Ósmosis inversa", en: "Reverse osmosis (RO)", def: "Paso forzado del agua a presión a través de una membrana que deja atrás sales y otros contaminantes." },
     { es: "Permeado", en: "Permeate", def: "Corriente de agua limpia que atraviesa la membrana de ósmosis." },
     { es: "Rechazo o concentrado", en: "Reject / concentrate", def: "Corriente que no atraviesa la membrana y se lleva las sales concentradas." },
     { es: "Electrodesionización", en: "Electrodeionization (EDI)", def: "Etapa de pulido que retira sales residuales con resinas y corriente eléctrica." },
@@ -215,6 +265,27 @@ Dos días después llega el recuento microbiano del muestreo semanal de PU-12: 1
   ],
   quiz: [
     {
+      kind: "choice",
+      q: "¿Qué calidad de agua exige ICH Q7 como mínimo en la fabricación de API?",
+      options: ["Ninguna","Agua potable","Agua de pozo sin tratar","WFI siempre"],
+      answer: 1,
+      explain: "Q7 pide como mínimo agua potable; calidades superiores cuando el proceso o el cliente lo exigen.",
+    },
+    {
+      kind: "choice",
+      q: "¿Por qué el agua purificada circula continuamente en un bucle?",
+      options: ["Para gastar energía","Para evitar agua estancada donde crecen bacterias","Para enfriarla","Por estética"],
+      answer: 1,
+      explain: "El agua parada favorece el crecimiento microbiano y la formación de biofilm.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué indica una conductividad alta en el agua purificada?",
+      options: ["Que hay más sales disueltas de lo permitido","Que está fría","Que hay demasiado caudal","Nada"],
+      answer: 0,
+      explain: "La conductividad mide los iones disueltos: si sube, el agua no cumple.",
+    },
+    {
       kind: "number",
       q: "El laboratorio filtra 100 mL de agua de un punto de uso y cuenta 250 colonias. ¿Cuál es el resultado en UFC/mL?",
       answer: 2.5,
@@ -225,12 +296,7 @@ Dos días después llega el recuento microbiano del muestreo semanal de PU-12: 1
     {
       kind: "choice",
       q: "Vas a cargar agua purificada y en la pantalla del anillo hay una alarma activa de conductividad alta. ¿Qué haces?",
-      options: [
-        "Cargar igual, porque la conductividad no mide los microbios del agua",
-        "Purgar el doble de tiempo y cargar después con el totalizador a cero",
-        "No usar el agua, avisar y esperar a que confirmen que el sistema cumple",
-        "Cargar desde otro punto de uso del mismo anillo que quede más lejos",
-      ],
+      options: ["Cargar igual, porque la conductividad no mide los microbios del agua","Purgar el doble de tiempo y cargar después con el totalizador a cero","No usar el agua, avisar y esperar a que confirmen que el sistema cumple","Cargar desde otro punto de uso del mismo anillo que quede más lejos"],
       answer: 2,
       explain: "Una alarma de conductividad indica que el agua puede llevar más sales de lo permitido; todo el anillo lleva la misma agua, así que no se usa hasta que Calidad y Mantenimiento confirmen que cumple.",
     },
@@ -245,12 +311,7 @@ Dos días después llega el recuento microbiano del muestreo semanal de PU-12: 1
     {
       kind: "choice",
       q: "El recuento de un punto de uso de agua purificada sale 62 UFC/mL. Tu planta tiene la alerta en 50 UFC/mL y la acción en 100 UFC/mL. ¿Cómo se interpreta?",
-      options: [
-        "Supera la alerta: se documenta y se revisa si es aislado o tendencia",
-        "Supera la acción: hay que rechazar ya todos los lotes de la semana",
-        "Está dentro de lo normal: no hace falta registrar ni revisar nada",
-        "Es un error de laboratorio: se repite la muestra y se borra el dato",
-      ],
+      options: ["Supera la alerta: se documenta y se revisa si es aislado o tendencia","Supera la acción: hay que rechazar ya todos los lotes de la semana","Está dentro de lo normal: no hace falta registrar ni revisar nada","Es un error de laboratorio: se repite la muestra y se borra el dato"],
       answer: 0,
       explain: "62 está entre la alerta (50) y la acción (100): se documenta y se investiga si es un caso aislado o el inicio de una mala tendencia; no es un rechazo automático y el dato nunca se borra.",
     },
@@ -273,24 +334,14 @@ Dos días después llega el recuento microbiano del muestreo semanal de PU-12: 1
     {
       kind: "choice",
       q: "La hoja pide tomar una muestra de agua en un punto de uso donde el agua se saca siempre con manguera y purgando antes. ¿Cómo se toma la muestra?",
-      options: [
-        "Directamente de la válvula, sin manguera, para que salga más limpia",
-        "Sin purgar, para pillar el agua que llevaba más tiempo en la toma",
-        "Con una manguera nueva y estéril que se usa solo para muestrear",
-        "Al final de la manguera habitual y después de la purga habitual",
-      ],
+      options: ["Directamente de la válvula, sin manguera, para que salga más limpia","Sin purgar, para pillar el agua que llevaba más tiempo en la toma","Con una manguera nueva y estéril que se usa solo para muestrear","Al final de la manguera habitual y después de la purga habitual"],
       answer: 3,
       explain: "La FDA y la OMS piden muestrear igual que se usa: con la misma manguera y la misma purga, para que el resultado refleje el agua que de verdad llega al proceso.",
     },
     {
       kind: "choice",
       q: "Durante una parada, alguien propone apagar la bomba del anillo de agua purificada frío una semana para ahorrar energía. ¿Cuál es el problema principal?",
-      options: [
-        "Que el agua parada pierde sus sales y baja demasiado la conductividad",
-        "Que en el agua parada los microbios se adhieren y forman biofilm",
-        "Que la bomba se avería si se arranca después de varios días parada",
-        "Que el depósito se queda sin presión y el filtro de venteo se seca",
-      ],
+      options: ["Que el agua parada pierde sus sales y baja demasiado la conductividad","Que en el agua parada los microbios se adhieren y forman biofilm","Que la bomba se avería si se arranca después de varios días parada","Que el depósito se queda sin presión y el filtro de venteo se seca"],
       answer: 1,
       explain: "El agua estancada permite que los microbios se agarren a la pared y formen biofilm, muy difícil de eliminar después; por eso el anillo se diseña para circular siempre.",
     },
@@ -305,12 +356,7 @@ Dos días después llega el recuento microbiano del muestreo semanal de PU-12: 1
     {
       kind: "choice",
       q: "Al acabar una carga de agua purificada te queda la manguera llena de agua. ¿Qué es lo correcto?",
-      options: [
-        "Dejarla conectada y llena, así el siguiente turno no tiene que purgar",
-        "Meter la punta en un cubo con agua purificada para que no se seque",
-        "Dejarla enrollada en el suelo, llena, con la punta hacia el desagüe",
-        "Vaciarla y colgarla en su soporte, como indique el procedimiento",
-      ],
+      options: ["Dejarla conectada y llena, así el siguiente turno no tiene que purgar","Meter la punta en un cubo con agua purificada para que no se seque","Dejarla enrollada en el suelo, llena, con la punta hacia el desagüe","Vaciarla y colgarla en su soporte, como indique el procedimiento"],
       answer: 3,
       explain: "El agua que queda parada dentro de una manguera es un sitio ideal para que crezcan microbios, y una manguera flexible es muy difícil de sanitizar; se vacía y se guarda según el procedimiento.",
     },

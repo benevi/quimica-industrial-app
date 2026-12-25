@@ -1,16 +1,48 @@
 import type { Lesson } from "./types";
 
-export const atexAFondo: Lesson = {
-  slug: "atex-a-fondo",
+export const incendioYAtex: Lesson = {
+  slug: "incendio-y-atex",
   level: 15,
-  order: 5,
-  title: "Atmósferas explosivas a fondo: por qué arde un disolvente y cómo se evita",
-  titleEn: "Explosive atmospheres in depth: why a solvent burns and how to prevent it",
-  minutes: 38,
-  summary:
-    "Punto de inflamación, límites de explosividad y autoignición leídos en la ficha; las zonas con su definición legal; equipos con marcado Ex; las fuentes de ignición una a una, con la electricidad estática y el polvo a fondo, y diez reglas para trabajar en zona clasificada.",
+  order: 3,
+  title: "Incendio, explosión y zonas ATEX",
+  titleEn: "Fire, explosion and ATEX zones",
+  minutes: 43,
+  summary: "Punto de inflamación, límites de explosividad y autoignición leídos en la ficha; las zonas con su definición legal; equipos con marcado Ex; las fuentes de ignición una a una, con la electricidad estática y el polvo a fondo, y diez reglas para trabajar en zona clasificada.",
   body: `
-En la lección «Incendio, explosión y zonas ATEX» viste el triángulo del fuego, los límites y las zonas en pocas líneas. Aquí vas a entender de dónde sale cada cosa y qué te toca hacer a ti. La inertización tiene su propia lección en el nivel 12 y aquí no se repite.
+### Triángulo del fuego
+Hacen falta tres cosas: **combustible**, **comburente** (oxígeno del aire) y **fuente de ignición** (chispa, superficie caliente, llama, electricidad estática). Quitando una, no hay fuego. Por eso se **inertiza** (se quita el oxígeno) y se **controlan las fuentes de ignición**.
+
+### Límites de inflamabilidad
+Un vapor solo arde mezclado con el aire en cierta proporción:
+- **LII** (límite inferior de inflamabilidad; en inglés *LEL, Lower Explosive Limit*).
+- **LSI** (límite superior de inflamabilidad; en inglés *UEL, Upper Explosive Limit*).
+Acetona: aproximadamente del 2,5 % al 13 % en volumen. Los **detectores de gas** dan la alarma a un porcentaje del LII que fija cada planta (a menudo el **10 % del LII**): para la acetona, 0,25 % en volumen = 2500 ppm.
+
+### Polvo combustible
+Muchos sólidos orgánicos (API, azúcar, harina) en forma de nube de polvo pueden **explotar**. Una pequeña explosión puede levantar el polvo acumulado y causar otra mayor: por eso **la limpieza del polvo** es una medida de seguridad.
+
+### Zonas ATEX
+La normativa ATEX (de atmósferas explosivas; Directiva 1999/92/CE, en España **RD 681/2003**) clasifica las zonas según la probabilidad de atmósfera explosiva:
+| Gases y vapores | Polvo | Atmósfera explosiva… |
+|---|---|---|
+| Zona 0 | Zona 20 | presente de forma continua o durante largos periodos (dentro de un depósito) |
+| Zona 1 | Zona 21 | probable en funcionamiento normal (alrededor de una boca de carga) |
+| Zona 2 | Zona 22 | poco probable y de corta duración |
+
+En cada zona solo se usan equipos con marcado **Ex** de la categoría adecuada (Directiva 2014/34/UE): linternas, radios, móviles, herramientas.
+
+### Fuentes de ignición a controlar
+- **Electricidad estática**: puesta a tierra de bidones, equipos y personas; ropa y calzado antiestático; no verter disolvente en caída libre.
+- **Trabajos en caliente** (soldadura, radiales): solo con permiso.
+- **Equipos eléctricos** no certificados: móviles, cámaras, calefactores.
+- **Superficies calientes**.
+
+### Extintores
+Clases de fuego: A (sólidos), B (líquidos), C (gases), D (metales), F (aceites de cocina). Para disolventes se usan polvo ABC, CO₂ o espuma. Conoce dónde están los de tu zona.
+
+---
+
+**A fondo.** Arriba viste el triángulo del fuego, los límites y las zonas en pocas líneas. Aquí vas a entender de dónde sale cada cosa y qué te toca hacer a ti. La inertización tiene su propia lección en el nivel 12 y aquí no se repite.
 
 ### Lo que arde es el vapor
 Para que haya fuego o explosión hacen falta tres cosas a la vez: combustible, oxígeno del aire y una fuente de ignición (*ignition source*) que dé la energía inicial.
@@ -30,7 +62,7 @@ Dos consecuencias:
 - **Límite inferior de explosividad**, LIE (*lower explosive limit*, LEL): por debajo, la mezcla es demasiado pobre.
 - **Límite superior de explosividad**, LSE (*upper explosive limit*, UEL): por encima, es demasiado rica.
 
-En la lección anterior los viste como LII y LSI, de «inflamabilidad». Es lo mismo. Se dan en porcentaje en volumen de vapor en el aire. Tolueno: de 1,2 % a 7 %. Éter etílico: de 1,7 % a 48 %. Estos valores cambian un poco de una fuente a otra (la ficha de tolueno de esta app da de 1,1 % a 7,1 %): en planta vale siempre el de la ficha de datos de seguridad del producto.
+Arriba los viste como LII y LSI, de «inflamabilidad». Es lo mismo. Se dan en porcentaje en volumen de vapor en el aire. Tolueno: de 1,2 % a 7 %. Éter etílico: de 1,7 % a 48 %. Estos valores cambian un poco de una fuente a otra (la ficha de tolueno de esta app da de 1,1 % a 7,1 %): en planta vale siempre el de la ficha de datos de seguridad del producto.
 
 Dos avisos. Estar por encima del LSE no es estar a salvo: en cuanto entra aire, la mezcla se diluye y cruza el rango. Y el LIE no es un muro: al calentar, el rango se ensancha, y la guía técnica del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) pide trabajar con un margen de seguridad por debajo.
 
@@ -176,6 +208,12 @@ Las primeras son las más fiables. Controlar solo las chispas no basta: siempre 
 Los números de esta lección sirven para entender. En planta manda siempre el procedimiento vigente (SOP): zonas, equipos permitidos, límites de alarma y permisos son los de tu planta.
 `,
   plant: `
+Antes de trasvasar tolueno de un bidón a un recipiente, el operador conecta las pinzas de puesta a tierra a los dos recipientes y comprueba la continuidad. Deja el móvil fuera de la zona ATEX 1. Usa una linterna con marcado Ex.
+
+---
+
+**A fondo.**
+
 Turno de tarde. Tienes que cargar tolueno en el reactor R-310 desde dos bidones, para el lote del intermedio ficticio KV-22. El R-310 ya está inertizado. En el plano de la planta, el entorno de su boca de carga es zona 1.
 
 Antes de entrar dejas el móvil en la taquilla. Llevas el calzado antiestático y la linterna de la planta, marcada «II 2 G».
@@ -187,6 +225,13 @@ A media carga oyes una amoladora. A pocos metros, Íker, de la contrata de mante
 Reanudas la carga. Al terminar cierras válvulas y esperas el tiempo que marca el procedimiento antes de tomar la muestra. Recoges con un paño las gotas del suelo y lo dejas en el contenedor cerrado de residuos. Anotas la incidencia en la hoja.
 `,
   batchRecord: `
+- "Verificar puesta a tierra" en cargas y transferencias de inflamables.
+- Comprobación de inertización (O₂) antes de cargar sólidos sobre disolvente.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) verás y anotarás:
 
 - **Puesta a tierra**: una instrucción del tipo «verificar puesta a tierra y conexión equipotencial de bidón, bomba y reactor antes de abrir». Anotas el código del comprobador (p. ej. TT-310), la hora y tu firma.
@@ -198,12 +243,19 @@ En la hoja de producción (*batch record*) verás y anotarás:
 
 En el permiso de trabajo, que va aparte pero ligado al lote si afecta a tu equipo, verás: lugar exacto, trabajo concreto, quién interviene, inicio y fin previstos, riesgos y medidas, equipos de protección, firma de quien lo expide y de quien lo acepta, y la comprobación final de que la instalación ha quedado segura. No se empieza sin él y no se firma lo que no se ha comprobado.
 `,
+  esencial: { minutes: 18, quiz: 3, summary: "Por qué una planta con disolventes y polvo puede explotar y cómo se evita." },
   terms: [
+    { es: "Triángulo del fuego", en: "Fire triangle", def: "Combustible, comburente y fuente de ignición." },
+    { es: "Límite inferior de inflamabilidad", en: "Lower Explosive Limit (LEL)", def: "Concentración mínima de vapor en aire que puede arder." },
+    { es: "Atmósfera explosiva", en: "Explosive atmosphere", def: "Mezcla de aire con gas, vapor o polvo que puede explotar." },
+    { es: "Zona ATEX", en: "ATEX zone / hazardous area", def: "Área clasificada por la probabilidad de atmósfera explosiva." },
+    { es: "Marcado Ex", en: "Ex marking", def: "Marca de los equipos aptos para atmósferas explosivas." },
+    { es: "Trabajo en caliente", en: "Hot work", def: "Trabajo que genera chispas o calor (soldar, cortar)." },
+    { es: "Polvo combustible", en: "Combustible dust", def: "Polvo que puede arder o explotar en suspensión." },
     { es: "Punto de inflamación", en: "Flash point", def: "Temperatura mínima a la que un líquido desprende vapor suficiente para que la mezcla de vapor y aire se inflame con una fuente de ignición." },
     { es: "Límite inferior de explosividad (LIE)", en: "Lower explosive limit (LEL)", def: "Porcentaje en volumen de gas o vapor en el aire por debajo del cual la mezcla es demasiado pobre para arder. También se llama límite inferior de inflamabilidad." },
     { es: "Límite superior de explosividad (LSE)", en: "Upper explosive limit (UEL)", def: "Porcentaje en volumen de gas o vapor en el aire por encima del cual la mezcla es demasiado rica para arder." },
     { es: "Temperatura de autoignición", en: "Auto-ignition temperature", def: "Temperatura mínima a la que una sustancia en contacto con el aire arde sola, sin chispa ni llama." },
-    { es: "Atmósfera explosiva", en: "Explosive atmosphere (ATEX)", def: "Mezcla con el aire, en condiciones atmosféricas, de sustancias inflamables en forma de gases, vapores, nieblas o polvos en la que, tras una ignición, la combustión se propaga a toda la mezcla." },
     { es: "Zona clasificada", en: "Classified zone / hazardous area", def: "Área donde puede formarse una atmósfera explosiva, clasificada como 0, 1 o 2 (gases, vapores y nieblas) o 20, 21 o 22 (polvo) según su frecuencia y duración." },
     { es: "Documento de protección contra explosiones", en: "Explosion protection document", def: "Documento obligatorio de la empresa que recoge la evaluación del riesgo de explosión, las zonas clasificadas y las medidas adoptadas." },
     { es: "Fuente de ignición", en: "Ignition source", def: "Lo que aporta la energía para iniciar la combustión: superficie caliente, llama, chispa mecánica o eléctrica, descarga electrostática y otras." },
@@ -217,6 +269,28 @@ En el permiso de trabajo, que va aparte pero ligado al lote si afecta a tu equip
   quiz: [
     {
       kind: "number",
+      q: "El LII de un disolvente es 2,0 % en volumen. ¿Cuántos ppm son el 10 % del LII?",
+      answer: 2000,
+      tolerance: 0.001,
+      unit: "ppm",
+      explain: "10 % de 2,0 % = 0,20 % en volumen = 2000 ppm (1 % = 10 000 ppm).",
+    },
+    {
+      kind: "choice",
+      q: "Una zona donde la atmósfera explosiva es probable en funcionamiento normal es…",
+      options: ["Zona 0","Zona 1","Zona 2","No clasificada"],
+      answer: 1,
+      explain: "Zona 1 (gases) o zona 21 (polvo).",
+    },
+    {
+      kind: "choice",
+      q: "¿Para qué sirve inertizar con nitrógeno?",
+      options: ["Para enfriar","Para quitar el oxígeno, uno de los lados del triángulo del fuego","Para añadir combustible","Para medir el pH"],
+      answer: 1,
+      explain: "Sin oxígeno suficiente no puede haber combustión.",
+    },
+    {
+      kind: "number",
       q: "El LIE del hexano es 1,1 % en volumen. El límite de alarma está fijado en el 20 % del LIE. ¿A cuántos ppm de hexano corresponde?",
       answer: 2200,
       tolerance: 0.01,
@@ -226,12 +300,7 @@ En el permiso de trabajo, que va aparte pero ligado al lote si afecta a tu equip
     {
       kind: "choice",
       q: "En la sección 9 de la ficha de un disolvente lees: punto de inflamación 30 °C. Según el Reglamento CLP, ¿qué categoría de líquido inflamable y qué frase le corresponden?",
-      options: [
-        "Categoría 1, con la frase H224 (extremadamente inflamables)",
-        "Categoría 2, con la frase H225 (líquido y vapores muy inflamables)",
-        "Categoría 3, con la frase H226 (líquido y vapores inflamables)",
-        "Ninguna: por encima de 23 °C ya no se considera inflamable",
-      ],
+      options: ["Categoría 1, con la frase H224 (extremadamente inflamables)","Categoría 2, con la frase H225 (líquido y vapores muy inflamables)","Categoría 3, con la frase H226 (líquido y vapores inflamables)","Ninguna: por encima de 23 °C ya no se considera inflamable"],
       answer: 2,
       explain: "La categoría 3 va de 23 °C a 60 °C de punto de inflamación y lleva la frase H226. Las categorías 1 y 2 exigen un punto de inflamación menor de 23 °C.",
     },
@@ -246,12 +315,7 @@ En el permiso de trabajo, que va aparte pero ligado al lote si afecta a tu equip
     {
       kind: "choice",
       q: "El entorno de la boca de carga de un reactor, que se abre de vez en cuando en operación normal, figura como zona 1. ¿Qué categoría de aparato puedes usar ahí?",
-      options: [
-        "Categoría 1 o 2, con la letra G de gases y vapores",
-        "Categoría 3, con la letra G de gases y vapores",
-        "Categoría 2 o 3, con la letra D de polvo combustible",
-        "Cualquiera, mientras lleve el marcado CE en la placa",
-      ],
+      options: ["Categoría 1 o 2, con la letra G de gases y vapores","Categoría 3, con la letra G de gases y vapores","Categoría 2 o 3, con la letra D de polvo combustible","Cualquiera, mientras lleve el marcado CE en la placa"],
       answer: 0,
       explain: "El anexo II del Real Decreto 681/2003 admite en zona 1 aparatos de categoría 1 o 2. La letra G indica que valen para gases, vapores o nieblas. La categoría 3 solo vale en zona 2 o 22.",
     },
@@ -266,12 +330,7 @@ En el permiso de trabajo, que va aparte pero ligado al lote si afecta a tu equip
     {
       kind: "choice",
       q: "Vas a entrar en zona 1 y la única linterna a mano lleva en la placa el hexágono Ex y «II 3 G». ¿Puedes usarla?",
-      options: [
-        "Sí: lleva el hexágono Ex, así que vale para cualquier zona",
-        "Sí: la categoría 3 es la que da el nivel de protección más alto",
-        "Sí, pero solo si la enciendo antes de entrar en la zona",
-        "No: la categoría 3 solo se admite en zona 2; busco una de categoría 2",
-      ],
+      options: ["Sí: lleva el hexágono Ex, así que vale para cualquier zona","Sí: la categoría 3 es la que da el nivel de protección más alto","Sí, pero solo si la enciendo antes de entrar en la zona","No: la categoría 3 solo se admite en zona 2; busco una de categoría 2"],
       answer: 3,
       explain: "La categoría 3 da un nivel de protección normal y solo se admite en zona 2 o 22. En zona 1 hace falta categoría 1 o 2.",
     },
@@ -286,36 +345,21 @@ En el permiso de trabajo, que va aparte pero ligado al lote si afecta a tu equip
     {
       kind: "choice",
       q: "Vas a trasvasar tolueno de un bidón metálico a un reactor. El bidón está sobre un palé de plástico y el cable con las pinzas está colgado, sin conectar. ¿Qué haces?",
-      options: [
-        "Empiezo ya y conecto las pinzas cuando el bidón esté a medias",
-        "Conecto las pinzas a bidón y reactor, lo compruebo y entonces abro",
-        "Nada: el tolueno es un líquido que apenas genera carga estática",
-        "Vierto a chorro desde arriba para acabar antes y reducir el riesgo",
-      ],
+      options: ["Empiezo ya y conecto las pinzas cuando el bidón esté a medias","Conecto las pinzas a bidón y reactor, lo compruebo y entonces abro","Nada: el tolueno es un líquido que apenas genera carga estática","Vierto a chorro desde arriba para acabar antes y reducir el riesgo"],
       answer: 1,
       explain: "El bidón está aislado del suelo y puede cargarse. Las pinzas se conectan antes de empezar y lejos de las bocas. El tolueno conduce muy mal la electricidad y es de los líquidos que más carga acumulan; el chorro libre genera todavía más.",
     },
     {
       kind: "choice",
       q: "Después de cargar un sólido en polvo queda una capa visible sobre la plataforma y el motor del agitador. ¿Cómo se limpia?",
-      options: [
-        "Con aire comprimido, que la quita deprisa de los rincones",
-        "Barriendo en seco con un cepillo hacia el sumidero",
-        "Con el aspirador previsto para la zona o con paños húmedos",
-        "No hace falta: el polvo depositado no puede explotar",
-      ],
+      options: ["Con aire comprimido, que la quita deprisa de los rincones","Barriendo en seco con un cepillo hacia el sumidero","Con el aspirador previsto para la zona o con paños húmedos","No hace falta: el polvo depositado no puede explotar"],
       answer: 2,
       explain: "Las capas de polvo son una fuente de atmósfera explosiva y, sobre un equipo caliente, pueden inflamarse. Se limpian por aspiración o con paños húmedos, nunca con barrido ni soplado, que ponen el polvo en suspensión.",
     },
     {
       kind: "choice",
       q: "Un contratista se dispone a usar una amoladora junto a un reactor con disolvente, en zona clasificada, y te dice que el permiso «lo firman luego». ¿Qué haces?",
-      options: [
-        "Le dejo empezar si promete acabar en menos de diez minutos",
-        "Le pido que no empiece y aviso: el permiso se expide antes",
-        "Le ayudo y pongo yo un extintor cerca por si salta una chispa",
-        "Cierro la puerta de la sala para que las chispas no salgan",
-      ],
+      options: ["Le dejo empezar si promete acabar en menos de diez minutos","Le pido que no empiece y aviso: el permiso se expide antes","Le ayudo y pongo yo un extintor cerca por si salta una chispa","Cierro la puerta de la sala para que las chispas no salgan"],
       answer: 1,
       explain: "El amolado produce chispas mecánicas, una fuente de ignición. El Real Decreto 681/2003 exige que los permisos de trabajo los expida, antes del comienzo de los trabajos, una persona expresamente autorizada.",
     },

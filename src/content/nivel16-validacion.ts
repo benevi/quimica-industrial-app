@@ -1,23 +1,49 @@
 import type { Lesson } from "./types";
 
-export const validacionAFondo: Lesson = {
-  slug: "validacion-a-fondo",
+export const cualificacionYValidacion: Lesson = {
+  slug: "cualificacion-y-validacion",
   level: 16,
-  order: 9,
-  title: "Cualificación y validación a fondo: cómo se demuestra que un proceso funciona",
-  titleEn: "Qualification and validation in depth: how a process is shown to work",
-  minutes: 34,
-  summary:
-    "Por qué no basta con analizar el producto al final, qué se comprueba en cada etapa de la cualificación de un reactor, cuántos lotes pide de verdad la norma, cómo se fija el límite de una limpieza a partir de la toxicología y qué te toca hacer a ti en un lote de validación.",
+  order: 5,
+  title: "Cualificación y validación",
+  titleEn: "Qualification and validation",
+  minutes: 42,
+  summary: "Por qué no basta con analizar el producto al final, qué se comprueba en cada etapa de la cualificación de un reactor, cuántos lotes pide de verdad la norma, cómo se fija el límite de una limpieza a partir de la toxicología y qué te toca hacer a ti en un lote de validación.",
   body: `
-En la lección anterior viste las siglas. Aquí vas a entender qué se comprueba en cada etapa, qué dice exactamente la norma y qué cambia para ti el día que tu lote es un lote de validación.
+**Validar** es demostrar, **con pruebas documentadas**, que algo hace de forma consistente lo que tiene que hacer. Para equipos se suele decir **cualificar**.
 
-Las citas salen de ICH Q7 (las GMP de los principios activos, capítulo 12) y del Anexo 15 de las GMP europeas, que está escrito para medicamentos y que, según su apartado «Principio», en principios activos puede usarse como orientación complementaria y opcional.
+### Cualificación de equipos (Anexo 15 de las GMP europeas, normas de correcta fabricación)
+| Fase | Inglés | Pregunta |
+|---|---|---|
+| DQ | *Design Qualification* | ¿El diseño cumple lo que necesitamos? |
+| IQ | *Installation Qualification* | ¿Está instalado como dice el diseño? |
+| OQ | *Operational Qualification* | ¿Funciona en todo su rango de trabajo? |
+| PQ | *Performance Qualification* | ¿Funciona bien con el proceso real, de forma repetida? |
+
+### Validación del proceso (*process validation*)
+Demostrar que el proceso produce lotes que cumplen especificaciones de forma **reproducible**. Tradicionalmente con **tres lotes consecutivos** que cumplen; hoy se completa con la **verificación continuada** del proceso.
+
+### Validación de limpieza (*cleaning validation*)
+Demostrar que la limpieza deja el equipo por debajo de los límites de **restos del producto anterior**, de detergente y de microorganismos. Se toman muestras con **hisopos** (*swabs*) y del **agua de aclarado** (*rinse*).
+
+### Validación de métodos analíticos (guía ICH Q2, del Consejo Internacional de Armonización)
+Demostrar que un método de laboratorio mide bien: exactitud, precisión, especificidad, linealidad, límites de detección y cuantificación.
+
+### Validación de sistemas informatizados (guía GAMP 5, de buenas prácticas de fabricación automatizada)
+Demostrar que un software (LIMS, el sistema del laboratorio; MES, el sistema de ejecución de fabricación; control de planta) hace lo que debe y protege los datos.
+
+### ¿Qué significa para ti?
+Un proceso validado solo es válido **si se hace exactamente igual**. Por eso los rangos de la hoja no se discuten: son los que se demostraron.
+
+---
+
+**A fondo.** Arriba viste las siglas. Aquí vas a entender qué se comprueba en cada etapa, qué dice exactamente la norma y qué cambia para ti el día que tu lote es un lote de validación.
+
+Las citas salen de ICH Q7 (guía del Consejo Internacional de Armonización, *International Council for Harmonisation*, con las GMP, normas de correcta fabricación, de los principios activos; capítulo 12) y del Anexo 15 de las GMP europeas, que está escrito para medicamentos y que, según su apartado «Principio», en principios activos puede usarse como orientación complementaria y opcional.
 
 ### La idea de fondo: analizar al final no basta
 Piensa en una panadería que hace mil barras al día. El panadero no puede abrirlas todas: abre dos o tres. Lo que le da tranquilidad sobre las demás es saber que el horno calienta igual en todas las bandejas, que la receta es siempre la misma y que el tiempo de cocción se respeta.
 
-Con un principio activo pasa igual. El laboratorio analiza unos gramos de un lote de cientos de kilos: esa muestra no demuestra por sí sola que todo el lote está bien, ni que el de mañana lo estará. La guía de la FDA lo dice en su apartado II.A: la calidad no se puede asegurar de forma adecuada solo con inspecciones y análisis del producto en proceso y terminado.
+Con un principio activo pasa igual. El laboratorio analiza unos gramos de un lote de cientos de kilos: esa muestra no demuestra por sí sola que todo el lote está bien, ni que el de mañana lo estará. La guía de la FDA (la agencia del medicamento de Estados Unidos, *Food and Drug Administration*) lo dice en su apartado II.A: la calidad no se puede asegurar de forma adecuada solo con inspecciones y análisis del producto en proceso y terminado.
 
 Por eso existe la **validación** (*validation*). El glosario de ICH Q7 la define como un programa documentado que da un alto grado de seguridad de que un proceso, método o sistema dará de forma consistente un resultado que cumple criterios de aceptación fijados de antemano.
 
@@ -102,7 +128,7 @@ Los sistemas y procesos deben evaluarse periódicamente para verificar que sigue
 **Criterios de aceptación.** Los límites deben ser prácticos, alcanzables, verificables y basarse en el residuo más dañino (ICH Q7, 12.74). El Anexo 15 añade dos reglas (10.2): la comprobación visual es parte importante de los criterios, pero en general no vale como único criterio; y repetir limpieza y análisis hasta que por fin salga bien no es aceptable. Una limpieza validada tiene que funcionar a la primera.
 
 ### De dónde sale el límite: la exposición diaria permitida
-El Anexo 15 dice que los límites de arrastre deben basarse en una evaluación toxicológica (10.6) y remite a la guía de la EMA sobre **límites de exposición basados en la salud** (*health-based exposure limits*, HBEL).
+El Anexo 15 dice que los límites de arrastre deben basarse en una evaluación toxicológica (10.6) y remite a la guía de la EMA (Agencia Europea de Medicamentos) sobre **límites de exposición basados en la salud** (*health-based exposure limits*, HBEL).
 
 La idea, desde cero. Si un resto del producto A acaba dentro del producto B, quien toma B recibe algo que no le aporta nada y puede hacerle daño. La pregunta es: ¿cuánto A puede recibir una persona cada día sin que le pase nada?
 
@@ -155,6 +181,12 @@ Si un equipo no lleva la etiqueta que esperas, o la fecha está vencida, no lo u
 Los equipos, productos y cifras de los ejemplos son ficticios. En planta manda siempre el procedimiento vigente (SOP).
 `,
   plant: `
+En un reactor recién instalado verás etiquetas "Equipo en cualificación – no usar en producción". Hasta que QA (garantía de calidad, *Quality Assurance*) apruebe el informe de PQ, ese equipo no se usa para lotes comerciales.
+
+---
+
+**A fondo.**
+
 En la planta ficticia se ha instalado un reactor nuevo, el R-310, para fabricar el intermedio ficticio RZ-22. La cualificación terminó el mes pasado y el equipo luce su etiqueta de «cualificado». Ahora toca validar el proceso: el protocolo PV-031 prevé tres lotes consecutivos.
 
 Hoy empieza el segundo. Íker, el operador, recibe la hoja de producción con una marca en la portada: «Lote de validación, protocolo PV-031». Nuria, de Garantía de Calidad, repasa con el turno el plan de muestreo: además de los controles de siempre, hay que sacar muestra de la reacción a las 2, 4 y 6 horas, y tres muestras de la torta del filtro en puntos distintos.
@@ -166,6 +198,14 @@ A las 4 horas, la muestra se retrasa doce minutos porque la válvula de toma est
 Al acabar, antes de pasar al producto siguiente, el equipo de limpieza ejecuta la limpieza validada y el laboratorio toma frotis en el agitador y en la válvula de fondo.
 `,
   batchRecord: `
+- Equipos con su estado de cualificación vigente.
+- En lotes de validación, muestreos y registros adicionales indicados en el protocolo.
+- Parámetros críticos de proceso (CPP) marcados en la hoja.
+
+---
+
+**A fondo.**
+
 La hoja de producción (*batch record*) de un lote de validación es la misma hoja de siempre, con más cosas alrededor. Lo que verás y anotarás:
 
 - **Identificación del lote como lote de validación**: una marca en la portada o un anexo, con el código del protocolo (p. ej. PV-031) y el número de lote dentro de la serie (p. ej. 2 de 3).
@@ -180,13 +220,17 @@ La hoja de producción (*batch record*) de un lote de validación es la misma ho
 
 Nunca se rellena un dato después «de memoria» ni se repite una muestra sin que quede escrito: en un lote de validación cada dato es una prueba.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Cómo se demuestra con pruebas documentadas que equipos, procesos, limpiezas y métodos funcionan." },
   terms: [
-    { es: "Validación", en: "Validation", def: "Programa documentado que da un alto grado de seguridad de que un proceso, método o sistema dará siempre un resultado que cumple criterios fijados de antemano." },
+    { es: "Validación", en: "Validation", def: "Demostración documentada de que un proceso o sistema da siempre el resultado esperado." },
+    { es: "Cualificación de instalación / operación / funcionamiento", en: "IQ / OQ / PQ", def: "Fases de cualificación de un equipo." },
+    { es: "Validación de limpieza", en: "Cleaning validation", def: "Demostración de que la limpieza elimina restos por debajo de límites aceptables." },
+    { es: "Parámetro crítico de proceso", en: "Critical Process Parameter (CPP)", def: "Parámetro cuya variación afecta a la calidad del producto." },
+    { es: "Protocolo", en: "Protocol", def: "Documento aprobado que define pruebas y criterios de aceptación de una validación." },
     { es: "Cualificación", en: "Qualification", def: "Probar y documentar que un equipo o sistema auxiliar está bien instalado, funciona correctamente y lleva a los resultados esperados. Es parte de la validación." },
     { es: "Protocolo de validación", en: "Validation protocol", def: "Plan escrito y aprobado antes de empezar que dice cómo se hará la validación y define los criterios de aceptación." },
     { es: "Criterios de aceptación", en: "Acceptance criteria", def: "Límites numéricos, rangos u otras medidas adecuadas para aceptar los resultados de una prueba. Se fijan antes de hacerla." },
     { es: "Atributo crítico de calidad", en: "Critical quality attribute (CQA)", def: "Propiedad del producto que debe estar dentro de un límite o rango aprobado para asegurar la calidad deseada." },
-    { es: "Parámetro crítico de proceso", en: "Critical process parameter (CPP)", def: "Parámetro del proceso cuya variación afecta a un atributo crítico de calidad y que por eso debe vigilarse o controlarse." },
     { es: "Especificación de requisitos de usuario", en: "User requirements specification (URS)", def: "Documento con lo que la planta necesita de un equipo o sistema. Sirve de referencia durante toda su cualificación." },
     { es: "Validación prospectiva", en: "Prospective validation", def: "Validación hecha antes de la producción de rutina del producto destinado a la venta. Es el enfoque preferido." },
     { es: "Validación concurrente", en: "Concurrent validation", def: "Validación que se ejecuta a la vez que la producción comercial de los lotes. Se admite solo en casos justificados." },
@@ -199,61 +243,57 @@ Nunca se rellena un dato después «de memoria» ni se repite una muestra sin qu
   quiz: [
     {
       kind: "choice",
+      q: "¿Qué fase comprueba que el equipo está instalado según el diseño?",
+      options: ["DQ","IQ","OQ","PQ"],
+      answer: 1,
+      explain: "IQ: Installation Qualification.",
+    },
+    {
+      kind: "choice",
+      q: "¿Por qué no se pueden cambiar los rangos de la hoja aunque «funcione»?",
+      options: ["Por tradición","Porque son los que se demostraron en la validación; fuera de ellos no hay garantía","Porque lo dice el supervisor","Porque el software no deja"],
+      answer: 1,
+      explain: "La validación solo cubre lo que se probó. Cambiarlo requiere control de cambios.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué fase de cualificación comprueba que el equipo funciona en todo su rango de trabajo, normalmente sin producto?",
+      options: ["DQ","IQ","OQ","PQ"],
+      answer: 2,
+      explain: "OQ (Operational Qualification): alarmas, velocidades, temperaturas… en todo el rango. La PQ lo prueba con el proceso real.",
+    },
+    {
+      kind: "choice",
       q: "El laboratorio analiza una muestra de un lote y cumple todo. ¿Por qué eso solo no demuestra que el proceso funciona?",
-      options: [
-        "Porque los análisis del laboratorio no son fiables casi nunca",
-        "Porque la norma prohíbe analizar el producto ya terminado",
-        "Porque una muestra no prueba todo el lote ni los lotes futuros",
-        "Porque el análisis solo cuenta si lo repite otro laboratorio",
-      ],
+      options: ["Porque los análisis del laboratorio no son fiables casi nunca","Porque la norma prohíbe analizar el producto ya terminado","Porque una muestra no prueba todo el lote ni los lotes futuros","Porque el análisis solo cuenta si lo repite otro laboratorio"],
       answer: 2,
       explain: "Una muestra de unos gramos no puede asegurar por sí sola cientos de kilos ni el lote de mañana. Por eso se demuestra de antemano que equipo y proceso dan siempre lo mismo.",
     },
     {
       kind: "choice",
       q: "¿Cuándo se fijan los criterios de aceptación de una validación?",
-      options: [
-        "Antes de empezar, en el protocolo aprobado por Calidad",
-        "Al terminar, cuando ya se conocen todos los resultados",
-        "A mitad de la serie, según vaya saliendo el primer lote",
-        "Cuando lo pida un inspector durante una auditoría futura",
-      ],
+      options: ["Antes de empezar, en el protocolo aprobado por Calidad","Al terminar, cuando ya se conocen todos los resultados","A mitad de la serie, según vaya saliendo el primer lote","Cuando lo pida un inspector durante una auditoría futura"],
       answer: 0,
       explain: "El protocolo, aprobado antes de empezar, especifica los pasos críticos y los criterios de aceptación (ICH Q7, 12.20 y 12.21). Si se fijaran después, cualquier resultado podría darse por bueno.",
     },
     {
       kind: "choice",
       q: "En el reactor nuevo R-310 se prueba el agitador a su velocidad mínima y máxima, sin producto, y se comprueban las alarmas. ¿Qué etapa es?",
-      options: [
-        "Cualificación del diseño (DQ), que revisa los planos",
-        "Cualificación de la instalación (IQ), que revisa el montaje",
-        "Cualificación del funcionamiento (PQ), con el proceso real",
-        "Cualificación de la operación (OQ), en todo el rango previsto",
-      ],
+      options: ["Cualificación del diseño (DQ), que revisa los planos","Cualificación de la instalación (IQ), que revisa el montaje","Cualificación del funcionamiento (PQ), con el proceso real","Cualificación de la operación (OQ), en todo el rango previsto"],
       answer: 3,
       explain: "La OQ comprueba que el equipo funciona como se diseñó en todo el rango previsto, con pruebas en los límites superior e inferior (Anexo 15, 3.11).",
     },
     {
       kind: "choice",
       q: "¿Qué dice ICH Q7 (12.50) sobre el número de lotes de una validación prospectiva?",
-      options: [
-        "Que son siempre tres lotes exactos, sin ninguna excepción",
-        "Que tres lotes consecutivos correctos son una guía; pueden ser más",
-        "Que basta un solo lote si el análisis final sale muy bien",
-        "Que hacen falta entre diez y treinta lotes en todos los casos",
-      ],
+      options: ["Que son siempre tres lotes exactos, sin ninguna excepción","Que tres lotes consecutivos correctos son una guía; pueden ser más","Que basta un solo lote si el análisis final sale muy bien","Que hacen falta entre diez y treinta lotes en todos los casos"],
       answer: 1,
       explain: "Tres lotes consecutivos correctos se usan como guía, pero puede haber situaciones que pidan más, como procesos complejos o muy largos. Lo de diez a treinta lotes se refiere a la retrospectiva.",
     },
     {
       kind: "choice",
       q: "Estás en un lote de validación. Un compañero te dice que subiendo la temperatura por encima del rango de la hoja la reacción acaba antes. ¿Qué haces?",
-      options: [
-        "La subo, porque en validación interesa que el lote salga bien",
-        "La subo solo un poco y anoto en la hoja el valor de consigna",
-        "Sigo la hoja dentro del rango y propongo la idea a Calidad",
-        "Paro el lote hasta que alguien decida si se cambia la hoja",
-      ],
+      options: ["La subo, porque en validación interesa que el lote salga bien","La subo solo un poco y anoto en la hoja el valor de consigna","Sigo la hoja dentro del rango y propongo la idea a Calidad","Paro el lote hasta que alguien decida si se cambia la hoja"],
       answer: 2,
       explain: "Lo que se demuestra es el proceso escrito. Un cambio durante la ejecución es una desviación (Anexo 15, 2.7); las mejoras se proponen y van por control de cambios.",
     },
@@ -276,36 +316,21 @@ Nunca se rellena un dato después «de memoria» ni se repite una muestra sin qu
     {
       kind: "choice",
       q: "En una validación de limpieza, el frotis del agitador da un resultado por encima del límite. ¿Qué enfoque es correcto?",
-      options: [
-        "Registrar el resultado como desviación e investigar la causa",
-        "Limpiar y analizar otra vez hasta que salga bien, sin más",
-        "Anotar solo el resultado bueno cuando por fin se consiga",
-        "Dar el equipo por limpio si a simple vista no se ve nada",
-      ],
+      options: ["Registrar el resultado como desviación e investigar la causa","Limpiar y analizar otra vez hasta que salga bien, sin más","Anotar solo el resultado bueno cuando por fin se consiga","Dar el equipo por limpio si a simple vista no se ve nada"],
       answer: 0,
       explain: "Repetir limpieza y análisis hasta que salga bien no es aceptable, y la inspección visual no vale como único criterio (Anexo 15, 10.2). Un resultado fuera de criterio se registra y se investiga.",
     },
     {
       kind: "choice",
       q: "Hay que muestrear el interior de una manguera de trasvase tras la limpieza. ¿Qué método tiene sentido según ICH Q7 (12.73)?",
-      options: [
-        "Hisopo, porque siempre es obligatorio en cualquier superficie",
-        "Ninguno, porque las mangueras no entran en la validación",
-        "Solo mirar por un extremo de la manguera con una linterna",
-        "Aclarado, porque con el hisopo no se llega a esa superficie",
-      ],
+      options: ["Hisopo, porque siempre es obligatorio en cualquier superficie","Ninguno, porque las mangueras no entran en la validación","Solo mirar por un extremo de la manguera con una linterna","Aclarado, porque con el hisopo no se llega a esa superficie"],
       answer: 3,
       explain: "ICH Q7 señala que el hisopo puede ser poco práctico en superficies poco accesibles, como el interior de mangueras y tuberías de trasvase; ahí se recurre al aclarado u otro método adecuado.",
     },
     {
       kind: "choice",
       q: "En un lote de validación, la muestra de las 4 horas se toma con doce minutos de retraso. ¿Qué anotas?",
-      options: [
-        "La hora prevista, para que el dato encaje con el protocolo",
-        "La hora real, y aviso para que se documente la desviación",
-        "Nada, y se toma una muestra doble en el siguiente punto",
-        "La hora prevista, y lo comento de palabra al acabar el turno",
-      ],
+      options: ["La hora prevista, para que el dato encaje con el protocolo","La hora real, y aviso para que se documente la desviación","Nada, y se toma una muestra doble en el siguiente punto","La hora prevista, y lo comento de palabra al acabar el turno"],
       answer: 1,
       explain: "Se anota siempre lo que pasó de verdad. Toda desviación se documenta y se explica (ICH Q7, 8.15) y el informe de validación la comentará (12.22). Poner la hora prevista sería falsear el registro.",
     },

@@ -137,10 +137,10 @@ export function Search() {
             aria-modal="true"
             aria-label="Buscar en el aula"
             onKeyDown={trapTab}
-            className="w-full max-w-2xl overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
+            className="w-full max-w-2xl overflow-hidden rounded-[var(--radius-lg)] border border-line bg-surface shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-3 border-b border-line px-4">
+            <div className="flex items-center gap-3 border-b border-line px-4 focus-within:shadow-[inset_0_-2px_0_var(--accent)]">
               <Icon name="search" className="h-5 w-5 text-muted" />
               <input
                 ref={input}
@@ -157,9 +157,10 @@ export function Search() {
                   if (e.key === "Enter" && hits[sel]) go(hits[sel]);
                 }}
                 placeholder="Busca un concepto: «pH», «centrífuga», «yield», «OOS»…"
-                className="w-full bg-transparent py-4 text-base outline-none"
+                className="w-full min-w-0 bg-transparent py-4 text-base"
+                style={{ outline: "none" }}
               />
-              <kbd className="rounded border border-line px-1.5 text-xs text-muted">Esc</kbd>
+              <kbd className="shrink-0 rounded-[5px] border border-line px-1.5 font-sans text-xs text-muted">Esc</kbd>
             </div>
             <ul className="max-h-[60vh] overflow-y-auto p-2">
               {q.trim().length < 2 && (
@@ -174,17 +175,17 @@ export function Search() {
                     href={h.href}
                     onClick={() => setOpen(false)}
                     onMouseEnter={() => setSel(i)}
-                    className={`flex gap-3 rounded-xl px-3 py-2.5 ${i === sel ? "bg-accent-soft" : ""}`}
+                    className={`flex gap-3 rounded-[var(--radius)] px-3 py-2.5 ${i === sel ? "bg-accent-soft" : ""}`}
                   >
-                    <span className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg ${h.kind === "term" ? "bg-soft text-accent" : "bg-accent text-[var(--on-accent)]"}`}>
+                    <span className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-[8px] ${h.kind === "term" ? "bg-soft text-accent" : "bg-accent text-[var(--on-accent)]"}`}>
                       <Icon name={h.icon ?? (h.kind === "lesson" ? "book" : "abc")} className="h-4 w-4" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block font-medium">{h.title}</span>
+                      <span className="block font-medium leading-snug">{h.title}</span>
                       <span className="block truncate text-xs text-muted">
                         {h.kind === "page" ? h.sub : `${h.kind === "lesson" ? "Lección" : "Término"} · ${h.sub}`}
                       </span>
-                      <span className="mt-0.5 line-clamp-2 block text-sm text-muted">{h.detail}</span>
+                      <span className="mt-0.5 line-clamp-2 text-sm text-muted">{h.detail}</span>
                     </span>
                   </Link>
                 </li>

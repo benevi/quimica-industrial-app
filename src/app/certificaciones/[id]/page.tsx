@@ -69,8 +69,8 @@ export default async function PrepPage({ params }: { params: Promise<{ id: strin
         <ul className="grid gap-3 md:grid-cols-2">
           {p.mocks.map((m) => (
             <li key={m.id}>
-              <Card className="flex h-full flex-col p-4">
-                <p className="font-medium">{m.title}</p>
+              <Card className="flex h-full flex-col p-5">
+                <h3 className="t-card">{m.title}</h3>
                 <p className="mt-1 flex-1 text-sm text-muted">
                   {m.note} {m.minutes} min · aprobado con {showGrade(m.pass, m.scale)}.
                 </p>
@@ -152,7 +152,7 @@ export default async function PrepPage({ params }: { params: Promise<{ id: strin
               <span lang="en" className="text-sm text-muted">
                 Syllabus
               </span>
-              <span className="mt-0.5 block text-sm text-muted">Cada punto del temario con las lecciones de la app que lo cubren. Las completadas salen en verde.</span>
+              <span className="mt-0.5 block text-sm text-muted">Cada punto del temario con las lecciones de la app que lo cubren. Las completadas llevan una marca de hecho.</span>
             </span>
           }
         >
@@ -165,7 +165,7 @@ export default async function PrepPage({ params }: { params: Promise<{ id: strin
                   {u.hours ? <span className="font-normal text-muted"> · {u.hours} h</span> : null}
                   <span className="font-normal text-muted"> · {u.pool} preguntas</span>
                 </p>
-                <ul className="mt-2 divide-y divide-line rounded-[var(--radius)] border border-line">
+                <ul className="mt-2 divide-y divide-line rounded-[var(--radius)] border border-line bg-surface">
                   {u.topics.map((t) => (
                     <li key={t.title} className="px-3 py-2.5 text-sm">
                       <p>{t.title}</p>

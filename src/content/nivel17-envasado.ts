@@ -1,21 +1,42 @@
 import type { Lesson } from "./types";
 
-export const envasadoAFondo: Lesson = {
-  slug: "envasado-a-fondo",
+export const envasadoYEtiquetado: Lesson = {
+  slug: "envasado-y-etiquetado",
   level: 17,
-  order: 6,
-  title: "Envasado y etiquetado a fondo: el último paso antes de que el lote salga",
-  titleEn: "Packaging and labelling in depth: the last step before the batch leaves",
-  minutes: 38,
-  summary:
-    "Por qué el envasado es la fase más delicada del lote, qué envases y cierres se usan y qué pide ICH Q7 de ellos, la sala y el despeje de línea, el control de las etiquetas y su contenido mínimo (también el de peligro según CLP), la operación paso a paso con un lote de 12 bidones, las cuentas de envases, pesos, rendimiento y conciliación, los errores típicos y lo que se firma en la hoja.",
+  order: 3,
+  title: "Envasado y etiquetado del API",
+  titleEn: "API packaging and labelling",
+  minutes: 44,
+  summary: "Por qué el envasado es la fase más delicada del lote, qué envases y cierres se usan y qué pide ICH Q7 de ellos, la sala y el despeje de línea, el control de las etiquetas y su contenido mínimo (también el de peligro según CLP), la operación paso a paso con un lote de 12 bidones, las cuentas de envases, pesos, rendimiento y conciliación, los errores típicos y lo que se firma en la hoja.",
   body: `
-En «Envasado y etiquetado del API» viste la idea general. Aquí vas a ver la operación entera, como en un turno, con lo que dice cada apartado de la norma y sus cuentas.
+### Cómo se envasa un principio activo (API)
+Normalmente en **doble bolsa de polietileno** (*double polyethylene liner*), cerrada con bridas, dentro de un **bidón** de cartón (*fibre drum*) o de plástico (polietileno de alta densidad, HDPE). A veces con **desecante** o **atmósfera de nitrógeno**. Se cierra con un **precinto de seguridad** (*tamper-evident seal*) numerado.
+
+El material de envase en contacto con el producto debe estar **especificado y aprobado**: si se cambia la bolsa por otra "parecida", es un cambio que se evalúa.
+
+### Despeje de línea (*line clearance*)
+Antes de empezar, se comprueba que en la sala y los equipos **no queda nada** del lote o producto anterior: producto, etiquetas, envases, documentos. Lo hace el operador y lo verifica otra persona. Es la principal defensa contra **mezclas** y **etiquetas equivocadas** (ICH Q7, guía del Consejo Internacional de Armonización, sección 9).
+
+### Etiquetas
+Las etiquetas del API llevan como mínimo: **nombre** del producto, **número de lote**, y la información necesaria de almacenamiento, fecha de reanálisis o caducidad y peso. Se imprimen o se emiten de forma controlada:
+- Se emite el número exacto necesario.
+- Se comprueba la primera etiqueta (texto, lote) y se adjunta un **espécimen** al registro.
+- Al terminar se hace la **conciliación**: emitidas = usadas + destruidas + devueltas. Una diferencia sin explicar se investiga, porque podría haber una etiqueta en el envase equivocado.
+
+### Pesos
+Cada envase se pesa en báscula calibrada: **bruto**, **tara** y **neto**. Neto = bruto − tara.
+
+### Muestras de retención (*reserve samples*)
+De cada lote de API se guarda una muestra en un envase equivalente al comercial. ICH Q7 (11.7) pide conservarla, si el API tiene **caducidad**, **1 año tras la caducidad o 3 años tras la distribución, lo que sea más largo**; si tiene **fecha de reanálisis**, **3 años después de distribuir el lote por completo**. La cantidad debe bastar para al menos **dos análisis completos**.
+
+---
+
+**A fondo.** Arriba viste la idea general. Aquí vas a ver la operación entera, como en un turno, con lo que dice cada apartado de la norma y sus cuentas.
 
 ### Por qué el envasado es el paso más delicado
 Es como servir un plato que ha costado horas en un recipiente sucio o con el nombre de otro cliente. Con un principio activo (*active pharmaceutical ingredient*, API) pasa igual, por dos razones:
 
-1. **El producto ya está purificado y al descubierto.** Ya no queda ningún paso que pueda limpiar lo que le caiga encima. La guía ICH Q7, la norma internacional de buenas prácticas de fabricación (*Good Manufacturing Practice*, GMP) para principios activos, lo dice en su apartado de alcance (1.3): el rigor de las GMP debe aumentar a medida que el proceso avanza hacia los pasos finales, la purificación y el envasado. Y en el apartado 8.52 pide tomar precauciones para evitar la contaminación cuando se manipula el principio activo después de purificarlo.
+1. **El producto ya está purificado y al descubierto.** Ya no queda ningún paso que pueda limpiar lo que le caiga encima. La guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), la norma internacional de buenas prácticas de fabricación (*Good Manufacturing Practice*, GMP) para principios activos, lo dice en su apartado de alcance (1.3): el rigor de las GMP debe aumentar a medida que el proceso avanza hacia los pasos finales, la purificación y el envasado. Y en el apartado 8.52 pide tomar precauciones para evitar la contaminación cuando se manipula el principio activo después de purificarlo.
 2. **Un error de etiqueta sale de la planta.** Si un bidón lleva la etiqueta de otro lote, el cliente fabricará medicamentos con una trazabilidad falsa.
 
 El apartado 8.51 pide además que los productos no se contaminen con otros materiales. En la sala de envasado: un solo producto, un solo lote y nada que sobre.
@@ -29,7 +50,7 @@ ICH Q7 define el **material de envasado** (*packaging material*) como cualquier 
 | Bidón de plástico | De polietileno, con tapa y aro | Limpio, sin grietas; tapa que cierra bien |
 | Bidón metálico | De acero, con tapa y aro de cierre | Sin abolladuras ni óxido; junta de la tapa en su sitio |
 | Saco | De papel o plástico, con bolsa interior | Sin roturas; costuras sanas |
-| Big bag | Saca grande de tejido | Su tipo electrostático, que se ve en «Manejo de sólidos a fondo» |
+| Big bag | Saca grande de tejido | Su tipo electrostático, que se ve en «Manejo de sólidos y balance de materia» |
 
 Normalmente el producto va dentro de **bolsas de polietileno** (*polyethylene liners*). En el ejemplo de esta lección usamos doble bolsa dentro de un bidón de fibra; ICH Q7 cita «bolsas dentro de bidones de fibra» al hablar de las muestras de estabilidad (11.52). La bolsa interior es el **envase primario** (*primary packaging*), el que toca el producto. El bidón es la protección exterior.
 
@@ -50,8 +71,8 @@ ICH Q7 (4.14) pide zonas definidas, u otros sistemas de control, para varias act
 
 - **Limpieza previa**, según procedimiento y con el estado de limpieza identificado.
 - **Extracción.** Una boca de aspiración junto a la boca de llenado. La ficha guía de control 206 del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST), «Llenado de sacos», recomienda un cerramiento con extracción alrededor de la zona de llenado con una velocidad de captación de al menos 1 m/s, lo bastante grande para cerrar el saco dentro. Pide también una forma sencilla de comprobar que la extracción funciona (un manómetro o un indicador) y limpiar con aspirador o en húmedo, nunca con cepillo ni aire comprimido.
-- **Tu protección** frente al polvo, según la categoría del producto: está en «Exposición a productos químicos a fondo».
-- **Puesta a tierra** de bidón y tolva, calzado conductor y nada de sacudir bolsas: está en «Manejo de sólidos a fondo».
+- **Tu protección** frente al polvo, según la categoría del producto: está en «Exposición a productos y contención».
+- **Puesta a tierra** de bidón y tolva, calzado conductor y nada de sacudir bolsas: está en «Manejo de sólidos y balance de materia».
 - **Identificación del puesto.** El capítulo 5 de la guía europea de GMP (EudraLex, volumen 4, parte I, 5.51) pide que el nombre y el número de lote del producto estén a la vista en cada puesto o línea de envasado.
 
 ### El despeje de línea
@@ -146,7 +167,7 @@ Fíjate en los bidones 4 y 5: los dos pesan 29,90 kg en bruto, pero sus netos so
 
 **Cuenta 2: peso neto.** Neto = bruto − tara. Bidón 5: 29,90 − 4,87 = 25,03 kg. Está dentro de 25,00 ± 0,10, es decir, entre 24,90 y 25,10 kg.
 
-**Cuenta 3: rendimiento del envasado.** Lo que sale identificado (bidones y muestras) frente a lo que entra: (291,60 + 0,40) / 292,60 × 100 = 99,79 %. Los 0,60 kg que faltan (0,21 %) deben estar explicados. Si te sales del rango de la hoja, se actúa como en «Rendimiento y balance de materia a fondo».
+**Cuenta 3: rendimiento del envasado.** Lo que sale identificado (bidones y muestras) frente a lo que entra: (291,60 + 0,40) / 292,60 × 100 = 99,79 %. Los 0,60 kg que faltan (0,21 %) deben estar explicados. Si te sales del rango de la hoja, se actúa como en «Rendimiento, pureza y balance de materia».
 
 **Cuenta 4: conciliación de etiquetas.** Se emitieron 16: 12 en bidones, 2 en las muestras, 1 de espécimen en la hoja y 1 destruida por mala impresión. 12 + 2 + 1 + 1 = 16: cuadra. Como llevan el lote, ninguna vuelve al almacén: las sobrantes se destruyen y se registran (9.32). Una que falte podría estar en un bidón equivocado: se investiga.
 
@@ -162,11 +183,17 @@ Fíjate en los bidones 4 y 5: los dos pesan 29,90 kg en bruto, pero sus netos so
 La guía europea (5.60) pide que un producto implicado en un suceso anormal solo vuelva al proceso tras inspección, investigación y aprobación del personal autorizado. Para ti: lo raro se para, se anota y se comunica.
 
 ### Lo que va en la hoja de producción
-ICH Q7 (6.52) pide que la hoja del lote recoja, entre otras cosas, fechas y horas, equipos, pesos, muestreos, las firmas de quien hace y de quien verifica cada paso crítico, el rendimiento real, la descripción del envase y la etiqueta, una etiqueta representativa y las desviaciones. Cómo se rellena cada casilla está en «La hoja de producción a fondo».
+ICH Q7 (6.52) pide que la hoja del lote recoja, entre otras cosas, fechas y horas, equipos, pesos, muestreos, las firmas de quien hace y de quien verifica cada paso crítico, el rendimiento real, la descripción del envase y la etiqueta, una etiqueta representativa y las desviaciones. Cómo se rellena cada casilla está en «Buenas prácticas de documentación».
 
 Los números de esta lección son ejemplos para entender. En planta manda siempre el procedimiento vigente (SOP): envases, cierres, tolerancias, número de etiquetas y muestras son los de tu planta.
 `,
   plant: `
+Se emiten 20 etiquetas para un lote que se envasará en 18 bidones. Se usan 18, una se destruye porque se imprimió torcida y sobra 1, que se devuelve. 18 + 1 + 1 = 20: la conciliación cuadra.
+
+---
+
+**A fondo.**
+
 Turno de mañana en la sala de envasado SE-03. El secadero SC-402 ha descargado el lote XR310-2611-04 del producto ficticio XR-310: 292,60 kg en el contenedor intermedio CI-12.
 
 Con la lista de despeje en la mano recorres la sala. Bajo la mesa de la báscula aparece una etiqueta del lote anterior, despegada. No la tiras sin más: la anotas en la lista, la entregas a tu responsable y queda registrada para la conciliación de aquel lote. Íñigo, tu compañero, repite el recorrido por su cuenta y firma la verificación.
@@ -180,6 +207,15 @@ En el bidón 9 te pasas: el neto da 25,13 kg. Quitas 0,16 kg dentro de la cabina
 Al terminar, una etiqueta salió torcida y se destruye ante tu compañero. 12 + 2 + 1 + 1 = 16: cuadra. Los bidones van a cuarentena hasta que calidad libere el lote.
 `,
   batchRecord: `
+- Despeje de línea: realizado por / verificado por, con hora.
+- Etiquetas emitidas, usadas, destruidas y devueltas; espécimen adjunto.
+- Para cada envase: número, peso bruto, tara, neto, número de precinto.
+- Muestras de retención tomadas.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) del envasado verás y anotarás:
 
 - **Despeje de línea inicial**: sala, hora, lista completada, firma de quien lo hace y de quien lo verifica.
@@ -195,23 +231,34 @@ En la hoja de producción (*batch record*) del envasado verás y anotarás:
 
 Se anota lo que marca la báscula, no lo que debería salir.
 `,
+  esencial: { minutes: 15, quiz: 1, summary: "El último paso en planta: meter el producto en sus envases sin errores ni contaminación." },
   terms: [
+    { es: "Despeje de línea", en: "Line clearance", def: "Comprobación de que no quedan restos del lote anterior antes de empezar." },
+    { es: "Precinto de seguridad", en: "Tamper-evident seal", def: "Precinto que muestra si el envase se ha abierto." },
+    { es: "Conciliación de etiquetas", en: "Label reconciliation", def: "Cuadre entre etiquetas emitidas, usadas, destruidas y devueltas." },
+    { es: "Peso bruto / tara / neto", en: "Gross / tare / net weight", def: "Peso total / del envase vacío / del producto." },
+    { es: "Muestra de retención", en: "Reserve / retention sample", def: "Muestra de cada lote que se guarda por si hay que reanalizar o investigar." },
+    { es: "Bidón de cartón", en: "Fibre drum", def: "Envase cilíndrico de cartón prensado muy usado para API." },
     { es: "Material de envasado", en: "Packaging material", def: "Cualquier material destinado a proteger el producto durante el almacenamiento y el transporte (definición de ICH Q7)." },
     { es: "Envase primario", en: "Primary packaging", def: "El envase que toca el producto; en un bidón con bolsas, la bolsa interior." },
     { es: "Bolsa interior de polietileno", en: "Polyethylene liner", def: "Bolsa de plástico que va dentro del bidón o del saco y contiene el producto." },
     { es: "Bidón de fibra", en: "Fibre drum", def: "Bidón de cartón prensado con tapa y aro de cierre, muy usado para principios activos en polvo." },
     { es: "Termosellado", en: "Heat sealing", def: "Cierre de una bolsa de plástico soldándola con calor." },
-    { es: "Precinto de seguridad", en: "Tamper-evident seal", def: "Precinto numerado que muestra si el envase se ha abierto." },
-    { es: "Despeje de línea", en: "Line clearance", def: "Comprobación, antes y después de envasar, de que no queda nada que no sea del lote en curso; la verifica otra persona." },
     { es: "Lista de comprobación", en: "Checklist", def: "Lista de puntos que se revisan uno a uno, por ejemplo en el despeje de línea." },
     { es: "Etiqueta maestra", en: "Master label", def: "Etiqueta aprobada que se guarda para comparar con las emitidas para cada lote." },
     { es: "Emisión de etiquetas", en: "Label issuance", def: "Entrega controlada del número de etiquetas previsto para un lote." },
-    { es: "Conciliación de etiquetas", en: "Label reconciliation", def: "Cuadre entre etiquetas emitidas, usadas, destruidas y devueltas; una diferencia se investiga." },
     { es: "Muestra de reserva", en: "Reserve sample", def: "Muestra de cada lote que se guarda para poder evaluar su calidad en el futuro." },
     { es: "Palabra de advertencia", en: "Signal word", def: "En la etiqueta CLP, «Peligro» o «Atención», según la gravedad del peligro." },
     { es: "Tolerancia de peso", en: "Weight tolerance", def: "Margen permitido alrededor del peso nominal de cada envase." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "¿Para qué sirve el despeje de línea?",
+      options: ["Para limpiar el suelo","Para asegurar que no quedan materiales ni etiquetas del lote anterior","Para contar a las personas","Para medir la temperatura"],
+      answer: 1,
+      explain: "Evita mezclas y etiquetados equivocados, errores graves para el paciente.",
+    },
     {
       kind: "number",
       q: "Del secadero salen 187,4 kg de producto para envasar en bidones de 25 kg. ¿Cuántos bidones necesitas?",
@@ -255,60 +302,35 @@ Se anota lo que marca la báscula, no lo que debería salir.
     {
       kind: "choice",
       q: "En el despeje de línea encuentras bajo la báscula una etiqueta del lote anterior. ¿Qué haces?",
-      options: [
-        "La tiro a la papelera, porque ese lote ya está terminado",
-        "La pego en la hoja del lote nuevo para que quede guardada",
-        "La anoto, la entrego y espero a que se verifique el despeje",
-        "La guardo en el bolsillo y la devuelvo al almacén mañana",
-      ],
+      options: ["La tiro a la papelera, porque ese lote ya está terminado","La pego en la hoja del lote nuevo para que quede guardada","La anoto, la entrego y espero a que se verifique el despeje","La guardo en el bolsillo y la devuelvo al almacén mañana"],
       answer: 2,
       explain: "Una etiqueta perdida descuadra la conciliación del otro lote. Se anota, se entrega al responsable y se completa el despeje con su verificación antes de empezar.",
     },
     {
       kind: "choice",
       q: "Al revisar las etiquetas emitidas ves que el número de lote impreso no coincide con el de la hoja. ¿Qué haces?",
-      options: [
-        "Paro, aparto toda la tirada y aviso a mi responsable",
-        "Corrijo el número a mano en cada etiqueta y sigo",
-        "Uso las etiquetas y anoto el lote bueno en la hoja",
-        "Pido que me impriman otras y tiro estas a la basura",
-      ],
+      options: ["Paro, aparto toda la tirada y aviso a mi responsable","Corrijo el número a mano en cada etiqueta y sigo","Uso las etiquetas y anoto el lote bueno en la hoja","Pido que me impriman otras y tiro estas a la basura"],
       answer: 0,
       explain: "ICH Q7 pide revisar las etiquetas emitidas y documentarlo. Las de esa tirada no se usan, se apartan para contarlas y destruirlas de forma registrada, y se avisa.",
     },
     {
       kind: "choice",
       q: "Mientras cierras un bidón ves que la bolsa interior tiene un pinchazo y el polvo toca la bolsa exterior. ¿Qué haces?",
-      options: [
-        "Cierro igual, porque la bolsa exterior ya lo protege",
-        "Pongo cinta adhesiva sobre el pinchazo y precinto",
-        "Lo dejo para el turno siguiente sin decir nada",
-        "Paro, aviso y sigo el procedimiento para cambiar la bolsa",
-      ],
+      options: ["Cierro igual, porque la bolsa exterior ya lo protege","Pongo cinta adhesiva sobre el pinchazo y precinto","Lo dejo para el turno siguiente sin decir nada","Paro, aviso y sigo el procedimiento para cambiar la bolsa"],
       answer: 3,
       explain: "La bolsa interior es el envase primario: si está rota, el envase ya no cumple. Se para, se avisa, se cambia la bolsa como diga el procedimiento y se anota.",
     },
     {
       kind: "choice",
       q: "Un principio activo tiene fecha de reanálisis. Según ICH Q7, ¿cuánto tiempo se guarda su muestra de reserva?",
-      options: [
-        "Hasta que el laboratorio acabe los análisis del lote",
-        "Tres años después de distribuir el lote por completo",
-        "Un año contado desde la fecha de fabricación del lote",
-        "Solo hasta la primera fecha de reanálisis del lote",
-      ],
+      options: ["Hasta que el laboratorio acabe los análisis del lote","Tres años después de distribuir el lote por completo","Un año contado desde la fecha de fabricación del lote","Solo hasta la primera fecha de reanálisis del lote"],
       answer: 1,
       explain: "ICH Q7 (11.71): con fecha de reanálisis, tres años después de que el fabricante haya distribuido el lote por completo.",
     },
     {
       kind: "choice",
       q: "Has cerrado y etiquetado un bidón y ves polvo blanco en la tapa y en el aro. ¿Qué haces?",
-      options: [
-        "Lo soplo con aire comprimido para que quede limpio",
-        "Lo limpio según el procedimiento y anoto la incidencia",
-        "Lo mando a cuarentena así, porque calidad ya lo verá",
-        "Lo sacudo un poco fuera de la sala para no ensuciar",
-      ],
+      options: ["Lo soplo con aire comprimido para que quede limpio","Lo limpio según el procedimiento y anoto la incidencia","Lo mando a cuarentena así, porque calidad ya lo verá","Lo sacudo un poco fuera de la sala para no ensuciar"],
       answer: 1,
       explain: "El bidón no sale de la sala con polvo fuera. Se limpia por aspiración o en húmedo, nunca con aire comprimido, se busca de dónde salió y se anota.",
     },

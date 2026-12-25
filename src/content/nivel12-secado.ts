@@ -1,16 +1,44 @@
 import type { Lesson } from "./types";
 
-export const secadoAFondo: Lesson = {
-  slug: "secado-a-fondo",
+export const secaderos: Lesson = {
+  slug: "secaderos",
   level: 12,
-  order: 13,
-  title: "El secado a fondo: la curva de secado y cuándo está seco",
-  titleEn: "Drying in depth: the drying curve and the end point",
-  minutes: 30,
-  summary:
-    "Qué pasa dentro del secadero: de dónde sale el calor, por qué ayuda el vacío, cómo avanza la curva de secado, cómo se calcula la humedad y cómo se decide que el producto está seco.",
+  order: 11,
+  title: "Secaderos",
+  titleEn: "Dryers",
+  minutes: 35,
+  summary: "Qué pasa dentro del secadero: de dónde sale el calor, por qué ayuda el vacío, cómo avanza la curva de secado, cómo se calcula la humedad y cómo se decide que el producto está seco.",
   body: `
-En la lección «Secaderos» viste los equipos por fuera. Aquí vas a entender qué pasa dentro, para que sepas leer lo que te dicen los termómetros y el vacuómetro durante las horas que dura un secado.
+El sólido que sale de la centrífuga o del filtro está **húmedo** de disolvente (a veces un 10–30 %). El **secadero** (*dryer*) lo elimina con **calor** y, casi siempre, **vacío**.
+
+### Tipos
+| Tipo | En inglés | Cómo funciona |
+|---|---|---|
+| Estufa de bandejas | *Tray dryer*; con vacío, *vacuum tray dryer* | El producto se extiende en bandejas dentro de una cámara caliente. Las hay de aire caliente y de vacío; con disolventes y productos sensibles al calor se usa la de vacío |
+| Secadero cónico / de doble cono | *Conical / double-cone dryer* | Recipiente que gira o tiene un tornillo interno que remueve el sólido |
+| Secadero de paletas | *Paddle dryer* | Paletas giratorias que mueven el producto sobre paredes calientes |
+| Filtro-secador | *Filter dryer* | El mismo equipo de la filtración |
+| Lecho fluido | *Fluid bed dryer* | Aire o N₂ caliente que hace "flotar" el polvo |
+
+### Parámetros
+- **Temperatura** de camisa o de producto: limitada para no **degradar** el principio activo (API, *Active Pharmaceutical Ingredient*) ni cambiar su forma cristalina.
+- **Vacío**: el disolvente se evapora a menor temperatura.
+- **Tiempo** y **agitación** (si la hay). Agitar demasiado puede romper los cristales.
+
+### ¿Cuándo está seco? Punto final (*end point*)
+Se toma una muestra de control en proceso (IPC, *in-process control*) y se analiza:
+- **LOD** (*loss on drying*, pérdida por secado): cuánto peso pierde al calentarlo. Por ejemplo, especificación ≤ 0,5 %.
+- **Karl Fischer (KF)**: mide solo el **agua**.
+- **Disolventes residuales** por cromatografía de gases, GC (*residual solvents*): cuánto queda de cada disolvente, según la guía ICH Q3C (del Consejo Internacional de Armonización, *International Council for Harmonisation*).
+
+### Riesgos
+- Polvos y vapores inflamables, vacío, superficies calientes.
+- **El vacío se rompe con nitrógeno, no con aire**, cuando dentro hay disolvente inflamable: si entra aire en un equipo caliente lleno de vapores, se juntan los tres lados del triángulo del fuego (combustible, oxígeno y calor). Antes de abrir o descargar se **enfría** el producto y se comprueba que la presión ha vuelto a la atmosférica.
+- **Exposición** al API al tomar muestras o descargar: usar equipos de protección individual (EPI) y sistemas cerrados.
+
+---
+
+**A fondo.** Arriba viste los equipos por fuera. Aquí vas a entender qué pasa dentro, para que sepas leer lo que te dicen los termómetros y el vacuómetro durante las horas que dura un secado.
 
 ### Qué significa secar
 **Secar** (*drying*) es quitar el líquido que moja un sólido **evaporándolo**, es decir, convirtiéndolo en vapor. En una planta de principios activos ese líquido casi nunca es solo agua: suele ser el disolvente del último lavado. Aun así, en planta se le llama «humedad» (*moisture*) a todo el líquido que queda en la torta, sea agua o disolvente.
@@ -39,7 +67,7 @@ Un líquido hierve cuando su vapor empuja con la misma fuerza que la presión qu
 | 50 mbar | 33 °C |
 | 20 mbar | 17,5 °C |
 
-Las cuatro filas de vacío salen de la **ecuación de Antoine** (*Antoine equation*), que relaciona la presión y la temperatura de ebullición: log₁₀(P) = A − B / (T + C), con P en bar y T en kelvin. Para el agua, la base de datos del NIST da A = 5,40221, B = 1838,675 y C = −31,737 entre 273 y 303 K, y A = 5,20389, B = 1733,926 y C = −39,485 entre 304 y 333 K. Cada disolvente tiene sus propios números, pero a todos les pasa lo mismo: a menos presión, hierven a menos temperatura.
+Las cuatro filas de vacío salen de la **ecuación de Antoine** (*Antoine equation*), que relaciona la presión y la temperatura de ebullición: log₁₀(P) = A − B / (T + C), con P en bar y T en kelvin. Para el agua, la base de datos del NIST (instituto nacional de metrología de Estados Unidos) da A = 5,40221, B = 1838,675 y C = −31,737 entre 273 y 303 K, y A = 5,20389, B = 1733,926 y C = −39,485 entre 304 y 333 K. Cada disolvente tiene sus propios números, pero a todos les pasa lo mismo: a menos presión, hierven a menos temperatura.
 
 Por eso con vacío se puede secar con la camisa a 50 o 60 °C un producto que no aguantaría 100 °C.
 
@@ -91,7 +119,7 @@ La clave de todos es la misma: **los kilos de sólido seco no cambian** durante 
 
 **Cálculo 3: masa seca esperada.** Cargas 80 kg de torta y el análisis de la torta húmeda da un 18 % de LOD. Masa seca esperada: 80 × (1 − 0,18) = 65,6 kg.
 
-**Cálculo 4: rendimiento del secado.** Descargas 64,9 kg. Rendimiento = 64,9 / 65,6 × 100 = 98,9 %. Lo que falta está en el filtro de polvo, pegado a las paredes o en las muestras. Las normas de fabricación de principios activos (ICH Q7) piden comparar el rendimiento real con el esperado e investigar las diferencias en los pasos críticos.
+**Cálculo 4: rendimiento del secado.** Descargas 64,9 kg. Rendimiento = 64,9 / 65,6 × 100 = 98,9 %. Lo que falta está en el filtro de polvo, pegado a las paredes o en las muestras. Las normas de fabricación de principios activos (ICH Q7, del Consejo Internacional de Armonización, *International Council for Harmonisation*) piden comparar el rendimiento real con el esperado e investigar las diferencias en los pasos críticos.
 
 ### Tipos de secadero y cuándo se usa cada uno
 
@@ -152,6 +180,14 @@ La **toma de muestra** para el control en proceso (*in-process control*, IPC) se
 En planta manda siempre el procedimiento vigente (SOP): los valores de esta lección son ejemplos para entender, no consignas de trabajo.
 `,
   plant: `
+La hoja dice: *"Secar a vacío (≤ 50 mbar) con T camisa 45 °C hasta LOD ≤ 0,5 %. Primer IPC a las 8 h."*
+
+A las 8 h el LOD da 1,2 %: sigue secando. A las 12 h da 0,3 %: cumple. Se registran las dos muestras, con hora y resultado, y la decisión.
+
+---
+
+**A fondo.**
+
 En el secadero cónico rotativo SD-302 cargas 140 kg de torta del intermedio ficticio VT-210, lavada con agua, con un 20 % de humedad. La hoja dice: *«Secar a vacío (≤ 50 mbar) con camisa a 60 °C hasta LOD ≤ 0,5 %. Pedir el primer IPC cuando la temperatura de producto supere 50 °C.»*
 
 Antes de empezar haces la cuenta: sólido seco, 140 × (1 − 0,20) = 112 kg. Habrá que evaporar unos 28 kg de agua.
@@ -163,6 +199,14 @@ A la séptima hora la temperatura empieza a subir: 41, 48, 53 °C. Casi no cae c
 Tres horas después, la segunda muestra da 0,4 %. Cumple. Enfrías el producto por debajo de 30 °C, rompes el vacío con nitrógeno, compruebas que la presión es la atmosférica y descargas 111,4 kg. Rendimiento del secado: 111,4 / 112 × 100 = 99,5 %.
 `,
   batchRecord: `
+- T camisa, T producto y vacío cada cierto tiempo.
+- Muestras IPC: hora, análisis, resultado, especificación y decisión.
+- Peso del producto seco y rendimiento final.
+
+---
+
+**A fondo.**
+
 - Peso de torta húmeda cargada y su humedad (LOD de la torta), con la masa seca esperada.
 - Hora de inicio del vacío y de la calefacción.
 - Tabla de seguimiento, a los intervalos que marque la hoja: hora, temperatura de camisa, temperatura de producto, presión absoluta y giro o agitación.
@@ -171,7 +215,15 @@ Tres horas después, la segunda muestra da 0,4 %. Cumple. Enfrías el producto p
 - Peso descargado, rendimiento calculado y su comparación con el rango esperado.
 - Cualquier anomalía (vacío que no baja, grumos, producto pegado), con hora, firma y aviso al responsable.
 `,
+  esencial: { minutes: 15, quiz: 2, summary: "Cómo se quita el disolvente del producto húmedo y cómo se sabe que ya está seco." },
   terms: [
+    { es: "Secadero", en: "Dryer", def: "Equipo que elimina el disolvente de un sólido húmedo." },
+    { es: "Pérdida por secado", en: "Loss on drying (LOD)", def: "% de peso que pierde una muestra al calentarla; mide todos los volátiles." },
+    { es: "Karl Fischer", en: "Karl Fischer (KF)", def: "Análisis que mide el contenido de agua." },
+    { es: "Disolventes residuales", en: "Residual solvents", def: "Disolventes que quedan en el producto final; están limitados por ICH Q3C." },
+    { es: "Punto final", en: "End point", def: "Momento en que se cumple la especificación y la etapa puede terminar." },
+    { es: "Control en proceso", en: "In-process control (IPC)", def: "Análisis durante el proceso para decidir si se continúa." },
+    { es: "Degradación", en: "Degradation", def: "Descomposición del producto, por ejemplo por exceso de temperatura." },
     { es: "Curva de secado", en: "Drying curve", def: "Gráfica de la humedad del producto frente al tiempo de secado." },
     { es: "Periodo de velocidad constante", en: "Constant-rate period", def: "Tramo en que se evapora el líquido de la superficie, siempre al mismo ritmo." },
     { es: "Periodo de velocidad decreciente", en: "Falling-rate period", def: "Tramo final en que el líquido sale del interior de las partículas, cada vez más despacio." },
@@ -188,13 +240,22 @@ Tres horas después, la segunda muestra da 0,4 %. Cumple. Enfrías el producto p
   quiz: [
     {
       kind: "choice",
+      q: "¿Por qué se seca a vacío?",
+      options: ["Para que el disolvente se evapore a menor temperatura y no dañar el producto","Para que pese más","Porque es obligatorio por ley","Para enfriar el producto"],
+      answer: 0,
+      explain: "Con vacío el disolvente hierve a menos temperatura, así el API no se degrada.",
+    },
+    {
+      kind: "choice",
+      q: "La especificación es LOD ≤ 0,5 % y la muestra da 0,8 %. ¿Qué haces?",
+      options: ["Descargar el producto","Seguir secando y tomar otra muestra según la hoja","Anotar 0,5 %","Subir la temperatura al máximo"],
+      answer: 1,
+      explain: "Aún no se ha alcanzado el punto final. Se sigue con los parámetros aprobados.",
+    },
+    {
+      kind: "choice",
       q: "Secas a 50 mbar con la camisa a 60 °C. El producto ha estado horas a unos 33 °C y ahora sube hacia 55 °C. ¿Qué indica?",
-      options: [
-        "Hay una fuga de aire y el vacío se ha perdido del todo",
-        "La camisa está fallando y calienta más de lo debido",
-        "Queda poco líquido libre y el secado se acerca al final",
-        "El producto se degrada y hay que parar de inmediato",
-      ],
+      options: ["Hay una fuga de aire y el vacío se ha perdido del todo","La camisa está fallando y calienta más de lo debido","Queda poco líquido libre y el secado se acerca al final","El producto se degrada y hay que parar de inmediato"],
       answer: 2,
       explain: "Mientras hay líquido en la superficie, el calor se gasta en evaporar y el producto se queda frío. Cuando casi no queda, el calor calienta el sólido y su temperatura se acerca a la de la camisa. Es un aviso; el punto final lo confirma el análisis.",
     },
@@ -209,12 +270,7 @@ Tres horas después, la segunda muestra da 0,4 %. Cumple. Enfrías el producto p
     {
       kind: "choice",
       q: "¿Por qué el periodo de velocidad decreciente es el más lento?",
-      options: [
-        "El líquido tiene que salir del interior de las partículas",
-        "La bomba de vacío pierde fuerza con el paso de las horas",
-        "La camisa se enfría sola cuando el producto se calienta",
-        "El condensador se llena y ya no admite más disolvente",
-      ],
+      options: ["El líquido tiene que salir del interior de las partículas","La bomba de vacío pierde fuerza con el paso de las horas","La camisa se enfría sola cuando el producto se calienta","El condensador se llena y ya no admite más disolvente"],
       answer: 0,
       explain: "La superficie ya está seca. El líquido que queda tiene que recorrer el interior de cada partícula hasta salir, y cada vez sale menos.",
     },
@@ -237,12 +293,7 @@ Tres horas después, la segunda muestra da 0,4 %. Cumple. Enfrías el producto p
     {
       kind: "choice",
       q: "El LOD da 0,3 % (especificación ≤ 0,5 %). El último lavado fue con tolueno, de clase 2, con límite de 890 ppm. ¿Qué es cierto?",
-      options: [
-        "Cumple, porque 0,3 % son 300 ppm y el límite es 890 ppm",
-        "Cumple, porque el LOD no detecta nunca el tolueno",
-        "No cumple, porque un LOD de 0,3 % es siempre demasiado",
-        "No basta: hay que medir el tolueno por cromatografía de gases",
-      ],
+      options: ["Cumple, porque 0,3 % son 300 ppm y el límite es 890 ppm","Cumple, porque el LOD no detecta nunca el tolueno","No cumple, porque un LOD de 0,3 % es siempre demasiado","No basta: hay que medir el tolueno por cromatografía de gases"],
       answer: 3,
       explain: "0,3 % son 3000 ppm. El LOD suma agua y disolventes sin distinguirlos, así que no demuestra que el tolueno esté por debajo de 890 ppm. ICH Q3C solo acepta el LOD cuando los únicos disolventes son de clase 3.",
     },
@@ -265,24 +316,14 @@ Tres horas después, la segunda muestra da 0,4 %. Cumple. Enfrías el producto p
     {
       kind: "choice",
       q: "El secado ha terminado y dentro hubo disolvente inflamable. ¿Qué se hace antes de abrir para descargar?",
-      options: [
-        "Abrir cuanto antes para que el producto no coja humedad",
-        "Enfriar el producto y romper el vacío con nitrógeno",
-        "Romper el vacío con aire y esperar a que se enfríe solo",
-        "Subir la camisa unos grados para apurar el secado",
-      ],
+      options: ["Abrir cuanto antes para que el producto no coja humedad","Enfriar el producto y romper el vacío con nitrógeno","Romper el vacío con aire y esperar a que se enfríe solo","Subir la camisa unos grados para apurar el secado"],
       answer: 1,
       explain: "Con aire entraría oxígeno en un equipo caliente con vapores y polvo: los tres lados del triángulo del fuego. Se enfría, se rompe el vacío con nitrógeno y se comprueba que la presión es la atmosférica.",
     },
     {
       kind: "choice",
       q: "¿Qué mide el análisis de Karl Fischer?",
-      options: [
-        "Todo lo que se evapora al calentar la muestra",
-        "Cada disolvente residual por separado, en ppm",
-        "Solo el agua que contiene la muestra analizada",
-        "La temperatura a la que hierve el disolvente",
-      ],
+      options: ["Todo lo que se evapora al calentar la muestra","Cada disolvente residual por separado, en ppm","Solo el agua que contiene la muestra analizada","La temperatura a la que hierve el disolvente"],
       answer: 2,
       explain: "Karl Fischer es específico para el agua. El LOD mide todos los volátiles juntos y la cromatografía de gases mide cada disolvente.",
     },

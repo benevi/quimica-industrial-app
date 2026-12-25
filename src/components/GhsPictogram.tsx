@@ -1,4 +1,5 @@
 import { pictograms, type GhsCode } from "@/content/fds";
+import { pub } from "@/lib/ruta";
 
 /**
  * Pictogramas oficiales GHS/CLP (GHS01–GHS09).
@@ -10,7 +11,7 @@ export function GhsPictogram({ code, size = 64, showLabel = false }: { code: Ghs
   return (
     <figure className="inline-flex flex-col items-center gap-1">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/ghs/${code}.svg`} width={size} height={size} alt={`${code}: ${info.name}`} draggable={false} />
+      <img src={pub(`/ghs/${code}.svg`)} width={size} height={size} alt={`${code}: ${info.name}`} draggable={false} />
       {showLabel && (
         <figcaption className="text-center text-xs leading-tight">
           <span className="font-semibold">{code}</span>

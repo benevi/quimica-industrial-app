@@ -1,25 +1,42 @@
 import type { Lesson } from "./types";
 
-export const alcoaAFondo: Lesson = {
-  slug: "alcoa-a-fondo",
+export const alcoaPlus: Lesson = {
+  slug: "alcoa-plus",
   level: 20,
-  order: 2,
-  title: "ALCOA+ a fondo: datos en los que se puede confiar",
-  titleEn: "ALCOA+ in depth",
-  minutes: 38,
-  summary:
-    "Qué es la integridad de datos y por qué las autoridades la persiguen, los nueve atributos de ALCOA+ con su definición oficial y un ejemplo en papel y otro en pantalla, datos brutos y metadatos, copias verdaderas, buenas prácticas en papel, cultura de calidad y casos reales del turno.",
+  order: 1,
+  title: "ALCOA+: datos en los que se puede confiar",
+  titleEn: "ALCOA+ data integrity",
+  minutes: 42,
+  summary: "Qué es la integridad de datos y por qué las autoridades la persiguen, los nueve atributos de ALCOA+ con su definición oficial y un ejemplo en papel y otro en pantalla, datos brutos y metadatos, copias verdaderas, buenas prácticas en papel, cultura de calidad y casos reales del turno.",
   body: `
-En la lección corta [ALCOA+: datos en los que se puede confiar](/leccion/alcoa-plus) viste la lista de los nueve atributos. Aquí vas a ver de dónde salen, qué dice exactamente cada guía oficial, cómo se cumplen en una hoja de papel y en una pantalla, y qué hacer en las situaciones del turno en las que es fácil equivocarse.
+En GMP, **lo que no está escrito no se ha hecho**. Y lo escrito tiene que ser fiable. ALCOA+ es la lista de comprobación de un buen dato (*data integrity*).
+
+| Principio | En inglés | Pregunta que responde |
+|---|---|---|
+| **A**tribuible | *Attributable* | ¿Quién lo hizo y cuándo? |
+| **L**egible | *Legible* | ¿Se puede leer, hoy y dentro de 10 años? |
+| **C**ontemporáneo | *Contemporaneous* | ¿Se registró en el momento? |
+| **O**riginal | *Original* | ¿Es el primer registro, no una copia? |
+| Ex**a**cto | *Accurate* | ¿Refleja exactamente lo que pasó? |
+| **C**ompleto | *Complete* | ¿Está todo, sin huecos? |
+| **C**onsistente | *Consistent* | ¿Fechas y horas siguen un orden lógico? |
+| **D**uradero | *Enduring* | ¿Se conservará? |
+| **D**isponible | *Available* | ¿Se puede consultar cuando haga falta? |
+
+Las cinco primeras son "ALCOA"; las cuatro últimas son el "+". La sigla sale de las iniciales **en inglés** (*Attributable, Legible, Contemporaneous, Original, Accurate*); en español la última A es **exacto**.
+
+---
+
+**A fondo.** Arriba viste la lista de los nueve atributos. Aquí vas a ver de dónde salen, qué dice exactamente cada guía oficial, cómo se cumplen en una hoja de papel y en una pantalla, y qué hacer en las situaciones del turno en las que es fácil equivocarse.
 
 ### Qué es la integridad de datos
 Lo que el responsable de calidad (QA) revisa antes de liberar un lote son **datos**: pesos, temperaturas, horas, resultados de laboratorio, firmas. Si los datos no son fiables, nadie puede saber si el lote es bueno, aunque lo sea.
 
 Las definiciones oficiales:
 
-- La guía de la FDA *Data Integrity and Compliance With Drug CGMP* (diciembre de 2018) dice que la integridad de datos (*data integrity*) es **la completitud, la coherencia y la exactitud de los datos**. Y añade que esos datos deben ser atribuibles, legibles, registrados en el momento, originales o copia verdadera, y exactos: ALCOA.
+- La guía de la FDA (la agencia del medicamento de Estados Unidos, *Food and Drug Administration*) *Data Integrity and Compliance With Drug CGMP* (diciembre de 2018) dice que la integridad de datos (*data integrity*) es **la completitud, la coherencia y la exactitud de los datos**. Y añade que esos datos deben ser atribuibles, legibles, registrados en el momento, originales o copia verdadera, y exactos: ALCOA.
 - La guía PIC/S PI 041-1 (julio de 2021), escrita por la cooperación de autoridades de inspección, la define como el grado en que los datos son completos, coherentes, exactos, fiables y dignos de confianza, y en que esas características se mantienen durante todo el **ciclo de vida del dato** (*data lifecycle*): desde que se genera hasta que se destruye.
-- La OMS, en su *Guideline on data integrity* (Serie de Informes Técnicos 1033, anexo 4, 2021), dice que los datos y registros deben cumplir los nueve atributos y que a eso se le llama «ALCOA+».
+- La OMS (Organización Mundial de la Salud), en su *Guideline on data integrity* (Serie de Informes Técnicos 1033, anexo 4, 2021), dice que los datos y registros deben cumplir los nueve atributos y que a eso se le llama «ALCOA+».
 
 Si vienes del desarrollo web, piénsalo así: la integridad de datos es para una planta lo que la integridad de una base de datos es para una aplicación, con una diferencia. Aquí el riesgo no es solo un fallo técnico, sino también una persona que escribe lo que no ha pasado.
 
@@ -54,15 +71,15 @@ Las definiciones siguientes son un resumen en español de la tabla del apartado 
 
 **5. Exacto (*accurate*)**. El registro es un **reflejo fiel de los hechos** (PIC/S 7.5). Se consigue con equipos cualificados y calibrados, procedimientos, gestión de desviaciones y personal formado.
 - Papel, bien: copias la lectura tal cual, con todos sus decimales. Mal: redondear para que cuadre (lo verás en los casos).
-- Pantalla, bien: si un dato crítico se teclea a mano, lo comprueba una segunda persona o el propio sistema (ICH Q7, 5.45; OMS, ejemplo 11). Mal: teclear 1804 en vez de 180,4 y que nadie lo revise.
+- Pantalla, bien: si un dato crítico se teclea a mano, lo comprueba una segunda persona o el propio sistema (ICH Q7, la guía del Consejo Internacional de Armonización, 5.45; OMS, ejemplo 11). Mal: teclear 1804 en vez de 180,4 y que nadie lo revise.
 
 **6. Completo (*complete*)**. Está toda la información necesaria para **reconstruir** lo que pasó; no se pierde ni se borra nada. En electrónico, incluye los metadatos (PIC/S 7.5).
 - Papel, bien: todas las casillas llenas; las que no aplican, tachadas con N/A, fecha y firma (PIC/S 8.6). Mal: casillas vacías.
 - Pantalla, bien: se guardan todos los resultados, también los que fallan. La FDA (pregunta 13) exige que estén todos, incluidos los erróneos y los sospechosos. Mal: repetir una medida y quedarse solo con la buena.
 
-**7. Coherente (*consistent*; en la lección corta, «consistente»)**. Los datos se crean y se guardan de forma lógica y uniforme: orden cronológico, formato de fecha, unidades, forma de redondear, cifras significativas (PIC/S 7.5).
+**7. Coherente (*consistent*; arriba, «consistente»)**. Los datos se crean y se guardan de forma lógica y uniforme: orden cronológico, formato de fecha, unidades, forma de redondear, cifras significativas (PIC/S 7.5).
 - Papel, bien: la fecha en el formato que fija la planta, por ejemplo dd/mm/aaaa (PIC/S 8.6). Mal: que «03/04» signifique 3 de abril en una página y 4 de marzo en otra, o que la descarga figure antes que la carga.
-- Pantalla, bien: los relojes de todos los sistemas sincronizados con una hora oficial que el usuario no puede cambiar (OMS, 4.15). Mal: el sistema de control y el MES con siete minutos de diferencia, de modo que las alarmas parecen ocurrir antes de su causa.
+- Pantalla, bien: los relojes de todos los sistemas sincronizados con una hora oficial que el usuario no puede cambiar (OMS, 4.15). Mal: el sistema de control y el MES (sistema de ejecución de fabricación) con siete minutos de diferencia, de modo que las alarmas parecen ocurrir antes de su causa.
 
 **8. Duradero (*enduring*)**. Los registros existen, intactos y accesibles, todo el tiempo que puedan hacer falta (PIC/S 7.5).
 - Papel, bien: tinta indeleble, nada de lápiz ni de bolígrafo borrable (OMS, 10.2). Mal: el ticket de una balanza en papel térmico, que se borra con el tiempo; de él se hace una copia verdadera firmada y fechada (PIC/S 8.6).
@@ -110,7 +127,7 @@ La OMS (10.4) y la PIC/S (8.4 a 8.7) piden, entre otras cosas:
 
 La FDA (pregunta 6) va en la misma línea: los cuadernos encuadernados, paginados y sellados por control de documentos permiten detectar cuadernos no oficiales y páginas que faltan. Los formularios en blanco los controla la unidad de calidad (u otro método de control de documentos), se entregan en juegos numerados y se concilian al acabar. Un formulario que se estropea **no se tira**: se guarda con el motivo por el que se sustituyó. Justo lo contrario de las hojas rotas de la chatarra.
 
-ICH Q7 (6.14) resume la regla para un API: anotar de forma indeleble, en el espacio previsto, justo después de la actividad, identificando a quien anota; las correcciones, fechadas y firmadas, dejando legible lo original. Lo tienes desarrollado en [La hoja de producción a fondo](/leccion/hoja-de-produccion-a-fondo).
+ICH Q7 (6.14) resume la regla para un API: anotar de forma indeleble, en el espacio previsto, justo después de la actividad, identificando a quien anota; las correcciones, fechadas y firmadas, dejando legible lo original. Lo tienes desarrollado en [Buenas prácticas de documentación](/leccion/buenas-practicas-documentacion).
 
 ¿Y si no puedes escribir mientras trabajas? La OMS (ejemplo 7) y la PIC/S (nota 8) admiten un **escribiente** (*scribe*), otra persona que anota por ti, solo en casos excepcionales y por procedimiento. Esa persona anota en el momento, el registro identifica a los dos y quien hizo la tarea firma después cuando sea posible.
 
@@ -143,6 +160,18 @@ Escribe tú, en el momento, en el sitio previsto, lo que de verdad ves. Si algo 
 Los códigos, límites y tiempos de esta lección son ejemplos. En planta manda siempre el procedimiento vigente (SOP): él dice cómo se anota, se corrige, se verifica y se archiva en tu empresa.
 `,
   plant: `
+**Bien hecho**: lees 23,4 °C en el panel, lo anotas en ese momento en la hoja con bolígrafo indeleble, pones la hora del reloj de planta y tus iniciales.
+
+**Mal hecho** (y por qué):
+- Apuntarlo en el guante y pasarlo después: no es **original** ni **contemporáneo**.
+- Escribir 23 °C "porque es lo mismo": no es **exacto**.
+- Dejar la casilla de hora vacía: no es **completo**.
+- Que firme un compañero por ti: no es **atribuible**, y es una falta grave.
+
+---
+
+**A fondo.**
+
 Turno de noche. Lucía, operadora, seca el lote RT-26-118 del intermedio ficticio RT-58 en el secadero SD-305. La hoja pide anotar cada hora la temperatura del producto y el vacío, y la hoja lleva el número de emisión 0412 y las páginas «4 de 12».
 
 A las 2:00 suena la alarma de pérdida de vacío del SD-305: la bomba se ha parado. Lucía sigue el procedimiento, avisa al supervisor y rearma la bomba a las 2:12. Con el lío, no anota la lectura de las 2:00 hasta las 2:20.
@@ -156,6 +185,15 @@ A las 5:00 la página 4 se moja con agua de la limpieza. No la tira. Pide una p�
 Al revisar el lote, QA ve todo lo que pasó y por qué. No hay huecos ni sorpresas.
 `,
   batchRecord: `
+- Cada casilla con dato, hora, iniciales o firma.
+- Casillas no aplicables tachadas con "N/A", iniciales y fecha.
+- Correcciones con una sola raya, dato original legible, valor nuevo, iniciales, fecha y motivo.
+- Nunca típex, lápiz, tachones que oculten el dato ni hojas sueltas.
+
+---
+
+**A fondo.**
+
 - Cada dato con su valor tal cual, unidad, hora real e iniciales del registro de firmas.
 - Correcciones con una sola raya, el dato anterior legible, el nuevo, iniciales, fecha y motivo.
 - Casillas que no aplican tachadas con N/A, fecha e iniciales.
@@ -164,8 +202,13 @@ Al revisar el lote, QA ve todo lo que pasó y por qué. No hay huecos ni sorpres
 - Hojas y páginas numeradas y emitidas por QA; las estropeadas se guardan con el motivo del cambio.
 - En pantalla: tu usuario, las fechas y horas del sistema y, si cambias un dato, el motivo en el audit trail.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Los nueve principios de integridad de datos, con ejemplos de lo que se hace bien y mal en planta." },
   terms: [
-    { es: "Integridad de datos", en: "Data integrity", def: "Grado en que los datos son completos, coherentes y exactos, y se mantienen así durante todo su ciclo de vida." },
+    { es: "Integridad de datos", en: "Data integrity", def: "Grado en que los datos son completos, coherentes y exactos durante toda su vida." },
+    { es: "Buenas prácticas de documentación", en: "Good Documentation Practices (GDP)", def: "Reglas para registrar y corregir datos en documentos GMP." },
+    { es: "Registro de auditoría", en: "Audit trail", def: "Historial automático de quién creó o cambió un dato electrónico, cuándo y por qué." },
+    { es: "Desviación", en: "Deviation", def: "Cualquier diferencia respecto a lo aprobado (procedimiento, parámetro, especificación)." },
+    { es: "No aplica", en: "Not applicable (N/A)", def: "Indicación para una casilla que no corresponde rellenar." },
     { es: "ALCOA+", en: "ALCOA+", def: "Atribuible, legible, contemporáneo, original y exacto, más completo, coherente, duradero y disponible." },
     { es: "Ciclo de vida del dato", en: "Data lifecycle", def: "Todas las fases del dato: creación, proceso, revisión, uso, conservación, archivo y destrucción." },
     { es: "Dato bruto", en: "Raw data", def: "Registro original: la primera captura de la información, en papel o electrónica." },
@@ -173,7 +216,6 @@ Al revisar el lote, QA ve todo lo que pasó y por qué. No hay huecos ni sorpres
     { es: "Registro estático", en: "Static record", def: "Registro fijo que casi no permite interacción, como el papel o un PDF." },
     { es: "Registro dinámico", en: "Dynamic record", def: "Registro que permite interactuar con su contenido, como un cromatograma reprocesable o una hoja de cálculo." },
     { es: "Copia verdadera", en: "True copy", def: "Copia comprobada, con firma y fecha o por un proceso validado, con la misma información y contexto que el original." },
-    { es: "Buenas prácticas de documentación", en: "Good documentation practices (GdocP)", def: "Medidas que hacen que la documentación, en papel o electrónica, cumpla ALCOA+." },
     { es: "Escribiente", en: "Scribe", def: "Segunda persona que anota por otra; solo en casos excepcionales y según procedimiento." },
     { es: "Registro de firmas e iniciales", en: "Signature and initials log", def: "Lista controlada que relaciona a cada persona con su firma e iniciales." },
     { es: "Cultura de calidad", en: "Quality culture", def: "Valores y conductas de toda la organización que permiten contar errores y fallos sin miedo." },
@@ -182,25 +224,36 @@ Al revisar el lote, QA ve todo lo que pasó y por qué. No hay huecos ni sorpres
   quiz: [
     {
       kind: "choice",
+      q: "Rellenas todas las temperaturas de la noche al final del turno, de memoria. ¿Qué principio incumples sobre todo?",
+      options: ["Legible","Contemporáneo","Duradero","Disponible"],
+      answer: 1,
+      explain: "Los datos deben registrarse en el momento en que se generan.",
+    },
+    {
+      kind: "choice",
+      q: "Te equivocas al escribir un peso. ¿Cómo lo corriges?",
+      options: ["Con típex y escribo encima","Lo tacho hasta que no se lea y escribo al lado","Una raya que deje leer el dato, valor correcto, iniciales, fecha y motivo","Arranco la hoja y la hago de nuevo"],
+      answer: 2,
+      explain: "El dato original debe seguir siendo legible y la corrección atribuible y justificada.",
+    },
+    {
+      kind: "choice",
+      q: "Un compañero se ha ido y falta su firma en un paso que hizo él. ¿Qué haces?",
+      options: ["Firmo yo con sus iniciales","Lo dejo y lo comunico para que lo firme él o se gestione","Pongo N/A","Firmo yo con mis iniciales"],
+      answer: 1,
+      explain: "Solo puede firmar quien hizo la tarea. Firmar por otro es falsificar un registro.",
+    },
+    {
+      kind: "choice",
       q: "Según la guía de la FDA de 2018, la integridad de datos se refiere a:",
-      options: [
-        "La rapidez y el coste con que se registran los datos",
-        "La completitud, la coherencia y la exactitud de los datos",
-        "La cantidad de datos que guarda cada sistema informático",
-        "La seguridad física del archivo de papel de la planta",
-      ],
+      options: ["La rapidez y el coste con que se registran los datos","La completitud, la coherencia y la exactitud de los datos","La cantidad de datos que guarda cada sistema informático","La seguridad física del archivo de papel de la planta"],
       answer: 1,
       explain: "La FDA la define como completitud, coherencia y exactitud, y pide que los datos sean ALCOA.",
     },
     {
       kind: "choice",
       q: "La balanza marca 181,04 kg y la hoja admite de 179,0 a 181,0 kg. ¿Qué anotas?",
-      options: [
-        "181,0 kg, porque con un decimal ya cumple el límite",
-        "180,9 kg, para dejar un pequeño margen de seguridad",
-        "Nada hasta que pase el supervisor y decida qué poner",
-        "181,04 kg, tal cual, y aviso de que se ha superado el límite",
-      ],
+      options: ["181,0 kg, porque con un decimal ya cumple el límite","180,9 kg, para dejar un pequeño margen de seguridad","Nada hasta que pase el supervisor y decida qué poner","181,04 kg, tal cual, y aviso de que se ha superado el límite"],
       answer: 3,
       explain: "Redondear para entrar en el límite no es exacto y oculta una desviación; se anota la lectura real y se comunica.",
     },
@@ -231,60 +284,35 @@ Al revisar el lote, QA ve todo lo que pasó y por qué. No hay huecos ni sorpres
     {
       kind: "choice",
       q: "Para no mancharte, apuntas las lecturas de la centrífuga en un folio y luego las pasas a la hoja. ¿Qué atributo falla sobre todo?",
-      options: [
-        "Original: el folio es la primera captura y se perdería",
-        "Legible: un folio siempre se lee peor que una hoja",
-        "Disponible: la hoja de producción no estaría archivada",
-        "Coherente: las unidades del folio serían diferentes",
-      ],
+      options: ["Original: el folio es la primera captura y se perdería","Legible: un folio siempre se lee peor que una hoja","Disponible: la hoja de producción no estaría archivada","Coherente: las unidades del folio serían diferentes"],
       answer: 0,
       explain: "La FDA no acepta anotar en papeles que se tiran tras copiarlos: el original sería el folio y no se conservaría.",
     },
     {
       kind: "choice",
       q: "¿Qué es un registro dinámico según la FDA?",
-      options: [
-        "Un registro que se actualiza solo cada noche en el servidor",
-        "El que permite interactuar con el contenido, como un cromatograma reprocesable",
-        "Cualquier registro escrito durante un turno de trabajo",
-        "Una hoja de papel con casillas que se rellenan a mano",
-      ],
+      options: ["Un registro que se actualiza solo cada noche en el servidor","El que permite interactuar con el contenido, como un cromatograma reprocesable","Cualquier registro escrito durante un turno de trabajo","Una hoja de papel con casillas que se rellenan a mano"],
       answer: 1,
       explain: "La FDA llama dinámico al registro con el que se puede interactuar, como un cromatograma o una hoja de cálculo con fórmulas.",
     },
     {
       kind: "choice",
       q: "El ticket de la balanza es de papel térmico. ¿Qué hace falta para que sea duradero?",
-      options: [
-        "Guardarlo en un cajón oscuro y no tocarlo nunca más",
-        "Repasar las cifras con bolígrafo cuando empiecen a borrarse",
-        "Hacer una copia verdadera firmada y fechada y guardarla con el ticket",
-        "Escanearlo a PDF y tirar el original para ahorrar espacio",
-      ],
+      options: ["Guardarlo en un cajón oscuro y no tocarlo nunca más","Repasar las cifras con bolígrafo cuando empiecen a borrarse","Hacer una copia verdadera firmada y fechada y guardarla con el ticket","Escanearlo a PDF y tirar el original para ahorrar espacio"],
       answer: 2,
       explain: "La PIC/S avisa de que el papel térmico se borra y pide copias verdaderas indelebles, firmadas y fechadas.",
     },
     {
       kind: "choice",
       q: "Una página de la hoja se moja con agua de la limpieza y no se puede usar. ¿Qué haces?",
-      options: [
-        "La tiro y copio los datos en una fotocopia del original",
-        "La dejo secar y sigo escribiendo encima con más fuerza",
-        "Arranco la página y pido otra hoja completa nueva",
-        "Pido a QA una página numerada de repuesto y guardo la mojada con el motivo",
-      ],
+      options: ["La tiro y copio los datos en una fotocopia del original","La dejo secar y sigo escribiendo encima con más fuerza","Arranco la página y pido otra hoja completa nueva","Pido a QA una página numerada de repuesto y guardo la mojada con el motivo"],
       answer: 3,
       explain: "La FDA pide que los formularios estropeados se conserven con la justificación de su sustitución; tirarlos rompe la trazabilidad.",
     },
     {
       kind: "choice",
       q: "Según la PIC/S, ¿qué debe pasar en una cultura de calidad cuando alguien comete un error al registrar?",
-      options: [
-        "Que lo cuente sin miedo para que se corrija y se prevenga",
-        "Que lo arregle discretamente antes de la revisión de QA",
-        "Que espere a ver si alguien lo detecta en la auditoría",
-        "Que lo comente solo con el compañero del turno siguiente",
-      ],
+      options: ["Que lo cuente sin miedo para que se corrija y se prevenga","Que lo arregle discretamente antes de la revisión de QA","Que espere a ver si alguien lo detecta en la auditoría","Que lo comente solo con el compañero del turno siguiente"],
       answer: 0,
       explain: "La PIC/S pide un entorno abierto donde se comuniquen fallos y errores libremente para poder aplicar acciones correctoras y preventivas.",
     },

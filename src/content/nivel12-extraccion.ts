@@ -1,23 +1,50 @@
 import type { Lesson } from "./types";
 
-export const extraccionAFondo: Lesson = {
-  slug: "extraccion-a-fondo",
+export const extraccionLiquidoLiquido: Lesson = {
+  slug: "extraccion-liquido-liquido",
   level: 12,
-  order: 5.5,
-  title: "Extracción líquido-líquido a fondo: fases, lavados y separación en el reactor",
-  titleEn: "Liquid-liquid extraction in depth",
-  minutes: 38,
-  summary:
-    "Qué fase queda arriba y cómo saberlo, la cuenta del reparto con varias extracciones, los lavados ácidos y básicos con números, la separación en el reactor paso a paso, cómo se ve la interfase, qué hacer con una emulsión o una capa intermedia, los riesgos y los errores que cuestan un lote.",
+  order: 5,
+  title: "Extracción líquido-líquido y separación de fases",
+  titleEn: "Liquid-liquid extraction and phase separation",
+  minutes: 44,
+  summary: "Qué fase queda arriba y cómo saberlo, la cuenta del reparto con varias extracciones, los lavados ácidos y básicos con números, la separación en el reactor paso a paso, cómo se ve la interfase, qué hacer con una emulsión o una capa intermedia, los riesgos y los errores que cuestan un lote.",
   body: `
-En «Extracción líquido-líquido y separación de fases» viste la idea: dos líquidos que no se mezclan, el producto que se reparte entre los dos y la válvula de fondo para separar. Aquí vas a ver lo que pasa de verdad en el reactor: por qué las capas quedan en un orden concreto, cuánto producto se pierde en cada paso, cómo se mueve una sustancia de una fase a otra con el pH y qué hace el operador desde que para el agitador hasta que cierra la válvula.
+### La idea
+Dos líquidos **inmiscibles** (por ejemplo, agua y tolueno) forman **dos fases** (*phases*). El de menor densidad queda arriba. Ojo: **la fase orgánica no siempre es la de arriba**. El tolueno y el acetato de etilo pesan menos que el agua y flotan, pero el diclorometano y otros disolventes clorados pesan más y quedan **abajo**. Antes de separar hay que saber cuál es cuál. Cada sustancia se reparte entre las dos según dónde se disuelva mejor.
+
+- **Fase orgánica** (*organic phase*): el disolvente orgánico.
+- **Fase acuosa** (*aqueous phase*): el agua (a veces con sales, ácido o base).
+
+### Coeficiente de reparto (*partition coefficient*)
+K = concentración en la fase orgánica / concentración en la fase acuosa.
+Con K = 4 y volúmenes iguales, tras **una** extracción queda en el agua 1/(1 + 4) = **20 %** del producto. Si en lugar de una extracción con todo el disolvente haces **dos con la mitad** cada vez, queda solo un 11 %: **varias extracciones pequeñas rinden más que una grande**.
+
+### Jugar con el pH
+- Una **amina** (base) en agua ácida se convierte en sal y pasa al **agua**; en agua básica vuelve a la forma neutra y pasa a la **fase orgánica**.
+- Un **ácido carboxílico** hace lo contrario.
+Así se separa el producto de impurezas ácidas, básicas o neutras: es el "lavado ácido" o "lavado básico" de la hoja.
+
+### Pasos en el reactor
+1. Añadir la segunda fase y **agitar** el tiempo indicado.
+2. **Parar la agitación** y dejar **decantar** (*settle*).
+3. **Separar**: abrir la válvula de fondo y sacar la fase inferior mirando la **mirilla** (*sight glass*) o el detector de interfase hasta ver la **interfase** (*interface*).
+4. Decidir según la hoja qué fase se queda y cuál va a residuo.
+
+### Problemas típicos
+- **Emulsión** (*emulsion*): las fases no se separan bien. Ayuda esperar, añadir salmuera (agua con NaCl), calentar un poco o filtrar. Nunca se fuerza sin instrucción.
+- **Capa intermedia** (*rag layer*): sólidos o "nata" entre fases; la hoja dice con qué fase se va.
+- Equivocarse de fase = **perder el lote**. Por eso cada fase se **identifica y etiqueta** y no se tira nada hasta que el control en proceso (IPC, *in-process control*) lo confirma.
+
+---
+
+**A fondo.** Arriba viste la idea: dos líquidos que no se mezclan, el producto que se reparte entre los dos y la válvula de fondo para separar. Aquí vas a ver lo que pasa de verdad en el reactor: por qué las capas quedan en un orden concreto, cuánto producto se pierde en cada paso, cómo se mueve una sustancia de una fase a otra con el pH y qué hace el operador desde que para el agitador hasta que cierra la válvula.
 
 ### Por qué no se mezclan, en pocas líneas
-Para mezclarse, las moléculas de un líquido tienen que meterse entre las del otro. El agua es muy **polar** (*polar*): sus moléculas se enganchan fuerte entre sí con puentes de hidrógeno. El tolueno es casi **apolar** (*non-polar*): sus moléculas solo se atraen por fuerzas débiles. El agua no suelta sus enganches para hacer sitio a una molécula que no le ofrece nada a cambio, y cada líquido se queda con los suyos. Forman dos **fases** (*phases*) separadas por una frontera, la **interfase** (*interface*). Lo tienes explicado a fondo en «Enlaces y fuerzas entre moléculas a fondo».
+Para mezclarse, las moléculas de un líquido tienen que meterse entre las del otro. El agua es muy **polar** (*polar*): sus moléculas se enganchan fuerte entre sí con puentes de hidrógeno. El tolueno es casi **apolar** (*non-polar*): sus moléculas solo se atraen por fuerzas débiles. El agua no suelta sus enganches para hacer sitio a una molécula que no le ofrece nada a cambio, y cada líquido se queda con los suyos. Forman dos **fases** (*phases*) separadas por una frontera, la **interfase** (*interface*). Lo tienes explicado a fondo en «Enlaces, moléculas y polaridad».
 
 Lo mismo decide dónde va cada sustancia disuelta: las sales y lo que tiene carga eléctrica prefieren el agua; lo orgánico sin carga prefiere el disolvente orgánico. La extracción entera se basa en eso.
 
-Un matiz importante: «no se mezclan» no quiere decir «nada». Algunos disolventes, como el acetato de etilo, se disuelven un poco en agua (en la tabla de «Disolventes a fondo» figura como «poco» miscible). Por eso, después de agitar, el volumen de cada fase puede no ser exactamente el que cargaste.
+Un matiz importante: «no se mezclan» no quiere decir «nada». Algunos disolventes, como el acetato de etilo, se disuelven un poco en agua (en la tabla de «Disolventes orgánicos y disolventes residuales» figura como «poco» miscible). Por eso, después de agitar, el volumen de cada fase puede no ser exactamente el que cargaste.
 
 ### Qué fase queda arriba
 Queda arriba la fase menos densa, la que pesa menos por litro. No depende de cuál sea «la orgánica», sino de los números:
@@ -29,7 +56,7 @@ Queda arriba la fase menos densa, la que pesa menos por litro. No depende de cu�
 | Acetato de etilo | Algo menos que el agua; la cifra exacta, en la sección 9 de la ficha de datos de seguridad (FDS) de tu proveedor | Arriba |
 | Diclorometano | 1,33 | Abajo |
 
-Las cifras del agua, el tolueno y el diclorometano son las de «Densidad a fondo» y de la ficha del tolueno de la app. Para el acetato de etilo no damos número porque no lo hemos podido leer en una fuente oficial.
+Las cifras del agua, el tolueno y el diclorometano son las de «Densidad: de litros a kilos» y de la ficha del tolueno de la app. Para el acetato de etilo no damos número porque no lo hemos podido leer en una fuente oficial.
 
 Tres cosas que cambian la foto:
 
@@ -38,7 +65,7 @@ Tres cosas que cambian la foto:
 - **Un mismo proceso puede cambiar de orden.** Si una etapa usa tolueno (arriba) y la siguiente diclorometano (abajo), la fase que se conserva pasa de la de arriba a la de abajo. Es el escenario típico del error grave.
 
 ### El reparto: la cuenta que hay detrás de «tres extracciones»
-El **coeficiente de reparto** (*partition coefficient*) K es la concentración en la fase orgánica dividida entre la concentración en la acuosa, cuando ya no cambia nada. En «Equilibrio químico a fondo» tienes las cuentas con K = 3. Aquí va la fórmula general para varias extracciones iguales, cada una con disolvente limpio:
+El **coeficiente de reparto** (*partition coefficient*) K es la concentración en la fase orgánica dividida entre la concentración en la acuosa, cuando ya no cambia nada. En «Equilibrio químico» tienes las cuentas con K = 3. Aquí va la fórmula general para varias extracciones iguales, cada una con disolvente limpio:
 
 > fracción que queda en el agua = (1 / (1 + K × V orgánico / V acuoso))ⁿ
 
@@ -69,7 +96,7 @@ Un **lavado** (*wash*) es una extracción en la que lo que quieres sacar es la i
 Otra vez, dos lavados pequeños limpian más que uno grande con la misma agua.
 
 ### Lavados ácidos y básicos: mover una sustancia con el pH
-En «Ácidos, bases y pH a fondo» viste que una amina en medio ácido se convierte en sal y se va al agua, y que un ácido hace lo contrario. Aquí va el número que hay detrás.
+En «Ácidos, bases y pH» viste que una amina en medio ácido se convierte en sal y se va al agua, y que un ácido hace lo contrario. Aquí va el número que hay detrás.
 
 Un ácido débil está en parte sin carga y en parte con carga (ionizado). La proporción la marca su **pKa** (*acid dissociation constant, pKa*): el pH al que la mitad está de cada forma. La forma sin carga puede pasar al orgánico; la ionizada, con carga, se queda casi entera en el agua.
 
@@ -86,7 +113,7 @@ La regla práctica que sale de la tabla: **dos unidades de pH por encima del pKa
 
 Consecuencia de operador: el pH de la fase acuosa decide dónde está tu producto. Si la hoja pide «pH de la fase acuosa ≥ 8» y mides 6,5, el lavado no ha hecho lo que debía, aunque hayas agitado el tiempo justo. Se anota el valor real y se sigue lo que diga la hoja; no se corrige por tu cuenta.
 
-**El bicarbonato hace gas.** Un lavado básico frecuente es con bicarbonato de sodio en agua. Como viste en «Ácidos, bases y pH a fondo», al reaccionar con un ácido suelta dióxido de carbono (CO₂) y hace espuma. En un reactor cerrado eso es presión. Por eso la hoja suele pedir añadirlo despacio, con agitación y con el venteo en la posición que indique: vigila la presión y la espuma en la mirilla.
+**El bicarbonato hace gas.** Un lavado básico frecuente es con bicarbonato de sodio en agua. Como viste en «Ácidos, bases y pH», al reaccionar con un ácido suelta dióxido de carbono (CO₂) y hace espuma. En un reactor cerrado eso es presión. Por eso la hoja suele pedir añadirlo despacio, con agitación y con el venteo en la posición que indique: vigila la presión y la espuma en la mirilla.
 
 ### La operación en el reactor, paso a paso
 1. **Comprobaciones previas.** Reactor inertizado con nitrógeno, válvula de fondo cerrada, destino de cada fase preparado y etiquetado, línea de descarga montada hasta el depósito que dice la hoja, pinzas de tierra puestas si hay elementos móviles.
@@ -124,18 +151,18 @@ Qué hace el operador:
 5. **La capa intermedia tiene destino escrito.** La hoja dice si va con la fase de abajo, con la de arriba o aparte. No se decide sobre la marcha, porque puede llevar producto o impurezas.
 
 ### Separadores y centrífugas de líquidos
-Cuando la decantación por gravedad es lenta, existen **separadoras centrífugas** (*centrifugal separators*): giran y la fuerza centrífuga, muchas veces mayor que la gravedad, lleva la fase pesada hacia fuera y deja la ligera cerca del eje. Hay modelos de discos y extractores centrífugos que mezclan y separan en continuo. Es la misma idea de la fuerza G de «La centrífuga a fondo», aplicada a dos líquidos en vez de a un sólido y un líquido. Los detalles de estos equipos solo los hemos visto en material de fabricantes, así que no damos cifras. Si tu planta tiene uno, su procedimiento manda.
+Cuando la decantación por gravedad es lenta, existen **separadoras centrífugas** (*centrifugal separators*): giran y la fuerza centrífuga, muchas veces mayor que la gravedad, lleva la fase pesada hacia fuera y deja la ligera cerca del eje. Hay modelos de discos y extractores centrífugos que mezclan y separan en continuo. Es la misma idea de la fuerza G de «La centrífuga», aplicada a dos líquidos en vez de a un sólido y un líquido. Los detalles de estos equipos solo los hemos visto en material de fabricantes, así que no damos cifras. Si tu planta tiene uno, su procedimiento manda.
 
 ### Riesgos
-**Electricidad estática.** La NTP 225 del INSST cita expresamente como situaciones que generan mucha carga la decantación de dos líquidos no miscibles, el trasvase simultáneo de dos fases y la presencia de agua en los hidrocarburos. Recomienda trasvasar a menos de 1 m/s cuando hay agua o mezclas insolubles y esperar después un tiempo de relajación antes de abrir o muestrear: 30 segundos para líquidos conductores y 1 minuto para los no conductores. Según la misma nota, el acetato de etilo (1,0 × 10⁹ Ω·cm) conduce bastante más que el tolueno, pero también ha habido accidentes con él manejado en malas condiciones. La puesta a tierra y lo demás están en «Atmósferas explosivas a fondo».
+**Electricidad estática.** La NTP 225 del INSST cita expresamente como situaciones que generan mucha carga la decantación de dos líquidos no miscibles, el trasvase simultáneo de dos fases y la presencia de agua en los hidrocarburos. Recomienda trasvasar a menos de 1 m/s cuando hay agua o mezclas insolubles y esperar después un tiempo de relajación antes de abrir o muestrear: 30 segundos para líquidos conductores y 1 minuto para los no conductores. Según la misma nota, el acetato de etilo (1,0 × 10⁹ Ω·cm) conduce bastante más que el tolueno, pero también ha habido accidentes con él manejado en malas condiciones. La puesta a tierra y lo demás están en «Incendio, explosión y zonas ATEX».
 
-**Inertización.** Al vaciar la fase de abajo queda un hueco en el reactor, y ese hueco tiene que llenarse de nitrógeno, no de aire. Lo viste en «Inertización a fondo».
+**Inertización.** Al vaciar la fase de abajo queda un hueco en el reactor, y ese hueco tiene que llenarse de nitrógeno, no de aire. Lo viste en «Carga de materiales e inertización».
 
 **Gas y presión.** Lavados con bicarbonato o neutralizaciones: CO₂, calor y espuma.
 
-**Exposición.** Las fases llevan disolvente; tomar muestras y abrir líneas se hace con los controles que pida la hoja; el porqué está en «Exposición a productos químicos a fondo».
+**Exposición.** Las fases llevan disolvente; tomar muestras y abrir líneas se hace con los controles que pida la hoja; el porqué está en «Exposición a productos y contención».
 
-**Residuos.** Cada fase que no se aprovecha es un residuo con su destino: los disolventes halogenados, como el diclorometano, van aparte de los no halogenados, y las aguas ácidas o básicas, a su propio depósito. Lo tienes en «Almacenamiento, emergencias y residuos a fondo» y en «Disolventes a fondo». Si una fase va a recuperación, la guía ICH Q7 (apartado 14.4) lo admite siempre que haya procedimientos aprobados y quede documentado.
+**Residuos.** Cada fase que no se aprovecha es un residuo con su destino: los disolventes halogenados, como el diclorometano, van aparte de los no halogenados, y las aguas ácidas o básicas, a su propio depósito. Lo tienes en «Emergencias, vertidos y residuos» y en «Disolventes orgánicos y disolventes residuales». Si una fase va a recuperación, la guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*; apartado 14.4) lo admite siempre que haya procedimientos aprobados y quede documentado.
 
 ### Errores típicos y cómo se evitan
 | Error | Qué pasa | Cómo se evita |
@@ -153,6 +180,13 @@ Un ejemplo de «cortar tarde»: la fase orgánica de 500 L lleva 40 kg de produc
 La guía ICH Q7 (apartado 8.20) pide cumplir los tiempos límite que fije la instrucción de fabricación y documentar cualquier desviación. Los números de esta lección son para entender. En planta manda siempre el procedimiento vigente (SOP): volúmenes, tiempos, pH, temperatura y destino de cada fase son los de tu hoja.
 `,
   plant: `
+Hoja: "Añadir 300 L de HCl 1 M. Agitar 20 min. Decantar ≥ 30 min. Separar la fase acuosa inferior (contiene el producto como clorhidrato) al tanque T-12. Conservar la fase orgánica en el reactor hasta resultado de IPC".
+El operador anota hora de parada de agitación, hora de separación, volumen de cada fase y aspecto de la interfase.
+
+---
+
+**A fondo.**
+
 Turno de noche. En el reactor R-310 tienes el intermedio ficticio DX-44 disuelto en 450 L de diclorometano, con restos de ácido acético de la etapa anterior. La hoja dice: *«Añadir 250 L de bicarbonato de sodio al 5 % en 30 min a T ≤ 25 °C, venteo abierto al lavador. Agitar 15 min a 80 rpm. Decantar ≥ 30 min. Verificar pH de la fase acuosa ≥ 7,5. Descargar la fase orgánica inferior al R-312. Fase acuosa superior a T-55 (aguas básicas). Capa intermedia: con la fase acuosa.»* (valores de ejemplo).
 
 Antes de empezar te paras en una línea: hoy la fase buena es la de **abajo**. Ayer, en tolueno, era la de arriba. Lo marcas en la hoja con tu compañero.
@@ -164,6 +198,15 @@ Esperas unos 450 × 1,33 = 598,5 kg de fase orgánica, y el R-312 está sobre c�
 Etiquetas las dos fases. La fase acuosa no sale hacia el T-55 hasta que el laboratorio confirma que no lleva DX-44. Anotas horas, pesos, pH, aspecto de la interfase y destino.
 `,
   batchRecord: `
+- Tiempos de agitación y decantación (mínimos).
+- Fase que se conserva, destino de cada fase y volúmenes.
+- pH de la fase acuosa cuando se ajusta.
+- IPC de la fase que se va a desechar (producto < x %).
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) de una extracción o un lavado verás instrucciones como las del ejemplo y casillas para anotar. La guía ICH Q7 (apartado 6.52) pide registrar, entre otras cosas, fechas y horas, los equipos principales, los resultados reales de los parámetros críticos, los muestreos, los resultados en proceso, las firmas de quien hace y de quien verifica y cualquier desviación.
 
 - **Equipo**: reactor y depósitos de destino (p. ej. R-310, R-312, T-55), y sonda o pHmetro usados.
@@ -177,7 +220,15 @@ En la hoja de producción (*batch record*) de una extracción o un lavado verás
 - **Verificación**: firma de un segundo operador en la elección de la fase que se conserva si la hoja lo pide.
 - **Incidencias**: emulsión que no rompe, espuma o presión al añadir bicarbonato, desacuerdo entre mirilla y detector, cantidades que no cuadran con lo esperado. Se anotan en el momento y se comunican.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Cómo se pasa el producto de un líquido a otro aprovechando que no se mezclan." },
   terms: [
+    { es: "Extracción líquido-líquido", en: "Liquid-liquid extraction", def: "Paso de una sustancia de un líquido a otro inmiscible." },
+    { es: "Fase orgánica / acuosa", en: "Organic / aqueous phase", def: "Capa del disolvente orgánico / capa del agua." },
+    { es: "Decantar", en: "Settle / decant", def: "Dejar reposar para que las fases se separen." },
+    { es: "Interfase", en: "Interface", def: "Límite entre las dos fases líquidas." },
+    { es: "Emulsión", en: "Emulsion", def: "Mezcla turbia de dos líquidos que tarda en separarse." },
+    { es: "Coeficiente de reparto", en: "Partition coefficient", def: "Relación de concentraciones de una sustancia entre dos fases." },
+    { es: "Salmuera", en: "Brine", def: "Solución de cloruro sódico en agua; ayuda a romper emulsiones." },
     { es: "Fase ligera / fase pesada", en: "Light phase / heavy phase", def: "La fase menos densa, que queda arriba, y la más densa, que queda abajo. No coincide siempre con orgánica y acuosa." },
     { es: "Tiempo de decantación", en: "Settling time", def: "Tiempo de reposo, con el agitador parado, para que las dos fases se separen. En la hoja suele ser un mínimo." },
     { es: "Lavado", en: "Wash", def: "Extracción en la que se quita una impureza de la fase que contiene el producto." },
@@ -194,14 +245,31 @@ En la hoja de producción (*batch record*) de una extracción o un lavado verás
   ],
   quiz: [
     {
+      kind: "number",
+      q: "K = 4 y volúmenes iguales. ¿Qué % del producto queda en el agua tras una extracción?",
+      answer: 20,
+      tolerance: 0.01,
+      unit: "%",
+      explain: "Queda 1/(1 + 4) = 0,2, es decir, 20 %.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué rinde más con la misma cantidad total de disolvente?",
+      options: ["Una extracción grande","Varias extracciones pequeñas","Igual","Ninguna"],
+      answer: 1,
+      explain: "Con K = 4: una extracción deja un 20 %; dos con la mitad dejan un 11 %.",
+    },
+    {
+      kind: "choice",
+      q: "Antes de tirar una fase a residuos…",
+      options: ["Se tira directamente","Se identifica, se etiqueta y se espera al IPC que confirma que no contiene producto","Se mezcla con la otra","Se huele"],
+      answer: 1,
+      explain: "Equivocarse de fase supone perder el lote: no se desecha hasta confirmarlo.",
+    },
+    {
       kind: "choice",
       q: "En el reactor tienes diclorometano con el producto y agua de lavado. Paras el agitador. ¿Dónde está la fase orgánica?",
-      options: [
-        "Arriba, porque la fase orgánica siempre queda arriba",
-        "Mezclada con el agua, porque el diclorometano es polar",
-        "Abajo, porque el diclorometano (1,33 kg/L) pesa más que el agua",
-        "Depende solo de la temperatura a la que se haya agitado",
-      ],
+      options: ["Arriba, porque la fase orgánica siempre queda arriba","Mezclada con el agua, porque el diclorometano es polar","Abajo, porque el diclorometano (1,33 kg/L) pesa más que el agua","Depende solo de la temperatura a la que se haya agitado"],
       answer: 2,
       explain: "Queda abajo la fase más densa. El diclorometano, con 1,33 kg/L, es más denso que el agua: la fase orgánica es la inferior.",
     },
@@ -240,60 +308,35 @@ En la hoja de producción (*batch record*) de una extracción o un lavado verás
     {
       kind: "choice",
       q: "Ha pasado el tiempo mínimo de decantación y entre las fases sigue una zona lechosa de un palmo. La hoja no dice nada de salmuera. ¿Qué haces?",
-      options: [
-        "Espero según la hoja, anoto el aspecto y la hora y aviso al responsable",
-        "Añado unos sacos de sal, que es lo que se hace siempre con emulsiones",
-        "Agito otra vez fuerte un par de minutos para que se rompa la emulsión",
-        "Descargo hasta la zona lechosa y la mando con la fase que me parezca",
-      ],
+      options: ["Espero según la hoja, anoto el aspecto y la hora y aviso al responsable","Añado unos sacos de sal, que es lo que se hace siempre con emulsiones","Agito otra vez fuerte un par de minutos para que se rompa la emulsión","Descargo hasta la zona lechosa y la mando con la fase que me parezca"],
       answer: 0,
       explain: "Una emulsión no se fuerza. Se espera, se anota y se avisa. Sal, calor o filtración solo si la hoja o el procedimiento lo prevén, y el destino de la capa intermedia está escrito.",
     },
     {
       kind: "choice",
       q: "Estás descargando la fase acuosa inferior y la lectura de la sonda de conductividad de la línea cae de golpe. ¿Qué significa y qué haces?",
-      options: [
-        "Que la sonda está sucia; sigo descargando hasta el volumen de la hoja",
-        "Que el agua se ha enfriado; espero a que la lectura vuelva a subir",
-        "Que falta sal en el lavado; anoto y continúo con la descarga normal",
-        "Que llega la fase orgánica, que apenas conduce: cierro y miro la mirilla",
-      ],
+      options: ["Que la sonda está sucia; sigo descargando hasta el volumen de la hoja","Que el agua se ha enfriado; espero a que la lectura vuelva a subir","Que falta sal en el lavado; anoto y continúo con la descarga normal","Que llega la fase orgánica, que apenas conduce: cierro y miro la mirilla"],
       answer: 3,
       explain: "La fase acuosa conduce por sus iones; un disolvente como el tolueno apenas conduce. La caída marca la interfase: se cierra y se confirma en la mirilla de línea.",
     },
     {
       kind: "choice",
       q: "Vas a trasvasar por tubería una mezcla de tolueno con algo de agua arrastrada. ¿Qué recomienda la NTP 225 del INSST?",
-      options: [
-        "Trasvasar lo más deprisa posible para estar menos tiempo expuesto",
-        "Trasvasar a menos de 1 m/s y esperar antes de abrir o muestrear",
-        "Nada especial: el agua conduce y descarga la electricidad estática",
-        "Llenar el depósito a chorro libre desde arriba para ver el caudal",
-      ],
+      options: ["Trasvasar lo más deprisa posible para estar menos tiempo expuesto","Trasvasar a menos de 1 m/s y esperar antes de abrir o muestrear","Nada especial: el agua conduce y descarga la electricidad estática","Llenar el depósito a chorro libre desde arriba para ver el caudal"],
       answer: 1,
       explain: "La NTP 225 cita el agua en los hidrocarburos y el trasvase de dos fases como grandes generadores de carga. Con agua o mezclas insolubles recomienda menos de 1 m/s y un tiempo de relajación antes de abrir o muestrear.",
     },
     {
       kind: "choice",
       q: "Añades bicarbonato de sodio en agua a una fase orgánica que contiene un ácido. ¿Por qué la hoja pide hacerlo despacio y con el venteo abierto?",
-      options: [
-        "Porque el bicarbonato se congela si entra deprisa en el reactor",
-        "Porque el bicarbonato es inflamable y no debe tocar el nitrógeno",
-        "Porque al reaccionar con el ácido suelta CO₂: gas, espuma y presión",
-        "Porque si entra deprisa el pH de la fase acuosa ya no se puede medir",
-      ],
+      options: ["Porque el bicarbonato se congela si entra deprisa en el reactor","Porque el bicarbonato es inflamable y no debe tocar el nitrógeno","Porque al reaccionar con el ácido suelta CO₂: gas, espuma y presión","Porque si entra deprisa el pH de la fase acuosa ya no se puede medir"],
       answer: 2,
       explain: "El bicarbonato neutraliza el ácido y libera dióxido de carbono. En un reactor cerrado eso es espuma y presión: se añade despacio, con el venteo como diga la hoja, vigilando presión y mirilla.",
     },
     {
       kind: "choice",
       q: "Un producto tiene K = 0,5 (prefiere el agua). Un compañero propone pasar de tres extracciones a seis para sacarlo al orgánico. ¿Qué le respondes?",
-      options: [
-        "Con un K tan bajo partir apenas mejora; lo que cambia el reparto es el pH",
-        "Seis extracciones lo sacarán todo, porque cada una saca la misma cantidad",
-        "Da igual el número: con K pequeño el producto nunca pasa al orgánico",
-        "Es mejor hacer una sola extracción grande con todo el disolvente junto",
-      ],
+      options: ["Con un K tan bajo partir apenas mejora; lo que cambia el reparto es el pH","Seis extracciones lo sacarán todo, porque cada una saca la misma cantidad","Da igual el número: con K pequeño el producto nunca pasa al orgánico","Es mejor hacer una sola extracción grande con todo el disolvente junto"],
       answer: 0,
       explain: "Con K = 0,5 y el mismo disolvente total, partir en tres deja un 63,0 % en el agua y en seis un 61,9 %, frente al 66,7 % de una sola vez. Lo que mueve el producto es cambiar su forma con el pH, y eso lo fija la hoja.",
     },

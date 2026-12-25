@@ -18,18 +18,18 @@ export type Guia = {
 };
 
 const L = {
-  reactor: { slug: "reactor-a-fondo", titulo: "El reactor a fondo" },
-  inert: { slug: "inertizacion-a-fondo", titulo: "Inertización a fondo" },
-  calor: { slug: "calor-y-frio-a-fondo", titulo: "Intercambio de calor y frío a fondo" },
-  termo: { slug: "termoquimica-a-fondo", titulo: "Calor de reacción a fondo" },
-  cinetica: { slug: "cinetica-a-fondo", titulo: "Velocidad de reacción a fondo" },
-  instr: { slug: "instrumentos-a-fondo", titulo: "Instrumentos de medida a fondo" },
-  lazos: { slug: "lazos-a-fondo", titulo: "Lazos de control a fondo" },
-  alarmas: { slug: "alarmas-y-seguridad-a-fondo", titulo: "Alarmas, enclavamientos y sistemas de seguridad a fondo" },
-  gases: { slug: "gases-de-planta-a-fondo", titulo: "Nitrógeno, aire comprimido y vacío a fondo" },
-  mant: { slug: "mantenimiento-a-fondo", titulo: "Mantenimiento a fondo" },
-  desv: { slug: "desviaciones-y-capa-a-fondo", titulo: "Desviaciones y CAPA a fondo" },
-  atex: { slug: "atex-a-fondo", titulo: "Atmósferas explosivas a fondo" },
+  reactor: { slug: "reactor-y-servicios", titulo: "El reactor y sus servicios" },
+  inert: { slug: "carga-e-inertizacion", titulo: "Carga de materiales e inertización" },
+  calor: { slug: "frio-y-refrigeracion", titulo: "Intercambio de calor y frío" },
+  termo: { slug: "calor-de-reaccion", titulo: "Calor de reacción y reacciones descontroladas" },
+  cinetica: { slug: "velocidad-y-catalisis", titulo: "Velocidad de reacción y catalizadores" },
+  instr: { slug: "medidas-de-proceso", titulo: "Medidas de proceso: temperatura, presión, nivel y caudal" },
+  lazos: { slug: "lazos-de-control", titulo: "Lazos de control y controladores PID" },
+  alarmas: { slug: "alarmas-y-enclavamientos", titulo: "Alarmas, enclavamientos y sistemas de seguridad" },
+  gases: { slug: "aire-y-nitrogeno", titulo: "Aire comprimido, nitrógeno y vacío" },
+  mant: { slug: "mantenimiento-gmp", titulo: "Mantenimiento en entorno GMP" },
+  desv: { slug: "desviaciones", titulo: "Desviaciones, investigaciones y CAPA" },
+  atex: { slug: "incendio-y-atex", titulo: "Incendio, explosión y zonas ATEX" },
 };
 
 export const GUIA: Record<Fault, Guia> = {
@@ -41,7 +41,7 @@ export const GUIA: Record<Fault, Guia> = {
     ],
     pistas: [
       "Compara la presión mínima de cada ciclo con lo que pide la hoja.",
-      "Con 450 mbar abs cada ciclo solo divide el oxígeno entre algo más de dos: haz la cuenta de «Inertización a fondo». ¿Qué falla si la bomba está bien?",
+      "Con 450 mbar abs cada ciclo solo divide el oxígeno entre algo más de dos: haz la cuenta de «Carga de materiales e inertización». ¿Qué falla si la bomba está bien?",
     ],
     clave: "avisar y no cargar disolvente con la atmósfera sin inertizar",
     pasos: [
@@ -150,7 +150,7 @@ export const GUIA: Record<Fault, Guia> = {
     pasos: [
       "Compara cada poco tiempo el totalizador con lo que baja la báscula del depósito.",
       "Si no cuadran, baja la consigna o para la adición y avisa a instrumentación.",
-      "Para seguir, usa la báscula como referencia y respeta los 60 min mínimos y el intervalo de temperatura.",
+      "Para seguir, usa la báscula como referencia y respeta los 60 min mínimos y el intervalo de temperatura. Ojo: la preselección cuenta con el caudalímetro malo, así que pararía tarde; para tú la dosificadora cuando la báscula haya bajado 600 kg (WI-205 en 50 kg).",
       "Anota en incidencias las dos lecturas: hay que saber cuánto B entró y a qué velocidad.",
     ],
     porque: "Un caudalímetro descalibrado hace que adiciones más deprisa de lo que crees. Más caudal es más calor por minuto, y la camisa solo retira unos 30 kW: la masa se te va hacia arriba.",

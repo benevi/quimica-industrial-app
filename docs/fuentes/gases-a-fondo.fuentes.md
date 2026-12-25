@@ -26,6 +26,7 @@ Descargas y cálculos en `scratchpad/lecciones/tmp-gases/` (`calc.py` recalcula 
 | Boyle, Charles, Gay-Lussac como casos de P·V/T constante; ley combinada | Kuphaldt, «Fluid mechanics», gas laws | Leído; la combinada se deduce de P·V ∝ T con n constante |
 | Ej. 1: 1,05 × 4000 / 3000 = 1,40 bar a (0,40 bar g) | Cálculo; 6000 L del R-204 (`docs/simulador-reactor.md`); 0,05 bar g valor de ejemplo coherente con el simulador | Recalculado |
 | Ej. 2: 4000 × 333,15 / 293,15 = 4546 L; salen 546 L; en °C saldrían 12 000 L | Cálculo | Recalculado (4545,8) |
+| Redacción aclarada el 02/12/2026: los 12 000 L con °C son el triple de los 4000 L de partida y unas 2,6 veces los 4546 L correctos | Cálculo: 12 000 / 4000 = 3; 12 000 / 4545,8 = 2,64 | Recalculado |
 | Condiciones normales 15 °C y 1,013 bar a | RD809, ITC EP-4, definición 6 | Leído |
 | Ej. 3: 4000 × (1,5/1,013) × (288,15/313,15) = 5450 L | Cálculo | Recalculado (5450,1) |
 | Ej. 4: 200 × 50 / (0,083 145 × 293,15) = 410 mol; × 28,01 g/mol = 11,5 kg | Cálculo; M(N₂) 28,01 como en `densidad-a-fondo` | Recalculado (410,3 mol; 11,49 kg) |

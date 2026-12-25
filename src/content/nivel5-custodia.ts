@@ -1,21 +1,40 @@
 import type { Lesson } from "./types";
 
-export const custodiaAFondo: Lesson = {
-  slug: "custodia-a-fondo",
+export const conservacionYCustodia: Lesson = {
+  slug: "conservacion-y-custodia",
   level: 5,
-  order: 6,
-  title: "Conservación, custodia y trazabilidad de muestras a fondo: del punto de muestreo al resultado",
-  titleEn: "Sample storage, chain of custody and traceability in depth: from the sampling point to the result",
-  minutes: 38,
-  summary:
-    "El viaje completo de una muestra y quién firma cada paso, qué es la cadena de custodia y por qué salva una investigación, ALCOA+ aplicado a la toma, cómo se estropea una muestra por agua, disolvente, luz o tiempo (con cuentas), transporte, recepción en el laboratorio, muestras de reserva según ICH Q7, eliminación y los errores que más lotes complican.",
+  order: 2,
+  title: "Conservación, transporte y cadena de custodia",
+  titleEn: "Sample storage and chain of custody",
+  minutes: 43,
+  summary: "El viaje completo de una muestra y quién firma cada paso, qué es la cadena de custodia y por qué salva una investigación, ALCOA+ aplicado a la toma, cómo se estropea una muestra por agua, disolvente, luz o tiempo (con cuentas), transporte, recepción en el laboratorio, muestras de reserva según ICH Q7, eliminación y los errores que más lotes complican.",
   body: `
-En «Conservación, transporte y cadena de custodia» viste lo básico. Aquí sigues a una muestra de principio a fin y ves por qué importa cada firma y cada hora. Los principios de integridad de datos ya están explicados en «ALCOA+: datos en los que se puede confiar», en «Buenas prácticas de documentación» y en «Las normas: 21 CFR Part 11, Anexo 11 y guías de integridad de datos»; el programa del laboratorio, en «LIMS: el sistema del laboratorio». Aquí solo se aplican a las muestras.
+### Envases
+- **Vidrio** para disolventes orgánicos; **ámbar** si el producto es sensible a la **luz**.
+- **Plástico** (polietileno) para bases fuertes y muestras sólidas, si es compatible.
+- Bolsas dobles para sólidos, cerradas con brida.
+- Cierre **hermético** si la muestra puede absorber o perder **humedad** o disolvente (crucial para KF o LOD).
+
+### Condiciones
+- Temperatura indicada (ambiente, nevera 2–8 °C, congelador).
+- Tiempo máximo entre toma y análisis, si está definido.
+
+### Cadena de custodia (*chain of custody*)
+Registro de **cada persona** que tiene la muestra y **cuándo**: quien la toma, quien la transporta, quien la recibe en el laboratorio. Con el LIMS (sistema de gestión de la información del laboratorio, *Laboratory Information Management System*) se hace escaneando la etiqueta en cada paso.
+
+### Muestras de retención (*retention samples*)
+De cada lote de API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) se guarda una muestra en el envase equivalente al de venta. Según ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*; 11.7):
+- API con **fecha de caducidad**: **1 año después de la caducidad** o **3 años después de distribuir el lote**, lo que sea **más largo**.
+- API con **fecha de re-análisis**: **3 años después de que el lote se haya distribuido por completo**.
+
+---
+
+**A fondo.** Arriba viste lo básico. Aquí sigues a una muestra de principio a fin y ves por qué importa cada firma y cada hora. Los principios de integridad de datos ya están explicados en «ALCOA+: datos en los que se puede confiar» (ALCOA+: atribuible, legible, contemporáneo, original y exacto, y además completo, coherente, duradero y disponible), en «Buenas prácticas de documentación» y en «Las normas: 21 CFR Part 11, Anexo 11 y guías de integridad de datos» (CFR: código de reglamentos federales de Estados Unidos, *Code of Federal Regulations*); el programa del laboratorio, en «LIMS: el sistema del laboratorio» (LIMS: sistema de gestión de la información del laboratorio, *Laboratory Information Management System*). Aquí solo se aplican a las muestras.
 
 ### Por qué te importa a ti, que trabajas en planta
 Tú tomas la muestra; el laboratorio de control de calidad (*quality control*, QC) te devuelve un número, y con él se decide si sigues secando, si el lote avanza o si se rechaza. Ese número solo vale si se puede demostrar que lo analizado es exactamente lo que sacaste del equipo y que no cambió por el camino. Es como una carta certificada: si falta el sello de una oficina, nadie asegura que la carta que llega es la que salió.
 
-La guía de normas de correcta fabricación de principios activos, ICH Q7, lo pide así para las muestras de proceso: debe haber procedimientos que aseguren la integridad de las muestras después de tomarlas (punto 8.35).
+La guía de normas de correcta fabricación de principios activos, ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), lo pide así para las muestras de proceso: debe haber procedimientos que aseguren la integridad de las muestras después de tomarlas (punto 8.35).
 
 ### El viaje de una muestra, paso a paso
 Una muestra pasa por muchas manos. En cada paso alguien hace algo y deja constancia: su nombre o sus iniciales, la fecha y la hora. ICH Q7 (6.14) pide que cada anotación se haga de forma indeleble, justo después de hacer la tarea, y que identifique a quien la hace.
@@ -165,15 +184,28 @@ La guía de la OMS pide criterios escritos para eliminar muestras y procedimient
 En tu planta manda siempre el procedimiento vigente (SOP): envase, plazo, condiciones, quién firma y cómo se entrega. Esta lección explica por qué existen esas reglas.
 `,
   plant: `
+Tomas una muestra para Karl Fischer del producto seco. La metes en un vial de vidrio con tapón hermético, sin dejar mucho aire, y la llevas enseguida. Si la dejas abierta, el producto absorbe humedad del ambiente y el resultado sale más alto que el real.
+
+---
+
+**A fondo.**
+
 Lote ficticio K7-2611, producto ficticio API-K7. El secadero de vacío SD-305 lleva 14 horas. La hoja de producción pide una muestra de control en proceso para medir disolvente residual, con un plazo de análisis de 4 horas desde la toma (valor de ejemplo).
 
-A las 02:15, según el reloj del panel, Victor toma la muestra por la válvula tomamuestras cerrada del secadero. Usa un vial de vidrio ámbar con tapón de rosca y sello interior, lo llena casi hasta arriba y lo cierra al momento. Allí mismo pega la etiqueta impresa del sistema del laboratorio, con el lote, el punto SD-305, la fecha, la hora 02:15 y sus iniciales. Pone el precinto numerado que pide el procedimiento y anota su número en la hoja.
+A las 02:15, según el reloj del panel, Raúl toma la muestra por la válvula tomamuestras cerrada del secadero. Usa un vial de vidrio ámbar con tapón de rosca y sello interior, lo llena casi hasta arriba y lo cierra al momento. Allí mismo pega la etiqueta impresa del sistema del laboratorio, con el lote, el punto SD-305, la fecha, la hora 02:15 y sus iniciales. Pone el precinto numerado que pide el procedimiento y anota su número en la hoja.
 
 Firma el paso de la hoja con la hora real de la toma, no con la hora prevista que figura en la instrucción (02:00). Lleva el vial al laboratorio en la caja de transporte, sin paradas. A las 02:31 lo entrega en la ventanilla de recepción. La analista comprueba que la etiqueta coincide con la solicitud, que el precinto está entero y que hay cantidad suficiente. Registra la muestra con el número de laboratorio QC-26-11873 (ficticio) y anota la hora de recepción.
 
 A las 05:40 llega el resultado: 0,6 % de disolvente frente a un límite de ejemplo del 1,0 %. El secado termina. Si alguien preguntara meses después, cada paso tiene un nombre y una hora.
 `,
   batchRecord: `
+- Hora de entrega al laboratorio (si se registra).
+- Muestras de retención del lote final: cantidad y ubicación.
+
+---
+
+**A fondo.**
+
 - Paso de muestreo: punto de toma (por ejemplo, SD-305), fecha y hora real de la toma, iniciales o firma.
 - Número de muestra o etiqueta del sistema del laboratorio, pegada o transcrita según el procedimiento.
 - Número de precinto, si el procedimiento lo exige.
@@ -183,21 +215,46 @@ A las 05:40 llega el resultado: 0,6 % de disolvente frente a un límite de ejemp
 - Si una muestra se repite: el motivo, la nueva hora de toma y la referencia a la desviación o comunicación, nunca borrar la primera.
 - En el envasado final: muestra de reserva tomada, cantidad y ubicación.
 `,
+  esencial: { minutes: 10, quiz: 3, summary: "Cómo se protege la muestra desde que se toma hasta que se analiza y se archiva." },
   terms: [
-    { es: "Cadena de custodia", en: "Chain of custody", def: "Registro continuo de quién ha tenido la muestra, cuándo y dónde, desde la toma hasta su eliminación o archivo." },
+    { es: "Frasco ámbar", en: "Amber bottle / vial", def: "Envase de vidrio oscuro que protege de la luz." },
+    { es: "Higroscópico", en: "Hygroscopic", def: "Que absorbe humedad del aire." },
+    { es: "Cadena de custodia", en: "Chain of custody", def: "Registro de quién tiene la muestra en cada momento." },
+    { es: "Muestra de retención", en: "Retention / reserve sample", def: "Muestra de cada lote guardada para análisis futuros." },
     { es: "Registro de muestreo", en: "Sampling record", def: "Documento con lote, fecha, lugar, procedimiento, envases, anomalías y firma de quien muestrea." },
     { es: "Solicitud de análisis", en: "Test request", def: "Formulario o registro electrónico que acompaña a la muestra y dice qué hay que analizar y por qué." },
     { es: "Número de registro de la muestra", en: "Sample registration number", def: "Código único que el laboratorio asigna a cada muestra al recibirla." },
     { es: "Precinto de garantía", en: "Tamper-evident seal", def: "Cierre que delata si alguien ha abierto el envase." },
     { es: "Muestra de reserva o de retención", en: "Reserve / retention sample", def: "Muestra de cada lote guardada para poder evaluarlo en el futuro; ICH Q7 pide cantidad para al menos dos análisis completos." },
     { es: "Espacio de cabeza", en: "Headspace", def: "Aire que queda en el envase por encima de la muestra; conviene que sea mínimo." },
-    { es: "Higroscópico", en: "Hygroscopic", def: "Que absorbe agua del aire." },
     { es: "Volátil", en: "Volatile", def: "Que se evapora con facilidad, como muchos disolventes." },
     { es: "Pérdida por secado", en: "Loss on drying (LOD)", def: "Porcentaje de peso que pierde una muestra al secarla." },
     { es: "Plazo de análisis", en: "Sample hold time", def: "Tiempo máximo entre la toma y el análisis, si el procedimiento lo fija." },
     { es: "Inspección de recepción", en: "Receipt inspection", def: "Comprobación visual de identidad, envase, cantidad y condiciones al llegar la muestra al laboratorio." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "Una muestra para medir agua (KF) se deja abierta 30 minutos. ¿Qué pasará probablemente?",
+      options: ["Nada","El resultado de agua saldrá más alto que el real","Saldrá más bajo","La muestra se evaporará"],
+      answer: 1,
+      explain: "Muchos productos absorben humedad del aire; por eso se usan envases herméticos.",
+    },
+    {
+      kind: "choice",
+      q: "¿Qué envase usarías para una muestra sensible a la luz?",
+      options: ["Vidrio transparente","Vidrio ámbar","Bolsa transparente","Cualquiera"],
+      answer: 1,
+      explain: "El vidrio ámbar filtra la luz que degrada el producto.",
+    },
+    {
+      kind: "number",
+      q: "Un API con fecha de re-análisis se terminó de distribuir en marzo de 2026. Según ICH Q7, ¿hasta qué año como mínimo se guarda su muestra de retención?",
+      answer: 2029,
+      tolerance: 0.0001,
+      unit: "año",
+      explain: "Con fecha de re-análisis: 3 años tras la distribución completa. Marzo de 2026 + 3 = marzo de 2029.",
+    },
     {
       kind: "number",
       q: "Tomas 5,000 g de producto seco con una pérdida por secado real del 0,30 %. El vial se queda abierto y la muestra absorbe 0,030 g de agua. ¿Qué pérdida por secado dará el análisis? Redondea a dos decimales.",
@@ -241,60 +298,35 @@ A las 05:40 llega el resultado: 0,6 % de disolvente frente a un límite de ejemp
     {
       kind: "choice",
       q: "Tomas una muestra a las 03:12, pero en la hoja la hora prevista del paso es 03:00. ¿Qué hora anotas?",
-      options: [
-        "La de 03:12, leída en el reloj de planta al tomarla",
-        "La de 03:00, porque es la que pide la instrucción",
-        "La que marque tu móvil cuando llegues al laboratorio",
-        "Ninguna, el laboratorio ya pondrá la de recepción",
-      ],
+      options: ["La de 03:12, leída en el reloj de planta al tomarla","La de 03:00, porque es la que pide la instrucción","La que marque tu móvil cuando llegues al laboratorio","Ninguna, el laboratorio ya pondrá la de recepción"],
       answer: 0,
       explain: "El registro debe ser contemporáneo y exacto: la hora real de la toma, del reloj de referencia. El plazo de análisis se cuenta desde ella.",
     },
     {
       kind: "choice",
       q: "Al llegar al laboratorio, la analista ve que el precinto de tu muestra está roto y nadie sabe por qué. ¿Qué es lo correcto?",
-      options: [
-        "Analizarla igual, porque el producto parece el mismo",
-        "Anotarlo, avisar a quien la envió y seguir el procedimiento",
-        "Poner un precinto nuevo para que el registro cuadre",
-        "Mezclarla con otra muestra del lote para tener más",
-      ],
+      options: ["Analizarla igual, porque el producto parece el mismo","Anotarlo, avisar a quien la envió y seguir el procedimiento","Poner un precinto nuevo para que el registro cuadre","Mezclarla con otra muestra del lote para tener más"],
       answer: 1,
       explain: "La guía de la OMS pide anotar sin demora cualquier daño o diferencia y consultar a quien envió la muestra. Con el precinto roto, la cadena de custodia ya no garantiza que la muestra sea la original.",
     },
     {
       kind: "choice",
       q: "Has tomado de más y te sobra producto en el vial de muestra. ¿Qué haces con el sobrante?",
-      options: [
-        "Lo devuelves al secadero para no perder rendimiento",
-        "Lo guardas en tu taquilla por si hace falta repetir",
-        "Lo gestionas como indica el procedimiento, nunca al lote",
-        "Lo juntas con la muestra de reserva del lote anterior",
-      ],
+      options: ["Lo devuelves al secadero para no perder rendimiento","Lo guardas en tu taquilla por si hace falta repetir","Lo gestionas como indica el procedimiento, nunca al lote","Lo juntas con la muestra de reserva del lote anterior"],
       answer: 2,
       explain: "La guía de muestreo de la OMS dice que las muestras nunca se devuelven al lote. El sobrante va donde diga el procedimiento, normalmente a residuos. La muestra de reserva se toma aparte, con su propio procedimiento.",
     },
     {
       kind: "choice",
       q: "Dos muestras del mismo producto (una del reactor, otra del secadero) dan resultados absurdos e invertidos. ¿Qué dato permite reconstruir mejor lo que pasó?",
-      options: [
-        "El color del rotulador usado en las etiquetas",
-        "El número de lote, que es igual en las dos muestras",
-        "La firma del jefe de turno al final de la hoja",
-        "Las horas reales de toma y el aspecto anotado de cada una",
-      ],
+      options: ["El color del rotulador usado en las etiquetas","El número de lote, que es igual en las dos muestras","La firma del jefe de turno al final de la hoja","Las horas reales de toma y el aspecto anotado de cada una"],
       answer: 3,
       explain: "Si cada toma tiene su hora real y sus observaciones (polvo o suspensión, por ejemplo), se puede saber qué muestra era cuál. El lote no distingue entre ellas.",
     },
     {
       kind: "choice",
       q: "Un compañero apunta la hora y el peso de la muestra en un papelito y los pasa a la hoja al final del turno. ¿Qué principio falla sobre todo?",
-      options: [
-        "Disponible, porque la hoja está en el archivo",
-        "Duradero, porque el papel de la hoja es bueno",
-        "Original y contemporáneo: no es el primer registro ni a tiempo",
-        "Legible, porque el papelito tiene buena letra",
-      ],
+      options: ["Disponible, porque la hoja está en el archivo","Duradero, porque el papel de la hoja es bueno","Original y contemporáneo: no es el primer registro ni a tiempo","Legible, porque el papelito tiene buena letra"],
       answer: 2,
       explain: "La guía de PIC/S prohíbe los registros temporales como trozos de papel: el dato debe anotarse en el registro oficial en el momento.",
     },

@@ -1,16 +1,44 @@
 import type { Lesson } from "./types";
 
-export const matematicasAFondo: Lesson = {
-  slug: "matematicas-a-fondo",
+export const matematicasUtiles: Lesson = {
+  slug: "matematicas-utiles",
   level: 0,
   order: 2,
-  title: "Las cuentas de planta a fondo: porcentajes, proporciones, redondeos y gráficas",
-  titleEn: "Plant calculations in depth: percentages, proportions, rounding and graphs",
-  minutes: 40,
-  summary:
-    "Decimales y la coma, fracciones y porcentajes desde cero, regla de tres directa e inversa, potencias de diez, ppm y prefijos, despejar una fórmula, redondeo y cifras significativas, medias y rangos, leer una gráfica, la calculadora y qué hacer cuando una cuenta de la hoja no cuadra.",
+  title: "Matemáticas útiles para planta",
+  titleEn: "Basic plant math",
+  minutes: 39,
+  summary: "Decimales y la coma, fracciones y porcentajes desde cero, regla de tres directa e inversa, potencias de diez, ppm y prefijos, despejar una fórmula, redondeo y cifras significativas, medias y rangos, leer una gráfica, la calculadora y qué hacer cuando una cuenta de la hoja no cuadra.",
   body: `
-En «Matemáticas útiles para planta» viste las cuatro herramientas básicas. Aquí se practican despacio, con todos los pasos y muchos ejemplos de planta. Tapa cada solución e inténtalo antes.
+En planta casi todas las cuentas se reducen a **cuatro herramientas**.
+
+### 1. Regla de tres (*rule of three*)
+Si 10 kg de producto necesitan 50 L de disolvente, ¿cuántos litros necesitan 14 kg?
+
+> 10 kg ocupan 50 L
+> 14 kg ocupan x L
+>
+> x = 14 × 50 / 10 = **70 L**
+
+Siempre que dos cantidades crecen a la vez (más producto, más disolvente), sirve la regla de tres.
+
+### 2. Porcentajes (*percentages*)
+Un porcentaje es "partes de cada 100".
+- El 15 % de 200 kg es 200 × 15 / 100 = **30 kg**.
+- Si de 80 kg esperados obtienes 68 kg, el rendimiento es 68 / 80 × 100 = **85 %**.
+
+### 3. Notación científica (*scientific notation*)
+Sirve para números muy grandes o muy pequeños:
+- 0,0005 = 5 × 10⁻⁴ (el exponente dice cuántos puestos se mueve la coma: positivo, a la derecha, para números grandes; negativo, a la izquierda, para números pequeños)
+- 6 000 000 = 6 × 10⁶
+
+La verás en analíticas: "impureza 3 × 10⁻² %" significa 0,03 %.
+
+### 4. Redondeo y cifras significativas (*rounding, significant figures*)
+Registra **siempre el valor tal y como lo da el equipo**. Si la báscula marca 25,37 kg, se escribe 25,37 kg, no 25,4 kg. Solo se redondea cuando el procedimiento lo indica, y con su regla.
+
+---
+
+**A fondo.** Arriba viste las cuatro herramientas básicas. Aquí se practican despacio, con todos los pasos y muchos ejemplos de planta. Tapa cada solución e inténtalo antes.
 
 ### Los decimales y la coma
 En 12,5 kg hay 12 kilos y medio más; lo que los separa es el **separador decimal** (*decimal separator*). El Real Decreto 2032/2009, de unidades legales de medida, admite la coma o el punto, prefiere la coma y pide que, entre +1 y −1, el separador vaya precedido de cero: **0,25**, nunca «,25».
@@ -82,7 +110,7 @@ Dos cantidades son **directamente proporcionales** (*directly proportional*) si,
 
 **Ejemplo 5. Mezcla 3:1.** 600 L de heptano y acetato de etilo «3:1 en volumen» son 4 partes de 600 / 4 = 150 L: **450 L** de heptano y **150 L** de acetato de etilo.
 
-**Cuándo no es proporcional.** La regla de tres solo vale si la relación es una recta. No lo es en la **pérdida de carga** de una tubería, que crece más o menos con el cuadrado del caudal («Fluidos a fondo»); en los **ciclos de inertización**, donde cada ciclo multiplica el oxígeno por el mismo factor («Inertización a fondo: por qué, cuánto y cómo se calcula»); ni en el **secado**, donde las últimas décimas de humedad son las más lentas («El secado a fondo»).
+**Cuándo no es proporcional.** La regla de tres solo vale si la relación es una recta. No lo es en la **pérdida de carga** de una tubería, que crece más o menos con el cuadrado del caudal («Fluidos a fondo»); en los **ciclos de inertización**, donde cada ciclo multiplica el oxígeno por el mismo factor («Carga de materiales e inertización»); ni en el **secado**, donde las últimas décimas de humedad son las más lentas («Secaderos»).
 
 ### Potencias de diez y notación científica
 Una **potencia de diez** (*power of ten*) dice cuántos ceros: 10³ = 1000, y un exponente negativo es dividir: 10⁻³ = 0,001. En **notación científica** (*scientific notation*) se escribe un número entre 1 y 10 por una potencia de diez: 2 500 000 = 2,5 × 10⁶ y 0,00035 = 3,5 × 10⁻⁴. Multiplicar por 10ⁿ mueve la coma n puestos a la derecha; por 10⁻ⁿ, a la izquierda.
@@ -111,13 +139,13 @@ Cinco conversiones:
 ### Despejar una incógnita
 **Despejar** (*to solve for*) es dejar sola la letra que no conoces. Una fórmula es una balanza en equilibrio: lo que hagas a un lado, hazlo al otro. Lo que **multiplica** pasa al otro lado **dividiendo**, lo que **divide** pasa **multiplicando** y lo que **suma** pasa **restando**.
 
-**Ejemplo 1. Q = m × cp × ΔT, despejar m.** Q es el calor que se da o se quita (en kJ); m, la masa; ΔT, cuántos grados sube o baja, y cp, el **calor específico** (*specific heat capacity*): la energía que hace falta para subir un grado un kilo de esa sustancia. Lo verás explicado despacio en «Energía, calor y temperatura: julios, kilovatios y calor específico», y la fórmula vuelve en «Calor de reacción y reacciones descontroladas» y en «Intercambio de calor y frío a fondo». ¿Cuánta agua (cp = 4,18 kJ/(kg·K)) calientas 25 °C con 50 000 kJ? Partes de m × 4,18 × 25 = 50 000. El 4,18 y el 25 pasan dividiendo: m = 50 000 / 104,5 = 478,47… = **478,5 kg**.
+**Ejemplo 1. Q = m × cp × ΔT, despejar m.** Q es el calor que se da o se quita (en kJ); m, la masa; ΔT, cuántos grados sube o baja, y cp, el **calor específico** (*specific heat capacity*): la energía que hace falta para subir un grado un kilo de esa sustancia. Lo verás explicado despacio en «Energía, calor y temperatura: julios, kilovatios y calor específico», y la fórmula vuelve en «Calor de reacción y reacciones descontroladas» y en «Intercambio de calor y frío». ¿Cuánta agua (cp = 4,18 kJ/(kg·K)) calientas 25 °C con 50 000 kJ? Partes de m × 4,18 × 25 = 50 000. El 4,18 y el 25 pasan dividiendo: m = 50 000 / 104,5 = 478,47… = **478,5 kg**.
 
 **Ejemplo 2. Despejar cp.** Con 30 000 kJ, 600 kg de un líquido suben 20 °C (valores de ejemplo): cp = Q / (m × ΔT) = 30 000 / 12 000 = **2,5 kJ/(kg·K)**.
 
 **Ejemplo 3. Densidad = m / V** («Densidad: de litros a kilos»). Para 200 kg de tolueno (0,87 kg/L): V pasa multiplicando y la densidad dividiendo, V = 200 / 0,87 = **229,9 L**. La masa de 150 L de acetona (0,79 kg/L): m = 150 × 0,79 = **118,5 kg**.
 
-**Ejemplo 4. C1 · V1 = C2 · V2** («Disoluciones y solubilidad a fondo»). Tienes 20 L a 30 g/L. Para dejarla a 5 g/L: V2 = 30 × 20 / 5 = **120 L**. Si la llevas a 80 L: C2 = 30 × 20 / 80 = **7,5 g/L**.
+**Ejemplo 4. C1 · V1 = C2 · V2** («Disoluciones y concentración»). Tienes 20 L a 30 g/L. Para dejarla a 5 g/L: V2 = 30 × 20 / 5 = **120 L**. Si la llevas a 80 L: C2 = 30 × 20 / 80 = **7,5 g/L**.
 
 **Compruébalo** en la fórmula: 478,5 × 4,18 × 25 = 50 003 kJ, casi los 50 000.
 
@@ -135,7 +163,7 @@ Algunas normas tratan el 5 exacto de otra manera; vale la regla de tu procedimie
 
 **No redondees en los pasos intermedios.** Si en la receta redondeas el factor 1,3125 a 1,3, salen 286 L de metanol en vez de 288,75 L. Se calcula con todo y se redondea solo el resultado final, a los decimales que pida la hoja.
 
-**Para comparar con una especificación.** ICH Q3A(R2), la guía de impurezas en principios activos nuevos, pide dar los resultados con dos decimales por debajo del 1,0 % y con uno desde el 1,0 %, con las reglas convencionales de redondeo. La nota 2 de su anexo 2 añade que, para ver si se supera un umbral en %, el resultado se redondea **a los mismos decimales que el umbral** y se compara directamente. En sus ejemplos, con un umbral del 0,10 %, un resultado bruto de 0,0963 % se informa como 0,10 % y no lo supera; con uno del 0,15 %, un 0,1649 % se informa como 0,16 % y sí lo supera. Ese redondeo lo hace el laboratorio según su método («Cálculo y expresión de resultados»).
+**Para comparar con una especificación.** ICH Q3A(R2) (del Consejo Internacional de Armonización, *International Council for Harmonisation*), la guía de impurezas en principios activos nuevos, pide dar los resultados con dos decimales por debajo del 1,0 % y con uno desde el 1,0 %, con las reglas convencionales de redondeo. La nota 2 de su anexo 2 añade que, para ver si se supera un umbral en %, el resultado se redondea **a los mismos decimales que el umbral** y se compara directamente. En sus ejemplos, con un umbral del 0,10 %, un resultado bruto de 0,0963 % se informa como 0,10 % y no lo supera; con uno del 0,15 %, un 0,1649 % se informa como 0,16 % y sí lo supera. Ese redondeo lo hace el laboratorio según su método («Cálculo y expresión de resultados»).
 
 **En el registro, lo que marca el instrumento.** El vocabulario internacional de metrología (VIM) define la **resolución de un dispositivo visualizador** (*resolution of a displaying device*) como la menor diferencia entre indicaciones que se puede distinguir con sentido. Si la báscula muestra décimas y marca 125,3 kg, se anota **125,3 kg**: ni 125 (pierdes información) ni 125,30 (inventas una cifra). Si marca 125,0, se escribe 125,0. ICH Q7 pide que la hoja recoja los resultados reales de los parámetros críticos y los pesos y medidas de cada material.
 
@@ -149,7 +177,7 @@ En un mantenimiento a 60–65 °C anotas la temperatura de masa cada 15 minutos 
 **La media sola no basta**: puede esconder un pico de 66 °C; por eso se miran el máximo y el mínimo. Cuánto se separan los valores de la media lo mide la **desviación típica** (*standard deviation*), que verás en «Cálculo y expresión de resultados».
 
 ### Leer una gráfica
-Antes que la curva, mira los **ejes** (*axes*): qué magnitud, qué **unidades** y qué **escala**. Un eje que no empieza en cero exagera los cambios. Las tendencias en pantalla se explican en «El sistema de control a fondo: pantallas, recetas y registro electrónico»; aquí, solo las cuentas.
+Antes que la curva, mira los **ejes** (*axes*): qué magnitud, qué **unidades** y qué **escala**. Un eje que no empieza en cero exagera los cambios. Las tendencias en pantalla se explican en «DCS, PLC, SCADA y recetas»; aquí, solo las cuentas.
 
 - **Pendiente** (*slope*) = (y2 − y1) / (x2 − x1). Si el eje horizontal es el tiempo, es una **velocidad de cambio**: grados por minuto, humedad por hora.
 - **Interpolar** (*to interpolate*) es estimar un valor entre dos puntos suponiendo que entre ellos la curva es recta: y = y1 + (y2 − y1) × (x − x1) / (x2 − x1).
@@ -168,7 +196,7 @@ Antes que la curva, mira los **ejes** (*axes*): qué magnitud, qué **unidades**
 
 Errores típicos: coma por punto, dividir al revés (182 / 167,4), mezclar gramos y kilos y no mirar el signo.
 
-### Las cuentas en GMP: se hacen y se verifican
+### Las cuentas en GMP (buenas prácticas de fabricación): se hacen y se verifican
 ICH Q7, la guía de buenas prácticas para principios activos, pide que la instrucción maestra incluya la cuenta de cada carga para cada tamaño de lote cuando la cantidad no es fija; que las pesadas y medidas críticas tengan un testigo o un control equivalente; que en la hoja firmen quien hace y quien supervisa o comprueba cada paso crítico; y que se compare el rendimiento real con el esperado. De ahí las casillas «calculado por» y «verificado por»: quien verifica rehace la cuenta.
 
 **Si una cuenta de la hoja no te cuadra**:
@@ -176,11 +204,19 @@ ICH Q7, la guía de buenas prácticas para principios activos, pide que la instr
 1. No la corrijas por tu cuenta ni sigas con «tu» número.
 2. Rehazla despacio: quizá el error es tuyo.
 3. Si sigue sin cuadrar, para ese paso y avisa a tu responsable.
-4. La corrección se hace como pide ICH Q7: con fecha y firma, dejando legible lo escrito. Lo que se aparte de lo previsto se documenta («Desviaciones y CAPA a fondo»).
+4. La corrección se hace como pide ICH Q7: con fecha y firma, dejando legible lo escrito. Lo que se aparte de lo previsto se documenta («Desviaciones, investigaciones y CAPA»).
 
 En planta manda siempre el procedimiento vigente (SOP): cuántos decimales, qué regla de redondeo y quién verifica lo dice él.
 `,
   plant: `
+La hoja dice: *"Cargar 6,0 L de agua por cada kg de producto húmedo"*. Tu producto húmedo pesa 42,8 kg.
+
+42,8 × 6,0 = **256,8 L** de agua. Ese número lo calculas tú (o lo calcula el sistema) y un segundo operador lo verifica.
+
+---
+
+**A fondo.**
+
 Lote ficticio HB-118 del intermedio ficticio TZ-40 en el reactor RX-210. La receta está escrita para 40 kg de materia prima y pide 220 L de metanol; hoy la materia prima pesada en la báscula BS-06 es de 52,5 kg (valores de ejemplo).
 
 Laura, operadora del turno, calcula el factor de escala: 52,5 / 40 = 1,3125. Para ir más deprisa lo redondea a 1,3 y anota 286 L de metanol.
@@ -192,6 +228,15 @@ El jefe de turno revisa la hoja: el procedimiento pide calcular con el factor co
 Al final del turno, Marcos comprueba también el rendimiento de la etapa: 167,4 kg obtenidos frente a 182 kg esperados, un 92,0 %, dentro del intervalo esperado que da la hoja. Lo anota con su firma en «verificado por».
 `,
   batchRecord: `
+- Cálculos de cargas escalados al tamaño real del lote.
+- Rendimiento (%) al final de cada etapa.
+- Casillas de "calculado por" y "verificado por".
+- Valores con las cifras decimales que exige el procedimiento.
+
+---
+
+**A fondo.**
+
 - Cálculos de cargas escalados al tamaño real del lote, con el factor de escala completo y el resultado con los decimales que pide la casilla.
 - Casillas de «calculado por» y «verificado por», con firma y fecha: quien verifica rehace la cuenta.
 - Pesadas y lecturas de caudalímetro tal como las da el instrumento, con su unidad y sin redondear de más ni de menos.
@@ -202,10 +247,14 @@ Al final del turno, Marcos comprueba también el rendimiento de la etapa: 167,4 
 - Correcciones con raya que deja leer el valor original, fecha, firma y motivo; nunca tachones ni corrector.
 - Referencia a la desviación si una cuenta o una lectura no cuadra con lo previsto.
 `,
+  esencial: { minutes: 12, quiz: 2, summary: "Regla de tres, porcentajes, notación científica y redondeo: las cuentas que vas a hacer cada día." },
   terms: [
+    { es: "Regla de tres", en: "Rule of three", def: "Método para calcular un valor desconocido a partir de una proporción conocida." },
+    { es: "Porcentaje", en: "Percentage", def: "Cantidad expresada en partes por cada 100." },
+    { es: "Rendimiento", en: "Yield", def: "Cantidad obtenida frente a la esperada, normalmente en %." },
+    { es: "Cifras significativas", en: "Significant figures", def: "Dígitos de un valor que tienen sentido según la precisión de la medida." },
     { es: "Separador decimal", en: "Decimal separator", def: "Signo que separa la parte entera de la decimal; en España, preferiblemente la coma." },
     { es: "Fracción", en: "Fraction", def: "División escrita como dos números con una raya; 3/4 es 3 entre 4." },
-    { es: "Porcentaje", en: "Percentage", def: "Partes de cada cien; el símbolo % equivale a 0,01." },
     { es: "Punto porcentual", en: "Percentage point", def: "Diferencia entre dos porcentajes; de 0,08 % a 0,12 % hay 0,04 puntos." },
     { es: "Proporcionalidad directa", en: "Direct proportionality", def: "Relación en que si una cantidad se duplica, la otra también." },
     { es: "Proporcionalidad inversa", en: "Inverse proportionality", def: "Relación en que si una cantidad se duplica, la otra se reduce a la mitad." },
@@ -214,11 +263,25 @@ Al final del turno, Marcos comprueba también el rendimiento de la etapa: 167,4 
     { es: "Partes por millón", en: "Parts per million (ppm)", def: "Una parte de cada millón, 10⁻⁶; en masa, 1 mg por kg." },
     { es: "Despejar", en: "To solve for", def: "Reordenar una fórmula para dejar sola la incógnita." },
     { es: "Redondeo", en: "Rounding", def: "Quitar cifras del final de un número según una regla, una sola vez y al final." },
-    { es: "Cifras significativas", en: "Significant figures", def: "Cifras de un valor que dicen algo de la medida; los ceros de la izquierda no cuentan." },
     { es: "Rango", en: "Range", def: "Diferencia entre el valor máximo y el mínimo de una serie." },
     { es: "Pendiente", en: "Slope", def: "Cuánto cambia el eje vertical por cada unidad del horizontal; con el tiempo, una velocidad." },
   ],
   quiz: [
+    {
+      kind: "number",
+      q: "Por cada 1 kg de reactivo se cargan 8 L de metanol. ¿Cuántos litros cargas para 12,5 kg?",
+      answer: 100,
+      tolerance: 0.01,
+      unit: "L",
+      explain: "12,5 × 8 = 100 L.",
+    },
+    {
+      kind: "choice",
+      q: "La báscula marca 18,46 kg. ¿Qué anotas en la hoja?",
+      options: ["18,5 kg","18 kg","18,46 kg","Lo que diga el compañero"],
+      answer: 2,
+      explain: "Se registra el valor exacto que muestra el equipo (dato original y preciso: principios ALCOA+, que verás en el nivel 20).",
+    },
     {
       kind: "number",
       q: "Descargas 180 kg de torta húmeda y el laboratorio da una pérdida por secado del 15 %. ¿Cuántos kilos de disolvente lleva la torta?",
@@ -286,24 +349,14 @@ Al final del turno, Marcos comprueba también el rendimiento de la etapa: 167,4 
     {
       kind: "choice",
       q: "El umbral de una impureza es 0,15 % y el valor bruto calculado es 0,154 %. Siguiendo la regla de la nota 2 del anexo 2 de ICH Q3A, ¿qué se concluye?",
-      options: [
-        "Que lo supera, porque 0,154 es mayor que 0,150",
-        "Que no lo supera: redondeado a dos decimales es 0,15 %",
-        "Que lo supera, porque 0,154 se redondea siempre hacia arriba",
-        "Que no se puede comparar hasta repetir el análisis entero",
-      ],
+      options: ["Que lo supera, porque 0,154 es mayor que 0,150","Que no lo supera: redondeado a dos decimales es 0,15 %","Que lo supera, porque 0,154 se redondea siempre hacia arriba","Que no se puede comparar hasta repetir el análisis entero"],
       answer: 1,
       explain: "El resultado se redondea a los mismos decimales que el umbral (0,154 a 0,15 %) y se compara directamente: 0,15 no supera 0,15. El redondeo lo hace el laboratorio según su método.",
     },
     {
       kind: "choice",
       q: "Al verificar la hoja ves que tu compañero ha calculado 286 L de metanol con un factor redondeado, y a ti te sale 288,75 L. ¿Qué haces?",
-      options: [
-        "Avisas a tu compañero y al responsable antes de cargar",
-        "Tachas su número y escribes el tuyo encima sin decir nada",
-        "Firmas la casilla, porque la diferencia es muy pequeña",
-        "Cargas tu valor y dejas la hoja como estaba para no liarla",
-      ],
+      options: ["Avisas a tu compañero y al responsable antes de cargar","Tachas su número y escribes el tuyo encima sin decir nada","Firmas la casilla, porque la diferencia es muy pequeña","Cargas tu valor y dejas la hoja como estaba para no liarla"],
       answer: 0,
       explain: "Una cuenta que no cuadra no se corrige por tu cuenta: se avisa, se corrige según el procedimiento con fecha, firma y el valor original legible, y solo entonces se carga.",
     },

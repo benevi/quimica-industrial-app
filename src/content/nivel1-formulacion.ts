@@ -3,21 +3,20 @@ import type { Lesson } from "./types";
 export const formulacionInorganicaAFondo: Lesson = {
   slug: "formulacion-inorganica-a-fondo",
   level: 2,
-  order: 13.2,
+  order: 9,
   title: "Nombrar y escribir compuestos inorgánicos a fondo: de la etiqueta a la fórmula",
   titleEn: "Inorganic nomenclature in depth",
-  minutes: 38,
-  summary:
-    "Cómo se pasa del nombre de una etiqueta a la fórmula y de la fórmula al nombre: iones de planta y laboratorio, prefijos multiplicadores, números de oxidación entre paréntesis, óxidos, hidruros, hidróxidos, oxoácidos, sales e hidrogenosales, hidratos y los nombres comerciales que engañan, como lejía, lejía de sosa o bicarbonato.",
+  minutes: 30,
+  summary: "Cómo se pasa del nombre de una etiqueta a la fórmula y de la fórmula al nombre: iones de planta y laboratorio, prefijos multiplicadores, números de oxidación entre paréntesis, óxidos, hidruros, hidróxidos, las sales con oxígeno más comunes y los nombres comerciales que engañan, como lejía, lejía de sosa o bicarbonato.",
   body: `
-En «Átomos y tabla periódica a fondo: de qué está hecho todo» viste qué es un ion y cómo se cuentan los átomos de una fórmula con paréntesis. En «Oxidación y reducción a fondo: hidrogenaciones, oxidantes y corrosión» aprendiste a calcular números de oxidación con cinco reglas (el oxígeno suele valer −2, el hidrógeno +1 y todo suma la carga total). Aquí juntas las dos cosas para hacer lo que haces cada día delante de un saco o un bidón: leer un nombre y saber qué fórmula hay dentro, o al revés.
+En «Átomos y tabla periódica» viste qué es un ion y cómo se cuentan los átomos de una fórmula con paréntesis. En «Oxidación y reducción» aprendiste a calcular números de oxidación con cinco reglas (el oxígeno suele valer −2, el hidrógeno +1 y todo suma la carga total). Aquí juntas las dos cosas para hacer lo que haces cada día delante de un saco o un bidón: leer un nombre y saber qué fórmula hay dentro, o al revés.
 
 ### Parte 1. Por qué hace falta un idioma común
 Un mismo producto puede aparecer con tres nombres. El hidróxido de sodio, NaOH, figura en su ficha internacional de seguridad química (*International Chemical Safety Card*, ICSC 0360, de la Organización Internacional del Trabajo, traducida por el Instituto Nacional de Seguridad y Salud en el Trabajo, INSST) también como «sosa cáustica», «hidrato de sodio» y «lejía de sosa». Si en la hoja de producción (*batch record*) pone un nombre y en la etiqueta otro, tienes que saber si son la misma sustancia o no.
 
 Para eso existe la **nomenclatura** (*nomenclature*): reglas para que cada nombre corresponda a una sola fórmula. Las reglas internacionales las fija la Unión Internacional de Química Pura y Aplicada, la IUPAC (*International Union of Pure and Applied Chemistry*), y el currículo oficial de Física y Química de 1.º de Bachillerato (Real Decreto 243/2022) pide nombrar y formular sustancias simples, iones y compuestos inorgánicos con ellas. Esta lección explica las reglas tal como se usan en los nombres en español de las fichas ICSC; el texto completo de la IUPAC no se ha podido consultar, así que solo se cuenta lo que esas fichas confirman.
 
-**Inorgánico** (*inorganic*) quiere decir, para esta lección, los compuestos sin esqueleto de carbono: sales, ácidos minerales, bases, óxidos. Las moléculas orgánicas tienen su propia lección: «Química orgánica a fondo: leer una fórmula y entender su nombre».
+**Inorgánico** (*inorganic*) quiere decir, para esta lección, los compuestos sin esqueleto de carbono: sales, ácidos minerales, bases, óxidos. Las moléculas orgánicas tienen su propia lección: «El carbono y las fórmulas orgánicas».
 
 ### Parte 2. La regla de oro: positivo delante en la fórmula, negativo delante en el nombre
 Casi todo compuesto inorgánico se piensa como una parte positiva (catión) y una negativa (anión) que se atraen. Dos normas de escritura:
@@ -76,7 +75,7 @@ Ejemplos de las fichas: dióxido de carbono, CO₂ (ICSC 0021); trióxido de azu
 3. Nombre: cloruro de hierro(II), o dicloruro de hierro, o cloruro ferroso.
 4. En FeCl₃ el hierro vale +3: cloruro de hierro(III), cloruro férrico.
 
-Son dos sustancias distintas. En «Oxidación y reducción a fondo» viste que el ácido clorhídrico que ataca el acero forma justamente FeCl₂.
+Son dos sustancias distintas. En «Oxidación y reducción» viste que el ácido clorhídrico que ataca el acero forma justamente FeCl₂.
 
 **Ejercicio resuelto 2. Escribe la fórmula del óxido de hierro(III).**
 
@@ -106,66 +105,19 @@ Un **hidróxido** (*hydroxide*) es un catión metálico con iones OH⁻. Uno por
 
 **Cal viva y cal apagada no son lo mismo.** La cal viva es CaO, un óxido; la apagada, Ca(OH)₂, un hidróxido. Según su ficha, el óxido de calcio reacciona con el agua generando calor suficiente para inflamar materiales combustibles, y nunca se le echa agua encima. Confundirlas en un pedido no es un error de nombre: es un riesgo.
 
-### Parte 7. Oxoácidos y oxoaniones: la familia del cloro
-Un **oxoácido** (*oxoacid*) tiene hidrógeno, un elemento central y oxígeno: H₂SO₄, HNO₃, H₃PO₄. Si pierde sus hidrógenos como H⁺, queda un **oxoanión** (*oxoanion*): sulfato SO₄²⁻, nitrato NO₃⁻, fosfato PO₄³⁻. Cada H⁺ que se va deja una carga negativa.
+### Parte 7. Sales con oxígeno que verás en planta
+Muchas sales llevan un anión con oxígeno (un **oxoanión**, *oxoanion*). El nombre del anión acaba en **-ato** o en **-ito**, y el prefijo **hipo-** indica menos oxígeno. Si el ácido de partida tenía varios hidrógenos y la sal conserva alguno, es una **hidrogenosal** (*hydrogen salt*): el hidrógeno se nombra delante y pegado, como en hidrogenocarbonato. Estas son las que más se ven en planta, con su ficha internacional de seguridad química (ICSC):
 
-El mismo elemento central puede llevar más o menos oxígeno. Los nombres tradicionales, que usan las fichas y las etiquetas, siguen un patrón. Mira el cloro, con cuatro oxoaniones, cada uno en una ficha ICSC como sal de sodio:
-
-| Ácido | Anión | Nombre del anión | Sal de sodio (ficha) | Número de oxidación del Cl |
-|---|---|---|---|---|
-| HClO, ácido hipocloroso | ClO⁻ | Hipoclorito | NaClO (0482) | +1 |
-| HClO₂, ácido cloroso | ClO₂⁻ | Clorito | NaClO₂ (1045) | +3 |
-| HClO₃, ácido clórico | ClO₃⁻ | Clorato | NaClO₃ (1117) | +5 |
-| HClO₄, ácido perclórico | ClO₄⁻ | Perclorato | Ácido en ficha 1006 | +7 |
-
-Las fichas lo confirman: el clorito de sodio es la «sal de sodio del ácido cloroso» y el clorato, la «sal sódica del ácido clórico».
-
-**El patrón, en una frase de clase:** el ácido terminado en **-oso** da un anión en **-ito**, y el terminado en **-ico** da uno en **-ato** («el oso toca el pito y el perico toca el silbato»). **Hipo-** quiere decir «aún menos oxígeno» y **per-**, «aún más».
-
-**La misma lógica en otros elementos.** El cálculo del número de oxidación es el de siempre; aquí lo hago con el azufre del sulfito, SO₃²⁻: S + 3 × (−2) = −2, así que S = +4.
-
-| Ácido | Anión | Número de oxidación del elemento central |
+| Fórmula | Nombre | Para qué se usa en planta |
 |---|---|---|
-| H₂SO₄, sulfúrico | Sulfato, SO₄²⁻ | S +6 |
-| H₂SO₃, sulfuroso | Sulfito, SO₃²⁻ | S +4 |
-| HNO₃, nítrico | Nitrato, NO₃⁻ | N +5 |
-| HNO₂, nitroso | Nitrito, NO₂⁻ | N +3 |
-| H₂CO₃, carbónico | Carbonato, CO₃²⁻ | C +4 |
-| H₃PO₄, fosfórico | Fosfato, PO₄³⁻ | P +5 |
+| NaClO | Hipoclorito de sodio (ICSC 0482), la lejía | Limpieza |
+| K₂CO₃ | Carbonato de potasio (ICSC 1588) | Base: neutraliza ácidos |
+| NaHCO₃ | Hidrogenocarbonato de sodio, bicarbonato (ICSC 1044) | Neutralizar ácidos con suavidad |
+| KMnO₄ | Permanganato de potasio (ICSC 0672) | Oxidante |
 
-La ficha del nitrito de sodio, NaNO₂ (ICSC 1120), lo llama «sal sódica del ácido nitroso»: -oso con -ito. Dos aniones con metal que verás como oxidantes: **permanganato**, MnO₄⁻ (Mn +7, «Oxidación y reducción a fondo»), y **dicromato**, Cr₂O₇²⁻ (Cr: 2 × Cr + 7 × (−2) = −2, Cr = +6, el «(VI)» del nombre de su ficha).
+**Bicarbonato y carbonato no se cambian uno por otro.** Los dos neutralizan ácidos soltando dióxido de carbono, pero en cantidades distintas: Na₂CO₃ + 2 HCl da 2 NaCl + H₂O + CO₂, y NaHCO₃ + HCl da NaCl + H₂O + CO₂. Un carbonato neutraliza dos HCl y un bicarbonato, uno.
 
-**Un nombre que rompe el patrón.** El tiosulfato de sodio, Na₂S₂O₃ (ICSC 1138), tiene como sinónimo antiguo «hiposulfito de sodio». No es un sulfito con menos oxígeno: es otra sustancia. Los nombres viejos no siempre siguen la regla; manda la fórmula.
-
-**Ejercicio resuelto 3. Número de oxidación del cloro en el clorato de sodio, NaClO₃.**
-
-1. Na vale +1; cada O, −2; la sustancia es neutra.
-2. +1 + Cl + 3 × (−2) = 0.
-3. Cl = 6 − 1 = **+5**. Coincide con la tabla: -ato del ácido -ico.
-
-### Parte 8. Oxisales e hidrogenosales
-Una **oxisal** (*oxosalt*) es un catión con un oxoanión: sulfato de sodio, Na₂SO₄; carbonato de potasio, K₂CO₃ (ICSC 1588, «carbonato de dipotasio»); nitrato de sodio, NaNO₃ (ICSC 0185, la «sal de Chile»); permanganato de potasio, KMnO₄ (ICSC 0672).
-
-Si el ácido tenía varios hidrógenos y solo pierde una parte, el anión conserva hidrógeno: es una **hidrogenosal** (*hydrogen salt*, *acid salt*). El hidrógeno se nombra delante y pegado:
-
-| Fórmula | Nombre sistemático | Nombre que verás en la etiqueta |
-|---|---|---|
-| NaHCO₃ | Hidrogenocarbonato de sodio | Bicarbonato de sodio (ICSC 1044) |
-| NaHSO₃ | Hidrogenosulfito de sodio | Bisulfito de sodio, sulfito ácido de sodio (ICSC 1134) |
-| NaH₂PO₄ | Dihidrogenofosfato de sodio | (sin ficha consultada) |
-
-Los nombres de las dos primeras filas salen de sus fichas. El de la tercera se ha construido con la misma regla y no se ha comprobado en una ficha: tómalo como ejemplo de cómo funciona.
-
-**Bicarbonato y carbonato no se cambian uno por otro.** Los dos neutralizan ácidos soltando dióxido de carbono (lo dice la ficha del bicarbonato), pero en cantidades distintas:
-
-- Na₂CO₃ + 2 HCl da 2 NaCl + H₂O + CO₂ (un carbonato neutraliza dos HCl).
-- NaHCO₃ + HCl da NaCl + H₂O + CO₂ (un bicarbonato neutraliza un HCl).
-
-**Sales de amonio.** El catión NH₄⁺ se porta como un metal: cloruro de amonio, NH₄Cl (ICSC 1051); sulfato de amonio, (NH₄)₂SO₄.
-
-**Hidratos.** Muchas sales cristalizan con agua dentro del cristal. La fórmula la añade tras un punto y el nombre con un prefijo: el sulfato de hierro(II) heptahidratado es FeSO₄·7H₂O (la base de datos del NIST, el instituto de metrología de Estados Unidos, lo registra como sal de hierro(2+) del ácido sulfúrico, heptahidrato, 1:1:7). La palabra **anhidro** (*anhydrous*) significa «sin agua»: varias fichas la llevan en el título, como la del carbonato de sodio. Para un principio activo, la misma idea se llama solvato o hidrato y se explica en «Polimorfismo, sales y solvatos a fondo: el mismo producto en distintas formas sólidas».
-
-### Parte 9. Nombres comerciales que engañan
+### Parte 8. Nombres comerciales que engañan
 | En la etiqueta o en la conversación | Qué es | Fórmula | Fuente |
 |---|---|---|---|
 | Lejía | Hipoclorito de sodio en disolución | NaClO | ICSC 0482 |
@@ -177,10 +129,10 @@ Los nombres de las dos primeras filas salen de sus fichas. El de la tercera se h
 | Bicarbonato | Hidrogenocarbonato de sodio | NaHCO₃ | ICSC 1044 |
 | Cal viva / cal apagada | Óxido / hidróxido de calcio | CaO / Ca(OH)₂ | ICSC 0409 y 0408 |
 
-La trampa más peligrosa es la primera pareja: «lejía» y «lejía de sosa» comparten palabra pero son sustancias distintas. Y la lejía con un ácido desprende cloro, como explica «Ácidos, bases y pH a fondo: medir, ajustar y neutralizar sin riesgos». Ante la duda, no te fíes del nombre comercial: busca la fórmula y el número CAS (el registro del *Chemical Abstracts Service*, un código único para cada sustancia) de la etiqueta y compáralos con la hoja.
+La trampa más peligrosa es la primera pareja: «lejía» y «lejía de sosa» comparten palabra pero son sustancias distintas. Y la lejía con un ácido desprende cloro, como explica «Ácidos, bases y pH». Ante la duda, no te fíes del nombre comercial: busca la fórmula y el número CAS (el registro del *Chemical Abstracts Service*, un código único para cada sustancia) de la etiqueta y compáralos con la hoja.
 
-### Parte 10. De la fórmula a la masa molar
-Saber la fórmula exacta importa porque de ella sale la **masa molar** (*molar mass*) con la que se calculan las cargas, como viste en «El mol a fondo: contar moléculas pesando, paso a paso». Uso valores redondeados: H 1; C 12; N 14; O 16; Na 23; S 32; Cl 35,5; K 39,1; Mn 54,9; Fe 55,8.
+### Parte 9. De la fórmula a la masa molar
+Saber la fórmula exacta importa porque de ella sale la **masa molar** (*molar mass*) con la que se calculan las cargas, como viste en «El mol: contar moléculas pesando». Uso valores redondeados: H 1; C 12; N 14; O 16; Na 23; S 32; Cl 35,5; K 39,1; Mn 54,9; Fe 55,8.
 
 **Ejemplo 1. Permanganato de potasio, KMnO₄.** 39,1 + 54,9 + 4 × 16 = 39,1 + 54,9 + 64 = **158 g/mol**. Su ficha da 158.
 
@@ -195,7 +147,7 @@ Si la hoja pide carbonato y cargas la misma masa de bicarbonato, neutralizas bas
 
 **Ejemplo 4. Anhidro frente a hidratado.** FeSO₄: 55,8 + 32 + 64 = 151,8 g/mol. FeSO₄·7H₂O: 151,8 + 7 × 18 = **277,8 g/mol**. Si una receta está hecha con la sal anhidra y se carga la misma masa de la hidratada, entra un 45 % menos de sulfato de hierro (151,8 / 277,8 = 0,55).
 
-### Parte 11. Cómo comprobarlo en planta, en cinco pasos
+### Parte 10. Cómo comprobarlo en planta, en cinco pasos
 1. Lee el nombre de la hoja y escribe la fórmula que esperas (cargas que suman cero).
 2. Compara con la fórmula y el número CAS de la etiqueta: el CAS identifica la sustancia aunque cambie el nombre.
 3. Fíjate en las palabras pequeñas: anhidro o hidratado, hidrogeno- o bi-, hipo- o per-, (II) o (III), «de sosa».
@@ -231,7 +183,6 @@ Al final del lote, en el secadero SD-418, revisa que la etiqueta del producto ll
     { es: "Peróxido", en: "Peroxide", def: "Compuesto con el grupo O₂²⁻, dos oxígenos unidos a −1 cada uno, como H₂O₂." },
     { es: "Hidruro", en: "Hydride", def: "Compuesto de hidrógeno con otro elemento; con metales el hidrógeno es H⁻, a −1." },
     { es: "Hidróxido", en: "Hydroxide", def: "Compuesto de un catión metálico con iones OH⁻, como NaOH o Ca(OH)₂." },
-    { es: "Oxoácido", en: "Oxoacid", def: "Ácido formado por hidrógeno, un elemento central y oxígeno, como H₂SO₄ o HClO." },
     { es: "Oxoanión", en: "Oxoanion", def: "Anión con oxígeno que queda al perder un oxoácido sus H⁺: los de ácidos -oso acaban en -ito y los de ácidos -ico en -ato." },
     { es: "Hidrogenosal", en: "Hydrogen salt (acid salt)", def: "Sal cuyo anión conserva hidrógeno del ácido, como el hidrogenocarbonato de sodio (bicarbonato)." },
     { es: "Hidrato", en: "Hydrate", def: "Sal que cristaliza con agua dentro del cristal; se escribe con un punto: FeSO₄·7H₂O." },
@@ -241,70 +192,44 @@ Al final del lote, en el secadero SD-418, revisa que la etiqueta del producto ll
     {
       kind: "choice",
       q: "La hoja pide cargar hipoclorito de sodio para una etapa de limpieza. ¿Qué fórmula debe figurar en la etiqueta del bidón correcto?",
-      options: ["NaClO", "NaClO₃", "NaCl", "NaOH"],
+      options: ["NaClO","NaClO₃","NaCl","NaOH"],
       answer: 0,
       explain: "Hipo- y -ito corresponden al anión con menos oxígeno de la familia del cloro, ClO⁻, con el cloro a +1. NaClO₃ es el clorato, NaCl el cloruro y NaOH la sosa.",
     },
     {
       kind: "choice",
       q: "En un saco ves la fórmula FeCl₃. ¿Qué nombre le corresponde?",
-      options: ["Cloruro de hierro(II)", "Cloruro de hierro(III)", "Clorato de hierro(III)", "Cloruro ferroso"],
+      options: ["Cloruro de hierro(II)","Cloruro de hierro(III)","Clorato de hierro(III)","Cloruro ferroso"],
       answer: 1,
       explain: "Tres cloruros a −1 suman −3, así que el hierro vale +3: cloruro de hierro(III), también llamado cloruro férrico o tricloruro de hierro (ficha ICSC 1499). Ferroso sería hierro(II).",
     },
     {
       kind: "choice",
       q: "La hoja pide «carbonato de potasio». Sabiendo que el potasio es K⁺ y el carbonato CO₃²⁻, ¿qué fórmula esperas en la etiqueta?",
-      options: ["KCO₃", "K(CO₃)₂", "K₂CO₃", "KHCO₃"],
+      options: ["KCO₃","K(CO₃)₂","K₂CO₃","KHCO₃"],
       answer: 2,
       explain: "Hacen falta dos K⁺ para compensar las dos cargas negativas del carbonato: K₂CO₃. KHCO₃ sería el hidrogenocarbonato (bicarbonato) de potasio, otra sustancia.",
     },
     {
       kind: "choice",
       q: "Un saco lleva la fórmula NaHCO₃. ¿Cuál es su nombre sistemático?",
-      options: ["Carbonato de sodio", "Hidróxido de sodio y carbono", "Carbonato de hidrógeno y disodio", "Hidrogenocarbonato de sodio"],
+      options: ["Carbonato de sodio","Hidróxido de sodio y carbono","Carbonato de hidrógeno y disodio","Hidrogenocarbonato de sodio"],
       answer: 3,
       explain: "El anión HCO₃⁻ conserva un hidrógeno del ácido carbónico: hidrogenocarbonato. Es el bicarbonato de sodio de la ficha ICSC 1044, distinto del carbonato Na₂CO₃.",
     },
     {
       kind: "choice",
       q: "Un compañero trae un bidón rotulado «lejía de sosa» para el lavado que la hoja describe como «hidróxido de sodio en disolución». ¿Qué haces?",
-      options: [
-        "Lo rechazas, porque lejía es siempre hipoclorito de sodio",
-        "Compruebas en la etiqueta que es NaOH y su CAS, porque lejía de sosa es hidróxido de sodio",
-        "Lo aceptas sin mirar, porque cualquier lejía sirve para lavar",
-        "Lo mezclas con hipoclorito para tener las dos cosas en el mismo bidón",
-      ],
+      options: ["Lo rechazas, porque lejía es siempre hipoclorito de sodio","Compruebas en la etiqueta que es NaOH y su CAS, porque lejía de sosa es hidróxido de sodio","Lo aceptas sin mirar, porque cualquier lejía sirve para lavar","Lo mezclas con hipoclorito para tener las dos cosas en el mismo bidón"],
       answer: 1,
       explain: "La ficha ICSC 0360 recoge «lejía de sosa» como sinónimo del hidróxido de sodio, mientras que «lejía» a secas es hipoclorito (ICSC 0482). Un rótulo a mano no basta: se comprueban la fórmula y el CAS de la etiqueta.",
     },
     {
       kind: "choice",
       q: "En el almacén piden «cal viva» para un tratamiento de efluentes. ¿Qué sustancia es y qué precaución recuerda su ficha?",
-      options: [
-        "Hidróxido de calcio, Ca(OH)₂; no tiene precauciones con el agua",
-        "Carbonato de calcio, CaCO₃; desprende cloro con ácidos",
-        "Óxido de calcio, CaO; reacciona con el agua generando mucho calor",
-        "Cloruro de calcio, CaCl₂; es un oxidante fuerte",
-      ],
+      options: ["Hidróxido de calcio, Ca(OH)₂; no tiene precauciones con el agua","Carbonato de calcio, CaCO₃; desprende cloro con ácidos","Óxido de calcio, CaO; reacciona con el agua generando mucho calor","Cloruro de calcio, CaCl₂; es un oxidante fuerte"],
       answer: 2,
       explain: "La cal viva es el óxido de calcio, CaO (ICSC 0409). La ficha avisa de que con el agua genera calor suficiente para inflamar combustibles. La cal apagada es Ca(OH)₂.",
-    },
-    {
-      kind: "number",
-      q: "Calcula el número de oxidación del cloro en el clorato de sodio, NaClO₃. Datos: Na +1, O −2, el compuesto es neutro.",
-      answer: 5,
-      tolerance: 0.001,
-      unit: "",
-      explain: "+1 + Cl + 3 × (−2) = 0, así que Cl = 6 − 1 = 5. Es +5, el del anión en -ato del ácido clórico.",
-    },
-    {
-      kind: "number",
-      q: "Calcula el número de oxidación del cromo en el ion dicromato, Cr₂O₇²⁻. Datos: O −2; la carga total del ion es −2.",
-      answer: 6,
-      tolerance: 0.001,
-      unit: "",
-      explain: "2 × Cr + 7 × (−2) = −2, así que 2 × Cr = 12 y Cr = 6. Por eso la ficha ICSC 1371 lo llama dicromato(VI) de dipotasio.",
     },
     {
       kind: "number",

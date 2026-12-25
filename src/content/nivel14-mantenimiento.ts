@@ -1,16 +1,40 @@
 import type { Lesson } from "./types";
 
-export const mantenimientoAFondo: Lesson = {
-  slug: "mantenimiento-a-fondo",
+export const mantenimientoGmp: Lesson = {
+  slug: "mantenimiento-gmp",
   level: 14,
-  order: 8,
-  title: "Mantenimiento a fondo: entregar un equipo, recibirlo y dejarlo listo para fabricar",
-  titleEn: "Maintenance in depth: handing over equipment, taking it back and making it ready for production",
-  minutes: 40,
-  summary:
-    "Tu parte en el mantenimiento: detectar y describir una avería, pedir el trabajo, entregar el equipo limpio y seguro, recibirlo, probar que no fuga, vigilar la etiqueta de estado y la caducidad de la limpieza, y entender los indicadores que oirás en planta.",
+  order: 4,
+  title: "Mantenimiento en entorno GMP",
+  titleEn: "Maintenance in a GMP environment",
+  minutes: 44,
+  summary: "Tu parte en el mantenimiento: detectar y describir una avería, pedir el trabajo, entregar el equipo limpio y seguro, recibirlo, probar que no fuga, vigilar la etiqueta de estado y la caducidad de la limpieza, y entender los indicadores que oirás en planta.",
   body: `
-En la lección anterior viste los tipos de mantenimiento y la orden de trabajo en pocas líneas. Aquí vas a ver tu parte, paso a paso: avisar, entregar el equipo, recibirlo y comprobarlo. Los permisos y la consignación están en «Permisos de trabajo, consignación y espacios confinados a fondo»; la calibración, en «Instrumentos de medida a fondo»; la cualificación, en «Cualificación y validación a fondo». No se repiten aquí.
+### Tipos de mantenimiento
+| Tipo | En inglés | Qué es |
+|---|---|---|
+| Correctivo | *Corrective* | Reparar cuando falla |
+| Preventivo | *Preventive* | Tareas planificadas por tiempo o uso (cambiar juntas cada x meses) |
+| Predictivo | *Predictive* | Medir el estado (vibraciones, temperatura, termografía) para intervenir antes del fallo |
+| Autónomo | *Autonomous (TPM, Total Productive Maintenance)* | Pequeñas tareas que hace el propio operador: limpieza, inspección, reapriete, lubricación sencilla |
+
+### Cómo se gestiona
+- **Orden de trabajo** (*work order*) en un sistema de gestión de mantenimiento (**GMAO**, en inglés *CMMS, Computerized Maintenance Management System*).
+- El operador **notifica la avería** (*maintenance request*) con la máxima información: equipo, síntoma, cuándo empezó.
+- Antes de intervenir: **permiso de trabajo** y **aislamiento** del equipo (consignación, lo verás en el nivel 15).
+
+### Lo que añaden las normas de correcta fabricación (GMP)
+- **Diario de equipo** (*equipment logbook*): registro de uso, limpieza, mantenimiento y calibración de cada equipo.
+- **Piezas y materiales**: las juntas y repuestos en contacto con el producto deben ser los **especificados** (mismo material). Los **lubricantes** que puedan tocar producto deben ser de **grado alimentario** (H1).
+- **Cambio "igual por igual"** (*like-for-like*) frente a un **cambio**: si la pieza no es idéntica, hay que pasar por **control de cambios** y valorar si se requiere recualificación.
+- **Devolución a producción**: tras el mantenimiento, el equipo se **limpia**, se comprueba que funciona y Producción (a veces Calidad) **acepta** el equipo antes de usarlo. Así se evita que queden herramientas, trapos o restos de grasa.
+- Si la intervención afecta a un equipo **cualificado**, puede requerir pruebas de recualificación.
+
+### Seguridad
+Ninguna intervención sin **permiso** y sin **aislamiento** verificado (energías eléctricas, presión, producto, temperatura).
+
+---
+
+**A fondo.** Arriba viste los tipos de mantenimiento y la orden de trabajo en pocas líneas. Aquí vas a ver tu parte, paso a paso: avisar, entregar el equipo, recibirlo y comprobarlo. Los permisos y la consignación están en «Permisos de trabajo y consignación»; la calibración, en «Medidas de proceso: temperatura, presión, nivel y caudal»; la cualificación, en «Cualificación y validación». No se repiten aquí.
 
 ### Por qué el mantenimiento también es cosa tuya
 El mecánico ve el reactor unas horas al año. Tú lo oyes, lo ves, lo hueles y lo tocas cada turno. Eres quien nota que hoy suena distinto que ayer. La NTP 577 del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) lo dice así: el personal implicado en las tareas suele ser el primero en detectar los fallos, y cualquier trabajador que detecte un defecto o un indicio de avería en los equipos que usa debe comunicarlo de inmediato a su mando directo.
@@ -26,7 +50,7 @@ El mecánico ve el reactor unas horas al año. Tú lo oyes, lo ves, lo hueles y 
 Las tres primeras definiciones son las de la NTP 460. Esta nota añade un caso intermedio: una junta que fuga un poco y se cambia en la siguiente parada programada es un correctivo planificado, no un preventivo, porque nadie tenía previsto cambiarla a intervalos regulares. La NTP 1017, escrita para plantas químico-farmacéuticas, advierte de que el correctivo es el más peligroso: nace de un imprevisto, a menudo sin procedimiento específico y con prisa.
 
 ### Qué pide la norma
-**ICH Q7**, la guía de buenas prácticas de fabricación (*good manufacturing practice*, GMP) para principios activos, apartado 5.2:
+**ICH Q7**, la guía del Consejo Internacional de Armonización (*International Council for Harmonisation*) de buenas prácticas de fabricación (*good manufacturing practice*, GMP) para principios activos, apartado 5.2:
 
 | Apartado | Qué dice |
 |---|---|
@@ -55,7 +79,7 @@ El apartado 6.20 fija el registro: los registros de uso, limpieza y mantenimient
 | Centrífuga | Vibración mayor de lo habitual; zumbido o calor en los rodamientos; junta de la tapa dañada; tela rota (líquido filtrado turbio) |
 | Filtro-secador | Juntas; placa o tela filtrante dañada (filtrado turbio); fuga por el cierre del agitador |
 | Secadero | Junta de la puerta; vacío que tarda más en alcanzarse o que se pierde |
-| Bombas | Lo viste en «Bombas a fondo»: fuga por el cierre, ruido, vibración |
+| Bombas | Lo viste en «Bombas»: fuga por el cierre, ruido, vibración |
 | Válvulas y bridas | Goteos, costras de producto seco, volantes duros |
 | Instrumentos | Lectura que no cuadra con otra, que salta o que se queda fija |
 
@@ -76,7 +100,7 @@ Nada se arregla «de palabra». Sin orden no hay permiso, no hay registro, nadie
 1. **Vaciar** equipo y líneas.
 2. **Limpiar o descontaminar** hasta el nivel que pida el procedimiento. La NTP 1017 pide que, siempre que sea posible, se limpie antes de que entre mantenimiento y que lo haga producción, que conoce las sustancias. La inspección visual puede bastar, pero con productos muy potentes hace falta un análisis.
 3. **Inertizar o ventilar**, según se vaya a abrir o no.
-4. **Aislar y consignar.** Está en «Permisos de trabajo, consignación y espacios confinados a fondo».
+4. **Aislar y consignar.** Está en «Permisos de trabajo y consignación».
 5. **Etiquetar el estado:** «en mantenimiento».
 6. **Informar de lo que contuvo:** producto, disolventes y sus fichas de datos de seguridad (*safety data sheets*, SDS).
 7. **Documento de descontaminación** si una pieza sale del área. La NTP 1017 aconseja adjuntar el boletín de análisis a la lista de comprobación de limpieza, donde consta quién, cómo y cuándo limpió. Si no se puede garantizar la descontaminación completa, la pieza se limpia, se humedece para que no levante polvo y viaja en bolsa de plástico cerrada.
@@ -135,7 +159,7 @@ Sirve para saber si lo que se abrió ha quedado bien cerrado. Los criterios de e
 ICH Q7 5.26 pide identificar contenido y estado de limpieza; el resto de estados y sus nombres son de cada planta.
 
 ### La limpieza caduca
-Hay dos relojes. El **tiempo sucio** (*dirty hold time*) va del fin del proceso al inicio de la limpieza. ICH Q7 5.21 pide fijar ese máximo cuando proceda, y la guía de la FDA sobre validación de limpieza explica por qué: al secarse los residuos, limpiar es más difícil. El **tiempo limpio** (*clean hold time*) va del fin de la limpieza al uso. El Anexo 15 (10.8) pide tener en cuenta los dos para definirlos. La FDA añade que el equipo se seca antes de guardarlo y que nunca debe quedar agua estancada.
+Hay dos relojes. El **tiempo sucio** (*dirty hold time*) va del fin del proceso al inicio de la limpieza. ICH Q7 5.21 pide fijar ese máximo cuando proceda, y la guía de la FDA (la agencia del medicamento de Estados Unidos, *Food and Drug Administration*) sobre validación de limpieza explica por qué: al secarse los residuos, limpiar es más difícil. El **tiempo limpio** (*clean hold time*) va del fin de la limpieza al uso. El Anexo 15 (10.8) pide tener en cuenta los dos para definirlos. La FDA añade que el equipo se seca antes de guardarlo y que nunca debe quedar agua estancada.
 
 Cuenta de ejemplo, con un tiempo limpio de 72 horas (valor de ejemplo):
 
@@ -180,6 +204,12 @@ No engrasar un rodamiento puede acabar en agarrotamiento o sobrecalentamiento, r
 Esta lección explica el porqué. En planta manda siempre el procedimiento vigente (SOP) de tu empresa.
 `,
   plant: `
+El agitador del R-102 hace un ruido nuevo. El operador detiene el lote según el procedimiento, crea la solicitud de mantenimiento indicando "ruido metálico intermitente en el agitador desde las 14:10" y lo anota en el diario de equipo. Tras la reparación (cambio de rodamiento idéntico), el equipo se limpia y el jefe de turno lo acepta antes de reanudar.
+
+---
+
+**A fondo.**
+
 Martes, 06:40. En la centrífuga CF-320 (ficticia), al acelerar con la torta del lote 0457 del intermedio IM-22, Marta oye un zumbido nuevo en el lado del accionamiento y nota la carcasa más caliente de lo normal. La vibración sigue por debajo de la alarma. Termina la descarga según el procedimiento, no carga otra vez y avisa a la jefa de turno.
 
 Crea el aviso con cinco datos: zumbido continuo; rodamiento del lado del accionamiento de la CF-320; desde las 06:40; al pasar de media velocidad, con producto húmedo de isopropanol; descarga terminada y equipo parado. Lo apunta en el registro del equipo con el número de aviso.
@@ -189,6 +219,14 @@ Producción vacía y lava la cesta, inertiza, ventila y entrega la ficha de dato
 Jueves, 11:00. El mecánico retira su candado. Marta mira con linterna: ni trapos ni tornillos. Tapa cerrada, junta en su sitio, resguardo puesto, tierra conectada. Giro en vacío: sentido correcto y sin ruido. Prueba con nitrógeno: de 0,50 a 0,49 bar g en 20 minutos, 10 mbar de caída frente a los 25 mbar admitidos (valores de ejemplo). La limpieza anterior ya no vale: se limpia de nuevo, se inspecciona y se etiqueta «limpio». La jefa de turno firma la liberación en la orden de trabajo y en el registro.
 `,
   batchRecord: `
+- Incidencias de equipo durante el lote y referencia a la orden de trabajo.
+- Diario de equipo actualizado.
+- Aceptación del equipo tras mantenimiento.
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) y en los registros que la acompañan verías y anotarías:
 
 - **Incidencia de equipo durante el lote:** hora, síntoma, qué se hizo, número de aviso u orden de trabajo y, si afecta al lote, la referencia de la desviación.
@@ -201,15 +239,18 @@ En el registro del equipo (*equipment logbook*), en orden cronológico: el uso (
 
 Si te equivocas al anotar, se corrige como siempre: una raya que deje leer lo anterior, el dato correcto, fecha, firma y motivo.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Tipos de mantenimiento, órdenes de trabajo y cómo se devuelve un equipo a producción." },
   terms: [
+    { es: "Mantenimiento preventivo", en: "Preventive maintenance", def: "Tareas planificadas para evitar averías." },
+    { es: "Mantenimiento predictivo", en: "Predictive maintenance", def: "Seguimiento del estado del equipo para anticipar el fallo." },
+    { es: "Orden de trabajo", en: "Work order", def: "Documento que autoriza y registra una tarea de mantenimiento." },
+    { es: "GMAO", en: "CMMS (Computerized Maintenance Management System)", def: "Programa de gestión del mantenimiento." },
+    { es: "Diario de equipo", en: "Equipment logbook", def: "Registro de uso, limpieza y mantenimiento de un equipo." },
+    { es: "Igual por igual", en: "Like-for-like", def: "Sustitución por una pieza idéntica, sin cambio de diseño." },
+    { es: "Lubricante de grado alimentario", en: "Food-grade lubricant (H1)", def: "Lubricante apto para contacto incidental con producto." },
     { es: "Mantenimiento correctivo", en: "Corrective maintenance", def: "El que se hace cuando la avería ya se ha producido, para devolver el equipo a su estado normal de servicio." },
-    { es: "Mantenimiento preventivo", en: "Preventive maintenance", def: "Intervenciones programadas a intervalos fijos de tiempo o de uso para reducir la probabilidad de avería." },
-    { es: "Mantenimiento predictivo", en: "Predictive maintenance", def: "El que se decide midiendo el estado del equipo (vibración, ruido, temperatura) para intervenir justo antes del fallo." },
     { es: "Mantenimiento autónomo", en: "Autonomous maintenance", def: "Tareas sencillas que hace el propio operador según el procedimiento: limpiar, inspeccionar, engrasar y avisar." },
     { es: "Aviso de avería", en: "Maintenance request", def: "Petición escrita del operador a mantenimiento, con qué pasa, dónde, cuándo, en qué condiciones y qué se hizo." },
-    { es: "Orden de trabajo", en: "Work order", def: "Documento con el que mantenimiento planifica, ejecuta y registra una intervención." },
-    { es: "GMAO", en: "Computerized maintenance management system (CMMS)", def: "Programa informático donde se gestionan avisos, órdenes de trabajo, repuestos e historial de los equipos." },
-    { es: "Igual por igual", en: "Like for like", def: "Sustituir una pieza por otra idéntica. Si la pieza es distinta, es un cambio y pasa por control de cambios." },
     { es: "Prueba de estanqueidad", en: "Leak test", def: "Comprobación de que un equipo cerrado no fuga, midiendo cuánto cae la presión o cuánto sube el vacío en un tiempo." },
     { es: "Etiqueta de estado", en: "Status label", def: "Etiqueta que dice cómo está el equipo: en uso, sucio, limpio, en mantenimiento o fuera de servicio." },
     { es: "Tiempo limpio", en: "Clean hold time", def: "Tiempo máximo que puede pasar entre el fin de la limpieza y el uso del equipo sin volver a limpiar." },
@@ -218,6 +259,27 @@ Si te equivocas al anotar, se corrige como siempre: una raya que deje leer lo an
     { es: "Tiempo medio entre fallos", en: "Mean time between failures (MTBF)", def: "Tiempo en marcha dividido entre el número de fallos en ese periodo." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "Cambiar una junta de PTFE (politetrafluoroetileno) por una de otro material 'porque había' es…",
+      options: ["Un cambio igual por igual","Un cambio que requiere control de cambios y evaluación","Correcto siempre","Mantenimiento predictivo"],
+      answer: 1,
+      explain: "Un material distinto puede reaccionar con el producto o el disolvente: hay que evaluarlo.",
+    },
+    {
+      kind: "choice",
+      q: "Tras una reparación, ¿qué pasa antes de volver a usar el equipo?",
+      options: ["Nada, se usa","Se limpia, se comprueba y Producción lo acepta (y Calidad si aplica)","Solo se pinta","Se espera una semana"],
+      answer: 1,
+      explain: "La aceptación evita usar un equipo con restos, herramientas o funcionamiento incorrecto.",
+    },
+    {
+      kind: "choice",
+      q: "Medir vibraciones de un motor para anticipar una avería es mantenimiento…",
+      options: ["Correctivo","Predictivo","Autónomo","Ninguno"],
+      answer: 1,
+      explain: "Se mide el estado para intervenir antes del fallo.",
+    },
     {
       kind: "number",
       q: "Tras cambiar una junta presurizas el reactor con nitrógeno hasta 2,00 bar g y lo aíslas. A los 60 minutos, con la temperatura estable, el manómetro marca 1,94 bar g. ¿Cuánto ha caído la presión, en mbar?",
@@ -229,12 +291,7 @@ Si te equivocas al anotar, se corrige como siempre: una raya que deje leer lo an
     {
       kind: "choice",
       q: "El agitador del reactor empieza a hacer un ruido que ayer no hacía. ¿Cuál de estos avisos es el más útil para mantenimiento?",
-      options: [
-        "El agitador del reactor hace ruido, venid a verlo cuando podáis",
-        "Rodamiento roto en el agitador, hay que cambiarlo cuanto antes",
-        "Golpeteo desde las 14:10 en el reductor, a 90 rpm y con lote dentro",
-        "El reactor no va bien desde hace días, lo dijo el turno de noche",
-      ],
+      options: ["El agitador del reactor hace ruido, venid a verlo cuando podáis","Rodamiento roto en el agitador, hay que cambiarlo cuanto antes","Golpeteo desde las 14:10 en el reductor, a 90 rpm y con lote dentro","El reactor no va bien desde hace días, lo dijo el turno de noche"],
       answer: 2,
       explain: "Un buen aviso dice qué (el síntoma, sin diagnosticar), dónde, cuándo y en qué condiciones, y qué se hizo. «Rodamiento roto» es un diagnóstico que no te toca a ti.",
     },
@@ -249,12 +306,7 @@ Si te equivocas al anotar, se corrige como siempre: una raya que deje leer lo an
     {
       kind: "choice",
       q: "Mantenimiento te devuelve la centrífuga. El mecánico dice que está lista, pero la orden de trabajo no tiene la liberación firmada. ¿Qué haces?",
-      options: [
-        "No arranco: compruebo, pruebo y espero a la liberación escrita",
-        "Arranco ya, porque el mecánico es quien mejor conoce el equipo",
-        "Arranco en vacío y, si no hace ruido, cargo el lote siguiente",
-        "Firmo yo la liberación para no retrasar el lote que está esperando",
-      ],
+      options: ["No arranco: compruebo, pruebo y espero a la liberación escrita","Arranco ya, porque el mecánico es quien mejor conoce el equipo","Arranco en vacío y, si no hace ruido, cargo el lote siguiente","Firmo yo la liberación para no retrasar el lote que está esperando"],
       answer: 0,
       explain: "ICH Q7 5.21 pide un procedimiento escrito para liberar el equipo antes de fabricar. Sin la liberación firmada por quien corresponde, el equipo no se usa.",
     },
@@ -269,12 +321,7 @@ Si te equivocas al anotar, se corrige como siempre: una raya que deje leer lo an
     {
       kind: "choice",
       q: "Al cambiar la junta de la boca de hombre, en el almacén no queda la de PTFE que pide la lista de repuestos, pero hay una de otro material del mismo tamaño. ¿Qué procede?",
-      options: [
-        "Montarla, porque el tamaño es el mismo y cierra igual de bien",
-        "Montarla y apuntarlo después en el registro del equipo",
-        "Montarla solo para este lote y cambiarla en la próxima parada",
-        "No montarla: no es igual por igual y exige control de cambios",
-      ],
+      options: ["Montarla, porque el tamaño es el mismo y cierra igual de bien","Montarla y apuntarlo después en el registro del equipo","Montarla solo para este lote y cambiarla en la próxima parada","No montarla: no es igual por igual y exige control de cambios"],
       answer: 3,
       explain: "Un material distinto cambia las especificaciones del equipo: ya no es una sustitución igual por igual, sino un cambio, y tiene que evaluarse por control de cambios antes de montarla.",
     },
@@ -289,12 +336,7 @@ Si te equivocas al anotar, se corrige como siempre: una raya que deje leer lo an
     {
       kind: "choice",
       q: "Vas a cargar un reactor. La etiqueta dice «limpio», pero la fecha indica que el tiempo limpio se superó ayer. ¿Qué haces?",
-      options: [
-        "Cargo, porque la etiqueta dice limpio y nadie lo ha tocado",
-        "No cargo: aviso y se limpia de nuevo según el procedimiento",
-        "Cambio la fecha de la etiqueta por la de hoy y cargo el lote",
-        "Lo miro por la mirilla y, si se ve limpio, cargo sin anotar nada",
-      ],
+      options: ["Cargo, porque la etiqueta dice limpio y nadie lo ha tocado","No cargo: aviso y se limpia de nuevo según el procedimiento","Cambio la fecha de la etiqueta por la de hoy y cargo el lote","Lo miro por la mirilla y, si se ve limpio, cargo sin anotar nada"],
       answer: 1,
       explain: "Pasado el tiempo limpio, el estado ya no está garantizado. Se avisa y se vuelve a limpiar según el procedimiento. Cambiar la fecha sería falsificar un registro.",
     },
@@ -309,12 +351,7 @@ Si te equivocas al anotar, se corrige como siempre: una raya que deje leer lo an
     {
       kind: "choice",
       q: "Una pieza del secadero tiene que ir al taller y no se puede garantizar que esté del todo descontaminada. Según la NTP 1017, ¿cómo sale de la zona de producción?",
-      options: [
-        "Tal cual, porque en el taller ya la limpiarán con sus medios",
-        "Seca y soplada con aire comprimido para quitarle el polvo",
-        "Limpia, humedecida y dentro de una bolsa de plástico cerrada",
-        "Envuelta en trapos y con una nota pegada que diga cuidado",
-      ],
+      options: ["Tal cual, porque en el taller ya la limpiarán con sus medios","Seca y soplada con aire comprimido para quitarle el polvo","Limpia, humedecida y dentro de una bolsa de plástico cerrada","Envuelta en trapos y con una nota pegada que diga cuidado"],
       answer: 2,
       explain: "La NTP 1017 pide que producción limpie la pieza, la humedezca para que no genere polvo y la meta en una bolsa de plástico cerrada antes de llevarla al taller.",
     },

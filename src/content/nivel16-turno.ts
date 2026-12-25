@@ -3,12 +3,11 @@ import type { Lesson } from "./types";
 export const turnoYFactorHumanoAFondo: Lesson = {
   slug: "turno-y-factor-humano-a-fondo",
   level: 16,
-  order: 4.5,
+  order: 3,
   title: "El turno y el factor humano a fondo: relevo, comunicación y cómo se evitan los errores",
   titleEn: "Shift work and human factors in depth",
   minutes: 38,
-  summary:
-    "Qué es el trabajo a turnos y qué dice la ley, cómo se hace un relevo que se comprueba contra el registro, los tipos de error humano según el INSST, las barreras que los frenan, la fatiga de la noche, la formación GMP y por qué avisar pronto de un error propio es lo correcto.",
+  summary: "Qué es el trabajo a turnos y qué dice la ley, cómo se hace un relevo que se comprueba contra el registro, los tipos de error humano según el INSST, las barreras que los frenan, la fatiga de la noche, la formación GMP y por qué avisar pronto de un error propio es lo correcto.",
   body: `
 Una planta de principios activos no se apaga a las seis de la tarde. Cada pocas horas un equipo entrega la planta a otro. En ese momento, y de madrugada, es más fácil equivocarse. Esta lección explica por qué y cómo se evita.
 
@@ -56,13 +55,13 @@ Qué se transmite en un relevo:
 | Alarmas inhibidas y equipos fuera de servicio | «Alarma de vibración de la C-202 inhibida hasta las 08:00, con autorización» |
 | Muestras, materiales y avisos | «Muestra enviada al laboratorio; falta el resultado» |
 
-Dos de estas filas tienen su propia lección. Los permisos de trabajo no pasan de un turno a otro sin más: según la NTP 562, que se explica en «Permisos de trabajo, consignación y espacios confinados a fondo», un permiso no supera el turno, y si el trabajo sigue se renueva con sus comprobaciones. Y las alarmas inhibidas o fuera de servicio quitan una capa de protección, por eso se repasan en cada relevo («Alarmas, enclavamientos y sistemas de seguridad a fondo»).
+Dos de estas filas tienen su propia lección. Los permisos de trabajo no pasan de un turno a otro sin más: según la NTP 562, que se explica en «Permisos de trabajo y consignación», un permiso no supera el turno, y si el trabajo sigue se renueva con sus comprobaciones. Y las alarmas inhibidas o fuera de servicio quitan una capa de protección, por eso se repasan en cada relevo («Alarmas, enclavamientos y sistemas de seguridad»).
 
 ### De palabra y por escrito
 Un buen relevo se hace de las dos maneras, y cada una cubre lo que la otra no:
 
 - **De palabra, cara a cara.** Puedes preguntar en el momento: «¿cuántos litros?», «¿quién lo autorizó?».
-- **Por escrito.** No depende de la memoria y se puede releer a las cuatro de la mañana. Cumple además lo que pide ICH Q7, la guía internacional de buenas prácticas para principios activos, en su apartado 2.15: registrar las actividades de calidad en el momento en que se hacen.
+- **Por escrito.** No depende de la memoria y se puede releer a las cuatro de la mañana. Cumple además lo que pide ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*), la guía internacional de buenas prácticas para principios activos, en su apartado 2.15: registrar las actividades de calidad en el momento en que se hacen.
 
 Lo hablado sin escribir se pierde. Lo escrito sin hablar se malinterpreta.
 
@@ -73,7 +72,7 @@ Una nota de relevo es un resumen hecho al final de un turno largo. No es la prue
 2. **El registro**: la hoja de producción y el registro electrónico del sistema de control.
 3. **La planta**: lo que marcan los instrumentos y lo que ves con tus ojos en la ronda (válvulas, etiquetas, candados, niveles).
 
-Si la nota dice «dos lavados hechos» y el totalizador del agua de lavado marca la mitad, no hay dos lavados. Manda lo que dicen el registro y los instrumentos. Es la idea del modo relevo del simulador del filtro-secador Nutsche de esta app.
+Si la nota dice «dos lavados hechos» y el totalizador del agua de lavado marca la mitad, no hay dos lavados. Manda lo que dicen el registro y los instrumentos.
 
 Si algo no cuadra:
 
@@ -114,7 +113,7 @@ La misma nota recoge el modelo de Rasmussen, con tres niveles según lo familiar
 ### Por qué «error humano» no es una causa raíz
 La NTP 360 dice que la etiqueta «error humano» es ambigua y puede ocultar problemas de organización del trabajo o de diseño del sistema. Para cada error hay un desajuste entre la persona y su puesto.
 
-Las normas europeas de buenas prácticas de fabricación (*Good Manufacturing Practice*, GMP) lo convierten en regla. El capítulo 1 de EudraLex, volumen 4 (apartado 1.4, punto xiv), pide que, cuando se sospeche o concluya que la causa es un error humano, se justifique tras comprobar que no se ha pasado por alto un fallo del proceso, del procedimiento o del sistema. En la lección «Desviaciones y CAPA a fondo» tienes un caso resuelto con los cinco porqués y el diagrama de Ishikawa.
+Las normas europeas de buenas prácticas de fabricación (*Good Manufacturing Practice*, GMP) lo convierten en regla. El capítulo 1 de EudraLex, volumen 4 (apartado 1.4, punto xiv), pide que, cuando se sospeche o concluya que la causa es un error humano, se justifique tras comprobar que no se ha pasado por alto un fallo del proceso, del procedimiento o del sistema. En la lección «Desviaciones, investigaciones y CAPA» tienes un caso resuelto con los cinco porqués y el diagrama de Ishikawa.
 
 Si la conclusión de una investigación es «el operador se equivocó; se le vuelve a formar», falta la pregunta de fondo: ¿por qué a una persona formada le resultó fácil equivocarse?
 
@@ -133,7 +132,7 @@ La NTP 360 pide diseñar **sistemas tolerantes al error**: que, cuando alguien s
 
 La NTP 619 cita entre los factores que influyen en el error las distracciones, las interrupciones, el calor, el ruido y la organización de los turnos; y entre los de recuperación, la redundancia de personas y las alarmas. El entorno y los compañeros también son barreras.
 
-Qué hace la segunda firma y qué no, lo tienes en «La hoja de producción a fondo». Una barrera que se firma sin mirar ya no es una barrera.
+Qué hace la segunda firma y qué no, lo tienes en «Buenas prácticas de documentación». Una barrera que se firma sin mirar ya no es una barrera.
 
 ### La fatiga y el trabajo nocturno
 La NTP 445 define la **fatiga mental** (*mental fatigue*) como una disminución temporal de la eficiencia mental y física, que depende de la intensidad y la duración de la actividad anterior. Se nota, entre otras cosas, en los errores: alguien fatigado puede trabajar como un inexperto sin notar que rinde menos. Describe también los **lapsus**: bloqueos breves de la atención que aparecen cuando una tarea exige vigilancia mucho tiempo seguido.
@@ -173,7 +172,7 @@ Por eso firmas la formación de cada procedimiento antes de hacer la tarea. La f
 
 Cuando un procedimiento cambia de versión, lo habitual es formarse en lo que cambia antes de aplicarlo. Cómo se organiza lo decide tu empresa.
 
-Sobre la higiene, el capítulo 2 pide además que el fabricante tenga instrucciones para que llegue a su conocimiento cualquier problema de salud que pueda afectar a la calidad del producto (2.16). Lo que pide ICH Q7 sobre higiene lo tienes en «El sistema de calidad a fondo».
+Sobre la higiene, el capítulo 2 pide además que el fabricante tenga instrucciones para que llegue a su conocimiento cualquier problema de salud que pueda afectar a la calidad del producto (2.16). Lo que pide ICH Q7 sobre higiene lo tienes en «Qué son las GMP y la guía ICH Q7».
 
 ### Cultura de calidad: hablar claro
 A las cinco de la madrugada te das cuenta de que cargaste el lavado sin poner a cero el totalizador. Puedes callar o avisar ya.
@@ -237,12 +236,7 @@ Lo que no se anota en el relevo, para el turno siguiente no ha pasado.
     {
       kind: "choice",
       q: "Recibes el turno. El parte dice «2 lavados hechos», pero el totalizador de lavado marca la mitad y la hoja tiene un solo lavado firmado. ¿Qué haces?",
-      options: [
-        "Sigo el parte, porque lo ha escrito quien hizo el trabajo",
-        "Anoto el segundo lavado como hecho para que la hoja cuadre",
-        "Me fío del registro y la planta, aviso y hago lo que falta",
-        "Espero al turno de noche siguiente para preguntar al compañero",
-      ],
+      options: ["Sigo el parte, porque lo ha escrito quien hizo el trabajo","Anoto el segundo lavado como hecho para que la hoja cuadre","Me fío del registro y la planta, aviso y hago lo que falta","Espero al turno de noche siguiente para preguntar al compañero"],
       answer: 2,
       explain: "La nota es un resumen; la prueba son el registro y los instrumentos. Una discrepancia en el relevo se avisa, se anota y se sigue la hoja: falta un lavado.",
     },
@@ -257,12 +251,7 @@ Lo que no se anota en el relevo, para el turno siguiente no ha pasado.
     {
       kind: "choice",
       q: "Querías abrir la XV-205 y, sin darte cuenta, abres la XV-203, que está al lado. ¿Qué tipo de error es, según la clasificación de Norman de la NTP 360?",
-      options: [
-        "Un desliz: la acción salió distinta de la que querías hacer",
-        "Una equivocación: tu intención de abrir la válvula era errónea",
-        "Una transgresión deliberada de la norma de la planta",
-        "Un error de demora, porque la válvula se abrió tarde",
-      ],
+      options: ["Un desliz: la acción salió distinta de la que querías hacer","Una equivocación: tu intención de abrir la válvula era errónea","Una transgresión deliberada de la norma de la planta","Un error de demora, porque la válvula se abrió tarde"],
       answer: 0,
       explain: "Sabías qué válvula abrir, pero la acción salió distinta. Es un desliz; se frena con etiquetas claras, buena disposición de las válvulas y segunda verificación.",
     },
@@ -277,12 +266,7 @@ Lo que no se anota en el relevo, para el turno siguiente no ha pasado.
     {
       kind: "choice",
       q: "Una investigación de desviación concluye: «causa raíz: error humano del operador; se le vuelve a formar». ¿Qué le falta?",
-      options: [
-        "Nada: si la persona se equivocó, esa es la causa raíz",
-        "Firmar la conclusión por dos operadores del mismo turno",
-        "Añadir una sanción para que el error no se vuelva a repetir",
-        "Comprobar que no hay un fallo de proceso, procedimiento o sistema",
-      ],
+      options: ["Nada: si la persona se equivocó, esa es la causa raíz","Firmar la conclusión por dos operadores del mismo turno","Añadir una sanción para que el error no se vuelva a repetir","Comprobar que no hay un fallo de proceso, procedimiento o sistema"],
       answer: 3,
       explain: "EudraLex cap. 1 (1.4, xiv) pide justificar el error humano tras comprobar que no se ha pasado por alto un fallo del proceso, del procedimiento o del sistema.",
     },
@@ -297,12 +281,7 @@ Lo que no se anota en el relevo, para el turno siguiente no ha pasado.
     {
       kind: "choice",
       q: "Mañana empiezas a usar una versión nueva de la SOP de descarga de la centrífuga y aún no te han formado en ella. ¿Qué haces?",
-      options: [
-        "La uso, porque la versión anterior ya la conocía bien",
-        "Pido la formación, la firmo y después hago la tarea",
-        "Hago la tarea y firmo la formación al acabar el turno",
-        "Le pido a un compañero que firme la formación por mí",
-      ],
+      options: ["La uso, porque la versión anterior ya la conocía bien","Pido la formación, la firmo y después hago la tarea","Hago la tarea y firmo la formación al acabar el turno","Le pido a un compañero que firme la formación por mí"],
       answer: 1,
       explain: "ICH Q7 (3.12) y EudraLex (2.11) piden formación en las operaciones que haces y registros de formación. Sin formación registrada en esa versión, no se hace la tarea.",
     },
@@ -317,24 +296,14 @@ Lo que no se anota en el relevo, para el turno siguiente no ha pasado.
     {
       kind: "choice",
       q: "A las 05:00 te das cuenta de que cargaste un lavado sin poner a cero el totalizador. Nadie lo ha visto. ¿Qué es lo correcto?",
-      options: [
-        "Callar, porque el lote seguramente seguirá cumpliendo",
-        "Corregir la cifra de la hoja para que cuadre con lo previsto",
-        "Avisar ya al responsable y dejarlo anotado con hora y firma",
-        "Contarlo de palabra en el relevo, sin dejarlo por escrito",
-      ],
+      options: ["Callar, porque el lote seguramente seguirá cumpliendo","Corregir la cifra de la hoja para que cuadre con lo previsto","Avisar ya al responsable y dejarlo anotado con hora y firma","Contarlo de palabra en el relevo, sin dejarlo por escrito"],
       answer: 2,
       explain: "Con aviso temprano calidad aún puede evaluar y actuar. La guía PIC/S PI 041 (6.3.1) pide un ambiente que anime a comunicar fallos y errores.",
     },
     {
       kind: "choice",
       q: "En el relevo, la alarma de vibración de una centrífuga aparece inhibida, pero no hay ninguna entrada en el registro de alarmas inhibidas. ¿Qué haces?",
-      options: [
-        "Aviso al responsable de turno y no arranco hasta aclararlo",
-        "La dejo inhibida, porque si alguien la inhibió tendría motivo",
-        "Quito la inhibición yo mismo y arranco la centrífuga ya",
-        "Lo anoto para comentarlo en la reunión de la próxima semana",
-      ],
+      options: ["Aviso al responsable de turno y no arranco hasta aclararlo","La dejo inhibida, porque si alguien la inhibió tendría motivo","Quito la inhibición yo mismo y arranco la centrífuga ya","Lo anoto para comentarlo en la reunión de la próxima semana"],
       answer: 0,
       explain: "Una alarma inhibida quita una capa de protección y debe tener autorización, motivo, plazo y registro. Sin registro es una discrepancia: se avisa antes de arrancar.",
     },

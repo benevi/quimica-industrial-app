@@ -1,16 +1,44 @@
 import type { Lesson } from "./types";
 
-export const exposicionAFondo: Lesson = {
-  slug: "exposicion-a-fondo",
+export const exposicionYContencion: Lesson = {
+  slug: "exposicion-y-contencion",
   level: 15,
-  order: 7,
-  title: "Exposición a productos químicos a fondo: cómo entra un tóxico en el cuerpo y cómo se mide el riesgo",
-  titleEn: "Chemical exposure in depth: how a toxic substance enters the body and how the risk is measured",
-  minutes: 35,
-  summary:
-    "Peligro, riesgo y dosis; las cuatro vías de entrada; qué significan de verdad el VLA-ED y el VLA-EC, cómo se pasa de ppm a mg/m³ y cómo se calcula la exposición de una jornada; las notas «vía dérmica», «Sen» y C1A o C1B; qué obliga la ley a tu empresa y qué te toca a ti.",
+  order: 4,
+  title: "Exposición a productos y contención",
+  titleEn: "Exposure limits and containment (OEL, OEB)",
+  minutes: 43,
+  summary: "Peligro, riesgo y dosis; las cuatro vías de entrada; qué significan de verdad el VLA-ED y el VLA-EC, cómo se pasa de ppm a mg/m³ y cómo se calcula la exposición de una jornada; las notas «vía dérmica», «Sen» y C1A o C1B; qué obliga la ley a tu empresa y qué te toca a ti.",
   body: `
-En la lección anterior viste que existen límites de exposición y sistemas de contención. Aquí vas a entender de dónde salen los números, cómo se calcula la exposición de un turno y qué significan las notas de cada límite.
+### Vías de entrada
+**Inhalación** (la más frecuente en planta), **contacto con la piel**, **ingestión** (manos sucias) y **ojos**.
+
+### Límites de exposición profesional
+En España los publica el **INSST** (Instituto Nacional de Seguridad y Salud en el Trabajo) ("Límites de exposición profesional para agentes químicos"):
+- **VLA-ED** (*valor límite ambiental – exposición diaria*): media ponderada de 8 h.
+- **VLA-EC** (*exposición de corta duración*): media de 15 min.
+En inglés se llaman *OEL* (*Occupational Exposure Limit*), *TWA* (8 h) y *STEL* (15 min). Se expresan en ppm o en mg/m³.
+
+### API potentes y bandas OEB
+Los principios activos son, por diseño, **biológicamente activos** a dosis bajas. Para cada principio activo farmacéutico (API, *Active Pharmaceutical Ingredient*) la empresa fija un **OEL** a partir de su toxicología y lo encuadra en una **banda de exposición** (*OEB, Occupational Exposure Band*). Cada empresa usa su propia escala, pero la idea es:
+- Bandas bajas: OEL alto (cientos o miles de µg/m³), controles generales.
+- Bandas altas: OEL de muy pocos µg/m³ o menos, **contención total**.
+
+### Medidas de contención (de menos a más)
+- Ventilación general y **extracción localizada** (*local exhaust ventilation, LEV*) en puntos de carga y muestreo.
+- **Cabinas de pesada** con flujo descendente (*downflow booth*).
+- Sistemas cerrados: **válvulas de mariposa partida** (*split butterfly valves*), **bolsas continuas** (*continuous liners*), transferencia por vacío.
+- **Aisladores** (*isolators*) y **cajas de guantes** (*glove boxes*).
+- EPI (equipo de protección individual) respiratorio adicional (máscaras motorizadas con capucha, *PAPR, Powered Air-Purifying Respirator*).
+
+### Higiene
+- No comer, beber ni fumar en planta.
+- Lavarse las manos al salir.
+- **Vestuarios** separados de ropa de calle y de trabajo; la ropa de trabajo no se lleva a casa.
+- **Vigilancia de la salud** periódica.
+
+---
+
+**A fondo.** Arriba viste que existen límites de exposición y sistemas de contención. Aquí vas a entender de dónde salen los números, cómo se calcula la exposición de un turno y qué significan las notas de cada límite.
 
 ### Peligro, riesgo y dosis
 Un tigre es peligroso siempre. Pero el riesgo no es el mismo detrás de un cristal que suelto en la sala.
@@ -31,7 +59,7 @@ Entre uno y otro está la **exposición** (*exposure*): que el producto llegue a
 **¿Dónde aparece?**
 
 - **Efecto local** (*local effect*): en el punto de contacto, como la piel o los ojos.
-- **Efecto sistémico** (*systemic effect*): el producto se absorbe, viaja por el cuerpo y daña un órgano lejano. La guía técnica del INSST pone como ejemplos el hígado y el riñón.
+- **Efecto sistémico** (*systemic effect*): el producto se absorbe, viaja por el cuerpo y daña un órgano lejano. La guía técnica del INSST (Instituto Nacional de Seguridad y Salud en el Trabajo) pone como ejemplos el hígado y el riñón.
 
 Un mismo producto puede tener varios. El documento de límites del INSST recoge para el tolueno, entre otras, dos frases de peligro: H336, «puede provocar somnolencia o vértigo» (agudo y sistémico), y H373, «puede provocar daños en los órganos tras exposiciones prolongadas o repetidas» (crónico y sistémico). Para el cloruro de hidrógeno recoge H314, «provoca quemaduras graves en la piel y lesiones oculares graves» (agudo y local).
 
@@ -208,6 +236,12 @@ No esperes a que se repita. Unos síntomas que vuelven con la misma tarea pueden
 En planta manda siempre el procedimiento vigente (SOP) y la ficha de datos de seguridad del producto.
 `,
   plant: `
+La carga de un API de banda alta se hace con un contenedor con válvula de mariposa partida acoplado al reactor, sin abrir la boca de hombre. El operador lleva además una máscara motorizada con capucha porque la evaluación lo pide para la desconexión, el momento de mayor riesgo.
+
+---
+
+**A fondo.**
+
 Marta lleva tres semanas en la planta. Hoy le toca cargar tolueno al reactor R-210 y, por la tarde, descargar de la centrífuga CF-310 el intermedio ficticio FX-INT-07, que en la escala interna de la empresa es de banda 3.
 
 A primera hora, Íker, técnico del servicio de prevención, le cuelga una bomba de muestreo con el captador junto al cuello del buzo. «Tiene que estar en tu zona de respiración», le explica. «Trabaja como cualquier otro día».
@@ -219,6 +253,13 @@ Días después llega el informe. Dos horas en la zona de carga a 96 mg/m³, cinc
 Para el FX-INT-07 no hay valor del INSST. La descarga se hace con una bolsa continua acoplada a la centrífuga, y la muestra, con un muestreador cerrado. Al terminar, Marta nota un picor nuevo en la muñeca, justo donde acaba el guante. No lo deja pasar: avisa a su jefa de turno y pasa por el servicio médico antes de irse. La ropa de trabajo se queda en la planta.
 `,
   batchRecord: `
+- Indicación de la banda de exposición o de los controles requeridos en las etapas con producto abierto.
+- Comprobación del funcionamiento de la extracción o del aislador antes de empezar.
+
+---
+
+**A fondo.**
+
 En la **hoja de producción** (*batch record*):
 
 - En las etapas con producto abierto (carga, toma de muestra, descarga), la indicación de los controles exigidos: sistema cerrado, extracción localizada, banda interna del producto y equipos de protección individual.
@@ -235,15 +276,21 @@ En otros registros relacionados:
 
 Lo que no vas a ver en la hoja de producción son tus resultados médicos: la Ley de Prevención de Riesgos Laborales (artículo 22) los declara confidenciales y te los comunican a ti.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Cuánto de una sustancia se puede respirar sin daño y cómo se manipulan los API potentes." },
   terms: [
+    { es: "Límite de exposición profesional", en: "Occupational Exposure Limit (OEL)", def: "Concentración en el aire que no debe superarse para proteger al trabajador." },
+    { es: "VLA-ED", en: "Time-weighted average (TWA)", def: "Límite medio para una jornada de 8 horas." },
+    { es: "VLA-EC", en: "Short-term exposure limit (STEL)", def: "Límite medio para 15 minutos." },
+    { es: "Banda de exposición", en: "Occupational Exposure Band (OEB)", def: "Categoría de peligro de un compuesto que fija el nivel de contención." },
+    { es: "Extracción localizada", en: "Local exhaust ventilation (LEV)", def: "Aspiración en el punto donde se genera el polvo o vapor." },
+    { es: "Aislador", en: "Isolator", def: "Recinto cerrado con guantes que separa totalmente al operador del producto." },
+    { es: "Válvula de mariposa partida", en: "Split butterfly valve", def: "Válvula en dos mitades que permite conectar y desconectar sin liberar polvo." },
     { es: "Peligro", en: "Hazard", def: "Capacidad intrínseca de un agente químico para causar daño. Es una propiedad del producto." },
     { es: "Riesgo", en: "Risk", def: "Posibilidad de que un trabajador sufra un daño por la exposición. Depende de cómo se trabaja." },
     { es: "Dosis", en: "Dose", def: "Cantidad de producto que entra en el cuerpo." },
     { es: "Efecto sistémico", en: "Systemic effect", def: "Daño en un órgano alejado del punto de contacto, después de que el producto se absorba y se reparta por el cuerpo." },
     { es: "Zona de respiración", en: "Breathing zone", def: "Espacio alrededor de la cara del que el trabajador toma el aire que respira. Ahí se mide la exposición." },
     { es: "Exposición diaria (ED)", en: "Daily exposure", def: "Concentración media de la jornada real, ponderada con el tiempo y referida a una jornada estándar de 8 horas." },
-    { es: "VLA-ED", en: "Time-weighted average limit (TWA)", def: "Valor de referencia del INSST para la exposición diaria, pensado para 8 horas diarias y 40 semanales." },
-    { es: "VLA-EC", en: "Short-term exposure limit (STEL)", def: "Valor de referencia del INSST para la concentración media de cualquier período de 15 minutos." },
     { es: "Valor límite biológico (VLB)", en: "Biological limit value", def: "Valor de referencia para un indicador medido en orina, sangre o aire exhalado, que refleja lo absorbido por todas las vías." },
     { es: "Vía dérmica", en: "Skin notation", def: "Nota de la tabla del INSST: la absorción por la piel puede ser importante y medir el aire puede no bastar." },
     { es: "Sensibilizante", en: "Sensitiser", def: "Producto que puede provocar una alergia; después, cantidades muy pequeñas bastan para desencadenar la reacción." },
@@ -252,6 +299,27 @@ Lo que no vas a ver en la hoja de producción son tus resultados médicos: la Le
     { es: "Vigilancia de la salud", en: "Health surveillance", def: "Examen de cada trabajador para determinar su estado de salud en relación con la exposición a agentes químicos." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "¿Cuál es la vía de exposición más frecuente en una planta química?",
+      options: ["Ingestión","Inhalación","Inyección","Oído"],
+      answer: 1,
+      explain: "Polvo y vapores entran sobre todo por las vías respiratorias.",
+    },
+    {
+      kind: "choice",
+      q: "VLA-ED hace referencia a…",
+      options: ["15 minutos","Una jornada de 8 horas","Un año","Un instante"],
+      answer: 1,
+      explain: "Exposición diaria: media ponderada de 8 h.",
+    },
+    {
+      kind: "choice",
+      q: "Un API con un OEL de muy pocos µg/m³ requiere…",
+      options: ["Solo bata","Contención alta: sistemas cerrados o aisladores, más EPI si la evaluación lo pide","Ventilación natural","Nada especial"],
+      answer: 1,
+      explain: "Cuanto más bajo el OEL, más estricta la contención.",
+    },
     {
       kind: "number",
       q: "El tolueno tiene un VLA-ED de 50 ppm y una masa molar de 92,14 g/mol. Con la fórmula del INSST (volumen molar 24,04), ¿cuánto es en mg/m³?",
@@ -295,60 +363,35 @@ Lo que no vas a ver en la hoja de producción son tus resultados médicos: la Le
     {
       kind: "choice",
       q: "La ficha del metanol indica un VLA-ED con la nota «vía dérmica». Te cae metanol en la manga y no notas nada. ¿Qué haces?",
-      options: [
-        "Sigo trabajando, porque si no pica ni quema es que no hay daño",
-        "Sigo, porque la medición de aire del mes pasado salió bien",
-        "Me quito la prenda mojada, me lavo la zona y aviso a mi responsable",
-        "Me pongo la máscara, que es la protección que corta esa vía",
-      ],
+      options: ["Sigo trabajando, porque si no pica ni quema es que no hay daño","Sigo, porque la medición de aire del mes pasado salió bien","Me quito la prenda mojada, me lavo la zona y aviso a mi responsable","Me pongo la máscara, que es la protección que corta esa vía"],
       answer: 2,
       explain: "La nota «vía dérmica» avisa de que la piel puede aportar mucho a lo que absorbes y de que medir el aire no basta; que no pique no significa que no entre.",
     },
     {
       kind: "choice",
       q: "Un compañero lleva años con un producto con la nota «Sen» sin problemas. Ahora tose y le pita el pecho cada vez que se abre ese bidón, aunque esté lejos. ¿Qué es lo más probable?",
-      options: [
-        "Se ha sensibilizado: ahora reacciona a cantidades muy pequeñas y debe ir al servicio médico",
-        "Es un resfriado, porque durante años no le había pasado nada con ese producto",
-        "La concentración ha superado seguro el VLA-EC y basta con ventilar más la sala",
-        "Se le pasará si sigue expuesto, porque el cuerpo acaba acostumbrándose al producto",
-      ],
+      options: ["Se ha sensibilizado: ahora reacciona a cantidades muy pequeñas y debe ir al servicio médico","Es un resfriado, porque durante años no le había pasado nada con ese producto","La concentración ha superado seguro el VLA-EC y basta con ventilar más la sala","Se le pasará si sigue expuesto, porque el cuerpo acaba acostumbrándose al producto"],
       answer: 0,
       explain: "Tras sensibilizarse, la exposición siguiente puede dar respuestas intensas incluso a muy bajas concentraciones; el límite no protege a quien ya está sensibilizado.",
     },
     {
       kind: "choice",
       q: "Según el artículo 5 del Real Decreto 374/2001, cuando no se puede sustituir el producto, ¿en qué orden se aplican las medidas?",
-      options: [
-        "Protección individual, después ventilación y por último aislar el producto",
-        "Ventilación general, después protección individual y por último formación",
-        "Vigilancia de la salud, después protección individual y por último ventilación",
-        "Aislar el producto, después ventilación y protección colectiva, y por último protección individual",
-      ],
+      options: ["Protección individual, después ventilación y por último aislar el producto","Ventilación general, después protección individual y por último formación","Vigilancia de la salud, después protección individual y por último ventilación","Aislar el producto, después ventilación y protección colectiva, y por último protección individual"],
       answer: 3,
       explain: "El orden de prioridad es: a) procedimientos, controles técnicos y equipos que aíslen el agente; b) ventilación y protección colectiva en el origen; c) protección individual cuando lo anterior no basta.",
     },
     {
       kind: "choice",
       q: "Un compañero que viene de otra empresa dice: «Este intermedio es banda 3, así que con la extracción de siempre vale, como en mi antigua planta». ¿Qué le respondes?",
-      options: [
-        "Tiene razón: las bandas están fijadas por ley y son iguales en todas las empresas",
-        "Las bandas son internas de cada empresa: aquí vale nuestra escala y nuestro procedimiento",
-        "Tiene razón, pero solo si el producto no aparece en la tabla de límites del INSST",
-        "Las bandas solo sirven para el almacén, así que en producción no hay que mirarlas",
-      ],
+      options: ["Tiene razón: las bandas están fijadas por ley y son iguales en todas las empresas","Las bandas son internas de cada empresa: aquí vale nuestra escala y nuestro procedimiento","Tiene razón, pero solo si el producto no aparece en la tabla de límites del INSST","Las bandas solo sirven para el almacén, así que en producción no hay que mirarlas"],
       answer: 1,
       explain: "Las bandas (OEB) y los OEL internos son una herramienta de cada empresa, no una norma; la misma cifra puede significar cosas distintas en dos plantas.",
     },
     {
       kind: "choice",
       q: "Acabas de descargar un intermedio en polvo y llega la hora del bocadillo. ¿Qué es lo correcto?",
-      options: [
-        "Comer en la zona con los guantes puestos, para no tocar la comida con las manos",
-        "Sacudirme bien la ropa con aire comprimido y comer en la sala de control",
-        "Salir de la zona, quitarme la protección y lavarme antes de comer en el lugar previsto",
-        "Comer rápido en la zona, porque una exposición tan corta apenas suma en la fórmula",
-      ],
+      options: ["Comer en la zona con los guantes puestos, para no tocar la comida con las manos","Sacudirme bien la ropa con aire comprimido y comer en la sala de control","Salir de la zona, quitarme la protección y lavarme antes de comer en el lugar previsto","Comer rápido en la zona, porque una exposición tan corta apenas suma en la fórmula"],
       answer: 2,
       explain: "El polvo viaja en manos y ropa y entra por la boca: por eso se prohíbe comer y beber en zona y se da tiempo para asearse antes de cada comida.",
     },

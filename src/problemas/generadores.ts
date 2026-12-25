@@ -1,6 +1,6 @@
 import { cient, decSig, n, red, type Azar, type Generador, type Problema } from "./tipos";
 
-// Masas atómicas: las de la tabla de «El mol a fondo» (valores estándar). Siempre se dan en el enunciado.
+// Masas atómicas: las de la tabla de «El mol: contar moléculas pesando» (valores estándar). Siempre se dan en el enunciado.
 const MA = { H: 1.008, C: 12.011, N: 14.007, O: 15.999, Na: 22.99, S: 32.06, Cl: 35.45 } as const;
 type El = keyof typeof MA;
 
@@ -47,7 +47,7 @@ const REACCIONES: Reaccion[] = [
   { texto: "CH₄ + 2 O₂ da CO₂ + 2 H₂O", reactivos: [[S.metano, 1], [S.o2, 2]], productos: [[S.co2, 1], [S.agua, 2]] },
 ];
 
-const R_GAS = 0.08314; // L·bar/(mol·K), la de «El mol a fondo» (8,314 J/(mol·K))
+const R_GAS = 0.08314; // L·bar/(mol·K), la de «El mol: contar moléculas pesando» (8,314 J/(mol·K))
 const K = (t: number) => t + 273.15;
 
 const p = (x: Omit<Problema, "decimales"> & { decimales?: number }): Problema => ({ decimales: 2, ...x });
@@ -449,7 +449,7 @@ const limitante: Generador = {
   id: "reactivo-limitante",
   titulo: "Reactivo limitante",
   nivel: 2,
-  leccion: "reactivo-limitante",
+  leccion: "ecuaciones-y-estequiometria",
   dificultad: 3,
   generar(r) {
     const { rx, todos } = reaccionDatos(r);
@@ -547,7 +547,7 @@ const vidaMedia: Generador = {
   id: "primer-orden",
   titulo: "Reacción de primer orden: cuánto queda",
   nivel: 2,
-  leccion: "ley-de-velocidad-a-fondo",
+  leccion: "velocidad-y-catalisis",
   dificultad: 3,
   generar(r) {
     const k = r.elige([0.05, 0.08, 0.1, 0.15, 0.2]);
@@ -577,7 +577,7 @@ const arrhenius: Generador = {
   id: "arrhenius",
   titulo: "Arrhenius: cuánto se acelera al calentar",
   nivel: 2,
-  leccion: "cinetica-a-fondo",
+  leccion: "velocidad-y-catalisis",
   dificultad: 3,
   generar(r) {
     const ea = r.elige([50, 60, 70, 80, 90, 100]);
@@ -632,7 +632,7 @@ const riqueza: Generador = {
   id: "riqueza-valoracion",
   titulo: "Riqueza de una materia prima por valoración",
   nivel: 6,
-  leccion: "valoraciones-a-fondo",
+  leccion: "volumetrias-acido-base",
   dificultad: 3,
   generar(r) {
     const pesada = r.num(0.12, 0.18, 4); // g de NaOH sólido: con HCl 0,1 mol/L el gasto queda por debajo de 50 mL
@@ -660,7 +660,7 @@ const estadistica: Generador = {
   id: "media-desviacion",
   titulo: "Media, desviación típica y DER",
   nivel: 6,
-  leccion: "estadistica-laboratorio-a-fondo",
+  leccion: "calculo-y-expresion-de-resultados",
   dificultad: 2,
   generar(r) {
     const base = r.num(97, 101, 1);
@@ -754,6 +754,386 @@ const dosificacion: Generador = {
   },
 };
 
+// ——— Ampliación de diciembre de 2026: cuentas de operador (niveles 12, 14 y 15) ———
+// Cada generador usa la fórmula y el orden de magnitud de los ejemplos de su lección (citada en el comentario).
+// Los coeficientes, calores y límites son valores de ejemplo y van siempre en el enunciado.
+
+// Fuente: «El reactor y sus servicios» (reactor-y-servicios), apartado «Calentar y enfriar por la camisa»: Q = U × A × ΔT,
+// con el ejemplo U = 300 W/(m²·K), A = 12 m², ΔT = 40 °C, 144 kW, y la pregunta U = 250, A = 8, ΔT = 30, 60 kW.
+const potenciaCamisa: Generador = {
+  id: "potencia-camisa",
+  titulo: "Calor que pasa por la camisa: Q = U · A · ΔT",
+  nivel: 12,
+  leccion: "reactor-y-servicios",
+  dificultad: 1,
+  generar(r) {
+    const U = r.elige([200, 250, 300, 350, 400]);
+    const A = r.int(4, 16);
+    const dT = r.int(10, 50);
+    const w = U * A * dT;
+    const kw = w / 1000;
+    return p({
+      enunciado: `La camisa de un reactor tiene **U = ${U} W/(m²·K)** (valor de ejemplo) y **${A} m²** de superficie mojada. El fluido de la camisa está **${dT} °C** por encima de la masa. ¿Qué potencia pasa a la masa, en kW?`,
+      respuesta: kw,
+      unidad: "kW",
+      decimales: 1,
+      pasos: [
+        "Q = U × A × ΔT (una diferencia de 1 °C es igual que una de 1 K)",
+        `Q = ${U} × ${A} × ${dT} = ${w} W`,
+        `1 kW = 1000 W: Q = ${w} / 1000 = **${n(kw, 1)} kW**`,
+      ],
+    });
+  },
+};
+
+// Fuente: «El reactor y sus servicios», apartado «Cálculos del día a día»: Q = m × cp × ΔT y tiempo = calor / potencia
+// (2610 kg, cp 1,7, de 20 a 70 °C, 50 kW de media: 4437 s, unos 74 min), y su pregunta de 2000 kg, cp 2,0, 40 kW, 75 min.
+const tiempoCalentamiento: Generador = {
+  id: "tiempo-calentamiento",
+  titulo: "Tiempo para calentar un reactor",
+  nivel: 12,
+  leccion: "reactor-y-servicios",
+  dificultad: 2,
+  generar(r) {
+    const m = r.int(16, 60) * 50; // 800 a 3000 kg
+    const cp = r.elige([1.7, 1.8, 2.0, 2.2, 2.5]);
+    const t1 = r.int(15, 30);
+    const t2 = t1 + r.int(4, 12) * 5;
+    const pot = r.int(6, 16) * 5; // 30 a 80 kW
+    const q = m * cp * (t2 - t1);
+    const s = q / pot;
+    const min = s / 60;
+    return p({
+      enunciado: `Hay que calentar **${m} kg** de masa con **cp = ${n(cp, 1)} kJ/(kg·K)** de **${t1} a ${t2} °C**. La camisa entrega de media **${pot} kW**. ¿Cuántos minutos tarda, aproximadamente?`,
+      respuesta: min,
+      unidad: "min",
+      decimales: 1,
+      pasos: [
+        `Calor: Q = m × cp × ΔT = ${m} × ${n(cp, 1)} × ${t2 - t1} = ${n(q, 0)} kJ`,
+        `1 kW es 1 kJ cada segundo: tiempo = ${n(q, 0)} / ${pot} = ${n(s, 0)} s`,
+        `En minutos: ${n(s, 0)} / 60 = **${n(min, 1)} min**`,
+        "Es una estimación: la potencia real baja según la masa se acerca a la temperatura de la camisa.",
+      ],
+    });
+  },
+};
+
+// Fuente: «El reactor y sus servicios», apartado «Reacciones exotérmicas y acumulación»: si la camisa retira 30 kW y cada kilo
+// desprende 150 kJ, la adición no pasa de 30 / 150 = 0,2 kg/s = 12 kg/min; 600 kg, 50 minutos como mínimo.
+const adicionMaxima: Generador = {
+  id: "adicion-maxima",
+  titulo: "Adición exotérmica: tiempo mínimo según el frío",
+  nivel: 12,
+  leccion: "reactor-y-servicios",
+  dificultad: 2,
+  generar(r) {
+    const kw = r.int(4, 12) * 5; // 20 a 60 kW
+    const h = r.int(10, 30) * 10; // 100 a 300 kJ/kg
+    const masa = r.int(4, 20) * 50; // 200 a 1000 kg
+    const kgs = kw / h;
+    const kgmin = kgs * 60;
+    const t = masa / kgmin;
+    return p({
+      enunciado: `En una adición exotérmica la camisa puede retirar como mucho **${kw} kW** y cada kilo de reactivo añadido desprende **${h} kJ** (valores de ejemplo). Hay que añadir **${masa} kg**. ¿Cuántos minutos debe durar la adición, como mínimo?`,
+      respuesta: t,
+      unidad: "min",
+      decimales: 1,
+      pasos: [
+        `1 kW es 1 kJ cada segundo. Velocidad máxima: ${kw} / ${h} = ${n(kgs, 4)} kg/s`,
+        `En kilos por minuto: ${n(kgs, 4)} × 60 = ${n(kgmin, 2)} kg/min`,
+        `Tiempo mínimo: ${masa} / ${n(kgmin, 2)} = **${n(t, 1)} min**`,
+        "En planta la hoja ya da el tiempo mínimo de adición: no se acorta.",
+      ],
+    });
+  },
+};
+
+// Fuente: «Carga de materiales e inertización» (carga-e-inertizacion): O₂ final = O₂ inicial × (P baja / P alta)ⁿ en absoluta;
+// absoluta = manométrica + atmosférica (redondeada a 1 bar); con nitrógeno impuro,
+// O₂ final = O₂ del N₂ + (O₂ inicial − O₂ del N₂) × (P baja / P alta)ⁿ (ejemplo con N₂ al 0,5 % y 200 mbar abs).
+const inertizacionVacio: Generador = {
+  id: "inertizacion-vacio",
+  titulo: "Ciclos de vacío y nitrógeno: oxígeno final",
+  nivel: 12,
+  leccion: "carga-e-inertizacion",
+  dificultad: 3,
+  generar(r) {
+    const conManometro = r.int(0, 1) === 1;
+    const bajaMbar = conManometro ? r.elige([100, 150, 200, 250, 300, 400, 500]) : r.elige([50, 100, 150, 200, 250, 300, 400, 500]);
+    const vacuometro = (bajaMbar - 1000) / 1000; // bar g
+    const ciclos = r.int(1, 4);
+    const xN2 = r.elige([0, 0, 0.1, 0.2, 0.5, 1]);
+    const f = bajaMbar / 1000;
+    const o2 = xN2 + (21 - xN2) * f ** ciclos;
+    const dec = decSig(o2);
+    const datoVacio = conManometro
+      ? `se hace vacío hasta que el vacuómetro (que cuenta desde el ambiente) marca **−${n(-vacuometro, 2)} bar g**`
+      : `se hace vacío hasta **${bajaMbar} mbar abs**`;
+    const datoN2 = xN2 === 0 ? "nitrógeno puro" : `nitrógeno de red con un **${n(xN2, 1)} % de oxígeno**`;
+    const pasos = [
+      ...(conManometro
+        ? [`Primero, a absoluta (atmósfera = 1 bar): −${n(-vacuometro, 2)} + 1 = ${n(f, 2)} bar a = ${bajaMbar} mbar abs.`]
+        : []),
+      `Factor por ciclo: P baja / P alta = ${bajaMbar} / 1000 = ${n(f, 2)}`,
+      xN2 === 0
+        ? `O₂ final = 21 × ${n(f, 2)}^${ciclos} = **${n(o2, dec)} %**`
+        : `O₂ final = ${n(xN2, 1)} + (21 − ${n(xN2, 1)}) × ${n(f, 2)}^${ciclos} = **${n(o2, dec)} %**`,
+      ...(xN2 === 0 ? [] : [`Por muchos ciclos que se hagan, nunca baja del ${n(xN2, 1)} % que trae el propio nitrógeno.`]),
+    ];
+    return p({
+      enunciado: `Un reactor lleno de aire (21 % de O₂) a 1000 mbar abs se inertiza con ciclos de vacío: ${datoVacio} y se rompe el vacío con ${datoN2} hasta 1000 mbar abs. Se hacen **${ciclos} ciclos**. Si el gas se mezcla bien, ¿qué porcentaje de oxígeno queda?`,
+      respuesta: o2,
+      unidad: "%",
+      decimales: dec,
+      pasos,
+    });
+  },
+};
+
+// Fuente: «La centrífuga» (centrifuga): RCF = 1,118 × 10⁻⁵ × r (cm) × rpm², con r el radio
+// (cesta de 1 m a 1200 rpm, 805 g) y el cálculo inverso rpm = √(RCF / (0,00001118 × r)) (500 g, 946 rpm).
+const fuerzaG: Generador = {
+  id: "fuerza-g-centrifuga",
+  titulo: "Fuerza G de una centrífuga",
+  nivel: 12,
+  leccion: "centrifuga",
+  dificultad: 2,
+  generar(r) {
+    const d = r.elige([0.8, 1, 1.2, 1.25, 1.4, 1.6]);
+    const rad = (d * 100) / 2;
+    const K_RCF = 0.00001118;
+    if (r.int(0, 1) === 0) {
+      const rpm = r.int(6, 30) * 50; // 300 a 1500 rpm
+      const g = K_RCF * rad * rpm ** 2;
+      const dec = decSig(g, 3);
+      return p({
+        enunciado: `Una centrífuga tiene una cesta de **${n(d, 2)} m de diámetro** y gira a **${rpm} rpm**. ¿Qué fuerza G hay en la pared? Usa RCF = 0,00001118 × r (cm) × rpm².`,
+        respuesta: g,
+        unidad: "g",
+        decimales: dec,
+        pasos: [
+          `El radio es la mitad del diámetro: ${n(d, 2)} m / 2 = ${n(rad, 1)} cm`,
+          `rpm² = ${rpm} × ${rpm} = ${rpm ** 2}`,
+          `RCF = 0,00001118 × ${n(rad, 1)} × ${rpm ** 2} = **${n(g, dec)} g**`,
+        ],
+      });
+    }
+    const objetivo = r.int(4, 20) * 50; // 200 a 1000 g
+    const rpm2 = objetivo / (K_RCF * rad);
+    const rpm = Math.sqrt(rpm2);
+    return p({
+      enunciado: `La hoja pide escurrir a **${objetivo} g** en una centrífuga con cesta de **${n(d, 2)} m de diámetro**. ¿A cuántas rpm hay que girar? Usa RCF = 0,00001118 × r (cm) × rpm².`,
+      respuesta: rpm,
+      unidad: "rpm",
+      decimales: 0,
+      pasos: [
+        `El radio es la mitad del diámetro: ${n(rad, 1)} cm`,
+        `Se despeja: rpm² = RCF / (0,00001118 × r) = ${objetivo} / (0,00001118 × ${n(rad, 1)}) = ${n(rpm2, 0)}`,
+        `La raíz cuadrada: rpm = √${n(rpm2, 0)} = **${n(rpm, 0)} rpm**`,
+      ],
+    });
+  },
+};
+
+// Fuente: «Filtros: Nutsche y filtro-secador» (filtros), «Cálculo 1»: volumen de torta = superficie × espesor
+// (2,0 m² × 0,15 m = 300 L) y cada lavado = volúmenes de torta × volumen de torta (1,5 × 300 = 450 L; dos lavados, 900 L).
+const lavadoTorta: Generador = {
+  id: "lavado-torta",
+  titulo: "Disolvente para lavar la torta del filtro",
+  nivel: 12,
+  leccion: "filtros",
+  dificultad: 2,
+  generar(r) {
+    const area = r.int(5, 40) / 10; // 0,5 a 4,0 m²
+    const cm = r.int(8, 30);
+    const lavados = r.int(1, 3);
+    const vols = r.elige([1, 1.5, 2]);
+    const m3 = area * (cm / 100);
+    const litrosTorta = m3 * 1000;
+    const cada = vols * litrosTorta;
+    const total = cada * lavados;
+    return p({
+      enunciado: `Un filtro-secador tiene **${n(area, 1)} m²** de superficie filtrante y la torta mide **${cm} cm** de espesor. La hoja pide **${lavados === 1 ? "un lavado" : `${lavados} lavados`}** de **${n(vols, 1)} volúmenes de torta**${lavados === 1 ? "" : " cada uno"}. ¿Cuántos litros de disolvente de lavado cargas en total?`,
+      respuesta: total,
+      unidad: "L",
+      decimales: 1,
+      pasos: [
+        `Espesor en metros: ${cm} cm = ${n(cm / 100, 2)} m`,
+        `Volumen de torta: ${n(area, 1)} m² × ${n(cm / 100, 2)} m = ${n(m3, 3)} m³ = ${n(litrosTorta, 1)} L`,
+        `Cada lavado: ${n(vols, 1)} × ${n(litrosTorta, 1)} = ${n(cada, 1)} L`,
+        lavados === 1 ? `Total: **${n(total, 1)} L**` : `Total: ${lavados} × ${n(cada, 1)} = **${n(total, 1)} L**`,
+      ],
+    });
+  },
+};
+
+// Fuente: «Secaderos» (secaderos), cálculos 3 y 4: masa seca esperada = torta × (1 − LOD)
+// (80 kg al 18 %: 65,6 kg) y rendimiento = descargado / esperado × 100 (64,9 / 65,6: 98,9 %).
+const rendimientoSecado: Generador = {
+  id: "rendimiento-secado",
+  titulo: "Rendimiento del secadero con el LOD de la torta",
+  nivel: 12,
+  leccion: "secaderos",
+  dificultad: 2,
+  generar(r) {
+    const torta = r.int(12, 80) * 5; // 60 a 400 kg
+    const lod = r.num(10, 35, 1);
+    const esperado = torta * (1 - lod / 100);
+    const descargado = red(esperado * (r.num(96, 99.8, 1) / 100), 1);
+    const rend = (descargado / esperado) * 100;
+    return p({
+      enunciado: `Cargas en el secadero **${torta} kg** de torta húmeda. El análisis de la torta da un **LOD del ${n(lod, 1)} %**. Al acabar descargas **${n(descargado, 1)} kg** de producto seco. ¿Cuál es el rendimiento del secado? (Toma el producto seco como si no le quedara humedad.)`,
+      respuesta: rend,
+      unidad: "%",
+      decimales: 1,
+      tolAbs: 0.1,
+      pasos: [
+        `Masa seca esperada = ${torta} × (1 − ${n(lod / 100, 3)}) = ${n(esperado, 2)} kg`,
+        `Rendimiento = ${n(descargado, 1)} / ${n(esperado, 2)} × 100 = **${n(rend, 1)} %**`,
+        "Lo que falta suele estar en el filtro de polvo, pegado a las paredes o en las muestras. Si la diferencia es grande, se investiga.",
+      ],
+    });
+  },
+};
+
+// Fuente: «Aire comprimido, nitrógeno y vacío» (aire-y-nitrogeno): P1 × V1 = P2 × V2 en absoluta,
+// atmósfera = 1 bar. Cuenta 2 (botella de 50 L a 200 bar a, cambio a 10 bar a, 20 L/min: 475 min), cuenta 3
+// (presurizar de 0 a 2 bar g: V × (3 − 1); con líquido dentro solo cuenta el hueco de gas) y el trasvase del
+// apartado de planta (3000 L empujados a 1,5 bar g: unos 7500 L de nitrógeno medidos a presión ambiente).
+const nitrogeno: Generador = {
+  id: "consumo-nitrogeno",
+  titulo: "Nitrógeno: cuánto gas se gasta y cuánto dura una botella",
+  nivel: 14,
+  leccion: "aire-y-nitrogeno",
+  dificultad: 2,
+  generar(r) {
+    const caso = r.elige(["presurizar", "botella", "trasvase"] as const);
+    if (caso === "botella") {
+      const vb = r.elige([40, 50]);
+      const p0 = r.elige([150, 200]);
+      const pmin = r.elige([10, 20, 30]);
+      const c = r.int(10, 40);
+      const util = (p0 - pmin) * vb;
+      const t = util / c;
+      return p({
+        enunciado: `Una botella de nitrógeno de **${vb} L** está a **${p0} bar a**. Se cambia cuando baja a **${pmin} bar a** (valor de ejemplo). El punto de uso gasta **${c} L/min**, medidos a 1 bar a. Tratando el gas como ideal, ¿cuántos minutos dura la botella?`,
+        respuesta: t,
+        unidad: "min",
+        decimales: 0,
+        pasos: [
+          "P1 × V1 = P2 × V2: cada bar a de la botella son tantos litros a 1 bar a como litros tiene la botella.",
+          `Gas útil: (${p0} − ${pmin}) × ${vb} = ${util} L a 1 bar a`,
+          `Duración: ${util} / ${c} = **${n(t, 0)} min**`,
+        ],
+      });
+    }
+    if (caso === "trasvase") {
+      const v = r.int(10, 60) * 100;
+      const pg = r.int(5, 20) / 10;
+      const pa = pg + 1;
+      const gas = v * pa;
+      return p({
+        enunciado: `Empujas con nitrógeno **${v} L** de disolución de un reactor a otro, manteniendo el reactor de origen a **${n(pg, 1)} bar g**. Cuando haya salido todo, ese hueco estará lleno de nitrógeno a esa presión. ¿Cuántos litros de nitrógeno son, medidos a 1 bar a? (Atmósfera = 1 bar.)`,
+        respuesta: gas,
+        unidad: "L",
+        decimales: 0,
+        pasos: [
+          `A absoluta: ${n(pg, 1)} + 1 = ${n(pa, 1)} bar a`,
+          `P1 × V1 = P2 × V2: ${n(pa, 1)} × ${v} = 1 × V2`,
+          `V2 = **${n(gas, 0)} L** de nitrógeno a 1 bar a (sin contar el gas que ya había encima del líquido)`,
+        ],
+      });
+    }
+    const v = r.int(10, 80) * 100;
+    const liq = r.int(0, 1) === 1 ? Math.round((v * r.int(2, 7)) / 10 / 100) * 100 : 0;
+    const pg = r.int(5, 30) / 10;
+    const hueco = v - liq;
+    const gas = hueco * pg;
+    return p({
+      enunciado: `Un reactor de **${v} L**${liq ? ` con **${liq} L** de líquido dentro` : ", vacío de líquido,"} está a 0 bar g y lo presurizas con nitrógeno hasta **${n(pg, 1)} bar g**. ¿Cuántos litros de nitrógeno, medidos a 1 bar a, has añadido? (Atmósfera = 1 bar.)`,
+      respuesta: gas,
+      unidad: "L",
+      decimales: 0,
+      pasos: [
+        `En absoluta pasa de 1 a ${n(pg + 1, 1)} bar a.`,
+        liq ? `Solo se presuriza el hueco de gas: ${v} − ${liq} = ${hueco} L` : `El hueco de gas es todo el reactor: ${hueco} L`,
+        `Gas añadido: ${hueco} × (${n(pg + 1, 1)} − 1) = **${n(gas, 0)} L** a 1 bar a`,
+      ],
+    });
+  },
+};
+
+// Fuente: «Incendio, explosión y zonas ATEX» (incendio-y-atex), «Cuentas con el LIE»: 1 % en volumen = 10 000 ppm;
+// 20 % del LIE del tolueno (1,2 %) = 0,24 % = 2400 ppm; lectura de 0,30 % = 25 % del LIE.
+const porcentajeLie: Generador = {
+  id: "porcentaje-lie",
+  titulo: "Porcentaje del LIE y concentración de vapor",
+  nivel: 15,
+  leccion: "incendio-y-atex",
+  dificultad: 1,
+  generar(r) {
+    const lie = r.elige([1, 1.2, 1.4, 1.7, 2, 2.5, 3]);
+    if (r.int(0, 1) === 0) {
+      const lim = r.elige([10, 20, 25, 40, 50]);
+      const pct = (lie * lim) / 100;
+      const ppm = pct * 10000;
+      return p({
+        enunciado: `El límite de alarma está en el **${lim} % del LIE** y el disolvente tiene un **LIE de ${n(lie, 1)} %** en volumen (valor de ejemplo; en planta, el de su ficha de seguridad). ¿A cuántas ppm de vapor corresponde ese límite?`,
+        respuesta: ppm,
+        unidad: "ppm",
+        decimales: 0,
+        pasos: [
+          `% en volumen = LIE × ${lim} / 100 = ${n(lie, 1)} × ${lim} / 100 = ${n(pct, 3)} %`,
+          `1 % en volumen son 10 000 ppm: ${n(pct, 3)} × 10 000 = **${n(ppm, 0)} ppm**`,
+        ],
+      });
+    }
+    const lectura = r.num(0.05, lie * 0.7, 2);
+    const plie = (lectura / lie) * 100;
+    return p({
+      enunciado: `Un medidor marca **${n(lectura, 2)} %** en volumen de vapor de un disolvente con **LIE de ${n(lie, 1)} %** (valor de ejemplo). ¿Qué porcentaje del LIE es?`,
+      respuesta: plie,
+      unidad: "% del LIE",
+      decimales: 1,
+      tolAbs: 0.1,
+      pasos: [`% del LIE = lectura / LIE × 100`, `${n(lectura, 2)} / ${n(lie, 1)} × 100 = **${n(plie, 1)} % del LIE**`],
+    });
+  },
+};
+
+// Fuente: «Exposición a productos y contención» (exposicion-y-contencion): ED = (c₁ × t₁ + c₂ × t₂ + …) / 8, con los
+// tiempos de la jornada real y dividiendo siempre entre 8 (ejemplos de 42,5 mg/m³ y del turno de 12 horas, 225 mg/m³).
+const exposicionDiaria: Generador = {
+  id: "exposicion-diaria",
+  titulo: "Exposición diaria (ED) de un turno",
+  nivel: 15,
+  leccion: "exposicion-y-contencion",
+  dificultad: 2,
+  generar(r) {
+    const jornada = r.elige([8, 8, 12]);
+    const t1 = r.int(1, 4);
+    const t2 = r.int(1, jornada - t1 - 1);
+    const t3 = jornada - t1 - t2;
+    const c1 = r.int(8, 40) * 5; // 40 a 200 mg/m³
+    const c2 = r.int(2, 12) * 5; // 10 a 60
+    const c3 = r.elige([0, 0, 5, 10]);
+    const suma = c1 * t1 + c2 * t2 + c3 * t3;
+    const ed = suma / 8;
+    return p({
+      enunciado: `En un turno de **${jornada} horas** pasas **${t1} h** cargando un reactor a **${c1} mg/m³** de un disolvente, **${t2} h** en la sala a **${c2} mg/m³** y **${t3} h** en una zona a **${c3} mg/m³** (mediciones de ejemplo). ¿Cuál es tu exposición diaria (ED)?`,
+      respuesta: ed,
+      unidad: "mg/m³",
+      decimales: 2,
+      pasos: [
+        "ED = (c₁ × t₁ + c₂ × t₂ + c₃ × t₃) / 8: los tiempos suman la jornada real y se divide siempre entre 8.",
+        `Suma: ${c1} × ${t1} + ${c2} × ${t2} + ${c3} × ${t3} = ${suma}`,
+        `ED = ${suma} / 8 = **${n(ed, 2)} mg/m³**`,
+        "Después se compara con el VLA-ED de la ficha de seguridad, y los peores 15 minutos con el VLA-EC.",
+      ],
+    });
+  },
+};
+
 export const GENERADORES: Generador[] = [
   notacion,
   conversion,
@@ -783,6 +1163,17 @@ export const GENERADORES: Generador[] = [
   perdidaSecado,
   balanceSecado,
   dosificacion,
+  // Ampliación de diciembre de 2026 (ids nuevos, al final)
+  potenciaCamisa,
+  tiempoCalentamiento,
+  adicionMaxima,
+  inertizacionVacio,
+  fuerzaG,
+  lavadoTorta,
+  rendimientoSecado,
+  nitrogeno,
+  porcentajeLie,
+  exposicionDiaria,
 ];
 
 export const generador = (id: string) => GENERADORES.find((g) => g.id === id);

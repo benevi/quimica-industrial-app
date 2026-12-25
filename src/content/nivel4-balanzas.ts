@@ -1,16 +1,36 @@
 import type { Lesson } from "./types";
 
-export const balanzasAFondo: Lesson = {
-  slug: "balanzas-a-fondo",
+export const balanzasYPesada: Lesson = {
+  slug: "balanzas-y-pesada",
   level: 4,
-  order: 4,
-  title: "Balanzas y pesada a fondo: del gramo al kilo con un resultado en el que se pueda confiar",
-  titleEn: "Balances and weighing in depth: from grams to kilograms with a result you can trust",
-  minutes: 38,
-  summary:
-    "Masa y peso, por qué una balanza se ajusta en su sitio, tipos de balanza y báscula, Max, Min, d y e, las cuatro clases de exactitud legales, cómo mide una balanza por dentro, cada fuente de error y cómo evitarla, la comprobación con pesas patrón, el peso mínimo, cuatro técnicas de pesada y cómo se registra una pesada con integridad de datos.",
+  order: 2,
+  title: "Balanzas y cómo pesar bien",
+  titleEn: "Balances and weighing",
+  minutes: 39,
+  summary: "Masa y peso, por qué una balanza se ajusta en su sitio, tipos de balanza y báscula, Max, Min, d y e, las cuatro clases de exactitud legales, cómo mide una balanza por dentro, cada fuente de error y cómo evitarla, la comprobación con pesas patrón, el peso mínimo, cuatro técnicas de pesada y cómo se registra una pesada con integridad de datos.",
   body: `
-En «Balanzas y cómo pesar bien» viste los tipos de balanza, la tara y la pesada por diferencia. Aquí verás qué mide de verdad una balanza, qué dice la ley de ella, de dónde salen sus errores y cómo se demuestra con números que un resultado vale.
+### Tipos
+- **Báscula de planta** (*floor scale*): cientos o miles de kg, resolución de gramos o decenas de gramos.
+- **Balanza granatario** (*top-loading balance*): hasta unos kg, resolución de 0,01–0,1 g.
+- **Balanza analítica** (*analytical balance*): hasta unos 200 g, resolución de **0,1 mg** (0,0001 g). Tiene cámara con puertas para evitar corrientes.
+- **Microbalanza**: resolución de 0,001 mg o menos.
+
+### Antes de pesar
+1. Comprobar que está **nivelada** (burbuja centrada).
+2. Comprobar que la **calibración** está en vigor (etiqueta).
+3. Hacer la **verificación** del día con **pesas patrón** (*check weights*) si el procedimiento lo pide, y registrarla.
+4. Respetar el **peso mínimo** (*minimum weight*): por debajo, el error relativo es demasiado grande. En farmacia se suele determinar según el capítulo general 41 de la Farmacopea de Estados Unidos (USP, *general chapter* ‹41›) (precisión: dos veces la desviación estándar entre la masa pesada ≤ 0,10 %).
+
+### Técnica
+- **Tarar** (*tare*) el recipiente vacío (poner a cero).
+- Cerrar las puertas y esperar a que el valor sea **estable**.
+- Muestra y recipiente a **temperatura ambiente**: un objeto caliente parece pesar menos por las corrientes de aire.
+- **Pesada por diferencia** (*weighing by difference*): pesar el recipiente con la muestra, transferir, volver a pesar. La diferencia es lo transferido. Útil con productos que absorben humedad.
+- Registrar el valor completo (o imprimir el ticket).
+
+---
+
+**A fondo.** Arriba viste los tipos de balanza, la tara y la pesada por diferencia. Aquí verás qué mide de verdad una balanza, qué dice la ley de ella, de dónde salen sus errores y cómo se demuestra con números que un resultado vale.
 
 ¿Por qué te importa en planta? Casi todo resultado que te devuelve el laboratorio empieza pesando una pequeña cantidad de la muestra que tú sacaste. Si esa pesada está mal, el resultado de tu lote está mal. Y en planta pesas tú, con los mismos principios.
 
@@ -26,7 +46,7 @@ Una balanza electrónica no «ve» los kilos: nota cuánto empuja la carga sobre
 
 Ese ajuste depende de la **gravedad** (*gravity*) del sitio. Física de libro de texto: la gravedad cambia un poco con la latitud y la altitud, así que la misma pesa empuja algo más o algo menos según dónde esté. Una balanza ajustada en otro lugar puede marcar distinto en el tuyo.
 
-El anexo VI del Real Decreto 244/2016 define el instrumento de pesaje como el que determina la masa «utilizando la acción de la gravedad», y pide que los ensayos que dependen de la gravedad se hagan en el lugar de uso, salvo que ya se haya tenido en cuenta la de ese lugar. Por eso una balanza se vuelve a comprobar si se cambia de sitio: la guía de la OMS de laboratorios de control de calidad (TRS 1052, punto 5.39) incluye el traslado entre los cambios que obligan a recualificar, y el manual de laboratorio de la FDA (ORA-LAB.5.5) pide calibrar la balanza cuando se mueve o se repara.
+El anexo VI del Real Decreto 244/2016 define el instrumento de pesaje como el que determina la masa «utilizando la acción de la gravedad», y pide que los ensayos que dependen de la gravedad se hagan en el lugar de uso, salvo que ya se haya tenido en cuenta la de ese lugar. Por eso una balanza se vuelve a comprobar si se cambia de sitio: la guía de la OMS (Organización Mundial de la Salud) de laboratorios de control de calidad (TRS 1052, punto 5.39) incluye el traslado entre los cambios que obligan a recualificar, y el manual de laboratorio de la FDA (ORA-LAB.5.5) pide calibrar la balanza cuando se mueve o se repara.
 
 ### Los tipos, con sus nombres
 De menos a más carga: **semimicro** (*semi-micro balance*), entre la microbalanza y la analítica; **analítica** (*analytical balance*), con su cámara de puertas o paravientos (*draft shield*); **de precisión o granatario** (*precision / top-loading balance*), de platillo abierto; **báscula de plataforma** (*platform scale*) para sacos, y **báscula de suelo** (*floor scale*) para bidones y big bags. Las cifras de cada modelo están en su placa.
@@ -42,25 +62,6 @@ El Real Decreto 244/2016 obliga a que la placa de un instrumento de pesaje lleve
 
 En una báscula sencilla d = e. En una analítica que enseña una cifra más, d es más pequeño que e: el RD pide entonces que e sea como mucho diez veces d. Por ejemplo, d = 0,1 mg y e = 1 mg. Además, la pantalla no puede indicar por encima de Max + 9 e.
 
-### Las cuatro clases de exactitud
-El RD 244/2016 define cuatro clases (cuadro 1 de su anexo VI, resumido):
-
-| Clase | Nombre | e | Número de escalones n = Max / e |
-|---|---|---|---|
-| I | Especial | 1 mg o más | 50000 o más |
-| II | Fina | de 1 mg a 50 mg | de 100 a 100000 |
-| II | Fina | 0,1 g o más | de 5000 a 100000 |
-| III | Media | de 0,1 g a 2 g | de 100 a 10000 |
-| III | Media | 5 g o más | de 500 a 10000 |
-| IIII | Ordinaria | 5 g o más | de 100 a 1000 |
-
-Dos ejemplos con valores de ejemplo:
-
-1. **Analítica de Max 220 g y e = 1 mg.** n = 220 / 0,001 = 220000. Pasa de 100000, así que no cabe en la clase II: es clase I.
-2. **Báscula de suelo de Max 60 kg y e = 20 g.** n = 60000 / 20 = 3000. Con e de 5 g o más y n entre 500 y 10000: clase III. Su Min es 20 e = 400 g.
-
-El RD incluye entre los usos regulados la «determinación de la masa en la fabricación y los análisis efectuados en los laboratorios farmacéuticos». La Orden ICT/155/2020 regula el control en servicio: verificación periódica cada dos años y verificación tras reparación o modificación. Qué balanzas de tu empresa entran ahí lo decide metrología o calidad. Esa verificación legal no sustituye a la calibración GMP: son controles distintos.
-
 ### El error máximo permitido en servicio
 La Orden ICT/155/2020 fija cuánto puede equivocarse un instrumento ya instalado. Va por tramos de carga y se mide en escalones e:
 
@@ -72,13 +73,7 @@ La Orden ICT/155/2020 fija cuánto puede equivocarse un instrumento ya instalado
 
 Son el doble de los exigidos a un instrumento nuevo. En la báscula del ejemplo, con e = 20 g: una carga de 5 kg son 250 e, ±20 g; una de 25 kg son 1250 e, ±40 g; una de 50 kg son 2500 e, ±60 g.
 
-El vocabulario internacional de metrología (VIM, entrada 4.26) avisa de que el error máximo permitido no debe llamarse «tolerancia». En planta oirás «tolerancia» para el criterio de tu SOP, que puede ser más estricto que el legal.
-
-### Cómo mide una balanza por dentro
-Solo el principio:
-
-- **Compensación electromagnética** (*electromagnetic force compensation*), propia de las balanzas más exactas, como las analíticas. El platillo va unido a una bobina metida en un imán. Al poner la carga, el platillo intenta bajar; un sensor lo nota y la electrónica manda corriente por la bobina hasta devolverlo a su sitio. La corriente necesaria crece con la fuerza, y de ahí sale la masa. Es como sujetar una bandeja para que no baje.
-- **Célula de carga** (*load cell*), propia de balanzas sencillas y de básculas grandes. Una pieza de metal se dobla un poquito con la carga. Pegadas a ella van **galgas extensométricas** (*strain gauges*), hilos que cambian su resistencia eléctrica al estirarse. Es la misma célula de los reactores pesados que verás en «Instrumentos de medida a fondo».
+El vocabulario internacional de metrología (VIM, entrada 4.26) avisa de que el error máximo permitido no debe llamarse «tolerancia». En planta oirás «tolerancia» para el criterio de tu SOP (procedimiento normalizado de trabajo, *Standard Operating Procedure*), que puede ser más estricto que el legal.
 
 ### Las fuentes de error, una a una
 El manual de laboratorio de la FDA enumera como errores típicos la balanza sin nivelar, las puertas abiertas, las manos húmedas, la muestra sin enfriar, la carga estática, las vibraciones y corrientes de aire y la muestra que gana o pierde humedad en el platillo. Uno a uno:
@@ -102,7 +97,7 @@ Las tres palabras se explican despacio en «Metrología: calibración, exactitud
 
 **Pesas patrón y sus clases.** Las pesas se ordenan en clases según lo bien ajustadas que están. La norma española de 1974, derogada en 2015, usaba las clases E1, E2, F1, F2 y M1, de más a menos exacta, con errores tolerados para una pesa de 1 kg de 1,5 mg en E2, 5 mg en F1 y 50 mg en M1. Hoy el valor y la clase de tu pesa los da su certificado, pero la idea sigue: una analítica pide una pesa fina y una báscula de suelo se conforma con una más basta.
 
-**Trazabilidad.** Es la cadena ininterrumpida y documentada de calibraciones que une tu resultado con la referencia (VIM, 2.41). ICH Q7 (5.31) pide patrones trazables, y la FDA, calibrar pesas y balanzas en un laboratorio acreditado.
+**Trazabilidad.** Es la cadena ininterrumpida y documentada de calibraciones que une tu resultado con la referencia (VIM, 2.41). ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*; 5.31) pide patrones trazables, y la FDA, calibrar pesas y balanzas en un laboratorio acreditado.
 
 **Con qué frecuencia.** La guía de la OMS de 2010 (TRS 957, anexo 1, 12.6), sustituida en 2024 por la TRS 1052, ponía como ejemplo comprobar la balanza a diario con su ajuste interno, regularmente con pesas de control y recualificarla cada año con pesas certificadas. La FDA pide verificarla cada día de uso y calibrarla cada año. La frecuencia la fija tu SOP.
 
@@ -155,7 +150,7 @@ Para las normas GMP, una pesada que no está bien registrada no se puede demostr
 
 - **Impresora o sistema conectado.** El RD 244/2016 exige una impresión correcta, legible, indeleble y duradera. Si los datos van a un sistema informático, ICH Q7 (5.40) pide que esté validado.
 - **El tique** que imprime la balanza (en el ejemplo de planta: fecha, hora, código y valores) se pega o se adjunta a la hoja como diga el SOP.
-- **Quién pesa y quién verifica.** ICH Q7 (6.14) pide anotar justo después, de forma indeleble e identificando a quien anota; las correcciones, fechadas y firmadas, dejan leer lo original. Para las pesadas críticas, el 8.12 pide un testigo o un control equivalente (lo ves en «Manejo de sólidos a fondo»).
+- **Quién pesa y quién verifica.** ICH Q7 (6.14) pide anotar justo después, de forma indeleble e identificando a quien anota; las correcciones, fechadas y firmadas, dejan leer lo original. Para las pesadas críticas, el 8.12 pide un testigo o un control equivalente (lo ves en «Manejo de sólidos y balance de materia»).
 - **No redondear.** Se escribe lo que marca, con todas sus cifras. Si marca 0,2478 g, no escribes 0,25 g.
 - **Unidad siempre.** El RD solo admite microgramo, miligramo, gramo, kilogramo y tonelada. Un «250» sin unidad puede ser 250 mg o 250 g.
 
@@ -165,6 +160,12 @@ Misma idea, distinta escala. Las dos miden fuerza, tienen Max, d y e, se nivelan
 Todo lo de esta lección es formación general. En planta y en el laboratorio manda siempre el procedimiento vigente (SOP).
 `,
   plant: `
+Debes pesar 25,0 kg de un sólido en una báscula de planta de 60 kg. Antes, verificas con la pesa patrón de 20 kg: marca 20,005 kg y el criterio es ±0,02 kg: cumple. Lo anotas en el cuaderno de la báscula y luego haces la pesada.
+
+---
+
+**A fondo.**
+
 Tienes que cargar 40,25 kg de una base ficticia, BX-12, en el reactor R-301. La pesada es crítica según la hoja. Vas a la sala de pesadas con la báscula de plataforma BP-205: Max 150 kg, e = d = 50 g, clase III (valores de ejemplo).
 
 Primero, la báscula. Burbuja centrada, etiqueta de calibración en vigor, plataforma limpia. Pones la pesa de control de 20 kg en el centro: marca 20,00 kg. El SOP fija ±50 g: cumple. La pones luego en una esquina, como pide la prueba de excentricidad de tu SOP: 20,05 kg, también dentro. Lo anotas en el libro de la báscula con tu firma.
@@ -176,6 +177,14 @@ Tu compañera Itziar, la verificadora, mira la pantalla, no tu hoja. Imprimes el
 Por la tarde el laboratorio te pide una muestra del producto seco en un frasco bien cerrado. El analista pesará unos 300 mg en la balanza analítica BA-07, por encima de su peso mínimo de 240 mg (el del ejemplo de la lección), y el frasco cerrado evita que el polvo coja humedad antes de llegar.
 `,
   batchRecord: `
+- Identificación de la báscula y su verificación del día.
+- Tara, bruto y neto.
+- Ticket impreso firmado.
+
+---
+
+**A fondo.**
+
 **Comprobación de la báscula o balanza**
 - Código del equipo (p. ej. BP-205) y etiqueta de calibración vigente con su fecha de vencimiento.
 - Nivel comprobado (casilla).
@@ -194,7 +203,14 @@ Por la tarde el laboratorio te pide una muestra del producto seco en un frasco b
 **Del laboratorio, lo que verás**
 - El certificado de análisis no lleva la pesada, pero si el analista detecta una balanza fuera de criterio, puede abrirse una investigación que afecte a tu lote.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Tipos de balanza, verificación diaria y técnica de pesada para obtener datos fiables." },
   terms: [
+    { es: "Balanza analítica", en: "Analytical balance", def: "Balanza de alta precisión, normalmente de 0,1 mg." },
+    { es: "Tara", en: "Tare", def: "Peso del recipiente que se descuenta para obtener el peso neto." },
+    { es: "Peso neto / bruto", en: "Net / gross weight", def: "Neto: solo el producto. Bruto: producto más recipiente." },
+    { es: "Pesa patrón", en: "Check weight / reference weight", def: "Pesa de masa conocida y certificada para verificar balanzas." },
+    { es: "Peso mínimo", en: "Minimum weight", def: "Menor cantidad que se puede pesar con la precisión requerida." },
+    { es: "Pesada por diferencia", en: "Weighing by difference", def: "Masa transferida calculada como diferencia entre dos pesadas." },
     { es: "Masa", en: "Mass", def: "Cantidad de materia de un objeto. Se mide en kilogramos y no depende del lugar." },
     { es: "Peso", en: "Weight", def: "Fuerza con la que la gravedad tira de una masa. Se mide en newtons y cambia un poco con el lugar." },
     { es: "Alcance máximo y mínimo", en: "Maximum and minimum capacity (Max, Min)", def: "Carga más grande que puede pesar el instrumento y carga mínima legal que figura en su placa." },
@@ -202,15 +218,33 @@ Por la tarde el laboratorio te pide una muestra del producto seco en un frasco b
     { es: "Escalón de verificación", en: "Verification scale interval (e)", def: "Valor que sirve para clasificar el instrumento y calcular sus errores máximos permitidos." },
     { es: "Clase de exactitud", en: "Accuracy class", def: "Categoría legal del instrumento: I especial, II fina, III media, IIII ordinaria." },
     { es: "Error máximo permitido", en: "Maximum permissible error", def: "Error extremo que una norma o especificación admite para un instrumento." },
-    { es: "Pesa patrón", en: "Reference weight / test weight", def: "Pesa de masa conocida y certificada, trazable, con la que se comprueba o calibra una balanza." },
     { es: "Excentricidad", en: "Eccentricity", def: "Diferencia de lectura al poner la misma carga en el centro o en una esquina del platillo." },
     { es: "Repetibilidad", en: "Repeatability", def: "Lo que se parecen las pesadas repetidas de una misma carga en las mismas condiciones." },
-    { es: "Peso mínimo", en: "Minimum weight", def: "Menor cantidad que se puede pesar sin pasar de un error relativo máximo fijado." },
     { es: "Flotabilidad del aire", en: "Air buoyancy", def: "Empuje hacia arriba que el aire ejerce sobre todo objeto, mayor cuanto más volumen ocupa." },
-    { es: "Compensación electromagnética", en: "Electromagnetic force compensation", def: "Principio de la balanza que devuelve el platillo a su sitio con una bobina y mide la corriente necesaria." },
-    { es: "Célula de carga", en: "Load cell", def: "Pieza metálica con galgas extensométricas que se deforma con la carga y cambia una señal eléctrica." },
   ],
   quiz: [
+    {
+      kind: "number",
+      q: "Pesas un vial con muestra: 12,3456 g. Tras transferir la muestra, el vial pesa 12,1234 g. ¿Cuánto has transferido?",
+      answer: 0.2222,
+      tolerance: 0.001,
+      unit: "g",
+      explain: "12,3456 − 12,1234 = 0,2222 g.",
+    },
+    {
+      kind: "choice",
+      q: "Sacas una muestra de la estufa a 105 °C y la pesas enseguida. ¿Qué problema hay?",
+      options: ["Ninguno","El objeto caliente crea corrientes de aire y el peso no es correcto","Pesa más de lo normal siempre","Se rompe la balanza"],
+      answer: 1,
+      explain: "Se deja enfriar en un desecador hasta temperatura ambiente antes de pesar.",
+    },
+    {
+      kind: "choice",
+      q: "La etiqueta de calibración de la balanza está caducada. ¿Qué haces?",
+      options: ["Peso igualmente","No la uso y aviso","Le pongo una etiqueta nueva","Peso dos veces"],
+      answer: 1,
+      explain: "Un equipo fuera de calibración no puede usarse para datos GMP (buenas prácticas de fabricación, *Good Manufacturing Practice*).",
+    },
     {
       kind: "number",
       q: "Comprobación diaria de una balanza analítica: pones la pesa de control de 200,0000 g y la pantalla marca 200,0004 g. ¿Cuál es el error, en miligramos?",
@@ -262,48 +296,28 @@ Por la tarde el laboratorio te pide una muestra del producto seco en un frasco b
     {
       kind: "choice",
       q: "Por la mañana compruebas la balanza con la pesa de control y el error sale fuera del criterio del SOP. Tienes prisa porque el laboratorio espera tu muestra pesada. ¿Qué haces?",
-      options: [
-        "No la uso, la etiqueto fuera de uso, aviso y lo anoto",
-        "Pulso el ajuste interno y repito hasta que cumpla",
-        "Peso igualmente y anoto la desviación al final del turno",
-        "Uso otra pesa de control hasta encontrar una que cumpla",
-      ],
+      options: ["No la uso, la etiqueto fuera de uso, aviso y lo anoto","Pulso el ajuste interno y repito hasta que cumpla","Peso igualmente y anoto la desviación al final del turno","Uso otra pesa de control hasta encontrar una que cumpla"],
       answer: 0,
       explain: "ICH Q7 5.34: un instrumento que no cumple sus criterios no se usa. La OMS pide retirarlo y marcarlo, y ICH Q7 5.35 pide investigar lo pesado desde la última comprobación buena.",
     },
     {
       kind: "choice",
       q: "Pesas un polvo muy seco en una navecilla de plástico y la lectura no se queda quieta: sube y baja aunque las puertas están cerradas. ¿Cuál es la causa más probable y qué haces?",
-      options: [
-        "La balanza está mal nivelada; la nivelo y peso",
-        "Carga electrostática; uso un recipiente de vidrio o el ionizador del SOP",
-        "El polvo pesa demasiado; cambio a la báscula de suelo",
-        "Falta tara; vuelvo a tarar a mitad de la pesada",
-      ],
+      options: ["La balanza está mal nivelada; la nivelo y peso","Carga electrostática; uso un recipiente de vidrio o el ionizador del SOP","El polvo pesa demasiado; cambio a la báscula de suelo","Falta tara; vuelvo a tarar a mitad de la pesada"],
       answer: 1,
       explain: "Los polvos secos y los envases de plástico se cargan de electricidad estática, que tira del platillo. El manual de la FDA incluye no eliminar la carga estática entre los errores típicos.",
     },
     {
       kind: "choice",
       q: "Sacas un crisol de la estufa a 105 °C y quieres pesarlo para un análisis de humedad. ¿Qué es lo correcto?",
-      options: [
-        "Pesarlo en caliente, que así no coge humedad del aire",
-        "Pesarlo con la puerta abierta para que se disipe el calor",
-        "Dejarlo enfriar en un desecador y pesarlo a temperatura ambiente",
-        "Pesarlo y restar a ojo lo que pesa el aire caliente",
-      ],
+      options: ["Pesarlo en caliente, que así no coge humedad del aire","Pesarlo con la puerta abierta para que se disipe el calor","Dejarlo enfriar en un desecador y pesarlo a temperatura ambiente","Pesarlo y restar a ojo lo que pesa el aire caliente"],
       answer: 2,
       explain: "Un objeto caliente calienta el aire de la cámara, que sube y lo empuja: marca de menos. El desecador evita que coja humedad mientras se enfría.",
     },
     {
       kind: "choice",
       q: "En la báscula de plataforma pones el bidón en una esquina porque así llegas mejor con la pala. ¿Qué riesgo tiene y qué haces?",
-      options: [
-        "Ninguno, la báscula siempre marca igual en cualquier punto",
-        "Que la tara se borre; tararé otra vez al terminar",
-        "Que se dispare el alcance máximo; peso en dos veces",
-        "Error de excentricidad; centro el bidón antes de pesar",
-      ],
+      options: ["Ninguno, la báscula siempre marca igual en cualquier punto","Que la tara se borre; tararé otra vez al terminar","Que se dispare el alcance máximo; peso en dos veces","Error de excentricidad; centro el bidón antes de pesar"],
       answer: 3,
       explain: "La lectura puede cambiar según dónde esté la carga. La Orden ICT/155/2020 limita ese error, pero lo correcto es pesar con la carga centrada.",
     },

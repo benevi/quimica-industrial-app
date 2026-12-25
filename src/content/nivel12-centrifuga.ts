@@ -1,16 +1,40 @@
 import type { Lesson } from "./types";
 
-export const centrifugaAFondo: Lesson = {
-  slug: "centrifuga-a-fondo",
+export const centrifuga: Lesson = {
+  slug: "centrifuga",
   level: 12,
   order: 9,
-  title: "La centrífuga a fondo: fuerza G, ciclo completo y qué hacer cuando vibra",
-  titleEn: "The centrifuge in depth: G-force, full cycle and what to do when it vibrates",
-  minutes: 30,
-  summary:
-    "Por qué girar separa, cómo se calcula la fuerza G, cómo se descarga cada tipo de centrífuga, el ciclo completo paso a paso y cómo actuar ante una alarma de vibración.",
+  title: "La centrífuga",
+  titleEn: "The centrifuge",
+  minutes: 33,
+  summary: "Por qué girar separa, cómo se calcula la fuerza G, cómo se descarga cada tipo de centrífuga, el ciclo completo paso a paso y cómo actuar ante una alarma de vibración.",
   body: `
-En la lección anterior viste qué es una centrífuga y sus fases. Aquí vamos al fondo: **por qué** funciona, **cuánta fuerza** hace, qué pasa en **cada paso** del ciclo y qué hacer cuando **vibra**.
+Después de cristalizar tenemos una **suspensión** (*slurry, suspension*): cristales sólidos en un líquido. Hay que separarlos.
+
+La **centrífuga** (*centrifuge*) hace girar la suspensión muy rápido dentro de una **cesta** (*basket*) con una **tela filtrante** (*filter cloth / filter bag*). El líquido atraviesa la tela y el sólido se queda pegado a la pared formando una **torta** (*cake*).
+
+### Tipos habituales
+- **Vertical de descarga superior** (*top discharge*): la torta se saca por arriba, a mano con pala o izando el **saco filtrante** (*filter bag*) con un polipasto. Es la operación en la que el operador está más cerca del producto.
+- **Vertical de descarga inferior** (*bottom discharge*): un **rascador** (*scraper / plough*) despega la torta y la deja caer por el fondo, sin abrir la tapa.
+- **Horizontal de rasqueta** (*horizontal peeler centrifuge*): una cuchilla (*peeler*) rasca la torta con la cesta girando y la lleva a la tolva de descarga.
+- **De tela invertida** (*inverting filter centrifuge*): la tela se da la vuelta para soltar la torta.
+
+### Ciclo típico
+1. **Inertizar** la centrífuga (casi siempre se trabaja con disolventes).
+2. **Alimentar** (*feed*) la suspensión con la cesta girando despacio, repartiéndola de forma uniforme.
+3. **Centrifugar** (*spin*) para escurrir las aguas madres.
+4. **Lavar** la torta (*cake wash*) con disolvente limpio para arrastrar impurezas.
+5. **Escurrir** (*spin dry*) a alta velocidad.
+6. **Descargar** (*discharge*) el sólido húmedo (*wet cake*).
+
+### Riesgos
+- **Desequilibrio** (*imbalance*): si la carga no se reparte, vibra mucho. Hay sensores que la paran.
+- Disolventes inflamables: **inertización y control de O₂**.
+- Piezas girando: nunca abrir hasta parada total y con el bloqueo correcto.
+
+---
+
+**A fondo.** Arriba viste qué es una centrífuga y sus fases. Aquí vamos al fondo: **por qué** funciona, **cuánta fuerza** hace, qué pasa en **cada paso** del ciclo y qué hacer cuando **vibra**.
 
 ### Por qué girar separa
 Vas de copiloto y el coche toma una curva cerrada. Tu cuerpo se va hacia la puerta. Nadie te empuja: tu cuerpo quiere **seguir recto** y es el coche el que gira. La puerta te sujeta y te obliga a girar con él.
@@ -138,6 +162,14 @@ Causas típicas:
 En planta manda siempre el procedimiento vigente (*SOP*) y la hoja de producción: las velocidades, tiempos y límites de tu centrífuga son los que diga tu procedimiento, no los ejemplos de esta lección.
 `,
   plant: `
+La hoja dice: *"Alimentar a 400 rpm, centrifugar a 1000 rpm 15 min, lavar con 2 × 50 L de metanol frío, escurrir a 1200 rpm 30 min."*
+
+Vas anotando rpm, tiempos y volúmenes. Si salta la alarma de vibración, paras siguiendo el procedimiento y avisas: **no** se reinicia sin más.
+
+---
+
+**A fondo.**
+
 En la planta ficticia, la centrífuga **C-305** es vertical de descarga inferior con rascador y tiene una cesta de 1 m de diámetro. Hoy recibe la suspensión del cristalizador **R-204**: el intermedio ficticio **VX-22** en isopropanol.
 
 Revisas la tela, la etiqueta de equipo limpio y la pinza de tierra del contenedor de descarga. Inertizas y el analizador marca 1,8 % de O₂, por debajo del límite de la hoja. Arrancas a 400 rpm (89 g) y abres la alimentación al caudal indicado. Con la carga dentro, la hoja pide escurrir a 1000 rpm (559 g) durante 10 minutos, lavar con dos porciones de 40 L de isopropanol frío y hacer el escurrido final a 1200 rpm (805 g) durante 20 minutos.
@@ -147,6 +179,14 @@ En la segunda carga, al acelerar, salta la alarma de vibración a 700 rpm y la m
 Al terminar, el rascador descarga con la cesta girando despacio al contenedor cerrado. Pesas la torta húmeda y anotas que queda talón en la cesta, como prevé el procedimiento.
 `,
   batchRecord: `
+- Número de cargas (*loads*) de centrífuga y peso de torta húmeda de cada una.
+- Velocidades, tiempos, volúmenes de lavado, % O₂.
+- A veces una muestra de las aguas de lavado (por ejemplo para ver si ya salen limpias).
+
+---
+
+**A fondo.**
+
 - **Antes de empezar**: equipo limpio y liberado, identificación y estado de la tela o saco filtrante, puesta a tierra comprobada.
 - **Inertización**: % de O₂ medido antes de arrancar, con hora y firma.
 - **Por cada carga** (*load*): velocidad de alimentación, velocidad y tiempo de escurrido, volumen y número de lavados, velocidad y tiempo del escurrido final.
@@ -155,7 +195,15 @@ Al terminar, el rascador descarga con la cesta girando despacio al contenedor ce
 - **Incidencias**: alarmas de vibración o de oxígeno con hora, fase, velocidad, a quién se avisó y qué se hizo. Una parada por vibración se anota siempre, aunque después todo vaya bien.
 - Cada dato se anota en el momento, con el valor real leído, no con el valor teórico de la hoja.
 `,
+  esencial: { minutes: 15, quiz: 3, summary: "Cómo separa la centrífuga el sólido del líquido, sus fases de trabajo y los riesgos principales." },
   terms: [
+    { es: "Centrífuga", en: "Centrifuge", def: "Equipo que separa sólido y líquido haciéndolos girar a gran velocidad." },
+    { es: "Suspensión", en: "Slurry / suspension", def: "Mezcla de partículas sólidas en un líquido." },
+    { es: "Torta", en: "Cake / filter cake", def: "Capa de sólido que queda retenida en el filtro." },
+    { es: "Tela filtrante", en: "Filter cloth / filter bag", def: "Tejido que deja pasar el líquido y retiene el sólido." },
+    { es: "Producto húmedo", en: "Wet cake", def: "Sólido que sale de la centrífuga o filtro todavía con disolvente." },
+    { es: "Desequilibrio", en: "Imbalance", def: "Reparto desigual de la carga en la cesta, que provoca vibraciones." },
+    { es: "Lavado de torta", en: "Cake wash", def: "Paso de disolvente limpio a través de la torta para quitar impurezas." },
     { es: "Fuerza centrífuga", en: "Centrifugal force", def: "Empuje hacia fuera que nota todo lo que gira, porque tiende a seguir en línea recta." },
     { es: "Fuerza G o fuerza centrífuga relativa", en: "Relative centrifugal force (RCF)", def: "Número de veces que el empuje dentro de la cesta supera a la gravedad. Se expresa en g." },
     { es: "Revoluciones por minuto", en: "Revolutions per minute (rpm)", def: "Vueltas completas que da la cesta en un minuto." },
@@ -171,6 +219,28 @@ Al terminar, el rascador descarga con la cesta girando despacio al contenedor ce
   ],
   quiz: [
     {
+      kind: "choice",
+      q: "En la centrífuga, ¿dónde queda el producto?",
+      options: ["En el líquido que sale","Retenido en la tela formando la torta","En el condensador","En el nitrógeno"],
+      answer: 1,
+      explain: "El sólido queda en la cesta como torta; el líquido (aguas madres) atraviesa la tela.",
+    },
+    {
+      kind: "choice",
+      q: "¿Para qué se lava la torta?",
+      options: ["Para disolver el producto","Para arrastrar las aguas madres con impurezas que quedan en el sólido","Para enfriar la centrífuga","Para pesar más"],
+      answer: 1,
+      explain: "El lavado sustituye el líquido impuro por disolvente limpio.",
+    },
+    {
+      kind: "number",
+      q: "Has descargado 3 cargas de 42,5 kg, 44,0 kg y 41,8 kg de producto húmedo. ¿Total?",
+      answer: 128.3,
+      tolerance: 0.001,
+      unit: "kg",
+      explain: "42,5 + 44,0 + 41,8 = 128,3 kg.",
+    },
+    {
       kind: "number",
       q: "Una cesta de 1,2 m de diámetro gira a 900 rpm. ¿Qué fuerza G hay en la pared? Usa RCF = 0,00001118 × r (cm) × rpm².",
       answer: 543,
@@ -181,12 +251,7 @@ Al terminar, el rascador descarga con la cesta girando despacio al contenedor ce
     {
       kind: "choice",
       q: "Una centrífuga pasa de 600 a 1200 rpm. ¿Qué le ocurre a la fuerza G?",
-      options: [
-        "Se queda igual, solo depende del radio",
-        "Se multiplica por dos, como las rpm",
-        "Se multiplica por cuatro, por el cuadrado",
-        "Se multiplica por ocho, por el diámetro",
-      ],
+      options: ["Se queda igual, solo depende del radio","Se multiplica por dos, como las rpm","Se multiplica por cuatro, por el cuadrado","Se multiplica por ocho, por el diámetro"],
       answer: 2,
       explain: "Las rpm van al cuadrado en la fórmula: el doble de velocidad da 2 × 2 = 4 veces más fuerza.",
     },
@@ -201,24 +266,14 @@ Al terminar, el rascador descarga con la cesta girando despacio al contenedor ce
     {
       kind: "choice",
       q: "¿Qué es el talón (heel) de una centrífuga de rasqueta?",
-      options: [
-        "La capa fina de torta que la cuchilla deja sobre la tela",
-        "La pieza metálica que sujeta la cesta al eje del motor",
-        "El líquido de lavado que queda en el fondo de la carcasa",
-        "La primera porción de suspensión que entra en la cesta",
-      ],
+      options: ["La capa fina de torta que la cuchilla deja sobre la tela","La pieza metálica que sujeta la cesta al eje del motor","El líquido de lavado que queda en el fondo de la carcasa","La primera porción de suspensión que entra en la cesta"],
       answer: 0,
       explain: "La cuchilla se para antes de tocar la tela para no romperla, y queda una capa residual que con las cargas se compacta y filtra peor.",
     },
     {
       kind: "choice",
       q: "Salta la alarma de vibración durante la aceleración y la máquina empieza a frenar. ¿Qué haces?",
-      options: [
-        "Rearmo la alarma y acelero más despacio para ver si aguanta",
-        "Abro la tapa enseguida para ver cómo ha quedado la torta",
-        "Añado más suspensión para que la carga se equilibre sola",
-        "Espero a la parada total, no rearmo, aviso y lo anoto",
-      ],
+      options: ["Rearmo la alarma y acelero más despacio para ver si aguanta","Abro la tapa enseguida para ver cómo ha quedado la torta","Añado más suspensión para que la carga se equilibre sola","Espero a la parada total, no rearmo, aviso y lo anoto"],
       answer: 3,
       explain: "El enclavamiento es una protección. No se rearma sin más ni se abre con la cesta girando: se espera a la parada total, se avisa y se sigue el procedimiento.",
     },
@@ -233,24 +288,14 @@ Al terminar, el rascador descarga con la cesta girando despacio al contenedor ce
     {
       kind: "choice",
       q: "¿En qué tipo de centrífuga está el operador más expuesto al producto al descargar?",
-      options: [
-        "En la horizontal de rasqueta con conducto de descarga",
-        "En la vertical de descarga superior, a mano o con saco",
-        "En la de tela invertida, que descarga a la carcasa",
-        "En la vertical de descarga inferior con rascador",
-      ],
+      options: ["En la horizontal de rasqueta con conducto de descarga","En la vertical de descarga superior, a mano o con saco","En la de tela invertida, que descarga a la carcasa","En la vertical de descarga inferior con rascador"],
       answer: 1,
       explain: "En la descarga superior se abre la tapa y la torta se saca a mano o izando el saco: el contacto con el producto no se evita salvo que se añada contención.",
     },
     {
       kind: "choice",
       q: "¿Cuándo conviene un lavado por resuspensión en lugar de uno por desplazamiento?",
-      options: [
-        "Cuando la impureza necesita tiempo de contacto para disolverse",
-        "Cuando la torta está entera, uniforme y sin ninguna grieta",
-        "Cuando se quiere gastar la menor cantidad de nitrógeno",
-        "Cuando la centrífuga no dispone de sensor de vibración",
-      ],
+      options: ["Cuando la impureza necesita tiempo de contacto para disolverse","Cuando la torta está entera, uniforme y sin ninguna grieta","Cuando se quiere gastar la menor cantidad de nitrógeno","Cuando la centrífuga no dispone de sensor de vibración"],
       answer: 0,
       explain: "Al resuspender, el sólido se agita con disolvente limpio el tiempo necesario. También conviene si la torta está muy agrietada o el desplazamiento no basta.",
     },
@@ -265,12 +310,7 @@ Al terminar, el rascador descarga con la cesta girando despacio al contenedor ce
     {
       kind: "choice",
       q: "¿Por qué se mide el % de oxígeno y no basta con ver que hay presión de nitrógeno?",
-      options: [
-        "Porque el nitrógeno a presión estropea la tela filtrante",
-        "Porque el oxígeno hace que la torta escurra más despacio",
-        "Porque la presión no distingue qué gas hay dentro del equipo",
-        "Porque el analizador de oxígeno también mide la vibración",
-      ],
+      options: ["Porque el nitrógeno a presión estropea la tela filtrante","Porque el oxígeno hace que la torta escurra más despacio","Porque la presión no distingue qué gas hay dentro del equipo","Porque el analizador de oxígeno también mide la vibración"],
       answer: 2,
       explain: "Un manómetro marca presión haya nitrógeno, aire o vapores. Solo el analizador confirma que el oxígeno está por debajo del límite del procedimiento.",
     },
