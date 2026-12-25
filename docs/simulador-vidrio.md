@@ -413,12 +413,17 @@ la Ph. Eur. (0309) no se ha leído, y las ediciones vistas en el buscador no coi
 
 - vapor sin agitación o con menos de 600 L;
 - agitador con menos de 600 L;
+- dosificación sin agitación: FV-511 se cierra mientras el detector de giro SI-501 no ve el agitador girando (más de
+  5 rpm), y SAL-501 salta si el agitador está parado con la reacción en marcha (dosificando o con más de 3 K de
+  subida adiabática por reaccionar). Desde el 26/12/2026; antes, parar el agitador a mano en la adición no daba ninguna
+  alarma y se acumulaban unos 95 kg de anhídrido en 30 min. Parar el agitador en la adición es un hallazgo mayor;
 - boca de carga con vacío o presión (|p − p_atm| > 0,02 bar);
 - fondo con vapor en la camisa;
 - disparo por temperatura en la reacción;
 - disparo por choque térmico.
 
-**Averías** (`AVERIAS`, 12, cada una en su momento del proceso):
+**Averías** (`AVERIAS`, 12, cada una en su momento del proceso). Al aparecer, la pantalla solo da el síntoma (no el
+nombre): el operador tiene que encontrar la causa; el nombre sale en la revisión final.
 
 - falta de vapor;
 - purgador atascado;

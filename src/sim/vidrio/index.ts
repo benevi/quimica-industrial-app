@@ -112,6 +112,8 @@ export {
   /** Lo que anotaría un operador cuidadoso ahora en una casilla (ayuda para la pantalla y las pruebas). */
   valorParaAnotar,
   fueraDeSpec,
+  /** Si lo anotado no cuadra con lo que marcaba la planta (sin dar el valor): para avisar en el modo guiado. */
+  discrepancia,
   /**
    * Revisión de calidad del lote: hallazgos críticos, mayores y menores (seguridad del vidrio, proceso, balance, averías
    * y ALCOA+), veredicto y resumen. Anotar, firmar y verificar se hacen con `actuar` (acciones "anotar", "firmar" y

@@ -264,6 +264,8 @@ export type OpcionesLote = {
   lote?: string;
   /** Producto del lote. Por defecto, ácido acetilsalicílico (AAS). */
   producto?: ProductoId;
+  /** Lote de examen: sin guía, sin pistas en la hoja y con nota al final. */
+  examen?: boolean;
 };
 
 export type State = {
@@ -272,6 +274,8 @@ export type State = {
   lote: string;
   /** Producto del lote (las partidas guardadas antes del paracetamol se leen como AAS). */
   producto: ProductoId;
+  /** Lote de examen (sin guía ni pistas). Las partidas sin este campo son de práctica. */
+  examen?: boolean;
   destinoHoja: Destino;
   rec: Record<RecipienteId, Recipiente>;
   gasR: Gas; // cabeza del reactor, condensador y receptor

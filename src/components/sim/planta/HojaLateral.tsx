@@ -6,9 +6,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { VERIFICACION, camposDe, pasosDe, fueraDeSpec, infoPaso, lecturas, type Accion, type Campo, type PasoId, type Resultado, type State } from "@/sim/vidrio";
+import { VERIFICACION, camposDe, discrepancia, pasosDe, fueraDeSpec, infoPaso, type Accion, type Campo, type PasoId, type Resultado, type State } from "@/sim/vidrio";
 import { Icon } from "@/components/icons";
-import { valorLectura } from "./Controles";
 import { hora } from "./formato";
 import type { ItemGuia } from "./guia";
 
@@ -19,13 +18,14 @@ function CampoHoja({ c, s, hacer, guiado }: { c: Campo; s: State; hacer: Hacer; 
   const [v, setV] = useState(e?.valor ?? "");
   const [error, setError] = useState<string | null>(null);
   useEffect(() => setV(s.hoja.entradas[c.id]?.valor ?? ""), [c.id, s]);
-  const L = guiado && c.donde ? lecturas(s)[c.donde] : undefined;
   const anotar = (valor: string) => {
     if (!valor.trim()) return;
     const r = hacer({ tipo: "anotar", campo: c.id, valor: valor.trim() });
     setError(r.ok ? null : (r.mensaje ?? "No se pudo anotar."));
   };
   const fuera = e && fueraDeSpec(c, e.valor);
+  // En la guía, aviso si lo anotado no cuadra con la planta (sin decir el valor)
+  const d = guiado && e ? discrepancia(s, c.id) : null;
   const idIn = `campo-${c.id}`;
   return (
     <div className={`rounded-[10px] border px-3 py-2.5 ${e ? "border-line bg-surface" : "border-line-strong/60 bg-surface"}`}>
@@ -38,13 +38,7 @@ function CampoHoja({ c, s, hacer, guiado }: { c: Campo; s: State; hacer: Hacer; 
         <p className="mt-0.5 text-[0.82rem] text-muted">
           {c.spec && <>Especificación: <span className="font-mono">{c.spec}</span></>}
           {c.spec && c.donde && " · "}
-          {c.donde && <>Se lee en {c.donde}</>}
-          {L && (
-            <>
-              {" "}
-              (ahora <span className="font-mono text-ink">{valorLectura(L)} {L.unidad}</span>)
-            </>
-          )}
+          {c.donde && <>Se lee en {/^[A-Z]{1,4}-/.test(c.donde) ? <span className="font-mono">{c.donde}</span> : c.donde.charAt(0).toLowerCase() + c.donde.slice(1)}</>}
         </p>
       )}
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
@@ -78,7 +72,7 @@ function CampoHoja({ c, s, hacer, guiado }: { c: Campo; s: State; hacer: Hacer; 
             className="w-28 rounded-[8px] border border-line-strong bg-surface px-2 py-1.5 font-mono text-sm tabular-nums"
           />
         )}
-        {c.tipo === "hora" && (
+        {guiado && c.tipo === "hora" && (
           <button type="button" className="rounded-[8px] border border-line bg-surface px-2.5 py-1.5 text-sm hover:bg-soft" onClick={() => setV(hora(s.t))}>
             Hora actual
           </button>
@@ -100,8 +94,29 @@ function CampoHoja({ c, s, hacer, guiado }: { c: Campo; s: State; hacer: Hacer; 
           )}
         </p>
       )}
+      {guiado && d && (
+        <p role="status" className="mt-1 flex items-start gap-1.5 text-[0.82rem] font-medium text-bad">
+          <span aria-hidden>▲</span>
+          {d === "antes"
+            ? "Esto todavía no ha pasado: anótalo cuando ocurra, no antes."
+            : `No cuadra con lo que marcaba la planta al anotarlo${c.donde ? ` (míralo en ${c.donde})` : ""}. Vuelve a leerlo y anótalo otra vez antes de firmar.`}
+        </p>
+      )}
       {error && <p role="alert" className="mt-1 text-[0.82rem] text-bad">{error}</p>}
     </div>
+  );
+}
+
+function PorQue({ texto, leccion }: { texto: string; leccion?: string }) {
+  return (
+    <>
+      <p className="mt-0.5 text-[0.92rem] leading-snug text-ink">{texto}</p>
+      {leccion && (
+        <Link href={`/leccion/${leccion}`} target="_blank" rel="noopener" className="mt-1 inline-block text-[0.85rem] font-medium text-accent underline underline-offset-2">
+          Lección del Aula (se abre aparte)
+        </Link>
+      )}
+    </>
   );
 }
 
@@ -113,6 +128,7 @@ export function HojaLateral({
   idx,
   urgente,
   guiado,
+  examen = false,
   onMostrar,
   onRevisar,
 }: {
@@ -123,6 +139,8 @@ export function HojaLateral({
   idx: number;
   urgente: ItemGuia | null;
   guiado: boolean;
+  /** Lote de examen: sin «Por qué» ni enlace a la lección. */
+  examen?: boolean;
   onMostrar: (objetivo: string) => void;
   onRevisar: () => void;
 }) {
@@ -162,7 +180,7 @@ export function HojaLateral({
         {i && paso ? (
           <section id="hoja-actual" tabIndex={-1} aria-labelledby="paso-actual" className="space-y-3 outline-none">
             <div>
-              <p className="text-sm font-medium text-accent">Paso {n} de 18</p>
+              <p className="text-sm font-medium text-accent">Paso {n} de {total}</p>
               <h2 id="paso-actual" className="t-h3 text-ink">{i.titulo}</h2>
             </div>
             {guiado && actual && (
@@ -189,15 +207,21 @@ export function HojaLateral({
                 ))}
               </ol>
             </div>
-            <div className="rounded-[10px] border border-line bg-soft px-3 py-2.5">
-              <h3 className="text-[0.95rem] font-semibold text-ink">Por qué</h3>
-              <p className="mt-0.5 text-[0.92rem] leading-snug text-ink">{i.porQue}</p>
-              {i.leccion && (
-                <Link href={`/leccion/${i.leccion}`} target="_blank" rel="noopener" className="mt-1 inline-block text-[0.85rem] font-medium text-accent underline underline-offset-2">
-                  Lección del Aula (se abre aparte)
-                </Link>
-              )}
-            </div>
+            {guiado ? (
+              <div className="rounded-[10px] border border-line bg-soft px-3 py-2.5">
+                <h3 className="text-[0.95rem] font-semibold text-ink">Por qué</h3>
+                <PorQue texto={i.porQue} leccion={i.leccion} />
+              </div>
+            ) : (
+              !examen && (
+                <details className="rounded-[10px] border border-line bg-soft">
+                  <summary className="cursor-pointer px-3 py-2 text-[0.95rem] font-semibold text-ink">Por qué (si lo necesitas)</summary>
+                  <div className="border-t border-line px-3 py-2">
+                    <PorQue texto={i.porQue} leccion={i.leccion} />
+                  </div>
+                </details>
+              )
+            )}
             {guiado && items.length > 1 && (
               <details className="rounded-[10px] border border-line bg-surface">
                 <summary className="cursor-pointer px-3 py-2 text-[0.9rem] font-medium text-ink">Lista detallada del paso ({idx} de {items.length - 1} hechos)</summary>

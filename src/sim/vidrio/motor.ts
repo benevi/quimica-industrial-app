@@ -80,6 +80,7 @@ export function nuevoLote(opciones: OpcionesLote = {}): State {
     t: 0,
     lote,
     producto: pr.id,
+    ...(opciones.examen ? { examen: true } : {}),
     destinoHoja: opciones.destino ?? "FN-551",
     rec,
     gasR: aire((P.volTotalR + P.volCondensador + P.capD524) / 1000, T),
@@ -452,7 +453,7 @@ export function actuarEn(s: State, a: Accion): Resultado {
         if (poro && poro.estado === "pendiente") {
           poro.estado = "activa";
           poro.desde = s.t;
-          nuevoEvento(s, "Avería: Poro en el vitrificado.", "averia");
+          nuevoEvento(s, "La inspección del vidrio encuentra algo raro.", "averia");
         }
         s.registros.inspeccionVidrio = (poro && poro.estado !== "pendiente") || s.vidrioPendiente ? "poro" : "ok";
         nuevoEvento(s, s.registros.inspeccionVidrio === "poro" ? "Inspección: hay un punto oscuro con aureola en el vidrio." : "Inspección del vidrio: sin daños visibles.");

@@ -3,6 +3,7 @@
 // - Vapor: PCV-501 no da vapor sin agitación o con la masa por debajo de la carga mínima (el bypass no está enclavado).
 // - Boca de carga: no se abre con vacío ni con presión en el reactor (`actuar`).
 // - Válvula de fondo: no se abre con vapor en la camisa (`actuar`).
+// - Dosificación: FV-511 se cierra sin agitación (SAL-501); vuelve a regular cuando gira otra vez el agitador.
 // - Temperatura muy alta en la reacción: se cierra FV-511 y PCV-501.
 // - Choque térmico fuera de la gráfica: se cierran PCV-501 y TV-501 (camisa.ts).
 
@@ -19,6 +20,7 @@ export const ENCLAVAMIENTOS = {
   fondo: "Con vapor en la camisa, el producto que sale por la válvula de fondo puede hervir en la línea y el vidrio del fondo se calienta sin líquido. Cierra el vapor y quita la presión de la camisa.",
   reaccion: "La masa pasó del límite de temperatura muy alta durante la reacción: se corta la dosificación y el vapor para que el anhídrido acumulado no la caliente más.",
   choque: "Lo que entraba estaba fuera de la gráfica del vidrio: se cierran las reguladoras de la camisa. El vidrio queda pendiente de inspección.",
+  dosificacion: "Sin agitación el anhídrido acético no se mezcla: se queda encima sin reaccionar y, al volver a agitar, reacciona de golpe. Por eso FV-511 se cierra sola mientras el agitador está parado.",
   agitador: "El agitador no arranca con menos de 600 L: las palas cortarían la superficie y el vidrio se daña.",
 } as const;
 
@@ -42,6 +44,12 @@ export function permisoVapor(s: State) {
   return s.agitador.marcha && s.agitador.rpm > 5 && vol(s, "R-501") >= P.cargaMinima;
 }
 
+/** Agitador girando: el detector de giro SI-501 ve más de 5 rpm. */
+export const agitando = (s: State) => s.agitador.marcha && s.agitador.rpm > 5;
+
+/** Permisivo de la dosificación por FV-511: solo con el agitador girando (VE). */
+export const permisoDosificar = (s: State) => agitando(s);
+
 /** Alarmas de proceso y enclavamientos de cada paso. */
 export function seguridad(s: State) {
   const T = s.rec["R-501"].T;
@@ -62,7 +70,16 @@ export function seguridad(s: State) {
     nuevoEvento(s, `Enclavamiento: la masa llega a ${Math.round(T)} °C durante la reacción. ${ENCLAVAMIENTOS.reaccion}`, "enclavamiento");
   }
   alarma(s, "TDA-501", Math.abs(tMasaSonda(s, "A") - tMasaSonda(s, "B")) > 2);
-  alarma(s, "SAL-501", s.agitador.marcha === false && (s.interno.agitadorDisparado ?? 0) > 0);
+  // SAL-501: agitador parado con la reacción en marcha (dosificando o con reactivo por reaccionar) o disparado por avería
+  const sal = !agitando(s) && (((s.interno.agitadorDisparado ?? 0) > 0) || (reac && vol(s, "R-501") > 50));
+  alarma(s, "SAL-501", sal);
+  if (sal && reac && s.registros.iniAdicion !== null && s.registros.finAdicion === null) {
+    if (!s.interno.dosifBloqueada) {
+      s.interno.dosifBloqueada = 1;
+      s.registros.disparos.push({ t: s.t, id: "SAL-501", texto: "Agitador parado en la adición: se cierra FV-511" });
+      nuevoEvento(s, `Enclavamiento: agitador parado durante la adición. ${ENCLAVAMIENTOS.dosificacion}`, "enclavamiento");
+    }
+  } else if (agitando(s)) s.interno.dosifBloqueada = 0;
   alarma(s, "CORTE", sinCorriente(s));
   alarma(s, "LAH-524", vol(s, "D-524") > 0.85 * P.capD524);
   alarma(s, "LAHH-524", vol(s, "D-524") > 0.95 * P.capD524);

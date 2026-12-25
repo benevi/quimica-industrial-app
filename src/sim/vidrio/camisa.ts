@@ -13,7 +13,7 @@ import {
   activa, alarma, ap, areaMojada, fAgitacion, nuevoEvento, pausar, sinCorriente, tMasaSonda, vol,
 } from "./nucleo";
 import { producto } from "./productos";
-import { permisoVapor } from "./seguridad";
+import { permisoDosificar, permisoVapor } from "./seguridad";
 import type { State } from "./tipos";
 
 /** Presión del vapor de red (bar g). */
@@ -84,7 +84,10 @@ export function reguladoras(s: State, dt: number, caudalFV: number) {
     objFV = Math.max(0, Math.min(100, 0.02 * e + fv.integral));
     if ((objFV >= 100 && e > 0) || (objFV <= 0 && e < 0)) fv.integral -= (e * 0.02 * dt) / 30;
   }
-  if (corte || s.disparo.reaccion) objFV = 0;
+  // Enclavamiento de la dosificación: sin agitación (detector de giro SI-501) FV-511 se cierra
+  const sinAgitar = !permisoDosificar(s);
+  if (sinAgitar) fv.integral = 0;
+  if (corte || s.disparo.reaccion || sinAgitar) objFV = 0;
   if (activa(s, "fv511Pegada")) fv.pos = 40;
   else fv.pos = mover(fv.pos, objFV, dt);
 }

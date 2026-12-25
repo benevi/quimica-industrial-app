@@ -47,8 +47,9 @@ export function PlantaSim() {
         destino: o.destino,
         averias: o.averias,
         lote: nombreLote(PRODUCTOS[o.producto].prefijoLote),
+        examen: o.nivel === "examen",
       });
-      guardarPrefs({ ...leerPrefs(), guiado: o.guiado, guia: undefined });
+      guardarPrefs({ ...leerPrefs(), guiado: o.nivel === "guiado", guia: undefined });
       cargar(s);
       setFase("juego");
       window.scrollTo(0, 0);

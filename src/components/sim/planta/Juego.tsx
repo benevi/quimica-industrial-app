@@ -117,7 +117,10 @@ export function Juego({ lote, s, debeParar, onSalir, onRevisar }: { lote: Lote; 
   const items = useMemo(() => (paso ? guiaPaso(s, paso) : []), [paso, s]);
   const urg = urgente(s, paso);
   const item = urg ?? items[idx] ?? null;
-  const objetivo = prefs.guiado && item ? item.objetivo : null;
+  // En un lote de examen la guía no se puede encender
+  const examen = !!s.examen;
+  const guiado = prefs.guiado && !examen;
+  const objetivo = guiado && item ? item.objetivo : null;
 
   // «Hasta el próximo evento» se para cuando la guía pasa al punto siguiente o cambia de paso.
   const marca = useRef({ paso, idx });
@@ -126,6 +129,8 @@ export function Juego({ lote, s, debeParar, onSalir, onRevisar }: { lote: Lote; 
     debeParar.current = (x: State) => {
       const p = pasoActual(x);
       if (p !== marca.current.paso) return true;
+      // En el examen no se para cuando la guía avanza: eso diría cuándo toca actuar
+      if (x.examen) return false;
       return !!p && avanzarGuia(x, p, marca.current.idx) !== marca.current.idx;
     };
   }, [debeParar]);
@@ -224,7 +229,7 @@ export function Juego({ lote, s, debeParar, onSalir, onRevisar }: { lote: Lote; 
   }, [corriendo, setCorriendo]);
 
   const hoja = (
-    <HojaLateral s={s} hacer={lote.hacer} paso={paso} items={items} idx={idx} urgente={urg} guiado={prefs.guiado} onMostrar={mostrar} onRevisar={() => salirCon(onRevisar)} />
+    <HojaLateral s={s} hacer={lote.hacer} paso={paso} items={items} idx={idx} urgente={urg} guiado={guiado} examen={examen} onMostrar={mostrar} onRevisar={() => salirCon(onRevisar)} />
   );
 
   if (!escritorio) {
@@ -250,7 +255,7 @@ export function Juego({ lote, s, debeParar, onSalir, onRevisar }: { lote: Lote; 
       id={seleccion}
       s={s}
       hacer={lote.hacer}
-      item={prefs.guiado ? item : null}
+      item={guiado ? item : null}
       onCerrar={() => setSeleccion(null)}
       onIr={(id) => setSeleccion(id)}
       mensaje={null}
@@ -268,13 +273,14 @@ export function Juego({ lote, s, debeParar, onSalir, onRevisar }: { lote: Lote; 
           corriendo={lote.corriendo}
           hastaEvento={lote.hastaEvento}
           velocidad={lote.velocidad}
-          guiado={prefs.guiado}
+          guiado={guiado}
+          examen={examen}
           onCorrer={lote.setCorriendo}
           onVelocidad={(v) => {
             lote.setVelocidad(v);
             cambiarPrefs({ velocidad: v });
           }}
-          onEvento={() => lote.irAlEvento(item && !item.espera ? 15 * 60 : 8 * 3600)}
+          onEvento={() => lote.irAlEvento(!examen && item && !item.espera ? 15 * 60 : 8 * 3600)}
           onGuiado={(v) => cambiarPrefs({ guiado: v })}
           onSalir={() => salirCon(onSalir)}
         />

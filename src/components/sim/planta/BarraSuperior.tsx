@@ -13,6 +13,7 @@ export function BarraSuperior({
   hastaEvento,
   velocidad,
   guiado,
+  examen = false,
   onCorrer,
   onVelocidad,
   onEvento,
@@ -24,6 +25,8 @@ export function BarraSuperior({
   hastaEvento: boolean;
   velocidad: number;
   guiado: boolean;
+  /** Lote de examen: la guía no se puede encender. */
+  examen?: boolean;
   onCorrer: (v: boolean) => void;
   onVelocidad: (v: number) => void;
   onEvento: () => void;
@@ -92,10 +95,16 @@ export function BarraSuperior({
         >
           {hastaEvento ? "Corriendo…" : "Hasta el próximo evento"}
         </button>
-        <label className="ml-1 inline-flex cursor-pointer items-center gap-2 rounded-[9px] px-2 py-2 text-sm text-ink hover:bg-soft">
-          <input type="checkbox" checked={guiado} onChange={(e) => onGuiado(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
-          Guía paso a paso
-        </label>
+        {examen ? (
+          <span className="ml-1 rounded-[9px] border border-line px-2.5 py-1.5 text-sm font-medium text-ink" title="En el examen no hay guía ni pistas">
+            Examen: sin guía
+          </span>
+        ) : (
+          <label className="ml-1 inline-flex cursor-pointer items-center gap-2 rounded-[9px] px-2 py-2 text-sm text-ink hover:bg-soft">
+            <input type="checkbox" checked={guiado} onChange={(e) => onGuiado(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
+            Guía paso a paso
+          </label>
+        )}
       </div>
     </header>
   );

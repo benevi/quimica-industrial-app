@@ -54,12 +54,20 @@ export function cuandoAveria(id: AveriaId, prod: ProductoId) {
   });
 }
 
+/** FV-511 cerrada por el operador (manual al 0 % o consigna 0 en automático), no por el enclavamiento. */
+function fv511CerradaAMano(s: State) {
+  const fv = s.reguladoras["FV-511"];
+  return fv.modo === "MAN" ? fv.salida <= 0 : fv.consigna <= 0;
+}
+
 function empezar(s: State, a: AveriaEstado, dato = 0) {
   a.estado = "activa";
   a.desde = s.t;
   a.dato = dato;
-  nuevoEvento(s, `Avería: ${infoAveria(a.id).titulo}.`, "averia");
-  pausar(s, infoAveria(a.id).titulo);
+  // Sin el nombre de la avería: el operador ve el síntoma y tiene que encontrar la causa (el nombre sale en la revisión)
+  const sintoma = infoAveria(a.id).sintoma;
+  nuevoEvento(s, `Algo no va como debería: ${sintoma}`, "averia");
+  pausar(s, `${sintoma} Busca la causa en las lecturas y decide qué hacer.`);
 }
 
 function responder(s: State, a: AveriaEstado) {
@@ -148,7 +156,8 @@ export function averias(s: State) {
         if (s.sonda === "B") responder(s, a);
         break;
       case "agitadorParado":
-        if (a.desde !== null && s.t - a.desde <= 300 && (s.reguladoras["FV-511"].pos < 1 || !abierta(s, "HV-511F") || s.rec["HV-511"].m.anhidrido < 0.1)) responder(s, a);
+        // El enclavamiento ya cierra FV-511; cuenta lo que hace el operador: bajar FV-511 a cero o cerrar HV-511F
+        if (a.desde !== null && s.t - a.desde <= 300 && (fv511CerradaAMano(s) || !abierta(s, "HV-511F") || s.rec["HV-511"].m.anhidrido < 0.1)) responder(s, a);
         break;
       case "fv511Pegada":
         if (!abierta(s, "HV-511F")) responder(s, a);

@@ -36,7 +36,7 @@ export function Final({ s, onVolver, onNuevo }: { s: State; onVolver: () => void
       />
       <div className="space-y-6">
         <Card className={`border-2 p-5 ${crit ? "border-bad" : may ? "border-signal" : "border-accent"}`}>
-          <p className="text-sm text-muted">Veredicto</p>
+          <p className="text-sm text-muted">{s.examen ? "Veredicto del examen (lote hecho sin guía ni pistas)" : "Veredicto"}</p>
           <p className="t-h3 mt-1 text-ink">
             <span aria-hidden className={crit ? "text-bad" : may ? "text-[#8a5d00] dark:text-signal" : "text-accent"}>
               {crit ? "▲ " : may ? "◆ " : "✓ "}

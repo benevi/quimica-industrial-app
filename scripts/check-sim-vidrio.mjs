@@ -241,6 +241,24 @@ for (const grupo of GRUPOS) {
   expect(JSON.parse(JSON.stringify(s)).t === s.t && JSON.stringify(V.clonar(s)) === antes, "7: el estado es JSON puro");
 }
 
+/* ───────────────────────────── 7b. Agitador parado a mano en la adición ───────────────────────────── */
+for (const pr of ["aas", "paracetamol"]) {
+  const op = OP.crearOperador(V.nuevoLote({ producto: pr }));
+  OP.correrHasta(op, "adicion");
+  // Empieza la adición como el operador automático (camisa con agua, FV-511 en automático, HV-511F abierta)
+  op.hacer({ tipo: "reguladora", id: "FV-511", modo: "AUTO", consigna: 600 });
+  op.v("HV-511F", 100);
+  op.hasta(() => op.s.registros.iniAdicion !== null && op.s.t - op.s.registros.iniAdicion > 600, 3 * 3600, "adición en marcha");
+  let x = V.actuar(op.s, { tipo: "agitador", marcha: false }).s;
+  const an0 = x.rec["R-501"].m.anhidrido;
+  x = V.avanzar(x, 1800);
+  const acumulado = x.rec["R-501"].m.anhidrido - an0;
+  expect(x.alarmas["SAL-501"].veces > 0, `7b ${pr}: parar el agitador en la adición da SAL-501`);
+  expect(x.reguladoras["FV-511"].pos === 0 && acumulado < 5, `7b ${pr}: el enclavamiento cierra FV-511 (pos ${x.reguladoras["FV-511"].pos} %, ${acumulado.toFixed(1)} kg de anhídrido más en 30 min)`);
+  expect(x.registros.disparos.some((d) => d.id === "SAL-501"), `7b ${pr}: el enclavamiento queda registrado`);
+  expect(V.revisar(x).hallazgos.some((h) => /paró el agitador/.test(h.texto)), `7b ${pr}: calidad lo recoge como hallazgo`);
+}
+
 /* ───────────────────────────── 8. Guardado ───────────────────────────── */
 {
   const almacen = new Map();
@@ -402,7 +420,9 @@ for (const grupo of GRUPOS) {
       x = V.clonar(f);
       const r = A2(x, { tipo: "reguladora", id, modo: "MAN", salida: 40 });
       V.avanzarEn(x, 5);
-      pieza(r.ok && x.reguladoras[id].modo === "MAN" && x.reguladoras[id].pos === 40, n(`${id} en manual va al 40 % (${x.reguladoras[id].pos} %)`));
+      // FV-511 está enclavada con la agitación: con el reactor vacío y el agitador parado no abre
+      const esperado = id === "FV-511" ? 0 : 40;
+      pieza(r.ok && x.reguladoras[id].modo === "MAN" && x.reguladoras[id].pos === esperado, n(id === "FV-511" ? `FV-511 en manual al 40 % no abre sin agitación (${x.reguladoras[id].pos} %)` : `${id} en manual va al 40 % (${x.reguladoras[id].pos} %)`));
       A2(x, { tipo: "reguladora", id, modo: "AUTO" });
       const tope = id === "PCV-501" ? P.pcvMax : id === "TV-501" ? 120 : 2000;
       A2(x, { tipo: "reguladora", id, consigna: 99999 });
@@ -532,6 +552,15 @@ for (const grupo of GRUPOS) {
     A2(x, { tipo: "agitador", marcha: false });
     V.avanzarEn(x, 3);
     pieza(L(x, "SI-501") === 0, n("M-501 se para"));
+    // Enclavamiento de la dosificación: FV-511 solo abre con el agitador girando
+    x = V.clonar(c);
+    A2(x, { tipo: "agitador", marcha: true, rpm: 60 });
+    A2(x, { tipo: "reguladora", id: "FV-511", modo: "MAN", salida: 40 });
+    V.avanzarEn(x, 8);
+    pieza(x.reguladoras["FV-511"].pos === 40, n(`con el agitador girando FV-511 en manual va al 40 % (${x.reguladoras["FV-511"].pos} %)`));
+    A2(x, { tipo: "agitador", marcha: false });
+    V.avanzarEn(x, 8);
+    pieza(x.reguladoras["FV-511"].pos === 0, n(`al parar el agitador FV-511 se cierra sola (${x.reguladoras["FV-511"].pos} %)`));
     x = V.clonar(c);
     A2(x, va("HV-505T"));
     A2(x, { tipo: "reguladora", id: "PCV-501", modo: "AUTO", consigna: 1 });

@@ -10,7 +10,15 @@ import { leerPartida as leerPartidaR204 } from "@/sim/reactor/v2/guardado";
 import { averiasDe, cuandoAveria, infoPaso, pasoActual, pasosDe, type AveriaId, type Destino, type ProductoId, type State } from "@/sim/vidrio";
 import { dia, hora } from "./formato";
 
-export type OpcionesInicio = { producto: ProductoId; destino: Destino; averias: AveriaId[]; guiado: boolean };
+/** Cómo se practica: con la guía, solo con la hoja (la guía se puede encender) o examen (sin guía ni pistas). */
+export type Nivel = "guiado" | "hoja" | "examen";
+export type OpcionesInicio = { producto: ProductoId; destino: Destino; averias: AveriaId[]; nivel: Nivel };
+
+const NIVELES: readonly [Nivel, string, string][] = [
+  ["guiado", "Con guía", "La planta te señala qué mando toca ahora y por qué, y te avisa si un dato de la hoja no cuadra con lo que marca. Para aprender el lote."],
+  ["hoja", "Solo la hoja", "Sigues la hoja de producción como en planta, sin que te señalen los mandos. Si te atascas, puedes encender la guía arriba."],
+  ["examen", "Examen", "Sin guía ni pistas, y no se puede encender a mitad del lote. Al final, calidad revisa el lote y te dice si se puede liberar."],
+];
 
 const PRODUCTOS_INICIO = [
   ["aas", "Ácido acetilsalicílico (AAS)", "El principio activo de la aspirina: ácido salicílico y anhídrido acético en ácido acético. 18 pasos, con destilación y cristalización con antidisolvente y siembra."],
@@ -24,7 +32,7 @@ export function Inicio({ guardada, guiadoInicial, onSeguir, onEmpezar }: { guard
   const [destino, setDestino] = useState<Destino>("FN-551");
   const [modo, setModo] = useState<ModoAverias>("ninguna");
   const [elegidas, setElegidas] = useState<AveriaId[]>([]);
-  const [guiado, setGuiado] = useState(guiadoInicial);
+  const [nivel, setNivel] = useState<Nivel>(guiadoInicial ? "guiado" : "hoja");
   const [r204, setR204] = useState(false);
   useEffect(() => setR204(leerPartidaR204() !== null), []);
 
@@ -36,7 +44,7 @@ export function Inicio({ guardada, guiadoInicial, onSeguir, onEmpezar }: { guard
       const b = ids[Math.floor(Math.random() * ids.length)];
       averias = [a, b];
     } else if (modo === "elegir") averias = elegidas.filter((id) => averiasDe(producto).some((a) => a.id === id));
-    onEmpezar({ producto, destino, averias, guiado });
+    onEmpezar({ producto, destino, averias, nivel });
   };
 
   const pasoG = guardada ? pasoActual(guardada) : null;
@@ -188,13 +196,20 @@ export function Inicio({ guardada, guiadoInicial, onSeguir, onEmpezar }: { guard
               )}
             </fieldset>
 
-            <label className="flex cursor-pointer items-start gap-2.5 text-sm text-ink">
-              <input type="checkbox" checked={guiado} onChange={(e) => setGuiado(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[var(--accent)]" />
-              <span>
-                <span className="font-medium">Guía paso a paso</span>
-                <span className="block text-muted">La planta te señala qué mando toca ahora y por qué. Se puede quitar en cualquier momento.</span>
-              </span>
-            </label>
+            <fieldset>
+              <legend className="text-sm font-semibold text-ink">Cómo quieres practicar</legend>
+              <div className="mt-2 grid gap-2 sm:grid-cols-3">
+                {NIVELES.map(([v, titulo, texto]) => (
+                  <label key={v} className={`flex cursor-pointer gap-3 rounded-[12px] border px-3.5 py-3 ${nivel === v ? "border-accent bg-accent-soft" : "border-line hover:bg-soft"}`}>
+                    <input type="radio" name="nivel" value={v} checked={nivel === v} onChange={() => setNivel(v)} className="mt-1 h-4 w-4 accent-[var(--accent)]" />
+                    <span>
+                      <span className="block font-medium text-ink">{titulo}</span>
+                      <span className="block text-sm text-muted">{texto}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
 
             <button type="submit" className={btn.primary} disabled={modo === "elegir" && !elegidas.some((id) => averiasDe(producto).some((a) => a.id === id))}>
               Empezar el lote

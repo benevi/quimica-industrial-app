@@ -198,6 +198,25 @@ export function valorParaAnotar(s: State, id: string): string {
   return fmt(v, d);
 }
 
+/** Si lo anotado en una casilla no cuadra con lo que marcaba la planta al anotarlo (lo mismo que mira calidad, sin dar el
+ * valor): «antes» si aún no había pasado, «distinto» si no coincide, o null si cuadra o no se puede comprobar. */
+export function discrepancia(s: State, id: string): "antes" | "distinto" | null {
+  const c = camposLote(s).find((x) => x.id === id);
+  const e = s.hoja.entradas[id];
+  if (!c || !e || !c.real || c.tipo === "texto") return null;
+  if (e.real === null || e.real === undefined) return "antes";
+  if (c.tipo === "numero" && typeof e.real === "number") {
+    const n = parseNum(e.valor);
+    return n === null || Math.abs(n - e.real) > (c.tol ?? 0.5) + 1e-9 ? "distinto" : null;
+  }
+  if (c.tipo === "hora" && typeof e.real === "number") {
+    const t = parseHora(e.valor, e.real);
+    return t === null || Math.abs(t - e.real) > (c.tol ?? 300) ? "distinto" : null;
+  }
+  if (c.tipo === "opcion" && typeof e.real === "string") return e.valor !== e.real ? "distinto" : null;
+  return null;
+}
+
 export function fueraDeSpec(c: Campo, v: string): boolean {
   if (c.tipo === "opcion") return c.conforme !== undefined && v !== c.conforme;
   if (c.tipo !== "numero") return false;
@@ -296,6 +315,7 @@ export function revisar(s: State): { hallazgos: Hallazgo[]; veredicto: string; r
     if (g.tMinAdicion !== null && g.tMinAdicion < pr.adicion.tMin - 0.5) add("mayor", `La masa bajó a ${fmt(g.tMinAdicion)} °C en la adición: riesgo de acumulación.`, "En frío el anhídrido entra pero reacciona más despacio: se acumula y luego reacciona de golpe.", "calor-de-reaccion");
   }
   if (g.disparos.some((d) => d.id === "TAHH-501")) add("crítica", `Fuga térmica: la masa llegó a ${fmt(g.tMaxReaccion)} °C con anhídrido sin reaccionar y disparó el enclavamiento.`, "La acumulación de reactivo sin reaccionar convierte un calor que se iba a soltar en una hora en un calor que se suelta en minutos.", "calor-de-reaccion");
+  if (g.disparos.some((d) => d.id === "SAL-501") && !s.averias.some((a) => a.id === "agitadorParado" && a.desde !== null)) add("mayor", "Se paró el agitador durante la adición de anhídrido acético y saltó el enclavamiento de la dosificación.", "Sin agitar, el anhídrido no se mezcla con la masa: se acumula sin reaccionar y, al volver a agitar, suelta su calor de golpe. El agitador no se para con la reacción en marcha.", "calor-de-reaccion");
   if (g.finAdicion !== null && h.firmas.postreaccion !== undefined && g.tiempoPost < 59 * 60) add("mayor", `Postreacción de ${fmt(g.tiempoPost / 60, 0)} min a ${pr.post.tMin} °C o más (mínimo 60).`, `Sin ese tiempo puede quedar ${pr.mp.nombre} sin acetilar: el IPC puede salir fuera.`, "velocidad-y-catalisis");
   const ipc = s.muestras.find((m) => m.que === "ipc");
   if (h.firmas.ipc !== undefined && !ipc) add("mayor", "No consta la muestra de control en proceso.");
