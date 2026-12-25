@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fautoevaluacion\u002F[uc]","\u002Fcertificaciones\u002F[id]","\u002Fexamen\u002F[modulo]","\u002Ffds\u002F[id]","\u002Fleccion\u002F[slug]","\u002Fnivel\u002F[n]","\u002Fsimulacro\u002F[mock]","\u002Fsupuesto\u002F[caso]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
