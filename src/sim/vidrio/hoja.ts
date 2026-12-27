@@ -248,7 +248,21 @@ export function verificar(s: State, paso: PasoId): string | null {
 /* ───────────────────────────── Revisión de calidad ───────────────────────────── */
 
 export type Gravedad = "crítica" | "mayor" | "menor";
-export type Hallazgo = { grav: Gravedad; texto: string; porque?: string; leccion?: string };
+/** Parte del trabajo que mira el hallazgo, para la nota: seguridad, calidad del producto, hoja (ALCOA+) o averías. */
+export type Area = "seguridad" | "calidad" | "hoja" | "averias";
+export type Hallazgo = { grav: Gravedad; texto: string; porque?: string; leccion?: string; area: Area };
+
+/** Área de cada lección que citan los hallazgos (las demás son de calidad del producto). */
+const AREA_LECCION: Record<string, Area> = {
+  "reactor-y-servicios": "seguridad",
+  "calor-vapor-intercambiadores": "seguridad",
+  "incendio-y-atex": "seguridad",
+  "carga-e-inertizacion": "seguridad",
+  "calor-de-reaccion": "seguridad",
+  "alarmas-y-enclavamientos": "seguridad",
+  "alcoa-plus": "hoja",
+  desviaciones: "hoja",
+};
 
 /** % en masa → «12 ppm». */
 const fmtPpm = (pct: number) => `${fmt(pct * 1e4, 0)} ppm`;
@@ -281,7 +295,8 @@ export function cierreBalance(s: State) {
 
 export function revisar(s: State): { hallazgos: Hallazgo[]; veredicto: string; resumen: string[] } {
   const out: Hallazgo[] = [];
-  const add = (grav: Gravedad, texto: string, porque?: string, leccion?: string) => out.push({ grav, texto, porque, leccion });
+  const add = (grav: Gravedad, texto: string, porque?: string, leccion?: string, area?: Area) =>
+    out.push({ grav, texto, porque, leccion, area: area ?? (leccion ? AREA_LECCION[leccion] : undefined) ?? "calidad" });
   const g = s.registros;
   const h = s.hoja;
   const pr = producto(s);
@@ -295,9 +310,9 @@ export function revisar(s: State): { hallazgos: Hallazgo[]; veredicto: string; r
   if (g.choqueSOP.length && !g.choqueDisparo.length) add("mayor", `Fuera del margen de choque térmico de la SOP (${g.choqueSOP.length} vez o veces): ${g.choqueSOP[0].texto}`, "La SOP deja 30 K de margen dentro de la gráfica del vidrio; se sube el vapor por escalones y no se carga producto frío con vapor fuerte en la camisa.", "calor-vapor-intercambiadores");
   if (g.golpes.length) add("mayor", `Golpe de ariete en la camisa (${g.golpes.length}): ${g.golpes[0].texto} El lote queda en observación.`, "El agua que entra en una camisa con vapor lo condensa de golpe: el vacío que deja lanza el agua contra el acero. Antes de cambiar de servicio: cerrar, drenar y soplar con N₂.", "calor-vapor-intercambiadores");
   if (g.estatica.length) add("mayor", `Electricidad estática: ${g.estatica.map((x) => x.texto).join(" ")}`, "El vidrio no deja escapar la carga: con caída libre, polvo seco o agitación rápida se acumula hasta perforar el vitrificado o dar una chispa.", "incendio-y-atex");
-  for (const p of g.psvEsfera) add("crítica", `La esfera ${p.id} llegó a ${fmt(p.p, 2)} bar g y abrió su válvula de seguridad (límite de la SOP: 0,5 bar g).`, "Las esferas de vidrio aguantan vacío pero muy poca presión: el N₂ solo se usa para romper el vacío o empujar un poco.");
+  for (const p of g.psvEsfera) add("crítica", `La esfera ${p.id} llegó a ${fmt(p.p, 2)} bar g y abrió su válvula de seguridad (límite de la SOP: 0,5 bar g).`, "Las esferas de vidrio aguantan vacío pero muy poca presión: el N₂ solo se usa para romper el vacío o empujar un poco.", undefined, "seguridad");
   // Inertización y oxígeno
-  if ((s.interno.o2Aminofenol ?? 0) > 60) add("mayor", `El 4-aminofenol estuvo ${fmt((s.interno.o2Aminofenol ?? 0) / 60, 0)} min en caliente con más del ${fmt(P.o2Max, 0)} % de O₂ en la cabeza.`, "El 4-aminofenol se oxida con el aire y da productos de color rosa a violeta que tiñen el paracetamol: por eso se carga y se calienta inertizado.", "carga-e-inertizacion");
+  if ((s.interno.o2Aminofenol ?? 0) > 60) add("mayor", `El 4-aminofenol estuvo ${fmt((s.interno.o2Aminofenol ?? 0) / 60, 0)} min en caliente con más del ${fmt(P.o2Max, 0)} % de O₂ en la cabeza.`, "El 4-aminofenol se oxida con el aire y da productos de color rosa a violeta que tiñen el paracetamol: por eso se carga y se calienta inertizado.", "carga-e-inertizacion", "calidad");
   if (g.aireConDisolvente > 0) add("crítica", `Entró aire en el reactor con ácido acético dentro (${g.aireConDisolvente} vez o veces).`, "El ácido acético es inflamable (H226): con su vapor y aire la mezcla puede arder; el vacío se rompe con N₂, nunca por el venteo, y la lanza no se deja aspirar aire.", "carga-e-inertizacion");
   if (g.minPresionCiclos.length < 3 && h.firmas.inertizacion !== undefined) add("mayor", `Solo ${g.minPresionCiclos.length} ciclos de inertización (la hoja pide 3).`, undefined, "carga-e-inertizacion");
   if (g.o2MaxBoca > P.o2MaxBoca) add("mayor", `O₂ del ${fmt(g.o2MaxBoca)} % con la boca abierta (máximo ${P.o2MaxBoca}).`, "Sin barrido de N₂ entra aire por la boca.", "incendio-y-atex");
@@ -307,7 +322,10 @@ export function revisar(s: State): { hallazgos: Hallazgo[]; veredicto: string; r
   if (g.litrosAcetico > 0 && (g.litrosAcetico < lMin || g.litrosAcetico > lMax)) add("mayor", `${pr.liquido.nombre[0].toUpperCase()}${pr.liquido.nombre.slice(1)} cargado: ${fmt(g.litrosAcetico, 0)} L (${lMin}–${lMax}).`);
   if (g.sacos !== pr.mp.sacos && h.firmas.cargaSolido !== undefined) add("mayor", `Sacos de ${pr.mp.nombre}: ${g.sacos} (la hoja pide ${pr.mp.sacos}).`);
   // Reacción
-  if (g.iniAdicion === null) add("crítica", "No se hizo la adición de anhídrido acético.");
+  if (g.iniAdicion === null) {
+    // Solo cuando ya tocaba (paso de la adición firmado): a mitad de lote o en una práctica corta aún no ha llegado
+    if (h.firmas.adicion !== undefined) add("crítica", "No se hizo la adición de anhídrido acético.", undefined, "calor-de-reaccion");
+  }
   else {
     const dur = ((g.finAdicion ?? s.t) - g.iniAdicion) / 60;
     if (g.finAdicion !== null && dur < 59.5) add("mayor", `Adición en ${fmt(dur, 0)} min (mínimo 60).`, "Dosificar deprisa libera el calor de reacción más rápido de lo que la camisa puede quitarlo.", "calor-de-reaccion");
@@ -318,7 +336,7 @@ export function revisar(s: State): { hallazgos: Hallazgo[]; veredicto: string; r
   if (g.disparos.some((d) => d.id === "SAL-501") && !s.averias.some((a) => a.id === "agitadorParado" && a.desde !== null)) add("mayor", "Se paró el agitador durante la adición de anhídrido acético y saltó el enclavamiento de la dosificación.", "Sin agitar, el anhídrido no se mezcla con la masa: se acumula sin reaccionar y, al volver a agitar, suelta su calor de golpe. El agitador no se para con la reacción en marcha.", "calor-de-reaccion");
   if (g.finAdicion !== null && h.firmas.postreaccion !== undefined && g.tiempoPost < 59 * 60) add("mayor", `Postreacción de ${fmt(g.tiempoPost / 60, 0)} min a ${pr.post.tMin} °C o más (mínimo 60).`, `Sin ese tiempo puede quedar ${pr.mp.nombre} sin acetilar: el IPC puede salir fuera.`, "velocidad-y-catalisis");
   const ipc = s.muestras.find((m) => m.que === "ipc");
-  if (h.firmas.ipc !== undefined && !ipc) add("mayor", "No consta la muestra de control en proceso.");
+  if (h.firmas.ipc !== undefined && !ipc) add("mayor", "No consta la muestra de control en proceso.", undefined, "toma-de-muestras");
   if (ipc && ipc.listo <= s.t && ipc.valor > pr.ipc.max) add("crítica", `IPC fuera de especificación: ${pr.mp.nombre} ${fmt(ipc.valor, 2)} % (máximo ${fmt(pr.ipc.max, 1)}).`);
   if (ipc && h.firmas.ipc !== undefined && h.firmas.ipc < ipc.listo) add("mayor", "Se firmó el IPC antes de tener el resultado del laboratorio.", "Seguir sin el resultado es trabajar a ciegas.", "toma-de-muestras");
   // Destilación
@@ -354,18 +372,19 @@ export function revisar(s: State): { hallazgos: Hallazgo[]; veredicto: string; r
   // Seguridad general
   if (g.pMaxR > P.pahhR) add("mayor", `La cabeza del reactor llegó a ${fmt(g.pMaxR, 2)} bar g (PAHH a ${fmt(P.pahhR, 1)}).`, "Calentar con el reactor cerrado sube la presión con la del vapor del disolvente.", "alarmas-y-enclavamientos");
   if (g.presVaporMax > 3.05) add("mayor", `Vapor a ${fmt(g.presVaporMax, 2)} bar g en la camisa (máximo 3 de la SOP).`, undefined, "calor-vapor-intercambiadores");
-  if (s.vidrioPendiente && !g.choqueDisparo.length) add("crítica", "El reactor quedó pendiente de inspección del vidrio.");
-  if (Object.values(s.alarmas).some((a) => a.activa && !a.reconocida)) add("menor", "Quedaron alarmas activas sin reconocer al terminar.");
+  if (s.vidrioPendiente && !g.choqueDisparo.length) add("crítica", "El reactor quedó pendiente de inspección del vidrio.", undefined, undefined, "seguridad");
+  if (Object.values(s.alarmas).some((a) => a.activa && !a.reconocida)) add("menor", "Quedaron alarmas activas sin reconocer al terminar.", undefined, "alarmas-y-enclavamientos");
   // Averías
   const incid = (h.entradas.incidencias?.valor ?? "").trim();
   const ocurridas = s.averias.filter((a) => a.desde !== null);
   for (const a of ocurridas) {
     const i = infoAveria(a.id);
-    if (i.avisar && a.aviso === null) add("mayor", `${i.titulo}: no consta aviso al jefe de turno ni a mantenimiento.`);
-    else if (i.avisar && a.aviso !== null && a.desde !== null && a.aviso - a.desde > 30 * 60) add("menor", `${i.titulo}: el aviso llegó ${fmt((a.aviso - a.desde) / 60, 0)} min después.`);
-    if (a.respuesta === null) add("mayor", `${i.titulo}: no se hizo lo que pedía la situación (${i.clave}).`);
+    if (i.avisar && a.aviso === null) add("mayor", `${i.titulo}: no consta aviso al jefe de turno ni a mantenimiento.`, undefined, undefined, "averias");
+    else if (i.avisar && a.aviso !== null && a.desde !== null && a.aviso - a.desde > 30 * 60) add("menor", `${i.titulo}: el aviso llegó ${fmt((a.aviso - a.desde) / 60, 0)} min después.`, undefined, undefined, "averias");
+    if (a.respuesta === null) add("mayor", `${i.titulo}: no se hizo lo que pedía la situación (${i.clave}).`, undefined, undefined, "averias");
   }
-  if ((ocurridas.length > 0 || g.golpes.length > 0 || g.choqueSOP.length > 0) && incid === "") add("mayor", "Las averías y desviaciones del lote no aparecen en las incidencias de la hoja.", "Lo que no está escrito no ha pasado.", "desviaciones");
+  // Las incidencias se escriben al cerrar la hoja (paso de limpieza): antes, o en una práctica corta, aún no toca
+  if (h.firmas.limpieza !== undefined && (ocurridas.length > 0 || g.golpes.length > 0 || g.choqueSOP.length > 0) && incid === "") add("mayor", "Las averías y desviaciones del lote no aparecen en las incidencias de la hoja.", "Lo que no está escrito no ha pasado.", "desviaciones");
   // Hoja (ALCOA+)
   for (const c of campos) {
     const e = h.entradas[c.id];
@@ -390,15 +409,25 @@ export function revisar(s: State): { hallazgos: Hallazgo[]; veredicto: string; r
     if (fueraDeSpec(c, e.valor) && incid === "") add("mayor", `«${c.label}» fuera de especificación (${e.valor}; ${c.spec ?? ""}) sin explicación en las incidencias.`, undefined, "desviaciones");
   }
   for (const p of VERIFICACION) if (h.firmas[p] !== undefined && h.verificaciones[p] === undefined) add("mayor", `Paso ${nPaso(p)}: falta la verificación del segundo operador.`, undefined, "alcoa-plus");
-  if (h.firmas.limpieza === undefined && s.envasado.kg > 0) add("menor", "La hoja no está cerrada (falta la firma del último paso).");
+  if (h.firmas.limpieza === undefined && s.envasado.kg > 0) add("menor", "La hoja no está cerrada (falta la firma del último paso).", undefined, "alcoa-plus");
 
   const crit = out.filter((x) => x.grav === "crítica").length;
   const may = out.filter((x) => x.grav === "mayor").length;
   const men = out.filter((x) => x.grav === "menor").length;
-  const veredicto = crit > 0 ? "Lote rechazado o en investigación: hay hallazgos críticos." : may > 0 ? "Lote en espera: hay que cerrar las desviaciones mayores antes de liberarlo." : "Lote conforme: se puede liberar.";
+  const veredicto = s.practica
+    ? crit > 0
+      ? "Práctica con hallazgos críticos: en planta, este lote se rechazaría o quedaría en investigación."
+      : may > 0
+        ? "Práctica con desviaciones mayores: en planta, el lote quedaría en espera hasta cerrarlas."
+        : "Práctica bien hecha: sin hallazgos críticos ni mayores."
+    : crit > 0
+      ? "Lote rechazado o en investigación: hay hallazgos críticos."
+      : may > 0
+        ? "Lote en espera: hay que cerrar las desviaciones mayores antes de liberarlo."
+        : "Lote conforme: se puede liberar.";
   const rend = (s.envasado.kg / teorico(s)) * 100;
   const imp = salicilicoProducto(s);
-  const resumen = [
+  const resumen = s.practica && s.envasado.kg === 0 ? [`Hallazgos: ${crit} críticos, ${may} mayores, ${men} menores.`] : [
     `Hallazgos: ${crit} críticos, ${may} mayores, ${men} menores.`,
     `Producto envasado: ${fmt(s.envasado.kg, 1)} kg de ${pr.nombre} en ${s.envasado.bidones.length} bidones; rendimiento ${fmt(rend, 1)} % sobre ${fmt(teorico(s), 1)} kg teóricos.`,
     ...(imp !== null ? [pcm ? `4-Aminofenol libre en el producto: ${fmtPpm(imp)} (máximo ${fmtPpm(pr.impurezaMax)}).` : `Ácido salicílico libre en el producto: ${fmt(imp, 3)} % (máximo ${fmt(P.salicilicoMax, 2)}).`] : []),

@@ -100,7 +100,7 @@ npm run check:repaso   # tarjetas de repaso y fichas FDS
 npm run check:media    # imágenes y vídeos: archivo existe y tiene créditos
 npm run check:cloud    # lógica de sincronización con la nube (src/lib/cloud.ts)
 npm run check:sim      # auditoría de hojas, reactores anteriores, botones «Practicar» y misiones de planta (planta de vidrio y R-204)
-npm run check:sim-vidrio # simulador de planta (planta de vidrio, R-501): lote bueno por los dos destinos, errores, averías y balance (src/sim/vidrio)
+npm run check:sim-vidrio # simulador de planta (planta de vidrio, R-501): lote bueno por los dos destinos, errores, averías, nota, prácticas cortas y balance (src/sim/vidrio)
 npm run check:sim-v2   # reactor R-204 v2 (solo partidas antiguas): lote completo, errores, averías y misiones (src/sim/reactor/v2)
 npm run check:problemas # banco de problemas: cada generador da cuentas coherentes (src/problemas)
 npm run check:operador # edición de operador: índice, ajustes, textos, licencias y que no cargue simuladores ni SAP
@@ -152,14 +152,17 @@ Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido c
   `vidrio/`: planta de vidrio (simulador v3, diciembre de 2026; especificación en `docs/plan/reactor-vidrio.md`, modelo y
   origen de cada número en `docs/simulador-vidrio.md`). API pública en `index.ts` (`nuevoLote`, `avanzar`, `actuar`,
   `lecturas`, `PASOS`, `AVERIAS`, `revisar`…): reactor vitrificado R-501, esferas HV-511/HV-512, condensador E-521,
-  receptor D-524, camisa con vapor, agua de torre y N₂ directos, FN-551 y C-552; 18 pasos, 12 averías, operador
+  receptor D-524, camisa con vapor, agua de torre y N₂ directos, FN-551 y C-552; 18 pasos, 16 averías, operador
   automático (`operador.ts`: `loteBueno` y errores de libro) para las pruebas. Lote de AAS desde el 7/12/2026 (fuentes de
   la química en `docs/fuentes/simulador-aspirina.fuentes.md`) y, desde el 8/12/2026, de paracetamol a elegir (16 pasos,
-  11 averías; `productos.ts` describe los dos lotes, `claves(s)` da los componentes de la masa de cada uno, `pasosDe(s)`,
+  15 averías; `productos.ts` describe los dos lotes, `claves(s)` da los componentes de la masa de cada uno, `pasosDe(s)`,
   `camposDe(paso, s)` y `averiasDe(producto)` sus pasos, casillas y averías; fuentes en
   `docs/fuentes/simulador-paracetamol.fuentes.md`). Guardado en `quimica-app:planta-vidrio:v2` (la v1, del
   producto ficticio anterior, ya no se lee; una partida sin `producto` se lee como lote de AAS)
   (preferencias de pantalla en `quimica-app:planta-vidrio-prefs`); pruebas en `npm run check:sim-vidrio`.
+  Desde el 27/12/2026: nota de la revisión final por áreas con lo que se hizo bien y los tiempos frente al lote de
+  referencia (`nota.ts`), prácticas cortas que empiezan en un paso (`practicas.ts`) y 4 averías de la segunda mitad
+  (válvula de fondo, tela del FN-551, centrífuga y vacío del secado).
   `reactor/v2/`: reactor R-204 v2, ahora solo en `/simulador/r204` para partidas antiguas (rediseño anterior;
   especificación en `docs/plan/reactor-v2.md`, parámetros y coherencia con las lecciones en `docs/simulador-reactor.md`):
   tanques de cabeza HT que cargan por gravedad al abrir su válvula (la carga la corta el operador; solo avisa), camisa

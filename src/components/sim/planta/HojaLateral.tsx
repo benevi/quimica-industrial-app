@@ -7,6 +7,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { VERIFICACION, camposDe, discrepancia, pasosDe, fueraDeSpec, infoPaso, type Accion, type Campo, type PasoId, type Resultado, type State } from "@/sim/vidrio";
+import { infoPractica, practicaTerminada } from "@/sim/vidrio/practicas";
 import { Icon } from "@/components/icons";
 import { hora } from "./formato";
 import type { ItemGuia } from "./guia";
@@ -177,7 +178,28 @@ export function HojaLateral({
             </button>
           </div>
         ))}
-        {i && paso ? (
+        {s.practica && (() => {
+          const pr = infoPractica(s.practica.id);
+          const fin = infoPaso(s.practica.hasta, s);
+          return (
+            <div className="rounded-[10px] border border-line bg-surface px-3 py-2.5 text-[0.9rem]">
+              <p className="font-medium text-ink">Práctica corta: {pr?.titulo ?? s.practica.id}</p>
+              {pr && <p className="mt-0.5 text-muted">Relevo del turno anterior: {pr.relevo}</p>}
+              <p className="mt-0.5 text-muted">
+                Termina al firmar el paso {fin.n} ({fin.titulo}). La hora de planta empieza parada: mira cómo está la planta y pulsa «Correr el tiempo» arriba cuando estés listo.
+              </p>
+            </div>
+          );
+        })()}
+        {practicaTerminada(s) ? (
+          <section className="space-y-3">
+            <h2 className="t-h3 text-ink">Práctica terminada</h2>
+            <p className="text-[0.92rem] text-ink">Has firmado el último paso de la práctica. Calidad revisa ahora lo que hiciste y te pone nota.</p>
+            <button type="button" className="w-full rounded-[9px] bg-accent px-4 py-2.5 text-[0.95rem] font-medium text-[var(--on-accent)] hover:bg-accent-ink" onClick={onRevisar}>
+              Ver la revisión y la nota
+            </button>
+          </section>
+        ) : i && paso ? (
           <section id="hoja-actual" tabIndex={-1} aria-labelledby="paso-actual" className="space-y-3 outline-none">
             <div>
               <p className="text-sm font-medium text-accent">Paso {n} de {total}</p>
@@ -269,7 +291,7 @@ export function HojaLateral({
             </button>
           </section>
         )}
-        {paso && n < total && (
+        {paso && n < total && !practicaTerminada(s) && (
           <details className="rounded-[10px] border border-line bg-surface">
             <summary className="cursor-pointer px-3 py-2 text-[0.9rem] font-medium text-ink">Pasos siguientes ({total - n})</summary>
             <ol className="space-y-0.5 border-t border-line px-3 py-2 text-[0.88rem] text-muted">

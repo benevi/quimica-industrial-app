@@ -159,15 +159,22 @@ const SINTOMA = {
   aguaCaliente: (s) => s.registros.hora30 !== null,
   fv511Pegada: (s) => s.registros.finAdicion !== null,
   sg523Empanado: (s) => s.registros.finDestilacion !== null,
+  fondoTaponado: (s) => s.registros.finDescarga !== null,
+  telaColmatada: (s) => s.registros.aguasMadres > 0,
+  vibracionC552: (s) => s.cf.cargas >= 2,
+  vacioFN: (s) => s.muestras.filter((m) => m.que === "lod").length >= 2,
 };
 const GRUPOS = [
   ["vacioBomba", "faltaVapor", "sondaCongelada", "sg523Empanado", "corte", "poroVidrio"],
   ["fugaN2", "purgador", "agitadorParado", "aguaCaliente", "laboratorio"],
   ["fv511Pegada"],
+  ["fondoTaponado", "telaColmatada", "vacioFN"],
+  ["vibracionC552"],
 ];
-expect(GRUPOS.flat().length === V.AVERIAS.length && V.AVERIAS.every((a) => GRUPOS.flat().includes(a.id)), "4: las pruebas cubren las 12 averías");
+const aC552 = (grupo) => grupo.includes("corte") || grupo.includes("vibracionC552");
+expect(GRUPOS.flat().length === V.AVERIAS.length && V.AVERIAS.every((a) => GRUPOS.flat().includes(a.id)), `4: las pruebas cubren las ${V.AVERIAS.length} averías`);
 for (const grupo of GRUPOS) {
-  const { s, op } = OP.loteBueno({ averias: grupo, destino: grupo.includes("corte") ? "C-552" : "FN-551" });
+  const { s, op } = OP.loteBueno({ averias: grupo, destino: aC552(grupo) ? "C-552" : "FN-551" });
   const r = V.revisar(s);
   expect(op.fallos.length === 0, `4 ${grupo}: el lote termina (${op.fallos.slice(0, 2).join(" | ")})`);
   expect(!r.hallazgos.some((x) => x.grav === "crítica"), `4 ${grupo}: sin hallazgos críticos (${r.hallazgos.filter((x) => x.grav === "crítica").map((x) => x.texto)})`);
@@ -183,6 +190,99 @@ for (const grupo of GRUPOS) {
     log(`  ${id}: aparece ${h(a.desde)} h, respuesta ${h(a.respuesta)} h`);
   }
   log(`  grupo ${grupo}: ${h(s.t)} h; ${r.resumen[0]}`);
+}
+
+/* ───────────────────────────── 4b. Averías de la segunda mitad: efecto y respuesta mal hecha ───────────────────────────── */
+{
+  const P = V.PARAMETROS;
+  const NU = await jiti.import(`${root}/sim/vidrio/nucleo.ts`);
+  const AI = await jiti.import(`${root}/sim/vidrio/aislamiento.ts`);
+  const hasta = (s, cond, max) => { for (let k = 0; k < max && !cond(); k++) V.avanzarEn(s, 1); return cond(); };
+  const av = (s, id) => s.averias.find((a) => a.id === id);
+  // Válvula de fondo taponada: con HV-506 abierta no baja el nivel; sin cerrarla ni avisar no se resuelve y QA lo marca
+  {
+    const s = V.nuevoLote({ averias: ["fondoTaponado"] });
+    const op = OP.crearOperador(s, false);
+    OP.correrHasta(op, "descarga");
+    op.hacer({ tipo: "agitador", marcha: true, rpm: 40 });
+    op.v("HV-551V", 100);
+    op.v("HV-551", 100);
+    op.v("HV-506", 100);
+    expect(hasta(s, () => av(s, "fondoTaponado").estado === "activa", 1800), "4b fondoTaponado: aparece al empezar la descarga");
+    const v0 = NU.vol(s, "R-501");
+    V.avanzarEn(s, 300);
+    expect(Math.abs(NU.vol(s, "R-501") - v0) < 1, `4b fondoTaponado: con HV-506 abierta el nivel no baja (${v0.toFixed(0)} y ${NU.vol(s, "R-501").toFixed(0)} L)`);
+    V.actuarEn(s, { tipo: "avisar", a: "mantenimiento", texto: "fondo" });
+    V.avanzarEn(s, 45 * 60);
+    expect(av(s, "fondoTaponado").estado === "activa" && av(s, "fondoTaponado").respuesta === null, "4b fondoTaponado: con HV-506 abierta mantenimiento no la desatasca y no cuenta como respuesta");
+    expect(V.revisar(s).hallazgos.some((h) => h.grav === "mayor" && h.area === "averias" && /^Válvula de fondo taponada: no se hizo/.test(h.texto)), "4b fondoTaponado: QA marca que no se cerró la válvula");
+    V.actuarEn(s, { tipo: "valvula", id: "HV-506", abrir: 0 });
+    V.avanzarEn(s, 120);
+    expect(av(s, "fondoTaponado").estado === "resuelta" && av(s, "fondoTaponado").respuesta !== null, "4b fondoTaponado: cerrando HV-506 queda respondida y resuelta");
+  }
+  // Tela colmatada: el filtrado casi no corre; forzar la presión por encima de 1,5 bar g no cuenta como respuesta
+  {
+    const s = V.nuevoLote({ averias: ["telaColmatada"] });
+    const op = OP.crearOperador(s, false);
+    OP.correrHasta(op, "descarga");
+    op.hacer({ tipo: "agitador", marcha: true, rpm: 40 });
+    op.v("HV-551V", 100);
+    op.v("HV-551F", 100);
+    op.v("HV-551", 100);
+    op.v("HV-506", 100);
+    expect(hasta(s, () => av(s, "telaColmatada").estado === "activa", 1800), "4b telaColmatada: aparece al filtrar en el FN-551");
+    hasta(s, () => NU.vol(s, "R-501") < 2, 3600);
+    op.v("HV-551V", 0);
+    op.v("HV-551N", 100);
+    hasta(s, () => NU.pFN(s) - P.pAtm >= 1.0, 1800);
+    op.v("HV-551N", 0);
+    V.avanzarEn(s, 30);
+    const q = s.fn.qFiltrado * 3600;
+    expect(q > 0 && q < 0.15 * P.q0FN * 3600, `4b telaColmatada: a 1 bar g filtra muy despacio (${q.toFixed(0)} L/h)`);
+    op.v("HV-551N", 100);
+    hasta(s, () => NU.pFN(s) - P.pAtm >= 1.8, 1800);
+    op.v("HV-551N", 0);
+    V.actuarEn(s, { tipo: "avisar", a: "mantenimiento", texto: "tela" });
+    V.avanzarEn(s, 60);
+    expect(av(s, "telaColmatada").respuesta === null, "4b telaColmatada: subir el FN-551 a 1,8 bar g para forzarla no cuenta como respuesta");
+  }
+  // La centrífuga vibra: seguir a 800 rpm más de 5 min es no responder
+  {
+    const { s } = OP.loteBueno({ averias: ["vibracionC552"], destino: "C-552" }, false);
+    const a = av(s, "vibracionC552");
+    expect(a.desde !== null && a.respuesta === null, "4b vibracionC552: sin bajar la velocidad no hay respuesta");
+    expect(V.revisar(s).hallazgos.some((h) => h.area === "averias" && /^La centrífuga vibra/.test(h.texto)), "4b vibracionC552: QA lo marca");
+  }
+  // Entra aire en el FN-551: el vacío se pierde, no se evapora y el producto se calienta; subir la camisa no vale
+  {
+    const s = V.nuevoLote({ averias: ["vacioFN"] });
+    const op = OP.crearOperador(s, false);
+    OP.correrHasta(op, "lavadoSecado");
+    let p = 0;
+    let lod = 0;
+    let T0 = 0;
+    const o = op.hasta;
+    op.hasta = (c, m, q) => o.call(op, () => {
+      const x = av(s, "vacioFN");
+      if (x.estado === "activa" && !p) {
+        V.avanzarEn(s, 600);
+        p = NU.pFN(s) - P.pAtm;
+        lod = AI.lodFN(s);
+        T0 = s.rec["FN-551"].T;
+        V.actuarEn(s, { tipo: "camisaFN", encendida: true, consigna: 70 });
+        V.actuarEn(s, { tipo: "avisar", a: "mantenimiento", texto: "vacío" });
+        V.avanzarEn(s, 60);
+        return true;
+      }
+      return c();
+    }, m, q);
+    OP.GUION.lavadoSecado(op);
+    expect(p > -0.75 && p < -0.4, `4b vacioFN: el vacío del FN-551 se pierde (${p.toFixed(2)} bar g)`);
+    expect(lod > 1, `4b vacioFN: aparece con el producto aún húmedo (LOD ${lod.toFixed(2)} %)`);
+    expect(av(s, "vacioFN").respuesta === null, "4b vacioFN: subir la camisa a 70 °C para compensar no cuenta como respuesta");
+    expect(V.revisar(s).hallazgos.some((h) => h.area === "averias" && /^Entra aire en el FN-551: no se hizo/.test(h.texto)), "4b vacioFN: QA lo marca");
+    expect(T0 > 0, "4b vacioFN: el producto sigue en el FN-551");
+  }
 }
 
 /* ───────────────────────────── 5. Hoja de producción (ALCOA+) ───────────────────────────── */
@@ -332,10 +432,11 @@ for (const pr of ["aas", "paracetamol"]) {
   }
   // Averías del lote (sin la de SG-523, que solo sale destilando)
   const ids = V.averiasDe("paracetamol").map((a) => a.id);
-  expect(ids.length === 11 && !ids.includes("sg523Empanado"), "10: el lote de paracetamol tiene 11 averías posibles");
+  expect(ids.length === V.AVERIAS.length - 1 && !ids.includes("sg523Empanado"), `10: el lote de paracetamol tiene ${V.AVERIAS.length - 1} averías posibles`);
+  expect(!V.averiasDe("aas", "FN-551").some((a) => a.id === "vibracionC552") && !V.averiasDe("aas", "C-552").some((a) => a.id === "telaColmatada"), "10: la vibración solo sale con la centrífuga y la tela solo con el FN-551");
   expect(V.cuandoAveria("poroVidrio", "paracetamol").includes("paso 16") && V.cuandoAveria("corte", "paracetamol").includes("paso 11"), "10: las averías dicen el paso del lote de paracetamol");
-  for (const grupo of [["vacioBomba", "faltaVapor", "sondaCongelada", "corte", "poroVidrio"], ["fugaN2", "purgador", "agitadorParado", "aguaCaliente", "laboratorio"], ["fv511Pegada"]]) {
-    const { s, op } = OP.loteBueno({ averias: grupo, destino: grupo.includes("corte") ? "C-552" : "FN-551", producto: "paracetamol" });
+  for (const grupo of [["vacioBomba", "faltaVapor", "sondaCongelada", "corte", "poroVidrio"], ["fugaN2", "purgador", "agitadorParado", "aguaCaliente", "laboratorio"], ["fv511Pegada"], ["fondoTaponado", "telaColmatada", "vacioFN"], ["vibracionC552", "fondoTaponado"]]) {
+    const { s, op } = OP.loteBueno({ averias: grupo, destino: aC552(grupo) ? "C-552" : "FN-551", producto: "paracetamol" });
     const r = V.revisar(s);
     expect(op.fallos.length === 0, `10 ${grupo}: el lote termina (${op.fallos.slice(0, 2).join(" | ")})`);
     expect(!r.hallazgos.some((x) => x.grav === "crítica"), `10 ${grupo}: sin hallazgos críticos (${r.hallazgos.filter((x) => x.grav === "crítica").map((x) => x.texto)})`);
@@ -627,6 +728,67 @@ for (const pr of ["aas", "paracetamol"]) {
     for (const l of Object.values(V.lecturas(x))) if (typeof l.valor === "number") pieza(Math.abs(l.valor) < 1e5, `paracetamol: ${l.tag} con un valor creíble (${l.valor})`);
   }
   console.log(`Piezas por separado: ${piezas} comprobaciones en los dos lotes (40 válvulas, 3 reguladoras, bomba, agitador, centrífuga, filtro-secador, palé, PPV y las 25 acciones)`);
+}
+
+/* ───────────────────────────── 12. Nota del lote y lote de referencia ───────────────────────────── */
+{
+  for (const [clave, L] of [["aas/FN-551", lotes["FN-551"]], ["aas/C-552", lotes["C-552"]], ["paracetamol/FN-551", lotes["paracetamol FN-551"]], ["paracetamol/C-552", lotes["paracetamol C-552"]]]) {
+    const ref = V.REFERENCIA[clave];
+    const s = L.s;
+    const t = V.tiempos(s);
+    const malos = t.filter((x) => x.referencia === null || x.tuyo === null || Math.abs(x.tuyo - x.referencia) > 3);
+    expect(malos.length === 0 && Math.abs(s.t / 3600 - ref.horas) < 0.15 && Math.abs(s.envasado.kg - ref.kg) < 1, `12 ${clave}: REFERENCIA de nota.ts cuadra con el lote bueno (${malos.map((x) => `${x.paso} ${x.tuyo}/${x.referencia}`).join(", ") || `${(s.t / 3600).toFixed(1)} h, ${s.envasado.kg.toFixed(1)} kg`}); si cambió el motor, pon los números nuevos`);
+    const n = V.notaLote(s);
+    expect(n.apto && n.total >= 9 && n.areas.length === 3, `12 ${clave}: el lote bueno saca más de 9 (${n.total}, ${n.calificacion})`);
+    expect(n.aciertos.length >= 6, `12 ${clave}: el lote bueno tiene sus aciertos (${n.aciertos.length})`);
+  }
+  // Un error de libro baja la nota en su área; uno crítico suspende
+  const r1 = OP.cometerError("vaporSinEscalones");
+  const n1 = V.notaLote(r1.s);
+  expect(n1.areas.find((a) => a.area === "seguridad").nota < 10, `12 vapor sin escalones: baja la nota de seguridad (${JSON.stringify(n1.areas.map((a) => a.nota))})`);
+  const crit = OP.ERRORES.map((e) => e.id).filter((id) => ESPERADO[id]?.grav === "crítica")[0];
+  if (crit) {
+    const n2 = V.notaLote(OP.cometerError(crit).s);
+    expect(!n2.apto && n2.total <= 4 && n2.calificacion === "Suspenso", `12 ${crit}: un hallazgo crítico suspende (${n2.total})`);
+  }
+  // Con averías respondidas, el área de averías cuenta y queda en 10
+  const conAv = OP.loteBueno({ averias: ["faltaVapor"] }).s;
+  const n3 = V.notaLote(conAv);
+  const av = n3.areas.find((a) => a.area === "averias");
+  expect(av && av.nota === 10 && n3.aciertos.some((x) => /Falta de vapor/.test(x)), `12 falta de vapor respondida: área de averías con 10 y en los aciertos (${av?.nota})`);
+}
+
+/* ───────────────────────────── 13. Prácticas cortas ───────────────────────────── */
+{
+  const PR = await jiti.import(`${root}/sim/vidrio/practicas.ts`);
+  const catalogo = (await import("node:fs")).existsSync(`${root}/content/catalog.generated.json`) ? JSON.parse((await import("node:fs")).readFileSync(`${root}/content/catalog.generated.json`, "utf8")) : [];
+  const ids = new Set();
+  for (const p of PR.PRACTICAS) {
+    expect(!ids.has(p.id), `13 ${p.id}: id único`);
+    ids.add(p.id);
+    const pasos = V.pasosDe(p.producto).map((x) => x.id);
+    expect(pasos.includes(p.desde) && pasos.includes(p.hasta) && pasos.indexOf(p.desde) <= pasos.indexOf(p.hasta), `13 ${p.id}: desde y hasta son pasos de su lote, en orden`);
+    expect(!catalogo.length || catalogo.some((l) => l.slug === p.leccion), `13 ${p.id}: la lección ${p.leccion} existe`);
+    for (const a of p.averias ?? []) expect(V.averiasDe(p.producto).some((x) => x.id === a), `13 ${p.id}: la avería ${a} existe en su lote`);
+    let s;
+    try {
+      s = PR.practicaLista(p);
+    } catch (e) {
+      expect(false, `13 ${p.id}: el turno anterior prepara la práctica (${e.message})`);
+      continue;
+    }
+    expect(V.pasoActual(s) === p.desde && s.practica?.id === p.id, `13 ${p.id}: empieza en su paso (${V.pasoActual(s)})`);
+    expect(!PR.practicaTerminada(s), `13 ${p.id}: no está terminada al empezar`);
+    // La termina el operador automático: debe salir terminada y con buena nota (sin hallazgos de pasos que no tocaban)
+    const op = OP.crearOperador(s);
+    for (let k = 0; k < 10 && !PR.practicaTerminada(s); k++) OP.GUION[V.pasoActual(s)](op);
+    const n = V.notaLote(s);
+    const crit = V.revisar(s).hallazgos.filter((h) => h.grav !== "menor" && !(p.averias?.length && /incidencias/.test(h.texto)));
+    expect(PR.practicaTerminada(s) && op.fallos.length === 0, `13 ${p.id}: se termina al firmar «${p.hasta}» (${op.fallos.slice(0, 2).join(" | ")})`);
+    expect(p.averias?.length ? n.total >= 7 : crit.length === 0 && n.total >= 9, `13 ${p.id}: bien hecha saca buena nota (${n.total}; ${crit.map((h) => h.texto).join(" | ")})`);
+    const ts = V.tiempos(s).filter((x) => x.tuyo !== null && x.tuyoDesde);
+    expect(ts.length >= 1 && ts.every((x) => pasos.indexOf(x.paso) >= pasos.indexOf(p.desde)), `13 ${p.id}: la tabla de tiempos solo trae los pasos de la práctica`);
+  }
 }
 
 /* ───────────────────────────── 9. Rendimiento ───────────────────────────── */

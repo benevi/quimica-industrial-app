@@ -9,7 +9,7 @@ import { tCamisa } from "./camisa";
 import { VERIFICACION, camposDe, camposLote, valorParaAnotar } from "./hoja";
 import { actuarEn, nuevoLote, paso } from "./motor";
 import { sobresaturacion } from "./materia";
-import { pEsfera, pFN, pR, tMasaSonda, vol } from "./nucleo";
+import { activa, pEsfera, pFN, pR, tMasaSonda, vol } from "./nucleo";
 import { P } from "./parametros";
 import { pasoActual } from "./pasos";
 import { liquidoDisponible, producto } from "./productos";
@@ -158,6 +158,19 @@ function averias(op: Operador) {
         case "corte":
           if ((s.interno.corteFin ?? 0) <= s.t && !s.agitador.marcha) op.hacer({ tipo: "agitador", marcha: true }, true);
           break;
+        case "fondoTaponado":
+          // Se cierra la válvula de fondo y se espera a mantenimiento (nada de golpes ni varillas)
+          if (s.valvulas["HV-506"].obj > 0) {
+            op.v("HV-506", 0);
+            s.interno.opReabrir506 = 1;
+          }
+          break;
+        case "vibracionC552":
+          if (s.cf.consigna > 300) {
+            s.interno.opRpmAntes = s.cf.consigna;
+            op.hacer({ tipo: "centrifuga", rpm: 300 });
+          }
+          break;
         case "aguaCaliente":
           // Se para la rampa donde esté: cuando vuelva el agua fría, la rampa sigue desde ahí
           if (!s.interno.opRampaParada && s.reguladoras["TV-501"].modo === "AUTO") {
@@ -171,6 +184,14 @@ function averias(op: Operador) {
       if (a.id === "purgador") op.v("HV-505C", 0);
       if (a.id === "aguaCaliente" && s.interno.opRampaParada) op.hacer({ tipo: "reguladora", id: "TV-501", consigna: 30, rampa: 8 });
       if (a.id === "agitadorParado") op.hacer({ tipo: "agitador", marcha: true }, true);
+      if (a.id === "fondoTaponado" && s.interno.opReabrir506) {
+        s.interno.opReabrir506 = 0;
+        op.v("HV-506", 100);
+      }
+      if (a.id === "vibracionC552" && s.interno.opRpmAntes) {
+        op.hacer({ tipo: "centrifuga", rpm: s.interno.opRpmAntes });
+        s.interno.opRpmAntes = 0;
+      }
       if ((a.id === "agitadorParado" || a.id === "fv511Pegada") && s.interno.opReabrir511 && s.registros.finAdicion === null) {
         // Primero la camisa otra vez con agua; la dosificación se reabre cuando esté llena (abajo)
         s.interno.opReabrir511 = 0;
@@ -742,6 +763,13 @@ function ventearReactor(op: Operador) {
   s.interno.opSinManta = 0;
 }
 
+/** Velocidad de la centrífuga; con la cesta vibrando no se sube hasta que mantenimiento la revise. */
+function rpmCentrifuga(op: Operador, rpm: number) {
+  const s = op.s;
+  if (rpm > 300 && activa(s, "vibracionC552")) op.hasta(() => !activa(s, "vibracionC552"), 3600, "revisión de la centrífuga");
+  op.hacer({ tipo: "centrifuga", rpm });
+}
+
 function descargaCentrifuga(op: Operador) {
   const s = op.s;
   const C = s.rec["C-552"];
@@ -752,8 +780,8 @@ function descargaCentrifuga(op: Operador) {
   const lavadoPorCarga = 150;
   while (cargas < 6) {
     // Carga de la cesta a unos 180 kg de cristal sin pasar de 300 L de líquido
-    op.hacer({ tipo: "centrifuga", rpm: 800 });
-    op.hasta(() => s.cf.rpm >= 800, 600, "C-552 a 800 rpm");
+    rpmCentrifuga(op, 800);
+    op.hasta(() => s.cf.rpm >= 800 || activa(s, "vibracionC552"), 600, "C-552 a 800 rpm");
     op.hasta(() => {
       mantenerPresion(op);
       const libre = libreCesta(s);
@@ -776,7 +804,7 @@ function descargaCentrifuga(op: Operador) {
     const objetivo = ultima ? 300 : Math.min(300, s.registros.lavadoKg + lavadoPorCarga);
     llenarEsfera(op, "HV-512", Math.min(195, objetivo - s.registros.lavadoKg + 5));
     lavarTorta(op, "HV-552L", objetivo);
-    op.hacer({ tipo: "centrifuga", rpm: 1000 });
+    rpmCentrifuga(op, 1000);
     op.hasta(() => libreCesta(s) < 0.5, 3600, "escurrir el lavado");
     op.espera(10 * 60);
     op.hacer({ tipo: "centrifuga", rpm: 100 });
@@ -802,10 +830,11 @@ function secar(op: Operador) {
   op.hacer({ tipo: "camisaFN", encendida: true, consigna: 60 });
   op.hacer({ tipo: "bombaVacio", marcha: true });
   op.v("HV-551P", 100);
-  for (let intento = 0; intento < 4; intento++) {
+  for (let intento = 0; intento < 8; intento++) {
     op.hasta(() => {
       if (F.T >= 50 && s.fn.consignaCamisa > 52) op.hacer({ tipo: "camisaFN", encendida: true, consigna: 52 });
-      return F.T >= 49 && s.fn.evaporado < 1e-4;
+      // Con aire entrando no se evapora y el producto se calienta sin estar seco: no se da por bueno
+      return F.T >= 49 && s.fn.evaporado < 1e-4 && !activa(s, "vacioFN");
     }, 16 * 3600, "producto seco (temperatura que sube)");
     op.espera(30 * 60);
     // Muestra de LOD a presión atmosférica

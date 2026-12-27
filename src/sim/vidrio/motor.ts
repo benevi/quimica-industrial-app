@@ -109,8 +109,8 @@ export function nuevoLote(opciones: OpcionesLote = {}): State {
     alarmas,
     disparo: { choque: false, reaccion: false },
     vidrioPendiente: false,
-    // Solo las averías que pueden salir en este lote (el de paracetamol no destila)
-    averias: (opciones.averias ?? []).filter((id) => averiasDe(pr.id).some((x) => x.id === id)).map((id) => ({ id, estado: "pendiente", desde: null, aviso: null, respuesta: null, reparada: null, dato: 0 })),
+    // Solo las averías que pueden salir en este lote (el de paracetamol no destila; la tela y la centrífuga, según el destino)
+    averias: (opciones.averias ?? []).filter((id) => averiasDe(pr.id, opciones.destino ?? "FN-551").some((x) => x.id === id)).map((id) => ({ id, estado: "pendiente", desde: null, aviso: null, respuesta: null, reparada: null, dato: 0 })),
     tareas: [],
     etiqueta: "Limpio",
     caudales: {},

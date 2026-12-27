@@ -11,7 +11,7 @@ import {
   capCalor, fraccionAceticoVapor, hVap, kg, litros, masaVacia, mezclar, sacarFraccion, sacarKg, sumar, tEbullicion,
 } from "./materia";
 import { P } from "./parametros";
-import { alarma, ap, nuevoEvento, pFN, sinCorriente } from "./nucleo";
+import { activa, alarma, ap, nuevoEvento, pFN, sinCorriente } from "./nucleo";
 import { producto } from "./productos";
 import { COMPONENTES, SOLIDOS, type Masa, type State } from "./tipos";
 
@@ -77,7 +77,8 @@ function filtroSecador(s: State, dt: number) {
   const rec = s.rec["FN-551"];
   const m = rec.m;
   const solido = m[producto(s).claves.prS];
-  const fin = f.finos ? P.fFinos : 1;
+  // Con cristal fino, o con la tela colmatada (avería), filtra mucho más despacio
+  const fin = (f.finos ? P.fFinos : 1) * (activa(s, "telaColmatada") ? P.fTelaColmatada : 1);
   if (s.interno.finos && solido > 0) f.finos = true;
   saturar(m, f.retenido, P.retSat * solido);
   const libre = libreFN(s);

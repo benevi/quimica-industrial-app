@@ -61,7 +61,8 @@ export type PasoId =
 
 export type AveriaId =
   | "faltaVapor" | "purgador" | "aguaCaliente" | "vacioBomba" | "fugaN2" | "sondaCongelada" | "agitadorParado"
-  | "fv511Pegada" | "sg523Empanado" | "poroVidrio" | "corte" | "laboratorio";
+  | "fv511Pegada" | "sg523Empanado" | "poroVidrio" | "corte" | "laboratorio"
+  | "fondoTaponado" | "telaColmatada" | "vibracionC552" | "vacioFN";
 
 export type AlarmaId =
   | "TAH-501" | "TAHH-501" | "PAH-501" | "PAHH-501" | "PAH-501J" | "PSV-501J" | "TSA-501" | "TSAHH-501" | "JHA-501"
@@ -276,6 +277,8 @@ export type State = {
   producto: ProductoId;
   /** Lote de examen (sin guía ni pistas). Las partidas sin este campo son de práctica. */
   examen?: boolean;
+  /** Práctica corta: el turno anterior (el operador automático) llevó el lote hasta `desde`; termina al firmar `hasta`. */
+  practica?: { id: string; desde: PasoId; hasta: PasoId };
   destinoHoja: Destino;
   rec: Record<RecipienteId, Recipiente>;
   gasR: Gas; // cabeza del reactor, condensador y receptor

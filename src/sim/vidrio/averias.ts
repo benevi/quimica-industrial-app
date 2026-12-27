@@ -1,11 +1,13 @@
-// Planta de vidrio (simulador v3): las 12 averías del plan (apartado 4). Cada una aparece en su momento del lote
-// si se eligió al empezar; el operador la detecta por las lecturas y las alarmas, avisa y hace lo que pide la
-// situación; mantenimiento la deja resuelta un tiempo después del aviso (VE).
+// Planta de vidrio (simulador v3): las 12 averías del plan (apartado 4) y 4 más de la segunda mitad del lote
+// (descarga, filtración, centrífuga y secado; diciembre de 2026). Cada una aparece en su momento del lote si se eligió
+// al empezar; el operador la detecta por las lecturas y las alarmas, avisa y hace lo que pide la situación;
+// mantenimiento la deja resuelta un tiempo después del aviso (VE).
 
-import { abierta, ap, nuevoEvento, pausar } from "./nucleo";
+import { abierta, ap, nuevoEvento, pausar, pFN, vol } from "./nucleo";
+import { P } from "./parametros";
 import { PASOS, pasoActual, pasosDe } from "./pasos";
 import { producto } from "./productos";
-import type { AveriaId, AveriaEstado, ProductoId, State } from "./tipos";
+import type { AveriaId, AveriaEstado, Destino, ProductoId, State } from "./tipos";
 
 export type InfoAveria = {
   id: AveriaId;
@@ -22,6 +24,8 @@ export type InfoAveria = {
   avisar: boolean;
   /** Lotes en los que puede salir (por defecto, los dos). */
   productos?: readonly ProductoId[];
+  /** Destinos de la descarga con los que puede salir (por defecto, los dos). */
+  destinos?: readonly Destino[];
 };
 
 export const AVERIAS: readonly InfoAveria[] = [
@@ -37,12 +41,23 @@ export const AVERIAS: readonly InfoAveria[] = [
   { id: "poroVidrio", titulo: "Poro en el vitrificado", cuando: "En la inspección del vidrio de la limpieza (paso 18).", sintoma: "La inspección por la mirilla encuentra un punto oscuro con aureola en el vidrio.", clave: "etiquetar el reactor «Fuera de servicio» y avisar (prueba de chispa antes del siguiente lote)", reparacion: 0, avisar: true },
   { id: "corte", titulo: "Corte de corriente", cuando: "En el enfriamiento de la cristalización (paso 13), 10 min.", sintoma: "Se paran el agitador y la bomba de vacío; las reguladoras van a su posición de fallo.", clave: "al volver la corriente, arrancar otra vez el agitador", reparacion: 0, avisar: true },
   { id: "laboratorio", titulo: "El laboratorio tarda", cuando: "En el IPC (paso 9).", sintoma: "El resultado tarda 2 h en vez de 30 min.", clave: "esperar al resultado con la masa caliente y agitada; no seguir sin él", reparacion: 0, avisar: false },
+  { id: "fondoTaponado", titulo: "Válvula de fondo taponada", cuando: "En la descarga (paso 15).", sintoma: "Con la válvula de fondo HV-506 abierta, el nivel del reactor (LI-501) no baja y no llega nada al destino.", clave: "cerrar HV-506 y avisar a mantenimiento; no golpear la válvula ni meter nada por el fondo (el vidrio se rompe)", reparacion: 30, avisar: true },
+  { id: "telaColmatada", titulo: "Tela del FN-551 colmatada", cuando: "En la filtración de la descarga (paso 15).", sintoma: "El filtrado del FN-551 a T-541 casi no corre aunque hay líquido encima de la torta y presión de N₂.", clave: "avisar y no subir la presión del FN-551 por encima de 1,5 bar g para forzar la filtración", reparacion: 40, avisar: true, destinos: ["FN-551"] },
+  { id: "vibracionC552", titulo: "La centrífuga vibra", cuando: "En la segunda carga de la centrífuga (paso 15).", sintoma: "La centrífuga C-552 vibra y suena fuerte con la cesta cargada: la torta se ha repartido mal.", clave: "bajar C-552 a 300 rpm o menos en menos de 5 min y avisar; no volver a subirla hasta que la revisen", reparacion: 15, avisar: true, destinos: ["C-552"] },
+  { id: "vacioFN", titulo: "Entra aire en el FN-551", cuando: "En el secado a vacío (paso 16).", sintoma: "En pleno secado, PI-551 sube de −0,96 a unos −0,6 bar g, el oxígeno del FN-551 (AI-551) sube y el producto se calienta como si ya estuviera seco, sin estarlo.", clave: "avisar a mantenimiento y seguir secando sin subir la camisa del FN-551 por encima de 60 °C para compensar", reparacion: 45, avisar: true },
 ];
+
+/** Presión máxima de N₂ en el FN-551 para filtrar (SOP ficticia, VE). */
+export const PMAX_FILTRAR_FN = 1.5;
 
 export const infoAveria = (id: AveriaId) => AVERIAS.find((a) => a.id === id) as InfoAveria;
 
-/** Averías que pueden salir en un lote (el de paracetamol no destila: no tiene la de SG-523). */
-export const averiasDe = (prod: ProductoId): readonly InfoAveria[] => AVERIAS.filter((a) => !a.productos || a.productos.includes(prod));
+/**
+ * Averías que pueden salir en un lote (el de paracetamol no destila: no tiene la de SG-523; la tela solo sale con el
+ * FN-551 y la vibración con la centrífuga). Sin destino, las del producto con cualquier destino.
+ */
+export const averiasDe = (prod: ProductoId, destino?: Destino): readonly InfoAveria[] =>
+  AVERIAS.filter((a) => (!a.productos || a.productos.includes(prod)) && (!destino || !a.destinos || a.destinos.includes(destino)));
 
 /** «Cuándo aparece» con el número de paso del lote (los textos de AVERIAS llevan los del lote de AAS). */
 export function cuandoAveria(id: AveriaId, prod: ProductoId) {
@@ -143,6 +158,19 @@ export function averias(s: State) {
           break;
         case "poroVidrio":
           break; // aparece al inspeccionar en la limpieza (motor.ts)
+        case "fondoTaponado":
+          // Cuando ya ha salido algo y queda más de la mitad en el reactor
+          if (paso === "descarga" && reg.iniDescarga !== null && s.t - reg.iniDescarga > 60 && abierta(s, "HV-506") && vol(s, "R-501") > 450) empezar(s, a);
+          break;
+        case "telaColmatada":
+          if (paso === "descarga" && abierta(s, "HV-551F") && s.rec["FN-551"].m[producto(s).claves.prS] > 80) empezar(s, a);
+          break;
+        case "vibracionC552":
+          if (paso === "descarga" && s.cf.cargas >= 1 && s.cf.rpm >= 700 && s.rec["C-552"].m[producto(s).claves.prS] > 60) empezar(s, a);
+          break;
+        case "vacioFN":
+          if (paso === "lavadoSecado" && reg.iniSecado !== null && s.t - reg.iniSecado > 3600 && abierta(s, "HV-551P")) empezar(s, a);
+          break;
       }
       continue;
     }
@@ -173,6 +201,21 @@ export function averias(s: State) {
         break;
       case "laboratorio":
         break;
+      case "fondoTaponado":
+        if (a.aviso !== null && !abierta(s, "HV-506")) responder(s, a);
+        break;
+      case "telaColmatada":
+        if ((pFN(s) - P.pAtm) > PMAX_FILTRAR_FN + 0.05) s.interno.telaForzada = 1;
+        if (a.aviso !== null && !s.interno.telaForzada) responder(s, a);
+        break;
+      case "vibracionC552":
+        if (s.cf.consigna > 300 && a.respuesta !== null) s.interno.vibracionSubida = 1;
+        if (a.desde !== null && s.t - a.desde <= 300 && s.cf.consigna <= 300) responder(s, a);
+        break;
+      case "vacioFN":
+        if (s.fn.camisaOn && s.fn.consignaCamisa > 60) s.interno.vacioCompensado = 1;
+        if (a.aviso !== null && !s.interno.vacioCompensado) responder(s, a);
+        break;
       default:
         if (a.aviso !== null) responder(s, a);
     }
@@ -193,6 +236,12 @@ export function averias(s: State) {
           return a.respuesta !== null;
         case "agitadorParado":
           return a.reparada !== null && s.t >= a.reparada;
+        case "fondoTaponado":
+          // Mantenimiento solo la desatasca con la válvula cerrada
+          return a.reparada !== null && s.t >= a.reparada && !abierta(s, "HV-506");
+        case "vibracionC552":
+          // Y revisa la cesta con la centrífuga a poca velocidad
+          return a.reparada !== null && s.t >= a.reparada && s.cf.rpm <= 300;
         default:
           return a.reparada !== null && s.t >= a.reparada;
       }

@@ -5,7 +5,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PRODUCTOS, borrarPartida, leerPartida, nuevoLote, type State } from "@/sim/vidrio";
 import { Final } from "./Final";
-import { Inicio, type OpcionesInicio } from "./Inicio";
+import { Inicio, type Nivel, type OpcionesInicio } from "./Inicio";
+import { infoPractica, prepararPractica } from "@/sim/vidrio/practicas";
 import { Juego, guardarPrefs, leerPrefs } from "./Juego";
 import { useLote } from "./useLote";
 
@@ -24,6 +25,8 @@ export function PlantaSim() {
   const [guardada, setGuardada] = useState<State | null>(null);
   const [listo, setListo] = useState(false);
   const [guiado, setGuiado] = useState(true);
+  const [preparando, setPreparando] = useState<{ titulo: string; hechos: number; faltan: number } | null>(null);
+  const [errorPractica, setErrorPractica] = useState<string | null>(null);
 
   useEffect(() => {
     setGuardada(leerPartida()?.s ?? null);
@@ -57,6 +60,40 @@ export function PlantaSim() {
     [cargar],
   );
 
+  /** Prepara la práctica a trozos (un paso del turno anterior cada vez) para que la pantalla no se quede congelada. */
+  const practicar = useCallback(
+    async (id: string, nivel: Nivel) => {
+      const p = infoPractica(id);
+      if (!p || preparando) return;
+      setErrorPractica(null);
+      setPreparando({ titulo: p.titulo, hechos: 0, faltan: 1 });
+      try {
+        const g = prepararPractica(p, nombreLote(PRODUCTOS[p.producto].prefijoLote));
+        let s: State | null = null;
+        for (;;) {
+          await new Promise((r) => setTimeout(r, 0));
+          const r = g.next();
+          if (r.done) {
+            s = r.value;
+            break;
+          }
+          setPreparando({ titulo: p.titulo, hechos: r.value.hechos, faltan: r.value.faltan });
+        }
+        if (nivel === "examen") s.examen = true;
+        borrarPartida();
+        guardarPrefs({ ...leerPrefs(), guiado: nivel === "guiado", guia: undefined });
+        cargar(s);
+        setFase("juego");
+        window.scrollTo(0, 0);
+      } catch (e) {
+        setErrorPractica(e instanceof Error ? e.message : String(e));
+      } finally {
+        setPreparando(null);
+      }
+    },
+    [cargar, preparando],
+  );
+
   const salir = useCallback(() => {
     setCorriendo(false);
     setGuardada(lote.s ? structuredClone(lote.s) : (leerPartida()?.s ?? null));
@@ -86,6 +123,17 @@ export function PlantaSim() {
       <Final
         s={lote.s}
         onVolver={() => setFase("juego")}
+        onRepetir={
+          lote.s.practica
+            ? () => {
+                const id = lote.s?.practica?.id;
+                const nivel: Nivel = lote.s?.examen ? "examen" : leerPrefs().guiado ? "guiado" : "hoja";
+                cargar(null);
+                setFase("inicio");
+                if (id) void practicar(id, nivel);
+              }
+            : undefined
+        }
         onNuevo={() => {
           cargar(null);
           borrarPartida();
@@ -95,5 +143,15 @@ export function PlantaSim() {
       />
     );
   }
-  return <Inicio guardada={guardada} guiadoInicial={guiado} onSeguir={seguir} onEmpezar={empezar} />;
+  return (
+    <Inicio
+      guardada={guardada}
+      guiadoInicial={guiado}
+      onSeguir={seguir}
+      onEmpezar={empezar}
+      onPractica={(id, nivel) => void practicar(id, nivel)}
+      preparando={preparando}
+      errorPractica={errorPractica}
+    />
+  );
 }

@@ -241,6 +241,11 @@ export function gases(s: State, dt: number) {
       cau["FN551-VACIO"] = (n / dt) * 0.0224 * 3600;
     }
   }
+  // Entrada de aire en el FN-551 (avería): por la junta de la tapa, con el equipo a vacío
+  if (activa(s, "vacioFN")) {
+    const dp = P.pAtm - pFN(s);
+    if (dp > 0) meter(gf, Math.min(P.kFugaFN * dp * dt, molesPara(dp, Vf, Tf) * 0.5), P.o2Aire);
+  }
   // Soplado: con la torta sin líquido encima y el filtrado abierto, el N₂ atraviesa la torta
   if (ap(s, "HV-551F") > 0.05 && (s.interno.fnLibre ?? 0) < 1 && solidos(s.rec["FN-551"].m) > 1) {
     const dp = pFN(s) - P.pAtm;

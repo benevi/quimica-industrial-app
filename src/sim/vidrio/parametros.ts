@@ -71,6 +71,7 @@ export const P = {
   kVenteo: 50, // mol/(s·bar) del venteo de la cabeza del reactor (VE)
   kVenteoEsfera: 5, // mol/(s·bar) (VE)
   kVacio: 20, // mol/(s·bar) de cada válvula al colector de vacío (VE)
+  kFugaFN: 1.5, // mol/(s·bar) de aire que entra por la junta del FN-551 con la avería «Entra aire en el FN-551» (VE)
   bombaVacio: 250 / 3600, // m³/s de P-531: 250 m³/h (VE)
   pUltimo: 0.05, // bar a: 50 mbar abs de P-531 con el agua de servicio a 25 °C (VE)
   pUltimoAveria: 0.3, // bar a con la avería de la bomba (VE)
@@ -193,6 +194,7 @@ export const P = {
   q0FN: 2.0, // L/s por bar de diferencia con la tela limpia
   mMitadFN: 200, // kg de torta que reducen el caudal a la mitad
   fFinos: 0.35, // factor del caudal con cristal fino
+  fTelaColmatada: 0.08, // factor del caudal con la tela colmatada (avería, VE)
   hidroFN: 0.1, // bar de la columna de líquido sobre la tela
   retSat: 0.45, // kg de líquido por kg de cristal en la torta saturada
   retSoplado: 0.15, // kg/kg a los que tiende el soplado con N₂

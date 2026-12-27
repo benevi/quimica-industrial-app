@@ -17,11 +17,13 @@ Código del motor (fase 1, sin pantalla): `src/sim/vidrio/`.
 | `proceso.ts` | Trasvases, reacción, ebullición, condensador, destilación y cristalización |
 | `aislamiento.ts` | FN-551, C-552, secado y envasado |
 | `seguridad.ts` | Enclavamientos, permisivos, alarmas y choque térmico |
-| `averias.ts` | Las 12 averías |
+| `averias.ts` | Las 16 averías |
 | `productos.ts` | Los dos lotes (AAS y paracetamol): claves de la masa, cantidades, límites y pasos |
 | `hoja.ts`, `pasos.ts` | Hoja de 18 pasos (16 en el paracetamol), revisión de calidad y textos de guía |
 | `motor.ts` | Paso de 1 s, acciones del operador, lecturas y alarmas |
 | `operador.ts` | Operador automático (lote bueno por los dos caminos) y errores clásicos |
+| `nota.ts` | Nota de la revisión final por áreas, lo que se hizo bien y tiempos frente al lote de referencia |
+| `practicas.ts` | Prácticas cortas: el turno anterior lleva el lote hasta un paso y la práctica acaba al firmar otro |
 | `guardado.ts` | Partida en `quimica-app:planta-vidrio:v2` (la v1, del producto ficticio, ya no se lee) |
 | `index.ts` | API pública documentada |
 
@@ -422,7 +424,8 @@ la Ph. Eur. (0309) no se ha leído, y las ediciones vistas en el buscador no coi
 - disparo por temperatura en la reacción;
 - disparo por choque térmico.
 
-**Averías** (`AVERIAS`, 12, cada una en su momento del proceso). Al aparecer, la pantalla solo da el síntoma (no el
+**Averías** (`AVERIAS`, 16, cada una en su momento del proceso; 15 en el lote de paracetamol, que no destila; la de la
+tela solo sale con el FN-551 de destino y la de la centrífuga, con la C-552). Al aparecer, la pantalla solo da el síntoma (no el
 nombre): el operador tiene que encontrar la causa; el nombre sale en la revisión final.
 
 - falta de vapor;
@@ -436,7 +439,34 @@ nombre): el operador tiene que encontrar la causa; el nombre sale en la revisió
 - SG-523 empañado;
 - poro en el vitrificado;
 - corte de corriente;
-- laboratorio que tarda.
+- laboratorio que tarda;
+- válvula de fondo taponada (desde el 27/12/2026, como las tres siguientes): en la descarga, con HV-506 abierta no sale
+  nada. Hay que cerrar HV-506 y avisar; mantenimiento solo la desatasca con la válvula cerrada (30 min, VE). Golpear la
+  válvula o meter una varilla por el fondo de un reactor vitrificado rompe el vidrio: el simulador no lo deja hacer;
+- tela del FN-551 colmatada: el caudal de filtrado cae al 8 % (`fTelaColmatada`, VE) hasta que mantenimiento la limpia
+  a contracorriente (40 min, VE). Subir el FN-551 por encima de 1,5 bar g (`PMAX_FILTRAR_FN`, SOP ficticia) para
+  forzarla no cuenta como respuesta;
+- la centrífuga vibra (torta mal repartida en la cesta) en la segunda carga: hay que bajarla a 300 rpm o menos en 5 min
+  y no volver a subirla hasta que la revisen (15 min, VE);
+- entra aire en el FN-551 en el secado: aire por la junta de la tapa con `kFugaFN` = 1,5 mol/(s·bar) (VE), que deja
+  el equipo en unos −0,6 bar g. A esa presión el agua hierve por encima de la temperatura de la camisa: deja de
+  evaporarse, el producto se calienta como si estuviera seco y el oxígeno (AI-551) sube. Hay que avisar y no subir la
+  camisa por encima de 60 °C para compensar; la temperatura que sube no dice que el producto esté seco, lo dice la LOD.
+
+## Revisión final con nota (desde el 27/12/2026)
+
+`nota.ts` reparte los hallazgos de `revisar` en cuatro áreas: seguridad, calidad del producto, hoja (ALCOA+) y averías
+(esta solo si hubo alguna). Cada área parte de 10 y resta 5 por hallazgo crítico, 2 por mayor y 0,5 por menor (criterio
+didáctico, VE); la nota es la media; con un hallazgo crítico no pasa de 4 y con uno mayor, de 8. La revisión dice también lo que se hizo
+bien, qué lecciones repasar y los minutos de cada paso frente al lote de referencia (`REFERENCIA`: el operador
+automático sin averías; `check:sim-vidrio` comprueba que esos números siguen cuadrando con el motor).
+
+## Prácticas cortas (desde el 27/12/2026)
+
+`practicas.ts`: el turno anterior (el operador automático) hace los pasos de antes y deja la hoja firmada; la práctica
+empieza en su paso con la hora de planta parada y acaba al firmar su último paso, con la misma revisión y nota. Las
+misiones de planta no cuentan en las prácticas. Las incidencias y el cierre de la hoja son del paso de limpieza: en una
+práctica que no llega a él no se piden.
 
 ## Cambios respecto al plan
 

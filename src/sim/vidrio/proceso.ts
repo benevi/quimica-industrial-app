@@ -12,7 +12,7 @@ import { liquidoDisponible, producto } from "./productos";
 import { pUltimoBomba } from "./gas";
 import { tAguaTorre } from "./camisa";
 import {
-  alarma, ap, contar, nuevoEvento, pEsfera, pFN, pR, sinCorriente, vol, volGasR,
+  activa, alarma, ap, contar, nuevoEvento, pEsfera, pFN, pR, sinCorriente, vol, volGasR,
 } from "./nucleo";
 import type { Masa, State } from "./tipos";
 
@@ -206,7 +206,8 @@ export function trasvases(s: State, dt: number) {
       const pD = dest === "FN-551" ? pFN(s) : P.pAtm;
       const rho = densidad(R.m);
       const H = P.zFondoR + alturaReactor(VR) + metros(pRe - pD, rho);
-      let Q = Math.min(caudal(P.cvFondoR, a506 * aD, H), VR / dt);
+      // Válvula de fondo taponada (avería): no sale nada hasta que mantenimiento la desatasca
+      let Q = activa(s, "fondoTaponado") ? 0 : Math.min(caudal(P.cvFondoR, a506 * aD, H), VR / dt);
       if (dest === "FN-551") Q = Math.min(Q, Math.max(0, P.capFN - vol(s, "FN-551")) / dt);
       if (Q > 0) {
         // Sin agitar, el cristal se queda en el fondo y sale sobre todo líquido (VE)

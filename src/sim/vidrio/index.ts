@@ -126,7 +126,7 @@ export {
   entradas,
   encontrado,
 } from "./hoja";
-export type { Campo, Gravedad, Hallazgo } from "./hoja";
+export type { Area, Campo, Gravedad, Hallazgo } from "./hoja";
 
 /* ── Datos fijos de la planta ── */
 
@@ -143,6 +143,8 @@ export type { Equipo, InfoAlarma, InfoValvula, LineaId } from "./planta";
 export { AVERIAS, averiasDe, cuandoAveria, infoAveria } from "./averias";
 export type { InfoAveria } from "./averias";
 export { ENCLAVAMIENTOS } from "./seguridad";
+export { AREAS, REFERENCIA, calificacion, notaAreas, notaLote, tiempos } from "./nota";
+export type { Nota, NotaArea, TiempoPaso } from "./nota";
 export { P as PARAMETROS } from "./parametros";
 
 /* ── Guardado ── */

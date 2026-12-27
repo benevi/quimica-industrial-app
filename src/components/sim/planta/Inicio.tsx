@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { Card, Disclosure, PageHeader, btn } from "@/components/ui";
 import { leerPartida as leerPartidaR204 } from "@/sim/reactor/v2/guardado";
 import { averiasDe, cuandoAveria, infoPaso, pasoActual, pasosDe, type AveriaId, type Destino, type ProductoId, type State } from "@/sim/vidrio";
+import { PRACTICAS, pasosPractica } from "@/sim/vidrio/practicas";
 import { dia, hora } from "./formato";
 
 /** Cómo se practica: con la guía, solo con la hoja (la guía se puede encender) o examen (sin guía ni pistas). */
@@ -27,7 +28,24 @@ const PRODUCTOS_INICIO = [
 
 type ModoAverias = "ninguna" | "azar" | "elegir";
 
-export function Inicio({ guardada, guiadoInicial, onSeguir, onEmpezar }: { guardada: State | null; guiadoInicial: boolean; onSeguir: () => void; onEmpezar: (o: OpcionesInicio) => void }) {
+export function Inicio({
+  guardada,
+  guiadoInicial,
+  onSeguir,
+  onEmpezar,
+  onPractica,
+  preparando,
+  errorPractica,
+}: {
+  guardada: State | null;
+  guiadoInicial: boolean;
+  onSeguir: () => void;
+  onEmpezar: (o: OpcionesInicio) => void;
+  onPractica: (id: string, nivel: Nivel) => void;
+  /** Práctica que se está preparando (el turno anterior hace los pasos de antes). */
+  preparando: { titulo: string; hechos: number; faltan: number } | null;
+  errorPractica: string | null;
+}) {
   const [producto, setProducto] = useState<ProductoId>("aas");
   const [destino, setDestino] = useState<Destino>("FN-551");
   const [modo, setModo] = useState<ModoAverias>("ninguna");
@@ -39,11 +57,11 @@ export function Inicio({ guardada, guiadoInicial, onSeguir, onEmpezar }: { guard
   const empezar = () => {
     let averias: AveriaId[] = [];
     if (modo === "azar") {
-      const ids = averiasDe(producto).map((a) => a.id);
+      const ids = averiasDe(producto, destino).map((a) => a.id);
       const a = ids.splice(Math.floor(Math.random() * ids.length), 1)[0];
       const b = ids[Math.floor(Math.random() * ids.length)];
       averias = [a, b];
-    } else if (modo === "elegir") averias = elegidas.filter((id) => averiasDe(producto).some((a) => a.id === id));
+    } else if (modo === "elegir") averias = elegidas.filter((id) => averiasDe(producto, destino).some((a) => a.id === id));
     onEmpezar({ producto, destino, averias, nivel });
   };
 
@@ -95,7 +113,7 @@ export function Inicio({ guardada, guiadoInicial, onSeguir, onEmpezar }: { guard
 
         {guardada && (
           <Card className="p-5">
-            <h2 className="t-h3 text-ink">Tienes un lote a medias</h2>
+            <h2 className="t-h3 text-ink">{guardada.practica ? "Tienes una práctica a medias" : "Tienes un lote a medias"}</h2>
             <p className="mt-1 text-sm text-muted">
               Lote <span className="font-mono text-ink">{guardada.lote}</span> · {guardada.producto === "paracetamol" ? "paracetamol" : "AAS"} · {pasoG ? `paso ${infoPaso(pasoG, guardada).n} de ${pasosDe(guardada).length}: ${infoPaso(pasoG, guardada).titulo}` : "hoja completa"} · día {dia(guardada.t)},{" "}
               <span className="font-mono">{hora(guardada.t)}</span> de planta
@@ -176,7 +194,7 @@ export function Inicio({ guardada, guiadoInicial, onSeguir, onEmpezar }: { guard
               </div>
               {modo === "elegir" && (
                 <ul className="mt-3 grid gap-1.5 sm:grid-cols-2">
-                  {averiasDe(producto).map((a) => (
+                  {averiasDe(producto, destino).map((a) => (
                     <li key={a.id}>
                       <label className="flex cursor-pointer gap-2.5 rounded-[10px] border border-line px-3 py-2 text-sm hover:bg-soft">
                         <input
@@ -211,10 +229,63 @@ export function Inicio({ guardada, guiadoInicial, onSeguir, onEmpezar }: { guard
               </div>
             </fieldset>
 
-            <button type="submit" className={btn.primary} disabled={modo === "elegir" && !elegidas.some((id) => averiasDe(producto).some((a) => a.id === id))}>
+            <button type="submit" className={btn.primary} disabled={modo === "elegir" && !elegidas.some((id) => averiasDe(producto, destino).some((a) => a.id === id))}>
               Empezar el lote
             </button>
           </form>
+        </Card>
+
+        <Card className="p-5">
+          <h2 className="t-h3 text-ink">Prácticas cortas</h2>
+          <p className="mt-1 text-sm text-muted">
+            Un solo paso, o dos, del lote. El turno anterior ha hecho todo lo de antes y te pasa el relevo; la práctica termina al firmar el paso y calidad
+            te pone nota. A velocidad ×60 duran entre 5 y 15 minutos.{guardada ? " Al empezar una práctica se borra el lote guardado." : ""}
+          </p>
+          <fieldset className="mt-3">
+            <legend className="text-sm font-medium text-ink">Cómo la quieres hacer</legend>
+            <div className="mt-1.5 flex flex-wrap gap-2">
+              {NIVELES.map(([v, titulo]) => (
+                <label key={v} className={`inline-flex cursor-pointer items-center gap-2 rounded-[10px] border px-3 py-1.5 text-sm ${nivel === v ? "border-accent bg-accent-soft" : "border-line hover:bg-soft"}`}>
+                  <input type="radio" name="nivelPractica" value={v} checked={nivel === v} onChange={() => setNivel(v)} className="h-4 w-4 accent-[var(--accent)]" />
+                  {titulo}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          {preparando ? (
+            <p role="status" className="mt-4 rounded-[10px] border border-accent bg-accent-soft px-4 py-3 text-sm text-ink">
+              Preparando «{preparando.titulo}»: el turno anterior va por el paso {Math.min(preparando.hechos + 1, preparando.faltan)} de {preparando.faltan}…
+            </p>
+          ) : (
+            <ul className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {PRACTICAS.map((p) => {
+                const n = pasosPractica(p);
+                return (
+                  <li key={p.id} className="flex flex-col rounded-[12px] border border-line bg-surface px-4 py-3">
+                    <p className="text-[0.82rem] text-muted">
+                      {p.producto === "paracetamol" ? "Paracetamol" : "AAS"} · {n.de === n.a ? `paso ${n.de}` : `pasos ${n.de} a ${n.a}`} de {n.total}
+                      {p.averias?.length ? " · con avería" : ""}
+                    </p>
+                    <h3 className="mt-0.5 font-medium text-ink">{p.titulo}</h3>
+                    <p className="mt-1 flex-1 text-sm text-muted">{p.objetivo}</p>
+                    <div className="mt-3 flex flex-wrap items-center gap-3">
+                      <button type="button" className={btn.secondary} onClick={() => onPractica(p.id, nivel)}>
+                        Practicar
+                      </button>
+                      <Link href={`/leccion/${p.leccion}`} className="text-sm text-accent underline underline-offset-2">
+                        Lección
+                      </Link>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {errorPractica && (
+            <p role="alert" className="mt-3 text-sm text-bad">
+              No se pudo preparar la práctica: {errorPractica}
+            </p>
+          )}
         </Card>
 
         <Disclosure summary={<span className="font-medium">Cómo funciona</span>}>
