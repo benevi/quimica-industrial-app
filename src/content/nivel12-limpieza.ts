@@ -281,14 +281,14 @@ Al empezar el lote siguiente, la hoja de producción te pedirá comprobar el est
     {
       kind: "choice",
       q: "El equipo se limpió hace más tiempo del 'tiempo limpio' permitido. ¿Qué haces antes de cargar?",
-      options: ["Cargar, ya está limpio","No cargar: relimpiar o seguir lo que diga el procedimiento y avisar","Cambiar la fecha de la etiqueta","Echar un poco de disolvente y cargar"],
+      options: ["Cargar: la etiqueta de limpio sigue puesta y nadie ha usado el equipo desde entonces","No cargar: relimpiar o seguir el procedimiento, y avisar","Cambiar la fecha de la etiqueta","Aclarar con un poco de disolvente y cargar"],
       answer: 1,
       explain: "Fuera del tiempo limpio validado, el estado ya no está garantizado. Cambiar la fecha sería falsificar un registro.",
     },
     {
       kind: "choice",
       q: "¿En qué base se fijan hoy los límites de limpieza?",
-      options: ["En el color del producto","En la toxicología del producto anterior (PDE)","En lo que diga el operador","En el precio"],
+      options: ["En que no se vean restos a simple vista","En la toxicología del producto anterior (PDE)","En un 10 ppm fijo para cualquier producto","En el precio"],
       answer: 1,
       explain: "La PDE del producto anterior se usa en la fórmula del MACO.",
     },

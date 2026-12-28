@@ -298,7 +298,7 @@ Al terminar, Lucía se quita primero los guantes, del revés. Luego enrolla el b
     {
       kind: "choice",
       q: "¿Sirve una máscara con filtro en un depósito lleno de nitrógeno?",
-      options: ["Sí, siempre","No: el filtro no aporta oxígeno; hace falta equipo autónomo o con línea de aire","Sí, con filtro P","Solo si es nueva"],
+      options: ["Sí, si el filtro es de tipo combinado (gases y partículas) y está dentro de su caducidad","No: el filtro no aporta oxígeno; hace falta equipo autónomo o con línea de aire","Sí, con filtro P3, que es el de mayor eficacia","Solo si es nueva"],
       answer: 1,
       explain: "Los filtros limpian el aire, pero no añaden oxígeno.",
     },
@@ -312,14 +312,14 @@ Al terminar, Lucía se quita primero los guantes, del revés. Luego enrolla el b
     {
       kind: "choice",
       q: "Un compañero con barba de varios días tiene que entrar donde hay polvo de producto. ¿Qué equipo puede protegerle?",
-      options: ["Una media máscara FFP3 bien apretada","Una máscara completa, porque cubre más cara","Un equipo motorizado con capuz, que no necesita cerrar contra la cara","Ninguno: no puede entrar nunca"],
+      options: ["Una media máscara FFP3 bien apretada con las gomas, para que cierre a pesar de la barba","Una máscara completa, porque cubre más cara","Un equipo motorizado con capuz, que no cierra contra la cara","Ninguno: no puede entrar nunca"],
       answer: 2,
       explain: "Las máscaras, medias o completas, necesitan cerrar contra la piel y la barba lo impide. El capuz motorizado protege porque sopla más aire del que respiras.",
     },
     {
       kind: "choice",
       q: "Llevas un capuz motorizado y notas que deja de entrar aire. ¿Qué haces?",
-      options: ["Sigues: el capuz te sigue tapando la cabeza","Sales de la zona: el capuz solo protege mientras el ventilador sopla","Te aprietas el capuz al cuello","Cambias los filtros allí mismo"],
+      options: ["Sigues: el capuz te tapa la cabeza y aguanta unos minutos sin aire","Sales de la zona: solo protege mientras el ventilador sopla","Te aprietas el capuz al cuello","Cambias los filtros allí mismo"],
       answer: 1,
       explain: "El capuz no cierra contra la cara; sin caudal, el aire contaminado entra.",
     },
@@ -368,7 +368,7 @@ Al terminar, Lucía se quita primero los guantes, del revés. Luego enrolla el b
     {
       kind: "choice",
       q: "Vas a muestrear un disolvente orgánico cuyo punto de ebullición, según la FDS, es de 40 °C. ¿Qué filtro de gases le corresponde por tipo?",
-      options: ["Tipo A, marrón, de clase 1","Tipo AX, marrón, de un solo uso","Tipo K, verde, de clase 2","Tipo P, blanco, de clase 3"],
+      options: ["Tipo A, marrón, de clase 1, para vapores orgánicos","Tipo AX, marrón, de un solo uso","Tipo K, verde, de clase 2","Tipo P, blanco, de clase 3"],
       answer: 1,
       explain: "El tipo AX es para gases y vapores orgánicos con punto de ebullición de 65 °C o menos y no es reutilizable; el A es para los de más de 65 °C.",
     },
@@ -406,7 +406,7 @@ Al terminar, Lucía se quita primero los guantes, del revés. Luego enrolla el b
     {
       kind: "choice",
       q: "¿Por qué un equipo motorizado con capuz protege aunque el capuz no cierre contra la cara?",
-      options: ["Porque el capuz es de un material que filtra","Porque el ventilador mete más aire del que respiras y ese exceso impide que entre el aire de fuera","Porque la batería crea un campo que repele el polvo","No protege: solo sirve contra salpicaduras"],
+      options: ["Porque el capuz es de un tejido filtrante que retiene el polvo aunque quede holgado alrededor de la cara","Porque el ventilador mete más aire del que respiras y ese exceso no deja entrar el de fuera","Porque la batería crea un campo que repele el polvo","No protege: solo sirve contra salpicaduras"],
       answer: 1,
       explain: "Es una cobertura suelta: solo funciona mientras el caudal supera lo que respiras. Si el ventilador se para, hay que salir de la zona.",
     },

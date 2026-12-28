@@ -271,14 +271,14 @@ Se anota lo que marca el instrumento, con su unidad completa. «200 mbar» sin �
     {
       kind: "choice",
       q: "¿Por qué es tan peligroso el nitrógeno?",
-      options: ["Porque es explosivo","Porque desplaza el oxígeno sin dar ningún aviso","Porque huele muy fuerte","Porque es corrosivo"],
+      options: ["Porque es explosivo si se mezcla con el aire","Porque desplaza el oxígeno sin dar aviso","Porque es tóxico y huele fuerte, y aun así cuesta notarlo","Porque es corrosivo"],
       answer: 1,
       explain: "No se huele ni se ve: la asfixia puede llegar sin aviso.",
     },
     {
       kind: "choice",
       q: "¿Qué pasa si el aire de instrumentos llega húmedo y con aceite?",
-      options: ["Nada","Las válvulas neumáticas pueden fallar","Mejora el control","Se enfría el reactor"],
+      options: ["Nada: los filtros de cada válvula lo limpian","Las válvulas neumáticas pueden fallar","Que las válvulas van más suaves, porque el aceite las lubrica","Se enfría el reactor"],
       answer: 1,
       explain: "El agua y el aceite dañan los actuadores y posicionadores.",
     },

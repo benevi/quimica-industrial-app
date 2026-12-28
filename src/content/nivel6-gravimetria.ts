@@ -100,14 +100,14 @@ LOD como IPC (control en proceso, *in-process control*) de fin de secado; residu
     {
       kind: "choice",
       q: "¿Qué mide la pérdida por secado (LOD)?",
-      options: ["Solo el agua","Todo lo volátil: agua y disolventes","Los metales","La pureza"],
+      options: ["Solo el agua, como el Karl Fischer","Todo lo volátil: agua y disolventes","Las cenizas que quedan al calcinar","La pureza"],
       answer: 1,
       explain: "Mide todo lo que se evapora en las condiciones del ensayo. Para agua sola se usa Karl Fischer.",
     },
     {
       kind: "choice",
       q: "¿Qué significa llevar una muestra «a masa constante»?",
-      options: ["Pesarla una sola vez","Repetir secado, enfriado y pesada hasta que dos pesadas seguidas difieren muy poco (≤ 0,5 mg según la farmacopea)","Pesar siempre la misma cantidad","Usar siempre la misma balanza"],
+      options: ["Secarla durante el tiempo fijo del método, sin abrir la estufa, y pesarla una sola vez al sacarla","Secar, enfriar y pesar hasta que dos pesadas seguidas difieran muy poco (≤ 0,5 mg)","Pesar siempre la misma cantidad de muestra para que los resultados se puedan comparar","Usar siempre la misma balanza"],
       answer: 1,
       explain: "Así se asegura que ya no queda nada por evaporar o calcinar.",
     },

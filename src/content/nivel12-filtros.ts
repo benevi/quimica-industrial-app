@@ -237,21 +237,21 @@ Descargas por la válvula lateral a un contenedor acoplado: 196 kg. Sobre la pla
     {
       kind: "choice",
       q: "La presión diferencial del filtro sube mucho. ¿Qué indica normalmente?",
-      options: ["Que filtra mejor","Que el filtro se está colmatando","Que el producto está seco","Nada importante"],
+      options: ["Que filtra mejor","Que el filtro se está colmatando","Que la torta ya está seca y lista","Nada importante"],
       answer: 1,
       explain: "Más ΔP significa más resistencia al paso del líquido: el filtro se está obstruyendo.",
     },
     {
       kind: "choice",
       q: "¿Qué ventaja tiene el filtro-secador agitado?",
-      options: ["Es más barato que un reactor","Filtra, lava y seca sin sacar el producto del equipo","No necesita nitrógeno","No hace falta limpiarlo"],
+      options: ["Que es más barato y no necesita cualificación como un reactor","Filtra, lava y seca sin sacar el producto del equipo","Que no necesita nitrógeno porque trabaja siempre a vacío","No hace falta limpiarlo"],
       answer: 1,
       explain: "Menos manipulaciones significa menos riesgo de contaminación y de exposición.",
     },
     {
       kind: "choice",
       q: "Durante el lavado en el filtro-secador la torta se agrieta. ¿Qué problema hay?",
-      options: ["Ninguno","El disolvente de lavado se escapa por las grietas y la torta queda mal lavada","Se seca antes y es mejor","Aumenta el rendimiento"],
+      options: ["Ninguno: las grietas dejan salir antes el líquido y la torta se lava mejor","El lavado se escapa por las grietas y la torta queda mal lavada","Que la torta se secará antes, y eso adelanta el lote","Aumenta el rendimiento"],
       answer: 1,
       explain: "Por las grietas el líquido encuentra un atajo: las aguas madres con impurezas se quedan en el resto de la torta. Se avisa y se sigue el procedimiento.",
     },
@@ -287,7 +287,7 @@ Descargas por la válvula lateral a un contenedor acoplado: 196 kg. Sobre la pla
     {
       kind: "choice",
       q: "¿En qué se diferencia el lavado por resuspensión del lavado por desplazamiento?",
-      options: ["En la resuspensión el disolvente entra por debajo de la placa","En la resuspensión la torta se deshace en el disolvente y se filtra otra vez","En la resuspensión se lava con las aguas madres del lote anterior","En la resuspensión no se usa disolvente, solo nitrógeno a presión"],
+      options: ["En la resuspensión el disolvente entra por debajo de la placa y sube a través de la torta","En la resuspensión la torta se deshace en el disolvente y se refiltra","En la resuspensión se lava con las aguas madres del lote anterior","En la resuspensión no se usa disolvente, solo nitrógeno a presión"],
       answer: 1,
       explain: "En la resuspensión el agitador mezcla la torta con disolvente limpio hasta formar una suspensión, y luego se vuelve a filtrar. En el desplazamiento el disolvente atraviesa la torta sin deshacerla.",
     },

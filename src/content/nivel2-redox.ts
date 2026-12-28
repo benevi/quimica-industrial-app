@@ -264,14 +264,14 @@ En el pasillo ve que alguien ha dejado un bidón de peróxido de hidrógeno junt
     {
       kind: "choice",
       q: "¿Por qué el catalizador de Pd/C se mantiene húmedo?",
-      options: ["Para que pese más","Porque seco puede inflamarse al aire","Para que reaccione menos","Por limpieza"],
+      options: ["Para que pese más y la carga sea exacta","Porque seco puede inflamarse al aire","Para que reaccione menos y no se caliente","Por limpieza"],
       answer: 1,
       explain: "El Pd/C seco con restos de disolvente o hidrógeno es pirofórico.",
     },
     {
       kind: "choice",
       q: "Se carga borohidruro de sodio (NaBH₄). ¿Qué gas puede desprender si entra en contacto con agua o ácido?",
-      options: ["Oxígeno","Hidrógeno, muy inflamable","Nitrógeno","Cloro"],
+      options: ["Oxígeno, que aviva el fuego","Hidrógeno, muy inflamable","Nitrógeno, que desplaza el aire","Cloro, tóxico y corrosivo"],
       answer: 1,
       explain: "Los hidruros reaccionan con agua y ácidos liberando H₂: hace falta venteo e inertización.",
     },
@@ -310,7 +310,7 @@ En el pasillo ve que alguien ha dejado un bidón de peróxido de hidrógeno junt
     {
       kind: "choice",
       q: "Al limpiar, alguien quiere echar los restos de lejía (hipoclorito de sodio) al mismo bidón de residuos ácidos con ácido clorhídrico. ¿Qué le dices?",
-      options: ["Que no: el hipoclorito con ácido clorhídrico desprende cloro, un gas tóxico","Que sí: los dos son líquidos acuosos y se diluyen entre sí","Que sí, siempre que se haga despacio y con guantes","Que no, pero solo porque el bidón se puede llenar demasiado"],
+      options: ["Que no: con ácido clorhídrico el hipoclorito desprende cloro, tóxico","Que sí: los dos son líquidos acuosos y se diluyen entre sí sin problema","Que sí, siempre que se haga despacio y con guantes","Que no, pero solo porque el bidón se puede llenar demasiado"],
       answer: 0,
       explain: "La NTP 479 recoge que el ácido clorhídrico con hipocloritos desprende cloro, y el CLP asigna la frase EUH031 a la lejía con un 5 % o más de cloro activo. Cada residuo va a su recipiente según el procedimiento.",
     },

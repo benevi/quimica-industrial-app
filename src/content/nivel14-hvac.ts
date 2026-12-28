@@ -260,7 +260,7 @@ Si lo que hubiera caído de golpe fuese la presión diferencial de un HEPA, la s
     {
       kind: "choice",
       q: "Una sala donde se manipula un API muy potente suele estar…",
-      options: ["A más presión que el pasillo","A menos presión que el entorno, para que el polvo no salga","Sin ventilación","Con las puertas abiertas"],
+      options: ["A más presión que el pasillo, para que no entre suciedad de fuera a la sala","A menos presión que el entorno, para que el polvo no salga","Sin aire impulsado, solo con extracción","Con las puertas abiertas"],
       answer: 1,
       explain: "La depresión mantiene el polvo dentro de la sala (contención).",
     },

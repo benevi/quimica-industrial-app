@@ -288,7 +288,7 @@ Todo se anota en el momento, con fecha, hora y firma.
     {
       kind: "choice",
       q: "¿Qué no debes hacer nunca con una bomba de engranajes o de lóbulos en marcha?",
-      options: ["Abrir la aspiración","Cerrar la válvula de impulsión","Comprobar el caudal","Vigilar fugas"],
+      options: ["Abrir del todo la válvula de aspiración","Cerrar la válvula de impulsión","Comprobar el caudal con el contador","Vigilar fugas"],
       answer: 1,
       explain: "Mueve un volumen fijo en cada vuelta: con la salida cerrada la presión sube hasta romper la bomba o la línea. La de membrana neumática es distinta: con la salida cerrada se para sola.",
     },

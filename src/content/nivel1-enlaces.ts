@@ -275,7 +275,7 @@ En la hoja de producción (*batch record*) estas ideas aparecen en instrucciones
     {
       kind: "choice",
       q: "Extraes con tolueno (0,87 kg/L) y agua. ¿Dónde queda la fase orgánica?",
-      options: ["Abajo","Arriba, porque es menos densa que el agua","Mezclada con el agua","Depende de la velocidad del agitador"],
+      options: ["Abajo, porque el tolueno es orgánico","Arriba: es menos densa que el agua","Mezclada con el agua","Depende de la velocidad del agitador"],
       answer: 1,
       explain: "El tolueno no se mezcla con el agua y es menos denso: forma la capa superior.",
     },
@@ -319,7 +319,7 @@ En la hoja de producción (*batch record*) estas ideas aparecen en instrucciones
     {
       kind: "choice",
       q: "¿Qué ocurre con las moléculas de agua cuando el agua hierve en la camisa del reactor?",
-      options: ["Se rompen en hidrógeno y oxígeno","Se convierten en iones H⁺ y OH⁻","Pierden sus enlaces covalentes O–H","Se separan entre sí pero siguen enteras"],
+      options: ["Se rompen en hidrógeno y oxígeno","Se convierten en iones H⁺ y OH⁻","Pierden sus enlaces covalentes O–H al pasar a vapor","Se separan entre sí, pero siguen enteras"],
       answer: 3,
       explain: "Hervir vence las fuerzas intermoleculares (el velcro), no los enlaces (los imanes): el vapor sigue siendo H₂O.",
     },

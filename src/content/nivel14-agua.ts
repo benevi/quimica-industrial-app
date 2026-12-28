@@ -274,14 +274,14 @@ Dos días después llega el recuento microbiano del muestreo semanal de PU-12: 1
     {
       kind: "choice",
       q: "¿Por qué el agua purificada circula continuamente en un bucle?",
-      options: ["Para gastar energía","Para evitar agua estancada donde crecen bacterias","Para enfriarla","Por estética"],
+      options: ["Para que la temperatura sea igual en todos los puntos de uso","Para que no haya agua parada donde crecen bacterias","Para que el agua pase muchas veces por el filtro y baje su conductividad","Por estética"],
       answer: 1,
       explain: "El agua parada favorece el crecimiento microbiano y la formación de biofilm.",
     },
     {
       kind: "choice",
       q: "¿Qué indica una conductividad alta en el agua purificada?",
-      options: ["Que hay más sales disueltas de lo permitido","Que está fría","Que hay demasiado caudal","Nada"],
+      options: ["Que hay más sales disueltas de lo permitido","Que el agua está fría y le cuesta conducir","Que hay demasiado caudal en el bucle de distribución","Nada"],
       answer: 0,
       explain: "La conductividad mide los iones disueltos: si sube, el agua no cumple.",
     },

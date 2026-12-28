@@ -50,5 +50,23 @@ for (const [viejo, r] of Object.entries(retiradas)) {
     if (!d[r.a].done) { console.error("migrarProgreso: con dos retiradas hacia la misma lección no gana la hecha"); errors++; }
   }
 }
+// Pistas por longitud en los tests de las lecciones (auditoría de diciembre de 2026): la buena no puede ser la opción
+// más larga en más del 40 % de las preguntas de elegir, ni medir más de 1,6 veces la siguiente más larga.
+{
+  const raiz = new URL("..", import.meta.url).pathname;
+  const { lessons } = await createJiti(import.meta.url, { alias: { "@": raiz + "src" } }).import(raiz + "src/content/index.ts");
+  let n = 0, larga = 0;
+  for (const l of lessons) l.quiz.forEach((q, i) => {
+    if (!q.options) return;
+    n++;
+    const len = q.options.map((o) => o.length);
+    const otra = Math.max(...len.filter((_, k) => k !== q.answer));
+    if (len[q.answer] > otra) larga++;
+    if (len[q.answer] > 1.6 * otra) { console.error(`${l.slug}, pregunta ${i + 1}: la buena mide más de 1,6 veces la siguiente opción`); errors++; }
+  });
+  const pct = (100 * larga) / n;
+  console.log(`Tests: ${n} preguntas de elegir; la buena es la más larga en ${larga} (${pct.toFixed(1)} %)`);
+  if (pct > 40) { console.error("La buena es la opción más larga en más del 40 % de las preguntas"); errors++; }
+}
 console.log(`${files.length} archivos, ${slugs.size} lecciones, ${Object.keys(retiradas).length} retiradas, ${errors} errores`);
 process.exit(errors ? 1 : 0);

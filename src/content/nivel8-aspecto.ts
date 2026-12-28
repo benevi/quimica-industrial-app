@@ -216,7 +216,7 @@ Aspecto del producto al descargar (a veces se registra en la hoja); aspecto en e
     {
       kind: "choice",
       q: "Ves partículas oscuras en el producto blanco al descargar. ¿Qué haces?",
-      options: ["Nada, si el análisis cumple","Avisar: puede ser contaminación del equipo","Quitarlas a mano","Mezclar bien"],
+      options: ["Nada, si el análisis del laboratorio cumple","Avisar: puede ser contaminación del equipo","Quitarlas con una espátula limpia y seguir","Mezclar bien"],
       answer: 1,
       explain: "Las partículas extrañas se investigan siempre.",
     },
@@ -267,7 +267,7 @@ Aspecto del producto al descargar (a veces se registra en la hoja); aspecto en e
     {
       kind: "choice",
       q: "Un lote da color de la solución fuera de especificación. En la revisión, el laboratorio ve que preparó 2,0 g en 20 mL en vez de 1,0 g. ¿Qué significa?",
-      options: ["Que el lote está degradado y hay que rechazarlo enseguida","Que puede ser un error de laboratorio: con doble concentración, doble color","Que hay que mezclar el lote con otro que tenga menos color","Que el método está mal y debe cambiarse a 2,0 g en 20 mL"],
+      options: ["Que el lote está degradado y hay que rechazarlo enseguida, sin más análisis","Puede ser un error de laboratorio: doble concentración, doble color","Que hay que mezclar el lote con otro que tenga menos color","Que el método está mal y debe cambiarse a 2,0 g en 20 mL"],
       answer: 1,
       explain: "Por Lambert-Beer la absorbancia es proporcional a la concentración; un error de preparación demostrable se investiga en la fase de laboratorio del OOS.",
     },

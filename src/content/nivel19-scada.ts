@@ -212,7 +212,7 @@ Por la tarde, calidad pide la temperatura de la adición para la revisión. Un c
     {
       kind: "choice",
       q: "¿Qué riesgo tiene una banda muerta demasiado ancha en el historiador?",
-      options: ["Que el disco se llene","Que se pierdan picos o cambios reales del proceso en el registro","Que la HMI vaya lenta","Ninguno"],
+      options: ["Que el historiador guarde demasiados datos y se llene el disco","Que se pierdan picos o cambios reales del proceso","Que la HMI vaya lenta al dibujar las tendencias","Ninguno"],
       answer: 1,
       explain: "El historiador descarta los cambios menores que la banda; un pico corto puede no quedar guardado.",
     },

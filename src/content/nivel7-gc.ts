@@ -232,7 +232,7 @@ La hoja no recoge áreas ni cromatogramas: esos datos quedan en el sistema del l
     {
       kind: "choice",
       q: "¿Qué técnica se usa para medir disolventes residuales en un API?",
-      options: ["HPLC","GC con espacio de cabeza","Karl Fischer","IR"],
+      options: ["HPLC con detector UV","GC con espacio de cabeza","Valoración de Karl Fischer","IR"],
       answer: 1,
       explain: "Los disolventes son volátiles: GC headspace es el método habitual.",
     },
@@ -246,7 +246,7 @@ La hoja no recoge áreas ni cromatogramas: esos datos quedan en el sistema del l
     {
       kind: "choice",
       q: "¿Por qué en los disolventes residuales se usa espacio de cabeza en vez de inyectar la muestra disuelta?",
-      options: ["Porque es más barato","Porque solo se inyecta el vapor con los disolventes y el API no ensucia el inyector ni la columna","Porque el API es un gas","No se usa espacio de cabeza"],
+      options: ["Porque es más rápido: el espacio de cabeza no necesita calibración con patrones","Porque solo entra el vapor con los disolventes y el API no ensucia el inyector","Porque el API se evapora entero en el vial y así se analiza junto con los disolventes","No se usa espacio de cabeza"],
       answer: 1,
       explain: "Los disolventes pasan al gas del vial caliente; el API sólido y poco volátil se queda en el vial.",
     },

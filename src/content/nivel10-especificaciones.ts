@@ -286,7 +286,7 @@ Se anota el valor real con sus decimales, nunca «cumple».
     {
       kind: "choice",
       q: "¿Qué diferencia hay entre un límite de IPC y la especificación del API?",
-      options: ["Ninguna","El IPC es un límite de proceso para decidir si se continúa; la especificación es lo que debe cumplir el producto para liberarse","El IPC lo fija el cliente","La especificación solo existe para materias primas"],
+      options: ["Ninguna: el IPC es la especificación del API medida antes de tiempo","El IPC decide si el proceso sigue; la especificación, si se libera","El IPC lo fija el cliente y la especificación la farmacopea","La especificación solo existe para materias primas"],
       answer: 1,
       explain: "Los IPC controlan el proceso paso a paso; la especificación final decide la liberación del lote.",
     },
@@ -354,7 +354,7 @@ Se anota el valor real con sus decimales, nunca «cumple».
     {
       kind: "choice",
       q: "Un lote sale con una impureza al 0,16 % y su límite es ≤ 0,15 %. Alguien propone subir el límite a 0,20 % para liberarlo. ¿Qué es lo correcto?",
-      options: ["Subirlo, porque 0,20 % sigue siendo muy poco producto","Investigar el OOS; un cambio de límite va por control de cambios","Mezclar el lote con otro bueno para bajar el resultado","Cambiar el límite solo en la hoja de este lote concreto"],
+      options: ["Subirlo, porque 0,20 % sigue siendo muy poco y el lote está bien","Investigar el OOS; cambiar un límite va por control de cambios","Mezclar el lote con otro bueno para bajar el resultado","Cambiar el límite solo en la hoja de este lote concreto"],
       answer: 1,
       explain: "ICH Q7 (13.11) somete los cambios de especificación al control de cambios y (8.41) prohíbe mezclar lotes fuera de especificación para que cumplan; el OOS se investiga.",
     },

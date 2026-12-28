@@ -285,14 +285,14 @@ En la hoja de producción (*batch record*) verás instrucciones como «medir pH 
     {
       kind: "choice",
       q: "¿Qué indica una conductividad baja en el agua de aclarado?",
-      options: ["Que hay muchos restos de detergente","Que quedan pocos iones disueltos: el aclarado ha sido eficaz","Que el agua está caliente","Que el pH es bajo"],
+      options: ["Que quedan muchos restos de detergente, que bajan la conductividad del agua","Que quedan pocos iones disueltos: el aclarado ha sido eficaz","Que el agua está caliente","Que el pH es bajo"],
       answer: 1,
       explain: "Los detergentes y sales aumentan la conductividad.",
     },
     {
       kind: "choice",
       q: "Tras calibrar, la pendiente del pH-metro sale 88 % y el criterio es 95–105 %. ¿Qué haces?",
-      options: ["Mido igualmente","No lo uso: reviso y limpio el electrodo, recalibro y, si sigue sin cumplir, aviso","Cambio el criterio","Anoto 95 %"],
+      options: ["Mido igualmente: la pendiente solo afecta a la exactitud por encima de pH 10","No lo uso: limpio y reviso el electrodo, recalibro y, si no cumple, aviso","Cambio el criterio","Recalibro con un solo tampón, que da siempre una pendiente del 100 %"],
       answer: 1,
       explain: "Una pendiente baja indica un electrodo sucio o gastado: las medidas no serían fiables.",
     },
@@ -339,14 +339,14 @@ En la hoja de producción (*batch record*) verás instrucciones como «medir pH 
     {
       kind: "choice",
       q: "Calibras el pHmetro y la pendiente sale 84 %. Tu procedimiento pide entre 95 y 105 %. ¿Qué haces?",
-      options: ["Lo limpio, reviso el diafragma, uso tampones frescos, recalibro y, si no cumple, lo retiro y aviso","Mido igualmente, porque el pHmetro ya ha guardado la nueva recta de calibración","Anoto 95 % en la hoja, porque la diferencia con el mínimo es pequeña","Calibro solo con el tampón 7, porque así el equipo no calcula la pendiente"],
+      options: ["Lo limpio, reviso el diafragma, uso tampones frescos, recalibro y, si no cumple, aviso","Mido igualmente, porque el pHmetro ya ha guardado la nueva recta de calibración y corrige solo","Anoto 95 % en la hoja, porque la diferencia con el mínimo es pequeña","Calibro solo con el tampón 7, porque así el equipo no calcula la pendiente"],
       answer: 0,
       explain: "Un instrumento que no cumple los criterios de calibración no se usa (ICH Q7, 5.34). Se intenta recuperar y, si no, se retira; se anotan todos los intentos.",
     },
     {
       kind: "choice",
       q: "Tu pHmetro tiene compensación de temperatura. Mides una muestra a 60 °C que el método pide medir a 25 °C. ¿Qué es cierto?",
-      options: ["La compensación lo corrige todo y el resultado vale igual que a 25 °C","La compensación corrige la pendiente del electrodo, pero no el cambio real del pH de la muestra","La compensación solo funciona en conductividad, no en pH","A 60 °C el electrodo no responde y la lectura será siempre 7"],
+      options: ["La compensación lo corrige todo y el resultado vale igual que si lo midieras a 25 °C","Corrige la pendiente del electrodo, pero no el cambio real del pH de la muestra","La compensación solo funciona en conductividad, no en pH","A 60 °C el electrodo no responde y la lectura será siempre 7"],
       answer: 1,
       explain: "La compensación aplica la pendiente de Nernst correcta. El pH de la muestra cambia de verdad con la temperatura: el agua pura, por ejemplo, tiene pH 6,51 a 60 °C.",
     },

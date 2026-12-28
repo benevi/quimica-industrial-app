@@ -254,7 +254,7 @@ El jefe de turno y el responsable de proceso revisan los datos y deciden. Manten
     {
       kind: "choice",
       q: "La pantalla marca las 90 rpm de la hoja, pero el consumo del motor ha bajado mucho respecto a lo habitual. ¿Qué puede indicar?",
-      options: ["Que el rodete no está empujando líquido: nivel bajo, rodete al aire o suelto","Que la masa se ha vuelto más espesa y el agitador trabaja mejor","Que el líquido de barrera está a más presión de la necesaria","Que la camisa está retirando más calor del previsto"],
+      options: ["El rodete no empuja líquido: nivel bajo, rodete al aire o suelto","Que la masa se ha vuelto más espesa y el agitador trabaja mejor con ella","Que el líquido de barrera está a más presión de la necesaria","Que la camisa está retirando más calor del previsto"],
       answer: 0,
       explain: "Las rpm se miden en el motor o en el eje y pueden ser normales aunque el rodete no empuje nada. Un consumo que baja indica que el motor no mueve líquido. Por eso se miran las dos lecturas.",
     },

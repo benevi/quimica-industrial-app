@@ -267,14 +267,14 @@ Se anota lo que marca el instrumento, no lo esperado.
     {
       kind: "choice",
       q: "¿Por qué se comprueba la integridad de la malla antes y después?",
-      options: ["Para limpiarla","Para asegurar que no han pasado trozos de metal al producto","Por estética","Para pesarla"],
+      options: ["Para comprobar que la malla tiene la luz correcta y el tamaño de partícula cumple","Para asegurar que no han pasado trozos de metal al producto","Por estética","Para registrar el desgaste y calcular cuándo toca cambiarla"],
       answer: 1,
       explain: "Una malla rota puede contaminar el lote con partículas metálicas.",
     },
     {
       kind: "choice",
       q: "¿Cuál es un riesgo de seguridad típico de la molienda?",
-      options: ["Congelación","Explosión de polvo","Inundación","Ninguno"],
+      options: ["Congelación del molino","Explosión de polvo","Corrosión del rotor por el producto","Ninguno"],
       answer: 1,
       explain: "El polvo fino en el aire es combustible: puesta a tierra, inertización y equipos ATEX.",
     },

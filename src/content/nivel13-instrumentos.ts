@@ -284,7 +284,7 @@ En la hoja de producción (*batch record*) los instrumentos aparecen de tres man
     {
       kind: "choice",
       q: "La etiqueta de calibración del termómetro está caducada. ¿Qué haces?",
-      options: ["Usarlo igual","No usarlo para registros GMP y avisar a tu responsable / metrología","Quitar la etiqueta","Cambiar la fecha"],
+      options: ["Usarlo si compruebas que marca lo mismo que otro termómetro de la planta","No usarlo para registros GMP y avisar a tu responsable o a metrología","Usarlo y anotar en la hoja que la etiqueta está caducada","Cambiar la fecha"],
       answer: 1,
       explain: "Un instrumento fuera de calibración no garantiza la medida. Manipular la etiqueta sería falsificar.",
     },

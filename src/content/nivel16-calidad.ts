@@ -279,7 +279,7 @@ Tú rellenas y firmas tu parte. La decisión de liberar o rechazar no la anotas 
     {
       kind: "choice",
       q: "¿Cuál es la idea central de las GMP?",
-      options: ["Analizar mucho el producto final","Construir la calidad en todo el proceso, no solo comprobarla al final","Fabricar lo más rápido posible","Que QA haga el trabajo de producción"],
+      options: ["Analizar a fondo el producto final para que no salga ningún lote malo","Construir la calidad en todo el proceso, no solo comprobarla al final","Que QA revise todas las hojas antes de que producción empiece","Que QA haga el trabajo de producción"],
       answer: 1,
       explain: "El análisis final solo ve una muestra; la calidad depende de controlar cada paso.",
     },
@@ -293,7 +293,7 @@ Tú rellenas y firmas tu parte. La decisión de liberar o rechazar no la anotas 
     {
       kind: "choice",
       q: "¿En qué etapas del proceso son más estrictas las GMP?",
-      options: ["En las primeras","En las finales, cerca del API puro","Igual en todas","Solo en el laboratorio"],
+      options: ["En las primeras, porque ahí entran las materias primas de proveedores","En las finales, cerca del API puro","Igual en todas, desde la primera materia prima","Solo en el laboratorio"],
       answer: 1,
       explain: "La exigencia aumenta conforme el proceso se acerca al API final.",
     },

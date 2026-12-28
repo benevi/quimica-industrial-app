@@ -61,7 +61,7 @@ El MES se cae a las 3:00 en plena carga de disolvente. El supervisor activa el p
       {
         kind: "choice",
         q: "Un analista deja la empresa. ¿Qué se hace con su cuenta?",
-        options: ["Se borra con todos sus datos","Se desactiva, para que nadie la use y sus registros sigan siendo atribuibles","Se la queda su sustituto","Se deja activa por si vuelve"],
+        options: ["Se borra con todos sus datos para proteger su privacidad","Se desactiva: nadie la usa y sus registros siguen siendo atribuibles","Se la queda su sustituto, para seguir con sus análisis abiertos","Se deja activa por si vuelve"],
         answer: 1,
         explain: "Borrarla haría perder la atribución de sus registros; dejarla activa permitiría su uso indebido.",
       },

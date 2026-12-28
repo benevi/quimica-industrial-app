@@ -287,7 +287,7 @@ Su compañera le pregunta si hace falta tanta etiqueta «para una garrafa que se
     {
       kind: "choice",
       q: "El pictograma de la silueta con una estrella en el pecho indica…",
-      options: ["Inflamable","Peligro grave para la salud (cancerígeno, mutágeno…)","Gas a presión","Peligro ambiental"],
+      options: ["Toxicidad aguda: puede ser mortal en pequeñas dosis","Peligro grave para la salud (cancerígeno, mutágeno…)","Gas a presión","Irritación o sensibilización leve de la piel"],
       answer: 1,
       explain: "GHS08: efectos graves para la salud, a menudo a largo plazo.",
     },

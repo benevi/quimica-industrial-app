@@ -299,7 +299,7 @@ En la hoja de producción (*batch record*) la estequiometría aparece en la **ta
     {
       kind: "choice",
       q: "¿Qué indica una ecuación química ajustada?",
-      options: ["Que la reacción es rápida","Que hay los mismos átomos de cada elemento a ambos lados","Que el producto es puro","Que la reacción desprende calor"],
+      options: ["Que la reacción es rápida y va completa hacia los productos","Que hay los mismos átomos de cada elemento a cada lado","Que hay los mismos moles de reactivos que de productos","Que la reacción desprende calor"],
       answer: 1,
       explain: "Los átomos se conservan: solo cambian de compañeros.",
     },

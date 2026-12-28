@@ -268,14 +268,14 @@ Qué mirar en este fragmento:
     {
       kind: "choice",
       q: "¿Qué es un ticket de báscula grapado a la hoja?",
-      options: ["Un papel sin importancia","Un dato original que forma parte del registro","Una copia que se puede tirar","Un borrador"],
+      options: ["Un justificante que se puede tirar si el peso ya está en la hoja","Un dato original que forma parte del registro","Una copia que se archiva aparte","Un borrador"],
       answer: 1,
       explain: "Es el registro original generado por el equipo; se conserva con el lote.",
     },
     {
       kind: "choice",
       q: "La hoja se ha manchado y está fea. ¿Puedes pasarla a limpio?",
-      options: ["Sí, si copio bien los datos","No: el original se conserva; si está dañada se comunica y se gestiona según procedimiento","Sí, si firma el supervisor","Sí, si nadie lo ve"],
+      options: ["Sí, si copio bien todos los datos y destruyo después la hoja manchada","No: el original se conserva; si está dañado, se comunica","Sí, si el supervisor firma la copia como fiel al original","Sí, si nadie lo ve"],
       answer: 1,
       explain: "Reescribir registros destruye el dato original. Es una falta grave de integridad de datos.",
     },

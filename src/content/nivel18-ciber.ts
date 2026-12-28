@@ -61,14 +61,14 @@ Un técnico externo llega para revisar la centrífuga y quiere conectar su port�
     {
       kind: "choice",
       q: "¿Para qué sirve la DMZ industrial?",
-      options: ["Para navegar más rápido","Para que no haya tráfico directo entre la red de oficina y la de planta","Para guardar las copias de seguridad","Para dar internet a los PLC"],
+      options: ["Para que los PLC puedan recibir actualizaciones directas desde internet","Para que no haya tráfico directo entre oficina y planta","Para guardar las copias de seguridad de los PLC","Para dar internet a los PLC"],
       answer: 1,
       explain: "Todo intercambio pasa por servidores intermedios controlados; así un ataque en la oficina no llega directo al control.",
     },
     {
       kind: "choice",
       q: "Tu móvil se queda sin batería y la HMI tiene un puerto USB. ¿Qué haces?",
-      options: ["Lo cargo un rato","No lo conecto nunca a un equipo de planta","Lo conecto si está apagado","Pregunto a un compañero"],
+      options: ["Lo cargo un rato si la HMI está en una sala sin producto","No lo conecto nunca a un equipo de planta","Lo conecto si el móvil está apagado","Pregunto a un compañero"],
       answer: 1,
       explain: "Cualquier dispositivo USB puede introducir malware o alterar el equipo.",
     },

@@ -292,7 +292,7 @@ Se anota el valor real, nunca «cumple» ni el valor esperado.
     {
       kind: "choice",
       q: "Para un API con una dosis máxima de 500 mg al día, una impureza desconocida a 0,12 %…",
-      options: ["No requiere nada","Debe identificarse, pero aún no supera el umbral de cualificación","Debe cualificarse","Es un disolvente residual"],
+      options: ["No requiere nada: está por debajo del umbral de notificación","Debe identificarse, pero no supera el umbral de cualificación","Debe cualificarse con estudios de seguridad","Es un disolvente residual"],
       answer: 1,
       explain: "0,12 % supera el 0,10 % de identificación pero no el 0,15 % de cualificación. Con 500 mg al día mandan los porcentajes, porque 0,10 % y 0,15 % de 500 mg son 0,5 mg y 0,75 mg, menos que el otro límite de 1,0 mg al día. Con dosis mayores (por ejemplo 1,5 g al día) manda el límite de 1,0 mg al día y los umbrales en porcentaje bajan.",
     },
@@ -306,7 +306,7 @@ Se anota el valor real, nunca «cumple» ni el valor esperado.
     {
       kind: "choice",
       q: "¿Cuál es la mejor herramienta del operador para controlar las impurezas?",
-      options: ["Añadir más reactivo","Seguir exactamente las temperaturas, tiempos y orden de adición de la hoja","Secar a más temperatura","Saltarse los IPC"],
+      options: ["Añadir algo más de reactivo para que no quede materia prima sin reaccionar","Seguir exactamente las temperaturas, tiempos y orden de adición de la hoja","Secar a más temperatura de la indicada para eliminar las impurezas","Saltarse los IPC"],
       answer: 1,
       explain: "Las impurezas se forman al salir de las condiciones validadas: cumplir la hoja las previene.",
     },
@@ -368,7 +368,7 @@ Se anota el valor real, nunca «cumple» ni el valor esperado.
     {
       kind: "choice",
       q: "Falta metanol para la etapa final. Un compañero te ofrece un bidón de metanol recuperado de otro proceso que usó nitrito de sodio. ¿Qué haces?",
-      options: ["Lo uso, porque el metanol es el mismo producto químico","No lo uso: avisas y solo se carga el material autorizado en la hoja","Lo uso si lo filtro antes y anoto que es metanol recuperado","Lo mezclo con metanol nuevo a partes iguales para diluirlo"],
+      options: ["Lo uso, porque el metanol es el mismo producto químico venga de donde venga","No: avisas, y solo se carga el material autorizado en la hoja","Lo uso si lo filtro antes y anoto que es metanol recuperado","Lo mezclo con metanol nuevo a partes iguales para diluirlo"],
       answer: 1,
       explain: "La EMA cita los disolventes recuperados contaminados y los reactivos con nitrito como factores de riesgo de nitrosaminas, y ICH Q7 (14.41) solo permite reutilizar disolventes con recuperación controlada y especificaciones cumplidas.",
     },

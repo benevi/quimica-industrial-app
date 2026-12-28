@@ -288,14 +288,14 @@ Lo que tú anotas a mano (comprobaciones visuales, pasos fuera del sistema) llev
     {
       kind: "choice",
       q: "Un compañero te pide que confirmes un paso en el DCS con tu usuario porque él no tiene sesión. ¿Qué haces?",
-      options: ["Confirmarlo","No: cada uno confirma solo lo que ha hecho con su propio usuario","Darle tu contraseña","Dejar tu sesión abierta"],
+      options: ["Confirmarlo, si él está a tu lado y lo ha hecho bien","No: cada uno confirma solo lo suyo con su propio usuario","Confirmarlo y escribir en el comentario que lo hizo él","Dejar tu sesión abierta"],
       answer: 1,
       explain: "El registro debe ser atribuible a quien hizo la acción (ALCOA+).",
     },
     {
       kind: "choice",
       q: "¿Dónde se guardan las medidas con hora que luego se adjuntan como gráficos al lote?",
-      options: ["En el PLC solo","En el historiador","En el P&ID","En la FDS"],
+      options: ["En el PLC, que las guarda durante años","En el historiador","En el P&ID del equipo","En la FDS"],
       answer: 1,
       explain: "El historiador registra las variables en el tiempo.",
     },

@@ -240,7 +240,7 @@ La inspectora anota que el motivo del DCS no es útil, pero la hoja de producci�
     {
       kind: "choice",
       q: "¿Qué cuatro cosas registra un buen audit trail en un cambio GMP?",
-      options: ["Quién, qué, cuándo y por qué","Solo el valor final","El nombre del ordenador","La opinión del usuario"],
+      options: ["Quién, qué, cuándo y por qué","Solo el valor final y la firma","El ordenador, la hora y el valor nuevo","La opinión del usuario"],
       answer: 0,
       explain: "Además suele guardar el valor anterior y el nuevo.",
     },
@@ -254,14 +254,14 @@ La inspectora anota que el motivo del DCS no es útil, pero la hoja de producci�
     {
       kind: "choice",
       q: "¿Qué datos quedan unidos a una firma electrónica según 21 CFR Part 11?",
-      options: ["Usuario, color de pantalla y equipo","Nombre de quien firma, fecha y hora, y significado de la firma (realizado, revisado, aprobado)","Solo la contraseña","El nombre del ordenador"],
+      options: ["Usuario, nombre del equipo, dirección IP y versión del software con que se firmó","Nombre de quien firma, fecha y hora, y significado de la firma","La contraseña cifrada y el número de versión del software","El nombre del ordenador"],
       answer: 1,
       explain: "Así cualquiera que lea el registro sabe quién firmó, cuándo y con qué responsabilidad.",
     },
     {
       kind: "choice",
       q: "¿Qué pide el anexo 11 (apartado 9) que Part 11, 11.10(e), no menciona?",
-      options: ["Que el audit trail tenga fecha y hora","Que se conserve tanto como el registro","Que se documente el motivo del cambio o borrado","Que lo genere el propio ordenador"],
+      options: ["Que el audit trail tenga fecha y hora","Que se conserve tanto tiempo como el registro","Que se documente el motivo del cambio","Que lo genere el propio ordenador"],
       answer: 2,
       explain: "11.10(e) pide audit trail seguro, con fecha y hora, sin ocultar lo anterior y conservado como el registro; el motivo lo exige el anexo 11, apartado 9, y PIC/S 9.6.",
     },
@@ -291,14 +291,14 @@ La inspectora anota que el motivo del DCS no es útil, pero la hoja de producci�
     {
       kind: "choice",
       q: "¿Cuál de estos registros es un audit trail GMP en el sentido de PIC/S 9.6?",
-      options: ["El log de errores del sistema operativo del DCS","La tendencia de temperatura del histórico","La solicitud aprobada en el control de cambios","«TV-501: consigna de 60,0 a 62,0 °C, m.ruiz, con motivo»"],
+      options: ["El registro de errores del sistema operativo del DCS, con fecha y hora","La tendencia de temperatura del histórico","La solicitud aprobada en el control de cambios","«TV-501: consigna de 60,0 a 62,0 °C, m.ruiz, motivo»"],
       answer: 3,
       explain: "El audit trail registra lo que una persona hizo a un dato GMP: quién, qué con valor anterior y nuevo, cuándo y por qué.",
     },
     {
       kind: "choice",
       q: "Según la FDA (pregunta 8), si la norma pide revisar los datos de fabricación antes de liberar el lote, ¿cuándo se revisa su audit trail?",
-      options: ["Una vez al año, en la evaluación periódica","Con la misma frecuencia: antes de liberar el lote","Solo si hay una auditoría externa","Cuando el sistema avise de un error"],
+      options: ["Una vez al año, en la evaluación periódica del sistema","Con la misma frecuencia: antes de liberar","Solo si hay una auditoría externa","Cuando el sistema avise de un error"],
       answer: 1,
       explain: "Si la frecuencia de revisión del dato está fijada, el audit trail se revisa con esa misma frecuencia; si no, se decide por riesgo.",
     },
@@ -320,7 +320,7 @@ La inspectora anota que el motivo del DCS no es útil, pero la hoja de producci�
     {
       kind: "choice",
       q: "Se imprime un cromatograma, el analista lo firma a mano y después alguien reprocesa el dato electrónico. ¿Cuál es el riesgo principal de esa firma híbrida?",
-      options: ["Que la firma en papel siga aunque el dato haya cambiado","Que el papel ocupe demasiado sitio en el archivo","Que la tinta del bolígrafo no sea indeleble","Que el inspector no pueda leer la firma a mano"],
+      options: ["Que la firma en papel siga aunque el dato haya cambiado","Que el papel ocupe demasiado sitio en el archivo de laboratorio","Que la tinta del bolígrafo no sea indeleble","Que el inspector no pueda leer la firma a mano"],
       answer: 0,
       explain: "La firma manuscrita no está unida al registro electrónico; el borrador del anexo 11 (13.9) propone imprimir una huella del registro para que cualquier cambio la invalide.",
     },

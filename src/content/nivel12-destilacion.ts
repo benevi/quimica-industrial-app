@@ -279,14 +279,14 @@ Con HV-531 abierta del todo, la cabeza llega a unos 150 mbar abs (−0,86 bar g 
     {
       kind: "choice",
       q: "¿Por qué se destila a vacío?",
-      options: ["Para que el disolvente hierva a menor temperatura y proteger el producto","Para que destile más lento","Para enfriar el condensador","Para aumentar la presión"],
+      options: ["Para que el disolvente hierva más frío y proteger el producto","Para que destile más despacio y los componentes se separen mejor","Para que el condensador trabaje con menos agua","Para aumentar la presión"],
       answer: 0,
       explain: "A menor presión, menor punto de ebullición.",
     },
     {
       kind: "choice",
       q: "Falla el agua del condensador durante una destilación. ¿Qué riesgo hay?",
-      options: ["Ninguno","Los vapores de disolvente no condensan y escapan o sobrepresionan","El producto se enfría","Mejora la destilación"],
+      options: ["Que el destilado sale más caliente, pero la destilación sigue igual","Los vapores no condensan: escapan o sobrepresionan","Que el producto se enfría y cristaliza dentro del reactor","Mejora la destilación"],
       answer: 1,
       explain: "Sin refrigeración los vapores no condensan: riesgo de emisión e incendio. Se para el calentamiento y se avisa.",
     },

@@ -255,7 +255,7 @@ Se anota lo que marca la báscula, no lo que debería salir.
     {
       kind: "choice",
       q: "¿Para qué sirve el despeje de línea?",
-      options: ["Para limpiar el suelo","Para asegurar que no quedan materiales ni etiquetas del lote anterior","Para contar a las personas","Para medir la temperatura"],
+      options: ["Para limpiar la sala antes de que entre el lote siguiente","Para asegurar que no quedan materiales ni etiquetas del lote anterior","Para comprobar que la línea está calibrada y cuenta bien los envases","Para medir la temperatura"],
       answer: 1,
       explain: "Evita mezclas y etiquetados equivocados, errores graves para el paciente.",
     },

@@ -234,7 +234,7 @@ Por la tarde el laboratorio te pide una muestra del producto seco en un frasco b
     {
       kind: "choice",
       q: "Sacas una muestra de la estufa a 105 °C y la pesas enseguida. ¿Qué problema hay?",
-      options: ["Ninguno","El objeto caliente crea corrientes de aire y el peso no es correcto","Pesa más de lo normal siempre","Se rompe la balanza"],
+      options: ["Ninguno, siempre que la balanza esté nivelada y calibrada ese mismo día","El objeto caliente crea corrientes de aire y el peso no es correcto","Que la muestra caliente pesa siempre más de lo que pesaría fría","Se rompe la balanza"],
       answer: 1,
       explain: "Se deja enfriar en un desecador hasta temperatura ambiente antes de pesar.",
     },
@@ -303,7 +303,7 @@ Por la tarde el laboratorio te pide una muestra del producto seco en un frasco b
     {
       kind: "choice",
       q: "Pesas un polvo muy seco en una navecilla de plástico y la lectura no se queda quieta: sube y baja aunque las puertas están cerradas. ¿Cuál es la causa más probable y qué haces?",
-      options: ["La balanza está mal nivelada; la nivelo y peso","Carga electrostática; uso un recipiente de vidrio o el ionizador del SOP","El polvo pesa demasiado; cambio a la báscula de suelo","Falta tara; vuelvo a tarar a mitad de la pesada"],
+      options: ["La balanza está mal nivelada; miro la burbuja, la nivelo con las patas y vuelvo a pesar","Carga electrostática; uso vidrio o el ionizador del SOP","El polvo pesa demasiado; cambio a la báscula de suelo","Falta tara; vuelvo a tarar a mitad de la pesada"],
       answer: 1,
       explain: "Los polvos secos y los envases de plástico se cargan de electricidad estática, que tira del platillo. El manual de la FDA incluye no eliminar la carga estática entre los errores típicos.",
     },

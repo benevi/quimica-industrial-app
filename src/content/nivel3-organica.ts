@@ -303,7 +303,7 @@ En la hoja de producción (*batch record*) la lectura de nombres aparece en cada
     {
       kind: "choice",
       q: "¿Cuál es la forma más segura de comprobar que un bidón contiene la sustancia correcta?",
-      options: ["El color del bidón","El nombre común","El número CAS y el código interno","El olor"],
+      options: ["El color del bidón y el pictograma","El nombre común en la etiqueta","El número CAS y el código interno","El olor"],
       answer: 2,
       explain: "Un mismo producto tiene varios nombres; el número CAS y el código interno son únicos. Nunca se huele un producto.",
     },
@@ -365,14 +365,14 @@ En la hoja de producción (*batch record*) la lectura de nombres aparece en cada
     {
       kind: "choice",
       q: "Dos bidones llevan el mismo número CAS, 1310-73-2 (hidróxido de sodio). ¿Qué te falta comprobar antes de usar uno?",
-      options: ["Nada: mismo CAS quiere decir mismo material y misma forma","La concentración: el CAS es el mismo para el sólido y la sosa al 50 %","Solo el color del bidón, que indica la concentración","El nombre común, que siempre cambia con la concentración"],
+      options: ["Nada: mismo CAS quiere decir mismo material, misma forma y misma concentración","La concentración: el CAS es el mismo para el sólido y la sosa al 50 %","Solo el color del bidón, que indica la concentración","El nombre común, que siempre cambia con la concentración"],
       answer: 1,
       explain: "El CAS identifica la sustancia, no cuánta hay en la mezcla. La ficha de la sosa al 50 % lleva el mismo CAS que el sólido: hay que leer el porcentaje y el código interno.",
     },
     {
       kind: "choice",
       q: "Te piden traer ácido acetilsalicílico y en la estantería encuentras un saco de ácido salicílico. ¿Qué es correcto?",
-      options: ["Es lo mismo; «acetil» es solo un nombre comercial","Es la forma hidratada del ácido acetilsalicílico","Es otra sustancia: le falta el acetilo y tiene otra fórmula","Es su sal sódica y sirve si se ajustan los kilos"],
+      options: ["Es lo mismo; «acetil» es solo un nombre comercial del fabricante","Es la forma hidratada del ácido acetilsalicílico","Es otra sustancia: le falta el acetilo y tiene otra fórmula","Es su sal sódica y sirve si se ajustan los kilos"],
       answer: 2,
       explain: "El ácido salicílico es C₇H₆O₃ y el acetilsalicílico, C₉H₈O₄: el segundo lleva un acetilo más. Un nombre dentro de otro no los hace iguales.",
     },

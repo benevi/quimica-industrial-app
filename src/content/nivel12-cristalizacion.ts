@@ -263,7 +263,7 @@ Siempre el valor real que marca el instrumento, nunca el de la consigna.
     {
       kind: "choice",
       q: "Enfriar de golpe en vez de seguir la rampa suele dar…",
-      options: ["Cristales más grandes y puros","Cristales finos que filtran mal, atrapan impurezas o una forma distinta","Más rendimiento sin inconvenientes","Nada distinto"],
+      options: ["Cristales más grandes y puros, porque crecen todos a la vez y atrapan menos aguas madres","Cristales finos que filtran mal, atrapan impurezas o una forma distinta","Más rendimiento sin inconvenientes","Nada distinto"],
       answer: 1,
       explain: "La sobresaturación brusca dispara la nucleación: cristales pequeños e impuros.",
     },

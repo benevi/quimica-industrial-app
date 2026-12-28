@@ -273,14 +273,14 @@ Durante la adición, a los 25 minutos, la temperatura de masa baja a 67 °C. Con
     {
       kind: "choice",
       q: "¿Qué riesgo especial tiene un reactor vitrificado?",
-      options: ["Se corroe con cualquier ácido","El vidrio puede romperse por golpes o cambios bruscos de temperatura","No se puede calentar","No admite agitación"],
+      options: ["Que cualquier ácido lo corroe enseguida y hay que pasivarlo antes de cada lote","El vidrio se rompe con golpes o cambios bruscos de temperatura","Que no se puede calentar con vapor, solo con agua caliente","No admite agitación"],
       answer: 1,
       explain: "Por eso hay límites de diferencia de temperatura y se evitan golpes al cargar sólidos.",
     },
     {
       kind: "choice",
       q: "Necesitas enfriar la masa a −10 °C. ¿Qué servicio usarás?",
-      options: ["Agua de torre","Vapor","Salmuera o agua glicolada","Aire comprimido"],
+      options: ["Agua de torre a caudal máximo","Vapor a baja presión","Salmuera o agua glicolada","Nitrógeno líquido directo"],
       answer: 2,
       explain: "El agua de torre no puede bajar de la temperatura de bulbo húmedo del aire y nunca de 0 °C; para temperaturas bajo cero se usa salmuera o glicol.",
     },

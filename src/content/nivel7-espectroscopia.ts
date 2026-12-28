@@ -122,7 +122,7 @@ Identificación de materias primas antes de liberarlas; identidad del API en el 
     {
       kind: "choice",
       q: "Una muestra da A = 2,5, muy por encima de la zona de trabajo del método. ¿Qué haces?",
-      options: ["Anotar el valor tal cual como resultado","Prepararla de nuevo con la dilución que prevé el método para medir en la zona lineal","Cambiar la cubeta por una de vidrio","Subir la potencia de la lámpara"],
+      options: ["Anotar el valor tal cual: el equipo mide bien hasta absorbancias de 3 o más","Prepararla de nuevo con la dilución del método para medir en la zona lineal","Cambiar la cubeta por una de vidrio","Subir la potencia de la lámpara"],
       answer: 1,
       explain: "Con absorbancias altas la ley de Lambert-Beer deja de cumplirse bien; se diluye según el método y se registra.",
     },
@@ -136,7 +136,7 @@ Identificación de materias primas antes de liberarlas; identidad del API en el 
     {
       kind: "choice",
       q: "¿Qué ventaja tiene el Raman portátil en el almacén?",
-      options: ["Mide la pureza al 0,01 %","Identifica el material a través del envase, sin abrirlo","Calcula el rendimiento","Sustituye a todos los análisis"],
+      options: ["Mide la pureza al 0,01 %, igual que un HPLC","Identifica el material a través del envase","Que sustituye a todos los análisis de recepción del laboratorio","Sustituye a todos los análisis"],
       answer: 1,
       explain: "Permite identificar cada recipiente rápidamente y sin exponer el producto.",
     },

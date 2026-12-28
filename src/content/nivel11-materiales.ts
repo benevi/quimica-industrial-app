@@ -216,7 +216,7 @@ Se anota lo que se ve, aunque parezca pequeño.
     {
       kind: "choice",
       q: "En un sistema de agua purificada de inoxidable ves una película rojiza en el interior de un punto de uso. ¿Qué es lo más probable y qué haces?",
-      options: ["Es rouge, un depósito de óxidos de hierro: lo anotas y avisas","Es cal del agua: la rascas con una espátula y sigues","Es restos de producto: lo limpias con lejía caliente","Es normal en el 316L y no hace falta anotarlo"],
+      options: ["Es rouge, óxidos de hierro: lo anotas y avisas","Es cal del agua: la rascas con una espátula y sigues","Es restos de producto: lo limpias con lejía caliente","Es normal en el 316L y no hace falta anotarlo"],
       answer: 0,
       explain: "El rouge es corrosión del inoxidable. La EMA avisa de que rascarlo puede dañar la superficie y empeorarlo; lo trata ingeniería con su procedimiento, y tú lo anotas y avisas.",
     },

@@ -273,14 +273,14 @@ Al final de la etapa, el **rendimiento**: peso obtenido, rendimiento calculado y
     {
       kind: "choice",
       q: "¿Por qué se inertiza el reactor antes de cargar polvo sobre un disolvente?",
-      options: ["Para que pese menos","Porque la electricidad estática del polvo puede encender los vapores","Para enfriar","No hace falta"],
+      options: ["Para que el polvo no absorba humedad del aire mientras cae al reactor","Porque la electricidad estática del polvo puede encender los vapores","Para enfriar el disolvente y que el polvo se disuelva más despacio","No hace falta"],
       answer: 1,
       explain: "Sin oxígeno no hay incendio aunque salte una chispa.",
     },
     {
       kind: "choice",
       q: "En el balance de un lote faltan muchos kilos sin explicación. ¿Qué indica?",
-      options: ["Nada","Un posible error de carga, fuga o transferencia equivocada que hay que investigar","Que el lote es mejor","Que la báscula está bien"],
+      options: ["Nada grave: se ajusta el balance en la hoja para que cuadre con lo descargado","Un posible error de carga, fuga o trasvase que hay que investigar","Que el producto ha salido más puro y pesa menos por eso","Que la báscula está bien"],
       answer: 1,
       explain: "El balance de materia sirve justamente para detectar estas anomalías.",
     },

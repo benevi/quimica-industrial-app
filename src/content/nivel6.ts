@@ -50,7 +50,7 @@ Análisis de servicios (agua, salmueras) y de materias primas con métodos de fa
       {
         kind: "choice",
         q: "¿Qué se mide habitualmente con EDTA?",
-        options: ["El pH","Iones metálicos como calcio y magnesio","La humedad","Los disolventes residuales"],
+        options: ["El pH de la muestra","Iones metálicos como calcio y magnesio","El agua de la muestra, como el Karl Fischer","Los disolventes residuales"],
         answer: 1,
         explain: "El EDTA forma complejos con los metales; se usa para la dureza del agua.",
       },
@@ -64,7 +64,7 @@ Análisis de servicios (agua, salmueras) y de materias primas con métodos de fa
       {
         kind: "choice",
         q: "¿Con qué se valora el cloruro de un clorhidrato?",
-        options: ["EDTA","Nitrato de plata (valoración de precipitación)","Permanganato","Almidón"],
+        options: ["Con EDTA, como el calcio y el magnesio","Con nitrato de plata (precipitación)","Con permanganato en medio ácido","Almidón"],
         answer: 1,
         explain: "El ion plata forma cloruro de plata insoluble con el cloruro.",
       },

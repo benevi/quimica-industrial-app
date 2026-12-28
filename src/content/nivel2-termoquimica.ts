@@ -281,7 +281,7 @@ En la hoja de producción (*batch record*) de una adición exotérmica verás l�
     {
       kind: "choice",
       q: "¿Por qué el agitador debe estar en marcha antes de una adición exotérmica?",
-      options: ["Para que suene menos la bomba","Para que el reactivo se mezcle y reaccione sin acumularse","Para enfriar el motor","No hace falta"],
+      options: ["Para que el motor esté caliente cuando empiece a entrar el reactivo","Para que el reactivo se mezcle y reaccione sin acumularse","Para que la sonda de temperatura marque la de la camisa","No hace falta"],
       answer: 1,
       explain: "Sin agitación el reactivo se acumula y puede reaccionar de golpe al arrancar el agitador.",
     },

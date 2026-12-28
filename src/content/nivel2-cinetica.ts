@@ -321,7 +321,7 @@ Con el reactivo sustituido y la autorización registrada, reanudas: esta vez la 
     {
       kind: "choice",
       q: "El IPC a las 3 h da 1,8 % de material de partida (límite ≤ 1,0 %). La hoja dice «mantener 1 h y repetir». ¿Qué haces?",
-      options: ["Subir la temperatura para acabar antes","Mantener 1 h más en las condiciones de la hoja y repetir el IPC","Pasar al siguiente paso","Anotar 1,0 %"],
+      options: ["Subir la temperatura unos grados para que la reacción acabe antes y repetir el IPC","Mantener 1 h más como dice la hoja y repetir el IPC","Pasar al siguiente paso","Anotar 1,0 %"],
       answer: 1,
       explain: "Se sigue exactamente lo previsto en la hoja; cambiar la temperatura por tu cuenta sería una desviación.",
     },

@@ -309,14 +309,14 @@ Lo que no vas a ver en la hoja de producción son tus resultados médicos: la Le
     {
       kind: "choice",
       q: "VLA-ED hace referencia a…",
-      options: ["15 minutos","Una jornada de 8 horas","Un año","Un instante"],
+      options: ["Una exposición corta de 15 minutos","Una jornada de 8 horas","La media de un año de trabajo","Un instante"],
       answer: 1,
       explain: "Exposición diaria: media ponderada de 8 h.",
     },
     {
       kind: "choice",
       q: "Un API con un OEL de muy pocos µg/m³ requiere…",
-      options: ["Solo bata","Contención alta: sistemas cerrados o aisladores, más EPI si la evaluación lo pide","Ventilación natural","Nada especial"],
+      options: ["Bata, guantes y mascarilla FFP2: con un buen EPI basta para cualquier OEL","Contención alta: sistemas cerrados o aisladores, y EPI si la evaluación lo pide","Una campana extractora en la sala y ventilación general reforzada","Nada especial"],
       answer: 1,
       explain: "Cuanto más bajo el OEL, más estricta la contención.",
     },
@@ -377,7 +377,7 @@ Lo que no vas a ver en la hoja de producción son tus resultados médicos: la Le
     {
       kind: "choice",
       q: "Según el artículo 5 del Real Decreto 374/2001, cuando no se puede sustituir el producto, ¿en qué orden se aplican las medidas?",
-      options: ["Protección individual, después ventilación y por último aislar el producto","Ventilación general, después protección individual y por último formación","Vigilancia de la salud, después protección individual y por último ventilación","Aislar el producto, después ventilación y protección colectiva, y por último protección individual"],
+      options: ["Protección individual, después ventilación general y localizada y, por último, aislar el producto","Ventilación general, después protección individual y por último formación","Vigilancia de la salud, después protección individual y por último ventilación","Aislar el producto, después ventilación y protección colectiva, y al final la individual"],
       answer: 3,
       explain: "El orden de prioridad es: a) procedimientos, controles técnicos y equipos que aíslen el agente; b) ventilación y protección colectiva en el origen; c) protección individual cuando lo anterior no basta.",
     },

@@ -310,7 +310,7 @@ La torta pasa al secadero SD-512, a 100 mbar de vacío. Durante horas, la temper
     {
       kind: "choice",
       q: "¿Por qué se destila a vacío?",
-      options: ["Para que el líquido hierva a menor temperatura","Para que pese menos","Para que no haga falta condensador","Para aumentar la presión"],
+      options: ["Para que hierva más frío","Para que el vapor pese menos","Para que no haga falta condensador","Para aumentar la presión"],
       answer: 0,
       explain: "A menor presión el punto de ebullición baja, así el producto no se calienta tanto.",
     },
@@ -324,7 +324,7 @@ La torta pasa al secadero SD-512, a 100 mbar de vacío. Durante horas, la temper
     {
       kind: "choice",
       q: "Una etapa dice: «calentar hasta disolución completa y enfriar lentamente hasta 0–5 °C». ¿Qué operación es?",
-      options: ["Destilación","Cristalización por enfriamiento","Extracción","Secado"],
+      options: ["Destilación a presión atmosférica","Cristalización por enfriamiento","Extracción líquido-líquido","Secado"],
       answer: 1,
       explain: "Al enfriar baja la solubilidad y el producto cristaliza; las impurezas quedan en las aguas madres.",
     },

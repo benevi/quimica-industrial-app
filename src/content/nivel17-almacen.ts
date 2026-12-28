@@ -260,7 +260,7 @@ Por la tarde trasvasa disolvente ficticio SV-9 (H225) de un bidón a una lata de
     {
       kind: "choice",
       q: "Un API ha superado su fecha de reanálisis. ¿Se puede usar?",
-      options: ["Nunca","Solo si se reanaliza y cumple, según el procedimiento","Sí, sin más","Solo la mitad"],
+      options: ["Nunca: un API pasado de fecha de reanálisis se destruye siempre","Solo si se reanaliza y cumple, según el procedimiento","Sí, durante los seis meses de margen que da la norma","Solo la mitad"],
       answer: 1,
       explain: "La fecha de reanálisis obliga a volver a analizar; la de caducidad, en cambio, impide el uso.",
     },
@@ -329,7 +329,7 @@ Por la tarde trasvasa disolvente ficticio SV-9 (H225) de un bidón a una lata de
     {
       kind: "choice",
       q: "Suena la alarma de alta temperatura de la cámara de 2 a 8 °C. ¿Qué haces primero?",
-      options: ["Avisar según el procedimiento y anotar hora, lectura y lo que ves","Pasar todo el producto a otra cámara sin decir nada","Silenciar la alarma y esperar a que baje sola","Bajar la consigna del equipo para compensar"],
+      options: ["Avisar según el procedimiento y anotar hora, lectura y lo que ves","Pasar todo el producto a otra cámara cuanto antes y avisar después de acabar","Silenciar la alarma y esperar a que baje sola","Bajar la consigna del equipo para compensar"],
       answer: 0,
       explain: "Una excursión se investiga con procedimiento escrito (OMS, anexo 7, 18.40). Tú avisas y anotas; el traslado de emergencia y la evaluación los decide quien diga el SOP.",
     },

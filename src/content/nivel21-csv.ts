@@ -102,14 +102,14 @@ Un compañero ha hecho una hoja de Excel para calcular las cargas "porque es má
     {
       kind: "choice",
       q: "¿Se puede usar una hoja de cálculo personal para calcular cargas GMP?",
-      options: ["Sí, si está bien hecha","No, salvo que esté validada y controlada","Sí, si la revisa el supervisor","Sí, en el turno de noche"],
+      options: ["Sí, si las fórmulas están bien hechas","No, salvo que esté validada y controlada","Sí, si la revisa el supervisor cada turno","Sí, en el turno de noche"],
       answer: 1,
       explain: "Las herramientas que generan datos GMP deben estar validadas y controladas.",
     },
     {
       kind: "choice",
       q: "¿Qué documento define al principio lo que un sistema informatizado debe hacer?",
-      options: ["El informe de validación","La especificación de requisitos de usuario (URS)","El audit trail","La factura del proveedor"],
+      options: ["El informe de validación, que se escribe al empezar el proyecto","La especificación de requisitos de usuario (URS)","El contrato con el proveedor, con las funciones que se compran","La factura del proveedor"],
       answer: 1,
       explain: "La URS es el punto de partida del ciclo de vida: todo lo que se prueba después se compara con ella.",
     },
@@ -123,14 +123,14 @@ Un compañero ha hecho una hoja de Excel para calcular las cargas "porque es má
     {
       kind: "choice",
       q: "Una prueba de OQ falla. ¿Qué es correcto?",
-      options: ["Cambiar el resultado esperado para que coincida","Registrar una incidencia de prueba, analizar la causa, corregir y repetir","Saltarse la prueba","Borrar la evidencia"],
+      options: ["Cambiar el resultado esperado del protocolo para que coincida con lo que hace el sistema","Registrar una incidencia, buscar la causa, corregir y repetir","Saltarse la prueba y justificarlo en el informe final","Borrar la evidencia"],
       answer: 1,
       explain: "Las incidencias de prueba se documentan e investigan; el informe final las resume.",
     },
     {
       kind: "choice",
       q: "Sale una versión nueva del LIMS. ¿Cómo se implanta?",
-      options: ["Se instala en producción esa misma noche","Por control de cambios: evaluación de riesgo, pruebas en entorno de pruebas y aprobación de QA","La instala cada analista en su ordenador","No se puede actualizar nunca"],
+      options: ["El proveedor la instala en producción por la noche, porque ya la ha validado él antes de venderla","Por control de cambios: riesgo, pruebas en entorno de pruebas y aprobación de QA","La instala cada analista en su ordenador cuando le avisa informática","No se puede actualizar nunca"],
       answer: 1,
       explain: "Todo cambio en un sistema GMP pasa por control de cambios y se prueba fuera de producción.",
     },

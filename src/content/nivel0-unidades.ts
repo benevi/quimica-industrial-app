@@ -336,7 +336,7 @@ En la hoja de producción (*batch record*) las unidades aparecen en tres sitios:
     {
       kind: "choice",
       q: "Si el manómetro del reactor marca 0 barg, ¿qué presión hay dentro?",
-      options: ["Vacío total","La presión atmosférica, más o menos 1 bar absoluto","2 bar absolutos","No se puede saber"],
+      options: ["Vacío total: cero significa que no queda gas dentro","La atmosférica, más o menos 1 bar absoluto","2 bar absolutos, porque la escala empieza en 1","No se puede saber"],
       answer: 1,
       explain: "0 bar g significa igual que el ambiente, que es aproximadamente 1 bar absoluto.",
     },

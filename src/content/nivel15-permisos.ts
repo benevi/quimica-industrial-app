@@ -276,21 +276,21 @@ Lo que sigue describe una práctica habitual. Los impresos y los nombres exactos
     {
       kind: "choice",
       q: "¿Cuál es el último paso de la consignación antes de empezar el trabajo?",
-      options: ["Poner el candado","Verificar que no queda energía (intentar arrancar, presión cero, ausencia de tensión)","Firmar el permiso sin mirar","Abrir la brida"],
+      options: ["Poner el candado y la etiqueta con tu nombre y la fecha en el seccionador","Comprobar que no queda energía: arrancar, presión cero, sin tensión","Firmar el permiso y entregar la copia al jefe de turno","Abrir la brida"],
       answer: 1,
       explain: "Verificar confirma que el aislamiento funciona de verdad.",
     },
     {
       kind: "choice",
       q: "¿Qué se mide antes de entrar en un espacio confinado?",
-      options: ["Solo la temperatura","Oxígeno, gases inflamables y tóxicos","Nada","El pH"],
+      options: ["La temperatura y la humedad del interior","Oxígeno, gases inflamables y tóxicos","Solo el oxígeno, con el detector personal","El pH"],
       answer: 1,
       explain: "Falta de oxígeno, inflamables y tóxicos son los riesgos principales.",
     },
     {
       kind: "choice",
       q: "Mantenimiento va a cambiar una junta en la línea de carga del reactor R-101. El mecánico llega con prisa y dice que el permiso ya lo firmará luego su encargado. ¿Qué haces?",
-      options: ["Le dejas empezar si la línea está vacía y tú te quedas mirando","Le dejas empezar y avisas después a tu jefa de turno por teléfono","No entregas la línea hasta que el permiso tenga las firmas de las dos partes","Firmas tú en nombre de su encargado para no retrasar el trabajo"],
+      options: ["Le dejas empezar si la línea está vacía y despresurizada, y tú te quedas mirando","Le dejas empezar y avisas después a tu jefa de turno por teléfono","No entregas la línea hasta que el permiso tenga las dos firmas","Firmas tú en nombre de su encargado para no retrasar el trabajo"],
       answer: 2,
       explain: "Según la NTP 562, el responsable de ejecución no debe ordenar el inicio sin la autorización correctamente extendida, y lo esencial del sistema es la firma de las dos partes.",
     },
@@ -346,7 +346,7 @@ Lo que sigue describe una práctica habitual. Los impresos y los nombres exactos
     {
       kind: "choice",
       q: "Eres el vigilante en la boca del reactor. Tu compañero deja de contestar y lo ves caído en el fondo. No tienes equipo de respiración autónomo. ¿Qué haces?",
-      options: ["Bajas rápido a por él aguantando la respiración","Te asomas dentro para ver mejor qué le ha pasado","Das la alarma y tiras del cable desde fuera, sin entrar","Vas tú mismo a buscar ayuda a la sala de control"],
+      options: ["Bajas rápido a por él aguantando la respiración, porque es un momento","Te asomas dentro para ver mejor qué le ha pasado","Das la alarma y tiras del cable desde fuera, sin entrar","Vas tú mismo a buscar ayuda a la sala de control, que está cerca"],
       answer: 2,
       explain: "La NTP 340 indica que solo se penetra en la atmósfera peligrosa con equipo de respiración autónomo; si la víctima lleva arnés y cable, se la saca desde fuera cuanto antes y se pide ayuda.",
     },

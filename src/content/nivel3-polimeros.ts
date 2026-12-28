@@ -217,7 +217,7 @@ En la hoja de producción (*batch record*) y en los registros de mantenimiento v
     {
       kind: "choice",
       q: "Mantenimiento quiere cortar con soplete un tramo de tubería revestida de PTFE para cambiarlo rápido. ¿Qué riesgo propio del polímero hay?",
-      options: ["Ninguno: el PTFE no arde ni se descompone nunca","Que el PTFE se vuelva conductor y dé una descarga","Que el PTFE polimerice otra vez y tape la tubería","Humos de PTFE sobrecalentado: fiebre del humo de polímeros"],
+      options: ["Ninguno: el PTFE no arde ni se descompone nunca","Que el PTFE se vuelva conductor y dé una descarga","Que el PTFE fundido polimerice otra vez al enfriarse y tape la tubería","Humos del PTFE sobrecalentado: fiebre del humo de polímeros"],
       answer: 3,
       explain: "La OIT recoge casos de fiebre del humo de polímeros tras sobrecalentar PTFE, que además da gases fluorados. Se trabaja con el procedimiento y el permiso de mantenimiento.",
     },

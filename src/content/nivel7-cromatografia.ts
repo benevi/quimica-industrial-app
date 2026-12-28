@@ -111,7 +111,7 @@ Resultados IPC expresados en "% área" del material de partida o de impurezas.
     {
       kind: "choice",
       q: "En un cromatograma, ¿qué indica el área de un pico?",
-      options: ["Qué sustancia es","Cuánta cantidad hay","La temperatura","La presión"],
+      options: ["Qué sustancia es","Cuánta cantidad hay","Cuánto tarda en salir","La presión"],
       answer: 1,
       explain: "El tiempo de retención identifica; el área cuantifica.",
     },
@@ -125,7 +125,7 @@ Resultados IPC expresados en "% área" del material de partida o de impurezas.
     {
       kind: "choice",
       q: "Dos picos salen a 5,1 y 5,2 min solapados (Rs = 0,8). ¿Qué problema hay?",
-      options: ["Ninguno","No están separados: sus áreas no son fiables y no se cumpliría la idoneidad del sistema","El detector está apagado","La muestra está seca"],
+      options: ["Ninguno: basta con que el software integre cada pico por separado","No están separados: sus áreas no son fiables y no se cumple la idoneidad","Que el tiempo de retención es demasiado corto y hay que alargar el análisis","La muestra está seca"],
       answer: 1,
       explain: "Con Rs < 1,5 los picos se pisan y cada área incluye parte del otro.",
     },

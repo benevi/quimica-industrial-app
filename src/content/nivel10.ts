@@ -75,7 +75,7 @@ No aparece en la hoja de producción, pero todos los IPC (control en proceso, *i
       {
         kind: "choice",
         q: "¿Qué característica comprueba que otro analista, otro día y con otro equipo obtiene resultados equivalentes?",
-        options: ["Repetibilidad","Precisión intermedia","Especificidad","Robustez"],
+        options: ["Repetibilidad","Precisión intermedia","Especificidad del método","Robustez frente a cambios"],
         answer: 1,
         explain: "La repetibilidad es mismo analista y mismo día; la precisión intermedia añade esas variaciones dentro del laboratorio.",
       },

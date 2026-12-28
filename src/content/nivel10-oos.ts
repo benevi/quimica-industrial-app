@@ -283,14 +283,14 @@ Al revisar el lote, QA junta la hoja con el informe OOS, como pide ICH Q7 (6.72)
     {
       kind: "choice",
       q: "En la fase I de un OOS se comprueba que el analista usó el patrón equivocado. ¿Qué pasa con el resultado?",
-      options: ["Se queda como válido","Se invalida por error de laboratorio demostrado y se repite el análisis según el procedimiento","Se promedia con otro resultado","Se borra del sistema"],
+      options: ["Se queda como válido, porque el instrumento funcionaba bien y el método está validado","Se invalida por error de laboratorio demostrado y se repite","Se promedia con el resultado de una segunda muestra","Se borra del sistema"],
       answer: 1,
       explain: "Solo un error de laboratorio demostrable y documentado permite invalidar un resultado. Nunca se borra: queda registrado.",
     },
     {
       kind: "choice",
       q: "La especificación de una impureza es 0,15 % como máximo. En los últimos lotes salió entre 0,04 y 0,06 %, y hoy sale 0,11 %. ¿Qué es?",
-      options: ["Un OOS, porque ha subido mucho","Un resultado normal, porque cumple","Un OOT: cumple, pero rompe la tendencia","Un error de laboratorio seguro"],
+      options: ["Un OOS, porque ha subido mucho respecto a los lotes anteriores","Un resultado normal, porque cumple","Un OOT: cumple, pero rompe la tendencia","Un error de laboratorio seguro"],
       answer: 2,
       explain: "Está por debajo del límite, así que no es OOS, pero se sale de lo esperado por la serie anterior: es un resultado fuera de tendencia y se evalúa.",
     },
@@ -305,7 +305,7 @@ Al revisar el lote, QA junta la hoja con el informe OOS, como pide ICH Q7 (6.72)
     {
       kind: "choice",
       q: "Una analista obtiene un resultado inesperado y no ve ninguna explicación. ¿Qué debe hacer primero, según la guía de la FDA?",
-      options: ["Guardar las disoluciones, si son estables, y avisar al supervisor","Tirar las disoluciones y empezar el análisis desde cero","Repetir el análisis tres veces y quedarse con la media","Pedir al operador de planta una muestra nueva del lote"],
+      options: ["Guardar las disoluciones, si son estables, y avisar al supervisor","Tirar las disoluciones y empezar el análisis desde cero","Repetir el análisis tres veces seguidas y quedarse con la media de los resultados","Pedir al operador de planta una muestra nueva del lote"],
       answer: 0,
       explain: "La guía pide conservar las preparaciones para poner a prueba las hipótesis de error y avisar al supervisor, que empieza la evaluación de inmediato.",
     },
@@ -348,7 +348,7 @@ Al revisar el lote, QA junta la hoja con el informe OOS, como pide ICH Q7 (6.72)
     {
       kind: "choice",
       q: "Según EudraLex (capítulo 6, 6.35), ¿qué se hace si en el programa de estabilidad se confirma un OOS en lotes ya en el mercado?",
-      options: ["Se espera al siguiente punto de análisis por si mejora","Se promedia con los resultados anteriores del lote","Se anota en el informe anual y no se hace nada más","Se comunica a las autoridades competentes y se valora el impacto"],
+      options: ["Se espera al siguiente punto de análisis del programa por si el resultado mejora","Se promedia con los resultados anteriores del lote","Se anota en el informe anual y no se hace nada más","Se comunica a las autoridades y se valora el impacto"],
       answer: 3,
       explain: "El apartado 6.35 pide investigar y comunicar a las autoridades todo OOS confirmado o tendencia negativa importante que afecte a lotes liberados, y valorar el impacto según el capítulo 8.",
     },

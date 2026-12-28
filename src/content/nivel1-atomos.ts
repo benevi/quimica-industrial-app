@@ -387,7 +387,7 @@ Al revisar la lista de materiales encuentra «(NH₄)₂SO₄». Cuenta: 2 nitr�
     {
       kind: "choice",
       q: "Tras una hidrogenación con Pd/C, la hoja exige filtrar por cartucho y enviar una muestra para analizar paladio. ¿Por qué?",
-      options: ["Porque el paladio es un ion de agua dura que sube la conductividad","Porque el paladio cambia el número atómico del producto","Porque el paladio es un catalizador añadido a propósito y la ICH Q3D lo limita como impureza elemental","Porque el paladio es un gas noble que se escapa al filtrar"],
+      options: ["Porque el paladio es un ion de agua dura que sube la conductividad","Porque el paladio que quede cambia el número atómico del producto y su fórmula","Porque es el catalizador y la ICH Q3D lo limita como impureza elemental","Porque el paladio es un gas noble que se escapa al filtrar"],
       answer: 2,
       explain: "La guía ICH Q3D pone el paladio en la clase 2B y pide evaluarlo cuando se añade a propósito, como un catalizador. Su exposición diaria permitida por vía oral es de 100 µg al día.",
     },

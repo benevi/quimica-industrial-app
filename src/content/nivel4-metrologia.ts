@@ -260,7 +260,7 @@ Meses más tarde, la calibración anual de la WS-205 encuentra un error de +0,08
     {
       kind: "choice",
       q: "Una sonda sale fuera de tolerancia en su calibración. Además de ajustarla, ¿qué hay que hacer?",
-      options: ["Nada más","Evaluar el impacto en los datos y lotes medidos desde la última calibración correcta","Cambiar la fecha de la etiqueta","Seguir usándola hasta la próxima"],
+      options: ["Nada más: con el ajuste ya queda bien para los lotes que vienen","Evaluar el impacto en los datos y lotes medidos desde la última calibración buena","Acortar el periodo de calibración y poner la etiqueta con la fecha nueva","Seguir usándola hasta la próxima"],
       answer: 1,
       explain: "Si la sonda medía mal, los lotes fabricados con ella pueden estar afectados: se abre una desviación.",
     },

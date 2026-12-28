@@ -272,14 +272,14 @@ El estado del lote no lo cambia producción: lo cambia calidad, en la etiqueta y
     {
       kind: "choice",
       q: "Los análisis cumplen pero la hoja tiene firmas que faltan. ¿Se puede liberar?",
-      options: ["Sí, lo importante es el análisis","No, hasta que la hoja esté completa y revisada","Sí, si lo dice producción","Solo la mitad del lote"],
+      options: ["Sí: lo importante es el análisis, y las firmas se completan después","No, hasta que la hoja esté completa y revisada","Sí, si lo autoriza producción","Solo la mitad del lote"],
       answer: 1,
       explain: "La liberación exige que toda la documentación esté completa y conforme.",
     },
     {
       kind: "choice",
       q: "¿Quién firma la liberación del lote de API?",
-      options: ["El operador","El jefe de producción","La unidad de calidad (QA)","El cliente"],
+      options: ["El operador que envasa","El jefe de producción","La unidad de calidad (QA)","El cliente"],
       answer: 2,
       explain: "La decisión de liberación es responsabilidad de la unidad de calidad.",
     },
@@ -293,14 +293,14 @@ El estado del lote no lo cambia producción: lo cambia calidad, en la etiqueta y
     {
       kind: "choice",
       q: "Hay un pedido urgente y el jefe de producción quiere liberar el API porque «los análisis están bien». ¿Puede?",
-      options: ["Sí, si firma también el jefe de turno","Sí, si el cliente ha pedido el certificado","No: liberar un API es responsabilidad de la unidad de calidad y no se delega","No, salvo que el lote sea de un intermedio"],
+      options: ["Sí, si firma también el jefe de turno y queda constancia de la urgencia en la hoja del lote","Sí, si el cliente ha pedido el certificado","No: liberar un API es de la unidad de calidad y no se delega","No, salvo que el lote sea de un intermedio"],
       answer: 2,
       explain: "ICH Q7 2.22, punto 1: liberar o rechazar todos los API es una responsabilidad de la unidad de calidad que no se delega; el Q&A 2.1 añade que quien decide no tiene funciones de producción.",
     },
     {
       kind: "choice",
       q: "Un certificado de análisis pone «Impurezas totales: cumple» aunque el ensayo da un número. ¿Qué falta según ICH Q7 11.42?",
-      options: ["La firma del operador que tomó la muestra","El resultado numérico obtenido, junto al límite de aceptación","La fecha de fabricación del lote","El nombre del analista y su número de empleado"],
+      options: ["La firma del operador que tomó la muestra y la hora de la toma","El resultado numérico, junto al límite de aceptación","La fecha de fabricación del lote","El nombre del analista y su número de empleado"],
       answer: 1,
       explain: "ICH Q7 11.42: cada ensayo con su límite y el resultado numérico si el ensayo es numérico; la fecha de fabricación es útil, pero la guía no la exige.",
     },

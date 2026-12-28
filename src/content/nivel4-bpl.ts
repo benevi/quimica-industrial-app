@@ -229,7 +229,7 @@ Nunca se anota un resultado que no te ha comunicado el laboratorio ni el que «s
     {
       kind: "choice",
       q: "¿Las BPL (GLP de la OCDE) son las normas del laboratorio de control de calidad de una planta de API?",
-      options: ["Sí","No: el laboratorio de QC sigue las GMP (ICH Q7, capítulo 11); las BPL son para estudios no clínicos de seguridad","Solo en EE. UU.","Solo en microbiología"],
+      options: ["Sí: el laboratorio de QC de una planta de API trabaja siempre según las BPL de la OCDE","No: el QC sigue las GMP (ICH Q7, cap. 11); las BPL son para estudios no clínicos","Solo en EE. UU., donde la FDA exige BPL a los laboratorios de control de calidad","Solo en microbiología"],
       answer: 1,
       explain: "Es una confusión frecuente: GLP y GMP son sistemas distintos con fines distintos.",
     },

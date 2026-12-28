@@ -271,7 +271,7 @@ Nunca se anota el valor esperado: se anota lo medido.
     {
       kind: "choice",
       q: "¿Para qué sirve el blanco en una valoración?",
-      options: ["Para limpiar la bureta","Para restar lo que consumen el disolvente y los reactivos sin muestra","Para calibrar la balanza","Para cambiar de indicador"],
+      options: ["Para comprobar que la bureta está limpia, no gotea y marca bien el cero","Para restar lo que gastan disolvente y reactivos sin muestra","Para calibrar el valorante antes de cada serie de muestras","Para cambiar de indicador"],
       answer: 1,
       explain: "El volumen del blanco se resta del gasto de la muestra.",
     },

@@ -130,14 +130,14 @@ En el laboratorio de planta, la solución de HCl 1 M para ajustar pH en el contr
     {
       kind: "choice",
       q: "¿Qué es un patrón de referencia primario?",
-      options: ["Cualquier reactivo del laboratorio","Un material de pureza muy alta y conocida, por ejemplo de una farmacopea","La primera muestra del lote","Un disolvente para HPLC"],
+      options: ["Cualquier reactivo de calidad para análisis con su certificado del proveedor","Un material de pureza muy alta y conocida, por ejemplo de una farmacopea","La primera muestra del primer lote validado, que se guarda como referencia","Un disolvente para HPLC"],
       answer: 1,
       explain: "Es la referencia con la que se compara todo lo demás.",
     },
     {
       kind: "choice",
       q: "¿Qué es un patrón de trabajo (secundario)?",
-      options: ["Un patrón sin ningún control","Un patrón caracterizado frente a uno primario que se usa en el día a día","El primer lote de producción","Un reactivo de calidad técnica"],
+      options: ["Un patrón comprado a la farmacopea que se usa sin comprobarlo, tal como llega del proveedor","Un patrón caracterizado frente a uno primario, para el uso diario","El primer lote de producción","Un reactivo de calidad técnica que el laboratorio prepara y valora él mismo"],
       answer: 1,
       explain: "Ahorra patrón primario y mantiene la trazabilidad, porque se calibra frente a él.",
     },

@@ -66,7 +66,7 @@ Fecha de fabricación, fecha de reanálisis y condiciones de almacenamiento en l
     {
       kind: "choice",
       q: "Un API supera su fecha de reanálisis. ¿Qué se hace?",
-      options: ["Se tira siempre","Se vuelve a analizar; si cumple, puede usarse según el procedimiento","Se usa igualmente sin más","Se cambia la etiqueta"],
+      options: ["Se destruye siempre, porque ha caducado y ya no se puede usar","Se reanaliza; si cumple, se usa según el procedimiento","Se usa igualmente durante un mes de margen","Se cambia la etiqueta"],
       answer: 1,
       explain: "Para los API, el periodo de reanálisis permite reanalizar y seguir usándolo si cumple.",
     },
@@ -81,7 +81,7 @@ Fecha de fabricación, fecha de reanálisis y condiciones de almacenamiento en l
     {
       kind: "choice",
       q: "Envasando un lote faltan bolsas del código aprobado y en el almacén hay otras de otro proveedor, «iguales pero más finas». ¿Qué haces?",
-      options: ["Las usas, porque una bolsa es una bolsa","Paras y avisas: cambiar el envase pasa por control de cambios","Las usas y lo apuntas al final del turno","Pones dos bolsas finas en vez de una gruesa"],
+      options: ["Las usas, porque una bolsa es una bolsa si el material es el mismo","Paras y avisas: cambiar el envase va por control de cambios","Las usas y lo apuntas en la hoja al final del turno","Pones dos bolsas finas en vez de una gruesa"],
       answer: 1,
       explain: "Los datos de estabilidad cubren el envase estudiado; una bolsa de plástico deja pasar agua y otra más fina puede proteger menos. Lo decide Calidad mediante control de cambios.",
     },

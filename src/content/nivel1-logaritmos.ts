@@ -257,7 +257,7 @@ Turno de mañana en el reactor vitrificado R-501, con tolueno y el intermedio fi
     {
       kind: "choice",
       q: "Un compañero calcula el pH de [H⁺] = 0,001 mol/L y le sale 6,91. ¿Qué ha pasado?",
-      options: ["Ha usado la tecla ln en vez de log: el pH correcto es 3","La disolución es casi neutra","Ha olvidado pasar a kelvin","Ha usado la tecla 10ˣ en vez de log"],
+      options: ["Ha usado ln en vez de log: el pH correcto es 3","La disolución es casi neutra, porque 0,001 es muy poco ácido","Ha olvidado pasar la concentración a mol/m³","Ha usado la tecla 10ˣ en vez de log"],
       answer: 0,
       explain: "−ln 0,001 = 6,91, porque ln x = 2,303 × log x. El pH se calcula con log: −log 0,001 = 3.",
     },

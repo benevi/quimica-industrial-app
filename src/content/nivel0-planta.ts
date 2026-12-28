@@ -228,7 +228,7 @@ Dos semanas después, la unidad de calidad revisa la hoja completa, el certifica
     {
       kind: "choice",
       q: "¿Qué departamento decide si un lote de API se libera?",
-      options: ["Producción","Mantenimiento","Garantía de calidad (QA)","Almacén"],
+      options: ["Producción, con la firma del jefe de turno","Mantenimiento, si el equipo estaba cualificado","Garantía de calidad (QA)","Almacén"],
       answer: 2,
       explain: "QA revisa la documentación y los resultados y toma la decisión de liberación.",
     },
@@ -242,7 +242,7 @@ Dos semanas después, la unidad de calidad revisa la hoja completa, el certifica
     {
       kind: "choice",
       q: "¿Qué diferencia hay entre control de calidad (QC) y garantía de calidad (QA)?",
-      options: ["Son lo mismo","QC analiza las muestras en el laboratorio; QA revisa documentos, gestiona desviaciones y libera los lotes","QA analiza y QC libera","QC es el departamento de mantenimiento"],
+      options: ["Son lo mismo con dos nombres: uno se usa en España y el otro en EE. UU.","QC analiza muestras; QA revisa documentos, desviaciones y libera","QA analiza las muestras en el laboratorio y QC libera los lotes","QC es el departamento de mantenimiento"],
       answer: 1,
       explain: "QC genera los resultados analíticos; QA vigila el sistema de calidad y toma la decisión de liberación.",
     },

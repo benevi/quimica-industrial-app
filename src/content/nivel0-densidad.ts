@@ -342,7 +342,7 @@ Al acabar, la báscula del reactor marca el tolueno más la sosa. Ves dos capas 
     {
       kind: "choice",
       q: "Te piden medir la densidad de una muestra con un areómetro. ¿Qué haces?",
-      options: ["Leo la escala en cuanto lo meto y anoto solo el número que marca","Lo empujo hasta el fondo de la probeta para que la lectura sea estable","Mido y anoto la temperatura, espero a que flote quieto y leo con el ojo a la altura","Agito la muestra con el areómetro dentro para quitarle las burbujas"],
+      options: ["Leo la escala en cuanto lo meto y anoto solo el número que marca","Lo empujo hasta el fondo de la probeta y lo suelto, para que la lectura se estabilice antes","Anoto la temperatura, espero a que flote quieto y leo con el ojo a la altura","Agito la muestra con el areómetro dentro para quitarle las burbujas"],
       answer: 2,
       explain: "Sin temperatura la lectura no vale; el areómetro debe flotar libre, sin tocar paredes ni fondo, y se lee con el ojo al nivel de la superficie, donde diga el procedimiento.",
     },

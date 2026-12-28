@@ -281,7 +281,7 @@ Comprobación de presiones diferenciales, temperatura y humedad de la sala antes
     {
       kind: "choice",
       q: "¿Por qué la sala más limpia tiene más presión que el pasillo?",
-      options: ["Para que la puerta cierre mejor","Para que el aire salga de ella y no entre suciedad del pasillo","Para que haga menos ruido","No tiene más presión"],
+      options: ["Para que las puertas cierren solas y no se queden abiertas al pasar","Para que el aire salga de ella y no entre suciedad del pasillo","Para que el aire filtrado se renueve más veces por hora","No tiene más presión"],
       answer: 1,
       explain: "El aire siempre va de mayor a menor presión.",
     },
@@ -295,7 +295,7 @@ Comprobación de presiones diferenciales, temperatura y humedad de la sala antes
     {
       kind: "choice",
       q: "¿Qué muestra una placa de contacto?",
-      options: ["Las partículas del aire","Los microorganismos de la superficie, guante o ropa sobre la que se apoya","La presión de la sala","La temperatura"],
+      options: ["Las partículas del aire que se depositan sobre la placa durante unas horas","Los microorganismos de la superficie, guante o ropa donde se apoya","Las partículas no viables de la superficie, contadas con microscopio","La temperatura"],
       answer: 1,
       explain: "Se apoya el agar sobre la superficie, se incuba y se cuentan las colonias.",
     },
@@ -349,7 +349,7 @@ Comprobación de presiones diferenciales, temperatura y humedad de la sala antes
     {
       kind: "choice",
       q: "Tu planta fabrica un API no estéril. Un compañero dice que la sala de envasado tiene que ser de grado A porque lo dice ICH Q7. ¿Qué le respondes?",
-      options: ["ICH Q7 no usa grados: pide controlar el aire según la etapa, sobre todo donde el API queda expuesto","Tiene razón: ICH Q7 exige grado A en el envasado de cualquier principio activo","ICH Q7 exige grado D en toda la planta, también en la síntesis con equipos cerrados","ICH Q7 no dice nada de salas, ventilación ni zonas para las etapas finales"],
+      options: ["ICH Q7 no usa grados: pide controlar el aire según la etapa, sobre todo con el API expuesto","Tiene razón: ICH Q7 exige grado A en el envasado de cualquier principio activo, estéril o no","ICH Q7 exige grado D en toda la planta, también en la síntesis con equipos cerrados","ICH Q7 no dice nada de salas, ventilación ni zonas para las etapas finales"],
       answer: 0,
       explain: "Los grados son del anexo 1, para productos estériles. ICH Q7 (4.21) pide ventilación y filtración según la etapa y atención especial donde el API está expuesto; la clasificación concreta la decide la empresa.",
     },

@@ -301,7 +301,7 @@ En la hoja de producción (*batch record*) verás, en cada paso con muestreo, qu
     {
       kind: "choice",
       q: "¿Por qué se purga la válvula tomamuestras antes de tomar la muestra?",
-      options: ["Para limpiar el vial","Porque el líquido estancado en la válvula no representa lo que hay en el reactor","Para enfriar la muestra","No hace falta"],
+      options: ["Para limpiar el vial con el mismo líquido antes de llenarlo","Porque lo que queda parado en la válvula no representa el reactor","Para enfriar la muestra y que no se evapore el disolvente","No hace falta"],
       answer: 1,
       explain: "El líquido parado en la tubería puede ser de antes o estar a otra temperatura.",
     },
@@ -315,14 +315,14 @@ En la hoja de producción (*batch record*) verás, en cada paso con muestreo, qu
     {
       kind: "choice",
       q: "Vas a muestrear un disolvente inflamable de un bidón. ¿Qué precaución es imprescindible?",
-      options: ["Ninguna","Puesta a tierra y útiles antichispas, con el EPI indicado","Hacerlo deprisa y sin EPI","Calentar el bidón para que salga mejor"],
+      options: ["Hacerlo al aire libre, fuera de la nave, para que los vapores se dispersen","Puesta a tierra, útiles antichispas y el EPI indicado","Hacerlo deprisa, para que se evapore poco disolvente","Calentar el bidón para que salga mejor"],
       answer: 1,
       explain: "La electricidad estática puede encender los vapores; la puesta a tierra la descarga.",
     },
     {
       kind: "choice",
       q: "¿Qué riesgo tiene una muestra compuesta?",
-      options: ["Ninguno","Puede ocultar que un recipiente concreto es defectuoso","Es siempre más pequeña","No se puede analizar"],
+      options: ["Que pesa más y el laboratorio necesita más tiempo","Puede ocultar que un recipiente concreto es defectuoso","Que da siempre un resultado más bajo que la media","No se puede analizar"],
       answer: 1,
       explain: "Al mezclar, un recipiente malo se diluye entre los buenos.",
     },

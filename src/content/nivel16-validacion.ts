@@ -251,7 +251,7 @@ Nunca se rellena un dato después «de memoria» ni se repite una muestra sin qu
     {
       kind: "choice",
       q: "¿Por qué no se pueden cambiar los rangos de la hoja aunque «funcione»?",
-      options: ["Por tradición","Porque son los que se demostraron en la validación; fuera de ellos no hay garantía","Porque lo dice el supervisor","Porque el software no deja"],
+      options: ["Porque los rangos vienen del proveedor del equipo y lo cubre su garantía","Porque son los que se demostraron en la validación; fuera de ellos no hay garantía","Porque lo dice el supervisor y solo él puede autorizar el cambio","Porque el software no deja"],
       answer: 1,
       explain: "La validación solo cubre lo que se probó. Cambiarlo requiere control de cambios.",
     },

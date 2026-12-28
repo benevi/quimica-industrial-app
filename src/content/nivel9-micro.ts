@@ -273,14 +273,14 @@ Identificación del agua usada (punto de uso), cumplimiento de su análisis y ti
     {
       kind: "choice",
       q: "¿Se eliminan las endotoxinas al matar las bacterias?",
-      options: ["Sí, siempre","No: siguen ahí y producen fiebre","Solo con alcohol","Solo con frío"],
+      options: ["Sí: al morir la bacteria, sus restos se destruyen con ella","No: siguen ahí y producen fiebre","Solo con alcohol al 70 %, que las desnaturaliza","Solo con frío"],
       answer: 1,
       explain: "Las endotoxinas resisten la esterilización habitual.",
     },
     {
       kind: "choice",
       q: "¿Qué etapas de un API de síntesis química necesitan más control microbiológico?",
-      options: ["Las primeras reacciones en disolventes orgánicos","Las etapas finales con agua, el envasado y los API destinados a inyectables","Ninguna","Solo el almacén de disolventes"],
+      options: ["Las primeras reacciones en disolventes orgánicos, que son las más largas","Las etapas finales con agua, el envasado y los API para inyectables","Ninguna: la síntesis química es estéril","Solo el almacén de disolventes"],
       answer: 1,
       explain: "Los disolventes y temperaturas de síntesis no favorecen a los microbios; el agua y la exposición final sí.",
     },

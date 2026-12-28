@@ -257,7 +257,7 @@ Nunca se escribe un número de lote de memoria: se copia de la etiqueta que tien
     {
       kind: "choice",
       q: "¿Quién decide que un lote de API se puede enviar al cliente?",
-      options: ["El operador","Calidad (liberación del lote)","El transportista","El cliente"],
+      options: ["El operador que envasa","Calidad (liberación del lote)","El jefe de almacén, con el pedido","El cliente"],
       answer: 1,
       explain: "Calidad libera el lote tras revisar el registro y los análisis.",
     },

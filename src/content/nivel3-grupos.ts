@@ -273,7 +273,7 @@ En la hoja de producción (*batch record*) de etapas con estos reactivos verás 
     {
       kind: "choice",
       q: "¿Por qué los bidones de THF llevan fecha de apertura y control?",
-      options: ["Porque cambian de color","Porque los éteres pueden formar peróxidos explosivos al envejecer","Porque se congelan","Por estética"],
+      options: ["Porque el THF absorbe agua y se vuelve inflamable con el tiempo","Porque los éteres pueden formar peróxidos explosivos al envejecer","Porque se congela en invierno y hay que gastarlo antes","Por estética"],
       answer: 1,
       explain: "Los éteres como THF forman peróxidos con el aire y la luz; se controla el tiempo desde la apertura y el estabilizante.",
     },
@@ -311,7 +311,7 @@ En la hoja de producción (*batch record*) de etapas con estos reactivos verás 
     {
       kind: "choice",
       q: "La hoja pide lavar con bicarbonato una disolución del producto en acetato de etilo. Un compañero quiere usar sosa 4 M porque lava mejor. ¿Qué le dices?",
-      options: ["Que sí, porque la sosa y el bicarbonato son bases y da igual cuál","Que no: la sosa saponifica el acetato de etilo y cambiarlo es un control de cambios","Que sí, siempre que la sosa se añada en caliente para acabar antes","Que no, porque la sosa reacciona con el agua y desprende hidrógeno"],
+      options: ["Que sí, porque la sosa y el bicarbonato son bases y lavan lo mismo, solo que la sosa más deprisa","Que no: la sosa saponifica el acetato de etilo; cambiarlo es un control de cambios","Que sí, siempre que la sosa se añada en caliente para acabar antes","Que no, porque la sosa reacciona con el agua y desprende hidrógeno"],
       answer: 1,
       explain: "Los ésteres se hidrolizan con bases fuertes: la sosa consume el disolvente y forma acetato de sodio y etanol. El reactivo del lavado lo fija la hoja.",
     },
@@ -325,7 +325,7 @@ En la hoja de producción (*batch record*) de etapas con estos reactivos verás 
     {
       kind: "choice",
       q: "Encuentras en el almacén un bidón de THF abierto hace mucho tiempo, sin fecha de apertura. ¿Qué haces?",
-      options: ["Lo usas en la siguiente carga para que no caduque más","Lo destilas para quitarle el agua y el estabilizante","Lo agitas fuerte para mezclar bien el estabilizante","No lo usas ni lo fuerzas, lo apartas y avisas según el procedimiento"],
+      options: ["Lo usas en la siguiente carga para que no caduque más","Lo destilas para quitarle el agua y el estabilizante antes de usarlo","Lo agitas fuerte para mezclar bien el estabilizante","No lo usas ni lo fuerzas: lo apartas y avisas"],
       answer: 3,
       explain: "Los éteres forman peróxidos al guardarse (EUH019 en el THF). La NTP 479 pide precaución al abrir recipientes largo tiempo cerrados; la decisión es del responsable.",
     },
@@ -346,7 +346,7 @@ En la hoja de producción (*batch record*) de etapas con estos reactivos verás 
     {
       kind: "choice",
       q: "¿Por qué el metanol, el etanol y el isopropanol son H225 y no H224?",
-      options: ["Porque su punto de inflamación es menor de 23 °C pero hierven por encima de 35 °C","Porque son tóxicos y la toxicidad baja la categoría de inflamable","Porque se mezclan con agua y el agua los vuelve menos inflamables","Porque su punto de inflamación es mayor de 60 °C y apenas arden"],
+      options: ["Su punto de inflamación es menor de 23 °C, pero hierven por encima de 35 °C","Porque son tóxicos, y la toxicidad baja la categoría de inflamable en el CLP","Porque se mezclan con agua y el agua los vuelve menos inflamables","Porque su punto de inflamación es mayor de 60 °C y apenas arden"],
       answer: 0,
       explain: "Según el CLP, la categoría 1 (H224) exige además hervir a 35 °C o menos. Estos alcoholes hierven a 65, 78 y 82 °C: categoría 2, H225.",
     },

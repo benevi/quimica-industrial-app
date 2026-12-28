@@ -220,7 +220,7 @@ Al final del lote, en el secadero SD-418, revisa que la etiqueta del producto ll
     {
       kind: "choice",
       q: "Un compañero trae un bidón rotulado «lejía de sosa» para el lavado que la hoja describe como «hidróxido de sodio en disolución». ¿Qué haces?",
-      options: ["Lo rechazas, porque lejía es siempre hipoclorito de sodio","Compruebas en la etiqueta que es NaOH y su CAS, porque lejía de sosa es hidróxido de sodio","Lo aceptas sin mirar, porque cualquier lejía sirve para lavar","Lo mezclas con hipoclorito para tener las dos cosas en el mismo bidón"],
+      options: ["Lo rechazas, porque lejía es siempre hipoclorito de sodio, sea cual sea la etiqueta","Miras en la etiqueta que es NaOH y su CAS: lejía de sosa es hidróxido de sodio","Lo aceptas sin mirar, porque cualquier lejía sirve para lavar","Lo mezclas con hipoclorito para tener las dos cosas en el mismo bidón"],
       answer: 1,
       explain: "La ficha ICSC 0360 recoge «lejía de sosa» como sinónimo del hidróxido de sodio, mientras que «lejía» a secas es hipoclorito (ICSC 0482). Un rótulo a mano no basta: se comprueban la fórmula y el CAS de la etiqueta.",
     },

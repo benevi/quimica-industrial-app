@@ -236,7 +236,7 @@ A las 05:40 llega el resultado: 0,6 % de disolvente frente a un límite de ejemp
     {
       kind: "choice",
       q: "Una muestra para medir agua (KF) se deja abierta 30 minutos. ¿Qué pasará probablemente?",
-      options: ["Nada","El resultado de agua saldrá más alto que el real","Saldrá más bajo","La muestra se evaporará"],
+      options: ["Nada, si el vial se vuelve a cerrar antes de llevarlo al laboratorio","El agua saldrá más alta que la real","El agua saldrá más baja, porque se evapora la que había","La muestra se evaporará"],
       answer: 1,
       explain: "Muchos productos absorben humedad del aire; por eso se usan envases herméticos.",
     },
@@ -326,7 +326,7 @@ A las 05:40 llega el resultado: 0,6 % de disolvente frente a un límite de ejemp
     {
       kind: "choice",
       q: "Un compañero apunta la hora y el peso de la muestra en un papelito y los pasa a la hoja al final del turno. ¿Qué principio falla sobre todo?",
-      options: ["Disponible, porque la hoja está en el archivo","Duradero, porque el papel de la hoja es bueno","Original y contemporáneo: no es el primer registro ni a tiempo","Legible, porque el papelito tiene buena letra"],
+      options: ["Disponible, porque la hoja está en el archivo","Duradero, porque el papelito se puede perder o borrar con el roce","Original y contemporáneo: no es el primer registro ni a tiempo","Legible, porque el papelito tiene buena letra"],
       answer: 2,
       explain: "La guía de PIC/S prohíbe los registros temporales como trozos de papel: el dato debe anotarse en el registro oficial en el momento.",
     },

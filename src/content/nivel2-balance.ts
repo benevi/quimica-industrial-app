@@ -293,7 +293,7 @@ En la hoja de producción (*batch record*) del lote verás, al final de cada eta
     {
       kind: "choice",
       q: "El rendimiento sale del 104 %. ¿Qué es lo más probable?",
-      options: ["Una reacción excelente","El producto está húmedo o hay un error de pesada o de cálculo","Se ha creado materia","Nada, se anota y se sigue"],
+      options: ["Que la reacción ha ido mejor de lo previsto en el laboratorio","Producto húmedo, o un error de pesada o de cálculo","Se ha creado materia","Nada: se anota el 104 % y se sigue"],
       answer: 1,
       explain: "No se puede obtener más que el teórico. Hay que revisar y comunicar.",
     },

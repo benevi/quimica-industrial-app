@@ -311,14 +311,14 @@ Se anota lo que marca el instrumento en el momento, no lo que debería marcar.
     {
       kind: "choice",
       q: "¿Por qué se abre despacio el vapor en una línea fría?",
-      options: ["Para ahorrar","Para evitar el golpe de ariete por el condensado acumulado","Porque lo dice el fabricante sin motivo","Para que suene menos"],
+      options: ["Para ahorrar vapor mientras se calienta la tubería","Para evitar el golpe de ariete del condensado","Porque lo dice el fabricante de la válvula para que dure más","Para que suene menos"],
       answer: 1,
       explain: "El vapor que choca con condensado provoca golpes violentos que pueden romper tuberías.",
     },
     {
       kind: "choice",
       q: "¿Por qué se limita la diferencia de temperatura en un reactor vitrificado?",
-      options: ["Para que caliente más rápido","Porque un choque térmico puede romper el vidrio","Para ahorrar vapor","No se limita"],
+      options: ["Para que caliente más deprisa, porque el vidrio conduce mejor con poca diferencia","Porque un choque térmico puede romper el vidrio","Para ahorrar vapor en la camisa","No se limita"],
       answer: 1,
       explain: "El vitrificado es frágil ante cambios bruscos de temperatura.",
     },

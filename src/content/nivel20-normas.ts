@@ -121,7 +121,7 @@ Una inspección revisa el sistema de cromatografía del laboratorio. Pide ver el
     {
       kind: "choice",
       q: "Un cromatograma se guarda solo como PDF y se borran los datos crudos. ¿Qué problema hay?",
-      options: ["Ninguno, el PDF es legible","Se pierde el registro dinámico: ya no se puede reprocesar ni revisar su audit trail","El PDF ocupa más","Solo es un problema en EE. UU."],
+      options: ["Ninguno: el PDF es legible, está firmado y no se puede modificar","Se pierde el registro dinámico: no se puede reprocesar ni revisar el audit trail","Que el PDF ocupa más espacio y hay que comprimirlo antes de archivarlo","Solo es un problema en EE. UU."],
       answer: 1,
       explain: "El original es el dato electrónico completo con sus metadatos; un PDF es una copia estática incompleta.",
     },

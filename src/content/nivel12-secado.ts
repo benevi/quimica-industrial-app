@@ -241,14 +241,14 @@ Tres horas después, la segunda muestra da 0,4 %. Cumple. Enfrías el producto p
     {
       kind: "choice",
       q: "¿Por qué se seca a vacío?",
-      options: ["Para que el disolvente se evapore a menor temperatura y no dañar el producto","Para que pese más","Porque es obligatorio por ley","Para enfriar el producto"],
+      options: ["Para que el disolvente se evapore más frío y no dañar el producto","Para que el producto pese más al final del secado, porque retiene el agua","Porque así se seca sin necesidad de calentar la camisa","Para enfriar el producto"],
       answer: 0,
       explain: "Con vacío el disolvente hierve a menos temperatura, así el API no se degrada.",
     },
     {
       kind: "choice",
       q: "La especificación es LOD ≤ 0,5 % y la muestra da 0,8 %. ¿Qué haces?",
-      options: ["Descargar el producto","Seguir secando y tomar otra muestra según la hoja","Anotar 0,5 %","Subir la temperatura al máximo"],
+      options: ["Descargar el producto y terminar de secarlo en bandejas","Seguir secando y tomar otra muestra según la hoja","Anotar 0,5 %","Subir la temperatura al máximo"],
       answer: 1,
       explain: "Aún no se ha alcanzado el punto final. Se sigue con los parámetros aprobados.",
     },

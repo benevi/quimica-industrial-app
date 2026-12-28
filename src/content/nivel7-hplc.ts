@@ -246,7 +246,7 @@ IPC (control en proceso, *in-process control*) de reacción y de pureza; en el C
     {
       kind: "choice",
       q: "¿Qué es la columna C18 de fase reversa?",
-      options: ["Una columna que retiene más lo poco polar","Una columna para gases","Un tipo de detector","Una bomba"],
+      options: ["Una columna que retiene más lo poco polar","Una columna capilar para cromatografía de gases","Un detector de diodos que mide a 18 longitudes de onda","Una bomba"],
       answer: 0,
       explain: "Su fase estacionaria es apolar: retiene más las moléculas poco polares.",
     },
@@ -282,7 +282,7 @@ IPC (control en proceso, *in-process control*) de reacción y de pureza; en el C
     {
       kind: "choice",
       q: "Tomas a las 10:00 la muestra de IPC por HPLC y a las 11:00 preguntas por qué no hay resultado. ¿Qué respuesta es correcta?",
-      options: ["Que el HPLC tarda un minuto y algo falla","Que solo se espera por la firma del supervisor","Que se puede inyectar ya sin hacer la idoneidad","Que preparar, equilibrar, inyectar y revisar lleva horas"],
+      options: ["Que el HPLC tarda un minuto y algo falla","Que solo se espera por la firma del supervisor, que revisa todos los resultados","Que se puede inyectar ya sin hacer la idoneidad","Que preparar, equilibrar, inyectar y revisar lleva horas"],
       answer: 3,
       explain: "La muestra se prepara, la columna se equilibra, se inyectan blanco, idoneidad, patrones y muestra, y una segunda persona revisa. Saltarse la idoneidad invalida el resultado.",
     },

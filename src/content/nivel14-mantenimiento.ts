@@ -262,14 +262,14 @@ Si te equivocas al anotar, se corrige como siempre: una raya que deje leer lo an
     {
       kind: "choice",
       q: "Cambiar una junta de PTFE (politetrafluoroetileno) por una de otro material 'porque había' es…",
-      options: ["Un cambio igual por igual","Un cambio que requiere control de cambios y evaluación","Correcto siempre","Mantenimiento predictivo"],
+      options: ["Un cambio igual por igual, porque la junta tiene la misma medida","Un cambio que requiere control de cambios y evaluación","Correcto siempre","Mantenimiento correctivo normal, que solo se anota en la orden de trabajo"],
       answer: 1,
       explain: "Un material distinto puede reaccionar con el producto o el disolvente: hay que evaluarlo.",
     },
     {
       kind: "choice",
       q: "Tras una reparación, ¿qué pasa antes de volver a usar el equipo?",
-      options: ["Nada, se usa","Se limpia, se comprueba y Producción lo acepta (y Calidad si aplica)","Solo se pinta","Se espera una semana"],
+      options: ["Nada: si mantenimiento cierra la orden de trabajo, se puede usar","Se limpia, se comprueba y Producción lo acepta (y Calidad si aplica)","Solo se pinta","Se hace un lote de prueba y se libera si sale bien"],
       answer: 1,
       explain: "La aceptación evita usar un equipo con restos, herramientas o funcionamiento incorrecto.",
     },

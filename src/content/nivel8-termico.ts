@@ -213,21 +213,21 @@ En la hoja de producción (*batch record*) y en lo que la acompaña verás y ano
     {
       kind: "choice",
       q: "Una muestra impura, comparada con la pura…",
-      options: ["Funde a mayor temperatura","Funde antes y en un intervalo más amplio","No funde","Funde igual"],
+      options: ["Funde a más temperatura y en un intervalo más estrecho","Funde antes y en un intervalo más amplio","No funde, se descompone","Funde igual"],
       answer: 1,
       explain: "Las impurezas rebajan y ensanchan el intervalo de fusión.",
     },
     {
       kind: "choice",
       q: "¿Qué información de seguridad de proceso puede dar un DSC?",
-      options: ["El color del producto","A qué temperatura empieza a descomponerse una sustancia","El precio","El tamaño de partícula"],
+      options: ["La pureza exacta del producto, sin necesidad de HPLC","A qué temperatura empieza a descomponerse una sustancia","Cuánto calor puede retirar la camisa del reactor","El tamaño de partícula"],
       answer: 1,
       explain: "Detectar descomposiciones exotérmicas ayuda a fijar temperaturas máximas seguras.",
     },
     {
       kind: "choice",
       q: "¿Por qué la muestra para el punto de fusión debe estar seca?",
-      options: ["Para que pese menos","Porque el agua o el disolvente actúan como impureza: rebajan y ensanchan el intervalo","Para no ensuciar el capilar","No importa"],
+      options: ["Para que el capilar se llene mejor y la muestra no se pegue a las paredes","Porque el agua o el disolvente hacen de impureza: rebajan y ensanchan el intervalo","Porque el agua sube el punto de fusión y daría un valor demasiado alto","No importa"],
       answer: 1,
       explain: "Un producto húmedo funde antes y en un intervalo más amplio, y parecería impuro.",
     },
@@ -281,7 +281,7 @@ En la hoja de producción (*batch record*) y en lo que la acompaña verás y ano
     {
       kind: "choice",
       q: "En un termograma de DSC aparece un pico exotérmico a 210 °C, muy por encima de la fusión. ¿Qué es lo más probable y qué importa en planta?",
-      options: ["Una segunda fusión del producto, que no afecta al proceso","La salida del agua del hidrato, que se arregla secando más","Un error del equipo, porque una muestra pura no da picos así","Una descomposición: marca un peligro y lleva a límites de temperatura"],
+      options: ["Una segunda fusión del producto, que no afecta al proceso","La salida del agua de un hidrato, que se arregla secando más tiempo el producto","Un error del equipo, porque una muestra pura no da picos así","Una descomposición: es un peligro y marca límites de temperatura"],
       answer: 3,
       explain: "Las fusiones y la salida de agua o disolvente absorben calor. Un pico que desprende calor a alta temperatura suele ser una descomposición, y de ahí salen las temperaturas máximas de la hoja con su margen.",
     },

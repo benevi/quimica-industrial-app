@@ -124,7 +124,7 @@ Una línea de hoja de producción ficticia, con los símbolos de esta lección:
     {
       kind: "choice",
       q: "¿Cuál de estas operaciones es un cambio químico?",
-      options: ["Fundir hielo","Evaporar el disolvente de un sólido en el secadero","Dos sustancias que reaccionan en el reactor y dan una sustancia nueva","Filtrar una suspensión para separar el sólido"],
+      options: ["Fundir hielo","Evaporar el disolvente de un sólido en el secadero hasta que quede seco","Dos sustancias que reaccionan y dan una sustancia nueva","Filtrar una suspensión para separar el sólido"],
       answer: 2,
       explain: "Solo en la reacción aparece una sustancia nueva; fundir, evaporar y filtrar son cambios físicos.",
     },
@@ -145,14 +145,14 @@ Una línea de hoja de producción ficticia, con los símbolos de esta lección:
     {
       kind: "choice",
       q: "La hoja dice «Temperatura: 60 ± 5 °C» y el panel marca 63 °C. ¿Qué significa?",
-      options: ["Está fuera de límite, porque no son 60 °C exactos","Hay que restar 5 °C a la lectura","Solo vale si baja a 60 °C antes de anotarlo","Está dentro de límite: vale cualquier valor de 55 a 65 °C"],
+      options: ["Está fuera de límite, porque no son 60 °C exactos como pide la hoja","Hay que restar 5 °C a la lectura","Solo vale si baja a 60 °C antes de anotarlo","Está dentro: vale cualquier valor de 55 a 65 °C"],
       answer: 3,
       explain: "El signo ± se lee «más o menos»: 60 menos 5 es 55 y 60 más 5 es 65, y 63 °C queda dentro.",
     },
     {
       kind: "choice",
       q: "En un documento en inglés lees «2.5 kg». ¿Cuánto es?",
-      options: ["Veinticinco kilos","Dos kilos y medio, porque en inglés el decimal se escribe con punto","Dos mil quinientos kilos","Dos gramos y medio"],
+      options: ["Veinticinco kilos: en inglés el punto separa los miles","Dos kilos y medio: en inglés el decimal va con punto","Dos mil quinientos kilos, como en una factura","Dos gramos y medio"],
       answer: 1,
       explain: "En inglés el decimal es un punto: 2.5 kg en inglés es lo mismo que 2,5 kg en español.",
     },

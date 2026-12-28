@@ -372,7 +372,7 @@ Lo que nunca verás bien hecho en una hoja: un número redondeado por el operado
     {
       kind: "choice",
       q: "El gráfico de control de la muestra de control tiene media 99,57 %, aviso a ± 2s (99,41 a 99,73 %) y acción a ± 3s (99,33 a 99,81 %). Hoy sale 99,76 %. ¿Qué es?",
-      options: ["Un resultado fuera de especificación del lote","Un resultado fuera de control: se para todo","Un resultado normal que no merece atención","Un aviso: entre los límites de 2s y 3s, se vigila la serie"],
+      options: ["Un resultado fuera de especificación del lote","Un resultado fuera de control: se para todo y se repiten las muestras","Un resultado normal que no merece atención","Un aviso: entre 2s y 3s, se vigila la serie"],
       answer: 3,
       explain: "Está fuera de los límites de aviso (2s) pero dentro de los de acción (3s). El manual de la FDA lo trata como aviso de posible sesgo; salir de 3s pide acción correctora.",
     },

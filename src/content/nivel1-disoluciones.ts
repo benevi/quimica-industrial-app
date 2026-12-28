@@ -272,7 +272,7 @@ Al final, la centrífuga **C-320** separa los cristales. Las aguas madres van al
     {
       kind: "choice",
       q: "Al diluir un ácido concentrado...",
-      options: ["Se echa el agua sobre el ácido","Se echa el ácido sobre el agua, despacio","Da igual el orden","Se calienta antes"],
+      options: ["Se echa el agua sobre el ácido","Se echa el ácido sobre el agua, despacio","Da igual el orden si se hace despacio","Se calienta antes"],
       answer: 1,
       explain: "Así el calor se reparte en mucha agua y se evitan proyecciones.",
     },

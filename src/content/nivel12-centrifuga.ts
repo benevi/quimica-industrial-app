@@ -221,14 +221,14 @@ Al terminar, el rascador descarga con la cesta girando despacio al contenedor ce
     {
       kind: "choice",
       q: "En la centrífuga, ¿dónde queda el producto?",
-      options: ["En el líquido que sale","Retenido en la tela formando la torta","En el condensador","En el nitrógeno"],
+      options: ["Disuelto en las aguas madres que salen","Retenido en la tela formando la torta","En el condensador, con el disolvente","En el nitrógeno"],
       answer: 1,
       explain: "El sólido queda en la cesta como torta; el líquido (aguas madres) atraviesa la tela.",
     },
     {
       kind: "choice",
       q: "¿Para qué se lava la torta?",
-      options: ["Para disolver el producto","Para arrastrar las aguas madres con impurezas que quedan en el sólido","Para enfriar la centrífuga","Para pesar más"],
+      options: ["Para disolver los cristales pequeños y quedarse con los grandes","Para arrastrar las aguas madres con impurezas que quedan en el sólido","Para enfriar la torta y que no se apelmace al descargarla","Para pesar más"],
       answer: 1,
       explain: "El lavado sustituye el líquido impuro por disolvente limpio.",
     },

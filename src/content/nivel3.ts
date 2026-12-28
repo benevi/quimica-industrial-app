@@ -78,7 +78,7 @@ En un proceso ficticio, el intermedio racémico se trata con ácido (R)-mandéli
       {
         kind: "choice",
         q: "Dos enantiómeros tienen…",
-        options: ["Distinto punto de fusión","Distinta fórmula molecular","Las mismas propiedades físicas, pero giran la luz en sentido contrario y pueden actuar distinto en el cuerpo","Siempre el mismo efecto farmacológico"],
+        options: ["Distinto punto de fusión y distinta solubilidad en agua, como dos compuestos diferentes","Distinta fórmula molecular, aunque tengan los mismos átomos unidos de otra forma","Las mismas propiedades físicas, pero giran la luz al revés y pueden actuar distinto","Siempre el mismo efecto farmacológico"],
         answer: 2,
         explain: "Los enantiómeros solo se distinguen ante otra cosa quiral: luz polarizada, columnas quirales o proteínas del cuerpo.",
       },

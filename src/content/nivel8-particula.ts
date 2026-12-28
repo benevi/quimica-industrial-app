@@ -255,7 +255,7 @@ Se anota el valor real, nunca el esperado.
     {
       kind: "choice",
       q: "d90 = 40 µm significa…",
-      options: ["Todas las partículas miden 40 µm","El 90 % de las partículas es menor de 40 µm","Hay 90 partículas de 40 µm","El 10 % es menor de 40 µm"],
+      options: ["Todas las partículas miden 40 µm","El 90 % de las partículas es menor de 40 µm","El 90 % de las partículas es mayor de 40 µm","El 10 % es menor de 40 µm"],
       answer: 1,
       explain: "d90 es el tamaño por debajo del cual está el 90 % del material.",
     },
@@ -269,7 +269,7 @@ Se anota el valor real, nunca el esperado.
     {
       kind: "choice",
       q: "Un API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) seco no cumple el d90. ¿Qué operación se usa para bajar el tamaño de partícula?",
-      options: ["Destilación","Molienda (y tamizado)","Extracción","Inertización"],
+      options: ["Destilación","Molienda (y tamizado)","Recristalización en caliente","Inertización"],
       answer: 1,
       explain: "Se muele con los parámetros aprobados y se vuelve a analizar el tamaño.",
     },
@@ -330,7 +330,7 @@ Se anota el valor real, nunca el esperado.
     {
       kind: "choice",
       q: "Vas a tomar una muestra de polvo seco de un bidón para el ensayo de tamaño. ¿Qué haces?",
-      options: ["Golpear la cuchara contra el bote para vaciarla del todo","Usar el útil del procedimiento y tomar cada porción de un solo movimiento","Coger solo de la superficie, que es lo más cómodo y rápido","Agitar el bote de muestra abierto para que se mezcle bien"],
+      options: ["Golpear la cuchara contra el bote para que caiga todo el polvo y no quede nada pegado","Usar el útil del procedimiento y tomar cada porción de un movimiento","Coger solo de la superficie, que es lo más cómodo y rápido","Agitar el bote de muestra abierto para que se mezcle bien"],
       answer: 1,
       explain: "La guía de muestreo de la OMS pide tomar la cucharada de un solo movimiento y no dar golpecitos a la cuchara, porque eso segrega la muestra.",
     },

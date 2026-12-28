@@ -264,7 +264,7 @@ En la hoja de producción (*batch record*) de una cristalización con forma cont
     {
       kind: "choice",
       q: "¿Por qué importa obtener siempre el mismo polimorfo?",
-      options: ["Por el color","Porque cambia la solubilidad y la disolución, y con ello cómo actúa el medicamento","No importa","Solo por el precio"],
+      options: ["Porque cada polimorfo tiene una fórmula molecular distinta y cambia la pureza","Porque cambian la solubilidad y la disolución, y con ello cómo actúa el fármaco","No importa","Solo por el aspecto: los clientes rechazan cristales de forma distinta"],
       answer: 1,
       explain: "Distintos polimorfos se disuelven distinto: cambia la biodisponibilidad (caso ritonavir).",
     },
@@ -278,7 +278,7 @@ En la hoja de producción (*batch record*) de una cristalización con forma cont
     {
       kind: "choice",
       q: "Para qué se siembra una cristalización",
-      options: ["Para enfriarla","Para que crezca la forma cristalina deseada de forma reproducible","Para añadir disolvente","Para medir el pH"],
+      options: ["Para bajar la temperatura de la masa más deprisa","Para que crezca la forma cristalina deseada de forma reproducible","Para aumentar la solubilidad del producto en el disolvente","Para medir el pH"],
       answer: 1,
       explain: "Los cristales semilla guían la cristalización hacia la forma correcta y controlan el tamaño.",
     },

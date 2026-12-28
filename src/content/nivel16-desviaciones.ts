@@ -298,7 +298,7 @@ Más adelante verás añadidos por otras personas: la clasificación, la evaluac
     {
       kind: "choice",
       q: "Se carga por error un saco de un lote de materia prima distinto al indicado. ¿Qué haces?",
-      options: ["Sigo, es el mismo producto","Paro, registro lo ocurrido y aviso al supervisor","Cambio el número de lote en la hoja","Lo digo al final del turno"],
+      options: ["Sigo, porque es el mismo producto y el lote cumple la especificación","Paro, registro lo ocurrido y aviso al supervisor","Cambio el número de lote en la hoja","Lo digo al final del turno"],
       answer: 1,
       explain: "Es una desviación que hay que comunicar de inmediato y documentar tal cual ocurrió.",
     },
@@ -312,7 +312,7 @@ Más adelante verás añadidos por otras personas: la clasificación, la evaluac
     {
       kind: "choice",
       q: "¿Qué son las 6M de Ishikawa?",
-      options: ["Seis medidas de temperatura","Mano de obra, Método, Máquina, Material, Medida y Medio ambiente","Seis meses de investigación","Seis firmas necesarias"],
+      options: ["Seis medidas repetidas del mismo dato para descartar que el resultado sea casualidad","Mano de obra, Método, Máquina, Material, Medida y Medio ambiente","Seis meses de plazo máximo para cerrar la investigación de una desviación","Seis firmas necesarias"],
       answer: 1,
       explain: "Son las categorías donde se buscan posibles causas.",
     },
@@ -326,7 +326,7 @@ Más adelante verás añadidos por otras personas: la clasificación, la evaluac
     {
       kind: "choice",
       q: "Durante el lavado en la centrífuga CF-201 ves que han entrado 60 L de etanol y la hoja pide 100 L. ¿Qué haces primero?",
-      options: ["Añado los 40 L que faltan y anoto 100 L en la hoja","Sigo con la descarga y lo comento al acabar el turno","Dejo el equipo en situación segura, aviso y registro los hechos","Anoto 100 L, que es lo que marcaba el totalizador"],
+      options: ["Añado los 40 L que faltan y anoto 100 L en la hoja, porque al final entra lo que pide","Sigo con la descarga y lo comento al acabar el turno","Dejo el equipo seguro, aviso y registro los hechos","Anoto 100 L, que es lo que marcaba el totalizador"],
       answer: 2,
       explain: "Los primeros pasos son contención, aviso y registro de los hechos. Añadir etanol por tu cuenta es una decisión que no te toca, y anotar 100 L sería registrar un dato falso.",
     },
@@ -361,7 +361,7 @@ Más adelante verás añadidos por otras personas: la clasificación, la evaluac
     {
       kind: "choice",
       q: "Una investigación concluye «error del operador» y la única acción es volver a formarle. ¿Qué le falta?",
-      options: ["Nada: si falló una persona, formar a esa persona es suficiente","Una sanción, para que el resto del turno tome nota del fallo","Comprobar si falló la formación, el procedimiento, la carga o el equipo","Repetir la formación a toda la planta, por si acaso se repite"],
+      options: ["Nada: si falló una persona, formarla otra vez es suficiente","Una sanción, para que el resto del turno tome nota del fallo","Ver si fallaron la formación, el procedimiento, la carga o el equipo","Repetir la formación a toda la planta, por si acaso se repite"],
       answer: 2,
       explain: "«Error humano» casi nunca es la causa raíz. Antes de aceptarlo hay que haber descartado fallos del proceso, del procedimiento o del sistema, como pide el capítulo 1 de las GMP europeas (1.4, punto xiv).",
     },
@@ -382,7 +382,7 @@ Más adelante verás añadidos por otras personas: la clasificación, la evaluac
     {
       kind: "choice",
       q: "¿Cuál de estas es una verificación de eficacia bien planteada?",
-      options: ["«La hoja nueva ya está aprobada y distribuida»","«En los 20 lotes siguientes no hay desviaciones de lavado»","«Todos los operadores han firmado la formación»","«El jefe de turno opina que ya no volverá a pasar»"],
+      options: ["«La hoja nueva ya está aprobada y distribuida»","«En los 20 lotes siguientes no hay desviaciones de lavado»","«Todos los operadores del turno han firmado la formación en la hoja nueva»","«El jefe de turno opina que ya no volverá a pasar»"],
       answer: 1,
       explain: "La eficacia se comprueba mirando si el problema ha dejado de ocurrir, con un criterio y un plazo fijados de antemano. Aprobar la hoja o firmar la formación solo demuestra que la acción se hizo.",
     },

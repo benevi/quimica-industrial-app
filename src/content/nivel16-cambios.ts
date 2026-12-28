@@ -282,7 +282,7 @@ Lo que nunca verás en una hoja bien llevada es un cambio hecho a mano por el op
     {
       kind: "choice",
       q: "En un AMFE, una detección de 10 significa…",
-      options: ["Que se detecta siempre","Que es muy difícil de detectar","Que no importa","Que hay 10 controles"],
+      options: ["Que se detecta siempre","Que es muy difícil de detectar","Que se detecta en el 10 % de los casos","Que hay 10 controles"],
       answer: 1,
       explain: "La escala de detección se invierte: cuanto más difícil de detectar, mayor puntuación y mayor riesgo.",
     },

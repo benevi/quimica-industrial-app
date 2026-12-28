@@ -226,7 +226,7 @@ Al final del lote, el laboratorio llama por el producto seco del lote anterior: 
     {
       kind: "choice",
       q: "Un reactor con tolueno puro está a reflujo con el control de presión fijo. Un compañero sube la camisa diez grados para que la masa se caliente más. ¿Qué pasará con la temperatura de masa?",
-      options: ["Subirá diez grados, porque la camisa está más caliente","Se quedará igual: con dos fases y presión fija, la T está fijada","Bajará, porque el vapor se lleva más calor latente","Oscilará hasta que el agitador reparta el calor"],
+      options: ["Subirá unos diez grados, porque la camisa está más caliente y el calor pasa a la masa","Se quedará igual: con dos fases y presión fija, la T está fijada","Bajará, porque el vapor se lleva más calor latente","Oscilará hasta que el agitador reparta el calor"],
       answer: 1,
       explain: "Con un componente y dos fases solo hay un grado de libertad. Si la presión no cambia, la temperatura de ebullición tampoco: sale más vapor, pero la masa no se calienta más.",
     },

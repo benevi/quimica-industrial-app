@@ -305,7 +305,7 @@ Nunca se anota «sin incidencias» por costumbre. Si hubo un goteo, se escribe.
     {
       kind: "choice",
       q: "Ante un vertido, ¿qué proteges enseguida para que no llegue al medio ambiente?",
-      options: ["Las ventanas","Los sumideros y desagües","Los extintores","El techo"],
+      options: ["Las puertas de la nave","Los sumideros y desagües","Los extintores más cercanos","El techo"],
       answer: 1,
       explain: "Un vertido al desagüe contamina el agua y puede crear atmósferas inflamables en la red.",
     },

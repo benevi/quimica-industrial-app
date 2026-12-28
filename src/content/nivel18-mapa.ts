@@ -106,7 +106,7 @@ Cinco sistemas distintos han tocado el mismo lote, y todos dejan rastro.
     {
       kind: "choice",
       q: "¿Qué prioriza la OT frente a la IT?",
-      options: ["La confidencialidad de los datos","La disponibilidad y la seguridad del proceso","La velocidad de internet","El diseño de las pantallas"],
+      options: ["La confidencialidad de los datos de producción","La disponibilidad y la seguridad del proceso","La velocidad de la red entre oficina y planta","El diseño de las pantallas"],
       answer: 1,
       explain: "En planta, parar o reiniciar un controlador puede ser peligroso; la prioridad es que el proceso siga funcionando con seguridad.",
     },
@@ -120,7 +120,7 @@ Cinco sistemas distintos han tocado el mismo lote, y todos dejan rastro.
     {
       kind: "choice",
       q: "¿Qué sistema cambia el estado del lote a «libre utilización» cuando calidad lo aprueba?",
-      options: ["El PLC","El historiador","El ERP, a partir de la decisión registrada","La HMI"],
+      options: ["El PLC, que bloquea el lote en planta","El historiador, que guarda los datos del lote","El ERP, a partir de la decisión registrada","La HMI"],
       answer: 2,
       explain: "El ERP guarda el estado de stock de cada lote; la decisión de calidad (desde el LIMS o el módulo QM) lo cambia.",
     },

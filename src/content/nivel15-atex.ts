@@ -285,7 +285,7 @@ En el permiso de trabajo, que va aparte pero ligado al lote si afecta a tu equip
     {
       kind: "choice",
       q: "¿Para qué sirve inertizar con nitrógeno?",
-      options: ["Para enfriar","Para quitar el oxígeno, uno de los lados del triángulo del fuego","Para añadir combustible","Para medir el pH"],
+      options: ["Para enfriar la masa y alejarla del punto de inflamación","Para quitar el oxígeno, un lado del triángulo del fuego","Para eliminar la electricidad estática de las paredes","Para medir el pH"],
       answer: 1,
       explain: "Sin oxígeno suficiente no puede haber combustión.",
     },
