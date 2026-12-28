@@ -128,7 +128,7 @@ Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido c
 - `src/app/`: páginas. Rutas principales: `/` (Hoy), `/operador`, `/temario`, `/nivel/[n]`, `/leccion/[slug]`, `/mapa`,
   `/glosario`, `/simulador` (la planta de vidrio; + `/simulador/auditoria`; `/simulador/r204` y `/simulador/reactor-v1` solo para partidas antiguas; `/simulador/reactor` y `/simulador/nutsche` solo redirigen a `/simulador`), `/sap` y `/sap/examen` (solo redirigen a Certificaciones), `/calculadoras`, `/tarjetas`,
   `/repaso`, `/problemas`, `/fds` (+ `/fds/[id]`), `/certificaciones` (+ `/certificaciones/[id]`), `/examen/[modulo]`, `/simulacro/[mock]`,
-  `/supuesto/[caso]`, `/autoevaluacion/[uc]`, `/progreso`, `/creditos`.
+  `/supuesto/[caso]`, `/autoevaluacion/[uc]`, `/casos` (+ `/casos/[id]`, «¿Qué harías si…?»), `/progreso`, `/creditos`.
 - `src/content/`: lecciones, en `nivelN.ts`; las largas van cada una en `nivelN-tema.ts`; 123 lecciones en 22 niveles, 0–21,
   unas 75 horas. Desde el 6/12/2026 (`docs/revision/auditoria-contenido-2026-12.md`) cada tema es una sola lección con lo
   esencial arriba y, tras la marca «**A fondo.**», el tema con calma; el campo `esencial` dice cuánto dura lo esencial, su
@@ -141,6 +141,9 @@ Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido c
   si no coinciden.
   - `operador.ts`: ruta corta del operador (34 lecciones en 7 etapas). Al añadir lecciones clave para el turno, valora sumarlas.
   - `tarjetas.ts`: tarjetas de repaso (ids estables, no renombrar; añadir con id nueva).
+  - `casos-planta.ts`: casos «¿Qué harías si…?» de la planta de vidrio (decisiones seguidas con la explicación de cada
+    opción; ids estables, progreso en `quimica-app:casos-planta:v1`; añadir al final). `check:sim` comprueba ids, lecciones
+    enlazadas y que la buena no sea casi siempre la opción más larga ni la más corta.
   - `fds.ts`: fichas de datos de seguridad ficticias; frases H/P con el texto oficial CLP.
   - `siglas.ts`: significado de las siglas, en el glosario y el buscador. Una sigla nueva en una lección se explica la
     primera vez que sale en esa lección y, si se va a repetir en otras, se añade aquí.
@@ -251,4 +254,4 @@ Los planes son de noviembre de 2026; parte ya está construida. Compara siempre 
   aunque su licencia es no comercial. Revisión técnica de diciembre de 2026 en `docs/revision/`. Victor descartó la lección «Un lote de principio a fin».
 - Pendiente además: biotecnología (módulos FP 1390/1393) queda fuera del
   temario; vigilar cuándo se publiquen como definitivos los borradores 2025 del Anexo 11, Capítulo 4 y Anexo 22 de EU GMP
-  (a 21/11/2026 siguen siendo borradores) y actualizar entonces `part-11-y-anexo-11`.
+  (a 28/12/2026 siguen siendo borradores en la página de EudraLex) y actualizar entonces `part-11-y-anexo-11`.

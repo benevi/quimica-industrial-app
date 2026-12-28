@@ -345,5 +345,36 @@ function reactorLote(opts = {}) {
   expect(gv.includes("pl-lote-liberable") && gv.includes("pl-nutsche"), `19: el lote guardado de la planta de vidrio cuenta (${gv})`);
 }
 
+// 20. Casos «¿Qué harías si…?» (src/content/casos-planta.ts): ids únicos, opciones con su explicación, la buena en
+// rango, lecciones que existen y que la buena no sea casi siempre la opción más larga ni la más corta.
+{
+  const { casosPlanta } = await jiti.import(root + "/content/casos-planta.ts");
+  const ids = new Set();
+  let decisiones = 0, larga = 0, corta = 0;
+  expect(casosPlanta.length >= 8, `20: hay al menos 8 casos (${casosPlanta.length})`);
+  for (const c of casosPlanta) {
+    expect(!ids.has(c.id), `20: id repetida ${c.id}`);
+    ids.add(c.id);
+    expect(c.planteamiento.length > 0 && c.recuerda.length > 0, `20: ${c.id} sin planteamiento o sin resumen`);
+    expect(c.decisiones.length >= 2, `20: ${c.id} tiene menos de 2 decisiones`);
+    for (const l of c.lecciones) expect(cat.has(l), `20: ${c.id} enlaza a una lección que no existe: ${l}`);
+    const textos = [c.titulo, ...c.planteamiento, ...c.recuerda];
+    for (const [i, d] of c.decisiones.entries()) {
+      decisiones++;
+      expect(d.opciones.length >= 2 && d.opciones.length <= 4, `20: ${c.id}/${i + 1} debe tener de 2 a 4 opciones`);
+      expect(Number.isInteger(d.buena) && d.buena >= 0 && d.buena < d.opciones.length, `20: ${c.id}/${i + 1} buena fuera de rango`);
+      for (const o of d.opciones) expect(o.texto.trim() && o.porque.trim(), `20: ${c.id}/${i + 1} opción sin texto o sin explicación`);
+      const lens = d.opciones.map((o) => o.texto.length);
+      if (lens[d.buena] === Math.max(...lens)) larga++;
+      if (lens[d.buena] === Math.min(...lens)) corta++;
+      textos.push(d.situacion, d.pregunta, ...d.opciones.flatMap((o) => [o.texto, o.porque]));
+    }
+    for (const t of textos) expect(!t.includes("→"), `20: ${c.id} usa la flecha «→»`);
+  }
+  expect(larga / decisiones <= 0.6, `20: la buena es la opción más larga en ${larga} de ${decisiones} decisiones (máximo 60 %)`);
+  expect(corta / decisiones <= 0.6, `20: la buena es la opción más corta en ${corta} de ${decisiones} decisiones (máximo 60 %)`);
+  console.log(`  Casos «¿Qué harías si…?»: ${casosPlanta.length} casos, ${decisiones} decisiones; la buena es la más larga en ${larga} y la más corta en ${corta}`);
+}
+
 console.log(errors ? `${errors} errores` : "Simulador de planta: auditoría, reactores anteriores, botones «Practicar» y misiones (planta de vidrio y R-204) OK");
 process.exit(errors ? 1 : 0);

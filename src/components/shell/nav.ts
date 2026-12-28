@@ -46,6 +46,7 @@ export const navGroups: NavGroup[] = [
     items: [
       { href: "/simulador", label: "Simulador de planta", en: "Plant simulator", icon: "reactor", hint: "Fabrica un lote en una planta de vidrio en 3D, de principio a fin, con su hoja de producción." },
       { href: "/simulador/auditoria", label: "Auditoría de hojas", en: "Batch record review", icon: "doc", hint: "Encuentra los errores de hojas de lote ya rellenas, como calidad." },
+      { href: "/casos", label: "¿Qué harías si…?", en: "What would you do if…?", icon: "shield", hint: "Situaciones de turno en la planta de vidrio: decides paso a paso y cada opción te dice por qué." },
       { href: "/problemas", label: "Problemas", en: "Practice problems", icon: "quiz", hint: "Ejercicios con números nuevos cada vez y solución paso a paso." },
       { href: "/calculadoras", label: "Calculadoras", en: "Calculators", icon: "calc", hint: "Cargas, moles, diluciones y rendimiento." },
       { href: "/tarjetas", label: "Tarjetas de repaso", en: "Flashcards", icon: "cards", match: ["/repaso"], hint: "Cinco minutos de repaso antes del turno." },

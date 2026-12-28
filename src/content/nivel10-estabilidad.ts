@@ -14,12 +14,14 @@ Un API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) pued
 - El **periodo de reanálisis** (*retest period*) o la **fecha de caducidad** (*expiry date*).
 - Las **condiciones de almacenamiento** (por ejemplo, "no conservar por encima de 25 °C, proteger de la luz").
 
-### Condiciones (ICH Q1A(R2))
+### Condiciones (ICH Q1A(R2) y el nuevo ICH Q1)
+La guía de estabilidad de referencia ha sido durante años la ICH Q1A(R2). El 17 de noviembre de 2026 la ICH aprobó una guía **ICH Q1** nueva que reúne y sustituye a las Q1A a Q1F y a la Q5C; en la Unión Europea entra en vigor el 10 de junio de 2027 (documento EMA/CHMP/ICH/130561/2025). Mantiene las condiciones de la tabla.
+
 Se guardan muestras en **cámaras climáticas** y se analizan a intervalos (0, 3, 6, 9, 12, 18, 24, 36 meses…):
 
 | Estudio | Condiciones típicas |
 |---|---|
-| Largo plazo (*long-term*) | 25 °C / 60 % HR (humedad relativa) o 30 °C / 65 % HR (ICH Q1A(R2)); para climas cálidos y húmedos (zona IVb) la OMS (Organización Mundial de la Salud) y el borrador del nuevo ICH Q1 usan 30 °C / 75 % HR |
+| Largo plazo (*long-term*) | 25 °C / 60 % HR (humedad relativa) o 30 °C / 65 % HR (ICH Q1A(R2)); para climas cálidos y húmedos (zona IVb) la OMS (Organización Mundial de la Salud) y el nuevo ICH Q1 usan 30 °C / 75 % HR |
 | Intermedio | 30 °C / 65 % HR |
 | Acelerado | 40 °C / 75 % HR durante 6 meses |
 

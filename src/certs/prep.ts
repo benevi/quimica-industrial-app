@@ -47,17 +47,18 @@ export const preps: ExamPrep[] = [
     certId: "quie0108",
     title: "QUIE0108 · Operaciones básicas en planta química",
     format: [
-      { label: "Cómo se evalúa", value: "Una prueba final por módulo, de carácter teórico-práctico, presencial" },
-      { label: "Escala", value: "0 a 10; hay que sacar al menos 5 en la prueba final (y en cada unidad formativa)" },
-      { label: "Nota del módulo", value: "30 % evaluación continua + 70 % prueba final" },
-      { label: "Si suspendes", value: "Segunda convocatoria con una prueba paralela" },
-      { label: "Para presentarte", value: "Haber asistido al menos al 75 % de las horas del módulo si es presencial, o haber hecho todas las actividades si es teleformación" },
+      { label: "Cómo se evalúa", value: "Evaluación continua y una prueba de evaluación final por módulo (RD 659/2023, arts. 18 y 78)" },
+      { label: "Escala", value: "Cada módulo, de 1 a 10 sin decimales; se aprueba con 5. La nota del certificado es la media de los módulos, con dos decimales" },
+      { label: "Quién decide", value: "El equipo docente, de forma colegiada, mirando el conjunto de las competencias" },
+      { label: "Si suspendes", value: "Dos convocatorias para cada módulo" },
+      { label: "Para presentarte", value: "Haber asistido al menos al 75 % de las horas del módulo si es presencial; a distancia, haber hecho el 75 % de las actividades y aprobado al menos el 70 %" },
       { label: "Por experiencia", value: "Acreditación de competencias: entrevista, observación en el puesto o simulación práctica" },
     ],
     formatNote:
-      "La orden no fija el número de preguntas ni la duración: los decide el centro. Los simulacros de la app usan un formato habitual (test + supuesto práctico) y la misma regla de aprobado: 5 sobre 10.",
+      "Desde la reforma de la FP (RD 659/2023, comprobado en el BOE el 28/12/2026), los antiguos certificados de profesionalidad son el Grado C del sistema, «certificado profesional», y su evaluación la regula ese real decreto. La Orden ESS/1897/2013, que repartía la nota en un 30 % de evaluación continua y un 70 % de prueba final, sigue solo en lo que no contradiga el nuevo real decreto, que no fija ese reparto: pregunta al centro cómo pondera cada parte. Tampoco se fija el número de preguntas ni la duración. Los simulacros de la app usan un formato habitual (test + supuesto práctico) y la misma regla de aprobado: 5 sobre 10.",
     sources: [
-      { label: "Orden ESS/1897/2013, arts. 17-20 (BOE)", url: "https://www.boe.es/eli/es/o/2013/10/10/ess1897" },
+      { label: "Real Decreto 659/2023, arts. 18 y 78 y disposición derogatoria (BOE)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2023-16889" },
+      { label: "Orden ESS/1897/2013 (BOE), en lo que no contradiga el RD 659/2023", url: "https://www.boe.es/eli/es/o/2013/10/10/ess1897" },
       { label: "Contenidos oficiales del certificado (Lanbide)", url: "https://web.lanbide.eus/descargas/egailancas/certificados/catalogo/QUIE0108_FIC.pdf" },
     ],
     units: [

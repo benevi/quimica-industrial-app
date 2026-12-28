@@ -67,7 +67,7 @@ Cómo encaja cada norma:
 
 La guía de la FDA de 2003 sobre el alcance de Part 11 (*Scope and Application*) relajó la exigencia de 11.10(e), pero no la de las normas de base (*predicate rules*) sobre fechas, horas, secuencia y correcciones, y añade que el audit trail es especialmente adecuado cuando los usuarios crean, cambian o borran registros en el trabajo normal: justo lo que pasa en un MES (sistema de ejecución de fabricación), un DCS (sistema de control distribuido) o un laboratorio.
 
-Verás citado a menudo el **borrador de 2025 del anexo 11**. Es un borrador sometido a consulta, no una norma: a noviembre de 2026, la página de EudraLex sigue mostrando como vigente el anexo 11 de enero de 2011. Tómalo como pista de hacia dónde van las inspecciones.
+Verás citado a menudo el **borrador de 2025 del anexo 11**. Es un borrador sometido a consulta, no una norma: a diciembre de 2026, la página de EudraLex sigue mostrando como vigente el anexo 11 de enero de 2011. Tómalo como pista de hacia dónde van las inspecciones.
 
 ### Qué no es audit trail
 No todo lo que se parece a un log es un audit trail GMP. La pregunta clave es: **¿registra lo que una persona hizo a un dato GMP, con quién, qué, cuándo y por qué?**

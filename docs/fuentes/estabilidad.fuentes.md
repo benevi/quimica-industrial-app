@@ -52,3 +52,11 @@ La lección `estabilidad-a-fondo` («Estudios de estabilidad a fondo») se retir
 | Cambiar el envase pasa por control de cambios / desviación | Lecciones existentes de nivel 16; EudraLex cap. 6, 6.33 (cambios en el envase) | Leído |
 | Quiz: 8 puntos; 0,1 %/mes; mes 16; 150 h; 28,5 h | Cálculo | Recalculado |
 | Plant: producto TZ-220, lote TZ-220-0007, códigos EST-TZ, BL-14, BL-16, BR-2, MB-5, BS-31, CE-02, 12 envases | Valores de ejemplo, ficticios | — |
+
+## Nueva guía ICH Q1 (comprobado el 28/12/2026)
+
+| Dato o afirmación | Fuente | Cómo se comprobó |
+|---|---|---|
+| La ICH aprobó la guía ICH Q1 consolidada en el paso 4 el 17 de noviembre de 2026; sustituye a las ICH Q1A–F y Q5C | EMA/CHMP/ICH/130561/2025, «ICH Q1 Guideline on stability testing of drug substances and drug products, Step 5», historial del documento y sección 1 | Leído en el PDF de la EMA (ema.europa.eu) |
+| En la UE: adopción final por el CHMP el 10/12/2026 y entrada en vigor el 10/06/2027 | El mismo documento, portada | Leído en el PDF |
+| Mantiene las condiciones: largo plazo 25 °C/60 % HR, o 30 °C/65 % HR o 30 °C/75 % HR (zonas III-IVb); intermedio 30 °C/65 % HR; acelerado 40 °C/75 % HR | El mismo documento, tabla de condiciones para productos de síntesis (sección 7) | Leído en el PDF |
