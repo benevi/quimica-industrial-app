@@ -3,13 +3,14 @@
 import { useState } from "react";
 import type { EquipoPlanta } from "@/content/equipos-planta";
 import { Dibujo } from "./dibujos";
-import { VisorCentrifuga } from "./VisorCentrifuga";
+import { CICLOS, type Equipo3D } from "./ciclos";
+import { Visor3D } from "./Visor3D";
 
 /** Dibujo de un equipo con sus piezas numeradas y, al lado, qué es cada una. Pulsar un número o su texto la señala. */
 export function FichaEquipo({ equipo }: { equipo: EquipoPlanta }) {
   const [sel, setSel] = useState<number | null>(null);
   const [en3d, setEn3d] = useState(false);
-  const con3d = equipo.id === "centrifuga";
+  const modelo = equipo.id in CICLOS ? (equipo.id as Equipo3D) : null;
   const marcar = (i: number) => setSel((s) => (s === i ? null : i));
 
   return (
@@ -21,8 +22,8 @@ export function FichaEquipo({ equipo }: { equipo: EquipoPlanta }) {
         </h3>
         <p lang="en" className="text-sm text-muted">{equipo.en}</p>
         <p className="mt-2 max-w-[60ch] text-sm leading-relaxed">{equipo.resumen}</p>
-        {con3d && (
-          <div role="group" aria-label="Cómo verla" className="mt-3 inline-flex rounded-[9px] border border-line-strong p-0.5">
+        {modelo && (
+          <div role="group" aria-label="Cómo verlo" className="mt-3 inline-flex rounded-[9px] border border-line-strong p-0.5">
             {[false, true].map((v) => (
               <button
                 key={String(v)}
@@ -36,8 +37,8 @@ export function FichaEquipo({ equipo }: { equipo: EquipoPlanta }) {
             ))}
           </div>
         )}
-        {en3d ? (
-          <VisorCentrifuga sel={sel} alPulsar={marcar} />
+        {en3d && modelo ? (
+          <Visor3D equipo={modelo} sel={sel} alPulsar={marcar} />
         ) : (
         <svg
           viewBox="0 0 360 284"

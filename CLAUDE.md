@@ -145,7 +145,7 @@ Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido c
     opción; ids estables, progreso en `quimica-app:casos-planta:v1`; añadir al final). `check:sim` comprueba ids, lecciones
     enlazadas y que la buena no sea casi siempre la opción más larga ni la más corta.
   - `equipos-planta.ts`: los 14 equipos del mapa de planta (`/mapa`) con sus piezas numeradas; los dibujos SVG están en
-    `src/components/mapa/dibujos.tsx` (ver `docs/diseno.md`); la centrífuga tiene además un modelo 3D hecho con código (`Centrifuga3D.tsx`, prueba del 28/12/2026).
+    `src/components/mapa/dibujos.tsx` (ver `docs/diseno.md`); la centrífuga, el reactor y el filtro-secador tienen además un modelo 3D hecho con código (`base3d.tsx`, `ciclos.ts` y un archivo por equipo).
   - `fds.ts`: fichas de datos de seguridad ficticias; frases H/P con el texto oficial CLP.
   - `siglas.ts`: significado de las siglas, en el glosario y el buscador. Una sigla nueva en una lección se explica la
     primera vez que sale en esa lección y, si se va a repetir en otras, se añade aquí.

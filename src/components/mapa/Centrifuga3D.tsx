@@ -1,95 +1,16 @@
 "use client";
 
-// Centrífuga vertical de cesta en 3D para el mapa de planta: se gira, se ve en corte, se separan sus piezas y se sigue el
-// ciclo de trabajo. Todo se dibuja con código (sólidos de revolución), sin modelos que descargar. El corte quita un cuarto
-// de la máquina con dos planos fijos, así la cesta puede girar y se sigue viendo por dentro. Las piezas numeradas son las
-// de `centrifuga` en src/content/equipos-planta.ts, en el mismo orden. Medidas en metros, sin escala con ningún equipo real.
+// Centrífuga vertical de cesta en 3D: se gira, se ve en corte, se separan sus piezas y se sigue el ciclo de trabajo.
 
-import { CameraControls } from "@react-three/drei";
-import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import type { Fase } from "./ciclo-centrifuga";
+import { ACERO, AZUL, CORTE, Ctx, Grupo, LIQUIDO, Lienzo, Marca, Material, Particulas, REALCE_MARCA, Rev, SIN_CORTE, TORTA, rect, type P2, type P3, type PropsModelo, type Vista } from "./base3d";
+import type { Fase } from "./ciclos";
 
-type P2 = [number, number];
-type P3 = [number, number, number];
-
-/** Se quita lo que cumple x > 0 y z > 0, el cuarto que mira a la cámara. */
-const CORTE = [new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0), new THREE.Plane(new THREE.Vector3(0, 0, -1), 0)];
-const SIN_CORTE: THREE.Plane[] = [];
-const REALCE = "#2f5bea";
-const Ctx = createContext<{ corte: boolean; sel: number | null }>({ corte: true, sel: null });
-/** Puntos de la escena donde va cada número; `Proyector` lleva allí los botones, que están fuera del lienzo. */
-type Anclas = Map<number, THREE.Object3D>;
-const CtxAnclas = createContext<Anclas>(new Map());
-
-type Mat = { color: string; metal?: number; rug?: number; pieza?: number; opacidad?: number };
-
-function Material({ color, metal = 0, rug = 0.6, pieza, opacidad, entero }: Mat & { entero?: boolean }) {
-  const { corte, sel } = useContext(Ctx);
-  const on = pieza !== undefined && sel === pieza;
-  return (
-    <meshStandardMaterial
-      color={on ? "#7f9bff" : color}
-      metalness={on ? 0.1 : metal}
-      roughness={rug}
-      side={THREE.DoubleSide}
-      transparent={opacidad !== undefined}
-      opacity={opacidad ?? 1}
-      emissive={on ? REALCE : "#000000"}
-      emissiveIntensity={on ? 0.45 : 0}
-      clippingPlanes={corte && !entero ? CORTE : SIN_CORTE}
-      clipIntersection
-    />
-  );
-}
-
-/** Pieza de revolución a partir de su sección cerrada [radio, altura]; al cortarla enseña la sección maciza. */
-function Rev({ perfil, seg = 64, ...mat }: { perfil: P2[]; seg?: number } & Mat) {
-  const { corte } = useContext(Ctx);
-  const { solido, tapa } = useMemo(() => {
-    // Un torno por cada lado de la sección, para que las aristas queden vivas
-    const lados = perfil.map((a, i) => {
-      const b = perfil[(i + 1) % perfil.length];
-      return new THREE.LatheGeometry([new THREE.Vector2(...a), new THREE.Vector2(...b)], seg);
-    });
-    const solido = mergeGeometries(lados)!;
-    lados.forEach((g) => g.dispose());
-    return { solido, tapa: new THREE.ShapeGeometry(new THREE.Shape(perfil.map((p) => new THREE.Vector2(...p)))) };
-  }, [perfil, seg]);
-  useEffect(() => () => {
-    solido.dispose();
-    tapa.dispose();
-  }, [solido, tapa]);
-  return (
-    <>
-      <mesh geometry={solido}>
-        <Material {...mat} />
-      </mesh>
-      {corte && (
-        <>
-          <mesh geometry={tapa} userData={{ entero: true }}>
-            <Material {...mat} metal={0} rug={0.8} entero />
-          </mesh>
-          <mesh geometry={tapa} rotation={[0, -Math.PI / 2, 0]} userData={{ entero: true }}>
-            <Material {...mat} metal={0} rug={0.8} entero />
-          </mesh>
-        </>
-      )}
-    </>
-  );
-}
-
-const ACERO = { color: "#c0c7d0", metal: 0.7, rug: 0.34 };
 const ACERO_CESTA = { color: "#8791a0", metal: 0.65, rug: 0.4 };
-const AZUL = { color: "#2a56ad", metal: 0.1, rug: 0.4 };
-const TORTA = "#efe6d2";
-const LIQUIDO = "#5f8fe0";
 
 // ── Secciones [radio, altura] ──
-const rect = (r0: number, r1: number, y0: number, y1: number): P2[] => [[r0, y0], [r1, y0], [r1, y1], [r0, y1]];
 const PARED = rect(0.68, 0.7, 0.34, 1.25);
 const FONDO = rect(0.285, 0.68, 0.34, 0.36);
 const BRIDA = rect(0.7, 0.76, 1.22, 1.25);
@@ -108,7 +29,7 @@ const MOTOR: P2[] = [[0, 0.28], [0.17, 0.28], [0.17, 0.78], [0.15, 0.82], [0, 0.
 const GROSOR = 0.12;
 
 /** Cuánto sube (y) o se aparta (x) cada grupo al separar las piezas. */
-const SEPARADO: Record<string, P3> = {
+const SEPARADO: Record<"carcasa" | "cesta" | "tela" | "torta" | "tapa" | "rascador" | "tubo" | "motor", P3> = {
   carcasa: [0, 0, 0],
   cesta: [0, 1.0, 0],
   tela: [0, 1.66, 0],
@@ -118,65 +39,6 @@ const SEPARADO: Record<string, P3> = {
   tubo: [0, 3.0, 0],
   motor: [-0.45, 0, 0],
 };
-
-/** Grupo que se mueve a su sitio cuando se separan las piezas. */
-function Grupo({ id, sep, suave, children }: { id: string; sep: number; suave: boolean; children: ReactNode }) {
-  const ref = useRef<THREE.Group>(null);
-  const invalidate = useThree((s) => s.invalidate);
-  useEffect(() => invalidate(), [sep, invalidate]);
-  useFrame((_, dt) => {
-    const g = ref.current;
-    if (!g) return;
-    const d = SEPARADO[id];
-    const k = suave ? Math.min(1, dt * 7) : 1;
-    let falta = 0;
-    (["x", "y", "z"] as const).forEach((e, i) => {
-      const meta = d[i] * sep;
-      const v = g.position[e] + (meta - g.position[e]) * k;
-      g.position[e] = Math.abs(meta - v) < 0.002 ? meta : v;
-      falta += Math.abs(meta - g.position[e]);
-    });
-    if (falta > 0) invalidate();
-  });
-  return <group ref={ref}>{children}</group>;
-}
-
-function Marca({ i, p, oculta = false }: { i: number; p: P3; oculta?: boolean }) {
-  const anclas = useContext(CtxAnclas);
-  return (
-    <group
-      position={p}
-      userData={{ oculta }}
-      ref={(o) => {
-        if (o) anclas.set(i, o);
-        else anclas.delete(i);
-      }}
-    />
-  );
-}
-
-/** Coloca los botones de los números sobre su pieza en cada fotograma. */
-function Proyector({ capa }: { capa: React.RefObject<HTMLDivElement | null> }) {
-  const anclas = useContext(CtxAnclas);
-  const v = useMemo(() => new THREE.Vector3(), []);
-  useFrame(({ camera, size }) => {
-    camera.updateMatrixWorld();
-    for (const el of capa.current?.children ?? []) {
-      const b = el as HTMLElement;
-      const o = anclas.get(Number(b.dataset.i));
-      if (!o || o.userData.oculta) {
-        b.style.visibility = "hidden";
-        continue;
-      }
-      o.updateWorldMatrix(true, false);
-      v.setFromMatrixPosition(o.matrixWorld).project(camera);
-      b.style.visibility = "visible";
-      b.style.transform = `translate(${((v.x + 1) / 2) * size.width}px, ${((1 - v.y) / 2) * size.height}px) translate(-50%, -50%)`;
-      b.style.zIndex = String(Math.round((1 - v.z) * 1000));
-    }
-  });
-  return null;
-}
 
 /** Agujeros de la cesta: discos oscuros por fuera de la pared. */
 function Agujeros() {
@@ -205,30 +67,6 @@ function Agujeros() {
     <instancedMesh ref={ref} args={[undefined, undefined, filas * col]} raycast={() => null}>
       <circleGeometry args={[0.013, 10]} />
       <meshBasicMaterial color="#1d232d" side={THREE.DoubleSide} clippingPlanes={corte ? CORTE : SIN_CORTE} clipIntersection />
-    </instancedMesh>
-  );
-}
-
-/** Gotas o granos que se mueven según `paso`; cada uno guarda su semilla. */
-function Particulas({ n, color, tam, paso }: { n: number; color: string; tam: number; paso: (t: number, semilla: number, i: number) => P3 }) {
-  const ref = useRef<THREE.InstancedMesh>(null);
-  const o = useMemo(() => new THREE.Object3D(), []);
-  const reloj = useRef(0);
-  useFrame((_, dt) => {
-    const m = ref.current;
-    if (!m) return;
-    reloj.current += Math.min(dt, 0.1);
-    for (let i = 0; i < n; i++) {
-      o.position.set(...paso(reloj.current, (i * 0.6180339) % 1, i));
-      o.updateMatrix();
-      m.setMatrixAt(i, o.matrix);
-    }
-    m.instanceMatrix.needsUpdate = true;
-  });
-  return (
-    <instancedMesh ref={ref} args={[undefined, undefined, n]} frustumCulled={false} raycast={() => null}>
-      <sphereGeometry args={[tam, 6, 5]} />
-      <meshStandardMaterial color={color} roughness={0.4} />
     </instancedMesh>
   );
 }
@@ -263,10 +101,10 @@ const gas = (t: number, s: number, i: number): P3 => {
   return [Math.cos(a) * r, 1.22 - ((t * 0.14 + s) % 1) * 0.62, Math.sin(a) * r];
 };
 
-const GIRO: Record<Fase, number> = { inertizar: 0, alimentar: 2, centrifugar: 11, lavar: 7, escurrir: 14, descargar: 1.2 };
+const GIRO: Partial<Record<Fase, number>> = { inertizar: 0, alimentar: 2, centrifugar: 11, lavar: 7, escurrir: 14, descargar: 1.2 };
 const ESCURRE: Fase[] = ["alimentar", "centrifugar", "lavar", "escurrir"];
 
-function Maquina({ sep, fase, animar, alPulsar }: { sep: number; fase: Fase | null; animar: boolean; alPulsar: (i: number) => void }) {
+function Maquina({ sep, fase, animar }: { sep: number; fase: Fase | null; animar: boolean }) {
   const { corte, sel } = useContext(Ctx);
   // Grosor de la torta en 20 pasos: crece al alimentar y baja al descargar, donde queda una capa fina
   const destino = fase === null || ESCURRE.includes(fase) ? 20 : fase === "descargar" ? 2 : 0;
@@ -289,7 +127,7 @@ function Maquina({ sep, fase, animar, alPulsar }: { sep: number; fase: Fase | nu
 
   useFrame((_, dt0) => {
     const dt = Math.min(dt0, 0.1);
-    const meta = fase && animar ? GIRO[fase] : 0;
+    const meta = fase && animar ? (GIRO[fase] ?? 0) : 0;
     vel.current += (meta - vel.current) * Math.min(1, dt * 1.6);
     if (giro.current) giro.current.rotation.y += vel.current * dt;
     if (animar && (fase === "alimentar" || fase === "descargar") && acumulado.current !== destino) {
@@ -335,29 +173,13 @@ function Maquina({ sep, fase, animar, alPulsar }: { sep: number; fase: Fase | nu
     return new THREE.ExtrudeGeometry(s, { depth: 0.06, bevelEnabled: false, curveSegments: 40 });
   }, []);
 
-  /** Al pulsar cuenta lo que se ve: se salta lo que está en el cuarto quitado. */
-  const pulsar = (e: ThreeEvent<MouseEvent>) => {
-    e.stopPropagation();
-    if (e.delta > 6) return;
-    for (const h of e.intersections) {
-      const local = h.point;
-      if (corte && !h.object.userData.entero && local.x > 0.001 && local.z > 0.001) continue;
-      for (let o: THREE.Object3D | null = h.object; o; o = o.parent) {
-        if (typeof o.userData.pieza === "number") {
-          alPulsar(o.userData.pieza);
-          return;
-        }
-      }
-      return;
-    }
-  };
 
   // Con la máquina entera y cerrada, lo de dentro no se ve: sus números tampoco
   const dentro = !corte && sep < 0.3;
   const moviendo = animar && fase !== null && sep === 0;
   const m = { sep, suave: animar };
   return (
-    <group onClick={pulsar}>
+    <group>
       {/* Suelo, patas con amortiguadores y bancada */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-0.2, -0.605, 0]} raycast={() => null}>
         <circleGeometry args={[1.7, 64]} />
@@ -381,7 +203,7 @@ function Maquina({ sep, fase, animar, alPulsar }: { sep: number; fase: Fase | nu
         <Material {...AZUL} entero />
       </mesh>
 
-      <Grupo id="carcasa" {...m}>
+      <Grupo d={SEPARADO.carcasa} {...m}>
         {[PARED, FONDO, BRIDA, FALDON].map((p, i) => (
           <Rev key={i} perfil={p} {...ACERO} />
         ))}
@@ -412,7 +234,7 @@ function Maquina({ sep, fase, animar, alPulsar }: { sep: number; fase: Fase | nu
         {fase === "descargar" && <Rev perfil={enBidon} color={TORTA} rug={0.95} />}
       </Grupo>
 
-      <Grupo id="cesta" {...m}>
+      <Grupo d={SEPARADO.cesta} {...m}>
         <group ref={giro} userData={{ pieza: 2 }}>
           {[-Math.PI / 4, Math.PI / 4].map((a) => (
             <mesh key={a} position={[0, 0.541, 0]} rotation={[0, a, 0]} userData={{ entero: true }}>
@@ -424,7 +246,7 @@ function Maquina({ sep, fase, animar, alPulsar }: { sep: number; fase: Fase | nu
           {/* Marca en el labio, para que se note que gira */}
           <mesh position={[-0.45, 1.122, 0]} userData={{ entero: true }}>
             <boxGeometry args={[0.1, 0.008, 0.05]} />
-            <Material color={REALCE} />
+            <Material color={REALCE_MARCA} />
           </mesh>
         </group>
         <group userData={{ pieza: 2 }}>
@@ -440,13 +262,13 @@ function Maquina({ sep, fase, animar, alPulsar }: { sep: number; fase: Fase | nu
         </group>
       </Grupo>
 
-      <Grupo id="tela" {...m}>
+      <Grupo d={SEPARADO.tela} {...m}>
         <group userData={{ pieza: 2 }}>
           <Rev perfil={TELA} color="#3f63d6" rug={0.9} pieza={2} />
         </group>
       </Grupo>
 
-      <Grupo id="torta" {...m}>
+      <Grupo d={SEPARADO.torta} {...m}>
         {nivel > 0 && (
           <group userData={{ pieza: 3 }}>
             <Rev perfil={torta} color={TORTA} rug={0.95} pieza={3} />
@@ -456,7 +278,7 @@ function Maquina({ sep, fase, animar, alPulsar }: { sep: number; fase: Fase | nu
         <Marca i={3} p={[0.44, 0.92, 0.02]} oculta={dentro || nivel === 0} />
       </Grupo>
 
-      <Grupo id="tapa" {...m}>
+      <Grupo d={SEPARADO.tapa} {...m}>
         <group userData={{ pieza: 1 }}>
           <Rev perfil={TAPA} {...ACERO} pieza={1} />
           {/* Mirilla y pernos (los del cuarto quitado no se dibujan) */}
@@ -485,7 +307,7 @@ function Maquina({ sep, fase, animar, alPulsar }: { sep: number; fase: Fase | nu
         </group>
       </Grupo>
 
-      <Grupo id="tubo" {...m}>
+      <Grupo d={SEPARADO.tubo} {...m}>
         <group userData={{ pieza: 0, entero: true }}>
           <mesh geometry={tubo}>
             <Material {...ACERO} pieza={0} entero />
@@ -498,7 +320,7 @@ function Maquina({ sep, fase, animar, alPulsar }: { sep: number; fase: Fase | nu
         </group>
       </Grupo>
 
-      <Grupo id="rascador" {...m}>
+      <Grupo d={SEPARADO.rascador} {...m}>
         <group ref={hoja} position={[0.16, 0, -0.045]} userData={{ pieza: 4, entero: true }}>
           <mesh position={[0, 1.15, 0]}>
             <cylinderGeometry args={[0.022, 0.022, 1.1, 16]} />
@@ -516,7 +338,7 @@ function Maquina({ sep, fase, animar, alPulsar }: { sep: number; fase: Fase | nu
         </group>
       </Grupo>
 
-      <Grupo id="motor" {...m}>
+      <Grupo d={SEPARADO.motor} {...m}>
         <group position={[-1.02, 0, 0]} userData={{ pieza: 6, entero: true }}>
           <MotorSuelto sel={sel === 6} />
           <Marca i={6} p={[0, 0.9, 0.1]} />
@@ -553,139 +375,12 @@ function MotorSuelto({ sel }: { sel: boolean }) {
   );
 }
 
-function Luz() {
-  const { gl, scene, invalidate } = useThree();
-  useEffect(() => {
-    const pm = new THREE.PMREMGenerator(gl);
-    const sala = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environment = sala;
-    scene.environmentIntensity = 0.55;
-    invalidate();
-    return () => {
-      scene.environment = null;
-      sala.dispose();
-      pm.dispose();
-    };
-  }, [gl, scene, invalidate]);
-  return null;
-}
+const VISTA: Vista = { x: [-0.16, -0.16], y: [0.5, 2.25], d: [5.4, 11.4] };
 
-export type Orden = { tipo: "inicio" | "izquierda" | "derecha" | "acercar" | "alejar"; n: number };
-
-/** Posición de la cámara y punto al que mira para que quepa la máquina, montada (0) o separada (1). */
-function encuadre(sep: number, lejos: number): [number, number, number, number, number, number] {
-  const y = 0.5 + sep * 1.75;
-  const d = (5.4 + sep * 6) * (sep > 0.5 ? 1 : lejos);
-  return [-0.16 + d * 0.5, y + d * (0.4 - sep * 0.2), d * 0.77, -0.16, y, 0];
-}
-
-function Camara({ sep, orden, animar }: { sep: number; orden: Orden | null; animar: boolean }) {
-  const ref = useRef<CameraControls>(null);
-  const primera = useRef(true);
-  const ancho = useThree((s) => s.size.width / s.size.height);
-  const lejos = Math.max(1, 0.98 / ancho); // en un lienzo estrecho hay que alejarse para que quepa a lo ancho
-  useEffect(() => {
-    const c = ref.current;
-    if (!c) return;
-    // La rueda del ratón sigue moviendo la página; para acercar están los botones y el pellizco
-    c.mouseButtons.wheel = 0;
-    c.mouseButtons.right = 0;
-  }, []);
-  // Al separar las piezas la máquina se hace alta: la cámara sube y se aleja
-  useEffect(() => {
-    void ref.current?.setLookAt(...encuadre(sep, lejos), animar && !primera.current);
-    primera.current = false;
-  }, [sep, lejos, animar]);
-  useEffect(() => {
-    const c = ref.current;
-    if (!c || !orden) return;
-    if (orden.tipo === "izquierda") void c.rotate(-Math.PI / 6, 0, animar);
-    else if (orden.tipo === "derecha") void c.rotate(Math.PI / 6, 0, animar);
-    else if (orden.tipo === "acercar") void c.dolly(0.8, animar);
-    else if (orden.tipo === "alejar") void c.dolly(-0.8, animar);
-    else void c.setLookAt(...encuadre(sep, lejos), animar);
-    // Solo responde a la orden: el resto de valores son los del momento
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [orden]);
-  return <CameraControls ref={ref} makeDefault minDistance={1.8} maxDistance={18} maxPolarAngle={1.62} smoothTime={animar ? 0.35 : 0} />;
-}
-
-export default function Centrifuga3D({
-  sel,
-  alPulsar,
-  corte,
-  sep,
-  fase,
-  orden,
-  animar,
-}: {
-  sel: number | null;
-  alPulsar: (i: number) => void;
-  corte: boolean;
-  /** 0 montada, 1 con las piezas separadas */
-  sep: number;
-  fase: Fase | null;
-  orden: Orden | null;
-  animar: boolean;
-}) {
-  const caja = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(true);
-  useEffect(() => {
-    const el = caja.current;
-    if (!el) return;
-    const ob = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
-    ob.observe(el);
-    return () => ob.disconnect();
-  }, []);
-  const ctx = useMemo(() => ({ corte, sel }), [corte, sel]);
-  const anclas = useMemo<Anclas>(() => new Map(), []);
-  const capa = useRef<HTMLDivElement>(null);
+export default function Centrifuga3D(p: PropsModelo) {
   return (
-    <div ref={caja} className="absolute inset-0">
-      <Canvas
-        role="img"
-        aria-label="Modelo 3D de una centrífuga vertical de cesta. Las piezas numeradas se explican en la lista."
-        frameloop={!visible ? "never" : animar && fase ? "always" : "demand"}
-        dpr={[1, 2]}
-        gl={{ antialias: true, alpha: true }}
-        camera={{ position: [2.03, 2.33, 3.27], fov: 32, near: 0.1, far: 60 }}
-        onCreated={({ gl }) => {
-          gl.localClippingEnabled = true;
-          gl.toneMapping = THREE.ACESFilmicToneMapping;
-          gl.toneMappingExposure = 1;
-          gl.setClearColor(0x000000, 0);
-        }}
-      >
-        <Luz />
-        <hemisphereLight args={["#ffffff", "#8a93a3", 1.1]} />
-        <directionalLight position={[4, 6, 5]} intensity={1.5} />
-        <directionalLight position={[-5, 3, 1]} intensity={0.5} />
-        <Camara sep={sep} orden={orden} animar={animar} />
-        <Ctx.Provider value={ctx}>
-          <CtxAnclas.Provider value={anclas}>
-            <Maquina sep={sep} fase={fase} animar={animar} alPulsar={alPulsar} />
-            <Proyector capa={capa} />
-          </CtxAnclas.Provider>
-        </Ctx.Provider>
-      </Canvas>
-      {/* Los mismos números están en la lista, que es la que se usa con teclado y lector de pantalla */}
-      <div ref={capa} aria-hidden className="pointer-events-none absolute inset-0 isolate">
-        {Array.from({ length: 8 }, (_, i) => (
-          <button
-            key={i}
-            type="button"
-            tabIndex={-1}
-            data-i={i}
-            onClick={() => alPulsar(i)}
-            style={{ visibility: "hidden" }}
-            className={`pointer-events-auto absolute left-0 top-0 grid h-6 w-6 place-items-center rounded-full border text-xs font-semibold tabular-nums shadow-sm ${
-              sel === i ? "border-accent bg-accent text-[var(--on-accent)]" : "border-ink bg-surface text-ink"
-            }`}
-          >
-            {i + 1}
-          </button>
-        ))}
-      </div>
-    </div>
+    <Lienzo {...p} titulo="centrífuga vertical de cesta" piezas={8} vista={VISTA}>
+      <Maquina sep={p.sep} fase={p.fase} animar={p.animar} />
+    </Lienzo>
   );
 }

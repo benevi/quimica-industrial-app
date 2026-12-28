@@ -71,10 +71,12 @@ suelo en y = 262) y los textos y posiciones de los números están en `src/conte
 en el dibujo, hay que mover allí su punto. Colores `--dib-*` de `globals.css` (grises de acero, azul para líquidos, crudo
 para sólidos, azul de acción para tela, malla, bolsas y flechas de caudal). Sin escala, sin ámbar y sin verde.
 
-La centrífuga tiene además un **modelo 3D** (prueba pedida por Victor el 28/12/2026): `Centrifuga3D.tsx`, hecho con código
-(sólidos de revolución, sin modelos que descargar), que se gira, se ve en corte, se separa en piezas y enseña el ciclo de
-trabajo de la lección (`ciclo-centrifuga.ts`). Sus mandos están en `VisorCentrifuga.tsx` y three.js solo se carga al pulsar
-«Modelo 3D». Los números son los mismos que los del dibujo.
+La centrífuga, el reactor y el filtro-secador tienen además un **modelo 3D** (pedido por Victor el 28/12/2026), hecho con
+código (sólidos de revolución, sin modelos que descargar): se gira, se ve en corte, se separa en piezas y enseña el ciclo de
+trabajo de su lección. Lo común está en `base3d.tsx` (materiales, corte, números, cámara, tuberías y válvulas); cada equipo, en
+`Centrifuga3D.tsx`, `Reactor3D.tsx` y `FiltroSecador3D.tsx`; los pasos, en `ciclos.ts` (tener ciclo ahí es lo que da el botón
+«Modelo 3D»), y los mandos, en `Visor3D.tsx`. three.js solo se carga al pulsar el botón. Los números son los mismos que los del
+dibujo. En la camisa, el fluido caliente va en rojo suave y el agua en azul; el texto del paso dice siempre cuál es.
 
 ## Reglas
 

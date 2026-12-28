@@ -1,15 +1,18 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentType } from "react";
 import { Icon } from "../icons";
-import { CICLO, type Fase } from "./ciclo-centrifuga";
-import type { Orden } from "./Centrifuga3D";
+import type { Orden, PropsModelo } from "./base3d";
+import { CICLOS, type Equipo3D, type Fase } from "./ciclos";
 
-const Centrifuga3D = dynamic(() => import("./Centrifuga3D"), {
-  ssr: false,
-  loading: () => <p className="absolute inset-0 grid place-items-center text-sm text-muted">Cargando el modelo…</p>,
-});
+const cargando = () => <p className="absolute inset-0 grid place-items-center text-sm text-muted">Cargando el modelo…</p>;
+
+const MODELOS: Record<Equipo3D, ComponentType<PropsModelo>> = {
+  centrifuga: dynamic(() => import("./Centrifuga3D"), { ssr: false, loading: cargando }),
+  reactor: dynamic(() => import("./Reactor3D"), { ssr: false, loading: cargando }),
+  "filtro-secador": dynamic(() => import("./FiltroSecador3D"), { ssr: false, loading: cargando }),
+};
 
 function hayWebGL() {
   try {
@@ -22,8 +25,8 @@ function hayWebGL() {
 
 const boton = "grid h-9 min-w-9 place-items-center rounded-[9px] border border-line-strong bg-surface px-2 text-sm hover:bg-soft";
 
-/** Centrífuga en 3D con sus mandos: girar, ver en corte, separar las piezas y seguir el ciclo. */
-export function VisorCentrifuga({ sel, alPulsar }: { sel: number | null; alPulsar: (i: number) => void }) {
+/** Equipo en 3D con sus mandos: girar, ver en corte, separar las piezas y seguir el ciclo. */
+export function Visor3D({ equipo, sel, alPulsar }: { equipo: Equipo3D; sel: number | null; alPulsar: (i: number) => void }) {
   const [webgl, setWebgl] = useState<boolean | null>(null);
   const [animar, setAnimar] = useState(true);
   const [corte, setCorte] = useState(true);
@@ -39,7 +42,9 @@ export function VisorCentrifuga({ sel, alPulsar }: { sel: number | null; alPulsa
     return () => m.removeEventListener("change", f);
   }, []);
   const mandar = (tipo: Orden["tipo"]) => setOrden((o) => ({ tipo, n: (o?.n ?? 0) + 1 }));
-  const actual = CICLO.find((c) => c.id === fase);
+  const Modelo = MODELOS[equipo];
+  const ciclo = CICLOS[equipo];
+  const actual = ciclo.find((c) => c.id === fase);
 
   if (webgl === false) {
     return (
@@ -53,9 +58,9 @@ export function VisorCentrifuga({ sel, alPulsar }: { sel: number | null; alPulsa
       <div
         className="relative h-[380px] overflow-hidden rounded-[var(--radius)] border border-line bg-bg sm:h-[470px]"
       >
-        {webgl && <Centrifuga3D sel={sel} alPulsar={alPulsar} corte={corte} sep={sep} fase={fase} orden={orden} animar={animar} />}
+        {webgl && <Modelo sel={sel} alPulsar={alPulsar} corte={corte} sep={sep} fase={fase} orden={orden} animar={animar} />}
       </div>
-      <p className="mt-1.5 text-xs text-muted">Arrastra para girarla. Pulsa una pieza o su número para saber qué es.</p>
+      <p className="mt-1.5 text-xs text-muted">Arrastra para girar el equipo. Pulsa una pieza o su número para saber qué es.</p>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <button type="button" className={boton} aria-label="Girar a la izquierda" onClick={() => mandar("izquierda")}>
@@ -90,9 +95,9 @@ export function VisorCentrifuga({ sel, alPulsar }: { sel: number | null; alPulsa
       </label>
 
       <div className="mt-4">
-        <p className="text-sm font-medium" id="ciclo-centrifuga">Cómo trabaja, paso a paso</p>
-        <div role="group" aria-labelledby="ciclo-centrifuga" className="mt-2 flex flex-wrap gap-1.5">
-          {CICLO.map((c, i) => (
+        <p className="text-sm font-medium" id="ciclo-equipo">Cómo trabaja, paso a paso</p>
+        <div role="group" aria-labelledby="ciclo-equipo" className="mt-2 flex flex-wrap gap-1.5">
+          {ciclo.map((c, i) => (
             <button
               key={c.id}
               type="button"
@@ -115,7 +120,7 @@ export function VisorCentrifuga({ sel, alPulsar }: { sel: number | null; alPulsa
               <span className="font-medium">{actual.nombre}</span> <span lang="en" className="text-muted">({actual.en})</span>. {actual.que}
             </>
           ) : (
-            <span className="text-muted">Pulsa un paso para ver la centrífuga en marcha. Púlsalo otra vez para pararla.</span>
+            <span className="text-muted">Pulsa un paso para ver el equipo en marcha. Púlsalo otra vez para pararlo.</span>
           )}
         </p>
       </div>
