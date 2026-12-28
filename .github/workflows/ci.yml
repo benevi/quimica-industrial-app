@@ -42,7 +42,15 @@ jobs:
         run: npm run check:cloud
       - name: Simuladores
         run: npm run check:sim
+      - name: Motor del reactor R-204 v2
+        run: npm run check:sim-v2
+      - name: Simulador de planta vitrificada
+        run: npm run check:sim-vidrio
       - name: Banco de problemas
         run: npm run check:problemas
+      - name: Edición de operador
+        run: npm run check:operador
       - name: Build de producción
         run: npm run build
+      - name: Build de la edición de operador
+        run: npm run build:operador

@@ -64,7 +64,7 @@ Abreviaturas:
 | Heptano-tolueno a 95 °C: p° 915,3 y 635,8 mbar; con x = 0,5: 457,6 + 317,9 = 775,5 mbar; y = 0,59; segunda etapa y = 0,67; volatilidad relativa 1,44 | Cálculo con NIST, suponiendo mezcla ideal (declarado en el texto como aproximación) | Recalculado |
 | Quiz: x = 0,40 da 747,6 mbar e y = 0,49 | Cálculo | Recalculado |
 | Curvas de burbuja y rocío, lente; platos de columna | Libro de texto; las columnas de platos las cita Kuphaldt en `destilacion-a-fondo` | No leído en fuente gratuita en esta sesión |
-| Soluto no volátil baja la presión de vapor; reflujo del R-204 a unos 115 °C frente a 112,3 °C del tolueno puro | `docs/simulador-reactor.md` y `destilacion-a-fondo` | Leído |
+| Soluto no volátil baja la presión de vapor; reflujo de un lote en tolueno en el R-501 a unos 115 °C frente a 112,3 °C del tolueno puro | `docs/simulador-reactor.md` y `destilacion-a-fondo` | Leído |
 | Definición de azeótropo (vapor de igual composición que el líquido) y tipos de mínimo y máximo | Libro de texto; coincide con `disolventes-a-fondo` y `destilacion` de la app | No leído en fuente gratuita |
 | Tolueno-agua heterogéneo a 84,4 °C (cálculo) | `destilacion-a-fondo` | Leído en la lección; no recalculado aquí |
 

@@ -24,8 +24,9 @@ Descargas y cálculos en `scratchpad/lecciones/tmp-gases/` (`calc.py` recalcula 
 | R = NA · k = 8,314 462 618… J/(mol·K), exacto | Cálculo con los dos valores del RD2032 | Recalculado (8,31446261815324) |
 | R = 0,083 145 L·bar/(mol·K) | Cálculo: 1 J = 1 Pa·m³; 1 bar = 10⁵ Pa (RD2032 tabla 8); 1 m³ = 1000 L | Recalculado |
 | Boyle, Charles, Gay-Lussac como casos de P·V/T constante; ley combinada | Kuphaldt, «Fluid mechanics», gas laws | Leído; la combinada se deduce de P·V ∝ T con n constante |
-| Ej. 1: 1,05 × 4000 / 3000 = 1,40 bar a (0,40 bar g) | Cálculo; 6000 L del R-204 (`docs/simulador-reactor.md`); 0,05 bar g valor de ejemplo coherente con el simulador | Recalculado |
+| Ej. 1: 1,05 × 4000 / 3000 = 1,40 bar a (0,40 bar g); R-501 con 7590 L de recipiente y 400 L de condensador y líneas: 7990 − 4000 = 3990 L de gas; PAH-501 a 0,3 bar g | Cálculo; `volTotalR`, `volCondensador` y PAH-501 de `docs/simulador-vidrio.md`; 0,05 bar g valor de ejemplo | Recalculado (28/12/2026) |
 | Ej. 2: 4000 × 333,15 / 293,15 = 4546 L; salen 546 L; en °C saldrían 12 000 L | Cálculo | Recalculado (4545,8) |
+| Redacción aclarada el 02/12/2026: los 12 000 L con °C son el triple de los 4000 L de partida y unas 2,6 veces los 4546 L correctos | Cálculo: 12 000 / 4000 = 3; 12 000 / 4545,8 = 2,64 | Recalculado |
 | Condiciones normales 15 °C y 1,013 bar a | RD809, ITC EP-4, definición 6 | Leído |
 | Ej. 3: 4000 × (1,5/1,013) × (288,15/313,15) = 5450 L | Cálculo | Recalculado (5450,1) |
 | Ej. 4: 200 × 50 / (0,083 145 × 293,15) = 410 mol; × 28,01 g/mol = 11,5 kg | Cálculo; M(N₂) 28,01 como en `densidad-a-fondo` | Recalculado (410,3 mol; 11,49 kg) |
@@ -74,7 +75,7 @@ Descargas y cálculos en `scratchpad/lecciones/tmp-gases/` (`calc.py` recalcula 
 | No verter chorros de agua sobre el líquido (propano, amoniaco); no pulverizar agua sobre una botella de cloro con escape, por la corrosión | ICSC 0319, 0414 y 0126 | Leído |
 | Ante una fuga: evacuar y actuar con equipo autónomo de respiración | ICSC 0126, 0414 y 0319, «Derrames y fugas» | Leído |
 | Quiz: 3307 L; 1,405 bar a; 61,5 mol; 8,4 mbar; 3,17 %; 1,247 bar | Cálculo | Recalculado |
-| Equipos, productos y códigos (R-204, R-218, QN-31, PIC-218, AI-218, B-07) | Ficticios | Valores de ejemplo declarados |
+| Equipos, productos y códigos (R-501, R-218, QN-31, PIC-218, AI-218, B-07) | Ficticios (R-501 es el del simulador de planta) | Valores de ejemplo declarados |
 | Presión de la botella del ejemplo de planta, 7,6 bar g | NIST-fluid: 8,57 bar a a 20 °C menos 1 bar | Recalculado |
 
 ## Lo que se quiso incluir y se dejó fuera

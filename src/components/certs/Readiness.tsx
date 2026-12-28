@@ -5,27 +5,26 @@ import { useEffect } from "react";
 import { readiness, type PrepSummary } from "@/certs/readiness";
 import { useCertState } from "@/certs/useCertState";
 import { useProgress } from "@/lib/progress";
-import { migrate, type Sim } from "@/sim/engine";
-import { reviewBatch } from "@/sim/review";
 import { Icon } from "@/components/icons";
 import { Bar, Card, Status, btn } from "@/components/ui";
 
-/** Si hay un lote cerrado en el simulador de planta, guarda su nota para el indicador */
+/**
+ * La práctica en planta cuenta con las misiones del simulador de planta (la planta de vidrio, o el R-204 antiguo): si hay
+ * un lote terminado guardado en este navegador, marca las que cumple. El motor solo se descarga aquí, no con la página.
+ */
 function usePlantResult() {
-  const { loaded, savePlant } = useCertState();
+  const { loaded, completeMissions } = useCertState();
   useEffect(() => {
     if (!loaded) return;
-    try {
-      const raw = window.localStorage.getItem("quimica-app:simulador:v1");
-      if (!raw) return;
-      const s = JSON.parse(raw) as Sim;
-      if (s.version !== 1 || !s.closed) return;
-      const r = reviewBatch(migrate(s));
-      savePlant({ score: r.score, decision: r.decision, date: new Date().toISOString() });
-    } catch {
-      /* sin datos del simulador */
-    }
-  }, [loaded, savePlant]);
+    let vivo = true;
+    import("@/sim/misiones").then(({ misionesGuardadas }) => {
+      const ids = misionesGuardadas();
+      if (vivo && ids.length) completeMissions(ids);
+    });
+    return () => {
+      vivo = false;
+    };
+  }, [loaded, completeMissions]);
 }
 
 export function Readiness({ summary, compact = false }: { summary: PrepSummary; compact?: boolean }) {
@@ -51,7 +50,7 @@ export function Readiness({ summary, compact = false }: { summary: PrepSummary; 
     );
 
   return (
-    <Card as="section" className="p-5">
+    <Card as="section" className="p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <h2 className="t-h2">¿Estás listo?</h2>
         <Status kind={kind}>{r.status}</Status>
@@ -62,14 +61,18 @@ export function Readiness({ summary, compact = false }: { summary: PrepSummary; 
       <Bar pct={r.pct} className="mt-3" label="Preparación" />
       <ul className="mt-4 divide-y divide-line text-sm">
         {r.crit.map((c) => (
-          <li key={c.key} className="flex items-start gap-3 py-2.5">
-            <Icon name="check" className={`mt-0.5 h-4 w-4 shrink-0 ${c.ok ? "text-ok" : "text-line-strong"}`} />
+          <li key={c.key} className="flex items-start gap-3 py-3">
+            {c.ok ? (
+              <span aria-hidden className="mt-0.5 grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full bg-accent text-[var(--on-accent)]"><Icon name="tick" className="h-3 w-3" /></span>
+            ) : (
+              <span aria-hidden className="mt-0.5 h-[18px] w-[18px] shrink-0 rounded-full border-[1.5px] border-line-strong" />
+            )}
             <span className="min-w-0 flex-1">
               <span className="font-medium">{c.label}</span>
               <span className="block text-muted">{c.detail}</span>
             </span>
             {c.href && !c.ok && (
-              <Link href={c.href} className={`${btn.quiet} shrink-0`}>
+              <Link href={c.href} className={`${btn.quiet} -my-1 shrink-0`}>
                 Ir ahora
               </Link>
             )}

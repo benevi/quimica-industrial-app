@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { BackupPanel } from "@/components/BackupPanel";
+import { ProgressOverview } from "@/components/course/ProgressOverview";
 
-export const metadata: Metadata = { title: "Guarda tu progreso · Aula de Química" };
+export const metadata: Metadata = { title: "Mi progreso · Aula de Química" };
 
-export default function BackupPage() {
-  return <BackupPanel />;
+export default function ProgressPage() {
+  return <ProgressOverview />;
 }

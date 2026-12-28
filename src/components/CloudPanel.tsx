@@ -78,7 +78,7 @@ export function CloudPanel() {
   const [err, setErr] = useState<string | null>(null);
   if (!cloud) return null;
 
-  const box = "rounded-[var(--radius)] border border-line bg-surface p-5 sm:p-6";
+  const box = "rounded-[var(--radius-lg)] border border-line bg-surface p-5 shadow-[var(--shadow)] sm:p-7";
   const head = (
     <div className="mb-3">
       <h2 id="nube-h" className="t-h2">
@@ -98,8 +98,8 @@ export function CloudPanel() {
       <section aria-labelledby="nube-h">
         {head}
         <p className={`${box} text-sm text-muted`}>
-          La nube aún no está conectada en este ordenador (falta el archivo <code className="font-mono">.env.local</code> con los datos de Supabase). Mientras
-          tanto, usa la copia en archivo de abajo.
+          Esta versión no guarda el progreso en la nube: se queda en este navegador. Para no perderlo o para seguir en otro
+          ordenador, usa la copia en archivo de abajo.
         </p>
       </section>
     );
@@ -110,7 +110,7 @@ export function CloudPanel() {
         {head}
         <div className={box}>
           {sent ? (
-            <p role="status" className="rounded-md bg-ok-soft p-4 text-sm">
+            <p role="status" className="rounded-[var(--radius)] bg-ok-soft p-4 text-sm">
 Te hemos enviado un email a <strong>{email}</strong> para confirmar la cuenta: abre el enlace (mira también en spam) y después vuelve aquí y
               pulsa <strong>Ya tengo cuenta</strong>. Si ya tenías cuenta con ese email, no llegará nada: entra con tu contraseña o usa «He olvidado mi
               contraseña».
@@ -132,7 +132,7 @@ Te hemos enviado un email a <strong>{email}</strong> para confirmar la cuenta: a
                 }
               }}
             >
-              <div role="tablist" aria-label="Acceso" className="flex gap-1 rounded-md bg-soft p-1 text-sm">
+              <div role="tablist" aria-label="Acceso" className="flex gap-1 rounded-[var(--radius)] bg-soft p-1 text-sm">
                 {(
                   [
                     ["login", "Ya tengo cuenta"],
@@ -163,7 +163,7 @@ Te hemos enviado un email a <strong>{email}</strong> para confirmar la cuenta: a
                   placeholder="tu@email.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="rounded-md border border-line-strong bg-surface px-3 py-2"
+                  className="rounded-[var(--radius)] border border-line-strong bg-surface px-3 py-2"
                 />
               </label>
               <label className="grid gap-1 text-sm">
@@ -175,7 +175,7 @@ Te hemos enviado un email a <strong>{email}</strong> para confirmar la cuenta: a
                   autoComplete={mode === "login" ? "current-password" : "new-password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="rounded-md border border-line-strong bg-surface px-3 py-2"
+                  className="rounded-[var(--radius)] border border-line-strong bg-surface px-3 py-2"
                 />
               </label>
               {mode === "signup" && <p className="-mt-1 text-xs text-muted">Mínimo {MIN_PASSWORD} caracteres.</p>}
@@ -203,14 +203,14 @@ Te hemos enviado un email a <strong>{email}</strong> para confirmar la cuenta: a
                 )}
               </div>
               {resetSent && (
-                <p role="status" className="rounded-md bg-ok-soft p-3 text-sm">
+                <p role="status" className="rounded-[var(--radius)] bg-ok-soft p-3 text-sm">
                   Si hay una cuenta con ese email, te llegará un mensaje con un enlace para elegir una contraseña nueva (mira también en spam).
                 </p>
               )}
             </form>
           )}
           {err && (
-            <p role="alert" className="mt-3 rounded-md bg-bad-soft p-3 text-sm">
+            <p role="alert" className="mt-3 rounded-[var(--radius)] bg-bad-soft p-3 text-sm">
               {err}
             </p>
           )}
@@ -230,13 +230,13 @@ Te hemos enviado un email a <strong>{email}</strong> para confirmar la cuenta: a
           Sesión iniciada como <strong>{cloud.email}</strong>.
         </p>
         {cloud.error && cloud.status === "error" && (
-          <p role="alert" className="mt-3 rounded-md bg-bad-soft p-3 text-sm">
+          <p role="alert" className="mt-3 rounded-[var(--radius)] bg-bad-soft p-3 text-sm">
             {cloud.error} Tu progreso sigue guardado en este navegador y se subirá cuando vuelva la conexión.
           </p>
         )}
         {cloud.recovery && (
           <form
-            className="mt-4 grid gap-3 rounded-md border border-signal bg-signal-soft p-4 sm:max-w-md"
+            className="mt-4 grid gap-3 rounded-[var(--radius-lg)] border border-accent/40 bg-accent-soft p-4 sm:max-w-md"
             onSubmit={async (e) => {
               e.preventDefault();
               setErr(null);
@@ -257,7 +257,7 @@ Te hemos enviado un email a <strong>{email}</strong> para confirmar la cuenta: a
                 autoComplete="new-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="rounded-md border border-line-strong bg-surface px-3 py-2"
+                className="rounded-[var(--radius)] border border-line-strong bg-surface px-3 py-2"
               />
             </label>
             <button className={`${btn.primary} w-fit`}>Guardar la contraseña</button>

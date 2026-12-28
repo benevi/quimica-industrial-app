@@ -3,14 +3,13 @@ import type { Lesson } from "./types";
 export const sistemasDispersosAFondo: Lesson = {
   slug: "sistemas-dispersos-a-fondo",
   level: 1,
-  order: 10.7,
-  title: "Coloides, emulsiones, espumas y tensioactivos a fondo",
-  titleEn: "Colloids, emulsions, foams and surfactants in depth",
-  minutes: 38,
-  summary:
-    "Qué distingue una disolución, un coloide y una suspensión, por qué una gota pequeña tarda días en separarse (ley de Stokes), cómo es un tensioactivo y qué es una micela, por qué se forma una emulsión en una extracción y cómo se rompe, de dónde sale la espuma en reactores y destilaciones, qué hace un antiespumante y cómo limpia un detergente.",
+  order: 7,
+  title: "Emulsiones, espumas y tensioactivos a fondo",
+  titleEn: "Emulsions, foams and surfactants in depth",
+  minutes: 31,
+  summary: "Qué distingue una disolución, un coloide y una suspensión, por qué una gota pequeña tarda días en separarse (ley de Stokes), cómo es un tensioactivo, por qué se forma una emulsión en una extracción y cómo se rompe, de dónde sale la espuma en reactores y destilaciones y cómo limpia un detergente.",
   body: `
-En «La materia a fondo: estados, cambios de estado y mezclas» viste que una emulsión, una espuma y una suspensión son mezclas heterogéneas, y en «Disoluciones y solubilidad a fondo: la base de la cristalización», qué es una disolución. Aquí vas a ver lo que hay entre las dos: mezclas que parecen una sola sustancia pero no lo son, por qué algunas no se separan nunca solas y qué tiene que ver todo eso con la extracción, la espuma de un reactor y el detergente de la limpieza.
+En «La materia y sus estados» viste que una emulsión, una espuma y una suspensión son mezclas heterogéneas, y en «Disoluciones y concentración», qué es una disolución. Aquí vas a ver lo que hay entre las dos: mezclas que parecen una sola sustancia pero no lo son, por qué algunas no se separan nunca solas y qué tiene que ver todo eso con la extracción, la espuma de un reactor y el detergente de la limpieza.
 
 ### Tres tamaños de mezcla
 Echa sal en agua: desaparece. Echa harina: el agua se vuelve blanca y, al rato, la harina se va al fondo. Echa una gota de leche: el agua se pone lechosa y no se aclara por mucho que esperes. Son tres mezclas distintas, y lo que las distingue es el **tamaño** de lo que va repartido.
@@ -34,11 +33,6 @@ Los coloides se nombran según qué está repartido en qué:
 
 Las gotas de una emulsión o las burbujas de una espuma pueden pasar de 1000 nm; se siguen llamando así. La idea clave: cuanto más pequeño lo disperso, más estable la mezcla.
 
-### Efecto Tyndall: la prueba de la linterna
-Una disolución deja pasar la luz sin desviarla. Las partículas de un coloide, en cambio, desvían parte de la luz hacia los lados, y el haz se ve dentro del líquido, como el rayo de sol en una habitación con polvo. Es el **efecto Tyndall** (*Tyndall effect*). El temario de seguridad del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) lo cita en los detectores ópticos de humo: detectan el humo por la difusión de luz (efecto Tyndall).
-
-Cuando la hoja pide «disolución completa, transparente», mira con la luz de la mirilla: si el haz se marca o hay un brillo lechoso, queda algo muy fino sin disolver. Se anota tal cual. El laboratorio mide esa desviación de luz con un nefelómetro, como verás en «Refractometría, polarimetría y turbidez a fondo».
-
 ### Por qué una gota pequeña no se separa: la ley de Stokes
 Una gota de tolueno en agua sube porque pesa menos que el agua que desplaza; el agua la frena, como el aire frena un paracaídas. Cuando empuje y freno se igualan, la gota sube a velocidad constante. Esa velocidad la da la **ley de Stokes** (*Stokes' law*), la misma que usa el método oficial del Boletín Oficial del Estado (BOE) de 1976 para medir el tamaño de partícula de un suelo por sedimentación:
 
@@ -48,7 +42,7 @@ Una gota de tolueno en agua sube porque pesa menos que el agua que desplaza; el 
 - **g**: gravedad, 9,807 m/s².
 - **Δρ**: diferencia de densidad entre la gota y el líquido que la rodea, en kg/m³.
 - **d**: diámetro de la gota o partícula, en m.
-- **η**: viscosidad del líquido que la rodea, en Pa·s (viste qué es en «Enlaces y fuerzas entre moléculas a fondo»).
+- **η**: viscosidad del líquido que la rodea, en Pa·s (viste qué es en «Enlaces, moléculas y polaridad»).
 
 Es una aproximación para gotas pequeñas que se mueven despacio, una a una. Pero dice tres cosas que valen siempre: la velocidad crece con el **cuadrado del diámetro**, con la **diferencia de densidad**, y baja con la **viscosidad**.
 
@@ -78,14 +72,8 @@ Dividir el diámetro entre 10 multiplica el tiempo por 100. Por eso la hoja fija
 
 Casi todo el efecto viene de la viscosidad, que a 50 °C es la mitad: por eso algunas hojas piden decantar en caliente. Calentar cambia más cosas (lo que se disuelve, la estabilidad, los vapores): solo si la hoja lo dice.
 
-### Por qué un coloide no se junta: estabilidad
-Si dos gotas de una emulsión chocan y se funden en una mayor, eso es la **coalescencia** (*coalescence*). Con gotas más grandes, Stokes juega a favor y la emulsión se rompe. Un coloide estable es uno en el que las gotas o partículas chocan y **no** se juntan. Dos cosas lo consiguen:
-
-- **Carga eléctrica.** Si todas las partículas tienen carga del mismo signo, se repelen, como dos imanes enfrentados. El método del BOE de 1976 lo aprovecha al revés: para que las partículas de un suelo no se apelotonen, añade un dispersante que provoca fuerzas eléctricas de repulsión entre ellas.
-- **Una capa protectora** en la superficie de cada gota, que impide que se toquen. Esa capa la forman los tensioactivos.
-
 ### Tensioactivos: una cabeza que quiere agua y una cola que la odia
-En «Enlaces y fuerzas entre moléculas a fondo» viste la **tensión superficial** (*surface tension*): la «piel» de un líquido. Un **tensioactivo** (*surfactant*) es una sustancia que la debilita. El Reglamento (UE) 2026/405, de detergentes y tensioactivos, lo define como una sustancia orgánica que consta de uno o varios **grupos hidrófilos** (*hydrophilic*, que atraen el agua) y uno o varios **grupos hidrófobos** (*hydrophobic*, que la rechazan) y que puede, a la vez:
+En «Enlaces, moléculas y polaridad» viste la **tensión superficial** (*surface tension*): la «piel» de un líquido. Un **tensioactivo** (*surfactant*) es una sustancia que la debilita. El Reglamento (UE) 2026/405, de detergentes y tensioactivos, lo define como una sustancia orgánica que consta de uno o varios **grupos hidrófilos** (*hydrophilic*, que atraen el agua) y uno o varios **grupos hidrófobos** (*hydrophobic*, que la rechazan) y que puede, a la vez:
 
 - bajar la tensión superficial del agua por debajo de 45 mN/m;
 - formar capas de una molécula de grueso en la superficie agua y aire;
@@ -96,19 +84,8 @@ Imagina una cerilla: la cabeza busca el agua y el palo, largo y graso, huye de e
 
 El mismo reglamento obliga a declarar en la etiqueta de un detergente los tensioactivos por tipos: **aniónicos**, **catiónicos**, **anfotéricos** y **no iónicos**, además del jabón. El nombre dice la carga de la cabeza: negativa (anión), positiva (catión), una de cada o ninguna. Lo verás en la ficha de un detergente de limpieza.
 
-### Micelas y concentración micelar crítica
-Si echas un poco de tensioactivo en agua, sus moléculas van primero a la superficie. Cuando ya no caben, empiezan a agruparse dentro del agua en bolitas con las colas hacia dentro y las cabezas hacia fuera: son las **micelas** (*micelles*). La guía de la FDA de 2022 las define como partículas de tamaño coloidal en equilibrio con las moléculas o iones disueltos de los que se forman.
-
-La concentración a partir de la cual aparecen se llama **concentración micelar crítica** (*critical micelle concentration*, CMC). Por debajo, el tensioactivo casi solo trabaja en las superficies; por encima, además hay micelas, y el interior graso de cada una puede alojar grasa: así un detergente «se lleva» un aceite que el agua sola no disuelve. Cada tensioactivo tiene su CMC, que cambia con la temperatura y con lo que haya disuelto; el fabricante del detergente y la validación de limpieza la tienen en cuenta.
-
-**Ejercicio resuelto 3. Preparar un detergente.** La hoja pide 300 L de disolución del detergente ficticio DX-30 al 1,5 % v/v. Su ficha dice que la CMC equivale a un 0,1 % v/v del producto (valores de ejemplo).
-
-1. Volumen de concentrado: 300 × 1,5 / 100 = **4,5 L**, y agua hasta 300 L.
-2. Comparar con la CMC: 1,5 / 0,1 = 15 veces por encima: hay micelas de sobra para retener la grasa.
-3. Si por error se cargan 0,45 L, la disolución queda al 0,15 %: apenas por encima de la CMC. Moja, pero retiene mucha menos grasa. La concentración es un parámetro de la limpieza, como el tiempo y la temperatura.
-
 ### Emulsiones en una extracción: por qué se forman
-Lo que hace el operador ante una emulsión está en «Extracción líquido-líquido a fondo». Aquí va el porqué. La FDA, en la misma guía, define la emulsión como dos líquidos que no se mezclan, uno repartido en gotas en el otro, **generalmente estabilizada por uno o más agentes emulsionantes**. Hacen falta tres cosas a la vez:
+Lo que hace el operador ante una emulsión está en «Extracción líquido-líquido y separación de fases». Aquí va el porqué. La FDA, en la misma guía, define la emulsión como dos líquidos que no se mezclan, uno repartido en gotas en el otro, **generalmente estabilizada por uno o más agentes emulsionantes**. Hacen falta tres cosas a la vez:
 
 1. **Energía que rompa las gotas.** El agitador corta una fase en gotas. Cuanto más fuerte y más rato, más finas.
 2. **Algo que las proteja.** En una mezcla de reacción no hay detergente añadido, pero puede haber sustancias con una parte polar y otra grasa (subproductos, sales de ácidos orgánicos, restos de reactivos) que hacen de tensioactivo sin que nadie las haya puesto. Las partículas sólidas muy finas también se colocan en la frontera y estorban.
@@ -145,9 +122,9 @@ Una espuma es gas atrapado en finas películas de líquido. Un líquido puro cas
 
 En un reactor, el gas sale de cuatro sitios:
 
-- **Una reacción que desprende gas**, como el dióxido de carbono (CO₂) de neutralizar con bicarbonato («Ácidos, bases y pH a fondo»).
-- **La ebullición**, sobre todo al bajar la presión en una destilación a vacío («Destilación a fondo: reflujo, vacío y cambio de disolvente en el reactor»).
-- **Gas disuelto que se desprende** al calentar o al bajar la presión (en «Disoluciones y solubilidad a fondo: la base de la cristalización» viste que un gas se disuelve menos cuanto menor es la presión encima).
+- **Una reacción que desprende gas**, como el dióxido de carbono (CO₂) de neutralizar con bicarbonato («Ácidos, bases y pH»).
+- **La ebullición**, sobre todo al bajar la presión en una destilación a vacío («Destilación y concentración»).
+- **Gas disuelto que se desprende** al calentar o al bajar la presión (en «Disoluciones y concentración» viste que un gas se disuelve menos cuanto menor es la presión encima).
 - **Nitrógeno burbujeado** por el líquido.
 
 **Ejercicio resuelto 5. Cuánto ocupa la espuma.** Si una espuma es un 90 % de gas en volumen (valor de ejemplo), cada litro de espuma tiene 0,1 L de líquido. 100 L de líquido convertidos en espuma ocupan 100 / (1 − 0,90) = **1000 L**. En un reactor con poco hueco libre, una fracción pequeña del contenido que espume basta para llegar a la tapa.
@@ -155,7 +132,7 @@ En un reactor, el gas sale de cuatro sitios:
 Qué provoca la espuma:
 
 - **Arrastre** de líquido con producto al condensador, al destilado o al venteo.
-- **Medidas de nivel falsas.** Según el libro de instrumentación de Tony Kuphaldt, la espuma puede engañar a los medidores de nivel por eco: el ultrasonido da un eco débil en la superficie de la espuma y otro debilitado en la del líquido. Lo verás también en «Instrumentos de medida a fondo: cómo miden los sensores de la planta y cuándo fiarse de ellos».
+- **Medidas de nivel falsas.** Según el libro de instrumentación de Tony Kuphaldt, la espuma puede engañar a los medidores de nivel por eco: el ultrasonido da un eco débil en la superficie de la espuma y otro debilitado en la del líquido. Lo verás también en «Medidas de proceso: temperatura, presión, nivel y caudal».
 - **Subidas de presión**, si el gas se forma más deprisa de lo que sale.
 
 **Antiespumantes.** Un **antiespumante** (*antifoam, defoaming agent*) es un aditivo que rompe las películas de la espuma. En el laboratorio, el método oficial del BOE de 1976 añade una gota de alcohol amílico si la superficie de la probeta se cubre de espuma. En alimentos, el reglamento de Estados Unidos (21 CFR 173.340) admite como antiespumante el dimetilpolisiloxano, una silicona, con un máximo de 10 partes por millón (ppm) en el alimento.
@@ -165,7 +142,7 @@ Qué provoca la espuma:
 Ese límite es de alimentos y sirve solo para ver la escala. En una planta de principio activo (API), el antiespumante es un material más que entra en el lote: se usa solo si la hoja lo prevé, y se registra con su peso y su número de lote, como pide la guía ICH Q7 (del Consejo Internacional de Armonización, *International Council for Harmonisation*; apartado 6.52) para todas las materias primas. Si no está en la hoja, la espuma se controla con lo que sí está: añadir o calentar más despacio, bajar el vacío por escalones y vigilar la mirilla. Si aun así sube, se para el paso y se avisa.
 
 ### Tensioactivos en la limpieza de equipos
-«Limpieza de equipos a fondo: procedimientos, validación y estados de limpieza» explica los pasos y los cuatro factores (tiempo, acción mecánica, química y temperatura). El tensioactivo es la parte química cuando se limpia con agua:
+«Limpieza de equipos y validación de limpieza» explica los pasos y los cuatro factores (tiempo, acción mecánica, química y temperatura). El tensioactivo es la parte química cuando se limpia con agua:
 
 1. **Moja.** Al bajar la tensión superficial, el agua se extiende por la pared de acero o vidrio en vez de formar gotas, y entra en rendijas.
 2. **Despega.** Las colas se meten en la película grasa y las cabezas tiran de ella hacia el agua.
@@ -200,14 +177,11 @@ En la limpieza posterior del R-215 con el detergente ficticio DX-30, el tercer a
     { es: "Fase dispersa", en: "Dispersed phase", def: "Lo que está repartido en gotas, partículas o burbujas dentro de la otra fase." },
     { es: "Fase continua", en: "Continuous phase", def: "El medio en el que está repartida la fase dispersa: el agua de una emulsión de aceite en agua." },
     { es: "Suspensión", en: "Suspension", def: "Mezcla con partículas sólidas mayores que las de un coloide, que acaban depositándose." },
-    { es: "Efecto Tyndall", en: "Tyndall effect", def: "Desviación de la luz por las partículas de un coloide, que hace visible un haz dentro del líquido o del gas." },
     { es: "Ley de Stokes", en: "Stokes' law", def: "Fórmula de la velocidad a la que sube o cae una gota o partícula pequeña: v = g · Δρ · d² / (18 · η)." },
-    { es: "Coalescencia", en: "Coalescence", def: "Unión de dos gotas o burbujas que chocan en una mayor; rompe emulsiones y espumas." },
     { es: "Emulsión", en: "Emulsion", def: "Un líquido repartido en gotas dentro de otro con el que no se mezcla, normalmente estabilizado por un emulsionante." },
     { es: "Espuma", en: "Foam", def: "Gas atrapado en finas películas de líquido." },
     { es: "Tensioactivo", en: "Surfactant", def: "Sustancia con una parte hidrófila y otra hidrófoba que baja la tensión superficial y forma emulsiones o micelas." },
     { es: "Micela", en: "Micelle", def: "Agrupación de moléculas de tensioactivo, con las colas hacia dentro, en equilibrio con las moléculas disueltas." },
-    { es: "Concentración micelar crítica", en: "Critical micelle concentration (CMC)", def: "Concentración de un tensioactivo a partir de la cual empieza a formar micelas." },
     { es: "Antiespumante", en: "Antifoam, defoaming agent", def: "Aditivo que rompe las películas de una espuma; en planta, solo si la hoja lo prevé." },
   ],
   quiz: [
@@ -261,49 +235,22 @@ En la limpieza posterior del R-215 con el detergente ficticio DX-30, el tercer a
     },
     {
       kind: "choice",
-      q: "Tras disolver un producto, el líquido parece claro, pero al iluminar la mirilla con una linterna el haz se ve marcado dentro del líquido. ¿Qué indica?",
-      options: [
-        "Que la disolución está perfecta, porque el haz solo se ve en líquidos puros",
-        "Que hay partículas o gotitas muy finas sin disolver que desvían la luz",
-        "Que el producto ha cambiado de color y hay que repetir la carga entera",
-        "Que la linterna está mal enfocada y no se debe registrar nada",
-      ],
-      answer: 1,
-      explain: "Es el efecto Tyndall: una disolución verdadera no desvía la luz; un coloide sí. No es «transparente»: se anota tal cual y se avisa según la hoja.",
-    },
-    {
-      kind: "choice",
       q: "En una extracción, el compañero del turno anterior subió la agitación de 60 a 120 rpm «para extraer mejor» y ahora no hay manera de que separen las fases. ¿Cuál es la explicación más probable?",
-      options: [
-        "El tolueno se ha vuelto más denso que el agua por la agitación",
-        "La agitación ha disuelto el agua en el tolueno de forma permanente",
-        "Las gotas son más finas: hay más frontera y tardan mucho más en subir",
-        "La fuerte agitación ha calentado la masa por encima de su ebullición",
-      ],
+      options: ["El tolueno se ha vuelto más denso que el agua por la agitación","La agitación ha disuelto el agua en el tolueno de forma permanente","Las gotas son más finas: hay más frontera y tardan mucho más en subir","La fuerte agitación ha calentado la masa por encima de su ebullición"],
       answer: 2,
       explain: "Más agitación rompe las gotas más: la velocidad de subida cae con el cuadrado del diámetro y cualquier impureza tensioactiva forra mejor la frontera. Se anota la desviación y se avisa.",
     },
     {
       kind: "choice",
       q: "Durante la destilación a vacío, la espuma sube por la mirilla del cuello. La hoja no menciona antiespumante, pero en el almacén hay uno. ¿Qué haces?",
-      options: [
-        "Paras la bajada de presión, reduces el calor según la hoja y avisas",
-        "Añades unos gramos del antiespumante del almacén y sigues destilando",
-        "Subes la temperatura de la camisa para que la espuma reviente sola",
-        "Abres el venteo del reactor al aire para que la espuma tenga salida",
-      ],
+      options: ["Paras la bajada de presión, reduces el calor según la hoja y avisas","Añades unos gramos del antiespumante del almacén y sigues destilando","Subes la temperatura de la camisa para que la espuma reviente sola","Abres el venteo del reactor al aire para que la espuma tenga salida"],
       answer: 0,
       explain: "Un antiespumante es un material del lote: solo se añade si la hoja lo prevé. La espuma se controla parando el escalón de vacío y quitando calor; si no se calma, se avisa.",
     },
     {
       kind: "choice",
       q: "Según la guía de la FDA sobre validación de limpieza, ¿qué se espera de un detergente usado para limpiar un equipo?",
-      options: [
-        "Que quede una capa fina en el equipo para proteger al lote siguiente",
-        "Que se use la mayor concentración posible aunque cueste aclararlo",
-        "Que su composición no importe, porque no forma parte del producto",
-        "Que se elimine con facilidad y no queden restos, o muy pocos, tras limpiar",
-      ],
+      options: ["Que quede una capa fina en el equipo para proteger al lote siguiente","Que se use la mayor concentración posible aunque cueste aclararlo","Que su composición no importe, porque no forma parte del producto","Que se elimine con facilidad y no queden restos, o muy pocos, tras limpiar"],
       answer: 3,
       explain: "La FDA recuerda que el detergente no forma parte del proceso: debe eliminarse fácilmente y no quedar, o en niveles muy bajos; si no, hay que elegir otro.",
     },

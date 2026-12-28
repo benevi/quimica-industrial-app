@@ -11,7 +11,8 @@ export type PrepSummary = {
   mocks: { id: string; title: string; pass: number; scale: "0-10" | "%" }[];
   cases: string[];
   ids: string[];
-  practice: "plant" | "sap";
+  /** «plant»: pide un lote en el simulador de planta; «none»: la práctica se hace fuera de la app (SAP) */
+  practice: "plant" | "none";
 };
 
 export type Criterion = { key: string; label: string; detail: string; progress: number; ok: boolean; href?: string };
@@ -63,25 +64,19 @@ export function readiness(p: PrepSummary, s: CertState, progress: Progress) {
   });
 
   if (p.practice === "plant") {
+    // Cuenta un lote del simulador de planta (planta de vidrio, o una partida antigua del R-204) sin hallazgos críticos
+    // ni mayores: las misiones «pl-r204-conforme» o «pl-lote-liberable» (las dos las da `misionesLoteVidrio`). `plant` es la nota del antiguo «Lote completo» FX-101 (ya no existe):
+    // si alguien lo aprobó entonces, le sigue contando.
     const pl = s.plant;
+    const antiguo = !!pl && pl.score >= 80 && pl.decision === "Liberable";
+    const ok = antiguo || !!s.missions["pl-r204-conforme"] || !!s.missions["pl-lote-liberable"];
     crit.push({
       key: "practica",
       label: "Práctica en planta",
-      detail: pl ? `Mejor lote cerrado en el simulador: ${pl.score}/100 (${pl.decision}). Hace falta 80 y liberable.` : "Cierra un lote en el simulador de planta con 80/100 o más y liberable",
-      progress: pl ? Math.min(1, pl.score / 80) : 0,
-      ok: !!pl && pl.score >= 80 && pl.decision === "Liberable",
+      detail: ok ? "Lote terminado en el simulador de planta sin hallazgos críticos ni mayores." : "Termina un lote en el simulador de planta sin hallazgos críticos ni mayores en la revisión de calidad",
+      progress: ok ? 1 : 0,
+      ok,
       href: "/simulador",
-    });
-  } else {
-    const ex = s.sapExam?.best;
-    const f = ex ? ex.score / ex.total : 0;
-    crit.push({
-      key: "practica",
-      label: "Examen práctico de SAP",
-      detail: ex ? `Mejor nota: ${Math.round(f * 100)} % (hace falta el ${Math.round((0.64 + MARGIN) * 100)} %)` : `Aprueba el examen práctico cronometrado con el ${Math.round((0.64 + MARGIN) * 100)} % o más`,
-      progress: Math.min(1, f / (0.64 + MARGIN)),
-      ok: f >= 0.64 + MARGIN,
-      href: "/sap/examen",
     });
   }
 

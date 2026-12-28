@@ -117,7 +117,6 @@ export const certifications: Certification[] = [
     source: { label: "SAP Learning", url: "https://learning.sap.com/helpcenter/certification-support/certification-program" },
     modules: [
       { id: "sap-erp", code: "Teoría", name: "ERP, trazabilidad y sistemas informáticos GMP", levels: [18, 19, 20, 21] },
-      { id: "sap-flujo", code: "Práctica", name: "Flujo de una orden de proceso en el simulador ERP", levels: [] },
     ],
   },
 ];
@@ -158,7 +157,7 @@ export const roadmap: { phase: string; when: string; steps: { id: string; text: 
     steps: [
       { id: "r-quie0108", text: "Completar QUIE0108 y pedir la exención de prácticas por experiencia." },
       { id: "r-300h", text: "Llevar la cuenta de horas de formación relacionada hasta llegar a 300 h." },
-      { id: "r-sap-journey", text: "Hacer gratis la ruta de aprendizaje de PP en learning.sap.com y todas las misiones del simulador ERP." },
+      { id: "r-sap-journey", text: "Hacer gratis la ruta de aprendizaje de PP en learning.sap.com." },
     ],
   },
   {

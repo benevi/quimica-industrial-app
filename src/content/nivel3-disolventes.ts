@@ -1,16 +1,56 @@
 import type { Lesson } from "./types";
 
-export const disolventesAFondo: Lesson = {
-  slug: "disolventes-a-fondo",
+export const disolventesOrganicos: Lesson = {
+  slug: "disolventes-organicos",
   level: 3,
-  order: 6,
-  title: "Disolventes a fondo: elegir, usar, recuperar y no dejar restos en el producto",
-  titleEn: "Solvents in depth: choosing, using, recovering and leaving no residue in the product",
-  minutes: 38,
-  summary:
-    "Para qué sirve cada disolvente en una planta de API y qué se le pide, sus propiedades en una tabla de diez, la guía ICH Q3C con sus clases, la PDE y las cuentas de ppm, de dónde salen los restos en el producto, la calidad del disolvente que entra, la recuperación por destilación, las emisiones y lo que comprueba el operador en cada carga y en cada bidón de residuo.",
+  order: 5,
+  title: "Disolventes orgánicos y disolventes residuales",
+  titleEn: "Organic solvents and residual solvents (ICH Q3C)",
+  minutes: 48,
+  summary: "Para qué sirve cada disolvente en una planta de API y qué se le pide, sus propiedades en una tabla de diez, la guía ICH Q3C con sus clases, la PDE y las cuentas de ppm, de dónde salen los restos en el producto, la calidad del disolvente que entra, la recuperación por destilación, las emisiones y lo que comprueba el operador en cada carga y en cada bidón de residuo.",
   body: `
-En «Disolventes orgánicos y disolventes residuales» viste las propiedades básicas y la fórmula de los ppm en una página. Aquí vas a seguir al disolvente durante toda su vida en la planta: por qué se elige, cuánto puede quedar en el producto, cómo se recupera y adónde va cuando ya no sirve. La polaridad, el secado, el balance, la inflamabilidad y la exposición tienen sus propias lecciones «a fondo» y aquí solo se nombran.
+### Para qué se usan los disolventes
+Disolver reactivos, controlar la temperatura de reacción, **extraer**, **cristalizar** y **lavar** el producto. Una planta de API (principio activo farmacéutico, *Active Pharmaceutical Ingredient*) mueve muchas toneladas de disolvente.
+
+### Propiedades que debes conocer
+- **Punto de ebullición** (*boiling point*): a qué temperatura hierve (marca si se puede destilar o secar fácilmente).
+- **Punto de inflamación** (*flash point*): temperatura mínima a la que sus vapores pueden arder con una llama. Si está por debajo de la temperatura ambiente, el disolvente es **muy inflamable** y la zona puede ser ATEX (atmósfera explosiva).
+- **Miscibilidad con agua** (*water miscibility*): si se mezcla con agua o forma dos fases. Esto decide si sirve para una extracción.
+- **Polaridad**: lo polar disuelve lo polar ("lo semejante disuelve lo semejante").
+
+| Disolvente | Ebullición (°C) | Punto de inflamación (°C) | ¿Miscible en agua? | Clase ICH Q3C (del Consejo Internacional de Armonización, *International Council for Harmonisation*) |
+|---|---|---|---|---|
+| Diclorometano (DCM) | 40 | sin clase de inflamable en el CLP (de clasificación, etiquetado y envasado, *Classification, Labelling and Packaging*) | No | 2 |
+| Acetona | 56 | menor de 23 | Sí | 3 |
+| Metanol | 65 | unos 10 | Sí | 2 |
+| Tetrahidrofurano (THF) | 66 | menor de 23 | Sí | 2 |
+| Acetato de etilo | 77 | menor de 23 | Poco | 3 |
+| Etanol | 78 | menor de 23 | Sí | 3 |
+| Isopropanol | 82 | menor de 23 | Sí | 3 |
+| Heptano | 98 | menor de 23 | No | 3 |
+| Tolueno | 111 | unos 4 | No | 2 |
+
+Los valores del metanol y del tolueno son redondeados, de sus fichas. «Menor de 23» significa que el Reglamento CLP clasifica ese disolvente como líquido muy inflamable (H225), que exige un punto de inflamación por debajo de 23 °C. El valor exacto de cada uno está en la sección 9 de la **ficha de datos de seguridad** (FDS) de tu proveedor: manda la FDS.
+
+### Disolventes residuales: ICH Q3C
+El API terminado siempre retiene trazas del disolvente. La guía **ICH Q3C** los clasifica por toxicidad:
+- **Clase 1** (*to be avoided*): no se deben usar salvo justificación muy fuerte. Ejemplos: benceno (límite 2 ppm), tetracloruro de carbono (4 ppm).
+- **Clase 2** (*to be limited*): tóxicos, con límite propio. Ejemplos: metanol 3000 ppm, tolueno 890 ppm, diclorometano 600 ppm, acetonitrilo 410 ppm, hexano 290 ppm, THF 720 ppm.
+- **Clase 3** (*low toxic potential*): baja toxicidad; se aceptan hasta **5000 ppm (0,5 %)** sin más justificación. Ejemplos: etanol, acetona, acetato de etilo, isopropanol, heptano.
+
+### De dónde salen los ppm
+Cada disolvente tiene una **PDE** (*Permitted Daily Exposure*, exposición diaria permitida) en mg/día. Con la "opción 1" se supone que el paciente toma 10 g de producto al día:
+
+**Límite (ppm) = 1000 × PDE (mg/día) / dosis (g/día)**
+
+Metanol: PDE 30 mg/día: 1000 × 30 / 10 = **3000 ppm**.
+
+### Cómo se mide
+Por **cromatografía de gases con espacio de cabeza** (*headspace GC*, Ph. Eur. 2.4.24; la técnica se explica en el nivel 7). Como control rápido en planta se usa la **pérdida por desecación** (LOD): si el LOD está bajo, el disolvente total también.
+
+---
+
+**A fondo.** Arriba viste las propiedades básicas y la fórmula de los ppm en una página. Aquí vas a seguir al disolvente durante toda su vida en la planta: por qué se elige, cuánto puede quedar en el producto, cómo se recupera y adónde va cuando ya no sirve. La polaridad, el secado, el balance, la inflamabilidad y la exposición tienen sus propias lecciones y aquí solo se nombran.
 
 ### Cinco trabajos para un disolvente
 Un **disolvente** (*solvent*) es el líquido en el que se disuelven otras sustancias, como el agua del café. En una planta de principios activos (*Active Pharmaceutical Ingredient*, API) hace cinco trabajos, y en cada uno se le pide algo distinto.
@@ -23,7 +63,7 @@ Un **disolvente** (*solvent*) es el líquido en el que se disuelven otras sustan
 | **Lavado de la torta** (*cake wash*) | Arrastra las aguas madres que mojan los cristales en la centrífuga o el filtro | Que se mezcle con las aguas madres, que no disuelva el producto y que se seque con facilidad |
 | **Limpieza** (*cleaning*) | Disuelve los restos que quedan en el equipo | Que disuelva ese residuo concreto; la limpieza está validada con unos disolventes fijos |
 
-La guía ICH Q3C lo dice con sus palabras: elegir bien el disolvente puede mejorar el rendimiento o decidir la forma del cristal, la pureza y la solubilidad, y por eso el disolvente puede ser un **parámetro crítico** del proceso. No es un líquido cualquiera que se cambia por otro que «hace lo mismo».
+La guía ICH Q3C (del Consejo Internacional de Armonización, *International Council for Harmonisation*) lo dice con sus palabras: elegir bien el disolvente puede mejorar el rendimiento o decidir la forma del cristal, la pureza y la solubilidad, y por eso el disolvente puede ser un **parámetro crítico** del proceso. No es un líquido cualquiera que se cambia por otro que «hace lo mismo».
 
 ### Las propiedades que importan, en una tabla de diez
 Cada columna responde a una pregunta de planta:
@@ -44,7 +84,7 @@ Cada columna responde a una pregunta de planta:
 | Acetato de etilo | 77 | no lo damos | Poco | Menor de 23 °C | 3 |
 | Tolueno | 111 | 0,87 | No | 4 °C | 2 (890 ppm) |
 | Heptano | 98 | no lo damos | No | Menor de 23 °C | 3 |
-| Diclorometano | 40 | 1,33 | No | Sin clase de inflamable en la tabla oficial del CLP | 2 (600 ppm) |
+| Diclorometano | 40 | 1,33 | No | Sin clase de inflamable en la tabla oficial del CLP (de clasificación, etiquetado y envasado, *Classification, Labelling and Packaging*) | 2 (600 ppm) |
 | Tetrahidrofurano (THF) | 66 | no lo damos | Sí | Menor de 23 °C | 2 (720 ppm) |
 
 Ningún dato está inventado. Las clases y los límites son de la guía ICH Q3C; la ebullición, la miscibilidad y la densidad, de otras lecciones de la app y de sus fichas de datos de seguridad (FDS). Donde pone «no lo damos» no hemos podido leer el dato en una fuente fiable: míralo en la sección 9 de la FDS de tu proveedor. El punto de inflamación del tolueno es el de la nota técnica NTP 663 del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST). «Menor de 23 °C» significa que la sustancia figura en la tabla oficial del Reglamento CLP (su anexo VI) como líquido inflamable de categoría 2 (H225), que exige justo eso; el número exacto está en la FDS.
@@ -60,7 +100,7 @@ Ocho de los diez arden a la temperatura de una sala. El diclorometano no figura 
 |---|---|---|
 | 1 | Disolventes que hay que evitar (*to be avoided*) | Cancerígenos conocidos en personas, sospechosos fundados de serlo y peligrosos para el medio ambiente |
 | 2 | Disolventes que hay que limitar (*to be limited*) | Cancerígenos en animales que no dañan los genes, o causantes posibles de otros daños irreversibles, como daño en el sistema nervioso o malformaciones en el feto. También los sospechosos de otros daños importantes pero reversibles |
-| 3 | Disolventes de bajo potencial tóxico (*low toxic potential*) | Poco tóxicos para las personas; no necesitan un límite basado en la salud. Su PDE es de 50 mg al día o más |
+| 3 | Disolventes de bajo potencial tóxico (*low toxic potential*) | Poco tóxicos para las personas; no necesitan un límite basado en la salud. Su PDE (exposición diaria permitida, *permitted daily exposure*) es de 50 mg al día o más |
 
 **Por qué los de clase 1 se evitan.** La guía dice que no deben usarse en la fabricación por su toxicidad inaceptable o por su efecto dañino sobre el medio ambiente. Solo si su uso es inevitable para un medicamento que suponga un avance terapéutico importante, se limitan así (tabla 1 de la guía):
 
@@ -99,13 +139,13 @@ Cuando la centrífuga o el filtro terminan, el disolvente está en tres sitios:
 
 1. **Mojando la torta**, entre los cristales. Es el que se va en el secadero.
 2. **Atrapado dentro del cristal**. Un cristal que crece deprisa puede encerrar gotitas de aguas madres, como una burbuja dentro de un cubito de hielo.
-3. **Formando parte del cristal**, en un **solvato** (*solvate*). Lo tienes explicado en «Enlaces y fuerzas entre moléculas a fondo», y lo verás en «Polimorfismo, sales y solvatos». La guía ICH Q3C aclara que no trata los solvatos, aunque su contenido de disolvente hay que evaluarlo y justificarlo.
+3. **Formando parte del cristal**, en un **solvato** (*solvate*). Lo tienes explicado en «Enlaces, moléculas y polaridad», y lo verás en «Polimorfismo, sales y solvatos». La guía ICH Q3C aclara que no trata los solvatos, aunque su contenido de disolvente hay que evaluarlo y justificarlo.
 
 Por eso el secado tiene un límite: el disolvente de fuera se va con calor y vacío, el de dentro tiene que atravesar el sólido y el de un solvato no sale sin cambiar el cristal. Más horas de secadero no siempre arreglan un resultado alto.
 
 **El lavado cuenta.** Un proceso que cristaliza en un disolvente de clase 2 puede lavar la torta con uno de clase 3 para desplazar el primero. Un lavado corto, una torta agrietada, por la que el líquido pasa sin tocar todo el sólido, o mal escurrida dejan más restos.
 
-**Cómo se mide.** La **pérdida por secado** (*loss on drying*, LOD) suma todo lo que se evapora; la **cromatografía de gases** (*gas chromatography*, GC) mide cada disolvente. La guía (apartado 3.4) solo admite el LOD si únicamente hay disolventes de clase 3. El porqué está en «El secado a fondo», y la técnica, en «Cromatografía de gases (GC)» del nivel 7.
+**Cómo se mide.** La **pérdida por secado** (*loss on drying*, LOD) suma todo lo que se evapora; la **cromatografía de gases** (*gas chromatography*, GC) mide cada disolvente. La guía (apartado 3.4) solo admite el LOD si únicamente hay disolventes de clase 3. El porqué está en «Secaderos», y la técnica, en «Cromatografía de gases (GC)» del nivel 7.
 
 ### Calidad del disolvente que entra
 Lo que el disolvente trae, lo deja en el producto. La guía ICH Q7 de buenas prácticas para principios activos fija el camino:
@@ -137,7 +177,7 @@ Además, lo recuperado puede arrastrar agua, producto, reactivos o impurezas del
 En la práctica, el recuperado tiene su código, su lote, su especificación y su estado de calidad, como uno comprado. Si la hoja dice «metanol recuperado aprobado», un depósito en cuarentena no vale.
 
 ### Emisiones: lo esencial del Real Decreto 117/2003
-El disolvente que se escapa es un **compuesto orgánico volátil** (COV; *volatile organic compound*). Los umbrales y límites del decreto están en «Almacenamiento, emergencias y residuos a fondo» y su plan de gestión de disolventes en «Rendimiento y balance de materia a fondo». Tres cosas más que te tocan:
+El disolvente que se escapa es un **compuesto orgánico volátil** (COV; *volatile organic compound*). Los umbrales y límites del decreto están en «Emergencias, vertidos y residuos» y su plan de gestión de disolventes en «Rendimiento, pureza y balance de materia». Tres cosas más que te tocan:
 
 - **Disolvente orgánico halogenado**: el decreto lo define como el que tiene al menos un átomo de bromo, cloro, flúor o yodo por molécula. El diclorometano lo es.
 - **Halogenados sospechosos de provocar cáncer o defectos genéticos**: los COV halogenados con H351 o H341 tienen un límite propio de 20 mg/Nm³ en los gases de salida cuando el caudal suma 100 g/h o más (artículo 5). Es el caso del diclorometano, H351.
@@ -155,7 +195,7 @@ La industria publica guías de selección de disolventes; no las hemos podido le
 - Comprueba el **nombre exacto**, el **código** y el **lote** contra la hoja. «Metanol» y «metanol recuperado» son materiales distintos; «heptano» y «hexano» se parecen en la etiqueta y son de clases distintas.
 - Comprueba el **estado de calidad**: etiqueta de aprobado, no de cuarentena ni de rechazado. Si es un depósito, mira su estado en el sistema o en la placa.
 - Revisa el **recipiente**: sin abolladuras, fugas ni precintos rotos. La NTP 768 del INSST recuerda que el trasvase es la operación con más accidentes.
-- Conecta la tierra antes de trasvasar, como explica «Atmósferas explosivas a fondo».
+- Conecta la tierra antes de trasvasar, como explica «Incendio, explosión y zonas ATEX».
 
 **Al cargar:**
 - Carga por **caudalímetro** o por **peso** (células de carga o báscula), con el equipo que diga la hoja, y anota el valor real. Si hay que pasar litros a kilos, la densidad la da la hoja.
@@ -163,11 +203,17 @@ La industria publica guías de selección de disolventes; no las hemos podido le
 **Al recoger residuos:**
 - **Halogenados aparte.** La NTP 480 del INSST llama disolvente halogenado al líquido orgánico con más de un 2 % de algún halógeno, y mete en ese grupo también las mezclas con no halogenados que pasen de ese 2 %. Un chorro de diclorometano convierte un bidón entero en residuo halogenado.
 - **No mezcles disolventes en un mismo bidón sin instrucción.** La misma NTP pide no mezclar disolventes inmiscibles porque las dos fases dificultan el tratamiento. Y un disolvente sin mezclar se puede recuperar.
-- Etiqueta el bidón y anota destino y cantidad, como verás en «Almacenamiento, emergencias y residuos a fondo».
+- Etiqueta el bidón y anota destino y cantidad, como verás en «Emergencias, vertidos y residuos».
 
 En planta manda siempre el procedimiento vigente (SOP): qué disolvente se carga, de dónde sale, cuánto puede quedar en el producto y adónde va cada residuo lo fijan la hoja y la especificación de tu producto.
 `,
   plant: `
+Un API se cristaliza en metanol y se lava con heptano. La especificación pide metanol ≤ 3000 ppm y heptano ≤ 5000 ppm. El secado se mantiene hasta que el **LOD** en proceso es ≤ 0,5 % y después el laboratorio confirma cada disolvente por GC.
+
+---
+
+**A fondo.**
+
 Turno de noche. Lote ficticio LX-33-0207 del principio activo ficticio LX-33. La hoja dice: cristalizar en metanol en el reactor R-512, centrifugar en la C-520, lavar la torta con heptano y secar en el SD-530. Especificación del producto: metanol ≤ 3000 ppm, heptano ≤ 5000 ppm.
 
 Para el metanol, la hoja permite «metanol recuperado aprobado» del depósito DR-15. Miras la placa: estado «cuarentena». No vale. Pides al almacén metanol nuevo: cuatro bidones del mismo lote, con etiqueta de aprobado. Compruebas código, lote y nombre contra la hoja, ves los precintos intactos, conectas la tierra y cargas por el caudalímetro FQ-512. Anotas los litros y los kilos.
@@ -179,6 +225,14 @@ Las aguas madres van, según la hoja, al depósito de recuperación de metanol. 
 Dos días después llega el análisis por GC: metanol 1800 ppm y heptano 2100 ppm. Los dos cumplen. En un lote de 250 kg, esos 1800 ppm son 450 g de metanol repartidos en todo el producto.
 `,
   batchRecord: `
+- Lote y código de cada disolvente cargado.
+- IPC (control en proceso, *in-process control*) de secado: "LOD ≤ 0,5 %".
+- Resultado de disolventes residuales en el certificado de análisis (CoA).
+
+---
+
+**A fondo.**
+
 En la hoja de producción (*batch record*) verás, en cada paso con disolvente:
 
 - **Material**: nombre exacto, código interno y lote de cada disolvente, nuevo o recuperado, y su estado de calidad («aprobado») comprobado antes de cargar.
@@ -189,9 +243,14 @@ En la hoja de producción (*batch record*) verás, en cada paso con disolvente:
 - **Disolventes residuales**: resultado del análisis por GC de cada disolvente, frente a su límite en ppm de la especificación. Si solo hay disolventes de clase 3, puede ser una pérdida por secado.
 - **Incidencias**: un bidón equivocado, un depósito en cuarentena, un resultado fuera de límite, con el aviso al responsable y la referencia de la desviación si se abre.
 `,
+  esencial: { minutes: 18, quiz: 3, summary: "Las propiedades que importan de cada disolvente y cuánto puede quedar en el API según ICH Q3C." },
   terms: [
-    { es: "Disolvente residual", en: "Residual solvent", def: "Sustancia orgánica volátil usada o producida en la fabricación que queda en el producto porque las técnicas prácticas no la eliminan del todo." },
-    { es: "Exposición diaria permitida", en: "Permitted daily exposure (PDE)", def: "Cantidad máxima de un disolvente residual que se acepta tomar al día con un medicamento, en mg/día." },
+    { es: "Punto de inflamación", en: "Flash point", def: "Temperatura mínima a la que los vapores de un líquido pueden inflamarse con una llama." },
+    { es: "Miscible", en: "Miscible", def: "Que se mezcla completamente con otro líquido sin formar dos fases." },
+    { es: "Disolvente residual", en: "Residual solvent", def: "Disolvente que queda en el producto tras el secado." },
+    { es: "Exposición diaria permitida", en: "Permitted Daily Exposure (PDE)", def: "Cantidad máxima aceptable por día de una sustancia sin riesgo para el paciente." },
+    { es: "Partes por millón", en: "Parts per million (ppm)", def: "Miligramos por kilo: 10 000 ppm = 1 %." },
+    { es: "Cromatografía de gases con espacio de cabeza", en: "Headspace gas chromatography", def: "Técnica que analiza los vapores de la muestra calentada; se usa para disolventes residuales." },
     { es: "Disolvente de clase 1", en: "Class 1 solvent", def: "Disolvente que hay que evitar: cancerígeno conocido o sospechoso fundado, o peligroso para el medio ambiente." },
     { es: "Disolvente de clase 2", en: "Class 2 solvent", def: "Disolvente que hay que limitar, con su propia PDE y su límite en ppm." },
     { es: "Disolvente de clase 3", en: "Class 3 solvent", def: "Disolvente de bajo potencial tóxico, con PDE de 50 mg/día o más; 5000 ppm con la opción 1." },
@@ -206,6 +265,28 @@ En la hoja de producción (*batch record*) verás, en cada paso con disolvente:
     { es: "Sustitución", en: "Substitution", def: "Cambiar un agente químico peligroso por otro menos peligroso o por otro proceso; la primera medida de prevención." },
   ],
   quiz: [
+    {
+      kind: "choice",
+      q: "El benceno es un disolvente de clase…",
+      options: ["1: evitar","2: limitar","3: baja toxicidad","No está clasificado"],
+      answer: 0,
+      explain: "El benceno es cancerígeno: clase 1, con límite de 2 ppm si su uso es inevitable.",
+    },
+    {
+      kind: "choice",
+      q: "¿Cuál de estos disolventes forma dos fases con agua y sirve para una extracción?",
+      options: ["Metanol","Acetona","Tolueno","Etanol"],
+      answer: 2,
+      explain: "Tolueno no es miscible con agua. Metanol, acetona y etanol sí lo son.",
+    },
+    {
+      kind: "number",
+      q: "¿A cuántos ppm equivale un 0,5 %?",
+      answer: 5000,
+      tolerance: 0.001,
+      unit: "ppm",
+      explain: "1 % = 10 000 ppm, así que 0,5 % = 5000 ppm (límite general de clase 3).",
+    },
     {
       kind: "number",
       q: "El tetrahidrofurano (THF) tiene en ICH Q3C una PDE de 7,2 mg/día. Con la opción 1 (10 g de producto al día), ¿cuál es su límite en ppm?",
@@ -257,48 +338,28 @@ En la hoja de producción (*batch record*) verás, en cada paso con disolvente:
     {
       kind: "choice",
       q: "El último paso del proceso usa tolueno y el lavado final es de heptano. El LOD del producto da 0,3 % y la especificación de LOD es 0,5 %. ¿Basta para dar por bueno el disolvente residual?",
-      options: [
-        "Sí, porque el LOD mide todo lo que se evapora",
-        "No, la guía solo acepta el LOD si todo es de clase 3",
-        "Sí, porque el heptano desplaza todo el tolueno",
-        "No, el LOD solo sirve para medir el agua",
-      ],
+      options: ["Sí, porque el LOD mide todo lo que se evapora","No, la guía solo acepta el LOD si todo es de clase 3","Sí, porque el heptano desplaza todo el tolueno","No, el LOD solo sirve para medir el agua"],
       answer: 1,
       explain: "ICH Q3C (3.4) solo admite un método no específico como el LOD si únicamente hay disolventes de clase 3. El tolueno es de clase 2: 0,3 % son 3000 ppm y su límite es 890 ppm. Hace falta GC.",
     },
     {
       kind: "choice",
       q: "Tras limpiar el cesto de la centrífuga te sobran 15 L de diclorometano sucio. El bidón de residuo no halogenado está al lado, casi vacío. ¿Qué haces?",
-      options: [
-        "Lo echo al de no halogenados, porque es poca cantidad",
-        "Lo dejo evaporar en la cabina para no generar residuo",
-        "Lo mezclo con el heptano del lavado para diluirlo",
-        "Lo llevo al bidón de halogenados, etiquetado y anotado",
-      ],
+      options: ["Lo echo al de no halogenados, porque es poca cantidad","Lo dejo evaporar en la cabina para no generar residuo","Lo mezclo con el heptano del lavado para diluirlo","Lo llevo al bidón de halogenados, etiquetado y anotado"],
       answer: 3,
       explain: "El diclorometano lleva cloro: es halogenado. La NTP 480 mete en ese grupo cualquier mezcla con más de un 2 % de halógenos, así que estropearía el bidón entero. Evaporarlo es emitir un COV.",
     },
     {
       kind: "choice",
       q: "La hoja pide «metanol, código D-0110». El bidón que te traen pone «metanol» y tiene etiqueta de aprobado, pero el código es D-0115. ¿Qué haces?",
-      options: [
-        "No lo cargo, lo aparto y aviso a mi responsable",
-        "Lo cargo, porque el nombre y el estado coinciden",
-        "Lo cargo y anoto el código correcto de la hoja",
-        "Lo cargo y anoto la diferencia al final del turno",
-      ],
+      options: ["No lo cargo, lo aparto y aviso a mi responsable","Lo cargo, porque el nombre y el estado coinciden","Lo cargo y anoto el código correcto de la hoja","Lo cargo y anoto la diferencia al final del turno"],
       answer: 0,
       explain: "ICH Q7 (8.12) pide comprobar antes de usarlo que el material es el que indica la hoja. Un código distinto puede ser otra calidad o un metanol recuperado. Se para, se aparta y se avisa.",
     },
     {
       kind: "choice",
       q: "La hoja permite usar «metanol recuperado aprobado» del depósito DR-15. La placa del depósito dice «cuarentena». ¿Qué significa?",
-      options: [
-        "Que puedo usarlo si el olor y el color son normales",
-        "Que puedo usarlo si lo mezclo con metanol nuevo",
-        "Que aún no está aprobado y no se puede cargar",
-        "Que es metanol de otro proceso que vale para todos",
-      ],
+      options: ["Que puedo usarlo si el olor y el color son normales","Que puedo usarlo si lo mezclo con metanol nuevo","Que aún no está aprobado y no se puede cargar","Que es metanol de otro proceso que vale para todos"],
       answer: 2,
       explain: "ICH Q7 (14.41 y 14.42) solo permite reutilizarlo, o mezclarlo con el nuevo, cuando ha demostrado que cumple su estándar. En cuarentena aún no lo ha hecho: se pide metanol nuevo aprobado.",
     },

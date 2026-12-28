@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useState } from "react";
 import { isRight, type Answer } from "@/certs/grading";
-import type { PoolItem } from "@/certs/pool";
+import type { PoolItem } from "@/certs/fdsPool";
 import { useCertState } from "@/certs/useCertState";
 import { QuestionItem } from "@/components/certs/QuestionItem";
 import { btn } from "@/components/ui";
+import { edicionOperador } from "@/lib/edicion";
 
 /** Ejercicio de fichas de seguridad. Guarda la mejor nota y manda las preguntas falladas al repaso de fallos. */
 export function FdsQuiz({ quizId, items, title = "Ejercicios" }: { quizId: string; items: PoolItem[]; title?: string }) {
@@ -19,7 +20,7 @@ export function FdsQuiz({ quizId, items, title = "Ejercicios" }: { quizId: strin
   const best = state.fds?.[quizId];
 
   return (
-    <section className="rounded-[var(--radius)] border border-line bg-surface p-5 sm:p-6" aria-labelledby={`quiz-${quizId}`}>
+    <section className="rounded-[var(--radius-lg)] border border-line bg-surface p-5 shadow-[var(--shadow)] sm:p-7" aria-labelledby={`quiz-${quizId}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id={`quiz-${quizId}`} className="t-h2">
           {title}
@@ -55,7 +56,7 @@ export function FdsQuiz({ quizId, items, title = "Ejercicios" }: { quizId: strin
         <div className="mt-6 space-y-3" role="status">
           <p className="font-medium">
             {right} de {items.length} correctas.
-            {right < items.length && (
+            {right < items.length && !edicionOperador && (
               <span className="font-normal text-muted">
                 {" "}
                 Las falladas pasan a tu <Link href="/repaso" className="text-accent underline underline-offset-2 hover:decoration-2">

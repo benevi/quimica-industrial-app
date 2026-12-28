@@ -6,13 +6,29 @@
 
 export type AuditCategory = "spec" | "registro" | "calculo" | "firma" | "hora" | "material";
 
-export const AUDIT_CATEGORIES: Record<AuditCategory, { label: string; hint: string }> = {
-  spec: { label: "Fuera de especificación sin desviación", hint: "El valor no cumple el rango de la hoja y nadie lo ha tratado." },
-  registro: { label: "Registro mal hecho (ALCOA+)", hint: "Corrección sin motivo, dato ilegible, «OK» en vez del valor, casilla vacía…" },
-  calculo: { label: "Cálculo o conciliación mal", hint: "La cuenta no sale: rendimiento, etiquetas, sumas." },
-  firma: { label: "Firma o verificación incorrecta", hint: "Sin firma, o la misma persona hace y verifica." },
-  hora: { label: "Hora imposible o fuera de orden", hint: "Algo registrado antes de que pudiera pasar." },
-  material: { label: "Material o lote no permitido", hint: "Lote caducado, en cuarentena o que no es el de la hoja." },
+/** Lecciones del aula para repasar cada error (slug comprobado en check-sim). */
+export const AUDIT_LESSONS = {
+  alcoa: { slug: "alcoa-plus", title: "ALCOA+: datos en los que se puede confiar" },
+  bpd: { slug: "buenas-practicas-documentacion", title: "Buenas prácticas de documentación" },
+  hoja: { slug: "buenas-practicas-documentacion", title: "Buenas prácticas de documentación" },
+  desv: { slug: "desviaciones", title: "Desviaciones, investigaciones y CAPA" },
+  recepcion: { slug: "recepcion-y-cuarentena", title: "Recepción de materiales y estados de calidad" },
+  pesar: { slug: "solidos-y-balances", title: "Manejo de sólidos y balance de materia" },
+  cristal: { slug: "cristalizacion", title: "Cristalización" },
+  secado: { slug: "secaderos", title: "Secaderos" },
+  envasado: { slug: "envasado-y-etiquetado", title: "Envasado y etiquetado del API" },
+  limpieza: { slug: "limpieza-de-equipos", title: "Limpieza de equipos y validación de limpieza" },
+  instrumentos: { slug: "medidas-de-proceso", title: "Medidas de proceso: temperatura, presión, nivel y caudal" },
+} as const;
+export type AuditLesson = (typeof AUDIT_LESSONS)[keyof typeof AUDIT_LESSONS];
+
+export const AUDIT_CATEGORIES: Record<AuditCategory, { label: string; hint: string; look: string; lesson: AuditLesson }> = {
+  spec: { label: "Fuera de especificación sin desviación", hint: "El valor no cumple el rango de la hoja y nadie lo ha tratado.", look: "Compara cada valor con su especificación (Esp.). Si se sale, busca al lado una referencia a una desviación (DV-…): si no la hay, es un error.", lesson: AUDIT_LESSONS.desv },
+  registro: { label: "Registro mal hecho (ALCOA+)", hint: "Corrección sin motivo, dato ilegible, «OK» en vez del valor, casilla vacía…", look: "Una corrección buena tacha con una raya (se sigue leyendo lo de antes) y lleva valor nuevo, iniciales, fecha y motivo. Nada de casillas en blanco, escribir encima ni «OK» en lugar del número.", lesson: AUDIT_LESSONS.alcoa },
+  calculo: { label: "Cálculo o conciliación mal", hint: "La cuenta no sale: rendimiento, etiquetas, sumas.", look: "Rehaz las cuentas con los datos de referencia: rendimiento, sumas, etiquetas emitidas = usadas + destruidas + devueltas.", lesson: AUDIT_LESSONS.hoja },
+  firma: { label: "Firma o verificación incorrecta", hint: "Sin firma, o la misma persona hace y verifica.", look: "Cada dato lleva quién lo anotó. Donde la hoja pide verificación, la firma otra persona distinta.", lesson: AUDIT_LESSONS.bpd },
+  hora: { label: "Hora imposible o fuera de orden", hint: "Algo registrado antes de que pudiera pasar.", look: "Ordena las horas: un resultado no se anota antes de que exista, ni una etapa se firma antes de terminar.", lesson: AUDIT_LESSONS.alcoa },
+  material: { label: "Material o lote no permitido", hint: "Lote caducado, en cuarentena o que no es el de la hoja.", look: "Busca cada lote de material en los datos de referencia: tiene que estar aprobado y en fecha.", lesson: AUDIT_LESSONS.recepcion },
 };
 
 export type AuditLine = {
@@ -40,7 +56,11 @@ export type AuditError = {
   why: string;
   /** Principio ALCOA+ o norma GMP afectada. */
   rule: string;
+  /** Lección para repasar; si falta, la de su tipo de error. */
+  lesson?: AuditLesson;
 };
+
+export const auditLesson = (e: AuditError): AuditLesson => e.lesson ?? AUDIT_CATEGORIES[e.cat].lesson;
 
 export type AuditCase = {
   id: string;
@@ -86,11 +106,11 @@ export const AUDIT_CASES: AuditCase[] = [
       },
     ],
     errors: [
-      { line: "lote_aa", cat: "material", sev: "crítico", title: "Se usó un lote caducado de anhídrido acético", why: "El AA-0877 caducó el 31/10/2026. No puede entrar en fabricación: el lote queda bloqueado hasta que Calidad lo evalúe.", rule: "GMP: solo se usan materiales aprobados y en fecha (ICH Q7, cap. 7)." },
-      { line: "peso_aa", cat: "spec", sev: "mayor", title: "Peso de anhídrido fuera de rango", why: "103,8 kg está por encima de 102,4–103,4 kg y no hay desviación anotada. Había que ajustar la pesada o abrir una desviación antes de cargar.", rule: "Todo resultado fuera de especificación se documenta y se investiga." },
-      { line: "lote_se", cat: "firma", sev: "mayor", title: "La misma persona pesa y verifica", why: "OP1 pesó y OP1 firmó como verificador. La verificación tiene que hacerla una segunda persona, si no, no sirve de control.", rule: "Principio de los cuatro ojos en operaciones críticas (ALCOA: Atribuible)." },
-      { line: "ipc_af", cat: "registro", sev: "mayor", title: "Corrección sin motivo ni firma", why: "Se tachó 0,62 y se escribió 0,31 sin iniciales, fecha ni motivo. Además 0,62 no cumple: parece que se ha cambiado un resultado malo por uno bueno. Hay que preguntar al laboratorio y abrir investigación.", rule: "ALCOA+: Original y Atribuible. Nunca se corrige sin justificar." },
-      { line: "fin_adicion", cat: "spec", sev: "mayor", title: "Adición demasiado rápida para la hoja", why: "De 10:20 a 10:42 son 22 min. La hoja pide añadir el anhídrido en ≥ 30 min para que el calor de la reacción no se acumule. No hay desviación.", rule: "Parámetro de proceso fuera de lo que manda la hoja." },
+      { line: "lote_aa", cat: "material", lesson: AUDIT_LESSONS.recepcion, sev: "crítico", title: "Se usó un lote caducado de anhídrido acético", why: "El AA-0877 caducó el 31/10/2026. No puede entrar en fabricación: el lote queda bloqueado hasta que Calidad lo evalúe.", rule: "GMP: solo se usan materiales aprobados y en fecha (ICH Q7, cap. 7)." },
+      { line: "peso_aa", cat: "spec", lesson: AUDIT_LESSONS.pesar, sev: "mayor", title: "Peso de anhídrido fuera de rango", why: "103,8 kg está por encima de 102,4–103,4 kg y no hay desviación anotada. Había que ajustar la pesada o abrir una desviación antes de cargar.", rule: "ICH Q7, 8.15: toda desviación de las instrucciones se documenta y se explica." },
+      { line: "lote_se", cat: "firma", lesson: AUDIT_LESSONS.pesar, sev: "mayor", title: "La misma persona pesa y verifica", why: "OP1 pesó y OP1 firmó como verificador. La verificación tiene que hacerla una segunda persona, si no, no sirve de control.", rule: "ICH Q7, 8.12: las pesadas críticas se hacen ante un testigo o con un control equivalente. Si firma la misma persona, nadie ha comprobado nada." },
+      { line: "ipc_af", cat: "registro", lesson: AUDIT_LESSONS.alcoa, sev: "mayor", title: "Corrección sin motivo ni firma", why: "Se tachó 0,62 y se escribió 0,31 sin iniciales, fecha ni motivo. Además 0,62 no cumple: parece que se ha cambiado un resultado malo por uno bueno. Hay que preguntar al laboratorio y abrir investigación.", rule: "ALCOA+: Original y Atribuible. Nunca se corrige sin justificar." },
+      { line: "fin_adicion", cat: "spec", lesson: AUDIT_LESSONS.desv, sev: "mayor", title: "Adición demasiado rápida para la hoja", why: "De 10:20 a 10:42 son 22 min. La hoja pide añadir el anhídrido en ≥ 30 min para que el calor de la reacción no se acumule. No hay desviación.", rule: "Parámetro de proceso fuera de lo que manda la hoja." },
     ],
   },
   {
@@ -121,12 +141,12 @@ export const AUDIT_CASES: AuditCase[] = [
       { id: "etq_devueltas", stage: "Envasado", label: "Etiquetas devueltas", value: "0", who: "OP4", when: "19/11 05:41" },
     ],
     errors: [
-      { line: "cartucho", cat: "registro", sev: "mayor", title: "Casilla en blanco", why: "Falta el lote del cartucho filtrante. Sin él no se puede rastrear qué filtro se usó si aparecen partículas. Una casilla que no aplica se tacha con «N/A», firma y fecha; nunca se deja vacía.", rule: "ALCOA+: Completo." },
-      { line: "min_rampa", cat: "spec", sev: "mayor", title: "Enfriamiento demasiado rápido", why: "95 min es menos que los ≥ 120 min de la hoja. Enfriar rápido da cristales finos que filtran mal y retienen impurezas. No hay desviación.", rule: "Parámetro crítico de proceso fuera de rango sin desviación." },
-      { line: "vacio", cat: "registro", sev: "menor", title: "«OK» en lugar del valor", why: "La hoja pide la peor lectura del vacío en mbar. Escribir «OK» no deja comprobar nada: hay que anotar el número que marcó el PI-301.", rule: "ALCOA+: Exacto. Se registra el dato, no una opinión." },
-      { line: "lod", cat: "hora", sev: "crítico", title: "Resultado anotado antes de que existiera", why: "El LOD está registrado a las 03:45, pero el LIMS dice que el resultado salió a las 04:00. O se copió de otro sitio o se anotó de memoria: hay que investigar la integridad del dato.", rule: "ALCOA+: Contemporáneo y Original. Sospecha de falsificación." },
-      { line: "rendimiento", cat: "calculo", sev: "mayor", title: "Rendimiento mal calculado", why: "117,9 ÷ 138,5 × 100 = 85,1 %, no 91,2 %. Además lo verificó OP3 sin darse cuenta: la verificación no se hizo de verdad.", rule: "ALCOA+: Exacto. Los cálculos se verifican rehaciéndolos." },
-      { line: "etq_devueltas", cat: "calculo", sev: "mayor", title: "Falta una etiqueta en la conciliación", why: "5 usadas + 1 destruida + 0 devueltas = 6, pero se emitieron 7. Una etiqueta perdida puede acabar en otro bidón: es motivo de investigación antes de liberar.", rule: "GMP: conciliación de material impreso (ICH Q7, 9.3)." },
+      { line: "cartucho", cat: "registro", lesson: AUDIT_LESSONS.bpd, sev: "mayor", title: "Casilla en blanco", why: "Falta el lote del cartucho filtrante. Sin él no se puede rastrear qué filtro se usó si aparecen partículas. Una casilla que no aplica se tacha con «N/A», firma y fecha; nunca se deja vacía.", rule: "ALCOA+: Completo." },
+      { line: "min_rampa", cat: "spec", lesson: AUDIT_LESSONS.cristal, sev: "mayor", title: "Enfriamiento demasiado rápido", why: "95 min es menos que los ≥ 120 min de la hoja. Enfriar rápido da cristales finos que filtran mal y retienen impurezas. No hay desviación.", rule: "Parámetro crítico de proceso fuera de rango sin desviación." },
+      { line: "vacio", cat: "registro", lesson: AUDIT_LESSONS.alcoa, sev: "menor", title: "«OK» en lugar del valor", why: "La hoja pide la peor lectura del vacío en mbar. Escribir «OK» no deja comprobar nada: hay que anotar el número que marcó el PI-301.", rule: "ALCOA+: Exacto. Se registra el dato, no una opinión." },
+      { line: "lod", cat: "hora", lesson: AUDIT_LESSONS.alcoa, sev: "crítico", title: "Resultado anotado antes de que existiera", why: "El LOD está registrado a las 03:45, pero el LIMS dice que el resultado salió a las 04:00. O se copió de otro sitio o se anotó de memoria: hay que investigar la integridad del dato.", rule: "ALCOA+: Contemporáneo y Original. Sospecha de falsificación." },
+      { line: "rendimiento", cat: "calculo", lesson: AUDIT_LESSONS.hoja, sev: "mayor", title: "Rendimiento mal calculado", why: "117,9 ÷ 138,5 × 100 = 85,1 %, no 91,2 %. Además lo verificó OP3 sin darse cuenta: la verificación no se hizo de verdad.", rule: "ALCOA+: Exacto. Los cálculos se verifican rehaciéndolos." },
+      { line: "etq_devueltas", cat: "calculo", lesson: AUDIT_LESSONS.envasado, sev: "mayor", title: "Falta una etiqueta en la conciliación", why: "5 usadas + 1 destruida + 0 devueltas = 6, pero se emitieron 7. Una etiqueta perdida puede acabar en otro bidón: es motivo de investigación antes de liberar.", rule: "GMP: conciliación de material impreso (ICH Q7, 9.3)." },
     ],
   },
   {
@@ -159,12 +179,12 @@ export const AUDIT_CASES: AuditCase[] = [
       { id: "rendimiento", stage: "Envasado", label: "Rendimiento (calculado)", spec: "80 – 95 %", value: "86,7 % (120,1 ÷ 138,5)", who: "OP3", when: "19/11 06:00", verif: "OP4", okWhy: "120,1 ÷ 138,5 × 100 = 86,7 %. Correcto y verificado por otra persona." },
     ],
     errors: [
-      { line: "r101_estado", cat: "spec", sev: "crítico", title: "El reactor estaba caducado de limpieza", why: "Del 14/11 14:00 al 18/11 08:00 pasan 90 h, más que las 72 h permitidas. Había que relimpiar antes de usarlo, y se registró «dentro de tiempo» sin comprobarlo.", rule: "Estado de limpieza del equipo (ICH Q7, 5.2). Riesgo de contaminación cruzada." },
-      { line: "bascula_verif", cat: "spec", sev: "mayor", title: "Báscula fuera de tolerancia y se usó igual", why: "50,14 kg se sale de 49,90–50,10. La báscula no se podía usar: todas las pesadas hechas con ella quedan en duda.", rule: "Equipos de medida verificados antes de usar." },
-      { line: "o2", cat: "registro", sev: "mayor", title: "Dato escrito encima: ilegible", why: "No se puede saber qué ponía antes. Se tacha con una raya, se escribe al lado y se justifica. Escribir encima tapa el dato original.", rule: "ALCOA+: Legible y Original." },
-      { line: "ipc_af", cat: "firma", sev: "mayor", title: "Dato sin firma", why: "Nadie ha firmado el resultado del IPC. Sin iniciales no se sabe quién lo anotó ni de dónde salió.", rule: "ALCOA+: Atribuible." },
-      { line: "t_secado", cat: "spec", sev: "mayor", title: "Secado por encima del rango sin desviación", why: "62 °C supera 55–60 °C. El FX-101 se degrada con calor; hay que abrir desviación y analizar impurezas.", rule: "Parámetro de proceso fuera de rango sin tratar." },
-      { line: "firma_secado", cat: "hora", sev: "mayor", title: "Etapa firmada antes de terminar", why: "Se firmó el fin del secado a las 04:30, pero el LOD que confirma el final se registró a las 05:10. No se puede dar por terminada una etapa antes de tener el resultado.", rule: "ALCOA+: Contemporáneo. La firma da fe de lo ya hecho." },
+      { line: "r101_estado", cat: "spec", lesson: AUDIT_LESSONS.limpieza, sev: "crítico", title: "El reactor estaba caducado de limpieza", why: "Del 14/11 14:00 al 18/11 08:00 pasan 90 h, más que las 72 h permitidas. Había que relimpiar antes de usarlo, y se registró «dentro de tiempo» sin comprobarlo.", rule: "Estado de limpieza del equipo (ICH Q7, 5.2). Riesgo de contaminación cruzada." },
+      { line: "bascula_verif", cat: "spec", lesson: AUDIT_LESSONS.instrumentos, sev: "mayor", title: "Báscula fuera de tolerancia y se usó igual", why: "50,14 kg se sale de 49,90–50,10. La báscula no se podía usar: todas las pesadas hechas con ella quedan en duda.", rule: "ICH Q7, 5.34 y 5.35: un instrumento que no cumple sus criterios no se usa, y si ya se usó hay que investigar qué lotes afecta." },
+      { line: "o2", cat: "registro", lesson: AUDIT_LESSONS.bpd, sev: "mayor", title: "Dato escrito encima: ilegible", why: "No se puede saber qué ponía antes. Se tacha con una raya, se escribe al lado y se justifica. Escribir encima tapa el dato original.", rule: "ALCOA+: Legible y Original." },
+      { line: "ipc_af", cat: "firma", lesson: AUDIT_LESSONS.alcoa, sev: "mayor", title: "Dato sin firma", why: "Nadie ha firmado el resultado del IPC. Sin iniciales no se sabe quién lo anotó ni de dónde salió.", rule: "ALCOA+: Atribuible." },
+      { line: "t_secado", cat: "spec", lesson: AUDIT_LESSONS.secado, sev: "mayor", title: "Secado por encima del rango sin desviación", why: "62 °C supera 55–60 °C. El FX-101 se degrada con calor; hay que abrir desviación y analizar impurezas.", rule: "Parámetro de proceso fuera de rango sin tratar." },
+      { line: "firma_secado", cat: "hora", lesson: AUDIT_LESSONS.alcoa, sev: "mayor", title: "Etapa firmada antes de terminar", why: "Se firmó el fin del secado a las 04:30, pero el LOD que confirma el final se registró a las 05:10. No se puede dar por terminada una etapa antes de tener el resultado.", rule: "ALCOA+: Contemporáneo. La firma da fe de lo ya hecho." },
     ],
   },
 ];

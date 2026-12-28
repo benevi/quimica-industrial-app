@@ -1,6 +1,13 @@
-import ReactMarkdown from "react-markdown";
+import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { Term } from "@/content/types";
+import { BASE } from "@/lib/ruta";
+
+/** Los enlaces internos del texto llevan el prefijo de publicación (src/lib/ruta.ts). */
+const urlTransform = (url: string) => {
+  const u = defaultUrlTransform(url);
+  return BASE && u.startsWith("/") && !u.startsWith("//") ? `${BASE}${u}` : u;
+};
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type MdNode = { type: string; value?: string; children?: MdNode[]; data?: any };
@@ -93,12 +100,30 @@ function remarkTerms(terms: Term[]) {
   };
 }
 
-export function Markdown({ children, terms }: { children: string; terms?: Term[] }) {
+/** Da a cada apartado (h3) un id `prefijo-1`, `prefijo-2`… para el índice de la lección (src/lib/lectura.ts). */
+function rehypeAnclas(prefijo: string) {
+  return () => (tree: any) => {
+    let n = 0;
+    const walk = (node: any) => {
+      if (node.type === "element" && node.tagName === "h3") {
+        node.properties = { ...(node.properties ?? {}), id: `${prefijo}-${++n}`, tabIndex: -1 };
+      }
+      node.children?.forEach(walk);
+    };
+    walk(tree);
+  };
+}
+
+export function Markdown({ children, terms, anclas }: { children: string; terms?: Term[]; anclas?: string }) {
   const plugins: any[] = [remarkGfm, remarkQuoteBreaks];
   if (terms?.length) plugins.push(remarkTerms(terms));
+  const rehype: any[] = anclas ? [rehypeAnclas(anclas)] : [];
   return (
     <div className="prose-app">
-      <ReactMarkdown remarkPlugins={plugins}>{children.trim()}</ReactMarkdown>
+      {/* Las tablas anchas se desplazan en horizontal en el móvil: con tabIndex se pueden desplazar también con el teclado */}
+      <ReactMarkdown remarkPlugins={plugins} rehypePlugins={rehype} urlTransform={urlTransform} components={{ table: (p) => <table tabIndex={0} className={p.className}>{p.children}</table> }}>
+        {children.trim()}
+      </ReactMarkdown>
     </div>
   );
 }

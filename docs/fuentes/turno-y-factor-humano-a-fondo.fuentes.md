@@ -34,7 +34,7 @@ URLs:
 | Alarmas inhibidas y fuera de servicio quitan una capa de protección y se repasan en cada relevo | Lección `alarmas-y-seguridad-a-fondo` (src/content/nivel13-alarmas.ts) | Leído en la lección del repo (remisión) |
 | Registrar las actividades de calidad en el momento en que se hacen | ICH Q7, 2.15 | Leído en el PDF |
 | Ventajas de de palabra y por escrito | Razonamiento propio | Sin norma; la guía del HSE solo se vio en fragmento (ver abajo), no se usa |
-| Tres fuentes que deben cuadrar (parte, registro, planta) y «manda el registro y los instrumentos» | Modo relevo del simulador Nutsche (src/sim/nutsche.ts, HANDOVER_QUESTIONS) | Leído en el código del repo |
+| Tres fuentes que deben cuadrar (parte, registro, planta) y «manda el registro y los instrumentos» | Modo relevo del simulador Nutsche (src/sim/nutsche.ts, HANDOVER_QUESTIONS; simulador retirado el 5/12/2026 y la lección ya no lo cita) | Leído en el código del repo |
 | Qué hacer si no cuadra (estado seguro, preguntar, avisar, anotar) | src/sim/nutsche.ts (respuesta «primero»); ICH Q7 2.16 (toda desviación de procedimientos se documenta y explica) | Leído |
 | Repetir lo recibido, preguntar, unidades y códigos, una sola fuente, nada de «todo bien» | Prácticas de comunicación | Declarado en el texto como práctica, no requisito de las guías leídas |
 | Error humano: comportamiento que excede el límite de tolerancia definido para la seguridad del sistema | NTP 360, «Definiciones» | Leído en la ficha HTML |
@@ -75,7 +75,7 @@ URLs:
 | Ambiente transparente y abierto que anime a comunicar fallos y errores para tomar CAPA | PIC/S PI 041-1, 6.3.1 | Leído en la copia src_alcoa/pics041.txt |
 | Culturas abiertas y cerradas | PIC/S PI 041-1, 6.1.3 | Leído |
 | Proceso de comunicación y escalado a tiempo de problemas de calidad | EudraLex cap. 2, 2.9 (xiii) | Leído |
-| Ejemplo de planta (C-201, lote 26-0418, FQ-203, 60 L, R-204) | Valores de ejemplo declarados, inspirados en HANDOVER_NOTE del Nutsche | Inventado y declarado |
+| Ejemplo de planta (C-552, lote de AAS 26-0418, esfera HV-512 con su graduación, 60 L, R-501) | Valores de ejemplo declarados; equipos del simulador de planta | Inventado y declarado |
 | Quiz: 20:00-04:00 da 6 h nocturnas; 22:00 + 12 h = 10:00; 120/60 = 2 lavados; 22:00-06:00 tiene 3 h en la franja 3-6 | Cálculo con ET 36.1, 34.3 y NTP 455 | Recalculado |
 
 ## Fragmentos de buscador (no usados en el texto)

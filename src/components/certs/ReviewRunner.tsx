@@ -35,9 +35,9 @@ export function ReviewRunner({ items }: { items: Record<string, PoolItem> }) {
         </p>
         <ul className="mt-4 grid grid-cols-5 gap-2 text-center text-sm">
           {byBox.map((n, b) => (
-            <li key={b} className="rounded-md border border-line bg-soft/50 p-2">
+            <li key={b} className="rounded-[var(--radius)] border border-line bg-soft px-1 py-2.5">
               <p className="text-xs text-muted">Caja {b + 1}</p>
-              <p className="text-lg font-semibold tabular-nums">{n}</p>
+              <p className="mt-0.5 text-xl font-semibold tabular-nums">{n}</p>
             </li>
           ))}
         </ul>

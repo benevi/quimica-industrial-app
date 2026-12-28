@@ -1,10 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { getLesson } from "@/content/catalog";
+import { EQUIPOS_PLANTA, type EquipoId } from "@/content/equipos-planta";
 import { blockColor, blockOfLevel } from "@/content/blocks";
 import { Icon, type IconName } from "./icons";
+import { Dibujo } from "./mapa/dibujos";
+import { FichaEquipo } from "./mapa/FichaEquipo";
 import { PageHeader, btn } from "./ui";
 import { useProgress } from "@/lib/progress";
 
@@ -15,6 +18,8 @@ type Stage = {
   what: string;
   you: string;
   lessons: string[];
+  /** Equipos dibujados; el primero es el que sale en la sala del mapa */
+  equipos?: EquipoId[];
   practice?: { href: string; label: string };
 };
 
@@ -22,6 +27,7 @@ type Stage = {
 const flow: Stage[] = [
   {
     id: "recepcion",
+    equipos: ["almacen"],
     title: "Recepción y cuarentena",
     icon: "box",
     what: "Llegan las materias primas. Quedan en cuarentena hasta que el laboratorio las analiza y Calidad las aprueba.",
@@ -30,6 +36,7 @@ const flow: Stage[] = [
   },
   {
     id: "carga",
+    equipos: ["pesada"],
     title: "Pesada y carga",
     icon: "scale",
     what: "Se pesan las cantidades de la hoja de producción y se cargan al reactor, normalmente bajo nitrógeno.",
@@ -39,6 +46,7 @@ const flow: Stage[] = [
   },
   {
     id: "reaccion",
+    equipos: ["reactor"],
     title: "Reacción",
     icon: "reactor",
     what: "En el reactor las materias primas se transforman en el producto, controlando temperatura, tiempo y agitación.",
@@ -48,6 +56,7 @@ const flow: Stage[] = [
   },
   {
     id: "tratamiento",
+    equipos: ["destilacion", "decantacion"],
     title: "Tratamiento",
     icon: "flask",
     what: "Se separa el producto de lo que sobra: lavados, separación de fases, destilación del disolvente.",
@@ -56,14 +65,17 @@ const flow: Stage[] = [
   },
   {
     id: "cristalizacion",
+    equipos: ["cristalizador"],
     title: "Cristalización",
     icon: "hexagon",
     what: "Al enfriar o añadir otro disolvente, el producto sale de la disolución como cristales puros.",
     you: "Sigues la rampa de enfriamiento y compruebas que ha cristalizado.",
     lessons: ["la-materia", "cristalizacion", "polimorfismo-y-sales"],
+    practice: { href: "/simulador", label: "Simulador de planta" },
   },
   {
     id: "separacion",
+    equipos: ["centrifuga", "filtro-secador"],
     title: "Filtración y centrifugación",
     icon: "pipe",
     what: "Se separan los cristales (torta húmeda) del líquido (aguas madres) en un filtro o una centrífuga.",
@@ -73,6 +85,7 @@ const flow: Stage[] = [
   },
   {
     id: "secado",
+    equipos: ["doble-cono", "bandejas", "filtro-secador"],
     title: "Secado",
     icon: "thermo",
     what: "Se elimina el disolvente que queda en el sólido, con calor y vacío, hasta que la muestra cumple.",
@@ -82,6 +95,7 @@ const flow: Stage[] = [
   },
   {
     id: "molienda",
+    equipos: ["molino", "tamiz"],
     title: "Molienda y tamizado",
     icon: "sample",
     what: "Se ajusta el tamaño de partícula del API seco para que cumpla la especificación.",
@@ -90,6 +104,7 @@ const flow: Stage[] = [
   },
   {
     id: "envasado",
+    equipos: ["envasado"],
     title: "Envasado y etiquetado",
     icon: "box",
     what: "El API se envasa en bolsas y bidones etiquetados con el lote. Queda en cuarentena.",
@@ -98,12 +113,12 @@ const flow: Stage[] = [
   },
   {
     id: "liberacion",
+    equipos: ["hplc"],
     title: "Análisis y liberación",
     icon: "badge",
     what: "El laboratorio analiza el lote; Calidad revisa la hoja de producción y, si todo cumple, lo libera.",
     you: "Tu hoja tiene que estar completa y sin errores: si no, el lote no sale.",
     lessons: ["especificaciones-y-metodos", "hplc", "certificado-de-analisis", "buenas-practicas-documentacion"],
-    practice: { href: "/sap", label: "Simulador ERP" },
   },
 ];
 
@@ -115,7 +130,7 @@ const support: Stage[] = [
     icon: "doc",
     what: "Cada paso queda registrado en la hoja de producción siguiendo ALCOA+. Si algo se sale de lo previsto, se abre una desviación.",
     you: "Escribes lo que haces cuando lo haces, firmas y no corriges con típex.",
-    lessons: ["gmp-e-ich-q7", "alcoa-plus", "buenas-practicas-documentacion", "desviaciones", "capa-y-control-de-cambios"],
+    lessons: ["gmp-e-ich-q7", "alcoa-plus", "buenas-practicas-documentacion", "desviaciones", "gestion-de-riesgos"],
   },
   {
     id: "lab",
@@ -123,7 +138,7 @@ const support: Stage[] = [
     icon: "flask",
     what: "Analiza materias primas, controles en proceso y producto final.",
     you: "Tomas las muestras con la etiqueta correcta y las entregas a tiempo.",
-    lessons: ["plan-de-muestreo", "toma-de-muestras", "hplc", "oos-y-oot"],
+    lessons: ["toma-de-muestras", "hplc", "oos-y-oot"],
   },
   {
     id: "control",
@@ -155,17 +170,64 @@ const support: Stage[] = [
     icon: "screen",
     what: "ERP para materiales, MES para la hoja electrónica, LIMS para el laboratorio. Todo con audit trail.",
     you: "Firmas con tu usuario y nunca compartes contraseña.",
-    lessons: ["erp-y-trazabilidad", "mes-y-ebr", "lims", "audit-trail-y-firma-electronica"],
-    practice: { href: "/sap", label: "Simulador ERP" },
+    lessons: ["sap-en-planta", "mes-y-ebr", "lims", "audit-trail-y-firma-electronica"],
   },
 ];
 
+/** Lecciones de una etapa, con la marca de las hechas. */
+function Lecciones({ slugs, className = "" }: { slugs: string[]; className?: string }) {
+  const { progress } = useProgress();
+  return (
+    <div className={`min-w-0 ${className}`}>
+      <h3 className="t-card mb-2.5">Lecciones que lo explican</h3>
+      <ul className="grid grid-cols-1 gap-2 md:grid-cols-2">
+        {slugs.map((slug) => {
+          const l = getLesson(slug);
+          if (!l) return null;
+          const c = blockColor[blockOfLevel(l.level).id];
+          const ok = progress[slug]?.done;
+          return (
+            <li key={slug}>
+              <Link href={`/leccion/${slug}`} className="card-link group flex h-full items-center gap-3 rounded-[var(--radius)] border border-line bg-surface p-3">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md font-mono text-xs" style={{ background: c.soft, color: c.fg }}>
+                  {ok ? <Icon name="check" className="h-4 w-4" /> : `N${l.level}`}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-medium group-hover:text-accent">
+                    {l.title}
+                    {ok && <span className="sr-only"> (hecha)</span>}
+                  </span>
+                  <span className="mt-0.5 line-clamp-2 text-xs leading-snug text-muted sm:line-clamp-1">{l.summary}</span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
 export function PlantMap() {
   const [sel, setSel] = useState<string>("reaccion");
-  const { progress } = useProgress();
-  const all = [...flow, ...support];
-  const stage = all.find((s) => s.id === sel)!;
+  const [equipo, setEquipo] = useState<EquipoId>("reactor");
+  const detalle = useRef<HTMLElement>(null);
+  const stage = [...flow, ...support].find((s) => s.id === sel)!;
   const idx = flow.findIndex((s) => s.id === sel);
+
+  const elegir = (s: Stage) => {
+    setSel(s.id);
+    if (s.equipos) setEquipo(s.equipos[0]);
+    // La ficha queda debajo del mapa: si no se ve su principio, se baja hasta ella
+    requestAnimationFrame(() => {
+      const el = detalle.current;
+      if (!el) return;
+      const y = el.getBoundingClientRect().top;
+      if (y > window.innerHeight * 0.6 || y < 0) {
+        el.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    });
+  };
 
   return (
     <div>
@@ -174,55 +236,54 @@ export function PlantMap() {
         title="Mapa de planta"
         en="Plant map"
         icon="map"
-        lead="El recorrido de un lote, de la materia prima al cliente. Pulsa una etapa para ver qué pasa en ella, qué haces tú como operador y qué lecciones la explican."
+        lead="La planta por dentro, sala a sala, de la materia prima al cliente. Pulsa una sala para ver su equipo pieza a pieza, qué haces tú allí y qué lecciones lo explican."
       />
 
       <div className="space-y-8">
-        <section aria-labelledby="mapa-proceso" className="rounded-[var(--radius)] border border-line bg-surface p-4 sm:p-6">
-          <h2 id="mapa-proceso" className="mb-4 text-sm font-medium text-muted">
-            Proceso de fabricación, paso a paso
+        <section aria-labelledby="mapa-proceso">
+          <h2 id="mapa-proceso" className="t-h3 mb-3">
+            El recorrido de un lote
           </h2>
-          <ol className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:grid-cols-5">
+          {/* Las salas comparten pared: el hueco de 2 px deja ver el fondo oscuro de la rejilla */}
+          <ol className="grid grid-cols-2 gap-[2px] overflow-hidden rounded-[var(--radius-lg)] border-2 border-[var(--dib-trazo)] bg-[var(--dib-trazo)] md:grid-cols-5">
             {flow.map((s, i) => {
               const on = s.id === sel;
               return (
                 <li key={s.id} className="relative">
                   <button
                     type="button"
-                    onClick={() => setSel(s.id)}
+                    onClick={() => elegir(s)}
                     aria-pressed={on}
-                    className={`flex h-full w-full flex-col items-center gap-2 rounded-[var(--radius)] border p-3 text-center ${
-                      on ? "border-accent bg-accent-soft" : "border-line bg-surface hover:border-accent"
-                    }`}
+                    className={`flex h-full w-full flex-col text-left transition-colors focus-visible:-outline-offset-4 ${on ? "bg-accent-soft" : "bg-surface hover:bg-soft"}`}
                   >
-                    <span className={`grid h-10 w-10 place-items-center rounded-full ${on ? "bg-accent text-[var(--on-accent)]" : "bg-accent-soft text-accent"}`}>
-                      <Icon name={s.icon} className="h-5 w-5" />
+                    <svg viewBox="0 0 360 280" aria-hidden className="block w-full px-1 pt-2">
+                      <Dibujo id={s.equipos![0]} />
+                    </svg>
+                    <span className={`flex w-full flex-1 items-start gap-2 border-t px-2.5 py-2.5 ${on ? "border-accent bg-accent text-[var(--on-accent)]" : "border-line"}`}>
+                      <span className={`grid h-5 min-w-5 shrink-0 place-items-center rounded-full px-1 text-xs font-semibold tabular-nums ${on ? "bg-[var(--on-accent)] text-accent" : "bg-accent-soft text-accent"}`}>
+                        <span className="sr-only">Etapa </span>
+                        {i + 1}
+                      </span>
+                      <span className="min-w-0 text-sm font-medium leading-tight">{s.title}</span>
                     </span>
-                    <span className="text-xs text-muted">Etapa {i + 1}</span>
-                    <span className="text-sm font-medium leading-tight">{s.title}</span>
                   </button>
-                  {i < flow.length - 1 && (i + 1) % 5 !== 0 && (
-                    <span aria-hidden className="absolute -right-5 top-1/2 hidden -translate-y-1/2 lg:block">
-                      <Icon name="chevron" className="h-4 w-4 text-line-strong" />
-                    </span>
-                  )}
                 </li>
               );
             })}
           </ol>
 
-          <h2 className="mb-3 mt-8 text-sm font-medium text-muted">Presente en todas las etapas</h2>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <h2 className="t-card mb-2.5 mt-6">Presente en todas las salas</h2>
+          <ul className="grid grid-cols-1 gap-2.5 min-[400px]:grid-cols-2 sm:grid-cols-3 sm:gap-3">
             {support.map((s) => {
               const on = s.id === sel;
               return (
                 <li key={s.id}>
                   <button
                     type="button"
-                    onClick={() => setSel(s.id)}
+                    onClick={() => elegir(s)}
                     aria-pressed={on}
-                    className={`flex h-full w-full items-center gap-2 rounded-md border border-dashed px-3 py-2 text-left text-sm ${
-                      on ? "border-accent bg-accent-soft font-medium" : "border-line-strong hover:border-accent"
+                    className={`flex h-full w-full items-center gap-2.5 rounded-[var(--radius)] border px-3 py-2.5 text-left text-sm leading-snug transition-colors ${
+                      on ? "border-accent bg-accent-soft font-medium text-accent-ink shadow-[inset_0_0_0_1px_var(--accent)]" : "border-line bg-surface hover:border-line-strong"
                     }`}
                   >
                     <Icon name={s.icon} className="h-5 w-5 shrink-0 text-accent" />
@@ -235,70 +296,75 @@ export function PlantMap() {
         </section>
 
         <section
-          aria-live="polite"
+          ref={detalle}
           aria-labelledby="mapa-etapa"
-          className="grid gap-6 rounded-[var(--radius)] border border-line bg-surface p-5 sm:p-6 lg:grid-cols-[1fr_1.1fr]"
+          className="scroll-mt-20 rounded-[var(--radius-lg)] border border-line bg-surface p-4 shadow-[var(--shadow)] sm:p-6"
         >
-          <div>
-            <p className="text-sm text-muted">{idx >= 0 ? `Etapa ${idx + 1} de ${flow.length}` : "En todas las etapas"}</p>
+          <div aria-live="polite">
+            <p className="text-sm text-muted">{idx >= 0 ? `Etapa ${idx + 1} de ${flow.length}` : "En todas las salas"}</p>
             <h2 id="mapa-etapa" className="t-h2 mt-0.5 flex items-center gap-2">
-              <Icon name={stage.icon} className="h-6 w-6 text-accent" /> {stage.title}
+              <Icon name={stage.icon} className="h-6 w-6 shrink-0 text-accent" /> {stage.title}
             </h2>
-            <p className="mt-3 max-w-[60ch] leading-relaxed">{stage.what}</p>
-            <div className="mt-4 rounded-md border-l-2 border-accent bg-soft p-4 text-sm">
+          </div>
+          <div className="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-8">
+            <p className="max-w-[60ch] leading-relaxed">{stage.what}</p>
+            <div className="rounded-[var(--radius)] bg-soft p-4 text-sm">
               <p className="font-medium">Qué haces tú como operador</p>
               <p className="mt-1 leading-relaxed">{stage.you}</p>
             </div>
-            <div className="mt-5 flex flex-wrap gap-2">
+          </div>
+
+          {stage.equipos && (
+            <div className="mt-6 border-t border-line pt-6">
+              {stage.equipos.length > 1 && (
+                <div role="group" aria-label="Equipos de esta sala" className="mb-5 flex flex-wrap gap-2">
+                  {stage.equipos.map((id) => (
+                    <button
+                      key={id}
+                      type="button"
+                      aria-pressed={equipo === id}
+                      onClick={() => setEquipo(id)}
+                      className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
+                        equipo === id ? "border-accent bg-accent font-medium text-[var(--on-accent)]" : "border-line-strong hover:bg-soft"
+                      }`}
+                    >
+                      {EQUIPOS_PLANTA[id].nombre}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <FichaEquipo key={`${sel}-${equipo}`} equipo={EQUIPOS_PLANTA[equipo]} />
+            </div>
+          )}
+
+          <Lecciones slugs={stage.lessons} className="mt-6 border-t border-line pt-6" />
+
+          {idx >= 0 && (
+            <div className="mt-6 flex flex-wrap gap-2">
               {stage.practice && (
                 <Link href={stage.practice.href} className={btn.primary}>
                   Practicar en {stage.practice.label}
                 </Link>
               )}
               {idx > 0 && (
-                <button type="button" onClick={() => setSel(flow[idx - 1].id)} className={btn.secondary}>
+                <button type="button" onClick={() => elegir(flow[idx - 1])} className={btn.secondary}>
                   <Icon name="back" className="h-4 w-4" />
                   {flow[idx - 1].title}
                 </button>
               )}
-              {idx >= 0 && idx < flow.length - 1 && (
-                <button type="button" onClick={() => setSel(flow[idx + 1].id)} className={btn.secondary}>
+              {idx < flow.length - 1 && (
+                <button type="button" onClick={() => elegir(flow[idx + 1])} className={btn.secondary}>
                   {flow[idx + 1].title}
                   <Icon name="arrow" className="h-4 w-4" />
                 </button>
               )}
             </div>
-          </div>
-          <div>
-            <h3 className="mb-2 font-medium">Lecciones que lo explican</h3>
-            <ul className="space-y-2">
-              {stage.lessons.map((slug) => {
-                const l = getLesson(slug);
-                if (!l) return null;
-                const c = blockColor[blockOfLevel(l.level).id];
-                const ok = progress[slug]?.done;
-                return (
-                  <li key={slug}>
-                    <Link href={`/leccion/${slug}`} className="group flex items-center gap-3 rounded-md border border-line p-3 hover:border-accent">
-                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md font-mono text-xs" style={{ background: c.soft, color: c.fg }}>
-                        {ok ? <Icon name="check" className="h-4 w-4" /> : `N${l.level}`}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-sm font-medium group-hover:text-accent">
-                          {l.title}
-                          {ok && <span className="sr-only"> (hecha)</span>}
-                        </span>
-                        <span className="block truncate text-xs text-muted">{l.summary}</span>
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+          )}
         </section>
 
-        <p className="max-w-[68ch] text-sm text-muted">El proceso es ficticio y general: cada producto tiene sus propias etapas.</p>
+        <p className="max-w-[68ch] text-sm text-muted">
+          La planta es ficticia. Los dibujos son esquemas en corte, sin escala: sirven para reconocer cada pieza, no para operar el equipo.
+        </p>
       </div>
     </div>
   );

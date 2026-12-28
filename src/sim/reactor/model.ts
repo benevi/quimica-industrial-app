@@ -150,6 +150,10 @@ export type Inputs = {
   destilar: boolean; // false = reflujo
   sondaB: boolean; // el control usa la sonda redundante TT-204B en lugar de TT-204A
   aislaB: boolean; // válvula manual de aislamiento XV-205 de la línea de B cerrada
+  /** Preselección de los totalizadores: la carga (FQ-204) y la dosificadora (FQ-205) paran solas al llegar.
+   * Opcionales para que sigan valiendo las partidas guardadas antes de existir. */
+  cargaPreset?: number; // kg
+  bPreset?: number; // kg
 };
 
 export type AlarmPriority = "alta" | "media" | "baja";
@@ -471,6 +475,8 @@ export function newState(faults: Fault[] | Fault | null = null): State {
       destilar: false,
       sondaB: false,
       aislaB: false,
+      cargaPreset: 2610,
+      bPreset: 600,
     },
   };
 }
@@ -708,6 +714,16 @@ export function step(s: State, dt = 1) {
     if (s.o2AlCargar === null) s.o2AlCargar = o2(s);
     qFeed += m * P.cpSol * (P.tAmbiente - s.tm);
   }
+  // Preselección: como en un sistema de control real, la bomba para sola cuando el totalizador llega a la cantidad
+  // (el de B cuenta lo que marca el caudalímetro, así que si este mide mal, la cantidad real también sale mal)
+  if (i.carga && i.cargaPreset && s.solCargada >= i.cargaPreset) {
+    i.carga = false;
+    evento(s, `La carga para sola al llegar FQ-204 a ${fmt(i.cargaPreset, 0)} kg`);
+  }
+  if (i.dosif && i.bPreset && s.bIndicado >= i.bPreset) {
+    i.dosif = false;
+    evento(s, `La dosificadora para sola al llegar FQ-205 a ${fmt(i.bPreset, 0)} kg`);
+  }
   const feed = feedReal(s);
   if (feed > 0) {
     const m = (feed / 3600) * dt;
@@ -867,6 +883,9 @@ export function step(s: State, dt = 1) {
   const pAbsMbar = pAbs(s) * 1000;
   if (!hayLiquido) {
     if (i.vacio) {
+      // Si se vuelve a hacer vacío nada más cerrar el nitrógeno (sin un segundo de por medio), el ciclo
+      // anterior ya había llegado a presión: se cuenta antes de empezar el nuevo.
+      if (s.enCiclo && s.enCiclo.fase === "n2" && s.enCiclo.pMax >= 900) s.ciclos.push({ pMin: Math.round(s.enCiclo.pMin), pMax: Math.round(s.enCiclo.pMax) });
       if (!s.enCiclo || s.enCiclo.fase === "n2") s.enCiclo = { pMin: pAbsMbar, pMax: 0, fase: "vacio" };
       s.enCiclo.pMin = Math.min(s.enCiclo.pMin, pAbsMbar);
     } else if (s.enCiclo && s.enCiclo.fase === "vacio" && n2Flow > 0) {
@@ -905,7 +924,9 @@ export function step(s: State, dt = 1) {
   setAlarm(s, "EMI", s.vaporVenteo > 1);
   setAlarm(s, "ENE", s.sinCorriente);
   setAlarm(s, "FPS", feedIndicado(s) > 5 && !i.dosif);
-  setAlarm(s, "JDV", i.jMode !== "MAN" && hayLiquido && Math.abs(s.tj - s.jSpCalc) > 35);
+  // Solo si la unidad no está ya dando todo lo que puede (calentar o enfriar al máximo es normal al arrancar un cambio
+  // grande de consigna) o si lo que llega a la unidad no es lo que pide el controlador (válvula atascada, sin corriente)
+  setAlarm(s, "JDV", i.jMode !== "MAN" && hayLiquido && Math.abs(s.tj - s.jSpCalc) > 35 && (Math.abs(s.u) < 99 || u !== s.u));
   setAlarm(s, "SAM", s.rpm > 1 && hayLiquido && volLiquido(s) < P.volMinAgitacion);
   if (s.rpm > 1 && hayLiquido && volLiquido(s) < P.volMinAgitacion) s.agitBajoMinimo += dt;
   setAlarm(s, "PSV", s.discoRoto);

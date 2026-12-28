@@ -26,7 +26,7 @@ export const operatorStages: OperatorStage[] = [
     why: "Antes de tocar un equipo tienes que saber dónde estás, qué EPI llevar y qué te dicen las etiquetas de los bidones.",
     lessons: ["empieza-aqui", "planta-de-api", "pictogramas-y-fds", "epi", "emergencias-y-residuos"],
     practice: [
-      { href: "/fds", label: "Fichas de seguridad", text: "Lee las FDS de metanol, tolueno, sosa, clorhídrico y nitrógeno, y haz sus ejercicios." },
+      { href: "/fds", label: "Fichas de seguridad", text: "Lee las FDS de metanol, tolueno, sosa, clorhídrico, nitrógeno y las de los lotes del simulador (ácido acético, anhídrido acético, ácido salicílico y 4-aminofenol), y haz sus ejercicios." },
       { href: "/tarjetas", label: "Tarjetas de repaso", text: "Cinco minutos antes del turno con el mazo de seguridad." },
     ],
   },
@@ -56,7 +56,7 @@ export const operatorStages: OperatorStage[] = [
     lessons: ["tuberias-y-valvulas", "reactor-y-servicios", "carga-e-inertizacion", "calor-de-reaccion", "centrifuga", "filtros", "secaderos"],
     practice: [
       { href: "/mapa", label: "Mapa de planta", text: "Sitúa cada equipo en el recorrido del lote." },
-      { href: "/simulador", label: "Simulador de lote", text: "Fabrica un lote completo, del reactor al secadero." },
+      { href: "/simulador", label: "Simulador de lote", text: "Fabrica un lote de principio a fin en una planta de vidrio en 3D, del reactor vitrificado al producto seco." },
     ],
   },
   {
@@ -80,8 +80,8 @@ export const operatorStages: OperatorStage[] = [
     title: "La calidad en tu turno",
     titleEn: "Quality on your shift",
     icon: "sample",
-    why: "Tomar una muestra en proceso, limpiar entre lotes y entender por qué el laboratorio puede parar tu lote.",
-    lessons: ["toma-de-muestras", "mantenimiento-gmp", "impurezas-ich"],
+    why: "Tomar una muestra en proceso, limpiar entre lotes, pasar el relevo sin perder datos y entender por qué el laboratorio puede parar tu lote.",
+    lessons: ["toma-de-muestras", "limpieza-de-equipos", "mantenimiento-gmp", "turno-y-factor-humano-a-fondo", "impurezas-ich"],
     practice: [{ href: "/simulador", label: "Simulador de lote", text: "Cierra un lote y mira qué te señala QA en la revisión." }],
   },
 ];

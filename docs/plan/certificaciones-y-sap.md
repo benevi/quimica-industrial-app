@@ -262,3 +262,22 @@ Nada de esto se ha tocado en el repositorio. Lo coordinaremos con el hilo que co
 - Las fichas de los certificados se han tomado de Lanbide (País Vasco), que publica las fichas estatales. El contenido es el mismo en toda España.
 - Los precios de SAP vienen de fuentes no oficiales de 2026: SAP no los publica en sus páginas de ayuda.
 - Usa solo procesos ficticios en la app. Nunca subas documentos reales de la empresa.
+
+## Comprobación de normas del 28/12/2026
+
+- **QUIE0108 tras la reforma de la FP.** Leído en el BOE (texto consolidado del RD 659/2023, BOE-A-2023-16889): la
+  disposición derogatoria deroga el RD 34/2008 (salvo su anexo IV) y «todos aquellos aspectos de la Orden ESS/1897/2013
+  […] que contradigan o queden regulados» en el nuevo real decreto. Los certificados son ahora el Grado C, «certificado
+  profesional» (art. 79). Evaluación del Grado C (arts. 18 y 78): continua y con prueba final por módulo; 75 % de
+  asistencia presencial, o 75 % de actividades a distancia hechas y superadas en al menos el 70 %; nota de 1 a 10 sin
+  decimales, aprobado con 5; decisión colegiada del equipo docente; nota final, media con dos decimales; dos
+  convocatorias por módulo. El reparto 30 % / 70 % de la orden no aparece en el real decreto. Actualizado en
+  `src/certs/prep.ts`. El apartado 18.12 (pruebas presenciales en la modalidad virtual) cambia el 2/1/2027 por el
+  RD 1047/2026: no se usa en la app. **No comprobado**: el estado del real decreto propio del QUIE0108 (RD 1970/2008,
+  modificado por el RD 623/2013); el RD 659/2023 sigue citando como vigentes los reales decretos de certificados
+  publicados al amparo del RD 34/2008. todofp.es y sepe.es no se pudieron abrir desde aquí.
+- **EudraLex volumen 4.** El Anexo 11 y el Capítulo 4 vigentes siguen siendo los de enero de 2011; el Anexo 22 no está
+  publicado; los borradores de 2025 siguen sin aprobarse. El Anexo 19 se revisó y se aplica desde el 24/9/2026 (la app no
+  lo trata).
+- **ICH Q1.** La guía nueva (Step 4 el 17/11/2026) sustituye a Q1A–Q1F y Q5C; en la UE se aplica desde el 10/6/2027.
+  Actualizada la lección de estabilidad.

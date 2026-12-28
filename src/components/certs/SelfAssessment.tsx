@@ -25,19 +25,19 @@ export function SelfAssessment({ unit, levelTitles }: { unit: CompetencyUnit; le
       <ol className="space-y-3">
         {unit.items.map((it) => (
           <li key={it.rp}>
-            <Card className="p-4">
+            <Card className="p-4 sm:p-5">
               <fieldset>
-                <legend className="font-medium">
-                  <span className="t-tag mr-2 text-muted">{it.rp}</span>
+                <legend className="font-medium leading-snug">
+                  <span className="tag mr-2 align-[0.1em] font-mono text-muted">{it.rp}</span>
                   {it.text}
                 </legend>
                 <div className="mt-3 grid gap-2 sm:grid-cols-4">
                   {scale.map((sc) => (
                     <label
                       key={sc.value}
-                      className={`flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm ${mine[it.rp] === sc.value ? "border-accent bg-accent-soft" : "border-line hover:border-accent"}`}
+                      className={`flex cursor-pointer items-center gap-2.5 rounded-[var(--radius)] border px-3 py-2.5 text-sm leading-snug transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${mine[it.rp] === sc.value ? "border-accent bg-accent-soft" : "border-line hover:border-line-strong hover:bg-soft/60"}`}
                     >
-                      <input type="radio" name={it.rp} className="accent-[var(--accent)]" checked={mine[it.rp] === sc.value} onChange={() => rate(unit.id, it.rp, sc.value)} />
+                      <input type="radio" name={it.rp} className="h-4 w-4 shrink-0 accent-[var(--accent)] focus-visible:outline-none" checked={mine[it.rp] === sc.value} onChange={() => rate(unit.id, it.rp, sc.value)} />
                       <span>
                         <strong className="font-semibold tabular-nums">{sc.value}</strong> · {sc.label}
                       </span>
@@ -51,7 +51,7 @@ export function SelfAssessment({ unit, levelTitles }: { unit: CompetencyUnit; le
         ))}
       </ol>
 
-      <Card as="section" className="p-5">
+      <Card as="section" className="p-5 sm:p-6">
         <h2 className="t-h2">Tu resultado</h2>
         <p className="mt-1 text-sm">
           {answered}/{unit.items.length} respondidas · {ready} con 3 o 4 (lo haces sin ayuda).
@@ -62,7 +62,7 @@ export function SelfAssessment({ unit, levelTitles }: { unit: CompetencyUnit; le
             de {unit.code}. Ten a mano ejemplos concretos de tu trabajo para cada punto: en la evaluación te los preguntarán.
           </p>
         ) : weak.length > 0 ? (
-          <div className="mt-3 max-w-[68ch] rounded-md bg-warn-soft px-3 py-2 text-sm">
+          <div className="mt-3 max-w-[68ch] rounded-[var(--radius)] bg-warn-soft px-4 py-3 text-sm">
             <p className="font-medium">Refuerza antes de presentarte:</p>
             <ul className="mt-1 list-disc space-y-0.5 pl-5">
               {weak.map((it) => (
