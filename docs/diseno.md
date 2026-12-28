@@ -63,6 +63,14 @@ Los colores de bloque (`blockColor` en `src/content/blocks.ts`) solo se usan en 
 - `Bar` — barra de progreso fina y redondeada. `Status` — pastilla de estado hecho / te toca / pendiente / error; el estado por defecto (sin empezar) no lleva etiqueta.
 - `Disclosure` — plegable para detalles secundarios (cómo funciona, requisitos, fuentes, listas largas).
 
+## Dibujos de equipos (Mapa de planta)
+
+`/mapa` es una sección de la planta: una sala por etapa con su equipo dibujado y, al pulsarla, el equipo en corte con sus
+piezas numeradas. Los dibujos son SVG hechos en código (`src/components/mapa/dibujos.tsx`, lienzo de 360 × 280 con el
+suelo en y = 262) y los textos y posiciones de los números están en `src/content/equipos-planta.ts`; si se mueve una pieza
+en el dibujo, hay que mover allí su punto. Colores `--dib-*` de `globals.css` (grises de acero, azul para líquidos, crudo
+para sólidos, azul de acción para tela, malla, bolsas y flechas de caudal). Sin escala, sin ámbar y sin verde.
+
 ## Reglas
 
 1. Una idea principal por pantalla. Lo secundario va plegado (`Disclosure`) o en otra página.

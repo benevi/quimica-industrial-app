@@ -35,6 +35,15 @@
   --sidebar-on-ink: #2447c9;
   --sidebar-line: #e3e6ec;
   --track: #e1e5ec;
+  /* Dibujos de equipos del mapa de planta (src/components/mapa) */
+  --dib-trazo: #465065;
+  --dib-acero: #cfd6e1;
+  --dib-claro: #eceff4;
+  --dib-interior: #ffffff;
+  --dib-camisa: #dbe3f0;
+  --dib-liquido: #a4b8f3;
+  --dib-liquido-claro: #dde5fc;
+  --dib-solido: #e9e3d6;
   --radius: 10px;
   --radius-lg: 14px;
   --shadow: 0 1px 2px rgb(20 26 38 / 0.04), 0 1px 1px rgb(20 26 38 / 0.03);
@@ -71,6 +80,14 @@
     --sidebar-on-ink: #b3c3ff;
     --sidebar-line: #232936;
     --track: #2c3342;
+    --dib-trazo: #a9b3c5;
+    --dib-acero: #465063;
+    --dib-claro: #323a4a;
+    --dib-interior: #1a1f2a;
+    --dib-camisa: #2f3a52;
+    --dib-liquido: #4259ae;
+    --dib-liquido-claro: #2a376a;
+    --dib-solido: #8d8676;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
     --shadow-lift: 0 10px 28px -10px rgb(0 0 0 / 0.6);
   }
