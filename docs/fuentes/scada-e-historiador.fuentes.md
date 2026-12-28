@@ -48,7 +48,8 @@ URL de cada documento:
 | Reloj del sistema operativo sincronizado con el de los sistemas conectados; acceso a todos los relojes restringido a personal autorizado; usuarios normales sin acceso a relojes | PIC/S PI 041-1, 9.5 | Leído |
 | Marcas de tiempo con referencia horaria clara y explicada en la documentación del sistema | FDA 2003, nota 5 | Leído |
 | Contemporáneo y coherente (orden cronológico) como atributos ALCOA+ | PIC/S 7.5 a través de la lección `alcoa-a-fondo` | Leído en la lección del repo |
-| Ventanas de tendencia del simulador: 30 min, 2 h, 8 h y 24 h | Simulador del R-204 v2: `docs/plan/reactor-v2.md` 8.3 (la de 24 h cubre el lote de unas 25 h) | Leído en la especificación (diciembre de 2026); la pantalla la implementa |
+| Ventanas de tendencia del simulador: 30 min, 2 h, 8 h y 24 h | Simulador del R-204 v2: `docs/plan/reactor-v2.md` 8.3 | Leído en la especificación (diciembre de 2026) |
+| Ejemplo de planta en el R-501: PCV-501, TI-501J, sondas TI-501A y TI-501B, purgador de la camisa que no saca el condensado | `src/sim/vidrio/planta.ts` y la avería del purgador de `docs/simulador-vidrio.md` | Leído en el repo (28/12/2026) |
 | El simulador guarda un punto de tendencia cada 10 s en las dos últimas horas y uno por minuto antes | `src/sim/reactor/v2/model.ts` (`registrarHist`) y `docs/plan/reactor-v2.md` 9.1 | Leído en el código |
 | Registrar PV, SP y salida es muy útil para diagnosticar; una salida errática con la PV en consigna no es un problema del control | Kuphaldt, indicadores y registradores | Leído |
 | PV separándose con la salida al 100 % indica falta de capacidad | Razonamiento didáctico a partir del funcionamiento del lazo | No es cita; deducción explicada en el texto |

@@ -9,7 +9,7 @@ export const diagramasDeFasesAFondo: Lesson = {
   minutes: 34,
   summary: "El mapa presión-temperatura del agua con su punto triple y su punto crítico, la sublimación y la liofilización, la ecuación de Antoine con las constantes del NIST, la ley de Raoult y los diagramas de dos líquidos, los azeótropos, el eutéctico y la pureza por punto de fusión, y la crioscopia y la ebulloscopia con cuentas.",
   body: `
-En «La materia y sus estados» viste que un líquido hierve cuando su presión de vapor iguala a la presión de encima, y en «Los gases a fondo» apareció la temperatura crítica. Aquí juntas todo en una sola herramienta, y verás la ecuación de Antoine, que volverá con el tolueno del R-204 en «Destilación y concentración»: el **diagrama de fases** (*phase diagram*), un mapa que dice en qué estado está una sustancia, o una mezcla, para cada presión y temperatura.
+En «La materia y sus estados» viste que un líquido hierve cuando su presión de vapor iguala a la presión de encima, y en «Los gases a fondo» apareció la temperatura crítica. Aquí juntas todo en una sola herramienta, y verás la ecuación de Antoine, que volverá con el tolueno y el ácido acético del R-501 en «Destilación y concentración»: el **diagrama de fases** (*phase diagram*), un mapa que dice en qué estado está una sustancia, o una mezcla, para cada presión y temperatura.
 
 Los datos de sustancias son del NIST Chemistry WebBook, la base de datos del instituto de metrología de Estados Unidos. Lo marcado como «valor de ejemplo» es inventado.
 
@@ -87,7 +87,7 @@ El vapor sale **más rico en el más volátil**: de 50 % a 59 % de heptano. Si c
 
 Si se dibuja a presión fija la temperatura frente a la composición, salen dos curvas que forman una «lente»: la **curva de burbuja** (*bubble point curve*), donde el líquido empieza a hervir, y debajo de ella está todo líquido; y la **curva de rocío** (*dew point curve*), donde el vapor empieza a condensar, y encima de ella está todo vapor. Entre las dos conviven líquido y vapor de composiciones distintas.
 
-**Un soluto que no se evapora.** Si lo que se disuelve es un sólido, como el producto, solo el disolvente aporta presión de vapor, y su x es menor que 1: la presión de vapor baja y hay que calentar algo más para hervir. Por eso, en el reactor de ejemplo R-204, la masa a reflujo queda en unos 115 °C y no en los 112,3 °C del tolueno puro a esa presión.
+**Un soluto que no se evapora.** Si lo que se disuelve es un sólido, como el producto, solo el disolvente aporta presión de vapor, y su x es menor que 1: la presión de vapor baja y hay que calentar algo más para hervir. Por eso, en el R-501 con un lote en tolueno, la masa a reflujo queda en unos 115 °C y no en los 112,3 °C del tolueno puro a esa presión.
 
 ### Azeótropos: cuando la destilación se atasca
 Cuando las moléculas de los dos líquidos se atraen mucho menos o mucho más que entre iguales, la mezcla se aparta tanto de Raoult que la lente se deforma y las dos curvas se tocan en un punto. Ahí el vapor tiene **la misma composición que el líquido**: es un **azeótropo** (*azeotrope*). Destilando nunca se pasa de él.

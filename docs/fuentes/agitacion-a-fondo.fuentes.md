@@ -54,7 +54,9 @@ Documentos leídos:
 | Velocidad de punta alta relacionada con rotura de cristales, con efecto discutido | Resumen AIChE 2016 (658a) y estudio de la Universidad de Limerick (pure.ul.ie) | Fragmento de buscador; el texto lo presenta como relación discutida |
 | Sin deflectores el líquido gira en bloque, forma vórtice y mezcla poco | Razonamiento ya presente en «El reactor a fondo»; posible entrada de gas por el vórtice: razonamiento | Razonamiento |
 | Los rompecorrientes aumentan la turbulencia, que afecta a la transferencia de calor y a la velocidad de reacción, en reactores discontinuos y semicontinuos agitados | NTP 528, «Refrigeración en un proceso discontinuo» | Leído |
-| Volumen mínimo: rodete y sonda cubiertos; 500 L en el R-204 | Razonamiento («El reactor a fondo»); 500 L: `docs/simulador-reactor.md` (valor de ejemplo) | Razonamiento + valor de ejemplo |
+| Volumen mínimo: rodete y sonda cubiertos; 600 L en el R-501 | Razonamiento («El reactor a fondo»); 600 L: `cargaMinima` de `docs/simulador-vidrio.md` y `src/sim/vidrio/parametros.ts` (VE) | Razonamiento + valor de ejemplo |
+| Ejemplo del R-501: U = 350 W/(m²·K) con agua, × 0,3 sin agitar; 3600 L mojan 9,7 m² (4 m² de fondo + 2 m² por 1000 L de virola); 34,0 y 10,2 kW con 10 °C | `uAgua`, `fSinAgitar`, `areaMojada` de `docs/simulador-vidrio.md` y `src/sim/vidrio/parametros.ts` | Recalculado (28/12/2026) |
+| R-501 sin enclavamiento agitador-adición; FV-511 y HV-511F, esfera HV-511 de 200 L (tres cargas de 200 kg) | `docs/simulador-vidrio.md` y `src/sim/vidrio/parametros.ts` | Leído en el repo |
 | Las palas golpean al entrar y salir del líquido con el rodete a medio cubrir | Razonamiento | Razonamiento |
 | Q = U·A·ΔT; U depende de velocidad y tipo de agitación, superficie, fluido y geometría | NTP 527, ecuación (III); NTP 528, factores de la transferencia de calor | Leído |
 | Capa de líquido casi quieto junto a la pared que la agitación renueva | Explicación cualitativa (película límite) | Razonamiento; se presenta como «una forma sencilla de imaginarlo» |

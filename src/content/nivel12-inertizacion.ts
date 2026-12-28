@@ -221,17 +221,17 @@ Haces los tres ciclos, el medidor marca 2,1 % O₂. Lo anotas con hora y firma. 
 
 **A fondo.**
 
-Turno de mañana. Vas a preparar el reactor R-204 para cargar tolueno en el lote del intermedio ficticio AX-22. La hoja dice: *«Inertizar R-204 con 3 ciclos de vacío hasta 200 mbar abs, rompiendo con nitrógeno hasta 1000 mbar abs. Verificar O₂ ≤ 2,0 % con el analizador AI-204. Mantener con nitrógeno.»*
+Turno de mañana. Vas a preparar el reactor R-501 para cargar tolueno en el lote del intermedio ficticio AX-22. La hoja dice: *«Inertizar R-501 con 3 ciclos de vacío con P-531 hasta 200 mbar abs, rompiendo con nitrógeno (HV-501N) hasta 1000 mbar abs. Verificar O₂ ≤ 2,0 % con el analizador AI-501. Mantener con nitrógeno.»* (El lote de AAS del simulador baja más, hasta unos 100 mbar abs; aquí la hoja pide 200.)
 
 Haces la cuenta de cabeza para saber qué esperar: el factor es 200 / 1000 = 0,2. Del 21 % pasarías a 4,2 %, luego a 0,84 % y al final a 0,17 %.
 
-Cierras boca de hombre y válvula de fondo, arrancas el vacío y llegas a 200 mbar abs. Rompes con nitrógeno. Repites dos veces más y anotas la presión alcanzada en cada ciclo. Mides: el AI-204 marca 3,8 %.
+Cierras boca de hombre y válvula de fondo, arrancas el vacío y llegas a 200 mbar abs. Rompes con nitrógeno. Repites dos veces más y anotas la presión alcanzada en cada ciclo. Mides: el AI-501 marca 3,8 %.
 
 No cuadra. Esperabas en torno al 0,17 % y tienes unas veinte veces más. No cargas. Haces vacío otra vez, aíslas el reactor y miras el vacuómetro: la presión sube sola, poco a poco. Está entrando aire.
 
 Avisas a la jefa de turno. Mantenimiento encuentra la junta de la boca de hombre mal asentada y la recoloca. Repites los tres ciclos: ahora la presión se mantiene con el reactor aislado y el analizador marca 0,2 %. Cumple.
 
-Anotas las dos medidas, la primera también, con su hora, y la incidencia. Dejas el reactor con nitrógeno, compruebas la puesta a tierra de la línea y empiezas la carga de tolueno, que baja por gravedad desde el tanque de cabeza HT-211.
+Anotas las dos medidas, la primera también, con su hora, y la incidencia. Dejas el reactor con nitrógeno, compruebas la puesta a tierra de la línea y empiezas la carga de tolueno, que sube por vacío desde el contenedor por la lanza.
 
 En ningún momento te has asomado a la boca de hombre para «ver qué pasa».
 `,
@@ -246,7 +246,7 @@ En ningún momento te has asomado a la boca de hombre para «ver qué pasa».
 
 En la hoja de producción (*batch record*) verás una instrucción con cuatro datos: método, número de ciclos, presiones (fíjate en si son absolutas o manométricas) y límite de oxígeno. Y casillas para anotar:
 
-- **Equipo**: código del reactor (p. ej. R-204) y del analizador de oxígeno usado (p. ej. AI-204), con su calibración vigente.
+- **Equipo**: código del reactor (p. ej. R-501) y del analizador de oxígeno usado (p. ej. AI-501), con su calibración vigente.
 - **Cada ciclo**: presión baja y presión alta realmente alcanzadas, con su unidad (mbar abs o bar g), no el valor teórico.
 - **Oxígeno medido**: el valor real que marca el analizador (0,2 %, no «cumple»), con fecha, hora y firma, justo antes de la carga.
 - **Límite**: la hoja lo trae escrito (p. ej. O₂ ≤ 2,0 %); tú comparas y registras el resultado.

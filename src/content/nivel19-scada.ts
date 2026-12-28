@@ -163,11 +163,11 @@ En el lote 26-0412 la temperatura de reacción debía mantenerse en 55–60 °C.
 
 **A fondo.**
 
-Planta ficticia, reactor R-204, lote LT-2611-09 del intermedio ficticio AX-22. Turno de mañana. Al empezar el calentamiento, Andrés abre la tendencia de 8 h y superpone la del lote anterior, como pide la hoja. El lote anterior llegó de 20 a 70 °C en 74 min; este va por 45 °C a los 47 min, con una pendiente de unos 0,53 °C/min. La camisa va más caliente que la masa de lo habitual y la salida del lazo TIC-204J está al 100 %.
+Planta de vidrio, reactor R-501, lote LT-2611-09 del intermedio ficticio AX-22. Turno de mañana. Al empezar el calentamiento con vapor, Andrés abre la tendencia de 8 h y superpone la del lote anterior, como pide la hoja. El lote anterior llegó de 20 a 70 °C en 74 min; este va por 45 °C a los 47 min, con una pendiente de unos 0,53 °C/min. La presión de la camisa está en la consigna de PCV-501, pero la temperatura de camisa TI-501J va por debajo de la de saturación de ese vapor.
 
-No toca la consigna de camisa: la hoja fija su límite. Avisa a la jefa de turno, que llama a mantenimiento. El servicio de fluido térmico está bien: todo apunta a una camisa sucia, que se limpiará cuando el reactor quede libre. Andrés anota en la hoja la hora de inicio y fin del calentamiento y la referencia del aviso.
+No sube la presión del vapor: la hoja fija su límite, y en un reactor vitrificado un escalón grande es un choque térmico. Avisa a la jefa de turno, que llama a mantenimiento. La red de vapor está bien: el purgador de la camisa no saca el condensado, que se acumula abajo y tapa superficie. Lo cambian cuando el reactor queda libre. Andrés anota en la hoja la hora de inicio y fin del calentamiento y la referencia del aviso.
 
-A las 11:32, ya en la adición, la sonda TT-204A marca 72,0 °C durante seis minutos sin moverse ni una décima; TT-204B sube de 72,1 a 73,4 °C. La calidad de TT-204A pasa a dudosa. Andrés cambia el control a TT-204B, como indica el procedimiento, avisa a instrumentación y anota las dos lecturas con su hora.
+A las 11:32, ya en la adición, la sonda de masa TI-501A marca 72,0 °C durante seis minutos sin moverse ni una décima; TI-501B sube de 72,1 a 73,4 °C. La calidad de TI-501A pasa a dudosa. Andrés cambia el control a TI-501B, como indica el procedimiento, avisa a instrumentación y anota las dos lecturas con su hora.
 
 Por la tarde, calidad pide la temperatura de la adición para la revisión. Un compañero propone mandar una captura de la tendencia. La supervisora genera en su lugar el informe validado del historiador con las etiquetas, el periodo y la calidad de cada punto, y lo adjunta al expediente con la referencia de la consulta. La captura queda solo como ilustración.
 `,

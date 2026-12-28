@@ -136,7 +136,7 @@ Un vórtice profundo por la mirilla, o una superficie que gira «en bloque», se
 
 ### Nivel mínimo para arrancar
 
-El rodete solo mueve el líquido que lo cubre. Con el rodete al aire o a medio cubrir no mezcla aunque la pantalla marque rpm, las palas golpean al entrar y salir del líquido y la sonda puede medir el gas en vez de la masa. Por eso cada reactor tiene un **volumen mínimo de agitación** (*minimum stirring volume*), que da la documentación del equipo. En el reactor de ejemplo R-204 es de 500 L (valor de ejemplo); en el reactor vitrificado R-501 del simulador de planta, 600 L. La regla es la misma al cargar y al descargar: se arranca cuando el nivel supera el mínimo y se para al bajar de él.
+El rodete solo mueve el líquido que lo cubre. Con el rodete al aire o a medio cubrir no mezcla aunque la pantalla marque rpm, las palas golpean al entrar y salir del líquido y la sonda puede medir el gas en vez de la masa. Por eso cada reactor tiene un **volumen mínimo de agitación** (*minimum stirring volume*), que da la documentación del equipo. En el reactor vitrificado R-501 del simulador de planta es de 600 L: por debajo, la turbina no queda cubierta. La regla es la misma al cargar y al descargar: se arranca cuando el nivel supera el mínimo y se para al bajar de él.
 
 ### Agitación y calor: cómo se enlaza todo
 
@@ -144,10 +144,10 @@ En «El reactor y sus servicios» viste que el calor que pasa por la camisa es Q
 
 Una forma sencilla de imaginarlo: pegada a la pared hay una capa de líquido casi quieto que el calor cruza despacio. Agitar renueva esa capa; sin agitación, el líquido junto a la pared apenas cambia y U cae.
 
-**Ejemplo con un modelo sencillo.** En el reactor de ejemplo R-204, U vale 300 W/(m²·K) a 90 rpm y, con el agitador parado, baja a la quinta parte, 60 W/(m²·K) (valores de ejemplo del modelo). Con la carga de la hoja y el reactivo B ya dentro, la superficie mojada es de unos 9,6 m². Con la camisa 10 °C más fría que la masa:
+**Ejemplo con un modelo sencillo.** En el R-501 del simulador, con agua en la camisa, U vale 350 W/(m²·K) agitando a 40 rpm o más y, con el agitador parado, baja a menos de un tercio: 350 × 0,3 = 105 W/(m²·K) (valores de ejemplo del modelo). Con los 2610 kg de tolueno de la hoja (3000 L) y los 600 kg del reactivo B ya dentro, unos 3600 L, la superficie mojada es de unos 9,7 m²: 4 m² del fondo y unos 2 m² por cada 1000 L que suben por la virola. Con la camisa 10 °C más fría que la masa:
 
-- Agitando: 300 × 9,6 × 10 = 28800 W = **28,8 kW** retirados, casi todo lo que da de sí la camisa.
-- Parado: 60 × 9,6 × 10 = 5760 W = **5,8 kW** retirados.
+- Agitando: 350 × 9,7 × 10 = 33950 W = **34,0 kW** retirados.
+- Parado: 105 × 9,7 × 10 = 10185 W = **10,2 kW** retirados.
 
 La camisa sigue fría, pero el frío ya no llega a la masa.
 
@@ -172,7 +172,7 @@ Sobre la vibración, Kuphaldt recuerda que la fuerza de un desequilibrio en una 
 
 ### Si el agitador se para durante una adición
 
-La NTP 527 pide tres cosas: detectar la pérdida de agitación, tener procedimientos de emergencia para el fallo del agitador y que la válvula de los reactivos esté enclavada con el agitador para cortar la adición si falla. En el reactor de ejemplo R-204 es el enclavamiento I-01: por debajo de 45 rpm se para la bomba dosificadora P-205. En el simulador de planta (R-501) no hay ese enclavamiento: con la avería «El agitador se para» tienes que cerrar tú la dosificación (FV-511 o HV-511F) en menos de 5 min.
+La NTP 527 pide tres cosas: detectar la pérdida de agitación, tener procedimientos de emergencia para el fallo del agitador y que la válvula de los reactivos esté enclavada con el agitador para cortar la adición si falla. Muchas plantas lo tienen: por ejemplo, un enclavamiento que para la bomba dosificadora por debajo de 45 rpm. En el R-501 del simulador de planta no hay ese enclavamiento: con la avería «El agitador se para» tienes que cerrar tú la dosificación (FV-511 o HV-511F) en menos de 5 min.
 
 Lo que haces, en este orden:
 
@@ -189,13 +189,13 @@ La guía ICH Q7 (del Consejo Internacional de Armonización, *International Coun
 En planta manda siempre el procedimiento vigente (SOP) y la hoja de producción de cada lote.
 `,
   plant: `
-Turno de tarde en el reactor vitrificado R-204, con impulsor de retroceso. Hay 2610 kg de tolueno a 70 °C y la hoja pide añadir 600 kg del reactivo B con la bomba P-205 en no menos de 60 minutos, a 90 rpm y con la masa entre 68 y 75 °C.
+Turno de tarde en el reactor vitrificado R-501, con su turbina. Hay 2610 kg de tolueno a 70 °C y la hoja pide añadir 600 kg del reactivo B desde la esfera HV-511 por FV-511, en tres cargas de 200 kg, en no menos de 60 minutos, a 90 rpm y con la masa entre 68 y 75 °C.
 
 Antes de empezar has anotado lo de siempre: 90 rpm, consumo del motor estable en su valor habitual, nivel y presión del líquido de barrera dentro de marcas.
 
-A los 35 minutos de adición ves que el consumo del motor sube poco a poco. Lo anotas y avisas al jefe de turno. Dos minutos después salta la alarma de disparo del motor del agitador por sobreintensidad. Las rpm caen a cero y, al pasar por 45 rpm, el enclavamiento para la P-205.
+A los 35 minutos de adición ves que el consumo del motor sube poco a poco. Lo anotas y avisas al jefe de turno. Dos minutos después salta la alarma de disparo del motor del agitador por sobreintensidad. Las rpm caen a cero. En el R-501 no hay enclavamiento que corte la adición: te toca a ti.
 
-Compruebas en la pantalla que la bomba está parada y cierras además la válvula manual de B, como dice el procedimiento. No rearmas el motor. Llevan entrados unos 350 kg de B y no sabes cuánto ha reaccionado.
+Cierras FV-511 y la válvula de salida de la esfera, HV-511F, en el acto, como dice el procedimiento. No rearmas el motor. Lees la graduación: llevan entrados unos 350 kg de B, la primera carga entera y parte de la segunda, y no sabes cuánto ha reaccionado.
 
 Llamas al jefe de turno. Mientras llega, vigilas la masa: 72 °C y subiendo despacio, aunque la camisa está fría. Es lo esperado: sin agitación, el frío no llega a la masa. Anotas cada pocos minutos temperatura de masa, temperatura de camisa y presión.
 

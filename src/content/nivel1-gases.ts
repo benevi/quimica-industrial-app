@@ -38,9 +38,9 @@ Si cambian las tres cosas, la **ley combinada** (*combined gas law*):
 
 > P₁ · V₁ / T₁ = P₂ · V₂ / T₂
 
-**Ejercicio resuelto 1. Cargar líquido con el venteo cerrado (Boyle).** El reactor R-204 tiene 6000 L. Hay 2000 L de líquido, así que arriba quedan 4000 L de nitrógeno a 1,05 bar a (0,05 bar g, valor de ejemplo). Se bombean 1000 L más con el venteo cerrado: el gas pasa de 4000 a 3000 L.
+**Ejercicio resuelto 1. Cargar líquido con el venteo cerrado (Boyle).** El reactor R-501 del simulador tiene 7590 L de recipiente, y el condensador y las líneas de cabeza suman unos 400 L más: 7990 L de gas con el reactor vacío. Hay 4000 L de líquido, así que arriba quedan unos 4000 L de nitrógeno (3990, redondeando) a 1,05 bar a (0,05 bar g, valor de ejemplo). Entran 1000 L más con el venteo cerrado: el gas pasa de 4000 a 3000 L.
 
-- P₂ = P₁ · V₁ / V₂ = 1,05 × 4000 / 3000 = **1,40 bar a**, es decir, 0,40 bar g.
+- P₂ = P₁ · V₁ / V₂ = 1,05 × 4000 / 3000 = **1,40 bar a**, es decir, 0,40 bar g. En el R-501 ya habría saltado la alarma PAH-501, que está a 0,3 bar g.
 
 El líquido hace de pistón. Por eso la hoja pide el venteo abierto, o el control de presión en marcha, al cargar.
 
@@ -107,7 +107,7 @@ En el aire, a 1013 mbar, el oxígeno tiene 0,21 × 1013 = 213 mbar.
 
 **El vacío baja la presión parcial** del oxígeno, no su porcentaje: la bomba se lleva todo por igual. **El nitrógeno no toca la presión parcial**, pero diluye: 42 / 1000 = 4,2 %. El límite de la hoja va en porcentaje, que es lo que mide el analizador.
 
-**Ejercicio resuelto 6. El vapor del disolvente también suma.** El R-204 tiene tolueno a 20 °C con nitrógeno encima, a 1050 mbar abs en total. Con las constantes de Antoine del NIST, el tolueno tiene a 20 °C unos 29 mbar de presión de vapor (con las constantes de la tabla de «Destilación y concentración» sale 29,1).
+**Ejercicio resuelto 6. El vapor del disolvente también suma.** El R-501, en un lote de otro producto, tiene tolueno a 20 °C con nitrógeno encima, a 1050 mbar abs en total. Con las constantes de Antoine del NIST, el tolueno tiene a 20 °C unos 29 mbar de presión de vapor (con las constantes de la tabla de «Destilación y concentración» sale 29,1).
 
 1. Fracción de tolueno en el gas: 29 / 1050 = **2,8 %** en volumen.
 2. El nitrógeno pone el resto: 1050 − 29 = 1021 mbar.

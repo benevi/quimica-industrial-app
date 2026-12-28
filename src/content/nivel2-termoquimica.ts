@@ -113,7 +113,7 @@ La misma cerilla calienta poco un cubo de agua y mucho una cucharada: cuanta má
 
 **Ejemplo B: la etapa del intermedio AX-22**, que volverás a ver en «El reactor y sus servicios». Se añaden 600 kg de reactivo B sobre 2610 kg de tolueno, con 150 kJ por kilo de B y cp = 1,7. Calor: 600 × 150 = 90 000 kJ. Masa total: 3210 kg. ΔTad = 90 000 / (3210 × 1,7) = **16,5 °C**.
 
-**Ejemplo C: el reactivo C en el mismo reactor R-204.** 750 000 kJ sobre 2610 kg de tolueno más 500 kg de C: 3110 kg con cp = 1,7. ΔTad = 750 000 / (3110 × 1,7) = **141,9 °C**.
+**Ejemplo C: el reactivo C en el mismo reactor R-501.** 750 000 kJ sobre 2610 kg de tolueno más 500 kg de C: 3110 kg con cp = 1,7. ΔTad = 750 000 / (3110 × 1,7) = **141,9 °C**.
 
 ¿Qué significa cada resultado?
 
@@ -151,13 +151,13 @@ Hasta ahora contábamos **calor** (kJ). La camisa se mide en **potencia**: kJ po
 
 **Ejemplo F.** Se dosifica reactivo C a 1,2 kmol/h. Por segundo entran 1,2 / 3600 kmol, y cada kmol da 150 000 kJ: 1,2 / 3600 × 150 000 = **50 kW**.
 
-La camisa de R-204 tiene los mismos datos que en «El reactor y sus servicios»: U = 300 W/(m²·K) y A = 12 m². Con la masa a 70 °C y el fluido de la camisa a 45 °C, ΔT = 25 °C:
+Ahora la camisa del R-501, con los datos del simulador de planta. Con agua de torre, U = 350 W/(m²·K). Con los 2610 kg de tolueno (3000 L) moja unos 8,5 m²: 4 m² del fondo y unos 2 m² por cada 1000 L que suben por la virola. Con la masa a 70 °C y el agua de la camisa a 45 °C, ΔT = 25 °C:
 
-> Q camisa = 300 × 12 × 25 = 90 000 W = **90 kW**
+> Q camisa = 350 × 8,5 × 25 = 74 375 W ≈ **74,4 kW**
 
-Si la reacción da menos de 90 kW, la temperatura se sostiene; si da más, la masa se calienta.
+Si la reacción da menos de 74,4 kW, la temperatura se sostiene; si da más, la masa se calienta. Según entra C, el nivel sube y moja algo más de camisa: contar con la superficie del principio deja un poco de margen.
 
-**Ejemplo G: el caudal máximo de dosificación.** Se despeja el caudal: 90 × 3600 / 150 000 = **2,16 kmol/h**, que con masa molar 100 son 216 kg/h. Es el límite sin margen. La NTP 527 indica que la capacidad refrigerante de un circuito debería estar sobredimensionada en un 50 %, y la NTP 528 pide reservas para cubrir el 150 % de las necesidades. Si la reacción solo puede usar 90 / 1,5 = 60 kW, el caudal baja a 60 × 3600 / 150 000 = **1,44 kmol/h**, es decir, 144 kg/h. Los 500 kg de C necesitan entonces al menos 500 / 144 = 3,47 h, unos **208 minutos**. Por eso la hoja dice «adicionar en no menos de 3,5 h».
+**Ejemplo G: el caudal máximo de dosificación.** Se despeja el caudal: 74,4 × 3600 / 150 000 = **1,79 kmol/h**, que con masa molar 100 son 179 kg/h. Es el límite sin margen. La NTP 527 indica que la capacidad refrigerante de un circuito debería estar sobredimensionada en un 50 %, y la NTP 528 pide reservas para cubrir el 150 % de las necesidades. Si la reacción solo puede usar 74,4 / 1,5 = 49,6 kW, el caudal baja a 49,6 × 3600 / 150 000 = **1,19 kmol/h**, es decir, 119 kg/h. Los 500 kg de C necesitan entonces al menos 500 / 119 = 4,2 h, unos **252 minutos**. La hoja lo redondea hacia arriba: «adicionar en no menos de 4,5 h».
 
 ### Por qué hay temperatura máxima y también mínima
 La NTP 527 pide identificar la velocidad máxima de adición que aguanta la refrigeración y no superarla.
@@ -225,11 +225,11 @@ A los 40 minutos la T llega a 25,5 °C. Detienes la bomba, avisas al supervisor,
 
 **A fondo.**
 
-Turno de noche. En el reactor vitrificado R-204 tienes 2610 kg de tolueno a 70 °C para una etapa del intermedio ficticio KT-31. La hoja dice: *«Adicionar 500 kg de reactivo C en no menos de 3,5 h con la masa entre 68 y 74 °C. Diferencia masa-camisa: anotar cada 15 min. Si la masa supera 74 °C o baja de 68 °C, detener la adición y avisar.»*
+Turno de noche. En el reactor vitrificado R-501 tienes 2610 kg de tolueno a 70 °C para una etapa del intermedio ficticio KT-31. La hoja dice: *«Adicionar 500 kg de reactivo C desde la esfera HV-511 por FV-511, en tres cargas, en no menos de 4,5 h con la masa entre 68 y 74 °C. Diferencia masa-camisa: anotar cada 15 min. Si la masa supera 74 °C o baja de 68 °C, detener la adición y avisar.»*
 
-Arrancas la bomba dosificadora P-205 al caudal de la hoja. A los pocos minutos la camisa baja de 60 a 48 °C mientras la masa se queda en 71 °C: el control está quitando el calor que da la reacción. Diferencia: 23 °C. Lo anotas.
+Abres HV-511F y pones FV-511 al caudal de la hoja. A los pocos minutos la camisa baja de 60 a 48 °C mientras la masa se queda en 71 °C: TV-501 abre agua de torre y quita el calor que da la reacción. Diferencia: 23 °C. Lo anotas.
 
-A la hora y media ves algo raro. La masa sigue en 70 °C, pero la camisa ha subido a 62 °C: la diferencia se ha cerrado a 8 °C con la bomba en marcha. La reacción ya no está dando el calor de antes. Compruebas el agitador: 90 rpm, consumo normal. Paras la P-205, como dice la hoja ante cualquier duda, y avisas a la jefa de turno.
+A la hora y media ves algo raro. La masa sigue en 70 °C, pero la camisa ha subido a 62 °C: la diferencia se ha cerrado a 8 °C con la bomba en marcha. La reacción ya no está dando el calor de antes. Compruebas el agitador: 90 rpm, consumo normal. Cierras FV-511 y HV-511F, como dice la hoja ante cualquier duda, y avisas a la jefa de turno.
 
 El laboratorio analiza una muestra: hay reactivo C sin reaccionar. El lote de catalizador cargado al principio venía con menos actividad de la prevista. Con la adición parada y la masa a 70 °C, el reactivo acumulado termina de reaccionar poco a poco: la camisa vuelve a bajar y la diferencia se abre otra vez. Solo cuando la muestra confirma que no queda acumulación, la jefa de turno autoriza a reanudar más despacio. Tú anotas cada hora, cada temperatura y cada decisión, y se abre una desviación.
 `,

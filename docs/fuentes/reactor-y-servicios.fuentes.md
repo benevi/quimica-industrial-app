@@ -68,7 +68,7 @@ URL base de las NTP: `https://www.insst.es/documentacion/colecciones-tecnicas/nt
 | 2610 × 1,7 × 50 = 221 850 kJ; / 50 kW = 4437 s, unos 74 min | Cálculo | Recalculado (73,95 min) |
 | Test: 1740 / 0,87 = 2000 L; 4200 / 6000 = 70 %; 2000 × 2,0 × 45 = 180 000 kJ, / 40 kW = 75 min; 250 × 8 × 30 = 60 kW | Cálculo | Recalculado |
 | Pasos de arranque y parada | Ordenación propia a partir de lo anterior y de ICH Q7 (5.13, 8.16 estado del equipo) | Razonamiento. No es un procedimiento oficial; la lección remite al SOP |
-| Ejemplo de planta: la solución baja por gravedad desde el tanque de cabeza HT-211, despacio hasta cubrir el tubo buzo, y el operador cierra al llegar al peso | Coherente con el simulador del R-204 v2 (`docs/simulador-reactor.md`) y con `fluidos-a-fondo` (gravedad; NTP 225: ir despacio hasta sumergir el tubo) | Añadido en diciembre de 2026; sin cifras nuevas |
+| Ejemplo de planta en el R-501: carga de tolueno por vacío con lanza y pinza de tierra, 600 L de carga mínima, condensador E-521 a reflujo hacia SG-522, vapor por escalones de PCV-501 desde 1 bar g (120 °C) y preaviso con 3 bar g (144 °C) con el vidrio a 20 °C, reactivo B desde la esfera HV-511 de 200 L por FV-511 en tres cargas | `docs/simulador-vidrio.md` (choque térmico: gráfica de De Dietrich y margen de la SOP ficticia) y `src/sim/vidrio/pasos.ts` | Leído en el repo (28/12/2026) |
 
 ## Lo que quería incluir y dejé fuera por no poder verificarlo
 

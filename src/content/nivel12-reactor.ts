@@ -209,17 +209,17 @@ Si el reactor es vitrificado y el procedimiento dice "ΔT máxima camisa-masa 60
 
 **A fondo.**
 
-Turno de mañana. Te toca el reactor vitrificado R-204, de 6000 L, para una etapa del intermedio ficticio AX-22.
+Turno de mañana. Te toca el reactor vitrificado R-501, el del simulador de planta (6300 L nominales), para una etapa del intermedio ficticio AX-22, otro de los productos que se hacen en ese reactor.
 
-La hoja dice: *«Cargar 2610 kg de tolueno. Agitar a 90 rpm. Calentar a 70 °C con diferencia máxima camisa-masa de 50 °C. Adicionar 600 kg de reactivo B en no menos de 60 min, con la masa entre 68 y 75 °C. Calentar después a reflujo y mantener 2 h.»*
+La hoja dice: *«Cargar 2610 kg de tolueno por vacío. Agitar a 90 rpm. Calentar a 70 °C con vapor por escalones de PCV-501, empezando a 1 bar g y sin salir del margen de choque térmico de la SOP. Adicionar 600 kg de reactivo B desde la esfera HV-511 por FV-511, en tres cargas de 200 kg, en no menos de 60 min en total, con la masa entre 68 y 75 °C. Calentar después a reflujo y mantener 2 h.»*
 
-Antes de cargar miras el manómetro que hay entre el disco de ruptura y la válvula de seguridad: marca cero. El depósito del líquido de barrera tiene el nivel entre las dos marcas. La válvula del condensador está en posición de reflujo.
+Antes de cargar miras el manómetro que hay entre el disco de ruptura y la válvula de seguridad: marca cero. El depósito del líquido de barrera tiene el nivel entre las dos marcas. Las válvulas del condensador de vidrio E-521 están en posición de reflujo, hacia el tubo de vidrio SG-522.
 
-Cargas la solución en tolueno: baja por gravedad desde el tanque de cabeza HT-211, despacio hasta cubrir el tubo buzo y luego con la válvula abierta del todo, y cierras tú al llegar al peso. Son 3000 L, la mitad del reactor, muy por encima del volumen mínimo de agitación de la ficha del equipo. Arrancas el agitador y la pantalla confirma 90 rpm.
+Cargas el tolueno: con el reactor a vacío, la lanza en el contenedor y la pinza de tierra puesta, abres la válvula de carga despacio hasta cubrir el tubo buzo y luego del todo, y cierras tú al llegar al contador. Son 3000 L, algo menos de la mitad del reactor y muy por encima de los 600 L que necesita la turbina para quedar cubierta. Rompes el vacío con nitrógeno, arrancas el agitador y la pantalla confirma 90 rpm.
 
-Empiezas a calentar. Con la masa a 20 °C, la camisa no puede pasar de 70 °C. Según sube la masa, el sistema sube la camisa. Los últimos grados van lentos, como esperabas.
+Empiezas a calentar con el primer escalón, 1 bar g: el vapor condensa a unos 120 °C, y con el vidrio a 20 °C la gráfica de choque térmico del fabricante lo admite. No abres más de golpe: un escalón de 3 bar g (unos 144 °C) ya daría el preaviso. Según sube la masa, la diferencia con la camisa baja y el calor que entra también. Antes de llegar a 70 °C bajas la presión para no pasarte. Los últimos grados van lentos, como esperabas.
 
-Durante la adición, a los 25 minutos, la temperatura de masa baja a 67 °C. Con la reacción en marcha no debería bajar: cada kilo de B desprende más calor del que cuesta calentarlo, así que o la camisa está enfriando de más o B no reacciona y se está acumulando. Paras la bomba y avisas al jefe de turno, como pide la hoja. No sigues añadiendo por debajo de 68 °C. Cuando la masa vuelve a 70 °C, reanudas con su visto bueno y anotas la parada con su hora y su motivo. El jefe de turno decide si se abre una desviación.
+Durante la adición, a los 25 minutos, la temperatura de masa baja a 67 °C. Con la reacción en marcha no debería bajar: cada kilo de B desprende más calor del que cuesta calentarlo, así que o la camisa está enfriando de más o B no reacciona y se está acumulando. Cierras FV-511 y la válvula de la esfera y avisas al jefe de turno, como pide la hoja. No sigues añadiendo por debajo de 68 °C. Cuando la masa vuelve a 70 °C, reanudas con su visto bueno y anotas la parada con su hora y su motivo. El jefe de turno decide si se abre una desviación.
 `,
   batchRecord: `
 - Identificación del reactor (p. ej. R-101) y su estado de limpieza.

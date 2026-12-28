@@ -119,7 +119,7 @@ Su inversa es el **logaritmo neperiano** o natural (*natural logarithm*, ln): «
 
 k es la **constante de velocidad** (*rate constant*), en min⁻¹ o en h⁻¹. Lo verás en «Velocidad de reacción y catalizadores» y en «Velocidad de reacción y catalizadores».
 
-**Ejemplo resuelto 10. La vida media en el reactor R-204.** La reacción ficticia del ejemplo tiene k = 0,1 min⁻¹ a 70 °C. La **vida media** (*half-life*, t½) es el tiempo en que queda la mitad: e^(−k × t) = 0,5. Tomando ln en los dos lados, −k × t = ln 0,5 = −0,693, y despejando:
+**Ejemplo resuelto 10. La vida media en el reactor R-501.** La reacción ficticia del ejemplo tiene k = 0,1 min⁻¹ a 70 °C. La **vida media** (*half-life*, t½) es el tiempo en que queda la mitad: e^(−k × t) = 0,5. Tomando ln en los dos lados, −k × t = ln 0,5 = −0,693, y despejando:
 
 > t½ = ln 2 / k = 0,693 / 0,1 = **6,93 min**
 
@@ -129,7 +129,7 @@ Al cabo de 20 min queda e^(−0,1 × 20) = e^(−2). Teclas: eˣ ( (−) 0,1 × 
 
 **Arrhenius: un poco de temperatura, mucha velocidad.** La **ecuación de Arrhenius** (*Arrhenius equation*), k = A × e^(−Ea / (R × T)), dice cómo cambia k con la temperatura. Ea es la energía de activación (*activation energy*) en J/mol, R = 8,314 J/(mol·K) y T la temperatura en kelvin (°C + 273,15). Como T está dentro de un exponente, un cambio pequeño de temperatura multiplica k por mucho.
 
-**Ejemplo resuelto 12. El R-204 a 60 °C en vez de 70 °C**, con los 90 kJ/mol (90 000 J/mol) del ejemplo. Para comparar dos temperaturas, k₆₀ / k₇₀ = e^(−Ea / R × (1/T₆₀ − 1/T₇₀)):
+**Ejemplo resuelto 12. El R-501 a 60 °C en vez de 70 °C**, con los 90 kJ/mol (90 000 J/mol) del ejemplo. Para comparar dos temperaturas, k₆₀ / k₇₀ = e^(−Ea / R × (1/T₆₀ − 1/T₇₀)):
 1. Ea / R = 90 000 / 8,314 = 10 825 K.
 2. 1 / 333,15 = 0,0030017 y 1 / 343,15 = 0,0029142. La resta: 0,0000875.
 3. 10 825 × 0,0000875 = 0,947.
@@ -156,7 +156,7 @@ En el barrido continuo con nitrógeno, en el caso ideal, cada volumen de equipo 
 Los números de esta lección sirven para entender las fórmulas. En planta manda siempre el procedimiento vigente (SOP, *standard operating procedure*): las presiones, los tiempos, los límites y las cuentas son los que diga tu hoja.
 `,
   plant: `
-Turno de mañana en el reactor ficticio R-204, con tolueno y el intermedio ficticio AX-21. Antes de empezar, haces de cabeza las cuentas de la hoja para saber qué esperar.
+Turno de mañana en el reactor vitrificado R-501, con tolueno y el intermedio ficticio AX-21, otro de los productos que se hacen en ese reactor. Antes de empezar, haces de cabeza las cuentas de la hoja para saber qué esperar.
 
 - **Inertización.** La hoja pide 3 ciclos de vacío a 150 mbar abs, rompiendo con nitrógeno hasta 1000 mbar abs. El factor es 0,15: el oxígeno debería pasar de 21 % a 3,15 %, a 0,47 % y a 0,07 %. Si el analizador marca mucho más, no se sigue: algo falla (una fuga, un vacío que no llegó).
 - **Reacción.** A 70 °C la vida media del reactivo B es 6,93 min. Al acabar la adición, el IPC da 2 % de B y la hoja pide 0,5 % como máximo: esperas cumplir en unos 14 min. Si la masa se ha quedado a 60 °C, la vida media sube a 17,9 min y tardará más del doble. No es motivo para subir la temperatura por tu cuenta: se avisa y se sigue lo que diga la hoja.
@@ -221,7 +221,7 @@ Turno de mañana en el reactor ficticio R-204, con tolueno y el intermedio ficti
       answer: 6.93,
       tolerance: 0.01,
       unit: "min",
-      explain: "t½ = ln 2 / k = 0,693 / 0,1 = 6,93 min. Es la vida media de la reacción del R-204 a 70 °C.",
+      explain: "t½ = ln 2 / k = 0,693 / 0,1 = 6,93 min. Es la vida media de la reacción del R-501 a 70 °C.",
     },
     {
       kind: "number",

@@ -19,7 +19,9 @@ Documentos leídos de verdad: el capítulo «Elementary thermodynamics» del lib
 | 1 mmHg = 133,322 Pa | Real decreto de unidades, citado en «Nitrógeno, aire comprimido y vacío a fondo» (app) | App |
 | Paso a paso a 200 mbar: 150,0 mmHg; log 2,1761; 4,7785; 281,4; 61,9 °C. A 760 mmHg: 110,6 °C | Cálculo | Recalculado con python |
 | A 1063 mbar abs (0,05 bar g) el tolueno puro hierve a 112,3 °C | Cálculo con Antoine y CoolProp | Recalculado |
-| Reflujo del R-204 a unos 115 °C con producto disuelto y 0,05 bar g | `docs/simulador-reactor.md` | Leído en el repo |
+| Reflujo de un lote en tolueno en el R-501 a unos 115 °C con producto disuelto y 0,05 bar g | `docs/simulador-reactor.md` (dato del R-204 anterior, pasado al R-501 como lote en tolueno el 28/12/2026) | Leído en el repo |
+| Ácido acético: Antoine NIST log₁₀(P/bar) = 4,68206 − 1642,54/(T/K − 39,764), 17–118 °C; 117,9 °C a 1013 mbar, unos 65 °C a 150 mbar; 265 mbar a 79 °C | `docs/simulador-vidrio.md` (NIST, McDonald, Shrader et al., 1959, leído) | Recalculado |
+| E-521: 25 m², U = 400 W/(m²·K) (10 000 W/K); agua de torre a 25 °C; ΔT de 93 a 40 °C | `aCond`, `uCond` de `src/sim/vidrio/parametros.ts` | Recalculado |
 | Un soluto no volátil sube algo el punto de ebullición | Lección «Disoluciones y solubilidad a fondo» (app) | App, cualitativo |
 | Reflujo: el condensado vuelve; destilación: se desvía | «El reactor a fondo» (app) | App |
 | La NTP 464 recomienda trampa refrigerada para que los vapores no deterioren la bomba de vacío | NTP 464, «Evaporación al vacío» | Leído |
@@ -53,8 +55,8 @@ Documentos leídos de verdad: el capítulo «Elementary thermodynamics» del lib
 | ICH Q7 8.30: procedimientos para seguir los pasos que causan variabilidad; IPC con criterios de aceptación | ICH Q7 | Leído |
 | ICH Q7 8.33: IPC por producción y ajustes dentro de límites aprobados por calidad, todo documentado en la hoja | ICH Q7 | Leído |
 | IPC: Karl Fischer para agua, cromatografía de gases para disolvente residual | Lecciones «El agua en la muestra a fondo» y «Cromatografía de gases a fondo» (app) | App |
-| Límites del ejemplo de planta (KF ≤ 0,05 %, T vapor ≥ 109 °C, vacío a 400 mbar y escalones de 50 mbar hasta 200, ≤ 75 °C, hasta 2200 L) y resultados (vapor a unos 86 °C, 24 kg de agua, 64 °C a 200 mbar, 0,01 %) | Valores de ejemplo declarados; coinciden con el simulador del R-204 v2 (`docs/simulador-reactor.md`, `npm run check:sim-v2`) | Declarado en el texto; resultados comprobados en el simulador (diciembre de 2026) |
-| Equipos E-204, S-204, D-205; intermedio AX-22 | Ficticios (R-204 y AX-22 son los del simulador) | — |
+| Ejemplo de planta: paso 10 del lote de AAS (masa a 79 °C, 980 L; D-524 por SG-523, HV-522/523, HV-521, HV-532, P-531, HV-531; −0,86 bar g; vapor a 1 bar g; 290–310 L; ≤ 75 °C pasados 10 min; 295 L destilados y 685 L en el reactor) | `src/sim/vidrio/pasos.ts` y `docs/simulador-vidrio.md` (balance del lote bueno) | Leído en el repo |
+| Equipos R-501, E-521, D-524, SG-523, P-531 | Los del simulador de planta | — |
 | Unos 900 L recogidos + 2200 L que quedan ≈ 3100 L de partida | Cálculo (el simulador da 903 L y 2196 L desde 3102 L) | Recalculado |
 
 ## Lo que quería incluir y dejé fuera

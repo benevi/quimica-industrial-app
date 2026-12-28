@@ -170,7 +170,7 @@ Vas anotando rpm, tiempos y volúmenes. Si salta la alarma de vibración, paras 
 
 **A fondo.**
 
-En la planta ficticia, la centrífuga **C-305** es vertical de descarga inferior con rascador y tiene una cesta de 1 m de diámetro. Hoy recibe la suspensión del cristalizador **R-204**: el intermedio ficticio **VX-22** en isopropanol.
+En la planta ficticia, la centrífuga **C-552**, la del simulador de planta, es vertical de descarga inferior con rascador y tiene una cesta de 1 m de diámetro (valor de ejemplo). Hoy recibe por HV-552 la suspensión del reactor **R-501**: el intermedio ficticio **VX-22** en isopropanol, otro de los productos que se hacen en ese reactor.
 
 Revisas la tela, la etiqueta de equipo limpio y la pinza de tierra del contenedor de descarga. Inertizas y el analizador marca 1,8 % de O₂, por debajo del límite de la hoja. Arrancas a 400 rpm (89 g) y abres la alimentación al caudal indicado. Con la carga dentro, la hoja pide escurrir a 1000 rpm (559 g) durante 10 minutos, lavar con dos porciones de 40 L de isopropanol frío y hacer el escurrido final a 1200 rpm (805 g) durante 20 minutos.
 

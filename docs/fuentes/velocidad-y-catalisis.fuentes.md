@@ -105,7 +105,7 @@ La lección `ley-de-velocidad-a-fondo` («Ley de velocidad y catalizadores a fon
 | m = log 5,2 / log 3 = 1,50 | Cálculo | Recalculado (1,5007) |
 | Ejemplo 2: orden 1 en el catalizador | Valores de ejemplo declarados | Recalculado |
 | Seudoorden: 2,0 a 1,9 mol/L, 5 % | Valores de ejemplo | Recalculado |
-| R-204: seudoprimer orden en B, AX-21 en exceso, k = 0,1 min⁻¹ a 70 °C, Ea = 90 kJ/mol | SIM | Leído en el repo (`kRef: 0.1/60`, `ea: 90e3`, `tRef: 70`, K = °C + 273,15) |
+| Ejemplo del R-501 (lote en tolueno, antes R-204): seudoprimer orden en B, AX-21 en exceso, k = 0,1 min⁻¹ a 70 °C, Ea = 90 kJ/mol | SIM | Leído en el repo (`kRef: 0.1/60`, `ea: 90e3`, `tRef: 70`, K = °C + 273,15) |
 | t½ = 6,93 min a 70 °C; k = 0,0388 min⁻¹ y t½ = 17,9 min a 60 °C; t½ = 48,8 min a 50 °C; 2 % a 0,5 % en 13,9 min (70 °C) y 35,7 min (60 °C) | Cálculo con Arrhenius y los parámetros de SIM | Recalculado; coincide con la «vida media de unos 7 min a 70 °C» del documento del simulador. El 2 % inicial es valor de ejemplo; el criterio B ≤ 0,5 % es el del simulador |
 | Ecuaciones integradas de orden 0, 1 y 2, rectas, pendientes y vidas medias | Cálculo | Comprobadas por integración numérica paso a paso (Euler con 200000 pasos): orden 0, 0,5000 frente a 0,5; orden 1, 0,04979 frente a 0,04979; orden 2, 0,12500 frente a 0,125 |
 | Ejemplo 4: t½ 50 y 100 min; 0,125 mol/L a 150 min; 90 % a 450 min; primer orden 3,32 t½ = 166 min | Valores de ejemplo; cálculo | Recalculado |

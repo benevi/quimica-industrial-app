@@ -60,7 +60,8 @@ URL de las NTP leídas (texto íntegro de la ficha HTML del INSST, descargado co
 | Determinar la velocidad de desprendimiento de gases para asegurar el venteo; más gas, más presión, explosión sin capacidad de alivio | NTP 527 | Leído en el documento |
 | Pérdida de agitación: mezcla pobre y mala transferencia de calor (vigilar rpm y consumo) | NTP 527 | Leído en el documento |
 | Quiz numéricas | Cálculo | 300/120 × 80000 = 200000; 3 × 57000 = 171000; 400000/(4000 × 2) = 50; 60 + 120 × 0,25 = 90; 0,9/3600 × 200000 = 50; 72 × 3600/120000 = 2,16; 720/3600 × 400 = 80 |
-| Planta: KT-31, R-204, P-205, temperaturas de camisa 60, 48 y 62 °C, catalizador poco activo | Valores de ejemplo, ficticios | Diferencias 23 y 8 °C recalculadas |
+| Planta: KT-31, R-501, FV-511, HV-511F, TV-501, temperaturas de camisa 60, 48 y 62 °C, catalizador poco activo | Valores de ejemplo, ficticios; equipos del simulador | Diferencias 23 y 8 °C recalculadas |
+| Camisa del R-501: U = 350 W/(m²·K) con agua; 3000 L mojan 8,5 m²; 350 × 8,5 × 25 = 74,4 kW; 1,79 kmol/h (179 kg/h); con el 150 %, 49,6 kW, 1,19 kmol/h, 119 kg/h; 500 / 119 = 4,2 h, hoja «no menos de 4,5 h» | `uAgua` y `areaMojada` de `docs/simulador-vidrio.md` y `src/sim/vidrio/parametros.ts` | Recalculado (28/12/2026) |
 
 ## Fragmentos de buscador
 - Búsqueda web de una NTP del INSST sobre MTSR o evaluación del riesgo térmico con calorimetría: no apareció ninguna; solo NTP 527, 302 y otras no relacionadas. No se usó ningún dato de fragmento.

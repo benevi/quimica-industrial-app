@@ -48,8 +48,8 @@ Qué se transmite en un relevo:
 
 | Qué | Ejemplo |
 |---|---|
-| Estado de cada equipo y de cada lote | «R-204 a reflujo desde las 03:10; lote 26-0418 en el paso 7» |
-| Lo que quedó a medias | «Falta el segundo lavado de la torta en la C-201» |
+| Estado de cada equipo y de cada lote | «R-501 a reflujo desde las 03:10; lote 26-0418 en el paso 7» |
+| Lo que quedó a medias | «Falta el segundo lavado de la torta en la C-552» |
 | Incidencias y desviaciones abiertas | «Abierta la incidencia del control en proceso de las 02:00; calidad avisada» |
 | Permisos de trabajo en vigor | «Mantenimiento en la bomba P-207 con permiso; consignada» |
 | Alarmas inhibidas y equipos fuera de servicio | «Alarma de vibración de la C-202 inhibida hasta las 08:00, con autorización» |
@@ -84,7 +84,7 @@ Si algo no cuadra:
 ### Comunicación clara
 Algunas costumbres que evitan malentendidos. Son prácticas de comunicación, no requisitos escritos en las guías leídas para esta lección:
 
-- **Repite lo que has recibido.** «Entonces: C-201 con un solo lavado hecho, falta el segundo de 60 L». Si el otro te corrige, el error se ha quedado en la conversación.
+- **Repite lo que has recibido.** «Entonces: C-552 con un solo lavado hecho, falta el segundo de 60 L». Si el otro te corrige, el error se ha quedado en la conversación.
 - **Pregunta lo que no esté claro.** Preguntar no es desconfiar: es tu trabajo.
 - **Números con unidad y códigos completos.** «La válvula de abajo» no vale; «XV-203 cerrada» sí.
 - **Una sola fuente escrita.** Si el relevo está en libreta, en papel suelto y en el móvil, alguien leerá la versión vieja. Se usa el soporte que fije el procedimiento.
@@ -191,15 +191,15 @@ Llega con tiempo; escucha y lee; repite y pregunta; contrasta equipo por equipo 
 Los ejemplos y prácticas de esta lección sirven para entender. En planta manda siempre el procedimiento vigente (SOP): el formato del parte de relevo, quién firma, qué se revisa y cómo se comunica una discrepancia los fija tu empresa.
 `,
   plant: `
-Son las 05:50. Llegas al turno de mañana. Tu compañero del turno de noche te entrega la centrífuga C-201 con el lote ficticio FX-101, número 26-0418. Su parte de relevo dice: *«C-201: 2.ª carga centrifugada, 2 lavados de 60 L de agua fría hechos. Falta centrifugar en seco y descargar. Alarma de vibración de la C-201 inhibida: mantenimiento ha cambiado el sensor, todo bien.»* (Los volúmenes son valores de ejemplo.)
+Son las 05:50. Llegas al turno de mañana. Tu compañero del turno de noche te entrega la centrífuga C-552 de la planta de vidrio con un lote de ácido acetilsalicílico (AAS) del R-501, número 26-0418. Su parte de relevo dice: *«C-552: 2.ª carga centrifugada, 2 lavados de 60 L de agua fría hechos desde HV-512. Falta centrifugar en seco y descargar. Alarma de vibración de la C-552 inhibida: mantenimiento ha cambiado el sensor, todo bien.»* (Los volúmenes son valores de ejemplo.)
 
-Repites en voz alta: «Dos lavados de 60 L, falta el secado en la cesta». Antes de firmar miras el panel. El totalizador de agua de lavado FQ-203, puesto a cero al empezar la carga, marca 60 L. En la hoja hay un solo lavado firmado. La alarma de vibración sigue inhibida, pero en el registro de alarmas inhibidas no hay ninguna entrada para ella y el permiso de mantenimiento de la noche está cerrado.
+Repites en voz alta: «Dos lavados de 60 L, falta el secado en la cesta». Antes de firmar miras el panel. La esfera de agua de lavado HV-512, llena hasta su marca al empezar la carga, solo ha bajado 60 L en su graduación. En la hoja hay un solo lavado firmado. La alarma de vibración sigue inhibida, pero en el registro de alarmas inhibidas no hay ninguna entrada para ella y el permiso de mantenimiento de la noche está cerrado.
 
-Dos discrepancias. No arrancas la centrífuga. Preguntas a tu compañero, que aún no se ha ido. Se queda pensando: escribió el parte antes de las cinco, cuando le llamaron del reactor R-204, y no llegó a hacer el segundo lavado. Él mismo lo dice y lo anota.
+Dos discrepancias. No arrancas la centrífuga. Preguntas a tu compañero, que aún no se ha ido. Se queda pensando: escribió el parte antes de las cinco, cuando le llamaron del reactor R-501, y no llegó a hacer el segundo lavado. Él mismo lo dice y lo anota.
 
-Avisas a la jefa de turno. Mantenimiento confirma que el sensor nuevo está montado y probado, y quita la inhibición con su registro. La alarma vuelve a estar activa. Haces el segundo lavado según la hoja: el FQ-203 llega a 120 L. Anotas la discrepancia del relevo, con hora, en el apartado de incidencias.
+Avisas a la jefa de turno. Mantenimiento confirma que el sensor nuevo está montado y probado, y quita la inhibición con su registro. La alarma vuelve a estar activa. Haces el segundo lavado según la hoja: la graduación de HV-512 marca ya 120 L gastados. Anotas la discrepancia del relevo, con hora, en el apartado de incidencias.
 
-Nadie busca culpables. En la reunión de la semana se propone añadir al parte de relevo una casilla con la lectura de cada totalizador.
+Nadie busca culpables. En la reunión de la semana se propone añadir al parte de relevo una casilla con la lectura de cada totalizador y de cada graduación.
 `,
   batchRecord: `
 En la hoja de producción (*batch record*) y en el parte de relevo verás, y anotarás:

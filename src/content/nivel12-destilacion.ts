@@ -35,7 +35,7 @@ Mezclas que hierven a temperatura fija y destilan con composición constante, as
 
 ---
 
-**A fondo.** Arriba viste para qué sirve destilar y qué es un azeótropo. En «El reactor y sus servicios» viste que el condensador permite dos operaciones: reflujo, cuando el líquido vuelve al reactor, y destilación, cuando se desvía a un depósito. Y en «La materia y sus estados» aprendiste que un líquido hierve cuando su presión de vapor iguala a la presión que tiene encima. Aquí vas a poner números a todo eso con el tolueno del reactor R-204, a montar el equipo pieza a pieza y a ver qué puede salir mal.
+**A fondo.** Arriba viste para qué sirve destilar y qué es un azeótropo. En «El reactor y sus servicios» viste que el condensador permite dos operaciones: reflujo, cuando el líquido vuelve al reactor, y destilación, cuando se desvía a un depósito. Y en «La materia y sus estados» aprendiste que un líquido hierve cuando su presión de vapor iguala a la presión que tiene encima. Aquí vas a poner números a todo eso con el tolueno de un lote en el R-501 y con el ácido acético del lote de AAS del simulador, a montar el equipo pieza a pieza y a ver qué puede salir mal.
 
 ### Lo que pasa mientras hierve: la temperatura se queda quieta
 El libro de instrumentación de Tony Kuphaldt lo explica con un vaso de papel lleno de agua puesto al fuego. El vaso no arde: el agua sube hasta que hierve y ahí se queda, por mucho que apriete la llama. Todo el calor que entra se gasta en convertir líquido en vapor, no en calentar. Solo se quema el borde, por encima del agua.
@@ -55,7 +55,7 @@ P es la presión de vapor en milímetros de mercurio (mmHg), T la temperatura en
 
 | Sustancia | A | B | C | Válida |
 |---|---|---|---|---|
-| Tolueno | 6,95464 | 1344,8 | 219,482 | La del ejemplo del R-204 |
+| Tolueno | 6,95464 | 1344,8 | 219,482 | La de los ejemplos con tolueno |
 | Agua | 8,07131 | 1730,63 | 233,426 | Entre 1 y 100 °C |
 
 Las constantes solo valen en el intervalo de temperaturas en que se ajustaron.
@@ -78,7 +78,9 @@ A 760 mmHg, la atmósfera normal, la misma cuenta da 110,6 °C, el punto de ebul
 
 Cada fila coincide, en una décima de grado, con una ecuación de referencia más precisa. Fíjate en algo curioso: a presión atmosférica el agua hierve 10 °C antes que el tolueno, y a 100 mbar casi a la vez. Cada líquido tiene su curva, y las curvas se cruzan. No extrapoles «el agua siempre sale antes».
 
-Y un dato para el R-204: si el control de presión lo mantiene a 0,05 bar g, es decir, a 1063 mbar abs, el tolueno puro hierve a 112,3 °C. Con el producto disuelto hierve algo más arriba («Disoluciones y concentración»): en el ejemplo del R-204, la masa a reflujo se queda en unos 115 °C.
+El lote de AAS del simulador de planta hierve en ácido acético. Sus constantes de Antoine del NIST vienen en otra forma (presión en bar y temperatura en kelvin): log₁₀ P = 4,68206 − 1642,54 / (T − 39,764), válida de 17 a 118 °C. Con ellas sale 117,9 °C a 1013 mbar y unos 65 °C a los 150 mbar de la destilación del R-501.
+
+Y un dato para el R-501 con un lote en tolueno: si el control de presión lo mantiene a 0,05 bar g, es decir, a 1063 mbar abs, el tolueno puro hierve a 112,3 °C. Con el producto disuelto hierve algo más arriba («Disoluciones y concentración»): en ese lote, la masa a reflujo se queda en unos 115 °C.
 
 ### Reflujo total o destilación: adónde va el líquido
 En los dos casos la masa hierve, el vapor sube y el condensador lo vuelve líquido. La diferencia está en una válvula, debajo del condensador:
@@ -114,7 +116,7 @@ Muchos principios activos e intermedios se estropean con el calor. Si el tolueno
 El vacío tiene precio, y es bueno conocerlo:
 
 - **El vapor ocupa mucho más.** Con la ley de los gases, un kilo de vapor de tolueno ocupa 0,34 m³ a 1013 mbar y 110,6 °C, y 2,87 m³ a 100 mbar y 45,3 °C: más de ocho veces más volumen. Por la misma tubería pasa mucho más gas, que arrastra con más facilidad gotas o espuma.
-- **El condensador rinde menos.** El vapor condensa a su temperatura de ebullición. Con la del R-204 de ejemplo (un valor de 1670 W/K) y agua a 15 °C, el condensador puede quitar unos 160 kW con el vapor a 110,6 °C, pero solo 50,6 kW con el vapor a 45,3 °C. Es una cuenta simplificada, pero la idea es real: a vacío, el condensador puede quedarse corto con la misma calefacción.
+- **El condensador rinde menos.** El vapor condensa a su temperatura de ebullición. Con un condensador de ejemplo de 1670 W/K y agua a 15 °C, puede quitar unos 160 kW con el vapor a 110,6 °C, pero solo 50,6 kW con el vapor a 45,3 °C. El E-521 del R-501 es más grande, 25 m² con U = 400 W/(m²·K) en el simulador (10 000 W/K), pero la proporción es la misma: con el agua de torre a 25 °C, el ácido acético condensa a 118 °C a presión atmosférica y a unos 65 °C a 150 mbar, así que la diferencia de temperatura baja de 93 a 40 °C. Es una cuenta simplificada, pero la idea es real: a vacío, el condensador puede quedarse corto con la misma calefacción.
 - **Las fugas van hacia dentro.** Entra aire, que es oxígeno junto a vapores inflamables. Lo tienes en «Carga de materiales e inertización».
 
 ### Cuánto tarda: Q = m × L
@@ -223,15 +225,13 @@ Los números de esta lección sirven para entender lo que ves. En planta manda s
 
 **A fondo.**
 
-Turno de tarde en el R-204. La masa del intermedio ficticio AX-22 está en tolueno, con algo de agua de los lavados. La hoja dice: *«Secar azeotrópicamente a presión atmosférica con la bola de decantación S-204, purgando la fase acuosa, hasta temperatura de vapor ≥ 109 °C. Enfriar la masa a 70 °C. Hacer vacío a 400 mbar abs y bajar en escalones de 50 mbar cada 10 min hasta 200 mbar abs. Concentrar al receptor D-204 con la masa ≤ 75 °C hasta 2200 L. IPC: agua por Karl Fischer ≤ 0,05 %.»* (Los límites son valores de ejemplo.)
+Turno de tarde en el R-501: paso 10 del lote de ácido acetilsalicílico (AAS) del simulador de planta. Acaba la postreacción y la masa está a 79 °C, con unos 980 L en el reactor. La hoja dice: *«Condensado al receptor D-524 por SG-523 (cerrar HV-522, abrir HV-523); agua del condensador E-521 por HV-521. Cerrar la manta de N₂ y el venteo HV-532. Arrancar P-531 y abrir HV-531 poco a poco hasta −0,86 bar g en PI-501. Vapor a 1 bar g. Destilar de 290 a 310 L de ácido acético; masa ≤ 75 °C pasados los primeros 10 min.»* (Los límites son de la SOP ficticia del simulador.)
 
-Abres la válvula del condensado a la bola S-204, cierras la del reflujo directo y compruebas el agua del condensador E-204: entra a 15 °C.
+Cambias el condensado al D-524, cierras el retorno a reflujo y compruebas el agua del condensador: entra a 25 °C, la de la torre.
 
-El vapor sale a unos 86 °C. En la S-204 crece la capa de agua; al terminar la purgas a T-207 y lo anotas: unos 24 kg. Hora y media después el vapor sube en pocos minutos por encima de 109 °C: no queda agua.
+Arrancas P-531. A 79 °C el ácido acético tiene una presión de vapor de unos 265 mbar: mientras la cabeza esté por encima, la masa no hierve. Abres HV-531 más de la cuenta y la cabeza baja deprisa por debajo de 250 mbar: la masa hierve entera a la vez y por la mirilla ves espuma que sube por el cuello. Cierras HV-531 hasta que la presión se sostiene, y la espuma baja en un par de minutos. Avisas al jefe de turno, que autoriza seguir abriendo HV-531 más despacio, y anotas la incidencia y la autorización.
 
-Enfrías hacia 70 °C, pero la camisa aún va caliente y la masa está a 74 °C cuando empiezas a bajar la presión. Hasta unos 300 mbar abs no hierve: a 70 °C el tolueno tiene una presión de vapor de unos 272 mbar. En el escalón de 300 a 250 mbar, con la masa más caliente de lo previsto, hierve de golpe y por la mirilla ves espuma que sube por el cuello. Paras el escalón, mantienes la presión y bajas la consigna de la camisa. La espuma baja en un par de minutos. Avisas al jefe de turno, que autoriza seguir con escalones de 25 mbar, y anotas la incidencia y la autorización.
-
-A 200 mbar abs la masa hierve a unos 64 °C: al hervir se ha enfriado sola, porque el vapor se lleva su calor latente. El D-204 se va llenando. Empezaste con unos 3100 L; con unos 900 L recogidos, el nivel del reactor marca 2200 L: cuadra. Paras el calor, tomas la muestra y el laboratorio da 0,01 % de agua: cumple. Rompes el vacío con nitrógeno, despacio.
+Con HV-531 abierta del todo, la cabeza llega a unos 150 mbar abs (−0,86 bar g en PI-501) y la masa hierve a unos 65 °C: al hervir se ha enfriado sola, porque el vapor se lleva su calor latente. Por SG-523 corre el destilado y el D-524 se va llenando. Cuando su graduación marca 295 L, dentro de lo que pide la hoja, cierras el vapor y HV-531 y paras P-531. El reactor marca unos 685 L, y 685 + 295 = 980: cuadra. Rompes el vacío con nitrógeno, despacio.
 `,
   batchRecord: `
 - Vacío, T producto y T camisa al inicio y durante la destilación.

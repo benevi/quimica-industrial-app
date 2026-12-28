@@ -53,7 +53,7 @@ La guía PIC/S PI 041-1 (2021; PIC/S es la cooperación internacional de inspecc
 | Pregunta | Qué guarda | Ejemplo |
 |---|---|---|
 | Quién | El usuario que hizo la acción | m.ruiz (operador) |
-| Qué | La acción, con el valor anterior y el nuevo | Consigna TIC-204: 60,0 a 62,0 °C |
+| Qué | La acción, con el valor anterior y el nuevo | Consigna de temperatura de TV-501: 60,0 a 62,0 °C |
 | Cuándo | Fecha y hora | 18/11/2026 03:12:40 |
 | Por qué | El motivo | Ajuste según paso 7.3 de la hoja |
 | Quién autoriza | Si se modifica un dato, quién autorizó el cambio | Supervisor de turno |
@@ -120,14 +120,14 @@ Lo que haría un buen revisor, fila a fila:
 
 Conclusión: el resultado no se aprueba y se investiga como resultado fuera de especificación (*out of specification*, OOS) y como posible problema de integridad de datos. La FDA (pregunta 15) pide investigar dentro del sistema de calidad cualquier sospecha de falsificación.
 
-Y un extracto del audit trail del DCS del reactor ficticio R-204, en el mismo turno:
+Y un extracto del audit trail del DCS del reactor vitrificado R-501, en el mismo turno:
 
 | Hora (UTC) | Usuario | Acción | Anterior | Nuevo | Motivo |
 |---|---|---|---|---|---|
-| 03:12:40 | m.ruiz | Consigna caudal FIC-204 | 120 kg/h | 180 kg/h | |
-| 03:14:05 | m.ruiz | Lazo TIC-204 | Automático | Manual | Prueba |
-| 03:40:30 | m.ruiz | Reconocer alarma TAH-204 | | Reconocida | |
-| 03:55:10 | m.ruiz | Consigna caudal FIC-204 | 180 kg/h | 120 kg/h | Vuelta a receta |
+| 03:12:40 | m.ruiz | Consigna caudal FV-511 | 120 L/h | 180 L/h | |
+| 03:14:05 | m.ruiz | Lazo de temperatura TV-501 | Automático | Manual | Prueba |
+| 03:40:30 | m.ruiz | Reconocer alarma TAH-501 | | Reconocida | |
+| 03:55:10 | m.ruiz | Consigna caudal FV-511 | 180 L/h | 120 L/h | Vuelta a receta |
 
 Los caudales son valores de ejemplo. La lectura: se aceleró la adición un 50 % sin motivo, se pasó el lazo a manual con un motivo inútil, saltó una alarma de temperatura alta y se reconoció sin comentario, y unos 42 minutos y medio después se volvió a la receta. El audit trail cuenta qué pasó; el porqué tenía que estar en los motivos. El revisor tendrá que buscar a m.ruiz, y el lote espera.
 
@@ -174,7 +174,7 @@ Los riesgos:
 |---|---|
 | Error | Corrección de error de tecleo: 52,0 por 25,0 |
 | Ajuste | Consigna a 62,0 °C según paso 7.3, aviso del supervisor de turno |
-| Prueba | Lazo en manual por oscilación de TIC-204, aviso a instrumentación, orden de trabajo (OT) de ejemplo 4471 |
+| Prueba | Lazo en manual por oscilación de TV-501, aviso a instrumentación, orden de trabajo (OT) de ejemplo 4471 |
 | Ok | Alarma reconocida: subida por adición rápida, caudal devuelto a receta |
 
 - **Si ves algo raro en un audit trail**, lo comunicas; no lo «arreglas» tú.
@@ -197,9 +197,9 @@ Te levantas a tomar una muestra y dejas el terminal del MES (sistema de ejecuci�
 
 **A fondo.**
 
-Planta ficticia de intermedios, reactor R-204 de esmalte, lote LT-2611-04 del intermedio IX-55. Durante una inspección, la inspectora pide el audit trail del DCS de la noche del 18 de noviembre y lo filtra por usuario. Aparece una línea a las 03:14:05 UTC: lazo TIC-204 de automático a manual, motivo «Prueba». La entrada es de Marta, operadora del turno de noche.
+Planta ficticia de intermedios, reactor vitrificado R-501, lote LT-2611-04 del intermedio IX-55. Durante una inspección, la inspectora pide el audit trail del DCS de la noche del 18 de noviembre y lo filtra por usuario. Aparece una línea a las 03:14:05 UTC: lazo de temperatura TV-501 de automático a manual, motivo «Prueba». La entrada es de Marta, operadora del turno de noche.
 
-Marta pide ver la línea en pantalla. Abre la hoja de producción del lote: en el paso 7.3 había anotado a las 04:15 hora local «TIC-204 oscila ±3 °C en automático, paso a manual, aviso a instrumentación (OT de ejemplo 4471)», con sus iniciales. Explica qué hizo, cuánto tiempo estuvo el lazo en manual y quién lo volvió a poner en automático, y reconoce que el motivo que escribió en el DCS no decía nada.
+Marta pide ver la línea en pantalla. Abre la hoja de producción del lote: en el paso 7.3 había anotado a las 04:15 hora local «TV-501 oscila ±3 °C en automático, paso a manual, aviso a instrumentación (OT de ejemplo 4471)», con sus iniciales. Explica qué hizo, cuánto tiempo estuvo el lazo en manual y quién lo volvió a poner en automático, y reconoce que el motivo que escribió en el DCS no decía nada.
 
 La inspectora anota que el motivo del DCS no es útil, pero la hoja de producción, la orden de trabajo y la explicación cuadran entre sí. Calidad abre una acción: lista de motivos predefinidos en el DCS y formación sobre motivos útiles. En la revisión del lote siguiente, el revisor encuentra motivos como «lazo en manual por oscilación, OT 4502» y ya no tiene que buscar a nadie.
 `,
@@ -291,7 +291,7 @@ La inspectora anota que el motivo del DCS no es útil, pero la hoja de producci�
     {
       kind: "choice",
       q: "¿Cuál de estos registros es un audit trail GMP en el sentido de PIC/S 9.6?",
-      options: ["El log de errores del sistema operativo del DCS","La tendencia de temperatura del histórico","La solicitud aprobada en el control de cambios","«TIC-204: 60,0 a 62,0 °C, m.ruiz, con motivo»"],
+      options: ["El log de errores del sistema operativo del DCS","La tendencia de temperatura del histórico","La solicitud aprobada en el control de cambios","«TV-501: consigna de 60,0 a 62,0 °C, m.ruiz, con motivo»"],
       answer: 3,
       explain: "El audit trail registra lo que una persona hizo a un dato GMP: quién, qué con valor anterior y nuevo, cuándo y por qué.",
     },

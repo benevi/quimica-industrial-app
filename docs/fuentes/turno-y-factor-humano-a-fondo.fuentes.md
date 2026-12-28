@@ -75,7 +75,7 @@ URLs:
 | Ambiente transparente y abierto que anime a comunicar fallos y errores para tomar CAPA | PIC/S PI 041-1, 6.3.1 | Leído en la copia src_alcoa/pics041.txt |
 | Culturas abiertas y cerradas | PIC/S PI 041-1, 6.1.3 | Leído |
 | Proceso de comunicación y escalado a tiempo de problemas de calidad | EudraLex cap. 2, 2.9 (xiii) | Leído |
-| Ejemplo de planta (C-201, lote 26-0418, FQ-203, 60 L, R-204) | Valores de ejemplo declarados, inspirados en HANDOVER_NOTE del Nutsche | Inventado y declarado |
+| Ejemplo de planta (C-552, lote de AAS 26-0418, esfera HV-512 con su graduación, 60 L, R-501) | Valores de ejemplo declarados; equipos del simulador de planta | Inventado y declarado |
 | Quiz: 20:00-04:00 da 6 h nocturnas; 22:00 + 12 h = 10:00; 120/60 = 2 lavados; 22:00-06:00 tiene 3 h en la franja 3-6 | Cálculo con ET 36.1, 34.3 y NTP 455 | Recalculado |
 
 ## Fragmentos de buscador (no usados en el texto)

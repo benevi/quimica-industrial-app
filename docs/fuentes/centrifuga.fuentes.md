@@ -38,7 +38,7 @@ Aviso sobre el método: en esta sesión solo se podían abrir páginas de insst.
 | Las descargas electrostáticas cuentan como foco de ignición a evaluar | Real Decreto 681/2003, art. 4: https://www.boe.es/buscar/act.php?id=BOE-A-2003-12099 | Leído en la página |
 | Tapa: el enclavamiento impide arrancar con el resguardo abierto y el bloqueo lo mantiene cerrado hasta que cesa el riesgo | Real Decreto 1644/2008, anexo I, punto 1.4.2.2: https://www.boe.es/buscar/act.php?id=BOE-A-2008-16387 | Leído en la página |
 | Triángulo del fuego; al abrir entra aire y hay que volver a inertizar | Lección existente `carga-e-inertizacion` del repositorio | Coherencia con el contenido ya publicado |
-| Datos del ejemplo de planta (C-305, R-204, VX-22, 1,8 % de O₂, tiempos, 2 × 40 L) | Ficticios, inventados para el ejemplo | No aplica |
+| Datos del ejemplo de planta (C-552, R-501, HV-552, VX-22, cesta de 1 m, 1,8 % de O₂, tiempos, 2 × 40 L) | Ficticios; C-552 y R-501 son los del simulador de planta (el diámetro de la cesta no está en el simulador: valor de ejemplo) | No aplica |
 
 ## Lo que quería incluir y dejé fuera por no poder verificarlo
 

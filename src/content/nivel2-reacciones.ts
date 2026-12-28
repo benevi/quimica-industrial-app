@@ -169,15 +169,15 @@ En la hoja ves "Etapa 3: desprotección Boc con HCl en isopropanol". No hace fal
 
 **A fondo.**
 
-Turno de tarde, etapa 1 del API ficticio LZ-90 en el reactor vitrificado R-204. La hoja dice: *«Reactor seco e inertizado, O₂ ≤ 2,0 %. Cargar tolueno y MP-11 y la base TB-2. Adicionar 380 kg de cloruro de ácido AC-7 con la bomba P-205 en no menos de 3 h, masa entre 15 y 25 °C, agitación 110 rpm. Venteo abierto al lavador LV-210 en marcha. IPC a la hora del fin de adición: MP-11 ≤ 1,0 %.»*
+Turno de tarde, etapa 1 del API ficticio LZ-90 en el reactor vitrificado R-501. La hoja dice: *«Reactor seco e inertizado, O₂ ≤ 2,0 %. Cargar tolueno y MP-11 y la base TB-2. Adicionar 380 kg de cloruro de ácido AC-7 desde la esfera HV-511 por FV-511, en dos cargas de 190 kg, en no menos de 3 h, masa entre 30 y 40 °C con agua de torre en la camisa, agitación 90 rpm. Venteo HV-532 abierto al lavador de gases en marcha. IPC a la hora del fin de adición: MP-11 ≤ 1,0 %.»* La camisa del R-501 no tiene frío por debajo del agua de torre, que llega a unos 25 °C: por eso la hoja no pide menos de 30 °C.
 
-Antes de empezar compruebas el lote del AC-7 con la etiqueta y lo anotas con la segunda firma. El lavador LV-210 marca caudal de recirculación normal.
+Antes de empezar compruebas el lote del AC-7 con la etiqueta y lo anotas con la segunda firma. El lavador de gases marca caudal de recirculación normal.
 
-Arrancas la P-205. La masa sube de 18 a 21 °C y la camisa baja para compensar: la reacción da calor según entra, como debe. A los 50 minutos salta la alarma de agitador: 0 rpm, disparo del motor. El enclavamiento ha parado la P-205, pero tú lo compruebas en pantalla y cierras además la válvula manual de adición, como dice la hoja. Anotas: 128 kg añadidos, masa 21 °C, hora.
+Abres HV-511F y FV-511. La masa sube de 33 a 36 °C y TV-501 abre más agua para compensar: la reacción da calor según entra, como debe. A los 50 minutos salta la alarma de agitador: 0 rpm, disparo del motor. En el R-501 no hay enclavamiento que corte la adición: cierras tú FV-511 y HV-511F en el acto, como dice la hoja. Lees la graduación de la esfera y anotas: 128 kg añadidos, masa 36 °C, hora.
 
 No rearmas el agitador. Sabes por la NTP 527 que, si la mezcla se ha separado en capas, al volver a agitar puede reaccionar de golpe todo lo que no ha reaccionado. Avisas a la jefa de turno.
 
-Mantenimiento encuentra un relé disparado. La jefa de turno pide una muestra antes de rearrancar: el reactivo sin reaccionar es bajo. Con su autorización y como marca el procedimiento para ese caso, rearrancas el agitador con la camisa al máximo de frío; la masa sube solo 1 °C. Reanudas la adición al caudal de la hoja. El IPC final da MP-11 = 0,4 %. Se abre una desviación con todo lo que anotaste.
+Mantenimiento encuentra un relé disparado. La jefa de turno pide una muestra antes de rearrancar: el reactivo sin reaccionar es bajo. Con su autorización y como marca el procedimiento para ese caso, rearrancas el agitador con TV-501 abierta del todo; la masa sube solo 1 °C. Reanudas la adición al caudal de la hoja. El IPC final da MP-11 = 0,4 %. Se abre una desviación con todo lo que anotaste.
 `,
   batchRecord: `
 - Nombre de la etapa y tipo de reacción.
