@@ -3,21 +3,42 @@
 import { useState } from "react";
 import type { EquipoPlanta } from "@/content/equipos-planta";
 import { Dibujo } from "./dibujos";
+import { VisorCentrifuga } from "./VisorCentrifuga";
 
 /** Dibujo de un equipo con sus piezas numeradas y, al lado, qué es cada una. Pulsar un número o su texto la señala. */
 export function FichaEquipo({ equipo }: { equipo: EquipoPlanta }) {
   const [sel, setSel] = useState<number | null>(null);
+  const [en3d, setEn3d] = useState(false);
+  const con3d = equipo.id === "centrifuga";
   const marcar = (i: number) => setSel((s) => (s === i ? null : i));
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-8">
-      <div className="min-w-0 lg:sticky lg:top-20 lg:self-start">
+      <div className={`min-w-0 lg:self-start ${en3d ? "" : "lg:sticky lg:top-20"}`}>
         <h3 className="t-h3 flex flex-wrap items-baseline gap-x-2">
           {equipo.nombre}
           {equipo.codigo && <span className="font-mono text-sm font-normal text-muted">{equipo.codigo}</span>}
         </h3>
         <p lang="en" className="text-sm text-muted">{equipo.en}</p>
         <p className="mt-2 max-w-[60ch] text-sm leading-relaxed">{equipo.resumen}</p>
+        {con3d && (
+          <div role="group" aria-label="Cómo verla" className="mt-3 inline-flex rounded-[9px] border border-line-strong p-0.5">
+            {[false, true].map((v) => (
+              <button
+                key={String(v)}
+                type="button"
+                aria-pressed={en3d === v}
+                onClick={() => setEn3d(v)}
+                className={`rounded-[7px] px-3 py-1.5 text-sm ${en3d === v ? "bg-accent font-medium text-[var(--on-accent)]" : "hover:bg-soft"}`}
+              >
+                {v ? "Modelo 3D" : "Dibujo en corte"}
+              </button>
+            ))}
+          </div>
+        )}
+        {en3d ? (
+          <VisorCentrifuga sel={sel} alPulsar={marcar} />
+        ) : (
         <svg
           viewBox="0 0 360 284"
           role="img"
@@ -41,10 +62,11 @@ export function FichaEquipo({ equipo }: { equipo: EquipoPlanta }) {
             );
           })}
         </svg>
+        )}
         {/* En pantallas estrechas la lista queda lejos del dibujo: la pieza elegida se explica también aquí */}
         <p className="mt-2 min-h-16 rounded-[var(--radius)] bg-soft p-3 text-sm leading-relaxed lg:hidden" aria-hidden>
           {sel === null ? (
-            <span className="text-muted">Pulsa un número del dibujo para saber qué es.</span>
+            <span className="text-muted">Pulsa un número para saber qué es.</span>
           ) : (
             <>
               <span className="font-medium">{sel + 1}. {equipo.piezas[sel].nombre}.</span> {equipo.piezas[sel].que}

@@ -71,6 +71,11 @@ suelo en y = 262) y los textos y posiciones de los números están en `src/conte
 en el dibujo, hay que mover allí su punto. Colores `--dib-*` de `globals.css` (grises de acero, azul para líquidos, crudo
 para sólidos, azul de acción para tela, malla, bolsas y flechas de caudal). Sin escala, sin ámbar y sin verde.
 
+La centrífuga tiene además un **modelo 3D** (prueba pedida por Victor el 28/12/2026): `Centrifuga3D.tsx`, hecho con código
+(sólidos de revolución, sin modelos que descargar), que se gira, se ve en corte, se separa en piezas y enseña el ciclo de
+trabajo de la lección (`ciclo-centrifuga.ts`). Sus mandos están en `VisorCentrifuga.tsx` y three.js solo se carga al pulsar
+«Modelo 3D». Los números son los mismos que los del dibujo.
+
 ## Reglas
 
 1. Una idea principal por pantalla. Lo secundario va plegado (`Disclosure`) o en otra página.
