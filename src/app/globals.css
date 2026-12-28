@@ -211,6 +211,8 @@ a.tag:hover { border-color: var(--accent); color: var(--accent); background: var
 .prose-app ol { list-style: decimal; padding-left: 1.3em; }
 .prose-app li + li { margin-top: 0.25em; }
 .prose-app strong { font-weight: 600; }
+/* Lecciones: líneas de unos 70 caracteres para leer sin perder el renglón (las tablas y fórmulas usan todo el ancho) */
+.lectura .prose-app > :is(p, ul, ol, h3) { max-width: 70ch; }
 .prose-app em { color: var(--muted); }
 .prose-app blockquote {
   border-left: 3px solid var(--accent);

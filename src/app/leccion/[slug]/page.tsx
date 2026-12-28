@@ -14,6 +14,7 @@ import { GENERADORES } from "@/problemas/generadores";
 import { mediaFor } from "@/content/media";
 import { retiradas } from "@/content/retiradas";
 import { Redirige } from "@/components/sim/Redirige";
+import { apartadoAFondo, apartados, partir } from "@/lib/lectura";
 
 export function generateStaticParams() {
   // También las lecciones retiradas el 6/12/2026, para que sus enlaces viejos lleven a la lección que las recoge
@@ -56,12 +57,19 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   const siblings = lessonsOfLevel(lesson.level);
   const pos = siblings.findIndex((l) => l.slug === slug) + 1;
   const media = mediaFor(slug);
-  const steps = stepsFor(!!media);
+  // Lecciones de dos partes: lo esencial y «A fondo» en secciones aparte, con su índice de apartados
+  const cuerpo = partir(lesson.body);
+  const dosPartes = cuerpo.fondo !== null;
+  const minEsencial = lesson.esencial?.minutes ?? null;
+  const minFondo = dosPartes && minEsencial !== null ? Math.max(5, lesson.minutes - minEsencial) : null;
+  const preguntasEsencial = lesson.esencial?.quiz ?? null;
+  const indice: Record<string, string[]> = { idea: apartados(cuerpo.esencial), ...(cuerpo.fondo ? { "a-fondo": apartados(cuerpo.fondo) } : {}) };
+  const steps = stepsFor(!!media, dosPartes);
   const step = (id: string) => ({ n: steps.findIndex((s) => s.id === id), s: steps.find((s) => s.id === id)! });
 
   return (
     <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_13rem]">
-      <article className="min-w-0 max-w-3xl space-y-6">
+      <article className="lectura min-w-0 max-w-3xl space-y-6">
         <Suspense fallback={<div className="h-5" />}>
           <LessonCrumbs slug={slug} />
           <RememberLesson slug={slug} />
@@ -99,13 +107,47 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
           )}
         </section>
 
-        <Section id="idea" {...step("idea")} title="Idea clave" en="Key concept">
-          <Markdown terms={lesson.terms}>{lesson.body}</Markdown>
+        <Section
+          id="idea"
+          {...step("idea")}
+          title={dosPartes ? "Lo esencial" : "Idea clave"}
+          en={dosPartes ? "Essentials" : "Key concept"}
+          meta={dosPartes && minEsencial ? `${minEsencial} min` : undefined}
+        >
+          <Markdown terms={lesson.terms} anclas="idea">
+            {cuerpo.esencial}
+          </Markdown>
           <p className="mt-5 text-xs text-muted">
             Las palabras con <span className="term" style={{ cursor: "default" }}>subrayado de puntos</span> muestran su definición al pasar el ratón,
             al tocarlas o al llegar a ellas con el tabulador.
           </p>
+          {dosPartes && (
+            <div className="mt-6 rounded-[var(--radius)] border border-line bg-soft px-4 py-3.5 text-sm">
+              <p className="font-medium text-ink">Hasta aquí, lo esencial.</p>
+              <p className="mt-1 text-muted">
+                Lo que sigue es el mismo tema con calma{minFondo ? `, unos ${minFondo} min` : ""}: cuentas resueltas, casos de planta y el porqué de cada
+                cosa.
+                {preguntasEsencial ? ` Las ${preguntasEsencial} primeras preguntas del test son de lo esencial: puedes hacerlas ya y volver luego.` : ""}
+              </p>
+              <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                <a href="#a-fondo" className="font-medium text-accent underline underline-offset-2">
+                  Seguir con el tema a fondo
+                </a>
+                <a href="#test" className="text-accent underline underline-offset-2">
+                  Ir al test
+                </a>
+              </p>
+            </div>
+          )}
         </Section>
+
+        {cuerpo.fondo !== null && (
+          <Section id="a-fondo" {...step("a-fondo")} title="A fondo" en="In depth" meta={minFondo ? `unos ${minFondo} min` : undefined}>
+            <Markdown terms={lesson.terms} anclas="a-fondo">
+              {cuerpo.fondo}
+            </Markdown>
+          </Section>
+        )}
 
         {media && (
           <Section id="ver" {...step("ver")} title="Imágenes y vídeos" en="See it">
@@ -114,11 +156,11 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         )}
 
         <Section id="planta" {...step("planta")} title="Ejemplo de planta" en="Plant example">
-          <Markdown>{lesson.plant}</Markdown>
+          <Markdown>{apartadoAFondo(lesson.plant)}</Markdown>
         </Section>
 
         <Section id="hoja" {...step("hoja")} title="¿Qué verías en la hoja de producción?" en="In the batch record" sheet>
-          <Markdown>{lesson.batchRecord}</Markdown>
+          <Markdown>{apartadoAFondo(lesson.batchRecord)}</Markdown>
         </Section>
 
         <Section id="vocabulario" {...step("vocabulario")} title="Vocabulario" en="Vocabulary">
@@ -197,6 +239,8 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
           levelTitle={level.title}
           siblings={siblings.map((s) => ({ slug: s.slug, title: s.title }))}
           hasMedia={!!media}
+          dosPartes={dosPartes}
+          indice={indice}
         />
       </aside>
     </div>
@@ -209,6 +253,7 @@ function Section({
   title,
   en,
   sheet,
+  meta,
   children,
 }: {
   id: string;
@@ -217,6 +262,8 @@ function Section({
   title: string;
   en: string;
   sheet?: boolean;
+  /** Duración de la sección (lecciones de dos partes). */
+  meta?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -230,6 +277,7 @@ function Section({
           <span lang="en" className="text-sm font-normal text-muted">
             {en}
           </span>
+          {meta && <span className="text-sm font-normal text-muted">· {meta}</span>}
         </span>
       </h2>
       <div className={`px-5 pb-7 sm:px-7 ${sheet ? "pt-5" : "pt-4"}`}>{children}</div>

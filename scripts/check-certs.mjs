@@ -27,6 +27,20 @@ let nBank = 0;
 for (const [k, qs] of Object.entries({ ...quie0108, ...gmp, ...sap })) qs.forEach((q, i) => { nBank++; checkQ(q, `bank:${k}:${i}`); });
 let nCase = 0;
 for (const c of cases) c.questions.forEach((q, i) => { nCase++; checkQ(q, `case:${c.id}:${i}`); });
+// 1b) que la respuesta correcta no se adivine por ser la más larga (auditoría de diciembre de 2026: en GMP lo era en el 96 %)
+for (const [nombre, banco] of Object.entries({ quie0108, gmp, sap })) {
+  let tot = 0, larga = 0;
+  for (const [k, qs] of Object.entries(banco)) qs.forEach((q, i) => {
+    if (q.kind !== "choice") return;
+    tot++;
+    const L = q.options.map((o) => o.length);
+    const otra = Math.max(...L.filter((_, j) => j !== q.answer));
+    if (L[q.answer] > otra) larga++;
+    if (L[q.answer] > 1.6 * otra) err(`bank:${k}:${i}: la correcta mide más de 1,6 veces la opción más larga de las demás`);
+  });
+  if (larga / tot > 0.5) err(`${nombre}: la correcta es la opción más larga en el ${Math.round((100 * larga) / tot)} % de las preguntas (máximo 50 %)`);
+  else console.log(`${nombre}: la correcta es la más larga en el ${Math.round((100 * larga) / tot)} % de ${tot} preguntas de opciones`);
+}
 // unidades de banco/casos existen en prep
 const unitKeys = new Set(prep.preps.flatMap((p) => p.units.map((u) => u.key)));
 for (const k of Object.keys({ ...quie0108, ...gmp, ...sap })) if (!unitKeys.has(k)) err(`banco sin unidad: ${k}`);

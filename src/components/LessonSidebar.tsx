@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "./icons";
 import { stepsFor } from "./lessonSteps";
 import { useProgress } from "@/lib/progress";
+import { idApartado } from "@/lib/lectura";
 
 
 export function LessonSidebar({
@@ -13,29 +14,55 @@ export function LessonSidebar({
   levelTitle,
   siblings,
   hasMedia = false,
+  dosPartes = false,
+  indice = {},
 }: {
   slug: string;
   level: number;
   levelTitle: string;
   siblings: { slug: string; title: string }[];
   hasMedia?: boolean;
+  /** Lección con lo esencial y «A fondo» en secciones aparte. */
+  dosPartes?: boolean;
+  /** Apartados (###) de cada sección, para el índice (ids de `idApartado`). */
+  indice?: Record<string, string[]>;
 }) {
-  const lessonSteps = useMemo(() => stepsFor(hasMedia), [hasMedia]);
+  const lessonSteps = useMemo(() => stepsFor(hasMedia, dosPartes), [hasMedia, dosPartes]);
   const { progress } = useProgress();
   const [active, setActive] = useState("idea");
+  const [apartado, setApartado] = useState<string | null>(null);
 
+  // Sección y apartado en los que va la lectura: el último cuyo comienzo ya ha pasado la parte de arriba de la pantalla
   useEffect(() => {
-    const els = lessonSteps.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
-    const obs = new IntersectionObserver(
-      (entries) => {
-        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (vis[0]) setActive(vis[0].target.id);
-      },
-      { rootMargin: "-80px 0px -55% 0px" },
-    );
-    els.forEach((e) => obs.observe(e));
-    return () => obs.disconnect();
-  }, [lessonSteps]);
+    let raf = 0;
+    const medir = () => {
+      raf = 0;
+      const linea = 120;
+      let sec = lessonSteps[0]?.id ?? "idea";
+      for (const s of lessonSteps) {
+        const el = document.getElementById(s.id);
+        if (el && el.getBoundingClientRect().top <= linea) sec = s.id;
+      }
+      let ap: string | null = null;
+      (indice[sec] ?? []).forEach((_, i) => {
+        const el = document.getElementById(idApartado(sec, i));
+        if (el && el.getBoundingClientRect().top <= linea) ap = idApartado(sec, i);
+      });
+      setActive(sec);
+      setApartado(ap);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(medir);
+    };
+    medir();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [lessonSteps, indice]);
 
   const done = siblings.filter((s) => progress[s.slug]?.done).length;
 
@@ -65,7 +92,7 @@ export function LessonSidebar({
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
-                  aria-current={on ? "location" : undefined}
+                  aria-current={on && !apartado ? "location" : undefined}
                   className={`flex items-center gap-2.5 rounded-[8px] px-2 py-1 ${on ? "font-semibold text-ink" : "text-muted hover:text-ink"}`}
                 >
                   <span aria-hidden className={`bubble h-6 w-6 text-xs tabular-nums ${on ? "bubble-current" : "text-muted"}`}>
@@ -73,6 +100,25 @@ export function LessonSidebar({
                   </span>
                   {s.label}
                 </a>
+                {on && (indice[s.id]?.length ?? 0) > 0 && (
+                  <ol aria-label={`Apartados de ${s.label.toLowerCase()}`} className="mb-1.5 ml-[1.15rem] mt-0.5 space-y-0.5 border-l border-line pl-3">
+                    {indice[s.id].map((titulo, k) => {
+                      const id = idApartado(s.id, k);
+                      const aqui = apartado === id;
+                      return (
+                        <li key={id}>
+                          <a
+                            href={`#${id}`}
+                            aria-current={aqui ? "location" : undefined}
+                            className={`block rounded-[6px] px-1.5 py-0.5 leading-snug ${aqui ? "font-medium text-accent" : "text-muted hover:text-ink"}`}
+                          >
+                            {titulo}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                )}
               </li>
             );
           })}

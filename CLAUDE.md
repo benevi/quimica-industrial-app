@@ -176,11 +176,12 @@ Stack: Next.js 15 (App Router) + React 19 + Tailwind 4 + TypeScript. Contenido c
   final con las misiones; la escena 3D con react-three-fiber en `planta/escena/`), marco de las demás páginas del
   simulador (`SimModes.tsx`, `SimShell`), página que redirige en el cliente (`Redirige.tsx`, la web es estática),
   auditoría (`AuditMode.tsx`) y pantallas antiguas del R-204 en `reactor/v2/` y `reactor/`.
-- `src/certs/`: certificaciones. `misiones-planta.ts` (misiones de los simuladores, ids estables), `prep.ts` (temario oficial), `bancos/*` y `casos.ts` (**añadir solo al final**: el índice
+- `src/certs/`: certificaciones (`check:certs` falla si en un banco la correcta es la opción más larga en más del 50 % de las preguntas o mide más de 1,6 veces la siguiente). `misiones-planta.ts` (misiones de los simuladores, ids estables), `prep.ts` (temario oficial), `bancos/*` y `casos.ts` (**añadir solo al final**: el índice
   es el id del repaso), `data.ts`, `autoevaluacion.ts`, `useCertState.ts` (Leitner compartido con las tarjetas).
 - `src/problemas/`: banco de problemas (`/problemas`). Cada tipo es un generador con semilla que da enunciado, respuesta y
   solución paso a paso; todos los datos van en el enunciado. Ids estables (se guardan en `quimica-app:problemas:v1`).
-- `src/lib/`: `progress.ts` (progreso en localStorage), `backup.ts` (exportar/importar), `cloud.ts` (Supabase).
+- `src/lib/`: `progress.ts` (progreso en localStorage), `backup.ts` (exportar/importar), `cloud.ts` (Supabase), `lectura.ts`
+  (parte las lecciones de dos partes en «Lo esencial» y «A fondo» y saca el índice de apartados `###` del lateral).
 - `src/components/shell/`: barra lateral y navegación. Una sección nueva se añade en `nav.ts` (también la encuentra el buscador).
 - `src/components/ui/index.tsx`: piezas comunes (PageHeader, Card, btn.*, Bar, Status, Disclosure).
 - `operador/`: edición de operador, una segunda app Next.js que usa `src/` (alias `@/`) y lo suyo (alias `@op/`).
